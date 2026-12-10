@@ -278,14 +278,11 @@ internal static class Laden
         var wc = Inward(g, F, door + (door - lo > hi - door ? -2 : 2), 1);
         if (Free(g, wc.x, wc.z) && !g.Ruine)
         {
+            // zwei Wartestühle 1×1 nebeneinander am Schaufenster (MOEBEL_RASTER: ein Stuhl je Zelle)
             var face = -OutV(F);
-            foreach (float s in new[] { -0.3f, 0.3f })
-            {
-                var at = new Vector2(wc.x + 0.5f, wc.z + 0.5f) + (AlongX(F) ? new Vector2(s, 0) : new Vector2(0, s));
-                if (g.Intakt) foreach (var (pc, sz, m) in PoiFurniture.Chair(new Vector3(at.X, g.Yg, at.Y), face)) Prop(g, pc, sz, "Stuhl", m);
-                else foreach (var (pc, sz, _) in PoiFurniture.FallenChair(new Vector3(at.X, g.Yg, at.Y))) Prop(g, pc, sz, "Stuhl", Mat.Wood);
-            }
-            g.Used.Add(wc);
+            ChairCell(g, wc.x, wc.z, face, "stuhl_holz_weiss");
+            var wc2 = Inward(g, F, door + (door - lo > hi - door ? -3 : 3), 1);
+            if (Free(g, wc2.x, wc2.z)) ChairCell(g, wc2.x, wc2.z, face, "stuhl_holz_weiss");
         }
         // Arzneikisten hinter dem Tresen
         var behind = Inward(g, F, gap == lo + 1 ? hi - 1 : lo + 1, kt + 1 <= k2 - 1 ? kt + 1 : k2);

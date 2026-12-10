@@ -30,7 +30,7 @@ public static partial class TestRunner
                 if (s.Buildings[bi].Kind == kind)
                 {
                     var b = s.Buildings[bi];
-                    if (kind is not (BuildingKind.RestStop or BuildingKind.Supermarket)) { yield return (w, s, b, bi); continue; }
+                    if (kind is not (BuildingKind.RestStop or BuildingKind.Supermarket or BuildingKind.GasStation)) { yield return (w, s, b, bi); continue; }
                     // Ersatzplätze sind wenige: jedes Gebäude in allen drei Zuständen prüfen
                     var st0 = b.State;
                     foreach (var st in Enum.GetValues<PoiState>()) { b.State = st; b.Ruined = st == PoiState.Ruine; yield return (w, s, b, bi); }
@@ -41,7 +41,7 @@ public static partial class TestRunner
     private static void PoiGewerbeTest()
     {
         var problems = new List<string>();
-        var kinds = new[] { BuildingKind.Shop, BuildingKind.Workshop, BuildingKind.RestStop, BuildingKind.Supermarket };
+        var kinds = new[] { BuildingKind.Shop, BuildingKind.Workshop, BuildingKind.RestStop, BuildingKind.Supermarket, BuildingKind.GasStation };
         var seen = new Dictionary<(string art, PoiState st), int>();
         var forms = new Dictionary<string, HashSet<string>>();
         int n = 0, cellsMax = 0, flight = 0, intakt = 0;
@@ -49,12 +49,12 @@ public static partial class TestRunner
             foreach (var kind in kinds)
                 foreach (var (w, s, b, bi) in GewerbeBuildings(seed, kind))
                 {
-                    if (!PoiBlocks.Handles(w, b.Kind)) { problems.Add($"{seed}: {kind} nicht angemeldet"); break; }
+                    if (!PoiBlocks.Own(w, b.Kind)) { problems.Add($"{seed}: {kind} nicht angemeldet"); break; }
                     n++;
                     var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == w.Settlements.IndexOf(s) && x.Building == bi && x.Entrance != BunkerEntrance.Well);
                     var p = PoiBlocks.Design(w, b, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));
                     string art = kind == BuildingKind.Shop ? Laden.ArtOf(b).ToString() : kind.ToString();
-                    var gates = kind switch { BuildingKind.Workshop => Werkstatt.GateCells(b), BuildingKind.Supermarket => Supermarkt.GateCells(b), _ => new HashSet<(int x, int z)>() };
+                    var gates = kind switch { BuildingKind.Workshop => Werkstatt.GateCells(b), BuildingKind.Supermarket => Supermarkt.GateCells(b), BuildingKind.GasStation => Tankstelle.GateCells(b), _ => new HashSet<(int x, int z)>() };
                     string id = $"{seed}/{s.Name}/{art}#{bi} {b.State}";
                     seen[(art, b.State)] = seen.GetValueOrDefault((art, b.State)) + 1;
                     cellsMax = Math.Max(cellsMax, p.Cells.Count);
@@ -143,17 +143,31 @@ public static partial class TestRunner
                         if (!p.Deko.Any(d => d.set == "busch_sockel")) problems.Add($"{id}: S8 kein Busch am Sockel");
                         if (b.State != PoiState.Ruine && !p.Props.Any(t => t.name == "Regal umgekippt")) problems.Add($"{id}: S10 kein umgekipptes Regal");
                         if (!p.Litter.Any(t => t.name == "Putzschaden")) problems.Add($"{id}: S10 kein Putzschaden");
-                        if (!p.Props.Concat(p.Litter).Any(t => t.name.StartsWith("Lampe"))) problems.Add($"{id}: S17 keine Lampe");
+                        if (!p.Props.Concat(p.Litter).Any(t => t.name.StartsWith("Lampe")) && !p.Deko.Any(d => d.set == "m:haengeleuchte")) problems.Add($"{id}: S17 keine Lampe");
                         if (!p.Litter.Any(t => t.name is "Teppich" or "Fliesen" or "Fußmatte")) problems.Add($"{id}: S16 kein Bodenbelag");
                     }
                     // nichts schwebt: jeder Gegenstand über 0,3 m hat einen Block unter oder neben sich (Regal, Tresen, Wand, Säule …)
                     foreach (var (pc, psz, pname, _) in p.Props)
                         if (!Gewerbe.Held(p, pc, psz, pname)) { problems.Add($"{id}: {pname} schwebt bei {pc.X:0.0},{pc.Y - psz.Y / 2:0.0},{pc.Z:0.0}"); break; }
+                    // Möbelmodelle (Musterhaus-Muster): stehen auf Boden, Hängeleuchten unter Decke, Haustechnik an einer Wandzelle (nichts schwebt, §7)
+                    foreach (var (dp, dd, set) in p.Deko.Where(d => d.set.StartsWith("m:")))
+                    {
+                        string f = set[2..].Split(':')[0];
+                        var cell = ((int)MathF.Floor(dp.X), (int)MathF.Floor(dp.Z));
+                        if (f is "klima_wand" or "klima_wand_rost" or "zaehlerkasten" or "sat_schuessel")
+                        {
+                            var wc = ((int)MathF.Floor(dp.X - dd.X * 0.5f), (int)MathF.Floor(dp.Y + 0.05f), (int)MathF.Floor(dp.Z - dd.Y * 0.5f));
+                            if (!p.Cells.ContainsKey(wc)) { problems.Add($"{id}: {f} ohne Wand bei {dp.X:0.0},{dp.Y:0.0},{dp.Z:0.0}"); break; }
+                        }
+                        else if (f == "haengeleuchte") { if (!p.Cells.ContainsKey((cell.Item1, (int)MathF.Round(dp.Y), cell.Item2))) { problems.Add($"{id}: Hängeleuchte ohne Decke"); break; } }
+                        else if (dp.Y > p.Yg + 0.3f) { problems.Add($"{id}: {f} schwebt ({dp.Y - p.Yg:0.00} m)"); break; }
+                    }
+                    if (b.State == PoiState.Intakt && !p.Deko.Any(d => d.set.StartsWith("m:klima"))) problems.Add($"{id}: §7 kein Klimagerät");
                     foreach (var c in p.Cells.Keys)
                         if (!p.Ground.Contains(c) && PoiBlocks.SupportsOf(p, c).Count == 0) { problems.Add($"{id}: Zelle {c} ohne Träger"); break; }
                     if (problems.Count > 16) break;
                 }
-        foreach (var a in Enum.GetNames<Laden.Art>().Append("Workshop").Append("RestStop").Append("Supermarket"))
+        foreach (var a in Enum.GetNames<Laden.Art>().Append("Workshop").Append("RestStop").Append("Supermarket").Append("GasStation"))
         {
             foreach (var st in Enum.GetValues<PoiState>()) if (!seen.ContainsKey((a, st))) problems.Add($"{a} {st} kommt in {GewerbeSeeds.Length} Seeds nicht vor");
             if (!forms.TryGetValue(a, out var f) || f.Count < 3) problems.Add($"{a}: nur {(f?.Count ?? 0)} Varianten gut erhalten ({string.Join(", ", f ?? new HashSet<string>())})");

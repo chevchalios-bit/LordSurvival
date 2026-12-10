@@ -275,17 +275,15 @@ internal static class Raststaette
             var c = Inward(g, F, info.Door - side * du, 2);
             if (RoomAt(g, c.x, c.z) == gast && Free(g, c.x, c.z) && Keeps(g) && Fixture(g, c.x, c.z, "rb_3", BMat.Holz, Out(F), 1, "rb_3")) { Goods(g, c.x, c.z, Out(F), 1, FoodMats); }
         }
-        // Tische mit Stühlen im Raster 2,5 m
-        var room = b.RoomRect(gast).Grow(-0.4f);
-        for (float x = room.Position.X + 1.3f; x < room.End.X - 1.0f; x += 2.6f)
-            for (float z = room.Position.Y + 1.3f; z < room.End.Y - 1.0f; z += 2.6f)
+        // Esstische 2×1 mit vier Stühlen im Blockraster (MOEBEL_RASTER), Gänge in ganzen Zellen
+        bool along = AlongX(F);
+        for (int x = g.X0 + 2; x < g.X1 - 2; x += along ? 3 : 4)
+            for (int z = g.Z0 + 2; z < g.Z1 - 2; z += along ? 4 : 3)
             {
-                var cell = ((int)MathF.Floor(x), (int)MathF.Floor(z));
-                bool free = true;
-                for (int dx = -1; dx <= 1 && free; dx++) for (int dz = -1; dz <= 1; dz++) if (g.Used.Contains((cell.Item1 + dx, cell.Item2 + dz)) || g.Keep.Contains((cell.Item1 + dx, cell.Item2 + dz))) { free = false; break; }
-                if (!free || g.Ruine && g.R.Chance(0.6)) continue;
-                TableSet(g, new Vector2(x, z), g.R.Chance(0.5), 4);
-                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) g.Used.Add((cell.Item1 + dx, cell.Item2 + dz));
+                int tz = along ? z + 1 : z, tx = along ? x : x + 1;
+                if (RoomAt(g, tx, tz) != gast || RoomAt(g, tx + (along ? 1 : 0), tz + (along ? 0 : 1)) != gast) continue;
+                if (g.Keep.Contains((tx, tz)) || g.Ruine && g.R.Chance(0.5)) continue;
+                TableGroup(g, tx, tz, along);
             }
         // Küche
         bool InK(int x, int z) => RoomAt(g, x, z) == kitchen;
@@ -293,7 +291,7 @@ internal static class Raststaette
             if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InK(x, z) && AtWall(g, x, z)) is (int, int) c && Keeps(g))
             {
                 if (i == 1) Appliance(g, c.Item1, c.Item2, 0.9f, Mat.Steel, Mat.Roof, "Herd");
-                else if (i == 3) Appliance(g, c.Item1, c.Item2, 1.85f, Mat.Plaster, Mat.Plaster, "Kühlschrank");
+                else if (i == 3) { if (!ModelAtWall(g, "kuehlschrank_alt", c.Item1, c.Item2, Laden.WallDir(g, c.Item1, c.Item2), 0.74f, true)) Appliance(g, c.Item1, c.Item2, 1.85f, Mat.Plaster, Mat.Plaster, "Kühlschrank"); }
                 else Fixture(g, c.Item1, c.Item2, "arbeitsfl", BMat.Holz, Laden.WallDir(g, c.Item1, c.Item2));
             }
         if (!g.Ruine && FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InK(x, z)) is (int, int) pc)
@@ -312,12 +310,15 @@ internal static class Raststaette
                 var c = Inward(g, F, info.CutWc - kd * 2, k);
                 if (RoomAt(g, c.x, c.z) != wc || !Free(g, c.x, c.z)) continue;
                 var at = new Vector3(c.x + 0.5f, g.Yg, c.z + 0.5f);
-                Prop(g, at + new Vector3(0, 0.2f, 0), new Vector3(0.4f, 0.4f, 0.5f), "WC", Mat.Plaster);
-                Prop(g, at + new Vector3(0, 0.45f, 0), new Vector3(0.4f, 0.06f, 0.45f), "WC", Mat.Plaster);
+                if (!AtWall(g, c.x, c.z) || !ModelAtWall(g, "wc", c.x, c.z, Laden.WallDir(g, c.x, c.z), 0.71f))
+                {
+                    Prop(g, at + new Vector3(0, 0.2f, 0), new Vector3(0.4f, 0.4f, 0.5f), "WC", Mat.Plaster);
+                    Prop(g, at + new Vector3(0, 0.45f, 0), new Vector3(0.4f, 0.06f, 0.45f), "WC", Mat.Plaster);
+                }
                 g.Used.Add(c); n++;
             }
             if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => RoomAt(g, x, z) == wc && AtWall(g, x, z)) is (int, int) sc)
-            { Prop(g, new Vector3(sc.Item1 + 0.5f, g.Yg + 0.85f, sc.Item2 + 0.5f), new Vector3(0.5f, 0.15f, 0.4f), "Waschbecken", Mat.Plaster); g.Used.Add(sc); }
+            { if (!ModelAtWall(g, "waschtisch", sc.Item1, sc.Item2, Laden.WallDir(g, sc.Item1, sc.Item2), 0.5f)) Prop(g, new Vector3(sc.Item1 + 0.5f, g.Yg + 0.85f, sc.Item2 + 0.5f), new Vector3(0.5f, 0.15f, 0.4f), "Waschbecken", Mat.Plaster); g.Used.Add(sc); }
         }
         if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => RoomAt(g, x, z) == gast && AtWall(g, x, z)) is (int, int) lc) Crate(g, lc.Item1, lc.Item2, "laden");
         Flight(g, 4, FoodMats, gast);

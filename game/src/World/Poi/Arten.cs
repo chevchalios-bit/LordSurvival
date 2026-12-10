@@ -32,6 +32,11 @@ public static partial class PoiBlocks
         Variants[BuildingKind.Supermarket] = b => $"Supermarkt {Supermarkt.FormName(Supermarkt.FormOf(b))}";
         Variants[BuildingKind.RestStop] = b => $"Raststätte {Raststaette.FormName(Raststaette.FormOf(b))}";
         Variants[BuildingKind.Workshop] = b => $"Werkstatt {Werkstatt.FormName(Werkstatt.FormOf(b))}";
+        // Tankstelle (POI-Designer 9.12.): greift erst, wenn PoiBlocks.Design GasStation an die Arten gibt (Version legt der POI-Designer fest)
+        Kinds[BuildingKind.GasStation] = (w, b, p, r) => { Tankstelle.Design(w, b, p, r); Gewerbe.Finish(w, b, p, r); };
+        PlanKinds[BuildingKind.GasStation] = Tankstelle.Plan;
+        KindOpenings[BuildingKind.GasStation] = Tankstelle.Openings;
+        Variants[BuildingKind.GasStation] = b => $"Tankstelle {Tankstelle.FormName(Tankstelle.FormOf(b))}";
         Variants[BuildingKind.Shop] = b => $"{Laden.ArtOf(b)} {Laden.FormName(Laden.FormOf(b))}";
 
         // POI-Bauer 1 (ländlich, P2): Bauernhaus, Scheune, Stall, Schuppen, Unterstand; Hof als Gruppe in Poi/Hof.cs

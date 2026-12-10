@@ -156,6 +156,7 @@ internal static class Werkstatt
     }
 
     /// <summary>Reifenstapel aus Teilen (Lauffläche als flacher Kasten, Felge dunkel).</summary>
+    internal static void TiresAt(Bau g, Vector2 at, int n) => Tires(g, at, n);
     private static void Tires(Bau g, Vector2 at, int n)
     {
         for (int i = 0; i < n; i++)
@@ -283,6 +284,19 @@ internal static class Werkstatt
         if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InOffice(x, z) && AtWall(g, x, z)) is (int, int) dc && !g.Ruine)
         {
             var at = new Vector2(dc.Item1 + 0.5f, dc.Item2 + 0.5f);
+            // Schreibtisch 2×1 (schreibtisch_2) an der Wand mit Stuhl davor (MOEBEL_RASTER), sonst Ersatz aus Teilen
+            var bk = Laden.WallDir(g, dc.Item1, dc.Item2); var al = (bk.z, bk.x);
+            var dc2 = (dc.Item1 + al.Item1, dc.Item2 + al.Item2);
+            var bv = new Vector2(bk.x, bk.z); var mid = at + new Vector2(al.Item1, al.Item2) * 0.5f + bv * (0.855f - 0.35f);
+            var ch = (dc.Item1 - bk.x, dc.Item2 - bk.z);
+            if (Free(g, dc2.Item1, dc2.Item2) && Free(g, ch.Item1, ch.Item2) && g.P.Cells.ContainsKey((dc.Item1 + bk.x, g.Yg, dc.Item2 + bk.z))
+                && Model(g, "schreibtisch_2", new Vector3(mid.X, g.Yg, mid.Y), -bv))
+            {
+                g.Used.Add(dc); g.Used.Add(dc2);
+                Prop(g, new Vector3(mid.X, g.Yg + 0.82f, mid.Y), new Vector3(0.3f, 0.01f, 0.21f), "Papier", Mat.Plaster);
+                ChairCell(g, ch.Item1, ch.Item2, bv);
+                goto regal;
+            }
             var rect = new Rect2(at - new Vector2(0.6f, 0.35f), new Vector2(1.2f, 0.7f));
             if (!AlongX(S)) rect = new Rect2(at - new Vector2(0.35f, 0.6f), new Vector2(0.7f, 1.2f));
             foreach (var (pc, sz, m) in PoiFurniture.Parts(new Furniture(rect, 0.75f, "Tisch"), g.B.Interior, g.Yg, false)) Prop(g, pc, sz, "Tisch", m);
@@ -290,6 +304,7 @@ internal static class Werkstatt
             if (g.Intakt) foreach (var (pc, sz, _) in PoiFurniture.FallenChair(new Vector3(at.X + 0.8f, g.Yg, at.Y))) Prop(g, pc, sz, "Stuhl", Mat.Wood);
             g.Used.Add(dc);
         }
+        regal:
         if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InOffice(x, z) && AtWall(g, x, z)) is (int, int) rc && Keeps(g))
         {
             var bk = Laden.WallDir(g, rc.Item1, rc.Item2);

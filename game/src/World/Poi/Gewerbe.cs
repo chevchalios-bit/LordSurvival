@@ -542,6 +542,77 @@ internal static class Gewerbe
         if (open) Prop(g, c + new Vector3(0, 0.03f, 0.26f), new Vector3(0.32f, 0.06f, 0.18f), "Kasse", Mat.Steel);   // Schublade offen (geplündert)
     }
 
+    // ------------------------------------------------------------------ Möbelmodelle (Musterhaus-Muster, MOEBEL_RASTER)
+
+    /// <summary>Echtes Möbelmodell (game/assets/moebel_muster, Ursprung unten Mitte, Vorderseite +Z) an pos mit Blick front; optional gekippt
+    /// (Grad um x/z, umgestürzt). false, wenn das Modell fehlt (dann baut der Aufrufer den Ersatz).</summary>
+    public static bool Model(Bau g, string file, Vector3 pos, Vector2 front, float kx = 0, float kz = 0)
+    {
+        if (!ResourceLoader.Exists($"res://assets/moebel_muster/{file}.glb")) return false;
+        string k = kx == 0 && kz == 0 ? "" : FormattableString.Invariant($":{kx:0.#}:{kz:0.#}");
+        g.P.Deko.Add((pos, front, "m:" + file + k));
+        return true;
+    }
+
+    /// <summary>Wandmöbel im Blockraster (MOEBEL_RASTER 1.7): Zelle (x, z) vor der Wand in Richtung back, Rückseite 2 cm vor der Wandfläche
+    /// (dünne Wand 0,25 m mittig in der Nachbarzelle), quer zur Wand auf Zellmitte; depth = Modelltiefe.</summary>
+    public static bool ModelAtWall(Bau g, string file, int x, int z, (int x, int z) back, float depth, bool tall = false)
+    {
+        // nur vor einer echten dünnen Wand (Außenwand, Ecke, Brüstung, Trennwand), sonst stünde das Möbel in der Nachbarzelle
+        if (!g.P.Cells.TryGetValue((x + back.x, g.Yg, z + back.z), out var wc) || wc.Part is not (PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Fensterbank or PoiBlocks.Part.Innenwand)) return false;
+        if (tall && g.P.Cells.TryGetValue((x + back.x, g.Yg + 1, z + back.z), out var w1) && w1.Part == PoiBlocks.Part.Fenster) return false;   // hohes Möbel nie vor ein Fenster (S-Stellung)
+        var bv = new Vector2(back.x, back.z);
+        var at = new Vector2(x + 0.5f, z + 0.5f) + bv * (0.855f - depth / 2);
+        if (!Model(g, file, new Vector3(at.X, g.Yg, at.Y), -bv)) return false;
+        g.Used.Add((x, z));
+        return true;
+    }
+
+    /// <summary>Stuhl 1×1 auf Zellmitte mit Blick face; nicht gut erhalten teils umgestürzt. Ersatz aus Teilen, wenn das Modell fehlt.</summary>
+    public static void ChairCell(Bau g, int x, int z, Vector2 face, string file = "stuhl_holz_alt")
+    {
+        var c = new Vector3(x + 0.5f, g.Yg, z + 0.5f);
+        bool fallen = g.R.Chance(g.Intakt ? 0.15 : 0.45);
+        if (fallen ? Model(g, file, c + new Vector3(0, 0.22f, 0), face, 90, 0) : Model(g, file, c, face)) { g.Used.Add((x, z)); return; }
+        if (fallen) foreach (var (pc, sz, _) in PoiFurniture.FallenChair(c)) g.P.Props.Add((pc, sz, "Stuhl", Mat.Wood));
+        else foreach (var (pc, sz, m) in PoiFurniture.Chair(c, face)) g.P.Props.Add((pc, sz, "Stuhl", m));
+        g.Used.Add((x, z));
+    }
+
+    /// <summary>Esstisch 2×1 mit vier Stühlen 1×1 (je zwei an den Langseiten) im Blockraster: Tischzellen (x, z) und (x+1, z) bzw. (x, z+1),
+    /// Stühle in den Nachbarreihen. Gut erhalten halb gegessen verlassen (Teller/Becher), Ruine teils ohne Stühle.</summary>
+    public static bool TableGroup(Bau g, int x, int z, bool alongX)
+    {
+        var a = alongX ? (1, 0) : (0, 1); var q = alongX ? (0, 1) : (1, 0);
+        var cells = new List<(int x, int z)>();
+        for (int i = 0; i < 2; i++) for (int j = -1; j <= 1; j++) cells.Add((x + a.Item1 * i + q.Item1 * j, z + a.Item2 * i + q.Item2 * j));
+        if (cells.Any(c => !Free(g, c.x, c.z))) return false;
+        var tc = new Vector2(x + 0.5f + a.Item1 * 0.5f, z + 0.5f + a.Item2 * 0.5f);
+        var qv = new Vector2(q.Item1, q.Item2);
+        if (!Model(g, "esstisch", new Vector3(tc.X, g.Yg, tc.Y), qv))
+        {
+            var sz = alongX ? new Vector2(1.6f, 0.9f) : new Vector2(0.9f, 1.6f);
+            foreach (var (pc, s2, m) in PoiFurniture.Parts(new Furniture(new Rect2(tc - sz / 2, sz), 0.75f, "Tisch"), g.B.Interior, g.Yg, false)) g.P.Props.Add((pc, s2, "Tisch", m));
+        }
+        g.Used.Add((x, z)); g.Used.Add((x + a.Item1, z + a.Item2));
+        string file = Seeded(g.B, 0x57A1).Chance(0.5) ? "stuhl_holz_alt" : "stuhl_holz_weiss";
+        foreach (int j in new[] { -1, 1 })
+            for (int i = 0; i < 2; i++)
+            {
+                var c = (x + a.Item1 * i + q.Item1 * j, z + a.Item2 * i + q.Item2 * j);
+                if (g.Ruine && g.R.Chance(0.4)) { g.Used.Add(c); continue; }
+                ChairCell(g, c.Item1, c.Item2, -qv * j, file);
+            }
+        if (g.Intakt)
+            foreach (int j in new[] { -1, 1 })
+            {
+                var at = tc + qv * j * 0.22f;
+                if (g.R.Chance(0.7)) Prop(g, new Vector3(at.X, g.Yg + 0.76f, at.Y), new Vector3(0.22f, 0.02f, 0.22f), "Teller", Mat.Plaster);
+                if (g.R.Chance(0.5)) Prop(g, new Vector3(at.X + 0.3f * a.Item1, g.Yg + 0.8f, at.Y + 0.3f * a.Item2), new Vector3(0.07f, 0.1f, 0.07f), "Becher", Mat.Plaster);
+            }
+        return true;
+    }
+
     /// <summary>Tisch mit Stühlen (Gastraum): Tisch aus PoiFurniture, Stühle an beiden Seiten; zerstört ein Stuhl umgekippt, einer fehlt.</summary>
     public static void TableSet(Bau g, Vector2 c, bool alongX, int chairs)
     {
@@ -707,6 +778,17 @@ internal static class Gewerbe
             }
         }
         Sleepers(b, p, r);
+        WallCover(b, p);
+        Technik(w, b, p);
+        // Hängeleuchten nur unter noch vorhandener Decke, sonst liegen sie am Boden (nichts schwebt)
+        int topY = p.Yg + (int)MathF.Round(b.Height);
+        for (int i = p.Deko.Count - 1; i >= 0; i--)
+        {
+            var (pos, dir, set) = p.Deko[i];
+            if (set != "m:haengeleuchte" || p.Cells.ContainsKey(((int)MathF.Floor(pos.X), topY, (int)MathF.Floor(pos.Z)))) continue;
+            p.Deko.RemoveAt(i);
+            p.Litter.Add((new Vector3(pos.X + 0.3f, p.Yg + 0.12f, pos.Z - 0.2f), new Vector3(0.45f, 0.24f, 0.45f), "Lampe am Boden", Mat.Steel));
+        }
         // Putzdecke (S16/POI-Designer R2) unter jeder noch vorhandenen Deckenzelle von Verkaufs- und Gasträumen, nach dem Zustand (Löcher bleiben offen)
         if (b.Kind is BuildingKind.Shop or BuildingKind.RestStop)
         {
@@ -731,6 +813,60 @@ internal static class Gewerbe
             float gy = b.Footprint.HasPoint(new Vector2(c.X, c.Z)) ? p.Yg : MathF.Max(w.Height(c.X, c.Z), p.Yg - 0.12f);
             p.Props[i] = (new Vector3(c.X, gy + flat.Y / 2 + 0.01f, c.Z), flat, name, m);
         }
+    }
+
+    /// <summary>Haustechnik nach BAUANLEITUNG §7 und MusterhausAussen (nach dem Zustand, nur an noch stehenden glatten Wandzellen, nichts schwebt):
+    /// Klima-Außengeräte 1–4 (Gewerbe) an Seiten-/Rückwand, Zählerkasten neben der Front (Unterkante ≥ 1,5 m über Gelände, M-44),
+    /// Satellitenschüssel bei ~40 %. Rückseite 0,5 cm vor der Außenwandfläche. Auswahl und Lage aus dem Hausstrom (S-Vielfalt).</summary>
+    static void Technik(WorldGen w, Building b, PoiBlocks.Plan p)
+    {
+        var g = FromBuilding(b); g.P = p; g.W = w; g.X0 = p.X0; g.Z0 = p.Z0; g.X1 = p.X1; g.Z1 = p.Z1; g.Yg = p.Yg;
+        var lr = Seeded(b, 0x7EC4);
+        int F = b.DoorSide, top = p.Yg + (int)MathF.Round(b.Height);
+        bool Glatt(int x, int y, int z) => p.Cells.TryGetValue((x, y, z), out var c) && c.Part == PoiBlocks.Part.Wand && c.Shape == PoiBlocks.WallMid;
+        var belegt = new HashSet<(int, int)>();
+        bool Setze(string file, int side, int u, float y, float halbeTiefe, int rows)
+        {
+            var c = WallCell(g, side, u);
+            if (belegt.Contains(c)) return false;
+            int y0 = (int)MathF.Floor(y);
+            for (int k = 0; k < rows; k++) if (!Glatt(c.x, y0 + k, c.z)) return false;
+            var n = OutV(side);
+            var at = new Vector2(c.x + 0.5f, c.z + 0.5f) + n * (0.125f + halbeTiefe + 0.005f);
+            p.Deko.Add((new Vector3(at.X, y, at.Y), n, "m:" + file));
+            belegt.Add(c); belegt.Add(WallCell(g, side, u - 1)); belegt.Add(WallCell(g, side, u + 1));
+            return true;
+        }
+        if (!ResourceLoader.Exists("res://assets/moebel_muster/klima_wand.glb")) return;
+        // Klima: 1–4 an Seiten und Rückseite (nie Front), Gerät über dem Sockel (~0,3 m über Fußboden)
+        int klima = lr.Int(1, 5), gesetzt = 0;
+        var seiten = new[] { (F + 1) % 4, (F + 3) % 4, (F + 2) % 4 };
+        for (int t = 0; t < 30 && gesetzt < klima; t++)
+        {
+            int sd = seiten[lr.Int(0, 3)];
+            int u = lr.Int(Lo(g, sd) + 2, Hi(g, sd) - 1);
+            if (Setze(lr.Chance(0.5) ? "klima_wand_rost" : "klima_wand", sd, u, p.Yg + 0.3f, 0.187f, 2)) gesetzt++;
+        }
+        // Zählerkasten an einer Seitenwand nahe der Front
+        {
+            int sd = lr.Chance(0.5) ? (F + 1) % 4 : (F + 3) % 4;
+            // Front liegt auf der Seite F; entlang der Seitenwand ist die Front das Ende mit Lo oder Hi
+            bool frontHi = F is 2 or 1;
+            for (int k = 2; k < 6; k++)
+            {
+                int u = frontHi ? Hi(g, sd) - k : Lo(g, sd) + k;
+                var c = WallCell(g, sd, u); var n = OutV(sd);
+                float gr = MathF.Max(MinH(w, c.x + (int)n.X, c.z + (int)n.Y), w.Height(c.x + 0.5f + n.X * 0.6f, c.z + 0.5f + n.Y * 0.6f));
+                if (Setze("zaehlerkasten", sd, u, MathF.Max(gr + 1.5f, p.Yg + 0.05f), 0.115f, 2)) break;
+            }
+        }
+        // Satellitenschüssel oben an Seite/Rückseite (Oberkante unter der letzten Wandzeile)
+        if (lr.Chance(0.4))
+            for (int t = 0; t < 10; t++)
+            {
+                int sd = seiten[lr.Int(0, 3)];
+                if (Setze("sat_schuessel", sd, lr.Int(Lo(g, sd) + 2, Hi(g, sd) - 1), top - 1.0f, 0.413f, 1)) break;
+            }
     }
 
     /// <summary>Schläferplätze (Roadmap R28): je etwa 40 m² ein Platz auf freiem Boden innen (Ruine weniger); der erste ist das Personal
@@ -834,6 +970,9 @@ internal static class Gewerbe
                         continue;
                     }
                     if (g.P.Cells.ContainsKey(((int)MathF.Floor(at.X), g.Top - 1, (int)MathF.Floor(at.Y)))) continue;
+                    // Musterhaus-Hängeleuchte (Modell mit Licht) in kleinen Räumen; Hallen, Werkstatt und Supermarkt behalten Langfeldleuchten
+                    if (kind is not (RoomKind.Halle or RoomKind.Werkstatt) && b.Kind != BuildingKind.Supermarket
+                        && Model(g, "haengeleuchte", new Vector3(at.X, ceil, at.Y), new Vector2(0, 1))) continue;
                     float hang = kind is RoomKind.Halle or RoomKind.Werkstatt ? 1.2f : 0.6f;
                     g.P.Props.Add((new Vector3(at.X, ceil - hang / 2, at.Y), new Vector3(0.03f, hang, 0.03f), "Lampe", Mat.Steel));
                     g.P.Props.Add((new Vector3(at.X, ceil - hang - 0.1f, at.Y), kind is RoomKind.Halle or RoomKind.Werkstatt ? new Vector3(1.2f, 0.12f, 0.25f) : new Vector3(0.45f, 0.22f, 0.45f), "Lampe", Mat.Steel));
@@ -861,22 +1000,77 @@ internal static class Gewerbe
         // Eingangsmatte innen hinter jeder Tür
         foreach (var o in b.Openings.Where(o => o.Door))
             g.P.Litter.Add((new Vector3(o.Inside.X, g.Yg + 0.008f, o.Inside.Y), MathF.Abs(o.Out.Y) > 0.5f ? new Vector3(1.0f, 0.015f, 0.6f) : new Vector3(0.6f, 0.015f, 1.0f), "Fußmatte", Mat.Carpet));
-        // zweiter Wandbelag: Holzvertäfelung 1,0 m hoch an Putz-/Betonwänden innen (nicht in Halle/Lager/Werkstatt)
-        if (g.Wall is BMat.Ziegel || b.Kind is BuildingKind.Supermarket or BuildingKind.Workshop) return;
-        for (int side = 0; side < 4; side++)
+        // Wandbelag je Raum: WallCover in Finish (nach dem Zustand, Musterhaus-Muster)
+    }
+
+    /// <summary>Wandbelag je Raum nach Musterhaus (Verkleidung, 10.12.): jede Raumseite bekommt eine 8-mm-Fläche im Stoff des Raums
+    /// (farbe:…:bmat_&lt;Stoff&gt;_&lt;Raum&gt;), nur vor noch vorhandenen Wandzellen nach dem Zustand (Löcher, Fenster, Türen bleiben frei).
+    /// Stoff nach Raumart und Haus: Verkaufsraum Putz gestrichen (Dorfladen/Bäckerei unten Vertäfelung), Gastraum unten Vertäfelung + Tapete,
+    /// Küche/WC Putz hell, Lager/Werkstatt/Halle roh (Block sichtbar). Farbe je Haus aus dem Hausstrom (S-Vielfalt).</summary>
+    static void WallCover(Building b, PoiBlocks.Plan p)
+    {
+        const float T = 0.008f;
+        int H = (int)MathF.Round(b.Height);
+        var lr = Seeded(b, 0xC0FE);
+        (float, float, float)[] putz = { (1.62f, 1.50f, 1.22f), (1.45f, 1.55f, 1.40f), (1.40f, 1.50f, 1.62f), (1.60f, 1.45f, 1.35f), (1.55f, 1.55f, 1.55f) };
+        var farbe = putz[lr.Int(0, putz.Length)];
+        bool dorf = b.Kind == BuildingKind.Shop && p.Cells.TryGetValue((p.X0 + 1, p.Yg - 1, p.Z0 + 1), out var fc) && fc.Mat == BMat.Holz;
+        var cuts = b.Cuts.Select(c => (int)MathF.Floor(c)).OrderBy(c => c).ToArray();
+        bool cx = b.CutX;
+        int lo = cx ? p.X0 : p.Z0, hi = cx ? p.X1 : p.Z1, olo = cx ? p.Z0 : p.X0, ohi = cx ? p.Z1 : p.X1;
+        for (int k = 0; k <= cuts.Length; k++)
         {
-            var o = OutV(side);
-            int u0 = Lo(g, side) + 1, u1 = Hi(g, side) - 1;
-            for (int u = u0; u <= u1; u++)
+            var kind = k < b.RoomKinds.Length ? b.RoomKinds[k] : RoomKind.Laden;
+            if (kind is RoomKind.Lager && b.Kind != BuildingKind.RestStop || kind is RoomKind.Werkstatt or RoomKind.Halle) continue;
+            if (b.Kind == BuildingKind.Supermarket && kind != RoomKind.Laden) continue;
+            int wa = k == 0 ? lo : cuts[k - 1], we = k == cuts.Length ? hi : cuts[k];   // Wandzellen an den Enden (entlang der Schnittachse)
+            float a0 = wa + 0.625f, a1 = we + 0.375f, o0 = olo + 0.625f, o1 = ohi + 0.375f;
+            int rid = 1 + k + (int)(Seeded(b, 0x7A9E).Next() * 5) * 3;
+            // Seiten: (entlang x?, Wandzelle-Linie, Flächenlage, Richtung nach innen, von, bis) in Weltkoordinaten
+            var seiten = new List<(bool alongX, int wand, float fest, float innen, float u0, float u1)>();
+            if (cx)
             {
-                var c = WallCell(g, side, u);
-                var inner = new Vector2(c.x + 0.5f, c.z + 0.5f) - o;
-                if (b.RoomCount > 0 && RoomAt(g, (int)MathF.Floor(inner.X), (int)MathF.Floor(inner.Y)) is int ri && ri < b.RoomKinds.Length && b.RoomKinds[ri] is RoomKind.Lager or RoomKind.Kueche) continue;
-                if (Get(g, side, u) is Op.Tuer or Op.Tor) continue;
-                var at = new Vector2(c.x + 0.5f, c.z + 0.5f) - o * 0.14f;
-                var sz = AlongX(side) ? new Vector3(1.0f, 0.95f, 0.02f) : new Vector3(0.02f, 0.95f, 1.0f);
-                g.P.Litter.Add((new Vector3(at.X, g.Yg + 0.5f, at.Y), sz, "Vertäfelung", Mat.Wood));
+                seiten.Add((false, wa, a0, 1f, o0, o1)); seiten.Add((false, we, a1, -1f, o0, o1));
+                seiten.Add((true, olo, o0, 1f, a0, a1)); seiten.Add((true, ohi, o1, -1f, a0, a1));
             }
+            else
+            {
+                seiten.Add((true, wa, a0, 1f, o0, o1)); seiten.Add((true, we, a1, -1f, o0, o1));
+                seiten.Add((false, olo, o0, 1f, a0, a1)); seiten.Add((false, ohi, o1, -1f, a0, a1));
+            }
+            foreach (var (alongX, wand, fest, innen, u0, u1) in seiten)
+                for (int dy = 0; dy < H; dy++)
+                {
+                    int y = p.Yg + dy;
+                    string stoff; (float, float, float) c;
+                    switch (kind)
+                    {
+                        case RoomKind.Gastraum: (stoff, c) = dy == 0 ? ("Vertaefelung", (1f, 1f, 1f)) : ("Tapete", (1f, 1f, 1f)); break;
+                        case RoomKind.Kueche: (stoff, c) = ("Putz", (1.62f, 1.55f, 1.40f)); break;
+                        case RoomKind.Lager: (stoff, c) = ("Putz", (1.45f, 1.55f, 1.62f)); break;   // Raststätte: WC
+                        case RoomKind.Wohnen or RoomKind.Schlafen: (stoff, c) = ("Tapete", (1f, 1f, 1f)); break;
+                        default: (stoff, c) = dorf && dy == 0 ? ("Vertaefelung", (1f, 1f, 1f)) : ("Putz", farbe); break;
+                    }
+                    float start = 0; bool offen = false;
+                    void Emit(float end)
+                    {
+                        if (!offen || end - start < 0.01f) return;
+                        float mid = (start + end) / 2, len = end - start, n = fest + innen * (T / 2 + 0.001f);
+                        var pos = new Vector3(alongX ? mid : n, y + 0.5f, alongX ? n : mid);
+                        var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
+                        p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{stoff}_{rid}")));
+                    }
+                    for (float a = u0; a < u1 - 0.001f;)
+                    {
+                        float e = MathF.Min(MathF.Floor(a * 2 + 0.001f) / 2 + 0.5f, u1);
+                        int cell = (int)MathF.Floor(a + 0.001f);
+                        var key = alongX ? (cell, y, wand) : (wand, y, cell);
+                        bool zu = p.Cells.TryGetValue(key, out var wc) && wc.Part is not (PoiBlocks.Part.Fenster or PoiBlocks.Part.Decke or PoiBlocks.Part.Fundament);
+                        if (zu != offen) { Emit(a); offen = zu; start = a; }
+                        a = e;
+                    }
+                    Emit(u1);
+                }
         }
     }
 
@@ -913,6 +1107,14 @@ internal static class Gewerbe
     /// <summary>S5: Fallrohr (Stahl) an jeder Außenwand, die länger als 5 Zellen ohne Öffnung läuft.</summary>
     static void Downpipes(Bau g)
     {
+        // Satteldach: Dachrinne und Fallrohr aus Katalogformen wie am Musterhaus (Rinne dpur/dpure/dpura, Rohr fr_s2/wfr_*; S-Anschluss),
+        // Flachdach mit Attika: Innenentwässerung, keine Fallrohr-Kästen mehr (offene Enden)
+        if (g.P.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver))
+        {
+            MusterhausAussen.Rinnen(g.P, g.Top - 1);
+            return;
+        }
+        if (true) return;
         for (int side = 0; side < 4; side++)
         {
             int run = 0;

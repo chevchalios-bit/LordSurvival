@@ -456,14 +456,14 @@ internal static class MusterhausAussen
     /// (Deckel außen, S-Anschluss), daneben Rinnenablauf dpura_2, dazwischen dpur_2. Unter jedem Ablauf das Fallrohr an der dünnen Außenwand:
     /// Knie fr_s2 vor der Wand, wfr_s/wfr_g/wfr_a in der Wandzelle (Wand behält ihren Baustoff, Rohr ist Beiteil aus Blech).
     /// Ein Fallrohr entfällt, wenn eine Wandzelle darunter keine glatte Wand ist (Fenster, Tür). Gibt die Ausläufe zurück (Fußpunkt Welt, Außennormale).</summary>
-    internal static List<(Vector3 at, Vector2 normal)> Rinnen(Plan p)
+    internal static List<(Vector3 at, Vector2 normal)> Rinnen(Plan p, int traufe = int.MinValue)
     {
         var res = new List<(Vector3, Vector2)>();
         var dpu = EaveOver;
         int K(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
         BShape dpur = (BShape)K("dpur_2"), dpure = (BShape)K("dpure_2"), dpura = (BShape)K("dpura_2");
         BShape frs2 = (BShape)K("fr_s2"), wfrs = (BShape)K("wfr_s"), wfrg = (BShape)K("wfr_g"), wfra = (BShape)K("wfr_a");
-        int ye = p.Yg + Musterhaus.Geschoss + StoreyCells - 1;   // Traufe (S13: EG 4 Blöcke)
+        int ye = traufe != int.MinValue ? traufe : p.Yg + Musterhaus.Geschoss + StoreyCells - 1;   // Traufe (S13: EG 4 Blöcke; Gewerbe gibt die eigene Traufzeile)
         foreach (var side in p.Cells.Where(kv => kv.Key.y == ye && kv.Value.Shape == dpu).GroupBy(kv => kv.Value.Rot))
         {
             int rot = side.Key;
