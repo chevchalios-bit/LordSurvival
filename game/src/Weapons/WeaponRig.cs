@@ -487,7 +487,33 @@ public partial class WeaponRig : Node3D
     private readonly Dictionary<string, (StringName name, float len)> _clips7 = new();
     /// <summary>Läuft die aktuelle Waffe über den 7DtD-1:1-Weg?</summary>
     public bool Ego7Aktiv => Def.Ego7 != null && _arms7 != null && _anker7 != null && _ap7 != null;
-    internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
+    internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal Node3D Waffe7Knochen => _rw7 ?? _anker7;
+    private Node3D _rw7;
+    private readonly Dictionary<string, Transform3D> _bezug7 = new();
+    /// <summary>Lord 10.12. 17:35 („Linke Hand, nicht am Griff“): In 7DtD hängt das Item am animierten Waffenknochen RightWeapon7,
+    /// nicht starr an der Faust – im Axtschlag gleitet der Stiel durch die sich öffnende rechte Hand zur linken Faust.
+    /// Unsere Platzhalter haben ihren Ursprung nicht am 7DtD-Griffpunkt; der feste Bezug wird so gewählt, dass die Waffe im
+    /// ersten Bild des Ruheclips genau dort liegt, wo sie am Faustrahmen Waffe7R (+Versatz längs Y) lag. Danach folgt sie 1:1 RightWeapon7.</summary>
+    private Transform3D Bezug7(WeaponDef d)
+    {
+        var off = new Transform3D(Basis.Identity, new Vector3(0f, d.Ego7.Versatz, 0f));
+        if (_rw7 == null || _anker7 == null || _ap7 == null || d.Ego7.Ruhe == null || !_ap7.HasAnimation(d.Ego7.Ruhe)) return off;
+        if (_bezug7.TryGetValue(d.Id, out var b)) return b;
+        // Zweihänder (7DtD Axe/SledgeHammer): die linke Faust liegt im ganzen Clip auf der Y-Achse von RightWeapon7
+        // (Axt Y −0,48, Hammer Y −0,25, seitlich ≤6 cm). Der Stiel muss also genau auf dieser Achse liegen wie beim 7DtD-Item
+        // (Ursprung = Griff, Y = Stiel); nur die Klingenseite ist bei unseren Platzhaltern gespiegelt (180° um Y), Versatz längs Y.
+        if (d.Haende >= 2) return _bezug7[d.Id] = new Transform3D(new Basis(Vector3.Up, MathF.PI), new Vector3(0f, d.Ego7.Versatz, 0f));
+        var rw = _rw7.Transform;
+        var a = _ap7.GetAnimation(d.Ego7.Ruhe);
+        for (int i = 0; i < a.GetTrackCount(); i++)
+        {
+            var pfad = a.TrackGetPath(i).ToString();
+            if (!pfad.EndsWith("/RightWeapon7")) continue;
+            if (a.TrackGetType(i) == Animation.TrackType.Position3D) rw.Origin = a.PositionTrackInterpolate(i, 0.0);
+            else if (a.TrackGetType(i) == Animation.TrackType.Rotation3D) rw.Basis = new Basis(a.RotationTrackInterpolate(i, 0.0)).Scaled(rw.Basis.Scale);
+        }
+        return _bezug7[d.Id] = rw.AffineInverse() * _anker7.Transform * off;
+    } internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
     internal float Clip7Zeit => _ap7 != null && _clip7 != null ? (float)_ap7.CurrentAnimationPosition : -1f;
 
     private void Ego7Laden()
@@ -500,6 +526,7 @@ public partial class WeaponRig : Node3D
         AddChild(_arms7);
         _ap7 = FindChildOf<AnimationPlayer>(_arms7);
         _anker7 = FindNode(_arms7, "Waffe7R");
+        _rw7 = FindNode(_arms7, "RightWeapon7");
         if (_ap7 != null)
         {
             // Spielweg setzt Clip und Zeit selbst (Ziehen/Schlag folgen _equip/_swingT), Überblendung über Advance
@@ -598,18 +625,18 @@ public partial class WeaponRig : Node3D
         foreach (var c in n.GetChildren()) SetVmFov(c, fov);
     }
 
-    /// <summary>Nach dem Waffenwechsel: Waffe an den 7DtD-Anker hängen (Stielrahmen Waffe7R, Versatz längs Y) oder zurück an das Rig.</summary>
+    /// <summary>Nach dem Waffenwechsel: Waffe an den 7DtD-Waffenknochen RightWeapon7 hängen (Bezug aus Faustrahmen Waffe7R im Ruhebild, siehe Bezug7) oder zurück an das Rig.</summary>
     private void Ego7Einrichten()
     {
         if (Def.Ego7 != null) Ego7Laden();
         bool an = Ego7Aktiv;
         if (_arms7 != null) _arms7.Visible = an;
         if (_arms != null) _arms.Visible = !an;
-        var soll = an ? (Node)_anker7 : this;
+        var soll = an ? (Node)(_rw7 ?? _anker7) : this;
         if (_weapon.GetParent() != soll) { _weapon.GetParent()?.RemoveChild(_weapon); soll.AddChild(_weapon); }
         if (an)
         {
-            _weapon.Transform = new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
+            _weapon.Transform = _rw7 != null ? Bezug7(Def) : new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
             if (_model != null) { _model.Transform = Transform3D.Identity; SetVmFov(_model, Ego7Fov); }
             _clip7 = null;
         }

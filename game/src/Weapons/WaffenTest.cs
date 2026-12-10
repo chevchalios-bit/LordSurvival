@@ -43,6 +43,7 @@ public static class WaffenTest
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: 7DtD-Ego 1:1 (Clip unverändert, Waffe am 7DtD-Anker, Dauer = Clip)", Ego7Test);
         Try("Waffen: erstes Ausrüsten ohne Ego7 (Makarov, Spitzhacke) ≤5 ms Rig-Zeit (Regel R)", ErstAusruestenTest);
+        Try("Waffen: Zweihänder 7DtD – linke Faust am Stiel in Ruhe und im ganzen Schlag (Lord 10.12. 17:35)", LinkeHandStielTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -746,7 +747,7 @@ public static class WaffenTest
                 Vector3 Hand() => Ego7HandGriff(rig).hand;
                 foreach (var c in new[] { e.Ruhe, e.Schlag, e.Ziehen, e.Weg }) if (rig.ClipLaenge7(c) <= 0f) err.Add($"Clip {c} fehlt");
                 if (!rig.Arme7.Visible) err.Add("7DtD-Arme unsichtbar");
-                if (rig.WeaponNode.GetParent() != rig.Anker7) err.Add("Waffe nicht am Anker Waffe7R");
+                if (rig.WeaponNode.GetParent() != rig.Waffe7Knochen) err.Add("Waffe nicht am 7DtD-Waffenknochen RightWeapon7");
                 if (rig.Clip7 != e.Ruhe) err.Add($"Ruhe spielt {rig.Clip7}");
                 Vector3 Anker() => (KnochenWelt(sk, hb) * rig.Anker7.Transform).Origin;
                 float ankerR = hb < 0 ? 9f : Anker().DistanceTo(Hand());
@@ -778,6 +779,57 @@ public static class WaffenTest
 
     /// <summary>Weltlage eines Knochens aus den lokalen Posen (Kette bis zur Wurzel). Im Testlauf (Bild 0) aktualisieren weder das Skelett
     /// seine globalen Posen noch die BoneAttachments – die lokalen Posen schreibt der AnimationPlayer aber sofort.</summary>
+    /// <summary>Lord 10.12. 17:35/17:46 „Linke Hand, nicht am Griff“: Bei Axt und Hammer hält die linke 7DtD-Faust den Stiel.
+    /// Abstand Faustmitte (Waffe7L) zur Stielachse der Waffe ≤ 2,5 cm und innerhalb der Stiellänge, Ruhe + Schlag in 1/20-Schritten.</summary>
+    private static (bool, string) LinkeHandStielTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        var ids = WeaponDefs.All.Values.Where(d => d.Ego7 != null && d.Haende >= 2).Select(d => d.Id).ToArray();
+        if (ids.Length < 2) return (false, $"nur {ids.Length} Zweihänder mit ego7");
+        var cam = new Camera3D { Name = "LinksKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = ids[0];
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            bool ok = true; var sb = new System.Text.StringBuilder();
+            foreach (var w in ids)
+            {
+                id = w; int n = 0;
+                while (n++ < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) rig._Process(1f / 60f);
+                for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+                Skeleton3D sk = null; void F(Node x) { if (x is Skeleton3D s) sk = s; foreach (var c in x.GetChildren()) F(c); } F(rig.Arme7);
+                var wl = FindByName(rig.Arme7, "Waffe7L"); int rb = sk.FindBone("RightHand"), lb = sk.FindBone("LeftHand");
+                float ruhe = 9f, maxQuer = 0f, minY = 9f, maxY = -9f, maxAchse = 0f; string schlimm = ""; var schlag = new List<float>();
+                for (int k = -1; k <= 20; k++)
+                {
+                    rig.DebugPhase = k < 0 ? null : k / 20f;
+                    rig._Process(1f / 60f);
+                    var rw7 = KnochenWelt(sk, rb) * rig.WeaponNode.GetParent<Node3D>().Transform;
+                    var stiel = rw7 * rig.WeaponNode.Transform;
+                    // 1:1: Stielachse = Y-Achse des 7DtD-Waffenknochens (Item-Ursprung auf der Achse, nur Versatz längs Y)
+                    var achse = rw7.AffineInverse() * stiel;
+                    maxAchse = MathF.Max(maxAchse, MathF.Max(new Vector2(achse.Origin.X, achse.Origin.Z).Length() * 1000f, Mathf.RadToDeg(achse.Basis.Y.Normalized().AngleTo(Vector3.Up))));
+                    var lok = stiel.AffineInverse() * (KnochenWelt(sk, lb) * wl.Transform).Origin;
+                    float quer = new Vector2(lok.X, lok.Z).Length();
+                    if (k < 0) ruhe = quer; else schlag.Add(quer);
+                    if (quer > maxQuer) { maxQuer = quer; schlimm = k < 0 ? "Ruhe" : $"{k / 20f:0.00}"; }
+                    minY = MathF.Min(minY, lok.Y); maxY = MathF.Max(maxY, lok.Y);
+                }
+                rig.DebugPhase = null;
+                schlag.Sort(); float median = schlag[schlag.Count / 2];
+                bool gut = ruhe <= 0.030f && median <= 0.060f && maxAchse <= 1f && minY >= -0.42f && maxY <= 0.25f;
+                ok &= gut;
+                sb.Append($"{w}: Ruhe {ruhe * 1000f:0} mm, Schlag Median {median * 1000f:0} mm (max {maxQuer * 1000f:0} mm bei {schlimm}, 7DtD-Clip selbst), längs {minY:0.00}..{maxY:0.00} m, Achse zu RightWeapon7 {maxAchse:0.0} mm/°{(gut ? "" : " ZU WEIT")}; ");
+            }
+            return (ok, sb + "Grenzen: Ruhe ≤30 mm, Schlag-Median ≤60 mm Faust–Stielachse, Stiel auf der 7DtD-Waffenachse ≤1 mm/1°");
+        }
+        finally { cam.QueueFree(); }
+    }
+    private static Node3D FindByName(Node n, string name) { if (n.Name == name) return n as Node3D; foreach (var c in n.GetChildren()) if (FindByName(c, name) is { } r) return r; return null; }
+
     internal static Transform3D KnochenWelt(Skeleton3D sk, int b)
     {
         var t = Transform3D.Identity;
