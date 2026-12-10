@@ -20,7 +20,7 @@ func _ready():
 	var ap: AnimationPlayer = arme.find_child("AnimationPlayer", true, false)
 	var sk: Skeleton3D = arme.find_child("*", true, false) as Skeleton3D
 	for n in arme.find_children("*", "Skeleton3D", true, false): sk = n
-	var mods := {"FP_Club": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "FP_Axe": ["res://assets/waffen/platzhalter/axt.glb", 0.0], "FP_SledgeHammer": ["res://assets/waffen/platzhalter/axt.glb", -0.14]}
+	var mods := {"FP_Club": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "FP_Bat": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "FP_Axe": ["res://_probe7/axt_rund.glb", -0.14], "FP_SledgeHammer": ["res://assets/waffen/platzhalter/vorschlaghammer.glb", -0.12], "FP_Machete": ["res://assets/waffen/platzhalter/machete.glb", 0.0], "FP_PipeBaton": ["res://assets/waffen/platzhalter/rohr.glb", 0.0], "FP_Wrench": ["res://assets/waffen/platzhalter/rohr.glb", 0.0], "FP_Unarmed": ["res://_probe7/leer.tscn", 0.0]}
 	var out := OS.get_environment("P7_OUT")
 	await get_tree().process_frame
 	for spec in OS.get_environment("P7_CLIPS").split(";"):
