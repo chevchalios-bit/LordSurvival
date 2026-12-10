@@ -147,3 +147,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 10:10Z claude/gitignore-ausgaben 1ad1eea7 (nur .gitignore +16, Erzeugtes auf Lords PC; versionierte ignorierte nur testbericht_M1/karte_LORD-16 wie gewollt) → ENDFREIGABE Ober-QS 1ad1eea7, ohne Suite.
 - 10.12. 10:11Z main da0c52ba (1ad1eea7) MT_OK.
 - 10.12. 10:12Z Musterhaus 79761e6a Bild-QS FREI (Gartentür frei; P2 mehr Efeu abseits Öffnungen). Offen: Code-QS 79761e6a, Bau/Welt S18-Seitenbild.
+- 10.12. 10:19Z Musterhaus 79761e6a Bau/Welt R77b S18 FREI (Δh 1,53, eben, keine Stufe; P2 Hell-Dunkel-Grenze Gegenblick beim Welteinbau). Fehlt nur Code-QS.
