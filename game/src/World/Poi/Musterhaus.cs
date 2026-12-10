@@ -88,6 +88,16 @@ internal static class Musterhaus
             var zone = new Aabb(new Vector3(fx + 0.02f, y0, fz + 0.02f), new Vector3(0.96f, y1 - y0 + 1f, 0.96f));
             foreach (var pr in p.Props.Where(pr => garten.Any(g => pr.name.StartsWith(g))))
                 if (new Aabb(pr.c - pr.s / 2, pr.s).Intersects(zone)) bad.Add($"{art} x{x}/z{z}: {pr.name} davor");
+            // Efeu-Matten (Bild-QS 10.12.): auf derselben Wand nicht über Öffnung + Ladenzone (1 Zelle je Seite), Höhe Fuß … Fuß + EfeuHoehe
+            foreach (var (pos, dir, set) in p.Deko.Where(d => d.Item3 == "efeu_wand" || d.Item3.StartsWith("efeu_wand:")))
+            {
+                if (dir.Dot(o) < 0.9f) continue;
+                float eb = set.Length > 10 ? float.Parse(set[10..], System.Globalization.CultureInfo.InvariantCulture) : PoiBlocks.EfeuBreite;
+                float ec = tx != 0 ? pos.X : pos.Z, o0 = tx != 0 ? p.X0 + x - 1 : p.Z0 + z - 1;
+                float wand = tx != 0 ? p.Z0 + z + (oz > 0 ? 1 : 0) : p.X0 + x + (ox > 0 ? 1 : 0), ep = tx != 0 ? pos.Z : pos.X;
+                if (MathF.Abs(ep - wand) > 0.8f) continue;   // andere Wandebene (z. B. Schornsteinrückseite)
+                if (ec + eb / 2 > o0 && ec - eb / 2 < o0 + 3 && pos.Y < y1 + 1 && pos.Y + PoiBlocks.EfeuHoehe > y0) bad.Add($"{art} x{x}/z{z}: Efeu über Öffnung/Laden");
+            }
         }
         return bad;
     }

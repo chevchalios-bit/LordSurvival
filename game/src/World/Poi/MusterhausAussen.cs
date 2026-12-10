@@ -376,9 +376,11 @@ internal static class MusterhausAussen
             Bew("busch", x, z, a, h);
         foreach (var (x, a) in new[] { (1.3f, 2.6f), (5.4f, 2.2f) })
             p.Deko.Add((new Vector3(X0 + x, p.Yg, Z0 + D + 1.1f), new Vector2(0, 1), FormattableString.Invariant($"erde:{a:0.00}:0.90")));   // Schmutz/Laub auf den Verandadielen
-        p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
-        p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
-        if (rv.Chance(0.5)) p.Deko.Add((new Vector3(X0 + W + 0.6f, u.Ground(X0 + W + 0.9f, Z0 + 3.5f), Z0 + 3.5f), new Vector2(1, 0), "efeu_wand"));
+        // Efeu nie über Fenster/Türen/Läden (§12, Bild-QS 10.12. Gartentür zugewachsen): Seitenwände zwischen den Fenstern (z 4–6, Fenster z 2/7/8),
+        // hinten am Schornstein x 3 (Rückwand hat neben Fenster x 1 / Gartentür x 7 keinen 2,6-m-Streifen frei); OeffnungenFrei prüft es
+        p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 5.0f), Z0 + 5.0f), new Vector2(-1, 0), "efeu_wand:1.8"));
+        p.Deko.Add((new Vector3(X0 + 3.5f, u.Ground(X0 + 3.5f, Z0 - 1.3f), Z0 - 1.0f), new Vector2(0, -1), "efeu_wand:0.9"));
+        if (rv.Chance(0.5)) p.Deko.Add((new Vector3(X0 + W + 0.6f, u.Ground(X0 + W + 0.9f, Z0 + 5.0f), Z0 + 5.0f), new Vector2(1, 0), "efeu_wand:1.8"));
 
         // ---- Vernagelte Erdgeschossfenster von außen (S: bewohnt-verlassen, ref_02; vom Inneneinrichter übernommen, 9.12.): 1–2 der Seiten-/Rückfenster
         {
