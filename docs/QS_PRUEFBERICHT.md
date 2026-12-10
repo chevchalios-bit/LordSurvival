@@ -175,3 +175,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 13:50Z Lord 13:47 „Alles andere stoppen was damit nichts zutun hat“: Ober-QS prüft nur noch Abgaben des Waffen-Threads zur Handhaltung am Stahlrohr; alles andere ruht (Sicherheitsnetz gestoppt).
 - 10.12. 14:00Z main 5b4bed20 (#91 f4b62024) MT_OK, ofen_alt_1.glb in LP-20-Fassung, Suite 255/255.
 - 10.12. 14:06Z Waffen 93e05851/1b5aa346 (Hand am Stiel −50°, LS_MESS_WAFFEN): Bild-QS GESPERRT (P1 Stiel vor Handrücken im Ego, Schnittlinie; P1 Seitenbild Faust ≠ Ego → Verdacht unterschiedliche Projektion Arm/Waffe). Code-QS läuft.
+- 14:10Z Waffen #91 1b5aa346: Code-QS FREI (43/43, Messstrecke ohne Einfluss). Bild-QS GESPERRT bleibt: P1 Stiel vor Handrücken/Durchdringung im Ego, P1 Faust nur seitlich, Handgelenk Ruhe ~26° (>25°), Machete-Schneide UNGEPRÜFT. Keine Endfreigabe. Discord 472–477 an Leistungsprüfer (Release-Beleg, ungeprüft), nächste 478.
