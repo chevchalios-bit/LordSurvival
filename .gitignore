@@ -28,11 +28,7 @@ _geheim/
 # Godot entpackt eingebettete Deko-Texturen beim Import
 game/assets/deko/*.webp
 game/assets/deko/*.webp.import
-# Musterhaus-Möbel: Godot entpackt eingebettete Texturen beim Import
-game/assets/moebel_muster/*.png
-game/assets/moebel_muster/*.jpg
-game/assets/moebel_muster/*.png.import
-game/assets/moebel_muster/*.jpg.import
+# Musterhaus-Möbel: Texturen liegen seit LP-20 als eingecheckte jpg/png neben der glb (nicht mehr eingebettet)
 
 # Ausgaben/Ablage auf Lords PC (10.12., 2.412 ungetrackte Dateien geprüft: nur Erzeugtes, kein eigener Code)
 # Godot-uid-Dateien werden nicht eingecheckt (Projektregel); bereits versionierte bleiben versioniert
