@@ -107,3 +107,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 06:15 Berlin: ENDFREIGABE PR #85 d4a4aff7 (PNG-Fix Armtextur, Code-QS/Bild-QS FREI). P2 Whitelist zu streng, Test Rückfall. Kein Discord (reiner Technikfix, Bild unverändert).
 - 10.12. 06:16 Berlin: main dcf3896e (#85) per merge-tree geprüft = eda56db6 + d4a4aff7.
 - 10.12. 06:17 Berlin: ENDFREIGABE PR #86 c7a2ef9e (nur WaffenTest.cs: Whitelist Standardchunks + Rückfall-Test; selbst geprüft, merge-tree sauber).
+- 10.12. 06:17 Berlin: main 669b84d3 (#86) per merge-tree geprüft = dcf3896e + c7a2ef9e.
