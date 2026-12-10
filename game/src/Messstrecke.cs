@@ -184,6 +184,7 @@ public partial class Main
                         }
                     }
                     sw.Restart(); letzt = 0;   // vor Equip: Equip-Zeit liegt im ersten Bild
+                    _player.Rig.ErzwingeFaust = false;   // LS_MESS_START_FAUST: erst hier die erste Waffe (erster Ego7-Wechsel liegt in der CSV)
                     _player.Equip(id);
                     GD.Print(System.FormattableString.Invariant($"WAFFEN Equip-Aufruf {id}: {sw.Elapsed.TotalMilliseconds:0.0} ms"));
                     await Messen(1.5, "wechsel");

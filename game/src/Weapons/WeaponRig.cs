@@ -42,6 +42,9 @@ public partial class WeaponRig : Node3D
     public Vector3? DebugRot;
 
     public WeaponDef Def { get; private set; } = new();
+    /// <summary>Messlauf (LS_MESS_START_FAUST=1): mit leeren Händen starten, bis die Messstrecke den ersten Wechsel macht (Beleg Regel R
+    /// für Spieler, die nicht mit einer Ego7-Waffe starten).</summary>
+    public bool ErzwingeFaust = OS.GetEnvironment("LS_MESS_START_FAUST") == "1";
     public bool Swinging => _swingT >= 0;
     /// <summary>Fortschritt des laufenden Schwungs 0–1, sonst -1.</summary>
     public float? DebugPhase;
@@ -356,7 +359,7 @@ public partial class WeaponRig : Node3D
         _time += dt;
         Ego7WarmEnde();
         bool busy = Motion?.HandsBusy ?? false;
-        _wantId = busy ? "\u0001" : (ItemProvider?.Invoke() is { } it && WeaponDefs.Has(it) ? it : "faust");
+        _wantId = busy ? "\u0001" : ErzwingeFaust ? "faust" : (ItemProvider?.Invoke() is { } it && WeaponDefs.Has(it) ? it : "faust");
 
         // Ziehen und Wegstecken
         if (_wantId != _curId)
@@ -525,8 +528,13 @@ public partial class WeaponRig : Node3D
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
             warm.AddChild(m); Prepare(m); SetVmFov(m, Ego7Fov);
         }
-        // Arme7 nicht umhängen (Leistungsprüfer 10.12.: Umhängen ließ im 3. Bild das Rohr ohne Arme stehen); die Arme sind für alle
-        // Waffen dasselbe Netz und werden mit der ersten Waffe beim Start ohnehin gezeichnet
+        // Arme7 als eigene Kopie mitzeichnen (gleiches Netz, gleiche Haut, gleicher Skin-Shader), unabhängig von der Startwaffe
+        // (Ober-QS 10.12.: Start mit Faust/Makarov zeichnet Arme7 sonst erst beim ersten Ego7-Wechsel). Das echte Arme7 bleibt am Rig.
+        if (ResourceLoader.Exists(Ego7Path) && GD.Load<PackedScene>(Ego7Path)?.Instantiate<Node3D>() is { } a7)
+        {
+            warm.AddChild(a7); Prepare(a7); SetVmFov(a7, Ego7Fov);
+            if (FindChildOf<AnimationPlayer>(a7) is { } ap) { ap.Play(_clips7.Keys.FirstOrDefault(k => k.EndsWith("_Hold")) ?? ""); ap.Seek(0.0, true); }
+        }
         _warmFrames = 3;
     }
     private readonly List<Node3D> _warmNodes = new();
