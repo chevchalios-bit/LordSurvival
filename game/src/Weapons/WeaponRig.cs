@@ -493,6 +493,9 @@ public partial class WeaponRig : Node3D
     internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal Node3D Waffe7Knochen => _rw7 ?? _anker7;
     private Node3D _rw7, _w7Ref;
     private readonly Dictionary<string, Transform3D> _bezug7 = new();
+    private readonly Dictionary<string, Transform3D> _rwRuhe7 = new();   // RightWeapon7 im ersten Bild des Ruheclips (Griffsitz in der Faust)
+    /// <summary>Griffsitz-Korrektur Machete im Schlag (Lord 10.12. 17:35): Abweichung der Waffe von der 7DtD-Bahn, größter Wert und Sprung je Bild.</summary>
+    public float AbwCm, AbwGrad, AbwSprungMm; private Vector3 _abwLetzt; private bool _abwHat;
     /// <summary>Lord 10.12. 17:35 („Linke Hand, nicht am Griff“): In 7DtD hängt das Item am animierten Waffenknochen RightWeapon7,
     /// nicht starr an der Faust – im Axtschlag gleitet der Stiel durch die sich öffnende rechte Hand zur linken Faust.
     /// Unsere Platzhalter haben ihren Ursprung nicht am 7DtD-Griffpunkt; der feste Bezug wird so gewählt, dass die Waffe im
@@ -505,7 +508,6 @@ public partial class WeaponRig : Node3D
         // ego7.achse (Axt, Hammer, Machete): Zweihänder – die linke Faust liegt im ganzen Clip auf der Y-Achse von RightWeapon7
         // (Axt Y −0,48, Hammer Y −0,25, seitlich ≤6 cm). Der Stiel muss also genau auf dieser Achse liegen wie beim 7DtD-Item
         // (Ursprung = Griff, Y = Stiel); nur die Klingenseite ist bei unseren Platzhaltern gespiegelt (180° um Y), Versatz längs Y.
-        if (d.Ego7.Achse) return _bezug7[d.Id] = new Transform3D(new Basis(Vector3.Up, MathF.PI), new Vector3(0f, d.Ego7.Versatz, 0f));
         var rw = _rw7.Transform;
         var a = _ap7.GetAnimation(d.Ego7.Ruhe);
         for (int i = 0; i < a.GetTrackCount(); i++)
@@ -515,6 +517,8 @@ public partial class WeaponRig : Node3D
             if (a.TrackGetType(i) == Animation.TrackType.Position3D) rw.Origin = a.PositionTrackInterpolate(i, 0.0);
             else if (a.TrackGetType(i) == Animation.TrackType.Rotation3D) rw.Basis = new Basis(a.RotationTrackInterpolate(i, 0.0)).Scaled(rw.Basis.Scale);
         }
+        _rwRuhe7[d.Id] = rw;
+        if (d.Ego7.Achse) return _bezug7[d.Id] = new Transform3D(new Basis(Vector3.Up, MathF.PI), new Vector3(0f, d.Ego7.Versatz, 0f));
         return _bezug7[d.Id] = rw.AffineInverse() * _anker7.Transform * off;
     } internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
     internal float Clip7Zeit => _ap7 != null && _clip7 != null ? (float)_ap7.CurrentAnimationPosition : -1f;
@@ -688,12 +692,37 @@ public partial class WeaponRig : Node3D
         _ap7.Seek(t - step, false);
         _ap7.Advance(step);
         if (e.FingerFest) FingerFest7();
+        if (e.GriffSitz) GriffSitz7(clip == e.Schlag ? t / MathF.Max(0.01f, ClipLaenge7(clip)) : -1f);
         if (_letzteWaffe7 != _curId) { _letzteWaffe7 = _curId; GD.Print($"WAFFEN Ego7 {Def.Id}: Ruhe {e.Ruhe}, Schlag {e.Schlag}, Versatz {e.Versatz:0.00}"); }
         _arms7.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X), _swayPos.X + _movePos.X + _land.X);
     }
     private string _letzteWaffe7;
+    /// <summary>Lord 10.12. 17:35 (Machete im Schlag 0,35–0,42: die 7DtD-Hand zeigt die Innenseite zur Kamera, der Griff liegt neben der Faust):
+    /// Der Griffsitz wird in diesem Phasenfenster leicht nachgestellt: Die rechte Hand rollt samt Waffe um ihre Längsachse (Unterarmachse), die Waffe
+    /// bleibt starr in der Hand (Finger um den Griff, kein Spalt). Ein- und ausgeblendet ohne Sprung. Arm und Bahn des Armes bleiben 7DtD 1:1;
+    /// nur Hand und Klinge weichen um die Rolle ab (AbwGrad, AbwCm = Weg des Griffs).</summary>
+    private void GriffSitz7(float ph)
+    {
+        _sk7 ??= FindChildOf<Skeleton3D>(_arms7);
+        if (_sk7 == null || _rw7 == null) return;
+        if (_rhB7 == -2) { _rhB7 = _sk7.FindBone("RightHand"); int m = _sk7.FindBone("RightHandMiddle1"); _rhAchse7 = m >= 0 ? _sk7.GetBoneRest(m).Origin.Normalized() : Vector3.Up; }
+        if (_rhB7 < 0) return;
+        float w = ph < 0f ? 0f : Mathf.SmoothStep(GsVon, GsVon + GsRampe, ph) * (1f - Mathf.SmoothStep(GsBis, GsBis + GsRampe, ph));
+        if (w <= 0f) { _abwLetzt = Vector3.Zero; return; }
+        var q = new Quaternion(_rhAchse7, Mathf.DegToRad(GsRolle * w));
+        _sk7.SetBonePoseRotation(_rhB7, _sk7.GetBonePoseRotation(_rhB7) * q);
+        var v = (_rw7.Transform * Bezug7(Def)).Origin;   // Griffpunkt im Handrahmen
+        var versch = v - q * v; AbwSprungMm = (versch - _abwLetzt).Length() * 1000f; _abwLetzt = versch;
+        AbwCm = MathF.Max(AbwCm, versch.Length() * 100f); AbwGrad = MathF.Max(AbwGrad, MathF.Abs(GsRolle * w));
+    }
+    private int _rhB7 = -2; private Vector3 _rhAchse7;
+    private static readonly float GsRampe = float.TryParse(OS.GetEnvironment("LS_GS_RAMPE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gm) ? gm : 0.34f;
+    private static readonly float GsRolle = float.TryParse(OS.GetEnvironment("LS_GS_ROLLE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gr) ? gr : -25f;
+    private static readonly float GsVon = float.TryParse(OS.GetEnvironment("LS_GS_VON"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gv) ? gv : 0.03f;
+    private static readonly float GsBis = float.TryParse(OS.GetEnvironment("LS_GS_BIS"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gb) ? gb : 0.42f;
     private static readonly float FingerFaktor = float.TryParse(OS.GetEnvironment("LS_FINGER_FEST"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ff) ? ff : 2.0f;
-    private Skeleton3D _sk7; private int[] _fingerB7; private Quaternion[] _fingerRest7;
+    private Skeleton3D _sk7; private int[] _fingerB7; private Quaternion[] _fingerRest7; private bool[] _fingerDaumen7;
+    private static readonly float DaumenFaktor = float.TryParse(OS.GetEnvironment("LS_DAUMEN_FEST"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var df) ? df : 1.0f;   // Daumen bleibt 7DtD 1:1
     /// <summary>Lord 10.12. 17:12 (Machete „nur Fingerspitzen“, Faust bleibt im Schlag geschlossen): Die 7DtD-Faust ist ein lockeres Bett –
     /// der Griff liegt auf den Fingern, im Ego bei 0,40 sieht man die offene Handfläche. Arm, Bahn und Waffenlage bleiben 1:1, nur die rechten
     /// Fingerglieder werden enger gekrümmt: Drehung Ruhelage→Clippose je Bild um FingerFaktor (LS_FINGER_FEST, Standard 2,0) verlängert.
@@ -704,13 +733,13 @@ public partial class WeaponRig : Node3D
         if (_sk7 == null) return;
         if (_fingerB7 == null)
         {
-            var b = new List<int>();
+            var b = new List<int>(); var dm = new List<bool>();
             foreach (var f in new[] { "Index", "Middle", "Ring", "Pinky", "Thumb" })
-                for (int g = 1; g <= 6; g++) { int k = _sk7.FindBone($"RightHand{f}{g}"); if (k >= 0) b.Add(k); }
-            _fingerB7 = b.ToArray(); _fingerRest7 = _fingerB7.Select(k => _sk7.GetBoneRest(k).Basis.GetRotationQuaternion()).ToArray();
+                for (int g = 1; g <= 6; g++) { int k = _sk7.FindBone($"RightHand{f}{g}"); if (k >= 0) { b.Add(k); dm.Add(f == "Thumb"); } }
+            _fingerDaumen7 = dm.ToArray(); _fingerB7 = b.ToArray(); _fingerRest7 = _fingerB7.Select(k => _sk7.GetBoneRest(k).Basis.GetRotationQuaternion()).ToArray();
         }
         for (int i = 0; i < _fingerB7.Length; i++)
-            _sk7.SetBonePoseRotation(_fingerB7[i], _fingerRest7[i].Slerp(_sk7.GetBonePoseRotation(_fingerB7[i]), FingerFaktor));
+            _sk7.SetBonePoseRotation(_fingerB7[i], _fingerRest7[i].Slerp(_sk7.GetBonePoseRotation(_fingerB7[i]), _fingerDaumen7[i] ? DaumenFaktor : FingerFaktor));
     }
 
     private void ApplyPose()

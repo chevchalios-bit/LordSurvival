@@ -852,13 +852,22 @@ public static class WaffenTest
             int rb = sk.FindBone("RightHand");
             var finger = new List<(int b, bool spitze)>();
             foreach (var f in new[] { "Index", "Middle", "Ring", "Pinky" }) for (int g = 2; g <= 4; g++) { int b = sk.FindBone($"RightHand{f}{g}"); if (b >= 0) finger.Add((b, g == 4)); }
-            float minAbst = 9f, maxSpitze = 0f, minRuhe = 9f, maxSpitzeRuhe = 0f; string wo = "", woS = "";
+            var daumen = new List<int>();
+            for (int g = 2; g <= 4; g++) { int b = sk.FindBone($"RightHandThumb{g}"); if (b >= 0) daumen.Add(b); }
+            float minAbst = 9f, maxSpitze = 0f, minRuhe = 9f, maxSpitzeRuhe = 0f, minDaumen = 9f; string wo = "", woS = "";
             for (int k = -1; k <= 20; k++)
             {
                 rig.DebugPhase = k < 0 ? null : k / 20f;
                 rig._Process(1f / 60f);
                 var w = KnochenWelt(sk, rb) * rig.WeaponNode.GetParent<Node3D>().Transform * rig.WeaponNode.Transform;
                 var inv = w.AffineInverse();
+                foreach (var b in daumen)
+                {
+                    var p = inv * KnochenWelt(sk, b).Origin;
+                    var q = new Vector3(MathF.Abs(p.X) - 0.009f, MathF.Abs(p.Y) - 0.07f, MathF.Abs(p.Z) - 0.021f);
+                    float aussen = new Vector3(MathF.Max(q.X, 0), MathF.Max(q.Y, 0), MathF.Max(q.Z, 0)).Length();
+                    minDaumen = MathF.Min(minDaumen, aussen > 0 ? aussen : MathF.Max(q.X, MathF.Max(q.Y, q.Z)));
+                }
                 foreach (var (b, spitze) in finger)
                 {
                     var p = inv * KnochenWelt(sk, b).Origin;
@@ -880,9 +889,10 @@ public static class WaffenTest
             var vor = Mittel(); float sprung = 0f, ruheDrift = 0f;
             for (int i = 0; i < 10; i++) { rig._Process(1f / 60f); var m = Mittel(); ruheDrift = MathF.Max(ruheDrift, m.DistanceTo(vor)); vor = m; }
             rig.Swing();
-            for (int i = 0; i < 120; i++) { rig._Process(1f / 60f); var m = Mittel(); sprung = MathF.Max(sprung, m.DistanceTo(vor)); vor = m; }
-            bool ok = minRuhe >= 0f && minAbst >= 0f && maxSpitze <= 0.0065f && sprung <= 0.002f && ruheDrift <= 0.0001f;
-            return (ok, $"Gelenkmitte–Grifffläche Schlag min {minAbst * 1000f:0.0} mm ({wo}), Ruhe {minRuhe * 1000f:0.0} mm; Fingerspitze–Griff Schlag max {maxSpitze * 1000f:0.0} mm ({woS}), Ruhe {maxSpitzeRuhe * 1000f:0.0} mm; Spitzen-Sprung je Bild im ganzen Schlag {sprung * 1000f:0.00} mm, Ruhe {ruheDrift * 1000f:0.00} mm; Grenzen: Gelenke ≥ 0 mm (keine Durchdringung), Spitzen ≤6,5 mm (7DtD 1:1: 7,7 mm), Sprung ≤2 mm, Ruhe ≤0,1 mm");
+            rig.AbwCm = 0f; rig.AbwGrad = 0f; float abwSprung = 0f;
+            for (int i = 0; i < 120; i++) { rig._Process(1f / 60f); var m = Mittel(); sprung = MathF.Max(sprung, m.DistanceTo(vor)); vor = m; abwSprung = MathF.Max(abwSprung, rig.AbwSprungMm); }
+            bool ok = minRuhe >= 0f && minAbst >= 0f && maxSpitze <= 0.0065f && minDaumen >= 0f && sprung <= 0.002f && ruheDrift <= 0.0001f && abwSprung <= 2f && rig.AbwCm <= 4f && rig.AbwGrad >= 10f && rig.AbwGrad <= 45f;
+            return (ok, $"Gelenkmitte–Grifffläche Schlag min {minAbst * 1000f:0.0} mm ({wo}), Ruhe {minRuhe * 1000f:0.0} mm; Fingerspitze–Griff Schlag max {maxSpitze * 1000f:0.0} mm ({woS}), Ruhe {maxSpitzeRuhe * 1000f:0.0} mm; Spitzen-Sprung je Bild im ganzen Schlag {sprung * 1000f:0.00} mm, Ruhe {ruheDrift * 1000f:0.00} mm; Daumen–Griff min {minDaumen * 1000f:0.0} mm; Griffsitz-Abweichung zur 7DtD-Bahn max {rig.AbwCm:0.0} cm / {rig.AbwGrad:0.0}°, Sprung je Bild {abwSprung:0.00} mm; Grenzen: Daumen ≥0 mm, Abweichung 10–45°, ≤4 cm (Griffsitz aktiv), Waffen-Sprung ≤2 mm, Gelenke ≥ 0 mm (keine Durchdringung), Spitzen ≤6,5 mm (7DtD 1:1: 7,7 mm), Sprung ≤2 mm, Ruhe ≤0,1 mm");
         }
         finally { cam.Free(); }
     }
