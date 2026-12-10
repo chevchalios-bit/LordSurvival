@@ -17,6 +17,7 @@ public static class MusterhausTest
         var res = new List<(string, bool, string)>();
         int noRoad = 0; float maxZuf = 0, maxWeg = 0; (string ort, float zuf, float weg)? vorschau = null;
         int n = 0, bad = 0, fire = 0, felder = 0, rinneOk = 0; float auslaufMax = 0, zkMin = 99, wandSpalt = 0; int geraete = 0; var rinneFehler = new List<string>();
+        int wandGeplant = 0, wandWeg = 0; var wandFehler = new List<string>();
         BShape S(string k) => (BShape)Blocks.Find(k); float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
         var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
         try
@@ -33,6 +34,8 @@ public static class MusterhausTest
                     Musterhaus.Prepare(b);
                     var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + i) + 0xB10C)));
                     var z = MusterhausAussen.ZaunCheck(p, (x, zz) => w.Height(x, zz));
+                    // Statik (Bauer 1/Ober-QS 10.12. P1): jede geplante Innenwand steht nach Settle noch (Spannweite des Baustoffs reicht)
+                    foreach (var c in Musterhaus.GeplanteInnenwand) { wandGeplant++; if (!p.Cells.ContainsKey(c)) { wandWeg++; if (wandFehler.Count < 4) wandFehler.Add($"{seed}#{i} x{c.x - p.X0}/y{c.y - p.Yg}/z{c.z - p.Z0}"); } }
                     felder += z.felder; fuss = MathF.Max(fuss, z.fuss); eck = MathF.Max(eck, z.eck); enden += z.enden;
                     // Brennzelle: Schornsteinzelle hinter der Giebelwand auf Fußbodenhöhe, Zelle und Öffnung frei, kein Teil darin
                     var fc = (p.X0 + 4, p.Yg, p.Z0 - 1); var oc = (p.X0 + 4, p.Yg, p.Z0);
@@ -89,6 +92,8 @@ public static class MusterhausTest
         finally { PoiBlocks.PreviewPlinth = keepPlinth; Musterhaus.Target = null; }
         res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 3 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
             $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
+        res.Add(("Musterhaus Statik: alle Innenwände überstehen Settle (keine Lücke durch Spannweite)", n >= 3 && wandGeplant > 0 && wandWeg == 0,
+            $"{wandGeplant} Innenwandzellen in {n} Häusern, weggefallen {wandWeg}{(wandFehler.Count > 0 ? ": " + string.Join(", ", wandFehler) : "")}"));
         res.Add(("Musterhaus Dachrinnen geschlossen (Rinnenenden, 4 Fallrohre bis unten, S-Anschluss)", n >= 3 && rinneOk == n,
             $"{rinneOk} von {n} Häusern vollständig, Auslauf max {auslaufMax * 100:0} cm über Gelände{(rinneFehler.Count > 0 ? "; " + string.Join("; ", rinneFehler.Take(3)) : "")}"));
         res.Add(("Musterhaus Haustechnik an der Wand (Spalt ≤ 1 cm, Zählerkasten Unterkante ≥ 1,5 m)", n >= 3 && geraete >= n && wandSpalt <= 0.01f && zkMin >= 1.5f,

@@ -27,6 +27,8 @@ internal static class Musterhaus
     public static int OrigDoorSide = -1;
     /// <summary>Länge der Zufahrt vom Zaun bis zum Straßenrand (m), −1 = keine Straße in 12 m (S-Straße).</summary>
     public static float ZufahrtLaenge = -1, WegLaenge = -1;
+    /// <summary>Innenwandzellen vor der Statik (letzter Entwurf), für MusterhausTest: keine darf bei Settle wegfallen.</summary>
+    public static HashSet<(int x, int y, int z)> GeplanteInnenwand = new();
     public static void Prepare(Building b)
     {
         b.Size = new Vector2(W, D);
@@ -117,9 +119,10 @@ internal static class Musterhaus
         // Obergeschoss (Lord 9.12.: sinnvoller Grundriss, 2 Schlafzimmer + Flur + Bad): z = 5 quer (Türen x 2 Querflur→Elternschlafzimmer,
         // x 6 Flur→Kinderzimmer), x = 4 längs hinten (trennt die Schlafzimmer) und vorn (Durchgang z 6 Flur→Querflur), z = 7 quer links (Tür x 3 Querflur→Bad)
         InnerLine(p, Up, true, 5, 1, W - 1, new[] { 2, 5 }, BMat.Tapete);   // Kinderzimmertür x 5 (x 6 Treppenloch)
-        InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Tapete);
+        InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Holz);   // Holz (Spannweite 3): steht auf der Holzdecke über dem Wohnzimmer, Tapete (2) fiel bei Settle an z 2 weg (Bauer 1/Ober-QS 10.12. P1); Verkleidung deckt beide Seiten
         InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
         InnerLine(p, Up, true, 7, 1, 3, new[] { 3 }, BMat.Tapete);
+        GeplanteInnenwand = p.Cells.Where(kv => kv.Value.Part == Part.Innenwand).Select(kv => kv.Key).ToHashSet();   // Statik-Test: alle müssen Settle überstehen
         // Bild-QS/Bau-Welt R1j P1: innen sah man die gestrichene Außen-Stülpschalung. Bis der Anstrich je Blockseite kommt (Lord 9.12.,
         // 7D-Vorbild: Wandblock innen tapeziert), deckt eine 8-mm-Verkleidung die Innenseite der Außenwände: Tapete in Wohn-/Schlafräumen
         // und Fluren, Putz in Küche und Bad. Fenster, Türen und die Kaminöffnung bleiben frei; Bahnen gleichen Stoffs zusammengefasst.
