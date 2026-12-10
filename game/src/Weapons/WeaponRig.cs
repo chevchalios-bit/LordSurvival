@@ -42,6 +42,9 @@ public partial class WeaponRig : Node3D
     public Vector3? DebugRot;
 
     public WeaponDef Def { get; private set; } = new();
+    /// <summary>Messlauf (LS_MESS_START_FAUST=1): mit leeren Händen starten, bis die Messstrecke den ersten Wechsel macht (Beleg Regel R
+    /// für Spieler, die nicht mit einer Ego7-Waffe starten).</summary>
+    public bool ErzwingeFaust = OS.GetEnvironment("LS_MESS_START_FAUST") == "1" && OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 };   // nur im Waffen-Messlauf
     public bool Swinging => _swingT >= 0;
     /// <summary>Fortschritt des laufenden Schwungs 0–1, sonst -1.</summary>
     public float? DebugPhase;
@@ -124,6 +127,8 @@ public partial class WeaponRig : Node3D
             Prepare(_arms);
         }
         WeaponDefs.Load();
+        // Leistungsprüfer 10.12. (Liste P, 3 Freezes 44–50 ms beim Waffenwechsel): 7DtD-Paket, Clips und Nahkampfmodelle beim Start laden
+        if (WeaponDefs.All.Values.Any(d => d.Ego7 != null)) { Ego7Laden(); Ego7Vorwaermen(); }
     }
 
     private static Skeleton3D FindSkeleton(Node n)
@@ -288,10 +293,19 @@ public partial class WeaponRig : Node3D
 
     private void SetWeapon(string id)
     {
+        var swSet = System.Diagnostics.Stopwatch.StartNew();
+        SetWeaponInnen(id);
+        if (swSet.Elapsed.TotalMilliseconds > 2.0) GD.Print($"WAFFEN SetWeapon {id}: {swSet.Elapsed.TotalMilliseconds:0.0} ms");
+    }
+
+    private void SetWeaponInnen(string id)
+    {
         _curId = id;
         Def = WeaponDefs.Get(id);
-        if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
-        if (Def.RuheClipName != null && _sk != null) GetClip(Def.RuheClipName);
+        // Alte Regie-Clips nur für Waffen ohne 7DtD-Weg vorladen (Leistungsprüfer 10.12.: 19–28 ms beim ersten Ausrüsten von
+        // Machete/Axt/Hammer = Laden der ungenutzten Bahn-Clips aus json+glb)
+        if (Def.Ego7 == null && Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
+        if (Def.Ego7 == null && Def.RuheClipName != null && _sk != null) GetClip(Def.RuheClipName);
         ClearModel();
         if (!string.IsNullOrEmpty(Def.Modell))
         {
@@ -314,6 +328,7 @@ public partial class WeaponRig : Node3D
             }
         }
         else if (Def.Klasse == "faust") _gripL = _virtL;
+        Ego7Einrichten();
         // Faust: Griff liegt im Handrücken-Rahmen, Faust zeigt nach vorn
         _virtR.Transform = new Transform3D(FistBasis(-1f), Vector3.Zero);
         _virtL.Transform = new Transform3D(FistBasis(1f), FistL);
@@ -342,17 +357,20 @@ public partial class WeaponRig : Node3D
     {
         float dt = Math.Min((float)delta, 0.05f);
         _time += dt;
+        Ego7WarmEnde();
         bool busy = Motion?.HandsBusy ?? false;
-        _wantId = busy ? "\u0001" : (ItemProvider?.Invoke() is { } it && WeaponDefs.Has(it) ? it : "faust");
+        _wantId = busy ? "\u0001" : ErzwingeFaust ? "faust" : (ItemProvider?.Invoke() is { } it && WeaponDefs.Has(it) ? it : "faust");
 
         // Ziehen und Wegstecken
         if (_wantId != _curId)
         {
-            _equip = MathF.Max(0f, _equip - dt / (EquipClip(false)?.Dauer ?? 0.18f));
-            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); } else SetWeapon(_wantId); _swingT = -1; }
+            _equip = MathF.Max(0f, _equip - dt / EquipDauer(false));
+            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); Ego7Einrichten(); } else SetWeapon(_wantId); _swingT = -1; }
         }
-        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / (EquipClip(true)?.Dauer ?? 0.28f));
-        Visible = _curId != "\u0001" || _equip > 0f;
+        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / EquipDauer(true));
+        // Start: Ich-Sicht leer, bis vorgewärmt und die erste Waffe fertig gezogen ist (Ober-QS 10.12.: beim Start nichts Halbes)
+        if (_startLeer && _warmFrames <= 0 && _curId == _wantId && _equip >= 1f) { _startLeer = false; if (WarmBelegAn) WarmBild(4); }
+        Visible = (_curId != "\u0001" || _equip > 0f) && !_startLeer;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
         _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)
@@ -360,6 +378,7 @@ public partial class WeaponRig : Node3D
         _dtClip = dt;
         UpdateMotion(dt);
         UpdateFirearm(dt);
+        if (Ego7Aktiv) { Ego7Step(dt); return; }
         ApplyPose();
         SolveArms();
         PlayClip();
@@ -444,6 +463,178 @@ public partial class WeaponRig : Node3D
             }
         return (k[^1].p, k[^1].r);
     }
+
+    // ---- 7DtD-Ego 1:1 (Lord 10.12. 15:01, ROT nur privat) ----
+    // Arme, Finger und Waffenanker kommen unverändert aus dem 7DtD-Clip (Regie bau7_paket.py): keine IK, keine eigene Faust,
+    // keine Drehung, keine Bahnrechnung. Wurzel Arme7 = 7DtD-Kamerapunkt, das Paket hängt mit Einheitslage unter der Kamera.
+    public const string Ego7Scene = "res://assets/animation/ego7/ego_7d_1zu1_v21.glb";
+    /// <summary>Pfad des 7DtD-Pakets; Tests setzen einen fehlenden Pfad (LP-12).</summary>
+    internal static string Ego7Path = Ego7Scene;
+    /// <summary>7DtD-Sichtfeld (Unity fieldOfView, senkrecht) für Arme und Waffe.</summary>
+    public const float Ego7Fov = 65f;
+    private const float Ego7Blend = 0.1f;
+    private Node3D _arms7, _anker7; private AnimationPlayer _ap7; private string _clip7; private bool _ego7Fehlt;
+    private readonly Dictionary<string, (StringName name, float len)> _clips7 = new();
+    /// <summary>Läuft die aktuelle Waffe über den 7DtD-1:1-Weg?</summary>
+    public bool Ego7Aktiv => Def.Ego7 != null && _arms7 != null && _anker7 != null && _ap7 != null;
+    internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
+    internal float Clip7Zeit => _ap7 != null && _clip7 != null ? (float)_ap7.CurrentAnimationPosition : -1f;
+
+    private void Ego7Laden()
+    {
+        if (_arms7 != null) return;
+        if (_ego7Fehlt) return;
+        var ps = ResourceLoader.Exists(Ego7Path) ? GD.Load<PackedScene>(Ego7Path) : null;
+        if (ps == null) { _ego7Fehlt = true; GD.PushError($"FEHLER: 7DtD-Arme nicht geladen ({Ego7Path}), Assets importieren: godot --headless --import"); return; }
+        _arms7 = ps.Instantiate<Node3D>(); _arms7.Name = "Arme7Paket"; _arms7.Visible = false;   // sichtbar erst mit einer Ego7-Waffe
+        AddChild(_arms7);
+        _ap7 = FindChildOf<AnimationPlayer>(_arms7);
+        _anker7 = FindNode(_arms7, "Waffe7R");
+        if (_ap7 != null)
+        {
+            // Spielweg setzt Clip und Zeit selbst (Ziehen/Schlag folgen _equip/_swingT), Überblendung über Advance
+            _ap7.CallbackModeProcess = AnimationMixer.AnimationCallbackModeProcess.Manual;
+            foreach (var n in _ap7.GetAnimationList())
+            {
+                var a = _ap7.GetAnimation(n);
+                if (n.EndsWith("_Hold")) a.LoopMode = Animation.LoopModeEnum.Linear;
+                _clips7[n] = (new StringName(n), (float)a.Length);   // je Bild keine Zeichenketten-Umwandlung (0 B je Bild)
+            }
+        }
+        Texture2D tex7 = null;   // vor Prepare: danach liegt das Ich-Sicht-Material darüber
+        foreach (var n in _arms7.FindChildren("*", "MeshInstance3D", true, false)) if (n is MeshInstance3D m && m.GetActiveMaterial(0) is BaseMaterial3D bm && bm.AlbedoTexture != null) tex7 = bm.AlbedoTexture;
+        Prepare(_arms7); SetVmFov(_arms7, Ego7Fov);
+        GD.Print($"WAFFEN Arme7 {Ego7Path}: Clips {_ap7?.GetAnimationList().Length ?? 0}, Anker {(_anker7 != null ? "Waffe7R" : "FEHLT")}, Hauttextur {(tex7 != null ? tex7.GetWidth() + " px " + tex7.ResourcePath : "FEHLT")}");
+    }
+
+    /// <summary>Alle Ego7-Waffenmodelle laden und jeden Clip einmal anspielen, damit der erste Wechsel nichts nachlädt.</summary>
+    private void Ego7Vorwaermen()
+    {
+        if (_ap7 == null) return;
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+            if (!_scenes.ContainsKey(d.Modell)) _scenes[d.Modell] = GD.Load<PackedScene>(d.Modell);
+        foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
+        _ap7.Stop(); _clip7 = null;
+        // Ober-QS 10.12. (Regel R, 44–48 ms beim ersten Wechsel, Upload): Arme7 und jedes Ego7-Modell in den ersten Bildern einmal
+        // sichtbar zeichnen, damit Netz-Upload und Shader-Varianten (Skin, Ich-Sicht-Material) vor dem ersten Wechsel fertig sind.
+        // Ober-QS: nichts darf sichtbar aufblitzen → alles auf 1/10000 verkleinert (Hammer 0,95 m → 0,2 Bildpunkte) mitten im Bild zeichnen:
+        // gleicher Shader-Pfad, Netze werden hochgeladen, der Spieler sieht nichts.
+        _warmNodes.Clear();
+        var warm = new Node3D { Name = "Vorwaermen", Position = new Vector3(0f, 0f, -0.5f), Scale = Vector3.One * 0.0001f };
+        // am Elternknoten (Kamera) statt am Rig: das Rig selbst bleibt in den Vorwärmbildern ganz leer (Ober-QS: nichts Halbes)
+        (GetParent() ?? this).CallDeferred(Node.MethodName.AddChild, warm); _warmNodes.Add(warm);
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+        {
+            if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
+            warm.AddChild(m); Prepare(m); SetVmFov(m, Ego7Fov);
+        }
+        // Arme7 als eigene Kopie mitzeichnen (gleiches Netz, gleiche Haut, gleicher Skin-Shader), unabhängig von der Startwaffe
+        // (Ober-QS 10.12.: Start mit Faust/Makarov zeichnet Arme7 sonst erst beim ersten Ego7-Wechsel). Das echte Arme7 bleibt am Rig.
+        if (ResourceLoader.Exists(Ego7Path) && GD.Load<PackedScene>(Ego7Path)?.Instantiate<Node3D>() is { } a7)
+        {
+            warm.AddChild(a7); Prepare(a7); SetVmFov(a7, Ego7Fov);
+            if (FindChildOf<AnimationPlayer>(a7) is { } ap) { ap.Play(_clips7.Keys.FirstOrDefault(k => k.EndsWith("_Hold")) ?? ""); ap.Seek(0.0, true); }
+        }
+        _warmFrames = 3;
+    }
+    private readonly List<Node3D> _warmNodes = new();
+    /// <summary>Code-QS 10.12.: Der Vorwärmknoten hängt an der Kamera – wird das Rig vorher freigegeben, gibt es ihn hier mit frei.</summary>
+    public override void _ExitTree() => WarmFreigeben();
+    private void WarmFreigeben()
+    {
+        foreach (var m in _warmNodes)
+            if (GodotObject.IsInstanceValid(m)) m.QueueFree();   // auch noch nicht eingehängte (CallDeferred) Knoten: QueueFree gilt außerhalb des Baums
+        _warmNodes.Clear(); _warmFrames = 0;
+    }
+    private int _warmBild;
+    private bool _startLeer = true;
+    private static readonly bool WarmBelegAn = OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } && DisplayServer.GetName() != "headless";
+    private async void WarmBild(int k)
+    {
+        try
+        {
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            var res = System.IO.Path.GetFullPath(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
+            GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffen_start_{(k <= 3 ? "vorwaermen" + k : "danach")}_{DateTime.Now:yyyyMMdd_HHmm}.jpg"), 0.9f);
+            GD.Print($"WAFFEN Startbild {k}: Vorwärmen {(k <= 3 ? "läuft" : "fertig")}");
+        }
+        catch (Exception e) { GD.PushError("WAFFEN Startbild: " + e.Message); }
+    }
+    private int _warmFrames;
+    /// <summary>Nach dem Vorwärmen: Hilfsmodelle freigeben, Sichtbarkeit wieder nach aktueller Waffe.</summary>
+    private void Ego7WarmEnde()
+    {
+        // Leistungsprüfer 10.12.: im Messlauf (LS_MESS_WAFFEN) die Vorwärm-Bilder und das erste Bild danach als Beleg speichern
+        if (_warmBild < 3 && _warmFrames > 0 && WarmBelegAn) WarmBild(++_warmBild);
+        if (_warmFrames <= 0 || --_warmFrames > 0) return;
+        WarmFreigeben();
+    }
+
+    private static T FindChildOf<T>(Node n) where T : Node
+    {
+        if (n is T t) return t;
+        foreach (var c in n.GetChildren()) { var r = FindChildOf<T>(c); if (r != null) return r; }
+        return null;
+    }
+
+    private static void SetVmFov(Node n, float fov)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+            for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
+                if (mi.GetSurfaceOverrideMaterial(i) is ShaderMaterial sm) sm.SetShaderParameter("vm_fov", fov);
+        foreach (var c in n.GetChildren()) SetVmFov(c, fov);
+    }
+
+    /// <summary>Nach dem Waffenwechsel: Waffe an den 7DtD-Anker hängen (Stielrahmen Waffe7R, Versatz längs Y) oder zurück an das Rig.</summary>
+    private void Ego7Einrichten()
+    {
+        if (Def.Ego7 != null) Ego7Laden();
+        bool an = Ego7Aktiv;
+        if (_arms7 != null) _arms7.Visible = an;
+        if (_arms != null) _arms.Visible = !an;
+        var soll = an ? (Node)_anker7 : this;
+        if (_weapon.GetParent() != soll) { _weapon.GetParent()?.RemoveChild(_weapon); soll.AddChild(_weapon); }
+        if (an)
+        {
+            _weapon.Transform = new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
+            if (_model != null) { _model.Transform = Transform3D.Identity; SetVmFov(_model, Ego7Fov); }
+            _clip7 = null;
+        }
+    }
+
+    internal float ClipLaenge7(string n) => n != null && _clips7.TryGetValue(n, out var c) ? c.len : 0f;
+
+    /// <summary>Dauer Ziehen/Wegstecken: 7DtD-Clip, sonst Regie-Clip, sonst feste Werte.</summary>
+    private float EquipDauer(bool ziehen)
+    {
+        if (Ego7Aktiv) { float l = ClipLaenge7(ziehen ? Def.Ego7.Ziehen : Def.Ego7.Weg); if (l > 0.01f) return l; }
+        return EquipClip(ziehen)?.Dauer ?? (ziehen ? 0.28f : 0.18f);
+    }
+
+    /// <summary>7DtD-Clip wählen und auf die Spielzeit stellen. Nur Wippen/Nachziehen der Spielfigur wirkt auf die ganze Armgruppe.</summary>
+    private void Ego7Step(float dt)
+    {
+        var e = Def.Ego7; string clip; float t;
+        bool weg = _wantId != _curId;
+        if (DebugPhase is float dp) { clip = e.Schlag; t = dp * ClipLaenge7(clip); }
+        else if (weg && ClipLaenge7(e.Weg) > 0f) { clip = e.Weg; t = (1f - _equip) * ClipLaenge7(clip); }
+        else if (_equip < 1f && ClipLaenge7(e.Ziehen) > 0f) { clip = e.Ziehen; t = _equip * ClipLaenge7(clip); }
+        else if (_swingT >= 0) { clip = e.Schlag; t = _swingT / MathF.Max(0.05f, Def.Dauer) * ClipLaenge7(clip); }
+        else { clip = e.Ruhe; float l = ClipLaenge7(clip); t = l > 0f ? _ruheT % l : 0f; }
+        if (clip == null || !_clips7.TryGetValue(clip, out var c7)) return;
+        if (clip != _clip7)
+        {
+            // Überblendung nur zwischen laufenden Clips; erstes Bild nach dem Waffenwechsel ohne
+            _ap7.Play(c7.name, _clip7 == null || DebugPhase != null ? 0f : Ego7Blend);
+            _clip7 = clip;
+        }
+        float step = MathF.Min(dt, t);
+        _ap7.Seek(t - step, false);
+        _ap7.Advance(step);
+        if (_letzteWaffe7 != _curId) { _letzteWaffe7 = _curId; GD.Print($"WAFFEN Ego7 {Def.Id}: Ruhe {e.Ruhe}, Schlag {e.Schlag}, Versatz {e.Versatz:0.00}"); }
+        _arms7.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X), _swayPos.X + _movePos.X + _land.X);
+    }
+    private string _letzteWaffe7;
 
     private void ApplyPose()
     {

@@ -41,6 +41,7 @@ public static class WaffenTest
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
         Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
+        Try("Waffen: 7DtD-Ego 1:1 (Clip unverändert, Waffe am 7DtD-Anker, Dauer = Clip)", Ego7Test);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -124,7 +125,8 @@ public static class WaffenTest
         void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
         F(root);
         var errs = new List<string>(); int n = 0;
-        foreach (var d in WeaponDefs.All.Values.Where(d => d.SchwungClip != null))
+        int n7 = WeaponDefs.All.Values.Count(d => d.Ego7 != null);   // 7DtD 1:1: Dauer/Treffer prüft Ego7Test
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.SchwungClip != null && d.Ego7 == null))
         {
             n++;
             var txt = WeaponDefs.ClipJsonFor(d.SchwungClip);
@@ -152,7 +154,7 @@ public static class WaffenTest
             if (MathF.Abs(d.Dauer - du) > 1e-4f || MathF.Abs(d.HitDelay - tr) > 1e-4f) errs.Add($"{d.Id}: Dauer {d.Dauer}/{du}, Treffer {d.HitDelay:0.000}/{tr:0.000}");
         }
         root.Free();
-        return (n >= 6 && errs.Count == 0, errs.Count == 0 ? $"{n} Waffen mit Clip, Spuren nur Arme/Finger, Bahn = Clip, Treffer z. B. Axt {WeaponDefs.Get("axt").HitDelay:0.000} s" : string.Join("; ", errs));
+        return (n + n7 >= 6 && errs.Count == 0, errs.Count == 0 ? $"{n} Waffen mit Regie-Clip, Spuren nur Arme/Finger, Bahn = Clip; {n7} Waffen auf 7DtD 1:1 (eigener Test)" : string.Join("; ", errs));
     }
 
     /// <summary>ZombieSim.HitRay (W2): trifft den nächsten Zombie auf dem Strahl, überspringt skip, nur nahe Zombies (Lod 0),
@@ -321,6 +323,16 @@ public static class WaffenTest
     internal static string PerfNoteNah = "";
     /// <summary>Liste P: Kosten der Arme je Bild in Ruhe und im Schwung (Clip 1:1) für Faust/Rohr/Axt/Machete,
     /// dazu Ober-QS-P1: Axt beim Durchziehen sichtbar (Griff im Sichtkegel), beim Ausholen nicht vor dem Auge.</summary>
+    /// <summary>Clipbilder (Clip@Schlagphase), in denen der 7DtD-Clip die Faust 1:1 aus dem Bild führt. Nur bis Lord entscheidet
+    /// (Ober-QS 10.12.): „so lassen wie 7 Days“ → Liste bleibt, „anpassen“ → Liste leer und Faust ins Bild.</summary>
+    internal static readonly HashSet<string> Ego7AusDemBild = new()
+    {
+        // Lord 10.12. 15:34 namentlich: Axt-Schlag mit der Hand am Rand, Hammer in Ruhe ohne Hand
+        "FP_Axe_Fire@0.75", "FP_Axe_Fire@0.80", "FP_Axe_Fire@0.85", "FP_SledgeHammer_Hold@ruhe",
+        // Unter Lords Regel 15:34 (7DtD-eigene Abweichung bleibt), gemessen 10.12., Ober-QS bestätigt: Durchziehen am Rand bzw. Handgelenk unter dem Rand
+        "FP_Machete_Fire@0.75", "FP_Axe_Hold@ruhe", "FP_SledgeHammer_Fire@0.85",
+    };
+
     private static (bool, string) NahkampfLeistungTest()
     {
         var tree = Engine.GetMainLoop() as SceneTree;
@@ -353,16 +365,53 @@ public static class WaffenTest
             rig.DebugPhase = tr * 0.55f; Run(2); var pA = cam.ToLocal(rig.GripR.GlobalPosition);
             // Ober-QS 8.12.: Durchziehen bei 0,75/0,80/0,85 „Griff im Bild“ = vordere rechte Faust und Stiel mit Rand (höchstens 0,85 × halber
             // Bildwinkel); die linke Hand darf beim Durchziehen unter den Bildrand gehen (Ober-QS/Bild-QS 15:45)
-            float halbV = Mathf.DegToRad(cam.Fov * 0.5f), tanV = MathF.Tan(halbV) * 0.85f, tanH = MathF.Tan(halbV) * 16f / 9f * 0.85f;
+            // 7DtD 1:1 (10.12.): Arme und Waffe werden mit vm_fov 65 gezeichnet → Bildgrenzen aus diesem Sichtfeld, Hand = gerenderter Handknochen RightHand
+            bool ego7 = rig.Ego7Aktiv;
+            float halbV = Mathf.DegToRad((ego7 ? WeaponRig.Ego7Fov : cam.Fov) * 0.5f), tanV = MathF.Tan(halbV) * 0.85f, tanH = MathF.Tan(halbV) * 16f / 9f * 0.85f;
             bool Drin(Vector3 p) => p.Z < 0 && MathF.Abs(p.Y) < -p.Z * tanV && MathF.Abs(p.X) < -p.Z * tanH && p.Length() < 1.2f;
-            bool durchImBild = true; var pD = Vector3.Zero; var durchText = new System.Text.StringBuilder();
+            // 7DtD 1:1: Faust (Griffstelle) ganz im Bild (Rand 1,0), Handgelenk-Knochen RightHand höchstens knapp unter dem Rand (1,15) –
+            // 7DtD hält die Faust am unteren Bildrand (Bild-QS 10.12. r2 frei, Lord 15:34)
+            float t65 = MathF.Tan(Mathf.DegToRad(WeaponRig.Ego7Fov * 0.5f));
+            bool In7(Vector3 p, float g) => p.Z < 0 && MathF.Abs(p.Y) < -p.Z * t65 * g && MathF.Abs(p.X) < -p.Z * t65 * 16f / 9f * g && p.Length() < 1.2f;
+            bool Drin7(Vector3 hand, Vector3 griff) => In7(griff, 1.0f) && In7(hand, 1.15f);
+            string Anteil(Vector3 p) => $"{MathF.Max(MathF.Abs(p.Y) / (-p.Z * t65), MathF.Abs(p.X) / (-p.Z * t65 * 16f / 9f)):0.00}";
+            bool durchImBild = true; var pD = Vector3.Zero; var durchText = new System.Text.StringBuilder(); var ausnahmen = new List<string>();
             foreach (var ph in new[] { 0.75f, 0.80f, 0.85f })
             {
                 rig.DebugPhase = ph; Run(30);
-                var r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); var l = cam.ToLocal(rig.GripR.GlobalPosition);   // rechter Handknochen und Griffstelle am Stiel
-                bool drin = Drin(r) && Drin(l);   // l = Stiel an der rechten Hand durchImBild &= drin; if (ph == 0.80f) pD = r;
+                Vector3 r, l;
+                if (ego7) { var (hw, gw) = Ego7HandGriff(rig); r = cam.ToLocal(hw); l = cam.ToLocal(gw); }   // RightHand und Griffstelle am Anker
+                else { r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); l = cam.ToLocal(rig.GripR.GlobalPosition); }   // rechter Handknochen und Griffstelle am Stiel
+                bool drin = ego7 ? Drin7(r, l) : Drin(r) && Drin(l);   // l = Stiel an der rechten Hand
+                // Benannte Ausnahme: der 7DtD-Clip führt die Faust 1:1 aus dem Bild (Ober-QS fragt Lord: so lassen oder anpassen)
+                string schluessel = $"{d.Ego7?.Schlag}@{ph:0.00}";
+                if (!drin && ego7 && Ego7AusDemBild.Contains(schluessel)) ausnahmen.Add(schluessel);
+                else durchImBild &= drin;
+                if (ph == 0.80f) pD = r;
                 durchText.Append($"{ph:0.00}: rechte Faust {-r.Y / -r.Z / MathF.Tan(halbV):0.00}, Stiel {-l.Y / -l.Z / MathF.Tan(halbV):0.00} unter der Mitte{(drin ? "" : " AUS DEM BILD")}; ");
             }
+            // Lord 10.12. 15:34: alle 7DtD-Waffen messen (Ruhe und Durchziehen, rechte Faust und Griffstelle im Bild).
+            // Ausnahme nur, wo der 7DtD-Clip selbst die Faust aus dem Bild führt, mit Nachweis 1:1 (Armgruppe ohne Korrektur, Clip = waffen.json)
+            var alleText = new System.Text.StringBuilder(); bool alleOk = true;
+            foreach (var w7 in WeaponDefs.All.Values.Where(x => x.Ego7 != null).Select(x => x.Id))
+            {
+                id = w7; rig.DebugPhase = null; Run(90);
+                var e7 = rig.Def.Ego7;
+                foreach (var ph in new[] { -1f, 0.75f, 0.80f, 0.85f })
+                {
+                    rig.DebugPhase = ph < 0 ? null : ph; Run(ph < 0 ? 30 : 2);
+                    var (hw, gw) = Ego7HandGriff(rig); var r = cam.ToLocal(hw); var l = cam.ToLocal(gw);
+                    bool drin = Drin7(r, l);
+                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph:0.00}";
+                    // 1:1-Nachweis: richtiger Clip, Armgruppe nur mit Wippen (< 2 cm, < 2°), keine Korrektur
+                    bool einsZuEins = rig.Clip7 == clip && rig.Arme7.Transform.Origin.Length() < 0.02f && rig.Arme7.Transform.Basis.GetRotationQuaternion().GetAngle() < Mathf.DegToRad(2f);
+                    if (drin) continue;
+                    if (Ego7AusDemBild.Contains(key) && einsZuEins) { ausnahmen.Add($"{w7} {key}"); continue; }
+                    alleOk = false; alleText.Append($"{w7} {key} AUS DEM BILD (Handgelenk {Anteil(r)}, Faust {Anteil(l)} des halben Bildwinkels{(einsZuEins ? "" : ", Clip nicht 1:1")}); ");
+                }
+            }
+            rig.DebugPhase = null; id = "axt"; Run(90);
+            ok &= alleOk;
             // Treffmoment: Axtblatt nahe am Fadenkreuz (Ober-QS 8.12.: Blatt in der Bildmitte)
             rig.DebugPhase = tr; Run(2);
             var ka = Find(rig.WeaponNode, "Klinge_A"); var kb = Find(rig.WeaponNode, "Klinge_B");   // nur das aktuelle Modell
@@ -372,9 +421,9 @@ public static class WaffenTest
             // Ausholen „über dem Bild“ und Blatt < 10° galten für den gerechneten Beidhänder (Ober-QS 8.12.); die 7DtD-Clips (9.12., Bild-QS frei)
             // schlagen seitlich – dort nur Durchziehen im Bild prüfen, die beiden Werte werden zur Beurteilung ausgegeben
             bool clip7d = d.SchwungClip?.StartsWith("ego_7d_") == true;
-            ok = durchImBild && (clip7d || (ausholFrei && blattWinkel < 10f));
+            ok = durchImBild && (clip7d || (ausholFrei && blattWinkel < 10f)) && alleOk;
             PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
-            return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
+            return (ok, $"{(ausnahmen.Count > 0 ? "AUSNAHME 7DtD 1:1 (Faust am/unter dem Rand wie im Original, Lord 10.12. 15:34 (S19)): " + string.Join(", ", ausnahmen) + "; " : "")}{(ego7 ? "7DtD-Weg, Sichtfeld 65, alle 7DtD-Waffen Ruhe+Durchziehen " + (alleOk ? "im Bild" : alleText.ToString()) + "; " : "")}Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
         finally { cam.Free(); }
     }
@@ -387,26 +436,37 @@ public static class WaffenTest
         Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
         if (host == null) return (false, "kein Szenenbaum");
         var alt = WeaponRig.ArmsPath; WeaponRig.ArmsPath = "res://gibt_es_nicht/arme.glb";
+        var alt7 = WeaponRig.Ego7Path; WeaponRig.Ego7Path = "res://gibt_es_nicht/arme7.glb";
         var cam = new Camera3D { Name = "OhneArmeKamera" }; host.AddChild(cam);
         string id = "rohr"; WeaponRig rig = null;
         try
         {
             rig = new WeaponRig { ItemProvider = () => id };
             cam.AddChild(rig);
+            // Vorlauf einmal über Axt und zurück: erster Aufruf neuer Codepfade (JIT) und erstes Laden des Axtmodells liegen sonst
+            // je nach Testreihenfolge im Messfenster (10.12.: 40 bzw. 2457 B je Bild bei gleichem Code)
             for (int i = 0; i < 60; i++) rig._Process(1f / 60f);
-            long b0 = GC.GetAllocatedBytesForCurrentThread();
+            id = "axt"; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
+            id = "rohr"; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
+            // Das Wechselbild (SetWeapon: Modell instanziieren, Ich-Sicht-Materialien) einmalig, getrennt ausgewiesen; die Grenze gilt für die übrigen
+            // 599 Bilder (Code-QS 10.12.: Test kippte 1 von 3 Läufen, weil die Wechselbelegung je nach GC/JIT um die Grenze lag)
+            long b0 = GC.GetAllocatedBytesForCurrentThread(), wechselB = 0;
             for (int i = 0; i < 600; i++)
             {
                 if (i == 100) rig.Swing();
                 if (i == 300) id = "axt";
+                long bi = GC.GetAllocatedBytesForCurrentThread(); var vor = rig.AktuelleWaffe;
                 rig._Process(1f / 60f);
+                if (rig.AktuelleWaffe != vor) wechselB += GC.GetAllocatedBytesForCurrentThread() - bi;   // das Bild, in dem SetWeapon läuft
             }
-            long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 600;
+            long per = (GC.GetAllocatedBytesForCurrentThread() - b0 - wechselB) / 600;
             bool gemeldet = WeaponRig.ArmeFehlerGemeldet;
-            return (per < 64 && gemeldet, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild (Wechsel lädt das Modell einmal), Fehlermeldung einmal sichtbar: {gemeldet}");
+            // Wechselbild eigene Grenze 32 KB (Code-QS 10.12.). Die früheren 1,5-MB-Ausreißer waren das erste Laden von axt.glb in den
+            // Modell-Cache (je nach Testreihenfolge im Fenster); der Vorlauf über die Axt lädt es jetzt vorher, im Fenster bleibt nur Instanziieren.
+            return (per < 64 && wechselB <= 32 * 1024 && gemeldet, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild ohne den Wechsel, Wechsel einmalig {wechselB} B (Grenze 32768 B), Fehlermeldung einmal sichtbar: {gemeldet}");
         }
         catch (Exception e) { return (false, "Ausnahme ohne Arme: " + e.Message); }
-        finally { WeaponRig.ArmsPath = alt; cam.Free(); }
+        finally { WeaponRig.ArmsPath = alt; WeaponRig.Ego7Path = alt7; cam.Free(); }
     }
 
     /// <summary>Bild-QS P1 8.12.: Beim Treffen liegt der Handrücken zum Auge (Knöchel vor dem Stiel, Finger umschließen ihn sichtbar),
@@ -424,7 +484,7 @@ public static class WaffenTest
         try
         {
             bool ok = true; var sb = new System.Text.StringBuilder();
-            foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" })
+            foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" }.Where(x => WeaponDefs.Get(x).Ego7 == null))   // 7DtD 1:1: Ego7Test
             {
                 id = w; rig.DebugPhase = null; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);   // 9.12.: Ziehen-Clip (bis 0,67 s) abwarten
                 var (vRuhe, tRuhe, _) = rig.SichtWerte(cam); float hfRuhe = rig.HandflaecheZurKamera(cam); float hgRuhe = rig.HandgelenkWinkel().gesamt;
@@ -605,7 +665,9 @@ public static class WaffenTest
             for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
             foreach (var (von, nach) in new[] { ("rohr", "machete"), ("machete", "axt"), ("axt", "rohr") })
             {
-                float soll = (DauerVon(WeaponDefs.Get(von).WegsteckenClip) ?? 0.18f) + (DauerVon(WeaponDefs.Get(nach).ZiehenClip) ?? 0.28f);   // ohne Clip: gerechnete Ein-/Ausblendung
+                WeaponDef dv = WeaponDefs.Get(von), dn = WeaponDefs.Get(nach);
+                float soll = (dv.Ego7 != null ? rig.ClipLaenge7(dv.Ego7.Weg) : DauerVon(dv.WegsteckenClip) ?? 0.18f)
+                           + (dn.Ego7 != null ? rig.ClipLaenge7(dn.Ego7.Ziehen) : DauerVon(dn.ZiehenClip) ?? 0.28f);   // ohne Clip: gerechnete Ein-/Ausblendung; 7DtD: Clip Holster/Unholster
                 id = nach; int n = 0; float maxW = 0f, minG = 1f;
                 while (n < 600 && !(rig.AktuelleWaffe == nach && rig.EquipFortschritt >= 1f))
                 {
@@ -613,7 +675,7 @@ public static class WaffenTest
                     if (rig.EquipFortschritt > 0.02f && rig.EquipFortschritt < 0.98f) { maxW = MathF.Max(maxW, rig.ClipRestWrist); minG = MathF.Min(minG, rig.ClipGewicht); }
                 }
                 float ist = n / 60f;
-                bool mitClip = WeaponDefs.Get(von).WegsteckenClip != null && WeaponDefs.Get(nach).ZiehenClip != null;
+                bool mitClip = dv.Ego7 == null && dn.Ego7 == null && dv.WegsteckenClip != null && dn.ZiehenClip != null;
                 bool okW = MathF.Abs(ist - soll) <= 3f / 60f && (!mitClip || (maxW <= 0.01f && minG >= 0.999f));
                 ok &= okW;
                 sb.Append($"{von}→{nach}: {ist:0.000} s (Soll {soll:0.000} s), Handgelenk ≤ {maxW * 1000f:0.0} mm neben der Bahn, Gewicht ≥ {minG:0.00}; ");
@@ -622,6 +684,83 @@ public static class WaffenTest
         }
         catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
         finally { cam.Free(); }
+    }
+
+    /// <summary>Lord 10.12. 15:01: Nahkampf auf 7DtD 1:1. Je Waffe: 7DtD-Arme sichtbar, eigene Arme aus, Clip = Ruhe bzw. Schlag aus waffen.json,
+    /// Waffe hängt am 7DtD-Faustanker Waffe7R (Anker ≤ 12 cm von der Hand), Schlagdauer = Cliplänge, alle vier Clips vorhanden,
+    /// erstes Schlagbild springt höchstens 10 mm (Überblendung), Rig ohne Belegung je Bild.</summary>
+    private static (bool, string) Ego7Test()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        var ids = WeaponDefs.All.Values.Where(d => d.Ego7 != null).Select(d => d.Id).ToArray();
+        if (ids.Length < 5) return (false, $"nur {ids.Length} Waffen mit ego7");
+        var cam = new Camera3D { Name = "Ego7Kamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = ids[0];
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            bool ok = true; var sb = new System.Text.StringBuilder();
+            foreach (var w in ids)
+            {
+                id = w; int n = 0; double maxWechselMs = 0;
+                while (n < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) { var swW = Stopwatch.StartNew(); rig._Process(1f / 60f); maxWechselMs = Math.Max(maxWechselMs, swW.Elapsed.TotalMilliseconds); n++; }
+                for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
+                var d = rig.Def; var e = d.Ego7; var err = new List<string>();
+                if (!rig.Ego7Aktiv) { ok = false; sb.Append($"{w}: 7DtD-Weg nicht aktiv; "); continue; }
+                Skeleton3D sk = null; void F(Node x) { if (x is Skeleton3D s) sk = s; foreach (var c in x.GetChildren()) F(c); } F(rig.Arme7);
+                int hb = sk?.FindBone("RightHand") ?? -1;
+                var handAtt = rig.Anker7.GetParent() as BoneAttachment3D;   // BoneAttachment RightHand des Pakets = gerenderte Hand
+                if (handAtt == null || handAtt.BoneIdx != hb) err.Add("Anker hängt nicht an RightHand");
+                Vector3 Hand() => Ego7HandGriff(rig).hand;
+                foreach (var c in new[] { e.Ruhe, e.Schlag, e.Ziehen, e.Weg }) if (rig.ClipLaenge7(c) <= 0f) err.Add($"Clip {c} fehlt");
+                if (!rig.Arme7.Visible) err.Add("7DtD-Arme unsichtbar");
+                if (rig.WeaponNode.GetParent() != rig.Anker7) err.Add("Waffe nicht am Anker Waffe7R");
+                if (rig.Clip7 != e.Ruhe) err.Add($"Ruhe spielt {rig.Clip7}");
+                Vector3 Anker() => (KnochenWelt(sk, hb) * rig.Anker7.Transform).Origin;
+                float ankerR = hb < 0 ? 9f : Anker().DistanceTo(Hand());
+                if (ankerR > 0.12f) err.Add($"Anker {ankerR * 1000f:0} mm von der Hand");
+                if (MathF.Abs(d.Dauer - rig.ClipLaenge7(e.Schlag)) > 0.01f) err.Add($"Dauer {d.Dauer:0.000} statt Clip {rig.ClipLaenge7(e.Schlag):0.000}");
+                var h0 = Hand(); rig._Process(1f / 60f); float ruheSchritt = Hand().DistanceTo(h0) * 1000f;
+                rig.Swing(); var hv = Hand(); float erster = -1f, maxAnker = ankerR; double maxSchlagMs = 0;
+                for (int i = 0; i < 6; i++)
+                {
+                    var swS = Stopwatch.StartNew(); rig._Process(1f / 60f); maxSchlagMs = Math.Max(maxSchlagMs, swS.Elapsed.TotalMilliseconds); var h = Hand();
+                    if (erster < 0f) erster = h.DistanceTo(hv) * 1000f;
+                    hv = h; maxAnker = MathF.Max(maxAnker, Anker().DistanceTo(h));
+                }
+                if (rig.Clip7 != e.Schlag) err.Add($"Schlag spielt {rig.Clip7}");
+                if (erster > 10f) err.Add($"erstes Schlagbild {erster:0} mm");
+                long b0 = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
+                long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
+                if (per > 64) err.Add($"{per} B je Bild");
+                if (maxWechselMs > 5 || maxSchlagMs > 5) err.Add($"Rig-Zeit beim ersten Wechsel {maxWechselMs:0.0} ms / ersten Schlag {maxSchlagMs:0.0} ms (Grenze 5 ms, Regel R)");
+                ok &= err.Count == 0;
+                sb.Append($"{w}: {e.Ruhe}/{e.Schlag} {d.Dauer:0.000} s, Anker {ankerR * 1000f:0}–{maxAnker * 1000f:0} mm, erstes Schlagbild {erster:0.0} mm (Ruhe {ruheSchritt:0.0}), {per} B/Bild, Rig erster Wechsel {maxWechselMs:0.00} ms, erster Schlag {maxSchlagMs:0.00} ms{(err.Count > 0 ? " FEHLER " + string.Join(", ", err) : "")}; ");
+            }
+            return (ok, sb.ToString());
+        }
+        catch (Exception ex) { return (false, "Ausnahme: " + ex.Message); }
+        finally { cam.Free(); }
+    }
+
+    /// <summary>Weltlage eines Knochens aus den lokalen Posen (Kette bis zur Wurzel). Im Testlauf (Bild 0) aktualisieren weder das Skelett
+    /// seine globalen Posen noch die BoneAttachments – die lokalen Posen schreibt der AnimationPlayer aber sofort.</summary>
+    internal static Transform3D KnochenWelt(Skeleton3D sk, int b)
+    {
+        var t = Transform3D.Identity;
+        for (int i = b; i >= 0; i = sk.GetBoneParent(i)) t = sk.GetBonePose(i) * t;
+        return sk.GlobalTransform * t;
+    }
+    /// <summary>7DtD-Weg im Test: (RightHand, Faustmitte am Stiel) in Weltlage, aus den lokalen Posen gerechnet.</summary>
+    internal static (Vector3 hand, Vector3 griff) Ego7HandGriff(WeaponRig rig)
+    {
+        var att = (BoneAttachment3D)rig.Anker7.GetParent(); var sk = (Skeleton3D)att.GetParent();
+        var h = KnochenWelt(sk, att.BoneIdx);
+        return (h.Origin, (h * rig.Anker7.Transform).Origin);   // Faustmitte (Anker Waffe7R), nicht der um den Versatz verschobene Modellursprung
     }
 
     private static float? DauerVon(string clip)
@@ -645,7 +784,7 @@ public static class WaffenTest
         try
         {
             var sb = new System.Text.StringBuilder(); bool ok = true;
-            foreach (var w in new[] { "axt", "vorschlaghammer", "rohr", "machete" })
+            foreach (var w in new[] { "axt", "vorschlaghammer", "rohr", "machete" }.Where(x => WeaponDefs.Get(x).Ego7 == null))   // 7DtD 1:1: Überblendung im Ego7Test
             {
                 id = w; for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
                 Vector3 prev = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero); float sprung = 0f, ruheSchritt = 0f, erster = 0f;
