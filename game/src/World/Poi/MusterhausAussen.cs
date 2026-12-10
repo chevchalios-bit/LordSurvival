@@ -39,11 +39,12 @@ internal static class MusterhausAussen
         void Prop(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, false, lift);
         void Lit(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, true, lift);
         bool ohneErde = System.Environment.GetEnvironmentVariable("LS_AUSSEN_OHNE_ERDE") == "1";   // nur Fehlersuche Vorschau
+        Rect2 rasen = default;   // örtlich: Grundstück + 0,5 m vor dem Zaun mit eigenem Boden (Rasen), dort gelten Erd-Decals immer
         void Bew(string art, float x, float z, float a, float h, float nx = 0f, float nz = 1f)
         {
             if (ohneErde && art == "erde") return;
             // Bild-QS A2 P1: wo das Gelände schon Erde/Weg ist (DirtMask/RoadMask der Welt), kein zusätzliches Erd-Decal (dessen Textur zeigte weiße Pixel)
-            if (art == "erde" && (w.DirtMask(X0 + x, Z0 + z) > 0.85f || w.RoadMask(X0 + x, Z0 + z) > 0.5f)) return;
+            if (art == "erde" && !rasen.HasPoint(new Vector2(x, z)) && (w.DirtMask(X0 + x, Z0 + z) > 0.85f || w.RoadMask(X0 + x, Z0 + z) > 0.5f)) return;
             p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
         }
 
@@ -146,6 +147,25 @@ internal static class MusterhausAussen
                 }
                 prevY = y;
             }
+        }
+        // ---- Eigener Boden (Bild-QS R1m P1: Zaunfuß stand auf nacktem Ortsboden der Siedlung): Grundstück bis 0,5 m vor dem Zaun als
+        // Geländedecke im Geländematerial (Art.Terrain, gleiche Grasnarbe wie die Welt, Vertexfarbe r = 0 = keine Erde), außen 1 m Übergang
+        // auf die Maske der Welt (keine harte Kante, S10). Erdwege/Einfahrt liegen als Decals darauf. Höhen je Rasterpunkt aus dem Gelände.
+        {
+            float gx0 = fx0 - 1.5f, gz0 = fz0 - 1.5f; int nx = fx1 - fx0 + 4, nz = fz1 - fz0 + 4;
+            rasen = new Rect2(fx0 - 0.5f, fz0 - 0.5f, fx1 - fx0 + 2f, fz1 - fz0 + 2f);
+            float by = u.Ground(X0 + gx0, Z0 + gz0);
+            var hs = new System.Text.StringBuilder(); var ms = new System.Text.StringBuilder();
+            for (int k = 0; k <= nz; k++)
+                for (int i = 0; i <= nx; i++)
+                {
+                    float x = gx0 + i, z = gz0 + k; bool rand = i == 0 || k == 0 || i == nx || k == nz;
+                    int hc = (int)MathF.Round((u.Ground(X0 + x, Z0 + z) - by) * 100f);
+                    int mr = rand ? (int)MathF.Round(w.DirtMask(X0 + x, Z0 + z) * 255f) : 0;
+                    if (hs.Length > 0) { hs.Append(','); ms.Append(','); }
+                    hs.Append(hc); ms.Append(mr);
+                }
+            p.Deko.Add((new Vector3(X0 + gx0, by, Z0 + gz0), new Vector2(0, 1), FormattableString.Invariant($"rasen:{nx}:{nz}:1:{hs}:{ms}")));
         }
         // Pfosten an jedem offenen Ende (Tor, Einfahrt)
         // Eckpfosten (Bild-QS A2: Sockel-/Lattenenden an den Ecken sauber fassen), 12 cm, Gelände bis Lattenoberkante + 5 cm

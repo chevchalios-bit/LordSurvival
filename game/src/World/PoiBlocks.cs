@@ -1340,6 +1340,31 @@ public static partial class PoiBlocks
                 st.Root.AddChild(new MeshInstance3D { Mesh = TreeModels.Broad((int)(SeedOf(pos) % 997)), Position = pos, Rotation = new Vector3(0, (SeedOf(pos) % 628) / 100f, 0), Name = "Hofbaum" });
                 continue;
             }
+            if (set.StartsWith("rasen:"))
+            {
+                // Eigener Boden des Grundstücks (MusterhausAussen): Raster nx × nz Felder, Abstand st, Höhen in cm relativ zu pos.Y,
+                // Erdmaske 0–255 je Punkt als Vertexfarbe r wie TerrainManager (g Straße, b Verschleiß = 0, a = 1 kein Walddach)
+                var a = set.Split(':'); var ci = System.Globalization.CultureInfo.InvariantCulture;
+                int nx = int.Parse(a[1]), nz = int.Parse(a[2]); float stp = float.Parse(a[3], ci);
+                var hh = a[4].Split(','); var mm = a[5].Split(',');
+                var su = new SurfaceTool(); su.Begin(Mesh.PrimitiveType.Triangles);
+                for (int k = 0; k <= nz; k++)
+                    for (int i = 0; i <= nx; i++)
+                    {
+                        int j = k * (nx + 1) + i;
+                        su.SetNormal(Vector3.Up);
+                        su.SetColor(new Color(int.Parse(mm[j]) / 255f, 0, 0, 1));
+                        su.AddVertex(new Vector3(i * stp, int.Parse(hh[j]) / 100f + 0.02f, k * stp));
+                    }
+                for (int k = 0; k < nz; k++)
+                    for (int i = 0; i < nx; i++)
+                    {
+                        int v0 = k * (nx + 1) + i, v1 = v0 + 1, v2 = v0 + nx + 1, v3 = v2 + 1;
+                        su.AddIndex(v0); su.AddIndex(v1); su.AddIndex(v2); su.AddIndex(v1); su.AddIndex(v3); su.AddIndex(v2);
+                    }
+                st.Root.AddChild(new MeshInstance3D { Mesh = su.Commit(), MaterialOverride = Art.Terrain, Position = pos, Name = "Rasen", CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                continue;
+            }
             if (set.StartsWith("busch:") || set.StartsWith("unkraut:") || set.StartsWith("erde:"))
             {
                 // TA-Bewuchs (Art.Busch/Unkraut: Kreuzquads, Fuß im Ursprung; Art.ErdFleck: Decal länge × breite, Länge entlang dir)
@@ -1448,7 +1473,7 @@ public static partial class PoiBlocks
             int side = b.DoorSide;
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
             // fluchtartig verlassen: Haustür steht offen (Ausgangszustand, siehe Interactable.Initial)
-            if (p.State == PoiState.Intakt) { leaf.Initial = 1; iw.SetState(leaf, 1); }
+            if (p.State == PoiState.Intakt && System.Environment.GetEnvironmentVariable("LS_TUER_ZU") != "1") { leaf.Initial = 1; iw.SetState(leaf, 1); }   // LS_TUER_ZU nur Vorschau (Gegenlichtbild Anschlag)
         }
         // weitere Türblätter der angemeldeten Arten (Plan.Leaves)
         foreach (var (lpos, lout, ly, lopen) in p.Leaves)

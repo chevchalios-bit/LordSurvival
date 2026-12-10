@@ -638,7 +638,7 @@ internal static class Musterhaus
         var innenTueren = og ? new HashSet<(int, int)> { (2, 5), (5, 5), (3, 7), (4, 6) } : new HashSet<(int, int)> { (2, 5), (5, 5), (4, 6) };
         // Räume: Innenflächen (x0, z0, x1, z1), Stoff, Raumkennung (Tapetenmuster)
         var raeume = og
-            ? new[] { (0.625f, 0.625f, 4.375f, 5.375f, "Tapete", 2), (4.625f, 0.625f, 8.375f, 5.375f, "Tapete", 3), (0.625f, 5.625f, 4.375f, 7.375f, "Tapete", 4),
+            ? new[] { (0.625f, 0.625f, 4.375f, 5.375f, "Tapete", 2), (4.625f, 0.625f, 8.375f, 5.375f, "Kinder", 3), (0.625f, 5.625f, 4.375f, 7.375f, "Tapete", 4),
                       (0.625f, 7.625f, 4.375f, 10.375f, "PutzBad", 0), (4.625f, 5.625f, 8.375f, 10.375f, "Tapete", 4) }
             : new[] { (0.625f, 0.625f, 8.375f, 5.375f, "Tapete", 1), (0.625f, 5.625f, 4.375f, 10.375f, "PutzKueche", 0), (4.625f, 5.625f, 8.375f, 10.375f, "Vertaefelung", 0) };
         foreach (var (rx0, rz0, rx1, rz1, stoff, rid) in raeume)
@@ -658,8 +658,11 @@ internal static class Musterhaus
                         var pos = new Vector3(p.X0 + (alongX ? mid : n), y0 + dy + 0.5f, p.Z0 + (alongX ? n : mid));
                         var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
                         // Putz gestrichen (Scan mittelgrau, wirkte roh wie Beton): Küche cremeweiß, Bad hell blaugrau
-                        var c = stoff switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), _ => rid == 3 ? (1.30f, 1.08f, 0.72f) : (1f, 1f, 1f) };   // Kinderzimmer warm getönt (Bild-QS R1l P2: Eltern/Kinder gleicher Ton)
-                        var bm = stoff.StartsWith("Putz") ? "Putz" : stoff;
+                        // Kinderzimmer (Ober-QS R1m Auflage: deutlich anders als Eltern, Tönung auf Tapete wirkte kaum): unten Vertäfelung, darüber
+                        // Putz in hellem Mintgrün gestrichen
+                        bool kiUnten = stoff == "Kinder" && dy == 0;
+                        var c = stoff switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), "Kinder" => kiUnten ? (1f, 1f, 1f) : (1.20f, 1.55f, 1.30f), _ => (1f, 1f, 1f) };
+                        var bm = stoff == "Kinder" ? (kiUnten ? "Vertaefelung" : "Putz") : stoff.StartsWith("Putz") ? "Putz" : stoff;
                         p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{bm}_{rid}")));
                     }
                     for (float a = u0; a < u1 - 0.001f;)
