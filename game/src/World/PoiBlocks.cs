@@ -1175,6 +1175,25 @@ public static partial class PoiBlocks
         foreach (var c in n.GetChildren()) Verwittern(c);
     }
 
+    private static readonly Dictionary<string, List<(Mesh mesh, Transform3D local, Material mat)>> moebelTeile = new();
+    /// <summary>Netze eines Möbelmodells mit ihrer Lage relativ zum Modellursprung (einmal je Datei gelesen) für das MultiMesh je POI.</summary>
+    private static List<(Mesh mesh, Transform3D local, Material mat)> MoebelTeile(string file)
+    {
+        if (moebelTeile.TryGetValue(file, out var l)) return l;
+        l = new List<(Mesh, Transform3D, Material)>();
+        var root = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
+        void Walk(Node n, Transform3D t)
+        {
+            var tt = n is Node3D n3 && n != root ? t * n3.Transform : t;
+            if (n is MeshInstance3D mi && mi.Mesh != null) l.Add((mi.Mesh, tt, mi.MaterialOverride));
+            foreach (var ch in n.GetChildren()) Walk(ch, tt);
+        }
+        Walk(root, Transform3D.Identity);
+        root.Free();
+        moebelTeile[file] = l;
+        return l;
+    }
+
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
         var p = Design(w, b, bunker, r);
@@ -1269,6 +1288,7 @@ public static partial class PoiBlocks
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
         // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
+        var moebelBatch = new Dictionary<string, List<Transform3D>>();   // Möbelmodelle je Datei gesammelt: ein MultiMesh je Teilnetz statt je Möbel (Liste P)
         foreach (var (pos, dir, set) in p.Deko)
         {
             if (set.StartsWith("m:"))
@@ -1280,7 +1300,10 @@ public static partial class PoiBlocks
                 float kz = mf.Length > 2 ? Mathf.DegToRad(float.Parse(mf[2], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
                 var mod = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
                 mod.Position = pos; mod.Rotation = new Vector3(kx, MathF.Atan2(dir.X, dir.Y), kz); mod.Name = file;
-                foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).VisibilityRangeEnd = 40f;   // Innenleben ab 40 m aus (Liste P)
+                // Gezeichnet wird über das MultiMesh der Datei (unten); das Modell selbst bleibt für Kollision und Leuchte, seine Netze unsichtbar
+                foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).Visible = false;
+                if (!moebelBatch.TryGetValue(file, out var tl)) moebelBatch[file] = tl = new List<Transform3D>();
+                tl.Add(new Transform3D(Basis.FromEuler(mod.Rotation), pos));
                 st.Root.AddChild(mod);
                 float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" or "tischlampe_buero" => 0.45f, _ => float.NaN };
                 if (!float.IsNaN(ly))
@@ -1418,6 +1441,17 @@ public static partial class PoiBlocks
             Verwittern(car);
             st.Root.AddChild(car);
         }
+        foreach (var (file, tl) in moebelBatch)
+            foreach (var (mesh, local, mat) in MoebelTeile(file))
+            {
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = mesh, InstanceCount = tl.Count };
+                for (int i = 0; i < tl.Count; i++) mm.SetInstanceTransform(i, tl[i] * local);
+                st.Root.AddChild(new MultiMeshInstance3D
+                {
+                    Multimesh = mm, Name = "Moebel_" + file, MaterialOverride = mat, VisibilityRangeEnd = 40f,   // Innenleben ab 40 m aus (Liste P)
+                    CastShadow = Structure.DetailSchatten ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+                });
+            }
         // Lampen (S17, Ober-QS-Auflage Liste P): warmes Licht nur nah, ohne Schatten, aus ab 30 m
         foreach (var (c, sz, name, _) in p.Props)
             if (name == "Lampe")
