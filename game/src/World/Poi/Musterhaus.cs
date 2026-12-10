@@ -248,7 +248,8 @@ internal static class Musterhaus
 
         // Schornsteinkasten außen am hinteren Giebel (Leitbild: gemauerter Kamin an der Giebelwand), 2 × 1 Zellen, über den First
         int ridge = Roof + W / 2;
-        foreach (int lx in new[] { 3, 4 })
+        // Lord 10.12. „versetzt/zweistufig“: Schornstein so breit wie der Feuerkasten (x 3–5), eine Flucht vom Boden bis über den First
+        foreach (int lx in new[] { 3, 4, 5 })
         {
             var (x, z) = L(lx, -1);
             for (int y = Y - 1; y <= ridge + 1; y++) Put(p, x, y, z, y > ridge - 1 && lx == 4 ? BShape.Schornstein : BShape.Block, PlinthMat, 0, Part.Wand);
@@ -267,7 +268,7 @@ internal static class Musterhaus
             var (ox, oz) = L(4, 0); p.Cells.Remove((ox, Y, oz));
             // Lord 10.12. „2 Türme neben dem Kamin“: Wange und Rückwand standen als zwei versetzte Einzelklötze. Jetzt EIN Kaminsockel
             // 3 × 2 Zellen (x 3–5, z −2…−1) bis Y + 1, oben eine durchgehende Abdeckplatte; Schornstein x 3–4 steigt aus dem Sockel auf
-            foreach (var (lx, lz) in new[] { (5, -1), (3, -2), (4, -2), (5, -2) })
+            foreach (var (lx, lz) in new[] { (3, -2), (4, -2), (5, -2) })
             {
                 var (x, z) = L(lx, lz);
                 for (int y = Y - 1; y <= Y + 1; y++) Put(p, x, y, z, BShape.Block, PlinthMat, 0, Part.Wand);
