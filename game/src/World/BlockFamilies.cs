@@ -23,6 +23,24 @@ public static class BlockFamilies
         if (p.Length == 0) return;
         _o.Add(new Blocks.Def { Key = key, Name = name, Cat = _cat, Group = _grp ?? name, Parts = p });
     }
+    /// <summary>Form mit Beiteilen (fester Baustoff Blech, z. B. Rinne am Dachüberstand): erst die Teile im Blockbaustoff, dann die Beiteile.</summary>
+    private static void AddT(string key, string name, BlockPoly[] main, params BlockPoly[] trim)
+    {
+        var m = main.Where(x => x != null).ToArray();
+        var t = trim.Where(x => x != null).ToArray();
+        if (m.Length == 0 || t.Length == 0) { Add(key, name, m.Concat(t).ToArray()); return; }
+        _o.Add(new Blocks.Def { Key = key, Name = name, Cat = _cat, Group = _grp ?? name, Parts = m.Concat(t).ToArray(), TrimFrom = m.Length });
+    }
+    private static void AddWidthsT(string key, string name, int count, BlockPoly[] main, BlockPoly[] trim)
+    {
+        for (int i = 0; i < count && i < Widths.Length; i++)
+        {
+            var w = Widths[i];
+            AddT(key + w.key, name + w.name, Narrow(main, w.x0, w.x1), Narrow(trim, w.x0, w.x1));
+        }
+    }
+    /// <summary>Konvexes Prisma entlang x aus einem Vieleck in der z-y-Ebene.</summary>
+    private static BlockPoly PrismX(IList<Vector2> zy, float x0, float x1) => BlockPoly.PrismY(zy, x0, x1).Map(v => new Vector3(v.Y, v.Z, v.X));
     private static void Cat(string c, string g = null) { _cat = c; _grp = g; }
 
     private static BlockPoly Bx(float x0, float y0, float z0, float x1, float y1, float z1) =>
@@ -105,6 +123,14 @@ public static class BlockFamilies
 
     /// <summary>Konvexes Vieleck in der x-z-Ebene (Grundriss), Höhe y0..y1.</summary>
     private static BlockPoly Prism(float y0, float y1, params Vector2[] xz) => BlockPoly.PrismY(xz, y0, y1)?.Clip(0, -1, 0, 0)?.Clip(0, 1, 0, 1);
+    /// <summary>Rohr von a nach b (Achsrichtung beliebig, 8-eckig umschrieben), beschnitten auf die Zelle.</summary>
+    private static BlockPoly Tube(Vector3 a, Vector3 b, float r)
+    {
+        float len = (b - a).Length();
+        var basis = new Basis(new Quaternion(Vector3.Up, (b - a) / len));
+        return ClipCell(BlockPoly.PrismY(Arc(0, 0, r / MathF.Cos(MathF.PI / 12), 0, 360, 12, false), 0, len).Map(v => a + basis * v));
+    }
+
     private static BlockPoly ClipCell(BlockPoly p) => p?.Clip(-1, 0, 0, 0)?.Clip(1, 0, 0, 1)?.Clip(0, -1, 0, 0)?.Clip(0, 1, 0, 1)?.Clip(0, 0, -1, 0)?.Clip(0, 0, 1, 1);
 
     /// <summary>Kreis-Vieleck um (cx, cz), Radius r, Winkel a0..a1 (Grad), n Abschnitte; mit Mittelpunkt bei Teilkreisen.</summary>
@@ -176,8 +202,59 @@ public static class BlockFamilies
         ZaunExtras();
         RuinenExtras();
         Ergaenzungen();
+        Entwaesserung();
         var r = _o; _o = null;
         return r;
+    }
+
+    // ---- Dachentwässerung (am Katalogende angehängt, damit bestehende Kennungen und Stichproben gleich bleiben)
+
+    private static void Entwaesserung()
+    {
+        Cat("Dach", "Rinnen und Fallrohre");
+        // Dachentwässerung (Lord 9.12. „Dachrinnen … an und auf den Häusern“, Musterhaus): Vorbild hat Rinnen und dünne Rohre als Formen.
+        // Rinne am Dachüberstand dpu (Lage 0: Wand auf +z, Traufkante/Stirnbrett bei z 0,47–0,5): hängt vor dem Stirnbrett, Oberkante unter der Tropfkante.
+        {
+            // Halbrundrinne Ø 15 cm (Mitte z 0,395 / y 0,47, Blech 1,5 mm → 1,5 cm Wand) mit Wulst vorn; Rinne, Stutzen, Rohre und Schellen sind Beiteile aus Blech.
+            const float gz0 = 0.32f, gz1 = 0.47f, gy1 = 0.47f, gw = 0.015f, cz = 0.395f, gr = 0.075f;
+            Vector2 R(float a, float r) => new(cz + r * MathF.Cos(a * MathF.PI / 180f), gy1 + r * MathF.Sin(a * MathF.PI / 180f));
+            BlockPoly[] Gutter(float x0, float x1)
+            {
+                var l = new List<BlockPoly>();
+                for (int i = 0; i < 6; i++) { float a0 = 180 + 30 * i, a1 = a0 + 30; l.Add(PrismX(new[] { R(a0, gr), R(a1, gr), R(a1, gr - gw), R(a0, gr - gw) }, x0, x1)); }
+                l.Add(Tube(new Vector3(x0, gy1, gz0 + 0.006f), new Vector3(x1, gy1, gz0 + 0.006f), 0.012f));   // Wulst
+                return l.ToArray();
+            }
+            BlockPoly Cap(float x0, float x1) => PrismX(Arc(cz, gy1, gr, 180, 360, 6, false), x0, x1);
+            const float px = 0.15f, pz = 0.395f, wz = 0.94f, pr = 0.045f;   // Ablauf 0,15 vom Zellrand, Fallrohr an der Wand bei z 0,94
+            BlockPoly Clamp(float y, float z) => Tube(new Vector3(px, y, z), new Vector3(px, y + 0.03f, z), pr + 0.008f);
+            foreach (var t in new[] { 0.125f, 0.25f })
+            {
+                float d = t * 1.4142f;
+                var over = new[] { Ramp(0, 1)?.Clip(new Vector3(0, -1, 1), d)?.Clip(0, 0, -1, -0.5f), Bx(0, 0.5f - d - 0.06f, 0.47f, 1, 0.5f, 0.5f) };
+                AddWidthsT($"dpur_{K(t)}", $"Dachüberstand 45° {Fr(t)} mit Dachrinne", 3, over, Gutter(0, 1));
+                AddWidthsT($"dpure_{K(t)}", $"Dachüberstand 45° {Fr(t)} mit Rinnenende", 2, over, Gutter(0, 1).Append(Cap(0, gw)).ToArray());
+                AddT($"dpura_{K(t)}", $"Dachüberstand 45° {Fr(t)} mit Rinnenablauf", over, Gutter(0, 1).Append(Cyl(px, pz, pr, 0, gy1 - gr + 0.005f)).ToArray());
+            }
+            Add("fr_s", "Fallrohr-Knie vom Rinnenablauf an die Wand",
+                Tube(new Vector3(px, 1, pz), new Vector3(px, 0.93f, pz), pr), Tube(new Vector3(px, 0.95f, pz), new Vector3(px, 0.4f, wz), pr), Tube(new Vector3(px, 0.42f, wz), new Vector3(px, 0, wz), pr));
+            Add("fr_g", "Fallrohr an der Wand mit Schelle", Tube(new Vector3(px, 0, wz), new Vector3(px, 1, wz), pr), Clamp(0.6f, wz), Bx(px - 0.02f, 0.6f, wz, px + 0.02f, 0.63f, 1));
+            Add("fr_a", "Fallrohr-Auslauf unten", Tube(new Vector3(px, 1, wz), new Vector3(px, 0.2f, wz), pr), Tube(new Vector3(px, 0.22f, wz), new Vector3(px, 0.05f, wz - 0.17f), pr));
+            // freie Rinne (Profil wie „rinne“): Ende und Außenecke
+            var rn = new[] { Bx(0, 0.88f, 0, 1, 0.9f, 0.15f), Bx(0, 0.88f, 0, 1, 1, 0.02f), Bx(0, 0.88f, 0.13f, 1, 1, 0.15f) };
+            Add("rinne_e", "Dachrinne, Ende", rn.Append(Bx(0, 0.88f, 0, gw, 1, 0.15f)).ToArray());
+            var rz = new[] { Bx(0, 0.88f, 0.15f, 0.15f, 0.9f, 1), Bx(0, 0.88f, 0.15f, 0.02f, 1, 1), Bx(0.13f, 0.88f, 0.15f, 0.15f, 1, 1) };
+            Add("rinne_ea", "Dachrinne, Außenecke", rn.Concat(rz).ToArray());
+            // Dünne Wand mittig (q_r8_r8_m2, z 0,375–0,625, Musterhaus): Fallrohr liegt in der Wandzelle an der Außenseite (z 0,32), Rohr als Beiteil aus Blech.
+            // Knie über zwei Zellen: fr_s2 in der Überstandsspalte unter dem Ablauf, wfr_s in der Wandzelle daneben (eine gerade Linie).
+            const float tz = 0.32f;
+            var a0 = new Vector3(px, 0.9f, pz); var a1 = new Vector3(px, 0.1f, 1 + tz);
+            BlockPoly[] Wall() => new[] { Bx(0, 0, 0.375f, 1, 1, 0.625f) };
+            Add("fr_s2", "Fallrohr-Knie vom Rinnenablauf zur dünnen Wand (Teil vor der Wand)", Tube(new Vector3(px, 1, pz), new Vector3(px, 0.88f, pz), pr), Tube(a0, a1, pr));
+            AddT("wfr_s", "Wand dünn mit Fallrohr-Knie (Teil in der Wandzelle)", Wall(), Tube(a0 - new Vector3(0, 0, 1), a1 - new Vector3(0, 0, 1), pr), Tube(new Vector3(px, 0.12f, tz), new Vector3(px, 0, tz), pr));
+            AddT("wfr_g", "Wand dünn mit Fallrohr und Schelle", Wall(), Tube(new Vector3(px, 0, tz), new Vector3(px, 1, tz), pr), Clamp(0.6f, tz), Bx(px - 0.02f, 0.6f, tz, px + 0.02f, 0.63f, 0.375f));
+            AddT("wfr_a", "Wand dünn mit Fallrohr-Auslauf", Wall(), Tube(new Vector3(px, 1, tz), new Vector3(px, 0.2f, tz), pr), Tube(new Vector3(px, 0.22f, tz), new Vector3(px, 0.05f, tz - 0.17f), pr));
+        }
     }
 
     // ---- Würfel, Platten, Wände, Balken, Klötze: alle Kästen aus Achtel-/Viertelmaßen

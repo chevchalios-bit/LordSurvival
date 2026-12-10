@@ -12,6 +12,7 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 | `game/assets/materials/blocks/*` (albedo, normal_gl, orm, material.json) | Oberflächen der Blockmaterialien Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton | Quixel Megascans über Fab (IDs in je `material.json`), Lords Fab-Konto | Fab Standard License: Nutzung im Spiel erlaubt, auch außerhalb von Unreal; Rohdateien nicht einzeln weitergeben | nein | 6.12.2026 |
 | `game/assets/materials/kiste/*` (albedo, normal_gl, orm, material.json, 1K) | Lagerkiste: Holz „Wooden Planks“ tiynbcjbw, Eisen „Rusty Metal Sheet“ tkdicbgew | Quixel Megascans über Fab, Lords Fab-Konto (aus `lordsurvival/assets/texturen/materialien_1k`) | Fab Standard License: Nutzung im Spiel erlaubt; Rohdateien nicht einzeln weitergeben | nein | 6.12.2026 |
 | `game/assets/models/kisten/*.glb` | Beutekisten in 5 Zuständen (intakt, abgenutzt, offen, zerstoert, truemmer), Bretterkiste v2 | eigene Geometrie des Asset-Threads (`lordsurvival/assets/fab_kisten/werkzeug/bau.py`); Holz Quixel Megascans „Wood Planks“ throbglfw über Fab, Lords Fab-Konto | eigenes Werk; Scan-Anteil Fab Standard License (Megascans), Rohdateien nicht einzeln weitergeben | nein | 6.12.2026 |
+| `game/assets/moebel_muster/{kommode_1,couchtisch_1,schrank_gross,stehlampe_holz,haengeleuchte,tischlampe_buero,stuhl_holz_alt,stuhl_holz_weiss,tellerregal,kinderbett}.glb` | Musterhaus-Möbel: Kommode, Couchtisch, Kleiderschrank, Stehlampe, Hängeleuchte, Bürolampe, zwei Holzstühle, Tellerregal, Kinderbett (Bed Wood Single) (umgewandelt: Ursprung unten mittig, Kollision nach Form) | Quixel Megascans über Fab, Lords Fab-Konto: `Residential_European_Rural_Furniture_*` (Rural_Dresser_Wood_01, Rural_Table_Wood_Low_01, Stühle, Tellerregal), `Historic_Mansion_Furniture_*` (Mansion_Wardrobe_Wood_Large), Wooden_Floor_Lamp, Lighting_Fixtures_Set_1, Urban_Office_Lamp (Herkunft je Teil: Projektdateien `lordsurvival/assets/KATALOG.md`, Gruppen 3a/3c/3d) | Fab Standard License: Nutzung im Spiel erlaubt, auch außerhalb von Unreal; Rohdateien nicht einzeln weitergeben | nein | 9.12.2026 |
 | `game/assets/ui/fonts/Barlow*.ttf`, `OFL.txt` | Schriften Barlow und Barlow Condensed der Oberfläche | Jeremy Tribby, Barlow (github.com/jpt/barlow, Google Fonts) | SIL Open Font License 1.1: Einbetten und Weitergabe im Spiel erlaubt, Lizenztext liegt bei, Schrift nicht einzeln verkaufen | Lizenztext mitliefern (liegt bei) | 6.12.2026 |
 | `game/assets/ui/icons/*.png` | Symbole der Oberfläche (Reiter, Kategorien, Knöpfe, Zeichen) | eigenes Werk: SVG-Pfade vom UI-Designer, gerendert mit Chromium (Generator in Projektdateien `lordsurvival/ui/`) | eigenes Werk | – | 6.12.2026 |
 | `game/assets/ui/menu/hintergrund.jpg` | Hintergrundbild Hauptmenü | eigenes Rendering „z2_dorf“ (Blender Cycles, eigene Szene, Projektdateien `lordsurvival/konzeptgrafiken/blender/`) | eigenes Werk | – | 6.12.2026 |
@@ -31,9 +32,10 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 | `game/assets/sounds/welt/tuer_metall_*` (geschnitten, Tonhöhe, geschichtet) | Stahltür auf/zu | Sonniss GDC 2026: InMotionAudio „USA Hotel“ (Treppenhaustür); Kenney „Impact Sounds“ (CC0) | Sonniss GDC Bundle EULA / CC0 1.0 | nein | 8.12.2026 |
 | `game/assets/sounds/welt/tuer_holz_*` (aus Einzelteilen gebaut) | Holztür auf/zu: Klinke, Knarzen, Schlag, Riegel | Kenney „RPG Audio“, „Impact Sounds“ (CC0); Sonniss GDC 2026: 344 Audio „Cinema Experience Vol. 1“, Epic Stock Media „HD Lock And Mechanism Sound Design Kit“ | CC0 1.0 / Sonniss GDC Bundle EULA | nein | 8.12.2026 |
 | `game/assets/sounds/waffen/schuss_makarov_pm*`, `makarov_pm_*`, `waffe_*` (geschnitten, mono, gepegelt; Schuss mit Raumanteil aus Vanilla-Fernschuss) | Makarov: Schuss nah/fern/Schalldämpfer, Leerklick, Nachladen in Teilen, Zielen; allgemein Ziehen, Wegstecken, Waffenbewegung | **ROT** – aus Lords 7DtD-Installation (Lord 8.12. 16:11 „Alle Waffen Sounds aus meinen Mods nehmen“): zz_UL_LordWaffen (makarovpm.unity3d, Izayo-Prefab), GManEFTWeaponAudio, 7 Days to Die Vanilla (weapons.bundle). Herkunft je Clip: Lords PC `I:\LordSurvival\_quellen\sounds\waffen_mods\katalog.csv` | Rechte bei den Mod-Autoren bzw. The Fun Pimps; nur für Lords privates Projekt, vor jeder Weitergabe ersetzen (`game/assets/sounds/waffen/LIZENZ_ROT.txt`) | – | 8.12.2026 |
+| `game/assets/animation/ego/ego_nahkampf_7d_einhand.glb/.json`, `ego_nahkampf_7d_beid.glb/.json` (+ `.glb.import`) | Ego-Nahkampfbewegungen Keule/Rohr, Machete, Axt, Vorschlaghammer (ruhe, schlag, schwer, ziehen, wegstecken), auf LS-Mensch v2.1 übertragen (tools/animation/sieben) | **ROT:** Vanilla 7 Days to Die (The Fun Pimps), per AssetRipper aus dem Spiel ausgelesen (Lord 8.12. 20:10) | proprietär, keine Lizenz zur Weitergabe | entfällt: NUR PRIVAT, vor jeder Weitergabe/Veröffentlichung ersetzen | privat, Grundgerüst 9.12.2026 |
 | alle übrigen Modelle, Shader, Texturen aus Code, Karten, Texte | Gelände, Häuser, Bäume, Gras, Himmel, Wasser, Händler, Ersatz-Zombiefigur | eigenes Werk (LordSurvival) | eigenes Werk | – | – |
 
-Kein Inhalt aus 7 Days to Die, Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
+Kein Inhalt aus 7 Days to Die außer den ROT markierten Teilen (nur privat, Lord 6.12.), kein Inhalt aus Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
 Umwandlung ins Spiel: `tools/zombies/import_zombies.gd` (15 Bilder/s, Texturen GPU-komprimiert, Normale oktaedrisch).
 
 ## Geplante Physik-Erweiterungen (Lord 6.12. 15:43, noch nicht im Repo)
@@ -50,6 +52,29 @@ Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Ma
 | Bounded Buoyancy | Godot Asset Library | MIT | Auftrieb (Welt) | geplant, Welt-Thread |
 | Bone Cloth + SpringBoneSimulator3D | Asset Library / Godot eingebaut | MIT | Stoff/Kleidung (Technical Artist) | geplant |
 
+## Deko- und Müll-Modelle (Z34–Z47)
+
+Je Teil Lizenzart in `docs/LIZENZEN_DEKO.md` und im Teil-Eintrag von `game/assets/deko/deko_musterhaus.json`: Poly Haven/ambientCG = CC0, Megascans/Fab = Fab Standard (im Spiel erlaubt, Rohdateien nicht weitergeben). Rot = „nur Unreal“ oder ungeklärt (derzeit 3 Teile aus Construction_VOL2: farbeimer, kabeltrommel, schubkarre; nicht im Musterhaus-Satz), nur gekennzeichnet zeigen.
+
+Gemälde in den Bilderrahmen (bilderrahmen_*_v12–v27): Motiv Public Domain + Rahmen Eigenbau. 16 Gemälde von Wikimedia Commons, alle Maler 1898 oder früher gestorben; Reproduktionen gemeinfreier Bildwerke sind nach § 68 UrhG nicht geschützt (Ober-QS 09.12.2026 FREI):
+
+- bilderrahmen_gefallen_v18: Fjodor Wassiljew († 1873), Fyodor Vasilyev - Thaw - Google Art Project.jpg – https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_-_Thaw_-_Google_Art_Project.jpg
+- bilderrahmen_gefallen_v24: Théodore Rousseau († 1867), Sortie de forêt à Fontainebleau, soleil couchant par Théodore Rousseau.jpg – https://commons.wikimedia.org/wiki/File:Sortie_de_for%C3%AAt_%C3%A0_Fontainebleau,_soleil_couchant_par_Th%C3%A9odore_Rousseau.jpg
+- bilderrahmen_gefallen_v27: Pieter Claesz († 1660), Pieter Claesz - still life famsf.jpg – https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_still_life_famsf.jpg
+- bilderrahmen_gross_v12: Iwan Schischkin († 1898), Ivan Ivanovich Shishkin - Rye field, 1878.jpg – https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field,_1878.jpg
+- bilderrahmen_gross_v16: Alexei Sawrassow († 1897), RooksBackOfSavrasov.jpg – https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg
+- bilderrahmen_gross_v20: John Constable († 1837), John Constable - The Hay Wain (1821).jpg – https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg
+- bilderrahmen_gross_v23: Meindert Hobbema († 1709), Meindert Hobbema 001.jpg – https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg
+- bilderrahmen_klein_v14: Iwan Schischkin († 1898), At the Edge of a Birch Grove (Shishkin).jpg – https://commons.wikimedia.org/wiki/File:At_the_Edge_of_a_Birch_Grove_(Shishkin).jpg
+- bilderrahmen_klein_v17: Alexei Sawrassow († 1897), Алексей К. Саврасов - Проселок (1873).jpg – https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_%D0%9A._%D0%A1%D0%B0%D0%B2%D1%80%D0%B0%D1%81%D0%BE%D0%B2_-_%D0%9F%D1%80%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_(1873).jpg
+- bilderrahmen_klein_v21: Camille Corot († 1875), Souvenir de Mortefontaine - Jean-Baptiste Camille Corot - Musée du Louvre Peintures MI 692 bis - photo 2.jpg – https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg
+- bilderrahmen_klein_v25: Willem Claesz. Heda († 1680), Still Life Pewter and Silver Vessels and a Crab.jpg – https://commons.wikimedia.org/wiki/File:Still_Life_Pewter_and_Silver_Vessels_and_a_Crab.jpg
+- bilderrahmen_mittel_v13: Iwan Schischkin († 1898), Shishkin, Ivan - Morning in a Pine Forest.jpg – https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg
+- bilderrahmen_mittel_v15: Iwan Schischkin († 1898), Ivan Shishkin - Winter.JPG – https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG
+- bilderrahmen_mittel_v19: Fjodor Wassiljew († 1873), Fyodor Vasilyev Wet meadow Study 11011.jpg – https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg
+- bilderrahmen_mittel_v22: Jacob van Ruisdael († 1682), De molen bij Wijk bij Duurstede Rijksmuseum SK-C-211.jpeg – https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg
+- bilderrahmen_mittel_v26: Jean Siméon Chardin († 1779), Jean Siméon Chardin - Still-Life with Cat and Rayfish - WGA04740.jpg – https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg
+
 ## Bodenscans Gelände (Optik T3)
 
 `game/assets/materials/ground/boden_albedo.webp`, `boden_normal.webp`: acht Bodenflächen von Poly Haven (polyhaven.com), Lizenz CC0 (gemeinfrei, keine Namensnennung nötig): leafy_grass, forest_leaves_02, forest_ground_04, brown_mud_leaves_01, grass_path_2, gravel_floor, brown_mud_02, brown_mud_rocks_01. Auf 1024² verkleinert und zu Texturstapeln gepackt (`boden_lagen.json`).
@@ -57,3 +82,18 @@ Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Ma
 ## Asphaltscans Straße (Optik T3, #77)
 
 `game/assets/materials/strasse/asph_scan_alb.png`, `asph_scan_nrm.png`: drei Asphaltflächen von Poly Haven (polyhaven.com), Lizenz CC0 1.0: asphalt_07, road_damaged_clean, clean_asphalt. Auf 1024² verkleinert, Farbmittel angeglichen, gepackt mit `tools/asphalt_scans.py`. Die übrigen Asphaltkarten (`asph_a/b/korn`) sind selbst erzeugt (`tools/asphalt_zellen.py`).
+
+## Musterhaus-Möbel (game/assets/moebel_muster/, Runde 4, Inneneinrichter 9.12.)
+
+Privatprojekt, Namensnennung nach CC BY 4.0:
+
+| Teil (glb) | Werk | Urheber | Lizenz | Quelle |
+|---|---|---|---|---|
+| nachttisch_3s | Three Drawer Nightstand | David-SDUK | CC BY 4.0 | Fab/Sketchfab |
+| wc | Toilet (Lowpoly-Fassung) | Osian3D | CC BY 4.0 | Fab/Sketchfab |
+| badewanne | Simple Bathtub | neverfollow81 | CC BY 4.0 | https://sketchfab.com/3d-models/simple-bathtub-4f0df513307e4d8b958345570f6cf5b0 |
+| waschbecken | Bathroom Sink Cabinet | jimbogies | CC BY 4.0 | Sketchfab |
+| spiegel_blind | Worn Victorian Mirror (Antique Mirror) | MOJackal | CC BY 4.0 | Sketchfab |
+| bett_doppel | Bed with a bed cover | Helindu.Art | CC BY 4.0 (vorsorglich, Fab gratis) | Fab/Sketchfab |
+
+Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch, k_* (Old Worn Furniture Pack); fernseher_roehre (CRT TV). Eigenes Modell: kuehlschrank_alt (Asset-Thread).

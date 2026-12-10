@@ -210,7 +210,7 @@ public sealed class WorldConfig
     public const string GeneratorVersion = "ls-gen-3.0";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -837,6 +837,46 @@ public sealed partial class WorldGen
             // Zufahrt vor dem Garagentor bündig mit dem Garagenboden (Ober-QS R4c: Betonkante höchstens Bordsteinhöhe 0,20 m)
             if (blocky && b.GarageSide >= 0 && b.GarageRect.Size != Vector2.Zero) PadApron(b);
         }
+        // Nachtrag R (Lord 8.12. 20:26): vor jeder Tür Gelände anschütten, damit die Treppe auf dem Boden ankommt.
+        // Eigener Durchgang NACH allen Abträgen: sonst senkt der Abtrag eines später geebneten Nachbarhauses die Anschüttung wieder ab
+        // (4 Häuser an Steilkanten mit Treppen über dem Boden). Fremde Grundrisse bleiben unberührt.
+        if (Cfg.AtLeast("ls-gen-3.1"))   // 3.0 bleibt bit-gleich (Code-QS 9.12.)
+            foreach (var b in Houses)
+                if (PoiBlocks.Handles(this, b.Kind))
+                    foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
+    }
+
+    private void PadDoor(Building b, Opening o)
+    {
+        var plot = b.Plot;
+        // Fläche 2 m breit, 3 m tief vor der Tür, außerhalb von Veranda/Anbau
+        var c = o.Pos + o.Out * 0.5f;
+        while (plot.Grow(-0.01f).HasPoint(c)) c += o.Out;
+        var e = c + o.Out * 3f;
+        var perp = new Vector2(-o.Out.Y, o.Out.X);
+        var a0 = c - perp; var a1 = e + perp;
+        var ap = new Rect2(MathF.Min(a0.X, a1.X), MathF.Min(a0.Y, a1.Y), MathF.Abs(a1.X - a0.X), MathF.Abs(a1.Y - a0.Y));
+        float pad = b.BaseY - 0.5f;
+        const float mg = 10f;
+        var near = ap.Grow(mg + 2f);
+        var others = Houses.Where(h => h != b && h.Plot.Intersects(near)).Select(h => h.Plot.Grow(Cell)).ToList();
+        int i0 = Math.Max(0, (int)MathF.Floor((ap.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.X + mg + Half) / Cell));
+        int j0 = Math.Max(0, (int)MathF.Floor((ap.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.Y + mg + Half) / Cell));
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                if (plot.HasPoint(new Vector2(x, z))) continue;
+                if (others.Any(r => r.HasPoint(new Vector2(x, z)))) continue;   // nie in fremde Häuser schütten
+                float dx = MathF.Max(0, MathF.Max(ap.Position.X - x, x - ap.End.X)), dz = MathF.Max(0, MathF.Max(ap.Position.Y - z, z - ap.End.Y));
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                float run = d * 0.5f;
+                int k = j * N + i;
+                if (_h[k] >= pad - run) continue;                   // nur anschütten
+                float nh = pad - run;   // Steilkante: Anschüttung so hoch wie nötig (Böschung 1:2 bis 10 m), Lord: „am Hang Gelände anpassen“
+                if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                _h[k] = nh;
+            }
     }
 
     private void PadApron(Building b)
@@ -985,6 +1025,25 @@ public sealed partial class WorldGen
                     if (d < s.Radius) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * dm * (1f - d / s.Radius * 0.5f)));
                 }
         }
+    }
+
+    /// <summary>Grundstück mit eigenem Boden (Ober-QS/Bau-Welt R75, Liste V): Ortsboden-Erdmaske innerhalb von r auf 0, außen weicher Rand
+    /// über rand Meter zurück auf die Siedlungsmaske. Nur Geländetextur (wie RoadMask), kein eigenes Netz. Erster Fall des Ortsboden-Umbaus
+    /// (Welt-Designer); bisher nur vom Musterhaus (ls-gen-3.1) gerufen, ls-gen-3.0 unverändert.</summary>
+    public void GrundstueckStempel(Rect2 r, float rand)
+    {
+        int i0 = Math.Max(0, (int)((r.Position.X - rand + Half) / Cell)), i1 = Math.Min(N - 1, (int)((r.End.X + rand + Half) / Cell) + 1);
+        int j0 = Math.Max(0, (int)((r.Position.Y - rand + Half) / Cell)), j1 = Math.Min(N - 1, (int)((r.End.Y + rand + Half) / Cell) + 1);
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                float dx = MathF.Max(MathF.Max(r.Position.X - x, x - r.End.X), 0f), dz = MathF.Max(MathF.Max(r.Position.Y - z, z - r.End.Y), 0f);
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                if (d >= rand) continue;
+                int k = j * N + i;
+                _dirt[k] = (byte)Math.Min((int)_dirt[k], (int)(255f * Smooth(d / rand)));   // idempotent (Bau/Welt R75b): Obergrenze statt Multiplikation
+            }
     }
 
     // ---------------------------------------------------------------- Straßen

@@ -105,7 +105,84 @@ public partial class ShapeMenu : UiWindow
     {
         base._Ready();
         Refresh();
-        _cells.FirstOrDefault(c => c.s == _shape && c.m == _mat).slot?.CallDeferred(Control.MethodName.GrabFocus);
+        FocusSelected();
+    }
+
+    private void FocusSelected()
+    {
+        foreach (var c in _cells) if (c.s == _shape && c.m == _mat) { c.slot.CallDeferred(Control.MethodName.GrabFocus); return; }
+    }
+
+    // Wiederverwendet (Leistungsprüfer/Ober-QS 10.12. P1 Regel R: erstes Öffnen 75,6 ms Hauptfaden, Knotenaufbau):
+    // Das Fenster wird im Ladeablauf vorgebaut und vorgewärmt (Main.PrebuildWindows) und beim Schließen nur
+    // ausgeblendet. Beim Öffnen werden die vorhandenen Felder nur aktualisiert (Bestand, herstellbar, Auswahl, gemerkt).
+    // Neu aufgebaut wird nur, wenn die Wahl im Baumodus nicht auf der gezeigten Seite liegt oder Öffnungsblöcke gezeigt werden.
+    private bool _stale;
+    /// <summary>Vor dem Wiederöffnen: aktuelle Wahl des Spiels übernehmen.</summary>
+    public void Rebind()
+    {
+        var s = _h.Shape; var m = _h.Mat; var d = _h.Door;
+        bool onPage = false;
+        foreach (var c in _cells) if (c.s == s && c.m == m) { onPage = true; break; }
+        _stale = d != null || InDoors || !onPage;
+        _shape = s; _mat = m; _door = d;
+        if (_stale && d != null) { _cat = Math.Max(0, Array.FindIndex(Cats, c => c.cat == DoorCat)); _group = DoorGroup; }
+    }
+    /// <summary>Messwerte für den Rauchtest: Neuaufbau beim letzten Öffnen und Dauer der Aktualisierung.</summary>
+    public static bool LastReopenRebuilt; public static double LastReopenMs;
+    /// <summary>Teilzeiten der Aktualisierung (Felder, Zählung, Seite) für den Rauchtest.</summary>
+    public static double ReopenCellsMs, ReopenCountMs, ReopenSideMs;
+    private (BShape, BMat, int, int) _sideKey = (default, default, -1, -1);
+    // Aktualisieren auf 3 Bilder verteilt wie Kiste/Rucksack (Regel R), das Fenster rückt erst danach ins Bild
+    protected override int ReopenSteps => 3;
+    protected override void OnReopenStep(int step)
+    {
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        if (step == 0) { LastReopenRebuilt = _stale; LastReopenMs = 0; }
+        if (_stale) { if (step == 0) Refresh(); }
+        else if (step == 0) { UpdateCellLooks(); ReopenCellsMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        else if (step == 1) { UpdateCount(); ReopenCountMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        else { var sk = (_shape, _mat, _h.Have(_shape, _mat), _pageKnown); if (sk != _sideKey) { ShowSide(); _sideKey = sk; } ReopenSideMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        if (step == 2) _stale = false;
+        LastReopenMs = Math.Max(LastReopenMs, (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f);   // teuerstes Teilbild
+    }
+    protected override void OnShown() => FocusSelected();
+
+    /// <summary>Vorhandene Felder neu beschriften, ohne Knoten anzulegen (0 neue Knoten, nur Neuzeichnen).</summary>
+    private void UpdateCellLooks()
+    {
+        SetTitle($"Form wählen · {BaseBuilder.MatName(_mat)}");
+        int have = _h.Have(_shape, _mat);
+        SetChips(("Gewählt", $"{BaseBuilder.ShapeName(_shape)}", null), ("Im Rucksack", have.ToString(), have > 0 ? UiStyle.Good : UiStyle.Bad));
+        _pageKnown = 0;
+        foreach (var (slot, s, m) in _cells)
+        {
+            bool kn = _h.Known(s, m);
+            if (kn) _pageKnown++;
+            int n = _h.Have(s, m);
+            var (_, _, tint) = Look(s, m);
+            bool sel = s == _shape && m == _mat;
+            slot.Dim = !kn; slot.Selected = sel;
+            if (slot is ShapeCell sc) sc.Tint = kn ? tint : new Color(tint, 0.35f);
+            slot.Background = sel ? UiStyle.AccentDark : null;
+            slot.CountText = n > 0 ? n.ToString() : null;
+            bool fav = _h.Favorites.Contains(Blocks.Keys[(int)s]);
+            slot.Caption = fav ? "★" : null; slot.CaptionTop = fav;
+            slot.QueueRedraw();
+        }
+    }
+    // Zählung über alle gezeigten Formen ist teuer (Cloud 7–8 ms): nur neu, wenn sich Ansicht oder Wissen auf der Seite geändert hat
+    private (int cat, string group, string find, BMat mat, int pageKnown) _countKey = (-1, null, null, default, -1);
+    private int _pageKnown;
+    private void UpdateCount()
+    {
+        var key = (_cat, _group, _find, _mat, _pageKnown);
+        if (key == _countKey) return;
+        int all = 0, known = 0;
+        foreach (var x in ShownShapes()) { all++; if (_h.Known(x, _mat)) known++; }
+        _count.Text = $"{all} Formen · {known} herstellbar";
+        _countKey = key;
     }
 
     private Control BuildGrid()
@@ -287,7 +364,10 @@ public partial class ShapeMenu : UiWindow
         _pageLabel.Text = (_page + 1).ToString();
         _total.Text = $"{pages} {(pages == 1 ? "Seite" : "Seiten")} · {shapes.Count}";
         _count.Text = $"{shapes.Count} Formen · {known} herstellbar";
+        _pageKnown = 0; foreach (var c in _cells) if (_h.Known(c.s, c.m)) _pageKnown++;
+        _countKey = (_cat, _group, _find, _mat, _pageKnown);
         ShowSide();
+        _sideKey = (_shape, _mat, have, _pageKnown);
     }
 
     /// <summary>Öffnungsblöcke als eigenes Raster (eine Seite), Material nach DoorMatOk.</summary>
@@ -341,7 +421,7 @@ public partial class ShapeMenu : UiWindow
 
     private static string DoorShort(ShapeDoor d) => d.Name.Split(' ')[0];
 
-    private BMat FirstDoorMat(string key) { foreach (var m in Enum.GetValues<BMat>()) if (_h.DoorMatOk(key, m)) return m; return _mat; }
+    private BMat FirstDoorMat(string key) { foreach (var m in BaseBuilder.PlayerMats) if (_h.DoorMatOk(key, m)) return m; return _mat; }
 
     private void ShowDoorSide()
     {
@@ -353,7 +433,7 @@ public partial class ShapeMenu : UiWindow
         _preview.Texture = pic ?? UiStyle.Icon(d?.Opens == false ? "form_fenster" : "form_tuer");
         _preview.Modulate = pic != null ? Colors.White.Lerp(MatColors[(int)_mat], 0.5f) * 1.15f : MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.55f);
         ClearChildren(_mats);
-        foreach (var m in Enum.GetValues<BMat>())
+        foreach (var m in BaseBuilder.PlayerMats)
         {
             var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
             bool on = m == _mat;
@@ -430,7 +510,7 @@ public partial class ShapeMenu : UiWindow
         _preview.Texture = ptex;
         _preview.Modulate = ptint;
         ClearChildren(_mats);
-        foreach (var m in Enum.GetValues<BMat>())
+        foreach (var m in BaseBuilder.PlayerMats)
         {
             var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
             bool on = m == _mat;
