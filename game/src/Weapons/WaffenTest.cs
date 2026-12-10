@@ -22,6 +22,7 @@ public static class WaffenTest
         }
         Try("Waffen: Werte aus waffen.json", DefsTest);
         Try("Assets: PNG nur mit Chunks, die Godots PNG-Leser verträgt (Release-Export)", PngChunkTest);
+        Try("Assets: eingebettete glb-Bilder unter waffen/ laden in Godot (kein ICC-APP2)", GlbBildTest);
         Try("Waffen: unbekannter Schwungclip gibt null ohne Ausnahme", () => { var c = WeaponRig.LoadSwingClip("gibt_es_nicht", null); return (c == null, c == null ? "null, keine Ausnahme" : "Clip geliefert"); });
         Try("Waffen: Modelle mit Griffmarkern", ModelTest);
         Try("Waffen: Hand-IK erreicht den Griff", IkTest);
@@ -683,5 +684,35 @@ public static class WaffenTest
             if (fremd.Count > 0) schlecht.Add($"{System.IO.Path.GetRelativePath(root, f)} ({string.Join(",", fremd)})");
         }
         return (n > 0 && schlecht.Count == 0, $"{n} PNG geprüft, unerlaubte Chunks: {(schlecht.Count == 0 ? "keine" : string.Join("; ", schlecht))}");
+    }
+
+    /// <summary>Code-QS 10.12. (P1): eingebettete JPEGs mit ICC-Profil (APP2) lehnt Godot 4.7.2 ab, die Textur fehlt still.
+    /// Jedes eingebettete Bild aller glb unter res://assets/waffen muss mit Godots eigenem Leser laden.</summary>
+    private static (bool, string) GlbBildTest()
+    {
+        var root = ProjectSettings.GlobalizePath("res://assets/waffen");
+        int n = 0; var schlecht = new List<string>();
+        foreach (var f in System.IO.Directory.EnumerateFiles(root, "*.glb", System.IO.SearchOption.AllDirectories))
+        {
+            var d = System.IO.File.ReadAllBytes(f);
+            int jl = BitConverter.ToInt32(d, 12);
+            using var doc = System.Text.Json.JsonDocument.Parse(new ReadOnlyMemory<byte>(d, 20, jl));
+            var r = doc.RootElement;
+            if (!r.TryGetProperty("images", out var ims)) continue;
+            int bin = 20 + jl + 8, k = 0;
+            foreach (var im in ims.EnumerateArray())
+            {
+                k++;
+                if (!im.TryGetProperty("bufferView", out var bvi)) continue;
+                var bv = r.GetProperty("bufferViews")[bvi.GetInt32()];
+                int off = bv.TryGetProperty("byteOffset", out var o) ? o.GetInt32() : 0, len = bv.GetProperty("byteLength").GetInt32();
+                var buf = new byte[len]; Array.Copy(d, bin + off, buf, 0, len);
+                var img = new Image(); n++;
+                var mt = im.TryGetProperty("mimeType", out var m) ? m.GetString() : "";
+                var err = mt == "image/png" ? img.LoadPngFromBuffer(buf) : img.LoadJpgFromBuffer(buf);
+                if (err != Error.Ok) schlecht.Add($"{System.IO.Path.GetFileName(f)} Bild {k - 1} ({err})");
+            }
+        }
+        return (n > 0 && schlecht.Count == 0, $"{n} eingebettete Bilder geprüft, nicht ladbar: {(schlecht.Count == 0 ? "keine" : string.Join("; ", schlecht))}");
     }
 }
