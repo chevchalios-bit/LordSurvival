@@ -711,7 +711,9 @@ public partial class WeaponRig : Node3D
         if (w <= 0f) { _abwLetzt = Vector3.Zero; return; }
         var q = new Quaternion(_rhAchse7, Mathf.DegToRad(GsRolle * w));
         _sk7.SetBonePoseRotation(_rhB7, _sk7.GetBonePoseRotation(_rhB7) * q);
-        var v = (_rw7.Transform * Bezug7(Def)).Origin;   // Griffpunkt im Handrahmen
+        // Bezug7 prüft HasAnimation (Zeichenkette → StringName, 96 B je Aufruf): im Schlag nur den schon berechneten Wert aus dem Zwischenspeicher lesen
+        if (!_bezug7.TryGetValue(Def.Id, out var bz)) bz = Bezug7(Def);
+        var v = (_rw7.Transform * bz).Origin;   // Griffpunkt im Handrahmen
         var versch = v - q * v; AbwSprungMm = (versch - _abwLetzt).Length() * 1000f; _abwLetzt = versch;
         AbwCm = MathF.Max(AbwCm, versch.Length() * 100f); AbwGrad = MathF.Max(AbwGrad, MathF.Abs(GsRolle * w));
     }
