@@ -48,7 +48,8 @@ public static class PoiLaendlichTest
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
         var variants = new Dictionary<BuildingKind, HashSet<int>>();
-        int n = 0, maxCells = 0, litterB = 0, s1Min = int.MaxValue; long cells = 0, litterN = 0;
+        int n = 0, maxCells = 0, litterB = 0, s1Min = int.MaxValue, farmhouses = 0; long cells = 0, litterN = 0;
+        var dekoSets = new HashSet<string>();
         var lintel = PoiBlocks.Lintel;
         foreach (var w in worlds)
             foreach (var s in w.Settlements)
@@ -122,6 +123,10 @@ public static class PoiLaendlichTest
                                     if (x != p.X0 && x != p.X1 && z != p.Z0 && z != p.Z1) continue;
                                     if (p.Cells.ContainsKey((x, y, z))) continue;
                                     if (Near(b, x, z)) continue;
+                                    // Herdkamin (Musterhaus, S-Feuerstelle): Öffnung 1 × 1 auf Fußbodenhöhe zur freien Brennzelle im Schornsteinkasten
+                                    if (b.Kind == BuildingKind.Farmhouse && y == p.Yg && new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }.Any(d =>
+                                        (x + d.Item1 < p.X0 || x + d.Item1 > p.X1 || z + d.Item2 < p.Z0 || z + d.Item2 > p.Z1) && !p.Cells.ContainsKey((x + d.Item1, y, z + d.Item2))
+                                        && p.Cells.ContainsKey((x + d.Item1, y + 1, z + d.Item2)) && p.Cells.ContainsKey((x + d.Item1, y - 1, z + d.Item2)))) continue;
                                     gaps++;
                                 }
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
@@ -141,6 +146,20 @@ public static class PoiLaendlichTest
                             if (p.Cells.Values.Count(c => c.Part == PoiBlocks.Part.Gelaender) < 4) problems.Add($"{id}: Stall ohne Boxen");
                             break;
                         case BuildingKind.Farmhouse:
+                        {
+                            // Musterhaus-Körper (Lord 10.12.): Brennzelle 1 × 1 × 1 frei hinter der Kaminöffnung (S-Feuerstelle), Platz für Schornstein
+                            // hinten und Veranda vorn frei von Nachbargebäuden, Deko-Vielfalt je Haus (S-Vielfalt)
+                            var back = b.DoorSide switch { 0 => new Vector2(0, 1), 1 => new Vector2(-1, 0), 2 => new Vector2(0, -1), _ => new Vector2(1, 0) };
+                            var reach = b.Plot.Merge(new Rect2(b.Footprint.GetCenter() + back * (MathF.Abs(back.X) > 0 ? b.Size.X : b.Size.Y) / 2 + back * 1.5f - Vector2.One * 0.5f, Vector2.One));
+                            foreach (var o2 in s.Buildings) if (o2 != b && o2.Plot.Grow(0.3f).Intersects(reach.Grow(-0.3f))) { problems.Add($"{id}: Bauernhaus überdeckt {o2.Kind}"); break; }
+                            var hearth = p.Cells.Keys.Where(k => k.y == p.Yg).Select(k => (k.x, k.z)).ToHashSet();
+                            bool fire = Enumerable.Range(p.X0 - 1, p.X1 - p.X0 + 3).Any(x => Enumerable.Range(p.Z0 - 1, p.Z1 - p.Z0 + 3).Any(z =>
+                                (x < p.X0 || x > p.X1 || z < p.Z0 || z > p.Z1) && !p.Cells.ContainsKey((x, p.Yg, z)) && p.Cells.ContainsKey((x, p.Yg - 1, z)) && p.Cells.ContainsKey((x, p.Yg + 1, z))
+                                && !p.Props.Any(q => MathF.Abs(q.c.X - x - 0.5f) < 0.5f + q.s.X / 2 - 0.01f && MathF.Abs(q.c.Z - z - 0.5f) < 0.5f + q.s.Z / 2 - 0.01f && q.c.Y - q.s.Y / 2 < p.Yg + 1 && q.c.Y + q.s.Y / 2 > p.Yg)));
+                            if (!fire) problems.Add($"{id}: keine freie Brennzelle 1 × 1 × 1");
+                            dekoSets.Add(string.Join(",", p.Deko.Where(d => d.set.StartsWith("dm:")).Select(d => d.set).OrderBy(x => x)));
+                            farmhouses++;
+                        }
                             if (!p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) problems.Add($"{id}: Bauernhaus ohne Schornstein");
                             if (b.Porch == 0 && b.AnnexSide < 0) problems.Add($"{id}: Bauernhaus ohne Veranda und Anbau");
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster && c.Shape == PoiBlocks.WindowFrame)) problems.Add($"{id}: Bauernhaus ohne Fenster");
@@ -155,13 +174,15 @@ public static class PoiLaendlichTest
                     var q2 = DesignOf(w, s, bi);
                     if (q2.Cells.Count != p.Cells.Count || q2.Cells.Any(kv => !p.Cells.TryGetValue(kv.Key, out var c0) || c0.Shape != kv.Value.Shape || c0.Rot != kv.Value.Rot)) problems.Add($"{id}: Entwurf nicht reproduzierbar");
                 }
+        bool dekoSatz = DekoModelle.Teile().Any();   // Deko-Satz (PR #63) kommt mit dem Musterhaus auf main
+        if (dekoSatz && farmhouses >= 4 && dekoSets.Count < farmhouses / 2) problems.Add($"S-Vielfalt: nur {dekoSets.Count} verschiedene Deko-Sätze in {farmhouses} Bauernhäusern");
         foreach (var k in Kinds)
         {
             foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                 if (seen.GetValueOrDefault((k, st)) == 0) problems.Add($"{k} {st} kommt in keiner Welt vor");
             if (variants.GetValueOrDefault(k)?.Count is not >= 3) problems.Add($"{k}: nur {variants.GetValueOrDefault(k)?.Count ?? 0} Varianten");
         }
-        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile, Umfeld min. {s1Min}; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
+        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile, Umfeld min. {s1Min}, Bauernhäuser gut erhalten {farmhouses} mit {(dekoSatz ? dekoSets.Count.ToString() : "– (Deko-Satz #63 fehlt)")} verschiedenen Deko-Sätzen; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
         return (problems.Count == 0, problems.Count == 0 ? detail : string.Join("; ", problems.Take(12)) + $" ({problems.Count} Befunde) · " + detail);
     }
 

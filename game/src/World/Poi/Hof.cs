@@ -33,17 +33,17 @@ internal static class Hof
     {
         new[]
         {
-            (BuildingKind.Farmhouse, 3, 4, 12, 11, 1), (BuildingKind.Barn, 12, 21, 18, 12, 0), (BuildingKind.Stable, 32, 4, 8, 14, 3),
+            (BuildingKind.Farmhouse, 5, 4, 10, 8, 1), (BuildingKind.Barn, 12, 21, 18, 12, 0), (BuildingKind.Stable, 32, 4, 8, 14, 3),
             (BuildingKind.Shed, 3, 21, 5, 5, 1), (BuildingKind.Shelter, 32, 23, 9, 6, 3),
         },
         new[]
         {
-            (BuildingKind.Farmhouse, 3, 3, 13, 10, 1), (BuildingKind.Barn, 3, 17, 13, 15, 1), (BuildingKind.Stable, 24, 24, 14, 7, 0),
+            (BuildingKind.Farmhouse, 5, 4, 10, 8, 1), (BuildingKind.Barn, 3, 17, 13, 15, 1), (BuildingKind.Stable, 24, 24, 14, 7, 0),
             (BuildingKind.Shelter, 32, 5, 9, 6, 3), (BuildingKind.Shed, 37, 15, 5, 5, 3),
         },
         new[]
         {
-            (BuildingKind.Farmhouse, 28, 3, 12, 11, 3), (BuildingKind.Stable, 3, 4, 14, 7, 2), (BuildingKind.Barn, 10, 21, 18, 12, 0),
+            (BuildingKind.Farmhouse, 28, 4, 10, 8, 3), (BuildingKind.Stable, 3, 4, 14, 7, 2), (BuildingKind.Barn, 10, 21, 18, 12, 0),
             (BuildingKind.Shelter, 31, 23, 10, 6, 0), (BuildingKind.Shed, 3, 23, 5, 5, 1),
         },
     };
@@ -172,6 +172,7 @@ public sealed partial class WorldGen
         {
             // kleine Streuung der Maße (ganze Meter), gespiegelt entlang u
             int ju = Math.Max(4, du - r.Int(0, 3)), jv = Math.Max(4, dv - r.Int(0, 2));
+            if (kind == BuildingKind.Farmhouse) { ju = du; jv = dv; }   // Musterhaus-Körper 10 × 8 fest (Bauernhaus.Plan), Veranda/Schornstein außerhalb
             float uc = u0 + ju / 2f, vc = v0 + jv / 2f;
             int dr = door;
             if (mirror) { uc = Hof.Width - uc; if (door is 1 or 3) dr = 4 - door; }

@@ -74,6 +74,8 @@ public static class DekoModelle
 
     /// <summary>Gibt es das Teil im Deko-Satz?</summary>
     public static bool HasId(string id) => Load() && _parts.ContainsKey(id);
+    /// <summary>Alle Teile mit Maß (B × H × T): Varianten-Tausch für S-Vielfalt (Bauernhaus nach Musterhaus, POI-Bauer 1).</summary>
+    internal static IEnumerable<(string id, Vector3 size)> Teile() => Load() ? _parts.Select(kv => (kv.Key, kv.Value.size)) : Enumerable.Empty<(string, Vector3)>();
 
     /// <summary>Maße des Modells, das Place für diesen Namen und Seed nähme (für Kollision/Abstand), sonst null.</summary>
     public static Vector3? SizeOf(string name, ulong seed)
