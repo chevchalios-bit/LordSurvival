@@ -804,6 +804,8 @@ public static partial class PoiBlocks
 
     /// <summary>Zapfsäule aus Teilen (Bild-QS: kein glatter Kasten): Sockel, Gehäuse, Anzeigeband mit Scheiben, Kopf, Zapfpistolen in
     /// Halterungen und Schläuche auf beiden Seiten. at = Mitte Oberkante Zapfinsel; acrossX = Bedienseiten zeigen nach ±x.</summary>
+    public const float EfeuBreite = 2.6f, EfeuHoehe = 4.4f;   // Efeumatte efeu_wand (Breite änderbar per "efeu_wand:<breite>")
+
     public static List<(Vector3 c, Vector3 s, Mat m)> PumpParts(Vector3 at, bool acrossX)
     {
         var res = new List<(Vector3, Vector3, Mat)>();
@@ -1400,10 +1402,11 @@ public static partial class PoiBlocks
                 }
                 continue;
             }
-            if (set == "efeu_wand")
+            if (set == "efeu_wand" || set.StartsWith("efeu_wand:"))
             {
-                // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden
-                var ivy = Art.Efeu(new Vector2(2.6f, 4.4f), 1.0f, true);
+                // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden; "efeu_wand:<breite>" (§12: schmaler neben Öffnungen)
+                float ib = set.Length > 10 && float.TryParse(set[10..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var bw) ? bw : EfeuBreite;
+                var ivy = Art.Efeu(new Vector2(ib, EfeuHoehe), 1.0f, true);
                 float yaw = MathF.Atan2(dir.X, dir.Y);
                 ivy.Rotation = new Vector3(0, yaw, 0);
                 ivy.Position = pos + new Vector3(dir.X, 0, dir.Y) * 0.04f + new Vector3(0, 2.2f, 0);

@@ -56,16 +56,16 @@ internal static class MusterhausEinrichtung
         // Blockraster (Lord 9.12. 13:30, MOEBEL_RASTER.md): jedes Möbel belegt ganze Zellen wie im 7-Days-Vorbild, Drehung in 90°-Schritten,
         // Wandmöbel mit der Rückseite 2 cm vor der Wandfläche (Zellen zählen ab der Wandfläche), quer zur Wand Mitte auf Zellmitte/-grenze.
         // Kamin am Giebel (x 3,6–5,4), Sofa 3×1 frei vor dem Kamin (S13: zwischen den Türen x 2 und x 5 nur 2 Zellen Wand; sofa_holz ist laut
-        // Ober-QS nur Truhenbank) = Raumteiler: Zellen x 3–5, z 3, Blick zum Kamin, dahinter 1,37 m Gang Tür x 2 → Tür x 5 → Gartentür x 6, Couchtisch 1×1 davor, Sessel 1×1 +
+        // Ober-QS nur Truhenbank) = Raumteiler: Zellen x 3–5, z 3, Blick zum Kamin, dahinter 1,37 m Gang Tür x 2 → Tür x 5 → Gartentür x 7, Couchtisch 1×1 davor, Sessel 1×1 +
         // Beistelltisch 1×1 an der Ostwand, Sekretär 2×1 + Stuhl 1×1 an der Westwand, Konsole 1×1 in der Ostecke, Stehlampe 1×1 Westecke.
-        // Laufweg Wohnzimmertür (x 5, S13) → Gartentür (x 6 hinten): Zellspalte x 6 ganz frei (Sofa endet bei x 5,77, Sessel ab x 7,6).
+        // Laufweg Wohnzimmertür (x 5, S13) → Gartentür (x 7 hinten, §12): Zellspalten x 6–7 vor der Tür frei (Sofa endet bei x 5,77, Sessel z 3, Konsole z 1 Ostwand).
         M("sofa_stoff", 4.5f, fl, 3.5f, N);                                           // 3×1, Zellen x 3–5, z 3, Raumteiler (Begründung oben)
         M("couchtisch_1", 4.5f, fl, 2.5f, N);                                          // 1×1, Zelle (4, 2), ≥ 1 m zur Brennzelle
         D("teppich_gross_v01", 4.5f, fl, 2.6f, E);                                     // 3 × 2 m unter der Sitzgruppe (quer)
         M("sessel_alt", 8.375f - Wand - 0.338f, fl, 3.5f, Wd);                          // 1×1 Ostwand, Zelle z 3
         M("beistelltisch", 8.375f - Wand - 0.227f, fl, 4.5f, Wd);                      // 1×1 Ostwand, Zelle z 4
         M("tisch_2", 8.375f - Wand - 0.207f, fl, 1.5f, Wd);                            // 1×1 Konsole Ostecke, Zelle z 1 (Fenster z 2–3 frei)
-        M("stehlampe_holz", 1.5f, fl, 0.625f + Wand + 0.287f, S);                      // 1×1 Westecke am Giebel, Zelle x 1
+        M("stehlampe_holz", 2.5f, fl, 0.625f + Wand + 0.287f, S);                      // 1×1 am Giebel, Zelle x 2 (Rückfenster x 1)
         M("schreibtisch_1", 0.625f + Wand + 0.457f, fl, 4.0f, E);                      // 2×1 Westwand, Zellen z 3–4 (Fenster z 2–3 frei)
         M("stuhl_holz_alt", 0.625f + 1.5f, fl, 3.5f, Wd);                              // 1×1 vor dem Sekretär (2. Zelle ab Wand), Blick zum Tisch
         // Kleinkram: aufgeschlagenes Buch, Tasse und halb leere Flasche auf dem Couchtisch, Bücher auf Konsole und am Boden
@@ -76,8 +76,8 @@ internal static class MusterhausEinrichtung
         D("tasse", 8.2f, fl + 0.755f, 4.65f, Dir(-0.4f, 1f));
         M("fernseher_roehre", 8.375f - Wand - 0.249f, fl + 0.73f, 1.5f, Wd);          // Röhren-TV 1×1 auf der Konsole (S14 Wohnen)
         D("topfpflanze_geranie", 8.17f, fl, 2.15f + 0.0f, Wd);                          // neben der Konsole am Boden
-        D("buch_offen_v01", 7.35f, fl, 1.25f, Dir(-0.5f, 1f));                         // heruntergefallen
-        D("buch_liegend_v02", 7.45f, fl, 0.85f, Dir(1f, 0.7f));
+        D("buch_offen_v01", 6.35f, fl, 1.6f, Dir(-0.5f, 1f));                         // heruntergefallen
+        D("buch_liegend_v02", 6.45f, fl, 1.2f, Dir(1f, 0.7f));
         D("buch_liegend_v04", 1.9f, fl, 4.4f, Dir(-1f, -0.2f));
         D("buch_liegend_v01", 1.0f, fl + 0.94f, 3.6f, Dir(1f, 0.4f));                  // auf der Schreibplatte
         D("zeitung_offen", 2.3f, fl, 2.1f, Dir(0.5f, 1f));
@@ -87,7 +87,7 @@ internal static class MusterhausEinrichtung
         D("karton", 7.85f, fl, 5.05f, Dir(1f, 0.25f));                                 // halb gepackt in der Ecke
         D("karton_platt", 7.3f, fl, 4.35f, Dir(1f, 0.6f));
         D("bierflasche_liegend", 2.9f, fl, 3.2f, Dir(1f, 0.6f));
-        D("topfpflanze_verwildert", 2.5f, fl, 0.625f + Wand + 0.445f, S);              // unter dem Rückfenster (0,35 m < Brüstung 1 m)
+        D("topfpflanze_verwildert", 1.5f, fl, 0.625f + Wand + 0.445f, S);              // unter dem Rückfenster (0,35 m < Brüstung 1 m)
         D("topfpflanze_trocken", 1.2f, fl, 5.05f, E);                                  // Ecke Westwand/Innenwand
         Bild("bilderrahmen_gross_v12", 4.0f, fl, 1.65f, 0.703f, 5.375f, N);             // Innenwand zwischen den Türen
         Bild("bilderrahmen_mittel_v13", 4.5f, fl, 1.75f, 0.454f, 0.625f, S);            // über dem Kaminsims
