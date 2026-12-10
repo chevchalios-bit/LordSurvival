@@ -147,6 +147,30 @@ public partial class Main
                 var img = GetViewport().GetTexture().GetImage();
                 img.SaveJpg(System.IO.Path.Combine(res, $"{name}_{stamp}_bild{k}.jpg"), 0.85f);
             }
+            // Leistungsprüfer 10.12. (Lord: Handhaltung nur mit Release-Bild belegt): LS_MESS_WAFFEN=rohr,keule,... rüstet jede Waffe aus,
+            // Bild nach 2,5 s Ruhe (waffe_<id>_ruhe.jpg) und in der Schlagphase ~0,4 (waffe_<id>_schlag.jpg). Ohne Variable keine Änderung.
+            if (OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } mw && DisplayServer.GetName() != "headless" && _player?.Rig != null)
+            {
+                foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    string id = raw.ToLowerInvariant();
+                    if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) { GD.PushError($"LS_MESS_WAFFEN: unbekannte Waffe {id}"); continue; }
+                    if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
+                    _player.Equip(id);
+                    double until = _now + 2.5;
+                    while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                    GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffe_{id}_{stamp}_ruhe.jpg"), 0.9f);
+                    bool los = _player.Rig.Swing();
+                    double bis = _now + 1.5;
+                    while (_now < bis && _player.Rig.SwingPhase < 0.4f) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                    GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffe_{id}_{stamp}_schlag.jpg"), 0.9f);
+                    GD.Print($"WAFFEN Messbild {id}: Held {_player.Held}, Schlag {(los ? "ja" : "NEIN")}, Phase {_player.Rig.SwingPhase:0.00}");
+                    until = _now + 1.2;
+                    while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                }
+            }
         }
         catch (Exception e) { GD.PushError("Messbilder: " + e.Message); }
         GetTree().Quit(0);
