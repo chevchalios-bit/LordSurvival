@@ -28,3 +28,8 @@ _geheim/
 # Godot entpackt eingebettete Deko-Texturen beim Import
 game/assets/deko/*.webp
 game/assets/deko/*.webp.import
+# Musterhaus-Möbel: Godot entpackt eingebettete Texturen beim Import
+game/assets/moebel_muster/*.png
+game/assets/moebel_muster/*.jpg
+game/assets/moebel_muster/*.png.import
+game/assets/moebel_muster/*.jpg.import
