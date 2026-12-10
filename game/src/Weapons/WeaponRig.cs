@@ -86,6 +86,8 @@ public partial class WeaponRig : Node3D
 
     private static Shader _shader;
     private static readonly Dictionary<string, PackedScene> _scenes = new();
+    internal static void ScenesLeeren() => _scenes.Clear();   // nur Test (ErstAusruestenTest)
+    internal static bool SceneGeladen(string pfad) => _scenes.TryGetValue(pfad, out var ps) && ps != null;
 
     public override void _Ready()
     {
@@ -488,7 +490,7 @@ public partial class WeaponRig : Node3D
     /// <summary>Läuft die aktuelle Waffe über den 7DtD-1:1-Weg?</summary>
     public bool Ego7Aktiv => Def.Ego7 != null && _arms7 != null && _anker7 != null && _ap7 != null;
     internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal Node3D Waffe7Knochen => _rw7 ?? _anker7;
-    private Node3D _rw7;
+    private Node3D _rw7, _w7Ref;
     private readonly Dictionary<string, Transform3D> _bezug7 = new();
     /// <summary>Lord 10.12. 17:35 („Linke Hand, nicht am Griff“): In 7DtD hängt das Item am animierten Waffenknochen RightWeapon7,
     /// nicht starr an der Faust – im Axtschlag gleitet der Stiel durch die sich öffnende rechte Hand zur linken Faust.
@@ -562,7 +564,7 @@ public partial class WeaponRig : Node3D
         _warmNodes.Clear();
         var warm = new Node3D { Name = "Vorwaermen", Position = new Vector3(0f, 0f, -0.5f), Scale = Vector3.One * 0.0001f };
         // am Elternknoten (Kamera) statt am Rig: das Rig selbst bleibt in den Vorwärmbildern ganz leer (Ober-QS: nichts Halbes)
-        (GetParent() ?? this).CallDeferred(Node.MethodName.AddChild, warm); _warmNodes.Add(warm);
+        _warmNodes.Add(warm); CallDeferred(MethodName.WarmEinhaengen);   // am Rig verzögert: wird das Rig vorher frei, entfällt der Aufruf
         foreach (var d in WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell)))
         {
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
@@ -580,10 +582,16 @@ public partial class WeaponRig : Node3D
     private readonly List<Node3D> _warmNodes = new();
     /// <summary>Code-QS 10.12.: Der Vorwärmknoten hängt an der Kamera – wird das Rig vorher freigegeben, gibt es ihn hier mit frei.</summary>
     public override void _ExitTree() => WarmFreigeben();
-    private void WarmFreigeben()
+    private void WarmEinhaengen()
     {
         foreach (var m in _warmNodes)
-            if (GodotObject.IsInstanceValid(m)) m.QueueFree();   // auch noch nicht eingehängte (CallDeferred) Knoten: QueueFree gilt außerhalb des Baums
+            if (GodotObject.IsInstanceValid(m) && !m.IsInsideTree() && m.GetParent() == null) (GetParent() ?? this).AddChild(m);
+    }
+    private void WarmFreigeben()
+    {
+        // Code-QS 10.12.: noch nicht eingehängte Knoten sofort freigeben (QueueFree eines Knotens außerhalb des Baums lief im Testende nie → 1 Leck je Rig)
+        foreach (var m in _warmNodes)
+            if (GodotObject.IsInstanceValid(m)) { if (m.IsInsideTree()) m.QueueFree(); else m.Free(); }
         _warmNodes.Clear(); _warmFrames = 0;
     }
     private int _warmBild;
@@ -641,7 +649,8 @@ public partial class WeaponRig : Node3D
             if (OS.GetEnvironment("LS_W7_REF") is { Length: > 0 } w7 && _rw7 != null && GD.Load<PackedScene>(w7)?.Instantiate<Node3D>() is { } r7)
             {
                 if (_model != null) _model.Visible = false;
-                _rw7.AddChild(r7); Prepare(r7); SetVmFov(r7, Ego7Fov);
+                if (IsInstanceValid(_w7Ref)) _w7Ref.QueueFree();   // je Wechsel nur ein Bezugsmodell
+                _w7Ref = r7; _rw7.AddChild(r7); Prepare(r7); SetVmFov(r7, Ego7Fov);
             }
             if (_model != null) { _model.Transform = Transform3D.Identity; SetVmFov(_model, Ego7Fov); }
             _clip7 = null;

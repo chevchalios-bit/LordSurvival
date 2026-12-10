@@ -688,9 +688,6 @@ public static class WaffenTest
         finally { cam.Free(); }
     }
 
-    /// <summary>Lord 10.12. 15:01: Nahkampf auf 7DtD 1:1. Je Waffe: 7DtD-Arme sichtbar, eigene Arme aus, Clip = Ruhe bzw. Schlag aus waffen.json,
-    /// Waffe hängt am 7DtD-Faustanker Waffe7R (Anker ≤ 12 cm von der Hand), Schlagdauer = Cliplänge, alle vier Clips vorhanden,
-    /// erstes Schlagbild springt höchstens 10 mm (Überblendung), Rig ohne Belegung je Bild.</summary>
     /// <summary>Code-QS 10.12.: Waffen ohne Ego7 luden Modell und Halteclips erst beim ersten Ausrüsten (Makarov 223–247 ms).
     /// Frisches Rig (Clip-Caches je Rig), Start mit Faust, dann jede Waffe zum ersten Mal: kein Bild über 5 ms.</summary>
     private static (bool, string) ErstAusruestenTest()
@@ -701,11 +698,14 @@ public static class WaffenTest
         WeaponDefs.Load();
         var cam = new Camera3D { Name = "ErstKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
         string id = "faust";
+        // Code-QS 10.12. (P1): Modell-Zwischenspeicher ist statisch und von früheren Tests gefüllt → leeren, sonst prüft der Test nichts
+        WeaponRig.ScenesLeeren();
         var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
         try
         {
+            var fehlt = WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell) && !WeaponRig.SceneGeladen(d.Modell)).Select(d => d.Id).ToList();
             for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
-            bool ok = true; var sb = new System.Text.StringBuilder();
+            bool ok = fehlt.Count == 0; var sb = new System.Text.StringBuilder(fehlt.Count > 0 ? $"nach _Ready nicht geladen: {string.Join(",", fehlt)}; " : "alle Modelle nach _Ready geladen; ");
             foreach (var w in new[] { "makarov_pm", "spitzhacke", "schaufel" }.Where(x => WeaponDefs.All.ContainsKey(x)))
             {
                 id = w; int n = 0; double maxMs = 0;
@@ -716,9 +716,12 @@ public static class WaffenTest
             }
             return (ok, sb + "Grenze 5 ms je Bild (Modelle und Halteclips beim Start geladen)");
         }
-        finally { cam.QueueFree(); }
+        finally { cam.Free(); }
     }
 
+    /// <summary>Lord 10.12. 15:01: Nahkampf auf 7DtD 1:1. Je Waffe: 7DtD-Arme sichtbar, eigene Arme aus, Clip = Ruhe bzw. Schlag aus waffen.json,
+    /// Waffe hängt am 7DtD-Waffenknochen RightWeapon7 (Faustanker Waffe7R ≤ 12 cm von der Hand), Schlagdauer = Cliplänge, alle vier Clips vorhanden,
+    /// erstes Schlagbild springt höchstens 10 mm (Überblendung), Rig ohne Belegung je Bild.</summary>
     private static (bool, string) Ego7Test()
     {
         var tree = Engine.GetMainLoop() as SceneTree;
@@ -777,10 +780,10 @@ public static class WaffenTest
         finally { cam.Free(); }
     }
 
-    /// <summary>Weltlage eines Knochens aus den lokalen Posen (Kette bis zur Wurzel). Im Testlauf (Bild 0) aktualisieren weder das Skelett
-    /// seine globalen Posen noch die BoneAttachments – die lokalen Posen schreibt der AnimationPlayer aber sofort.</summary>
     /// <summary>Lord 10.12. 17:35/17:46 „Linke Hand, nicht am Griff“: Bei Axt und Hammer hält die linke 7DtD-Faust den Stiel.
-    /// Abstand Faustmitte (Waffe7L) zur Stielachse der Waffe ≤ 2,5 cm und innerhalb der Stiellänge, Ruhe + Schlag in 1/20-Schritten.</summary>
+    /// Abstand Faustmitte (Waffe7L) zur Stielachse: Ruhe ≤ 30 mm, Median im Schlag ≤ 60 mm (1/20-Schritte), innerhalb der Stiellänge,
+    /// Stiel auf der Y-Achse von RightWeapon7 (≤ 1 mm/1°). Das Maximum (Axt 0,45: 362 mm) liegt im 7DtD-Clip selbst: Beleg Vergleichstafel
+    /// bilder/waffen-W1/7d_1zu1_10-12/linke_hand/vergleich_axt.jpg (Original 0,45: linke Hand ebenfalls nicht am Stiel/im Bild, S19).</summary>
     private static (bool, string) LinkeHandStielTest()
     {
         var tree = Engine.GetMainLoop() as SceneTree;
@@ -826,10 +829,12 @@ public static class WaffenTest
             }
             return (ok, sb + "Grenzen: Ruhe ≤30 mm, Schlag-Median ≤60 mm Faust–Stielachse, Stiel auf der 7DtD-Waffenachse ≤1 mm/1°");
         }
-        finally { cam.QueueFree(); }
+        finally { cam.Free(); }
     }
     private static Node3D FindByName(Node n, string name) { if (n.Name == name) return n as Node3D; foreach (var c in n.GetChildren()) if (FindByName(c, name) is { } r) return r; return null; }
 
+    /// <summary>Weltlage eines Knochens aus den lokalen Posen (Kette bis zur Wurzel). Im Testlauf (Bild 0) aktualisieren weder das Skelett
+    /// seine globalen Posen noch die BoneAttachments – die lokalen Posen schreibt der AnimationPlayer aber sofort.</summary>
     internal static Transform3D KnochenWelt(Skeleton3D sk, int b)
     {
         var t = Transform3D.Identity;
