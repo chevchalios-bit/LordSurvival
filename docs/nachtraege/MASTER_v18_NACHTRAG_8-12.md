@@ -144,3 +144,7 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Discord: jede ENDFREIGABE-Bildrunde sofort an Lords Kanal, Betatest-/Leistungstest-Bilder als „ungeprüft“ gekennzeichnet; nie Referenz-/Fremdspielbilder.
 - Token sparen: QS nur bei Abgabe, 2–3 Prüfbilder je Abgabe, Lord-Updates alle 2–3 h gesammelt (Dringendes sofort); Vollgas nur auf Lords Wort mit Endzeit. Lord 10.12. 07:55: vorerst nur Arbeit für den Gameplay-Loop.
 - Stand 10.12.: Musterhaus von Lord abgenommen und auf main (#88 + Deko #63); Grundgerüst-Abnahme am PC ab 10.12.
+
+## S18 Gebäude auf ebenem Grundstück mit weicher Böschung (Lord 10.12. 08:20, FESTE REGEL, ersetzt Nachtrag H)
+- Jedes Gebäude steht samt Grundstück auf einer ebenen, flachen Fläche; das Gelände passt sich mit einer weichen, natürlichen Böschung an (Höhenunterschied mit Rauschen, keine geraden Stufen, Stützmauer erst ab ca. 1,5 m). Ersetzt Nachtrag H „keine ganzen Lots einebnen“ und das Prüfbild FreeSlabEdges.
+- Prüfung (Bau/Welt + Bild-QS): Grundstück eben (≤2 cm), Böschung ohne Kante/Treppenstufen/Klippe, Seitenbild am Hang; harte Kante oder schief stehendes Grundstück = P1. Umsetzung Welt-Designer nach dem Grundgerüst (nächste Generatorversion).
