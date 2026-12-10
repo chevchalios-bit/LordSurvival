@@ -503,13 +503,18 @@ public partial class WeaponRig : Node3D
         _ap7.Stop(); _clip7 = null;
         // Ober-QS 10.12. (Regel R, 44–48 ms beim ersten Wechsel, Upload): Arme7 und jedes Ego7-Modell in den ersten Bildern einmal
         // sichtbar zeichnen, damit Netz-Upload und Shader-Varianten (Skin, Ich-Sicht-Material) vor dem ersten Wechsel fertig sind.
+        // Ober-QS: nichts darf sichtbar aufblitzen → alles auf 1/10000 verkleinert (Hammer 0,95 m → 0,2 Bildpunkte) mitten im Bild zeichnen:
+        // gleicher Shader-Pfad, Netze werden hochgeladen, der Spieler sieht nichts.
         _warmNodes.Clear();
+        var warm = new Node3D { Name = "Vorwaermen", Position = new Vector3(0f, 0f, -0.5f), Scale = Vector3.One * 0.0001f };
+        AddChild(warm); _warmNodes.Add(warm);
         foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
         {
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
-            if (_anker7 != null) _anker7.AddChild(m); else _arms7.AddChild(m);
-            Prepare(m); SetVmFov(m, Ego7Fov); _warmNodes.Add(m);
+            warm.AddChild(m); Prepare(m); SetVmFov(m, Ego7Fov);
         }
+        // Arme7 hängt für die 3 Bilder ebenfalls am verkleinerten Knoten (vor der Kamera, sonst fiele es hinter die Nahebene)
+        RemoveChild(_arms7); warm.AddChild(_arms7);
         _arms7.Visible = true; _warmFrames = 3;
     }
     private readonly List<Node3D> _warmNodes = new();
@@ -518,6 +523,7 @@ public partial class WeaponRig : Node3D
     private void Ego7WarmEnde()
     {
         if (_warmFrames <= 0 || --_warmFrames > 0) return;
+        if (_arms7 != null && _arms7.GetParent() != this) { _arms7.GetParent().RemoveChild(_arms7); AddChild(_arms7); _arms7.Transform = Transform3D.Identity; }
         foreach (var m in _warmNodes) m.QueueFree();
         _warmNodes.Clear();
         if (_arms7 != null) _arms7.Visible = Ego7Aktiv;
