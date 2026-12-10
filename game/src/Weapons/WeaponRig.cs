@@ -314,6 +314,7 @@ public partial class WeaponRig : Node3D
             }
         }
         else if (Def.Klasse == "faust") _gripL = _virtL;
+        Ego7Einrichten();
         // Faust: Griff liegt im Handrücken-Rahmen, Faust zeigt nach vorn
         _virtR.Transform = new Transform3D(FistBasis(-1f), Vector3.Zero);
         _virtL.Transform = new Transform3D(FistBasis(1f), FistL);
@@ -348,10 +349,10 @@ public partial class WeaponRig : Node3D
         // Ziehen und Wegstecken
         if (_wantId != _curId)
         {
-            _equip = MathF.Max(0f, _equip - dt / (EquipClip(false)?.Dauer ?? 0.18f));
-            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); } else SetWeapon(_wantId); _swingT = -1; }
+            _equip = MathF.Max(0f, _equip - dt / EquipDauer(false));
+            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); Ego7Einrichten(); } else SetWeapon(_wantId); _swingT = -1; }
         }
-        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / (EquipClip(true)?.Dauer ?? 0.28f));
+        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / EquipDauer(true));
         Visible = _curId != "\u0001" || _equip > 0f;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
@@ -360,6 +361,7 @@ public partial class WeaponRig : Node3D
         _dtClip = dt;
         UpdateMotion(dt);
         UpdateFirearm(dt);
+        if (Ego7Aktiv) { Ego7Step(dt); return; }
         ApplyPose();
         SolveArms();
         PlayClip();
@@ -444,6 +446,113 @@ public partial class WeaponRig : Node3D
             }
         return (k[^1].p, k[^1].r);
     }
+
+    // ---- 7DtD-Ego 1:1 (Lord 10.12. 15:01, ROT nur privat) ----
+    // Arme, Finger und Waffenanker kommen unverändert aus dem 7DtD-Clip (Regie bau7_paket.py): keine IK, keine eigene Faust,
+    // keine Drehung, keine Bahnrechnung. Wurzel Arme7 = 7DtD-Kamerapunkt, das Paket hängt mit Einheitslage unter der Kamera.
+    public const string Ego7Scene = "res://assets/animation/ego7/ego_7d_1zu1_v21.glb";
+    /// <summary>Pfad des 7DtD-Pakets; Tests setzen einen fehlenden Pfad (LP-12).</summary>
+    internal static string Ego7Path = Ego7Scene;
+    /// <summary>7DtD-Sichtfeld (Unity fieldOfView, senkrecht) für Arme und Waffe.</summary>
+    public const float Ego7Fov = 65f;
+    private const float Ego7Blend = 0.1f;
+    private Node3D _arms7, _anker7; private AnimationPlayer _ap7; private string _clip7; private bool _ego7Fehlt;
+    private readonly Dictionary<string, (StringName name, float len)> _clips7 = new();
+    /// <summary>Läuft die aktuelle Waffe über den 7DtD-1:1-Weg?</summary>
+    public bool Ego7Aktiv => Def.Ego7 != null && _arms7 != null && _anker7 != null && _ap7 != null;
+    internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
+    internal float Clip7Zeit => _ap7 != null && _clip7 != null ? (float)_ap7.CurrentAnimationPosition : -1f;
+
+    private void Ego7Laden()
+    {
+        if (_arms7 != null) return;
+        if (_ego7Fehlt) return;
+        var ps = ResourceLoader.Exists(Ego7Path) ? GD.Load<PackedScene>(Ego7Path) : null;
+        if (ps == null) { _ego7Fehlt = true; GD.PushError($"FEHLER: 7DtD-Arme nicht geladen ({Ego7Path}), Assets importieren: godot --headless --import"); return; }
+        _arms7 = ps.Instantiate<Node3D>(); _arms7.Name = "Arme7Paket";
+        AddChild(_arms7);
+        _ap7 = FindChildOf<AnimationPlayer>(_arms7);
+        _anker7 = FindNode(_arms7, "Waffe7R");
+        if (_ap7 != null)
+        {
+            // Spielweg setzt Clip und Zeit selbst (Ziehen/Schlag folgen _equip/_swingT), Überblendung über Advance
+            _ap7.CallbackModeProcess = AnimationMixer.AnimationCallbackModeProcess.Manual;
+            foreach (var n in _ap7.GetAnimationList())
+            {
+                var a = _ap7.GetAnimation(n);
+                if (n.EndsWith("_Hold")) a.LoopMode = Animation.LoopModeEnum.Linear;
+                _clips7[n] = (new StringName(n), (float)a.Length);   // je Bild keine Zeichenketten-Umwandlung (0 B je Bild)
+            }
+        }
+        Prepare(_arms7); SetVmFov(_arms7, Ego7Fov);
+        GD.Print($"WAFFEN Arme7 {Ego7Scene}: Clips {_ap7?.GetAnimationList().Length ?? 0}, Anker {(_anker7 != null ? "Waffe7R" : "FEHLT")}");
+    }
+
+    private static T FindChildOf<T>(Node n) where T : Node
+    {
+        if (n is T t) return t;
+        foreach (var c in n.GetChildren()) { var r = FindChildOf<T>(c); if (r != null) return r; }
+        return null;
+    }
+
+    private static void SetVmFov(Node n, float fov)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+            for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
+                if (mi.GetSurfaceOverrideMaterial(i) is ShaderMaterial sm) sm.SetShaderParameter("vm_fov", fov);
+        foreach (var c in n.GetChildren()) SetVmFov(c, fov);
+    }
+
+    /// <summary>Nach dem Waffenwechsel: Waffe an den 7DtD-Anker hängen (Stielrahmen Waffe7R, Versatz längs Y) oder zurück an das Rig.</summary>
+    private void Ego7Einrichten()
+    {
+        if (Def.Ego7 != null) Ego7Laden();
+        bool an = Ego7Aktiv;
+        if (_arms7 != null) _arms7.Visible = an;
+        if (_arms != null) _arms.Visible = !an;
+        var soll = an ? (Node)_anker7 : this;
+        if (_weapon.GetParent() != soll) { _weapon.GetParent()?.RemoveChild(_weapon); soll.AddChild(_weapon); }
+        if (an)
+        {
+            _weapon.Transform = new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
+            if (_model != null) { _model.Transform = Transform3D.Identity; SetVmFov(_model, Ego7Fov); }
+            _clip7 = null;
+        }
+    }
+
+    internal float ClipLaenge7(string n) => n != null && _clips7.TryGetValue(n, out var c) ? c.len : 0f;
+
+    /// <summary>Dauer Ziehen/Wegstecken: 7DtD-Clip, sonst Regie-Clip, sonst feste Werte.</summary>
+    private float EquipDauer(bool ziehen)
+    {
+        if (Ego7Aktiv) { float l = ClipLaenge7(ziehen ? Def.Ego7.Ziehen : Def.Ego7.Weg); if (l > 0.01f) return l; }
+        return EquipClip(ziehen)?.Dauer ?? (ziehen ? 0.28f : 0.18f);
+    }
+
+    /// <summary>7DtD-Clip wählen und auf die Spielzeit stellen. Nur Wippen/Nachziehen der Spielfigur wirkt auf die ganze Armgruppe.</summary>
+    private void Ego7Step(float dt)
+    {
+        var e = Def.Ego7; string clip; float t;
+        bool weg = _wantId != _curId;
+        if (DebugPhase is float dp) { clip = e.Schlag; t = dp * ClipLaenge7(clip); }
+        else if (weg && ClipLaenge7(e.Weg) > 0f) { clip = e.Weg; t = (1f - _equip) * ClipLaenge7(clip); }
+        else if (_equip < 1f && ClipLaenge7(e.Ziehen) > 0f) { clip = e.Ziehen; t = _equip * ClipLaenge7(clip); }
+        else if (_swingT >= 0) { clip = e.Schlag; t = _swingT / MathF.Max(0.05f, Def.Dauer) * ClipLaenge7(clip); }
+        else { clip = e.Ruhe; float l = ClipLaenge7(clip); t = l > 0f ? _ruheT % l : 0f; }
+        if (clip == null || !_clips7.TryGetValue(clip, out var c7)) return;
+        if (clip != _clip7)
+        {
+            // Überblendung nur zwischen laufenden Clips; erstes Bild nach dem Waffenwechsel ohne
+            _ap7.Play(c7.name, _clip7 == null || DebugPhase != null ? 0f : Ego7Blend);
+            _clip7 = clip;
+        }
+        float step = MathF.Min(dt, t);
+        _ap7.Seek(t - step, false);
+        _ap7.Advance(step);
+        if (_letzteWaffe7 != _curId) { _letzteWaffe7 = _curId; GD.Print($"WAFFEN Ego7 {Def.Id}: Ruhe {e.Ruhe}, Schlag {e.Schlag}, Versatz {e.Versatz:0.00}"); }
+        _arms7.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X), _swayPos.X + _movePos.X + _land.X);
+    }
+    private string _letzteWaffe7;
 
     private void ApplyPose()
     {
