@@ -30,7 +30,11 @@ public static class Blocks
         public bool Legacy;
         /// <summary>Dünnstes Teil (m). Unter 10 cm keine Krater (Gitter des Distanzfelds zu grob), nur Schadensfarbe im Shader.</summary>
         public float MinThick;
+        /// <summary>Beiteile (Rinne, Fallrohr): Teile ab diesem Index haben festen Baustoff <see cref="TrimMat"/>, unabhängig vom Baustoff des Blocks. 0 = keine.</summary>
+        public int TrimFrom;
     }
+    /// <summary>Baustoff der Beiteile (Blech: Rinnen, Rohre, Schellen).</summary>
+    public const BMat TrimMat = BMat.Blech;
 
     /// <summary>Kategorien des Formenmenüs, in dieser Reihenfolge.</summary>
     public static readonly string[] Categories =
@@ -254,11 +258,13 @@ public static class Blocks
     }
 
     /// <summary>Netz einer Form in den Baukasten schreiben (geschlossene Körper, Flächen nach außen).</summary>
-    public static void Mesh(MeshBuilder mb, int shape, Vector3 origin, int rot, Color col)
+    public static void Mesh(MeshBuilder mb, int shape, Vector3 origin, int rot, Color col, int from = 0, int to = int.MaxValue)
     {
         bool mir = Mirrored(rot);
-        foreach (var p in Shapes[shape])
+        var parts = Shapes[shape];
+        for (int i = from; i < parts.Length && i < to; i++)
         {
+            var p = parts[i];
             if (p.IsBox)
             {
                 var (a, b) = BoxWorld(p, origin, rot);

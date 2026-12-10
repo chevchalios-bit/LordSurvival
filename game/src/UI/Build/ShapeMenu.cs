@@ -66,7 +66,8 @@ public partial class ShapeMenu : UiWindow
     };
     /// <summary>Ab so vielen Formen zeigt das Raster nur das gewählte Material (sonst zu viele Felder).</summary>
     private const int WideLimit = 16;
-    public static readonly Color[] MatColors = { new("9a6b45"), new("8a8f94"), new("9a9a92"), new("a85a40"), new("c8c0a8"), new("5a6a7a"), new("6a7078") };
+    public static readonly Color[] MatColors = { new("9a6b45"), new("8a8f94"), new("9a9a92"), new("a85a40"), new("c8c0a8"), new("5a6a7a"), new("6a7078"),
+        new("c9a98e"), new("7a5236"), new("d8d2b8"), new("3c3a38") };   // Tapete, Vertäfelung, HolzGestrichen, Schindel (BMat 7–10; Länge = BMat-Werte, BlockCatalogTest prüft)
 
     private readonly IShapeHost _h;
     private BShape _shape;
@@ -340,7 +341,7 @@ public partial class ShapeMenu : UiWindow
 
     private static string DoorShort(ShapeDoor d) => d.Name.Split(' ')[0];
 
-    private BMat FirstDoorMat(string key) { foreach (var m in Enum.GetValues<BMat>()) if (_h.DoorMatOk(key, m)) return m; return _mat; }
+    private BMat FirstDoorMat(string key) { foreach (var m in BaseBuilder.PlayerMats) if (_h.DoorMatOk(key, m)) return m; return _mat; }
 
     private void ShowDoorSide()
     {
@@ -352,7 +353,7 @@ public partial class ShapeMenu : UiWindow
         _preview.Texture = pic ?? UiStyle.Icon(d?.Opens == false ? "form_fenster" : "form_tuer");
         _preview.Modulate = pic != null ? Colors.White.Lerp(MatColors[(int)_mat], 0.5f) * 1.15f : MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.55f);
         ClearChildren(_mats);
-        foreach (var m in Enum.GetValues<BMat>())
+        foreach (var m in BaseBuilder.PlayerMats)
         {
             var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
             bool on = m == _mat;
@@ -429,7 +430,7 @@ public partial class ShapeMenu : UiWindow
         _preview.Texture = ptex;
         _preview.Modulate = ptint;
         ClearChildren(_mats);
-        foreach (var m in Enum.GetValues<BMat>())
+        foreach (var m in BaseBuilder.PlayerMats)
         {
             var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
             bool on = m == _mat;
@@ -551,6 +552,18 @@ public partial class ShapeMenu : UiWindow
         _labels = l;
     }
 
+    /// <summary>
+    /// Feldbeschriftungen aller Formen im Ladeablauf vorab bauen (Leistungsprüfer 9.12.: Regex-Aufbau und Maße aller Formen
+    /// fielen sonst ins erste Öffnen des Formenmenüs). Gibt die Dauer in ms zurück.
+    /// </summary>
+    public static bool LabelsReady => _labels != null;
+    public static double WarmLabels()
+    {
+        if (_labels != null) return 0;
+        long t = System.Diagnostics.Stopwatch.GetTimestamp();
+        BuildLabels();
+        return (System.Diagnostics.Stopwatch.GetTimestamp() - t) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+    }
     /// <summary>Anzahl Felder einer Kategorie, deren Beschriftung nicht eindeutig ist (Prüfwert für die Vorschau).</summary>
     public static int FallbackLabels() { if (_labels == null) BuildLabels(); return _labels.Count(x => System.Text.RegularExpressions.Regex.IsMatch(x, @"\tV\d+$| V\d+$")); }
     public static int AmbiguousLabels() { if (_labels == null) BuildLabels(); return Enumerable.Range(0, Blocks.Count).GroupBy(i => Blocks.All[i].Cat + "|" + _labels[i]).Count(g => g.Count() > 1); }

@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Core;
+using LordSurvival.World;
+
+namespace LordSurvival.Tests;
+
+/// <summary>Musterhaus R1f (Lord 9.12.): Nachtrag S-Anschluss (Zaun an allen Ecken geschlossen, keine offenen Enden, Fuß auf dem Gelände auch am Hang),
+/// S-Feuerstelle (Brennzelle 1 × 1 × 1 m ohne Block und ohne Teil) und S-Straße (Haustür/Einfahrt zur nächsten Straße) über mehrere Seeds und Bauplätze
+/// mit echtem Gelände.</summary>
+public static class MusterhausTest
+{
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>();
+        int noRoad = 0; float maxZuf = 0, maxWeg = 0; (string ort, float zuf, float weg)? vorschau = null;
+        int n = 0, bad = 0, fire = 0, felder = 0, rinneOk = 0; float auslaufMax = 0, zkMin = 99, wandSpalt = 0; int geraete = 0; var rinneFehler = new List<string>();
+        BShape S(string k) => (BShape)Blocks.Find(k); float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
+        var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
+        try
+        {
+            foreach (var seed in new[] { "LORD-16", "E5", "F6" })
+            {
+                var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.1" });
+                var picks = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                    .Where(x => x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt && PoiVorschau.RoadSide(w, x.b).side == 2)
+                    .Where(x => !w.Bunkers.Any(bk => bk.Settlement == w.Settlements.IndexOf(x.s) && bk.Building == x.i)).Take(3).ToList();
+                foreach (var (s, b, i) in picks)
+                {
+                    n++;
+                    Musterhaus.Prepare(b);
+                    var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + i) + 0xB10C)));
+                    var z = MusterhausAussen.ZaunCheck(p, (x, zz) => w.Height(x, zz));
+                    felder += z.felder; fuss = MathF.Max(fuss, z.fuss); eck = MathF.Max(eck, z.eck); enden += z.enden;
+                    // Brennzelle: Schornsteinzelle hinter der Giebelwand auf Fußbodenhöhe, Zelle und Öffnung frei, kein Teil darin
+                    var fc = (p.X0 + 4, p.Yg, p.Z0 - 1); var oc = (p.X0 + 4, p.Yg, p.Z0);
+                    var box = new Aabb(new Vector3(fc.Item1 + 0.01f, p.Yg + 0.01f, fc.Item3 + 0.01f), new Vector3(0.98f, 0.98f, 0.98f));
+                    bool free = !p.Cells.ContainsKey(fc) && !p.Cells.ContainsKey(oc) && p.Cells.ContainsKey((fc.Item1, p.Yg - 1, fc.Item3))
+                        && !p.Props.Any(pr => new Aabb(pr.c - pr.s / 2, pr.s).Intersects(box));
+                    if (free) fire++;
+                    // Haustechnik an der Wand (Ober-QS 9.12.): Rückseite ohne Spalt an der Außenwand, Zählerkasten Unterkante ≥ 1,5 m über Gelände (M-44)
+                    foreach (var (pos, dir, set) in p.Deko.Where(d => d.Item3 is "m:klima_wand" or "m:klima_wand_rost" or "m:sat_schuessel" or "m:zaehlerkasten"))
+                    {
+                        geraete++;
+                        float half = set switch { "m:sat_schuessel" => 0.413f, "m:zaehlerkasten" => 0.115f, _ => 0.187f };
+                        float face = dir.X < 0 ? p.X0 + 0.375f : dir.X > 0 ? p.X1 + 0.625f : p.Z0 + 0.375f;
+                        float back = (dir.X != 0 ? pos.X : pos.Z) - (dir.X != 0 ? dir.X : dir.Y) * half;
+                        wandSpalt = MathF.Max(wandSpalt, MathF.Abs(back - face));
+                        if (set == "m:zaehlerkasten") zkMin = MathF.Min(zkMin, pos.Y - w.Height(pos.X + dir.X * 0.3f, pos.Z + dir.Y * 0.3f));
+                    }
+                    // Dachrinnen (§7, PR #76): an jeder Traufe Rinnenende an beiden Enden, je Ende Ablauf + Fallrohr bis unten, kein dpu_2 ohne Rinne
+                    {
+                        int ye = p.Yg + Musterhaus.Geschoss + PoiBlocks.StoreyCells - 1;
+                        int C(string k, int y) => p.Cells.Count(kv => kv.Key.y == y && kv.Value.Shape == S(k));
+                        int ende = C("dpure_2", ye), ablauf = C("dpura_2", ye), alt = C("dpu_2", ye), knie = C("fr_s2", ye - 1), unten = C("wfr_a", p.Yg);
+                        int rohr = p.Cells.Count(kv => kv.Value.Shape == S("wfr_g"));
+                        if (ende == 4 && ablauf == 4 && alt == 0 && knie == 4 && unten == 4 && rohr == 4 * (ye - 2 - p.Yg)) rinneOk++;
+                        else rinneFehler.Add($"{seed}#{i}: Ende {ende}, Ablauf {ablauf}, ohne Rinne {alt}, Knie {knie}, Rohr {rohr}, Auslauf {unten}");
+                        foreach (var kv in p.Cells.Where(kv => kv.Value.Shape == S("wfr_a")))
+                        {
+                            var o = Blocks.Rotate(new Vector3(0.15f, 0.05f, 0.15f), kv.Value.Rot) + new Vector3(kv.Key.x, kv.Key.y, kv.Key.z);
+                            auslaufMax = MathF.Max(auslaufMax, o.Y - w.Height(o.X, o.Z));
+                        }
+                    }
+                    if (Musterhaus.ZufahrtLaenge < 0 || Musterhaus.WegLaenge < 0) noRoad++; else { maxZuf = MathF.Max(maxZuf, Musterhaus.ZufahrtLaenge); maxWeg = MathF.Max(maxWeg, Musterhaus.WegLaenge); }
+                    bool ok = z.enden == 0 && z.fuss <= 0.02f && z.eck <= 0.02f && z.ecken == 4 && free;
+                    if (!ok) { bad++; fails.Add($"{seed}/{s.Name}#{i}: Ecken {z.ecken}, Enden {z.enden}, Fuß {z.fuss:0.00}, Eck {z.eck:0.00}, Brennzelle frei {free}"); }
+                }
+            }
+            // S-Straße vorerst nur am Vorschau-Bauplatz (Lord 9.12. 09:01 Karte „Ja, nur Vorschau-Bauplatz“, 09:17 „Ja pass den Test an“):
+            // derselbe Bauplatz wie PoiVorschau. Seit der Welt ls-gen-2.6 (main 9.12.) hat LORD-16 keinen passenden Platz mehr, die Vorschau nimmt
+            // H8 Weiler Birkenhausen (erstes intaktes Haus mit Straße an der Türseite, Rand 1–12 m vor dem Zaun).
+            // Alle Bauplätze sind Auflage vor dem Welteinbau (Drehung nach LotAccess) und stehen als Hinweis im Bericht.
+            {
+                var w = new WorldGen(new WorldConfig { Seed = "H8", Generator = "ls-gen-3.1" });
+                var pv = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                    .Where(x => x.s.Name.Contains("Birkenhausen") && x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt && PoiVorschau.RoadSide(w, x.b) is (2, >= 1f and < 12f))
+                    .Where(x => !w.Bunkers.Any(bk => bk.Settlement == w.Settlements.IndexOf(x.s) && bk.Building == x.i)).FirstOrDefault();
+                if (pv.b != null)
+                {
+                    Musterhaus.Prepare(pv.b);
+                    PoiBlocks.Design(w, pv.b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(pv.s.Id * 1000 + pv.i) + 0xB10C)));
+                    vorschau = (pv.s.Name, Musterhaus.ZufahrtLaenge, Musterhaus.WegLaenge);
+                }
+            }
+        }
+        finally { PoiBlocks.PreviewPlinth = keepPlinth; Musterhaus.Target = null; }
+        res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 3 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
+            $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
+        res.Add(("Musterhaus Dachrinnen geschlossen (Rinnenenden, 4 Fallrohre bis unten, S-Anschluss)", n >= 3 && rinneOk == n,
+            $"{rinneOk} von {n} Häusern vollständig, Auslauf max {auslaufMax * 100:0} cm über Gelände{(rinneFehler.Count > 0 ? "; " + string.Join("; ", rinneFehler.Take(3)) : "")}"));
+        res.Add(("Musterhaus Haustechnik an der Wand (Spalt ≤ 1 cm, Zählerkasten Unterkante ≥ 1,5 m)", n >= 3 && geraete >= n && wandSpalt <= 0.01f && zkMin >= 1.5f,
+            $"{geraete} Geräte in {n} Häusern, Wandspalt max {wandSpalt * 100:0.0} cm, Zählerkasten Unterkante min {zkMin:0.00} m über Gelände"));
+        res.Add(("Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle)", n >= 3 && fire == n, $"{fire} von {n} frei"));
+        res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße (S-Straße, Vorschau-Bauplatz)",
+            vorschau is { zuf: >= 0, weg: >= 0 },
+            vorschau is { } v ? $"Vorschau-Bauplatz H8/{v.ort}: Einfahrt vor dem Zaun {v.zuf:0.0} m, Haustürweg vor dem Tor {v.weg:0.0} m. Hinweis (Auflage Welteinbau mit LotAccess, Stadtplaner ae1fe3fd): {n - noRoad} von {n} Bauplätzen mit Anschluss" : "Vorschau-Bauplatz H8 Birkenhausen nicht gefunden"));
+        // Ober-QS A1 P1: Deko-Kollision nach Form. Fass = Achteck aus zwei Kreuzquadern (Ecke des Hüllquadrats frei, Mitte und Seitenmitten belegt),
+        // Kleinkram < 30 cm ohne Kollision, sonst Modellmaß gedreht
+        {
+            var fass = DekoKollision.Boxen("Fass", new Vector3(0, 0.45f, 0), new Vector3(0.6f, 0.9f, 0.6f), 0, 1).ToList();
+            bool In(Vector2 v) => fass.Any(b => b.r.HasPoint(v));
+            bool rund = fass.Count == 2 && In(Vector2.Zero) && In(new Vector2(0.29f, 0)) && In(new Vector2(0, -0.29f)) && !In(new Vector2(0.28f, 0.28f))
+                && fass.All(b => MathF.Abs(b.y0) < 0.01f);
+            bool klein = !DekoKollision.Boxen("Dose", new Vector3(0, 0.06f, 0), new Vector3(0.07f, 0.12f, 0.07f), 0, 1).Any();
+            var brett = DekoKollision.Boxen("Bank", new Vector3(0, 0.25f, 0), new Vector3(1.6f, 0.5f, 0.45f), MathF.PI / 2, 1).ToList();
+            bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
+            res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
+        }
+        return res;
+    }
+}

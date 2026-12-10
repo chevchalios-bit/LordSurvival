@@ -1005,6 +1005,25 @@ public static class Fracture
         Vector3 W(Vector3 l) => O + R * l;
         Vector3 D(Vector3 l) => R * l;
         bool Inside(Vector3 q) => f.ShapeSdf(q) < -(RebarHalf * 1.5f);   // ganzer Stabquerschnitt in der Form
+        // ganzer Stab in der Form (Ober-QS 9.12. P1: Ruinenformen mit Einschnitten, Stäbe ragten 2–24 mm heraus, weil nur Enden und Mitte geprüft wurden):
+        // Achse alle 5 mm, Abstand zur Hülle mindestens Querschnitt plus halber Prüfschritt
+        bool SegInside(Vector3 a, Vector3 c)
+        {
+            var d = c - a; float len = d.Length();
+            if (len < 1e-5f) return Inside(a);
+            var dir = d / len;
+            var s1 = MathF.Abs(dir.Y) < 0.9f ? dir.Cross(Vector3.Up).Normalized() * RebarHalf : dir.Cross(Vector3.Right).Normalized() * RebarHalf;
+            var s2 = dir.Cross(s1).Normalized() * RebarHalf;
+            int n = Math.Max(1, (int)MathF.Ceiling(len / 0.005f));
+            for (int i = 0; i <= n; i++)
+            {
+                var q = a + d * (i / (float)n);
+                // Achse und alle vier Kanten des Stabquerschnitts (die Eckpunkte des Netzes liegen darauf)
+                if (f.ShapeSdf(q) >= -RebarHalf || f.ShapeSdf(q + s1 + s2) >= -0.001f || f.ShapeSdf(q + s1 - s2) >= -0.001f
+                    || f.ShapeSdf(q - s1 - s2) >= -0.001f || f.ShapeSdf(q - s1 + s2) >= -0.001f) return false;
+            }
+            return true;
+        }
         bool Exposed(Vector3 q) => f.ShapeSdf(q) < -RebarCover * 0.5f && !f.Kept(q);   // Beton weg: Krater oder ohne Halt abgefallen
         void Rod(Vector3 a, Vector3 c)
         {
@@ -1062,7 +1081,7 @@ public static class Fracture
                             while (t1 > end && !Inside(Pt(t1))) t1 -= 0.005f;
                             bool anchored = f.Kept(Pt(t0 - 0.01f)) || f.Kept(Pt(t1 + 0.01f)) || f.Kept(Pt(t0 + 0.005f)) || f.Kept(Pt(t1 - 0.005f));
                             bool inside = Inside(Pt(t0)) && Inside(Pt(t1)) && Inside(Pt((t0 + t1) * 0.5f));
-                            if (end - run >= 0.04f && anchored && inside && segs + 3 <= maxSegs)
+                            if (end - run >= 0.04f && anchored && inside && segs + 3 <= maxSegs && SegInside(Pt(t0), Pt(t1)))
                             {
                                 var pa = Pt(t0); var pb = Pt(t1);
                                 Rod(pa, pb);
@@ -1070,8 +1089,8 @@ public static class Fracture
                                 var outw = -D((in1 + in2).Normalized());
                                 bool k0 = f.Kept(pa - wax * 0.01f) || f.Kept(pa + wax * 0.005f), k1 = f.Kept(pb + wax * 0.01f) || f.Kept(pb - wax * 0.005f);
                                 float bend = 0.035f + 0.03f * (MathF.Abs(MathF.Sin(c1 * 37.1f + c2 * 11.3f + t0 * 5.7f)));
-                                if (!k0 && Inside(pa - wax * bend + outw * bend * 0.6f)) Rod(pa, pa - wax * bend + outw * bend * 0.6f);
-                                if (!k1 && Inside(pb + wax * bend + outw * bend * 0.6f)) Rod(pb, pb + wax * bend + outw * bend * 0.6f);
+                                if (!k0 && SegInside(pa, pa - wax * bend + outw * bend * 0.6f)) Rod(pa, pa - wax * bend + outw * bend * 0.6f);
+                                if (!k1 && SegInside(pb, pb + wax * bend + outw * bend * 0.6f)) Rod(pb, pb + wax * bend + outw * bend * 0.6f);
                             }
                             run = float.NaN;
                         }

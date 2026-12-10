@@ -29,6 +29,25 @@ public sealed class WeaponDef
     public float VmNicken;
     /// <summary>Optional: Lage der Schwungbahn über die Phase, Stützpunkte (Phase, Nicken°, Gieren°), dazwischen weich gemischt. Ersetzt vm_nicken.</summary>
     public Vector3[] VmKurve;
+    /// <summary>Drehung der Schlaghand um die Unterarmachse im Schwungclip (Grad), damit die Finger in der Ich-Sicht den Griff sichtbar umschließen.</summary>
+    public float ClipUnterarm;
+    /// <summary>Optional: Kippen der Schlaghand am Handgelenk um eine Achse im Kameraraum [x, y, z, Grad], nach clip_unterarm.
+    /// Zusammen mit clip_unterarm liegt so der Handrücken zum Auge und der Stiel bleibt in Schlagrichtung.</summary>
+    public float[] ClipKipp;
+    /// <summary>Waffe im Schwungclip um die Stielachse (Y des Markers Hand_R) gedreht (Grad), z. B. Axtschneide in Schlagrichtung.</summary>
+    public float ClipStielDreh;
+    /// <summary>Bild-QS 8.12. 17:00: Ruhe aus dem ersten Bild des Schwungclips (Handrücken zur Kamera) statt aus der IK-Haltelage.</summary>
+    public bool RuheClip;
+    /// <summary>9.12.: eigener Ruheclip (Schleife, z. B. ego_7d_keule_ruhe) statt erstem Bild des Schwungclips.</summary>
+    public string RuheClipName;
+    /// <summary>9.12.: Ego-Clips für Ziehen/Wegstecken (Regie 7DtD), null = alte gerechnete Ein-/Ausblendung.</summary>
+    public string ZiehenClip, WegsteckenClip;
+    /// <summary>9.12.: Fingerpose aus dem Clip (Regie: geschlossene Faust im glb) statt aus griffe.json.</summary>
+    public bool FingerClip;
+    /// <summary>Halbmaße eines ovalen Griffs im Markerraum (X, Z) in m, z. B. Machete [0.017, 0.012]; null = rund 17 mm.</summary>
+    public Vector2? GriffQuer;
+    /// <summary>Optional: Stielmitte im Raum des Handknochens (Regie, ohne Durchdringung von Hand und Stiel), ersetzt die Mitte der Griffpose.</summary>
+    public Vector3? GriffMitte;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
     // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
@@ -81,7 +100,9 @@ public static class WeaponDefs
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
-                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f);
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f); d.RuheClip = e.TryGetProperty("ruhe_clip", out var rcj) && (rcj.ValueKind == JsonValueKind.True || rcj.ValueKind == JsonValueKind.String); d.RuheClipName = rcj.ValueKind == JsonValueKind.String ? rcj.GetString() : null; d.FingerClip = e.TryGetProperty("finger_clip", out var fcj) && fcj.ValueKind == JsonValueKind.True; d.ZiehenClip = e.TryGetProperty("ziehen_clip", out var zcj) ? zcj.GetString() : null; d.WegsteckenClip = e.TryGetProperty("wegstecken_clip", out var wcj) ? wcj.GetString() : null; if (e.TryGetProperty("griff_quer", out var gqj) && gqj.ValueKind == JsonValueKind.Array) d.GriffQuer = new Vector2(gqj[0].GetSingle(), gqj[1].GetSingle()); if (e.TryGetProperty("griff_mitte", out var gmj) && gmj.ValueKind == JsonValueKind.Array) d.GriffMitte = new Vector3(gmj[0].GetSingle(), gmj[1].GetSingle(), gmj[2].GetSingle());
+                if (e.TryGetProperty("clip_kipp", out var ck) && ck.ValueKind == JsonValueKind.Array && ck.GetArrayLength() == 4)
+                    d.ClipKipp = ck.EnumerateArray().Select(x => x.GetSingle()).ToArray();
                 if (e.TryGetProperty("vm_kurve", out var vk) && vk.ValueKind == JsonValueKind.Array)
                     d.VmKurve = vk.EnumerateArray().Select(k => new Vector3(k[0].GetSingle(), k[1].GetSingle(), k[2].GetSingle())).ToArray(); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
                 // Dauer und Trefferzeit kommen 1:1 aus dem Clip
@@ -99,12 +120,27 @@ public static class WeaponDefs
     }
 
     public const string SwingClipJson = "res://assets/animation/ego/ego_nahkampf_schwung.json";
+    /// <summary>Alle Ego-Nahkampf-Clipdateien der Regie (gleiches bahn-Format); 9.12.: 7DtD-Clips (ROT, nur privat) dazu.</summary>
+    public static readonly string[] SwingClipJsons = { SwingClipJson, "res://assets/animation/ego/ego_nahkampf_7d_einhand.json", "res://assets/animation/ego/ego_nahkampf_7d_beid.json" };
+    /// <summary>JSON-Text der Datei, die den Clip enthält (oder null).</summary>
+    internal static string ClipJsonFor(string clip)
+    {
+        foreach (var f in SwingClipJsons)
+        {
+            if (!FileAccess.FileExists(f)) continue;
+            var txt = FileAccess.GetFileAsString(f);
+            using var doc = JsonDocument.Parse(txt);
+            if (doc.RootElement.GetProperty("clips").TryGetProperty(clip, out _)) return txt;
+        }
+        return null;
+    }
     private static (float, float)? ClipTiming(string clip)
     {
-        if (!FileAccess.FileExists(SwingClipJson)) return null;
-        using var doc = JsonDocument.Parse(FileAccess.GetFileAsString(SwingClipJson));
-        if (!doc.RootElement.GetProperty("clips").TryGetProperty(clip, out var c)) return null;
-        return (c.GetProperty("dauer_s").GetSingle(), c.GetProperty("treffer_s").GetSingle());
+        var txt = ClipJsonFor(clip); if (txt == null) return null;
+        using var doc = JsonDocument.Parse(txt);
+        var c = doc.RootElement.GetProperty("clips").GetProperty(clip);
+        if (!c.TryGetProperty("treffer_s", out var ts) || ts.ValueKind != JsonValueKind.Number) return null;
+        return (c.GetProperty("dauer_s").GetSingle(), ts.GetSingle());
     }
 
     private static string Str(JsonElement e, string k, string def) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : def;

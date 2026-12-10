@@ -11,6 +11,10 @@ tools/godot/
 tests/results/bilder/
 # Rohquellen auf dem PC (Unreal-/Fab-Exporte), nie versionieren und nie beiseitelegen
 _quellen/
+
+# Bauausgaben Werkzeuge
+tools/*/obj/
+tools/*/bin/
 # aus den Kisten-glb beim Import entpackte Texturen (entstehen bei godot --import neu)
 game/assets/models/kisten/*.png
 game/assets/models/kisten/*.png.import
@@ -20,3 +24,9 @@ game/assets/models/kisten/*.jpg.import
 fehlerberichte/
 _nachtlauf_daten/
 _geheim/
+
+# Musterhaus-Möbel: Godot entpackt eingebettete Texturen beim Import
+game/assets/moebel_muster/*.png
+game/assets/moebel_muster/*.jpg
+game/assets/moebel_muster/*.png.import
+game/assets/moebel_muster/*.jpg.import
