@@ -1,0 +1,1840 @@
+ENTWICKLUNGSSPEZIFIKATION / PC · WINDOWS / 19
+
+7 Days to Die
+
+Grundspiel und Undead Legacy
+
+Entwickle eine persistente dreidimensionale Survival-Welt. Jede Expedition kostet Zeit, Nahrung und Transportkapazität. Ihre Beute verändert, was die Gruppe herstellen, erforschen und bis zur nächsten Horde fertigstellen kann.
+
+Realistische Grafik ist verbindlich. Materialien, Licht, Schatten und Wetter müssen auch im Leistungstest zusammen überzeugen. Die Abnahmekriterien stehen in Kapitel 04a und 04b.
+
+Verbindliche Spielprofile
+
+Vanilla bildet das Grundspiel separat ab. UL übernimmt unveränderte Regeln und ersetzt abweichende Systeme. Beim Anlegen der Welt das Profil speichern. Ein Wechsel benötigt eine geprüfte Migration. Zusätzliche Mods wie QuickStack gesondert behandeln.
+
+Referenz und Nachweis
+
+Zielstand 2.6 b14 mit UL 2.7.24 laut früherer HUD-Anzeige. Die lokale ModInfo meldet 2.7.01. Vor Freigabe Laufzeitprotokoll, geladene Module und effektive Konfiguration abgleichen. Dieses Pflichtenheft beschreibt Sollverhalten. Eine vollständige Übereinstimmung ist offen.
+
+Die Kapitel beginnen mit der Spielregel und enden mit einer Abnahmeprobe. Der Anhang erschließt lokale Datenquellen. Eigene Karten, Texte, Modelle und Audiodateien verwenden.
+
+Änderungen in Version 18
+
+Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06.12.2026. Neue Kapitel und geänderte Abschnitte tragen den Zusatz „neu in v18“ oder „geändert in v18“. Die Kennzeichnungen aus Version 17 bleiben erhalten.
+
+Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
+
+01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
+
+04d: Mindestens so viele Blockvarianten wie im Vorbild, formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.
+
+04a und 04c: Megascans-Oberflächen für Blöcke, Daz 3D für Massen-Zombies verworfen, Assets aus einem Guss, Buchenwald-Referenzbilder verbindlich.
+
+05: Bäume lassen sich fällen, jeder Abbau gibt Material.
+
+08: Handherstellung im Rucksack beziehungsweise Inventar, Bauteile an getrennten Stationen.
+
+10f: Prozedurale Trefferreaktion mit Ragdoll. Zombies wanken, stolpern oder fallen je nach Treffer. Dazu prozedurales Gore und Blut: Zombies verlieren je nach Treffer Körperteile, Bauch und Brust lassen sich aufreißen oder aufschießen.
+
+10e, später: Grafikoptionen Hochskalierung (FSR 2, DLSS inklusive DLSS 5), Kantenglättung, Render-Skalierung und Bildratenbegrenzung, G-Sync und VRR, Anzeigemodi, VSync-Arten, Bildwiederholrate, Reflex, HDR und mehrere Monitore, Frame Generation nur als Extra.
+
+12 und 12a: Die Oberfläche orientiert sich sehr stark an Undead Legacy, mit eigenen Grafiken.
+
+02: Spielermodell mit Animationen in der Ich-Perspektive (bei Gelegenheit), Leiter flüssig benutzbar.
+
+04c und 04d: Asset-Pipeline mit Megascans, Poly Haven, Unreal 5.8 nur für Unreal-Pakete, Texturen in 2K. Blocktexturen nahtlos ohne Kachelmuster.
+
+10: Zombies laufen über Brücken und Auffahrten.
+
+12a: Schnellleiste mit 10 Plätzen, Hauptmenü mit Hintergrundbild, Karte als Luftbild im Kartenfenster nach Vorbild. Die UI-Tafeln sind abgenommen.
+
+13e und 13f: Neue Rollen UI-Designer, VFX Artist und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
+
+Änderungen in Version 17
+
+Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
+
+Vorspann und 13a: Engine Godot 4 mit C# festgelegt. Das Projekt beginnt von Grund auf neu in I:\LordSurvival.
+
+Vorspann und 13f: Neue Reihenfolge. Zuerst Welt, Gebäude und Zombies, Fahrzeuge erst danach.
+
+04c: Konzeptgalerie mit acht Tafeln und drei Zielbild-Renderings ergänzt. Die Abnahme ist offen.
+
+09, 09a und 09b: Aufträge am Aushang in Siedlungen, an Bunkern und vielen Gebäudearten, Schwierigkeitsstufen 1 bis 6, weitere Auftragsarten und Belohnungswahl je Stufe.
+
+10d: Erste Messung vom 05.12.2026 eingetragen. Sie gilt als vorläufig.
+
+11, 11c und neu 11h bis 11j: Alle Fahrzeugklassen vom Fahrrad bis zum Lkw modular aus einem gemeinsamen Teilebaukasten, Teilesystem mit Pflicht- und Kleinteilen, Schadensmodell optisch und technisch.
+
+13a, 13c, 13d und neu 13e: Studioablauf mit festen Rollen und Abnahme je Rolle, Bericht alle 30 Minuten.
+
+Neu 13f: Entwicklungsstand der Meilensteine M1 und M2 und die weitere Meilensteinfolge.
+
+Technische Grundlage · neu in v17
+
+LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus.
+
+Vorbilder und eigene Inhalte · neu in v17
+
+Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen.
+
+Priorität · neu in v17
+
+Zuerst entstehen Welt, Gebäude und Zombies in spielbarer Qualität. Dazu gehören Gelände, Siedlungen, Bunker, zerstörbare Häuser, Aufträge, Ortszombies und Wanderhorden. Die Fahrzeugkapitel 11 bis 11j bleiben verbindlich, werden aber erst danach umgesetzt. Bis dahin werden sie nur geplant und ihre Daten und Schnittstellen vorbereitet.
+
+01 Welt, Zeit und Erkundung
+
+Weltwahl
+
+Vorgefertigte Karten und reproduzierbare Zufallswelten unterstützen. Seed, Größe, Generatorversion, Höhenfeld, Wasser, Straßen, Städte, Bezirke und Händlerstandorte speichern. Geländeübergänge an Grundstücksgrenzen angleichen.
+
+Regionen
+
+Wald, verbrannten Wald, Wüste, Schnee und Ödland mit eigenen Ressourcen, Gefahren, Geräuschen und Beuteprofilen ausstatten. Kartennebel, Höhenangabe, Wegpunkte, Gruppenmarker und Kompass synchronisieren.
+
+Zeit
+
+Tageslänge, Tageslicht, Nachtverhalten, Händlerzeiten, Luftabwürfe und Ereignisse aus derselben Weltuhr ableiten. Pause, leeren Server und Zeitsprünge ausdrücklich behandeln.
+
+Probe
+
+Zwei Welten mit gleichem Seed vergleichen. Eine Straße über mehrere Chunkgrenzen verfolgen, dort graben und nach Neustart Gelände sowie Kartenwissen vergleichen.
+
+01a Dörfer und verstreute Wohnplätze
+
+Verteilung
+
+Jede ausreichend große Welt enthält neben Städten auch kleine Dörfer, lockere Häusergruppen und isolierte Gebäude. Der Generator reserviert dafür eigene Flächen. Zwischen bebauten Gebieten bleiben zusammenhängende Wälder, Felder, Täler und unbebaute Strecken erhalten.
+
+Einzellagen
+
+Abgelegene Wohnhäuser, Jagdhütten, Bauernhöfe, Waldhäuser und verlassene Raststätten platzieren. Schuppen, Brunnen, Scheunen und Zufahrten gehören zum Grundstück. Einzelne Gebäude dürfen nur über einen überwucherten Pfad erreichbar sein.
+
+Häusergruppen
+
+Zwei bis sechs Hauptgebäude bilden beispielsweise einen Weiler, eine ehemalige Arbeitersiedlung oder mehrere Höfe an einer Landstraße. Abstände, Ausrichtung, Zustand und Nutzung variieren. Gemeinsame Wege verbinden die Grundstücke.
+
+Kleine Dörfer
+
+Als einstellbaren Richtwert sieben bis dreißig Hauptgebäude vorsehen. Straßendörfer, verstreute Bergdörfer und kompakte Ortskerne unterscheiden. Kirche, kleiner Laden, Werkstatt oder Feuerwehr können lokale Orientierungspunkte sein. Kein Dorf benötigt sämtliche Einrichtungen oder einen Händler.
+
+Spielwert
+
+Ländliche Orte bieten Vorräte, Werkstoffe, Unterschlupf, Aufträge und seltene Entdeckungen. Die reguläre Zombiedichte bleibt geringer als in Städten. Wanderhorden können auch abgelegene Höfe durchqueren. Ein wertvoller Fund muss außerhalb der Großstadt möglich sein.
+
+Abnahme
+
+Mehrere Seeds je Kartengröße prüfen. Anzahl und Abstände je Siedlungstyp ausgeben. Zufahrten, Geländeanbindung und Vielfalt vor Ort kontrollieren. Fehlt auf kleinen Karten Platz für einen Typ, den Grund im Generatorprotokoll nennen.
+
+01b Unterirdische Bunker und Geheimzugänge
+
+Entdeckung
+
+Bunker können unter Einzelhäusern, Höfen, Dörfern, Gewerbegebäuden und weit außerhalb jeder Siedlung liegen. Der oberirdische Eindruck verrät die Größe der Anlage nur selten. Auf der normalen Karte bleiben unentdeckte Eingänge verborgen.
+
+Zugänge
+
+Beispiele sind eine Luke unter einem Teppich, ein bewegliches Kellerregal, ein verdeckter Schacht im Schuppen, ein alter Brunnen oder ein zugewachsener Stollen am Hang. Hauptzugang und optionale Nebenwege je Anlage variieren.
+
+Hinweise
+
+Abnutzung am Boden, ungewöhnliche Bauformen, alte Pläne, Tagebucheinträge oder ein leises Lüftungsgeräusch können zur Entdeckung führen. Für jeden regulären Zugang mindestens einen wahrnehmbaren Hinweis vorsehen. Auch gewöhnliche Häuser ohne Geheimraum bleiben häufig.
+
+Erkundung
+
+Schlüssel, Codes, Schalter, Stromversorgung und mehrteilige Hinweise nach Anlage kombinieren. Erforderliche Gegenstände müssen vor der zugehörigen Sperre erreichbar sein. Freies Graben und alternative Wege durch die zerstörbare Welt bleiben möglich.
+
+Dauerhaftigkeit
+
+Entdeckte Zugänge, bewegliche Objekte, Stromzustand, geöffnete Bereiche, Beute und bauliche Veränderungen dauerhaft speichern und im Koop synchronisieren. Bereits ausgelöste Ereignisse dürfen beim Laden nicht doppelt starten.
+
+01c Fünf Bunkerstufen
+
+Stufe 1 · Privater Schutzraum
+
+Ein bis zwei Räume unter einem Wohnhaus. Leicht erkennbarer Hinweis, einfacher Zugang, Wasser und Grundvorräte. Gut für frühe Erkundungen.
+
+Stufe 2 · Vorratsbunker
+
+Mehrere Räume unter einem Hof oder einer Werkstatt. Versteckte Luke, kurzer Suchweg, Vorratslager und gelegentlich ein zweiter Ausgang.
+
+Stufe 3 · Zivilschutzanlage
+
+Verzweigte Gänge, Schlafräume, Technik und Krankenstation. Hinweise über mehrere Räume verteilen. Einzelne Bereiche benötigen wiederhergestellte Stromversorgung. Mittlere Gegnerdichte.
+
+Stufe 4 · Forschungsanlage
+
+Mehrere Ebenen mit Laboren, Archiven und Versorgungstrakten. Zusammenhängende Hinweise, alternative Routen, anspruchsvolle Begegnungen und seltene Forschungsunterlagen für das UL-Profil.
+
+Stufe 5 · Tiefenkomplex
+
+Sehr seltene, weitläufige Anlage mit mehreren Sektoren, unterschiedlichen Höhen, optionalen Geheimräumen und besonderen Funden. Auch ein unscheinbares abgelegenes Haus kann den Einstieg bilden.
+
+Balance und Prüfung
+
+Diese fünf Stufen sind ein eigener Entwurf für LordSurvival. Häufigkeit, Größe, Entdeckungsaufwand, Gegner und Beute getrennt einstellen. Tiefe Anlagen gegen Gelände, Wasser, Nachbargebäude und Weltgrenzen prüfen. Jede Stufe regulär und über einen selbst gegrabenen Zugang testen. Mehrspieler, Neustart und Chunkwechsel einbeziehen. Räume gestaffelt laden und Bildzeiten beim Betreten messen.
+
+01d POI-Arten und Zustände · neu in v18
+
+Grundsatz
+
+Jeder Ort mit Spielwert ist ein POI aus Blöcken nach 04d: Wohnhäuser, Bauernhöfe, Scheunen, Werkstätten, Supermarkt, Tankstelle, Büro, Schule, Kirche, Feuerwache, Raststätte, Hochhausblock und weitere Arten. Jede Art besteht aus Vorlagen mit Zugängen, alternativen Wegen, Schläfergruppen, Endraum und Beute nach Kapitel 09. Aufbau und Spielgefühl orientieren sich stark an 7 Days to Die. Grundrisse, Namen und Ausstattung sind eigene Entwürfe.
+
+Drei Zustände
+
+Jede POI-Art gibt es in drei Zuständen. Intakt, fluchtartig verlassen: Möbel stehen, Türen sind offen, Koffer, umgekippte Stühle, Essen auf dem Tisch und offene Schränke erzählen von der Flucht. Zerstört: fehlende Wandstücke, eingebrochene Decken, Trümmer und Brandspuren. Völlig zerstört: Ruine mit Grundmauern und Schutt.
+
+Verteilung
+
+Der Zustand entsteht reproduzierbar aus Seed und Ort. Stadtkerne und Hordenrouten zeigen mehr Zerstörung, abgelegene Höfe sind häufiger intakt. Der Zustand beeinflusst Beute, Zugänge, Parkourwege und die Auftragsstufe nach 09a.
+
+Funktion
+
+Zerstörte Zustände sind echte Blockbauten mit gültiger Statik, keine Attrappen. Aufträge, Bunkerzugänge, Keller, Treppen und Schläfer funktionieren in jedem Zustand.
+
+Abnahme
+
+Über mehrere Seeds kommt jede POI-Art in allen drei Zuständen vor. Jeder Zustand ist begehbar, Aufträge darin sind erfüllbar, und nach Speichern und Laden ist der Zustand gleich.
+
+02 Überleben und Spielfigur
+
+Bewegung
+
+Gehen, Sprinten, Ducken, Springen, Klettern, Schwimmen und Fahrzeugwechsel verbinden. Kollision, Fallhöhe, Atemluft, Traglast und Ausdauer beeinflussen die jeweils zulässige Bewegung.
+
+Spielermodell · neu in v18 · bei Gelegenheit
+
+Die Spielfigur erhält ein eigenes Modell mit Animationen. In der Ich-Perspektive stehen Arme und Hände im Fokus: Greifen, Schlagen, Bauen, Klettern und Benutzen sind sichtbar animiert. Beim Blick nach unten ist der eigene Körper zu sehen. Umsetzung bei Gelegenheit, nach den Spielinhalten.
+
+Leiter · neu in v18
+
+Leitern lassen sich flüssig benutzen: hinauf, hinunter, mittendrin anhalten, oben und unten ohne Hängenbleiben ein- und aussteigen und von der Leiter abspringen.
+
+Versorgung
+
+Aktuelle und maximal verfügbare Gesundheit und Ausdauer getrennt führen. Hunger, Durst, Verbrauch, Regeneration und zeitlich verteilte Nahrungseffekte anzeigen. Unterschiedliche Wasserquellen und Behälter nach Profil behandeln.
+
+Zustände
+
+Blutung, Infektion, Bruch, Verstauchung, Erschöpfung, Krankheit und Umweltbelastung als zeitabhängige Effekte führen. Quelle, Restzeit, Stapelregel, Behandlung und Rückfall ausweisen. UL-spezifische Lungeneffekte separat abgleichen.
+
+Tod
+
+Bettplatz, alternativen Wiedereinstieg, Verlustregeln, Erfahrungsmalus, Rucksackmarker und Wiederaufnahme berücksichtigen.
+
+Probe
+
+Mit Verletzung und laufendem Effekt ausloggen. Restzeit, Maximalwerte und Verlust beim anschließenden Tod mit der Referenz vergleichen.
+
+02a Parkour in der zerstörbaren Welt
+
+Spielgefühl
+
+Dying Light dient als Vorbild für flüssige Bewegung in der Egoansicht. Eigene Animationen und Steuerung entwickeln. Der Spieler soll vom Straßenraum über Mauern, Fahrzeuge und Balkone bis auf Dächer gelangen und ohne erzwungene Pause weiterlaufen können.
+
+Bewegungen
+
+Anlauf, Absprung, Überwinden niedriger Hindernisse, Rutschen, Festhalten an Kanten, seitliches Hangeln, Hochziehen, kurze Wandläufe, Wandsprünge, kontrolliertes Fallenlassen und Abrollen verbinden. Leitern, Rohre und geeignete Vorsprünge als alternative Wege nutzen.
+
+Geometrie
+
+Griffhöhe, Reichweite, freie Landefläche, Kopffreiheit und Halt am aktuellen Bauzustand prüfen. Selbst gebaute Mauern, beschädigte Dächer und geöffnete Fenster einbeziehen. Entfernt jemand den Halteblock, muss die Figur den Halt verlieren oder einen tatsächlich erreichbaren Ersatzgriff finden.
+
+Steuerung
+
+Blickrichtung, Bewegung und Eingabe bestimmen das Ziel. Kurze Eingabepuffer erlauben Anschlussbewegungen. Automatisches Greifen und Kameraeffekte einstellbar machen. Hände und Füße an Kontaktflächen ausrichten. Kein Durchqueren geschlossener Flächen.
+
+Folgen
+
+Anlaufgeschwindigkeit, Traglast, Ausdauer und Verletzungen beeinflussen Reichweite und Griffdauer. Eine rechtzeitige Rolle kann Fallschaden mindern. Landungen erzeugen materialabhängige Geräusche. Übung verbessert Kontrolle und Ausdauer.
+
+Abnahme
+
+Eine Route vom Fahrzeug über einen selbst gebauten Vorsprung, Fenster und Dach bis zur Landung testen. Mit schwerem Inventar, zerstörter Kante und zweitem Spieler wiederholen. Eingaben bei 30, 60 und 143 FPS vergleichen. Im Koop müssen Griffverlust, Position und Landung übereinstimmen.
+
+03 Wetter und Biome
+
+Klima
+
+Tageszeit, Bewölkung, Wind, Regen, Schnee, Gewitter, Nebel, Nässe und Innenraumschutz koppeln. Übergänge lokal darstellen. Der Server bestimmt spielrelevante Zustände.
+
+Biomefortschritt
+
+Biomgefahr, Schutzbedingungen, temporären Schutz, Herausforderungen, Abzeichen und Freischaltungen getrennt modellieren. Aktivierung und Reihenfolge pro Profil und Weltoption prüfen.
+
+Stürme
+
+Warnung, Beginn, Belastung, Schutzsuche und Entwarnung über dieselbe Ereigniszeit steuern. Anzeige und tatsächliche Auswirkungen müssen übereinstimmen.
+
+Probe
+
+Während einer Warnung eine Biomgrenze überqueren, Schutz aufsuchen und erneut verbinden. Dauer, Symbole und Belastung für beide Spieler protokollieren.
+
+04 Voxel, Baustatik und Eigentum
+
+Bearbeiten · geändert in v18
+
+Terrain und geformte Baublöcke unterscheiden. Auswahl, Kopieren von Form und Drehung, Platzierungsvorschau, Varianten, Farbe, Texturseiten, Materialstufen, Beschädigung, Reparatur und Rückbau unterstützen. Gebäude der Welt und Spielerbauten verwenden denselben Blockbaukasten nach 04d.
+
+Statik
+
+Masse, Tragfähigkeit, Bodenanbindung und seitliche Lastübertragung aus Material und Nachbarschaft ableiten. Nach Änderungen betroffene Verbindungen neu bewerten. Einsturz, Trümmer und Folgeschäden dauerhaft übernehmen.
+
+Basis
+
+Türen, Luken, Leitern, Fenster, Möbel, Schilder, Behälter, Schlösser, Codes, Bettplätze und Schutzgebiete berücksichtigen. Rechte und Rücknahme beim Server prüfen.
+
+Probe
+
+Eine belastete Plattform über einer Chunkgrenze errichten. Eine Stütze entfernen, Einsturz mit der Referenz vergleichen und die Region neu laden.
+
+04a Realistische Bildgestaltung
+
+Verbindliche Stilrichtung
+
+LordSurvival soll wie eine glaubwürdige, verlassene reale Welt wirken. Maßstab, Proportionen, Farben und Oberflächen orientieren sich an fotografischen Vorlagen. Keine Comic-Konturen, überzeichneten Körperformen, Bonbonfarben oder flächigen Cartoon-Schatten. Diese Vorgabe gilt auch für entfernte Objekte und niedrige Grafikstufen.
+
+Architektur und Gelände · geändert in v18
+
+Das Voxelraster dient der Zerstörbarkeit. Erdreich, Felsen, Böschungen und Straßenränder natürlich modellieren. Gebäude mit plausiblen Wandstärken, Fenstermaßen und Anschlüssen gestalten. Bruchflächen zeigen das Innenmaterial. Vegetation variiert in Größe, Farbe und Ausrichtung. Gebäude bestehen aus Blöcken nach 04d. Das Gelände bleibt ein natürlich geformtes Höhenfeld.
+
+Materialien · geändert in v18
+
+Physikalisch basierte Oberflächen mit passender Rauheit, Metallanteil und feinen Normalendetails verwenden. Beton wirkt porös, feuchter Asphalt reflektiert stärker als trockener, Rost verändert die Oberfläche. Schmutz, Risse und Wasserlaufspuren dort platzieren, wo sie entstehen würden. Sichtbare Texturwiederholungen vermeiden. Für die Oberflächen der Blöcke werden Megascans-Fotoscans verwendet, siehe 04c.
+
+Figuren und Bewegung · geändert in v18
+
+Menschen, Tiere und Zombies erhalten glaubwürdige Anatomie, Haut, Kleidung und Bewegungsabläufe. Gangarten, Gewichtsverlagerung und Bodenkontakt müssen auch in großen Gruppen überzeugen. Wiederholungen durch unterschiedliche Silhouetten, Kleidung und versetzte Animationen reduzieren. Trefferreaktionen nach 10f.
+
+Kamera und Farbe
+
+Natürliche Kontraste und zurückhaltende Farbabstimmung. Blendung, Bewegungsunschärfe, Filmkorn und Tiefenunschärfe sparsam und abschaltbar einsetzen. Die Spielansicht bleibt bei Bewegung klar.
+
+04b Licht, Schatten und Atmosphäre
+
+Tageslicht
+
+Sonnenstand, Himmelslicht, Wolkendecke und Tageszeit bestimmen Helligkeit, Lichtfarbe und Schattenrichtung gemeinsam. Im Morgenlicht entstehen lange Schatten. Bei bedecktem Himmel wirken Kontraste weicher. Nachts bleiben unbeleuchtete Räume glaubwürdig dunkel.
+
+Innenräume und Zerstörung
+
+Licht fällt durch tatsächliche Öffnungen. Wird eine Wand entfernt, müssen direkte Beleuchtung, indirekte Aufhellung und Schatten auf die neue Geometrie reagieren. Geschlossene Decken und Wände verhindern sichtbares Durchleuchten. Die Belichtung passt sich beim Betreten eines Hauses weich an.
+
+Lichtquellen
+
+Lampen, Feuer und Fahrzeugscheinwerfer erhalten plausible Reichweiten, Farbtemperaturen und Abschattung. Bewegte Figuren werfen zum Licht passende Schatten. Kontaktbereiche an Füßen, Möbeln und Gebäuden verankern Objekte optisch im Raum. Flimmern und schwebende Schatten vermeiden.
+
+Wetter
+
+Nebel bildet unregelmäßige Schwaden mit räumlicher Tiefe. Licht wird in feuchter Luft sichtbar gestreut. Regen verändert Oberflächen und Spiegelungen. Wind bewegt Vegetation und Nebel stimmig. Keine gleichförmige graue Sichtwand.
+
+Leistungsbudget
+
+Dynamische Schatten nach Sichtbarkeit und Entfernung priorisieren. Indirektes Licht, Reflexionen und Nebel skalierbar auslegen. Raytracing bleibt optional. Auch ohne diese Option muss die realistische Stilrichtung erhalten bleiben.
+
+Abnahme
+
+Vergleichsbilder derselben Straße bei Mittagssonne, Regen, Abendlicht und Nacht aufnehmen. Zusätzlich einen dunklen Raum öffnen und mit bewegter Lichtquelle prüfen. Kamerafahrten auf Schattenflimmern, Lichtlecks und abrupte Detailwechsel untersuchen. Die freigegebene Bildqualität mit 600 Zombies bei 1440p gegen das 143-FPS-Ziel messen. Einstellungen und Abweichungen dokumentieren.
+
+04c Bestätigte visuelle Zielrichtung
+
+Freigabe
+
+Die Konzeptzeichnungen wurden vom Auftraggeber als gestalterische Richtung bestätigt. Verwende realistische Proportionen, natürliche Materialien, verwitterte Oberflächen und zurückhaltende Farben. Licht, Schatten, Nebel, nasser Boden und Vegetation sollen dieselbe glaubwürdige Welt bilden.
+
+Weltmotiv
+
+Abgelegener Bauernhof, kleine Dörfer und freie Landschaft gehen in eine Ruinenstadt über. Wanderhorden durchqueren die Landschaft. Das Motiv Verlassenes Tal vor der Ruinenstadt dient als Referenz für Maßstab, Atmosphäre und Siedlungsverteilung.
+
+Fahrzeugmotiv
+
+Expeditions-Lkw in drei robusten Ausführungen zeigt dieselbe modulare Plattform als Transporter mit zwei Containern und Pflug, mobile Werkstatt und Expeditionsfahrzeug. Details der Montage müssen in der Umsetzung durch tatsächliche Anschlüsse und Gewichtsgrenzen getragen werden.
+
+Bunkermotiv
+
+Verborgener Bunker unter dem Bauernhaus zeigt oberirdische Parkourwege und unterirdische Versorgungsbereiche. Räume, Treppen und geheime Zugänge müssen in der Spielwelt tatsächlich verbunden sein.
+
+Einordnung
+
+Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 143-FPS-Ziel praktisch geprüft werden.
+
+Konzeptgalerie · neu in v17
+
+Am 05.12.2026 hat die Rolle Grafiker eine Konzeptgalerie mit acht Tafeln angelegt: Weltmotiv, Weltkarte, fünf Bunkerstufen, Horde, modularer Lkw, Cockpit, Schlamm und Parkour sowie HUD. Dazu kommen drei Zielbild-Renderings: Tal, Horde im Dorf bei Nacht und Bunkergang. Galerie: https://claude.ai/artifact/4s1S58cuX3jfNPMTVW4tpb. Generatoren, Blender-Skripte und Bilddateien liegen in den Projektdateien unter lordsurvival/konzeptgrafiken.
+
+Status der Galerie · neu in v17
+
+Die Tafeln zeigen Aufbau, Maßstab und Stimmung mit vereinfachten Formen. Sie sind keine fertige Spielgrafik und keine Leistungsmessung. Die Abnahme durch den Auftraggeber ist offen. Nach der Abnahme gelten sie zusammen mit den Motiven oben als Referenz für Modelle, Materialien und Oberfläche. Für Pkw, Pickup, Geländewagen, Motorrad und Fahrrad (11h) entstehen eigene Tafeln, sobald die Fahrzeuge an der Reihe sind.
+
+Referenzbilder Buchenwald · neu in v18
+
+Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind das verbindliche Zielbild für Grafik und Atmosphäre. Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
+
+Asset-Quellen · neu in v18
+
+Blockoberflächen stammen aus Megascans. Die Lizenz für die Verwendung in Godot wird vor jedem Kauf geprüft und in LIZENZEN.md festgehalten. Daz 3D ist für Massen-Zombies verworfen. Zum Testen dienen Zombies aus MakeHuman/MPFB (CC0) mit Mixamo-Animationen, professionelle Modelle folgen für die Endfassung. Alle gekauften oder gewählten Assets müssen optisch aus einem Guss sein und dürfen nicht zusammengewürfelt wirken. Von neuen sichtbaren Inhalten werden immer Vorschaubilder erstellt.
+
+Asset-Pipeline · neu in v18
+
+Quelldateien aus Megascans und Poly Haven liegen unverändert in einem Ordner _quellen, getrennt von den aufbereiteten Spieldateien. Texturen kommen in 2K ins Spiel. Unreal Engine 5.8 wird nur für Pakete genutzt, die es ausschließlich als Unreal-Projekt gibt. Der Export daraus läuft per Remote Control auf dem PC des Auftraggebers. Jede Quelle steht mit Lizenz in LIZENZEN.md.
+
+04d Blockbaukasten und Gebäude aus Blöcken · neu in v18
+
+Grundsatz
+
+Häuser und alle POI der Welt bestehen aus denselben Blöcken, die der Spieler herstellt und setzt. Kein Gebäude ist ein fertiges 3D-Modell. Jeder Block der Welt lässt sich abbauen, beschädigen, reparieren und durch eigene Blöcke ersetzen. Das Vorbild ist 7 Days to Die, Formen, Texturen und Namen sind eigene Entwürfe.
+
+Vielfalt
+
+Es gibt mindestens so viele Blockvarianten wie im Vorbild, lieber mehr. Als Vergleichsmaßstab dient der Rohbestand im Datenregister, etwa shapes.xml und blocks.xml. Varianten entstehen aus Form, Material und Oberfläche: Würfel, Platte, Wand, Halbblock, Treppe, Schrägen, Dachfirst, Fenster- und Türrahmen, Balken, Säule, Geländer und weitere Formen, jeweils drehbar und spiegelbar. Materialstufen reichen von Holz über Ziegel, Putzmauerwerk und Beton bis Stahlbeton, Stahl und Blech. Tapete, Fliese oder Putzfarbe sind Oberflächenvarianten eines Blocks.
+
+Formgenaue Kollision
+
+Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen Form, keine Würfel-Kollision. Treppen haben ein Stufenprofil, Schrägen einen Keil, Platten und Wände flache Körper. Möbel und Stationen erhalten eine passende Hülle aus ihrem Modell. Man kann unter einem Tisch hindurchkriechen und neben einem Ofen stehen, wo Platz ist.
+
+Nahtlose Texturen
+
+Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares Kachelmuster entstehen. Dafür werden die Oberflächen über Weltkoordinaten oder triplanar projiziert und mit Verfahren gegen Kachelwiederholung kombiniert, etwa zufälliger Versatz, Drehung und Mischung mehrerer Varianten. Eine Wand aus zwanzig Blöcken wirkt wie eine durchgehende Fläche.
+
+Deko
+
+Deko aller Art, etwa Bilder, Lampen, Pflanzen, Flaschen und Kleinteile, liegt nicht im Raster. Sie lässt sich frei an Flächen platzieren, auch auf Feldern mit Werkbank, Ofen, Regal oder Tisch. Deko hat keine oder nur eine einfache Kollision.
+
+Statik
+
+Weltgebäude und Spielerbauten nutzen dieselbe Statik nach Kapitel 04. Einsturz erzeugt Trümmer, die wieder Material geben.
+
+Leistung
+
+Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammengefasst und nach Änderungen im Hintergrund neu gebaut. Zombie-Wege werden nach Blockänderungen lokal neu bewertet. Das 143-FPS-Ziel nach 10d gilt auch in der dicht bebauten Stadt.
+
+Abnahme
+
+Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellten Blöcken wieder aufbauen. Auf eine Werkbank eine Lampe stellen. Unter einem Tisch hindurchkriechen und eine Treppe ohne Ruckeln hinaufgehen. In der Innenstadt mit 600 Zombies die Bildzeiten messen.
+
+05 Rohstoffe, Nahrung und Wasser
+
+Gewinnung · geändert in v18
+
+Oberflächenhinweise mit unterirdischen Vorkommen verbinden. Holz, Stein, Lehm, Erze, Brennstoffe und Schrott nach Material, Werkzeugklasse, Fertigkeit und Abbaustufe auszahlen. Bergbau verändert die Statik. Bäume lassen sich fällen: Der Stamm fällt in Schlagrichtung, zurück bleibt ein Stumpf, Ertrag sind Holz und je nach Baum weitere Stoffe. Jeder Abbau von Blöcken, Möbeln und Trümmern gibt Material nach Werkstoff und Werkzeug.
+
+Anbau
+
+Pflanzfläche, freier Raum, Licht, Saatgut, Wachstumszeit, Ertrag und Saatgutrückgewinnung abbilden. Wildpflanzen und Nutzpflanzen unterscheiden. Wachstum beim erneuten Laden konsistent fortsetzen.
+
+Versorgung
+
+Jagdbeute, Ernte, Sammeln, Kochen, Getränke, Wassergewinnung und Vorratshaltung verbinden. Feuerstelle, Zubehör, Brennzeit und Ausgabefächer prüfen. UL-Extraktion und zusätzliche Verarbeitung als eigene Produktionsketten führen.
+
+Probe
+
+Vom ersten Rohstoff bis zur Mahlzeit jede Mengenänderung erfassen. Während des Wachstums die Region verlassen und mit einer geladenen Kontrollfläche vergleichen.
+
+06 Inventar, Beute und Transportlast
+
+Gegenstände
+
+Typ, Instanz, Menge, Qualität, Zustand, Farbe, Einbauten und Besitz erhalten. Teilen, Stapeln, Sortieren, Sperren, Vergleichen, Schnellleiste, Ablegen und Containertransfer mit Tastatur und Controller ermöglichen.
+
+Vanilla und UL
+
+Im Grundprofil belegte belastende Plätze auswerten. In UL Masse je Stapel, Ausrüstung, Tragfähigkeit und Lastgrenzen getrennt berechnen. Vor einem Transfer die resultierende Last zeigen. Grenzwerte aus der aktiven Fassung beziehen.
+
+Beute
+
+Behälter, verschachtelte Gruppen, Wahrscheinlichkeiten, garantierte Einträge, Qualitätsbereiche, Suchzeit und Wiederauffüllung modellieren. Beutestufe von Gegnerstufe trennen. Gebiet, Gebäude und Spielerboni einzeln protokollieren.
+
+Probe
+
+Eine schwere Beute auf zwei Spieler verteilen. Gleichzeitig den letzten Stapel entnehmen. Gesamtmenge, Last, Besitz und Anzeige nach Wiederverbindung prüfen.
+
+07 Fortschritt und Wissen
+
+Vanilla
+
+Erfahrung, Level, Punkte, Attribute, Vorteile, Buchreihen, Serienboni, Fertigkeitsmagazine, Herstellungsstufen und Herausforderungen getrennt speichern. Quellen und Voraussetzungen im Menü anzeigen.
+
+UL
+
+Tätigkeitsfortschritt, persönliche Kenntnisse, Forschung und Stationsausbau separat führen. Für jede Freischaltung feststellen, ob Lesen, Übung, Forschung, Bauplan oder eine Kombination erforderlich ist. Ersetzte Vanilla-Sperren deaktivieren.
+
+Forschung
+
+Ausgangsobjekt, Forschungsdaten, Verbrauch, Zeit, Stationsstufe, Ergebnis und Lernaktion je Rezept erfassen. Besitz eines Plans und dauerhaft erlerntes Wissen unterscheiden. Doppelte Pläne nach Profil verwerten.
+
+Probe
+
+Zwei Figuren nutzen dieselbe Station. Nur eine lernt den Plan. Herstellung vor und nach dem Lernen sowie nach Serverneustart prüfen. Jeden Fortschritt bis zu einer erreichbaren Startquelle zurückverfolgen.
+
+08 Herstellung und Werkstatt in UL
+
+Auftrag
+
+Rezepte nach Name, Kategorie und Verfügbarkeit filtern. Fehlende Zutaten, Wissen, Zubehör, Energie und Stationsstufe einzeln erklären. Mengenwahl, Warteschlange, Abbruch, Rückgabe und volle Ausgabe berücksichtigen.
+
+Grundspiel
+
+Handarbeit, Lagerfeuer, Schmiede mit internem Materialbestand, Werkbank, Chemie und Betonverarbeitung mit eigenen Eingaben und Arbeitszeiten abbilden.
+
+Handherstellung · neu in v18
+
+Die Handherstellung läuft im Rucksack beziehungsweise Inventar. Das Inventarfenster enthält eine Herstellungsliste mit Filter, Mengenwahl und Warteschlange. Es gibt keine eigene Herstellungstaste außerhalb des Inventars.
+
+Stationen für Bauteile · neu in v18
+
+Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden.
+
+UL-Werkstatt
+
+Spezialisierte Bearbeitung, Forschung, Wartung, Wiederverwertung, Extraktion und Ausbau als getrennte Vorgänge führen. Je Station Eingänge, Werkzeuge, Stufen, Nebenprodukte und zugängliche Lager bestimmen. Rezepte aus den Custom-Dateien zusammenführen.
+
+Erhaltung
+
+Zustand und Qualitätsrang separat speichern. Vor Wartung, Verwertung oder Verbesserung Kosten, Ergebnis und gegebenenfalls Verlust anzeigen. Eingebaute Komponenten nach Profil behandeln.
+
+Probe
+
+Auftrag bei voller Ausgabe unterbrechen, Station entladen und Server neu starten. Eingaben, Fortschritt, Rückgabe und Ergebnis dürfen nur einmal verbucht werden.
+
+09 Gebäude, Händler und Aufträge
+
+Orte · geändert in v18
+
+Gebäude mit Schwierigkeitsgrad, Zugängen, alternativen Wegen, Auslösern, Schlafgruppen, Endbereich und Beute ausstatten. Freies Durchbrechen der Umgebung erhalten. POI-Arten und Zustände regelt 01d, den Aufbau aus Blöcken 04d.
+
+Aufträge · geändert in v17
+
+Dialog, Auswahl, Entfernung, Treffpunkt, Gruppenbeitritt, Aktivierung, Gebietsrücksetzung, Teilziele, Fehlschlag, Rückkehr und Belohnungswahl speichern. Suche, Räumung, Kombination, Grabung, Versorgung und Sonderaufträge datengetrieben zuordnen. Aushang, Auftragsorte, Schwierigkeitsstufen, Auftragsarten und Belohnungen regeln 09a und 09b verbindlich.
+
+Handel
+
+Öffnungszeiten, Schutzgebiet, Währung, Ankaufsgrenzen, Preisfaktoren, Bestandswechsel, Automaten, Stufen und Händlervermittlung berücksichtigen. Herausforderungen und Schatzkarten unabhängig verfolgen.
+
+Probe
+
+Zwei Gruppen wählen denselben Ort. Aktivierung und Zurücksetzen koordinieren. Nach Verbindungsabbruch beim Einlösen darf jede berechtigte Figur genau einmal belohnt werden.
+
+09a Aufträge am Aushang und Schwierigkeitsstufen · neu in v17
+
+Aushang
+
+Jede Siedlung ab Weiler erhält an einem zentralen Platz einen gut sichtbaren Aushang, etwa am Dorfplatz, an der Kirche oder am Laden. Dort hängen Aufträge eigener Auftraggeber mit Namen, kurzer Geschichte, Ziel, Schwierigkeitsstufe und Belohnungsvorschau. Annehmen, Ablehnen und Aufgeben erfolgen am Aushang oder im Auftragsmenü. Startwert ist ein aktiver Auftrag je Spieler. Im Koop teilt die Gruppe einen Auftrag nach Kapitel 09. Händler vermitteln später zusätzliche Aufträge.
+
+Auftragsorte
+
+Aufträge führen zu Bunkern aller Stufen und zu gewöhnlichen Gebäuden: Hütte, Schuppen, Wohnhaus, Bauernhaus, Scheune, Laden, Werkstatt, Kirche, Feuerwache, Raststätte und Häuserblöcke der Städte. Jede neue Gebäudeart wird mit ihrem Einbau in den Generator auftragsfähig. Ziele liegen in der Umgebung des Aushangs. Ziele in Städten und große Anlagen dürfen weiter entfernt sein. Ein Gebäude trägt zur selben Zeit höchstens einen Auftrag.
+
+Schwierigkeitsstufen
+
+Sechs Stufen: 1 leicht, 2 mäßig, 3 fordernd, 4 gefährlich, 5 sehr gefährlich, 6 tödlich. Die Stufe ergibt sich aus Gebäudeart, Ortsgröße und Lage.
+
+Startwerte: Hütte, Schuppen, Wohnhaus und Raststätte Stufe 1. Bauernhaus und Scheune Stufe 2. Laden, Werkstatt, Kirche, Feuerwache und Häuserblock Stufe 3. In einer Kleinstadt eine Stufe höher. In der Großstadt Stufe 4, im Stadtkern immer Stufe 6. Eine Ruine erhöht um eine Stufe. Bunker der Stufe 1 ergeben Auftragsstufe 2, Stufe 2 ergibt 3, Stufe 3 ergibt 5. Für die Bunkerstufen 4 und 5 ist Auftragsstufe 6 vorgesehen.
+
+Gegner je Stufe
+
+Am Zielgebäude erscheinen die Wächter erst bei Annäherung. Startwerte für ihre Anzahl je Stufe: 3, 5, 8, 12, 18 und 26. Die Zähigkeit steigt von normal in Stufe 1 und 2 über das 1,2-, 1,4- und 1,7-fache bis zum Doppelten in Stufe 6. Sobald es weitere Gegnertypen gibt, bringen hohe Stufen auch stärkere Typen. Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst.
+
+Anzeige
+
+Aushang und Auftragsanzeige nennen Stufe und Bezeichnung, etwa „Stufe 4/6 gefährlich“. Unterwegs zeigt das HUD Ziel, Richtung, Entfernung und Fortschritt, etwa die verbliebenen Gegner oder die gesammelten Waren. Bei Suchaufträgen wird nur ein ungefähres Gebiet angegeben.
+
+Abnahme
+
+Über mehrere Seeds kommen alle sechs Stufen und alle auftragsfähigen Gebäudearten vor. Ein Auftrag der Stufe 6 im Stadtkern ist mit guter Ausrüstung schaffbar und ohne Ausrüstung deutlich gefährlich. Annehmen, Speichern, Laden und Abschließen ergeben denselben Zustand.
+
+09b Auftragsarten, Varianten und Belohnungen · neu in v17
+
+Grundarten
+
+Gebäude räumen: alle Wächter am Zielgebäude besiegen. Gegenstand bergen: ein benanntes Stück aus einem Gebäude oder Bunker holen und zurückbringen. Lieferung: angeforderte Waren sammeln und am Aushang abgeben. Bunker suchen: einen verborgenen Zugang anhand von Hinweisen finden. Bunker räumen: die Bewohner einer Anlage besiegen. Bunker bergen: Auftragsgut aus der Anlage holen. Strom wiederherstellen: Sicherung oder Stromversorgung einer Anlage in Gang setzen.
+
+Weitere Varianten
+
+Stellung halten: an einem Ort eine festgelegte Zeit gegen mehrere Angriffswellen bestehen. Die Wellen wachsen mit der Stufe. Gebiet erkunden: mehrere Orte nacheinander aufsuchen. Geräte reparieren: eine Pumpe, einen Generator, eine Funkanlage oder ein ähnliches Gerät mit mitgebrachten Teilen instand setzen. Eilauftrag: jede Art kann ein Zeitlimit in Spielstunden tragen. Kombiauftrag: mehrere Ziele in fester Folge, etwa erst Strom wiederherstellen und danach hinter der Sicherheitstür bergen.
+
+Ablauf und Fehlschlag
+
+Annahme, Teilziele, Rückkehr zum Aushang, Abgabe und Belohnungswahl bilden den Ablauf. Aufgeben und überschrittene Zeitlimits gelten als Fehlschlag. Beim Tod bleibt Auftragsgut im Rucksack an der Todesstelle und kann zurückgeholt werden. Der gesamte Auftragszustand wird gespeichert.
+
+Belohnungen
+
+Beim Abschluss stehen drei Belohnungen zur Wahl, der Spieler nimmt eine davon. Umfang und Wert steigen mit der Stufe. Niedrige Stufen bringen Grundversorgung und einfache Werkzeuge, mittlere Stufen Arznei und schwere Werkzeuge, hohe Stufen große Vorräte, Lazarettausrüstung oder vollständige Werkzeugsätze. Später kommen Währung, Händlerruf, Baupläne und Fahrzeugteile hinzu.
+
+Eigene Inhalte
+
+Die Mechanik orientiert sich an 7 Days to Die. Auftraggeber, Namen, Geschichten, Texte, Gegenstände und Orte sind eigene Entwürfe. Je Auftragsart gibt es mehrere Textvarianten, damit sich Aushänge nicht wiederholen.
+
+Abnahme
+
+Je Art und Stufe mindestens einen Auftrag vollständig spielen, einen aufgeben und einen nach Speichern und Laden beenden. Ein Eilauftrag läuft sichtbar ab. Ein Kombiauftrag erzwingt die richtige Reihenfolge. Jede gewählte Belohnung landet genau einmal im Inventar.
+
+10 Gegner, Tiere und Blutmond
+
+Population
+
+Biome, Tageszeit, Gebäudegruppen, wandernde Horden, anlockende Aktivitäten, Wildtiere und besondere Gegner getrennt verwalten. Entstehung, Aktivierung, Rückzug und Entfernung protokollieren.
+
+Wahrnehmung
+
+Geräusch, Sicht, Licht, Haltung und letzte bekannte Position koppeln. Wege nach Geländeänderungen neu bewerten. Bewegung, Hindernisinteraktion, Trefferreaktion und Animation zwischen Clients synchronisieren.
+
+Wege über Bauwerke · neu in v18
+
+Zombies laufen über Brücken, Auffahrten, Rampen und Treppen und finden so auch Wege auf Autobahn und Brücken. Sie fallen nicht durch, bleiben nicht an Kanten hängen und laufen nicht in die Luft.
+
+Konflikte
+
+Im Spiel Nahkampf, Fernkampf, Ausdauer, Trefferzonen, Widerstände, Rüstung, Setboni, Zustände, Begleiter, Effekte und Beute datengetrieben auswerten. PvP und Gruppenschaden über Weltregeln steuern.
+
+Blutmond
+
+Intervall, Zufallsfenster, Warnung, Beginn, Ende, Gruppenstufe, Wellenbudget, gleichzeitige Gegner und Ersatzspawns getrennt führen. Tod, spätes Beitreten und Neustart dürfen die Nacht nicht doppelt starten.
+
+Probe
+
+Dieselbe Nacht allein und zu zweit durchlaufen. Zeitpunkte, aktive Gegner, Gruppenstufe und Wellenwechsel vergleichen. Zur Halbzeit neu verbinden.
+
+10a Bevölkerungsdichte nach Siedlung
+
+Verbindliche Erweiterung für beide Profile
+
+Große Zombiemengen prägen den Alltag auch außerhalb des Blutmonds. Die folgenden Zahlen sind einstellbare Entwicklungsziele. Sie beschreiben keine bestätigten Originalwerte.
+
+Vergleichsfläche
+
+Pro 250 × 250 Meter zugänglicher Außenfläche gelten vor dem Räumen folgende Zielbereiche für gleichzeitig vorhandene Ortszombies. Gebäudeschläfer, Wanderhorden und Ereignisse kommen zusätzlich hinzu.
+
+Wildnis und kleine Dörfer
+
+In der Wildnis 5 bis 15, im Dorf 25 bis 50. Auf dem Land bleiben längere ruhige Strecken möglich. Im Dorf konzentrieren sich Gruppen an Kreuzungen, Geschäften und Ortsmitte.
+
+Kleinstadt und Großstadt
+
+Kleinstadt 60 bis 100, großstädtische Wohnviertel 120 bis 180, Innenstadt 200 bis 300. Bahnhöfe, Märkte und Gewerbegebiete bilden lokale Schwerpunkte. Nebenstraßen dürfen ruhiger bleiben.
+
+Besiedlung
+
+Siedlungsgrenzen und Bezirke aus der Weltkarte lesen. Zwischen Zonen weich überblenden. Gruppen ungleich verteilen. Geräumte Straßen bleiben zunächst leer. Zuwanderung und verzögerte Wiederbesiedlung getrennt zählen.
+
+Abnahme
+
+Je zehn vergleichbare Gebiete bei gleicher Tageszeit und Spielstufe messen. Ortszombies separat zählen. Die mittlere Dichte muss von der Wildnis bis zum Zentrum steigen. Das Durchqueren einer Chunkgrenze darf keine neue Vollbesetzung auslösen.
+
+10b Zufällige große Wanderhorden
+
+Eigenständiges Weltereignis
+
+Horden ziehen tagsüber und nachts durch mehrere Regionen. Sie können ein Dorf überrennen, eine Stadt verlassen, eine Basis passieren oder komplett am Spieler vorbeiziehen. Auch bereits geräumte Gebiete bleiben erreichbar.
+
+Zeit und Größe
+
+Je zusammenhängender aktiver Region den nächsten Zug nach zufällig 6 bis 24 Spielstunden ansetzen. Standardverteilung je Ereignis 55 % mit 40 bis 79, 30 % mit 80 bis 149, 12 % mit 150 bis 249 und 3 % mit 250 bis 400 Zombies. Größe innerhalb der Klasse zufällig ziehen.
+
+Weg und Verhalten
+
+Ausgangspunkt außerhalb direkter Sicht auf begehbarem Gelände wählen. Straßen, Täler, Ortsränder und freie Landschaft gewichten. Richtung, Breite, Tempo und Abstand variieren. Vorhut, Hauptgruppe und Nachzügler bewegen sich versetzt. Hindernisse können den Zug teilen.
+
+Wahrnehmung
+
+Mit vielen Schritten, entfernten Stimmen und sichtbarer Bewegung ankündigen. Ohne Wahrnehmung bleibt das Routenziel bestehen. Einzelne Gruppen dürfen Geräuschen folgen und später zum Zug zurückkehren. Keine automatische Kenntnis der Spielerposition.
+
+Fortbestand
+
+Kennung, Mitgliederzahl, Verluste, Teilgruppen, Route und nächste Ereigniszeit speichern. Entfernte Züge vereinfacht weiterbewegen. Bei Rückkehr nur verbliebene Mitglieder darstellen. Der Blutmond besitzt einen unabhängigen Zeitplan.
+
+10c Gleichzeitige Massen und Leistung
+
+Belastungsziel
+
+Im Zentrum müssen beispielsweise 250 Ortszombies und eine einwandernde Horde mit 350 Mitgliedern gleichzeitig existieren können. Gebäudeschläfer und Blutmond separat budgetieren. Ein niedriges globales Standardlimit darf die Begegnung nicht auf wenige Gegner reduzieren.
+
+Simulation
+
+Nahe Figuren einzeln berechnen. Sichtbare entfernte Gruppen mit vereinfachten Animationen und gestaffelter Wegsuche darstellen. Außer Sicht Gruppen entlang der Route fortschreiben. Übergänge müssen Anzahl, Position und Verletzungen erhalten.
+
+Mehrspieler
+
+Der Server verwaltet jede Horde einmal. Überschneiden sich Sichtbereiche, sehen beide Spieler dieselben Individuen. Entfernen sich Spieler voneinander, dürfen Teilgruppen weder verschwinden noch doppelt entstehen.
+
+Einstellungen
+
+Ortsdichte je Siedlung, Gruppengrößen, Wahrscheinlichkeiten, Zeitfenster, parallele Züge und Simulationsdistanz getrennt einstellbar machen. Änderungen und wirksame Grenzen im Serverprotokoll ausweisen.
+
+Pflichttest
+
+Mit festem Seed 600 Zombies in einer Innenstadt zusammenführen. Zwei Spieler nähern sich aus verschiedenen Richtungen. Über zehn Minuten sichtbare, einzeln simulierte und zusammengefasste Figuren, Bildzeiten, Serverzeit und Speicher erfassen. Nach Neustart Bestand abzüglich Verlusten prüfen.
+
+Zufallstest
+
+10.000 Ereignisse ohne Grafik erzeugen. Häufigkeiten, Größen, Tageszeiten und Routen auswerten. Zusätzlich eine Maximalhorde durch ein Dorf und eine laufende Blutmondnacht ziehen lassen. Ergebnisse mit Hardware und Einstellungen dokumentieren.
+
+10d Priorität Leistung · 143 FPS · geändert in v18
+
+Referenz
+
+Intel Core i5-13600KF, GeForce RTX 4080, 32 GB RAM, 2560 × 1440, 144-Hz-Monitor. Windows-Version, Treiber, Grafikprofil und Serverbetrieb dokumentieren. Ausgangspunkt ist native Auflösung bei hoher Qualität ohne künstliche Zwischenbilder.
+
+Ziel
+
+Im laufenden Spiel möglichst durchgehend mindestens 143 echte Bilder pro Sekunde erreichen. Dafür stehen rund 6,99 ms je Bild zur Verfügung. CPU und GPU können parallel arbeiten. Entscheidend ist die tatsächlich gemessene Bildfolge.
+
+Bewertung
+
+Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low, 99. und 99,9. Perzentil der Bildzeiten sowie längstes Einzelbild protokollieren. Ziel für das 99. Perzentil maximal 6,99 ms. Jedes längere Bild und jedes Fenster unter 143 FPS separat ausweisen. Ein guter Mittelwert allein reicht nicht.
+
+Teststrecke
+
+Wildnis, Dorf, Innenstadt, schnelle Fahrt über Chunkgrenzen, Regen mit Nebel, Blutmond und Begegnung mit 600 Zombies jeweils dreimal zehn Minuten messen. Gleiche Karte, Kamerawege und Seeds verwenden. Kaltstart und Nachladeruckler getrennt erfassen. Solo, lokaler Host und externer Server getrennt bewerten.
+
+Freigabe
+
+Jede Szene einzeln als erreicht, unterschritten oder ungetestet ausweisen. Ein echtes Minimum nur für Messläufe bestätigen, in denen auch die maximale Bildzeit das Budget einhält. Alle Leistungswerte sind bis zum Praxistest Entwicklungsziele.
+
+Erste Messung · neu in v17
+
+Am 05.12.2026 lief der Pflichttest mit dem technischen Checkpoint M1-0.1.0 auf dem Referenz-PC bei 2560 × 1440 mit über 600 Zombies. Ergebnis: Durchschnitt 257 FPS, 99. Perzentil 5,30 ms, 1-%-Low 134 FPS, keine Sekunde unter 120 FPS. Dabei traten 17 Ausreißer mit bis zu 56 ms auf. Gemessen wurde noch gegen das alte Ziel von 120 FPS. Auch gegen das neue Ziel von 143 FPS liegt das 99. Perzentil unter 6,99 ms, die langsamste Sekunde lag bei 193 FPS.
+
+Das Ergebnis ist vorläufig, weil 7 Days to Die parallel lief. Offen sind eine Wiederholung ohne Fremdlast, die Klärung der Ausreißer und die übrigen Szenen der Teststrecke. Die Grafik war Platzhalter. Jede Stufe realistischer Grafik wird erneut gemessen. Messläufe im Vollbild am Referenz-PC beginnen nur nach Freigabe durch den Auftraggeber.
+
+10e Leistung bei voller Zombiedichte
+
+CPU
+
+Wegsuche räumlich bündeln, gemeinsame Routen wiederverwenden und bei veränderten Blöcken lokal erneuern. Wahrnehmung und Fernsimulation zeitlich verteilen. Räumliche Indizes für Nachbarschaftsabfragen nutzen. Wiederverwendbare Speicherpuffer vermeiden regelmäßige Pausen.
+
+GPU
+
+Gleiche Modelle gebündelt zeichnen, Animationsdaten teilen und entfernte Figuren vereinfacht darstellen. Verdeckte Geometrie auslassen. Schatten, Partikel, Reflexionen und volumetrischen Nebel nach gemessener GPU-Zeit skalieren.
+
+Welt und Netzwerk
+
+Chunks in Fahrtrichtung vorladen. Generierung, Kompression und Netzaufbereitung in Hintergrundarbeit verlagern. Uploads pro Bild begrenzen. Nur relevante Zustandsänderungen übertragen. Eingabe und Kamera unabhängig vom festen Simulationstakt aktualisieren.
+
+Automatik
+
+Bei anhaltender Überlast zuerst den Engpass bestimmen. Grafikdetails schrittweise reduzieren und erst nach stabiler Erholung erhöhen. Dynamische Auflösung und Upscaling optional anbieten und getrennt messen. Keine heimliche Verringerung von Gegnerzahl, Reichweite der Wahrnehmung oder Spieltempo.
+
+Diagnose
+
+Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, sichtbare Zombies und Serververzug bereitstellen. Bei Ausreißern Szene und laufende Aufgaben festhalten. Nach jeder Optimierung dieselbe Strecke wiederholen und Darstellung sowie Spielverhalten vergleichen.
+
+Grafikoptionen · neu in v18 · später
+
+Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
+
+Anzeige und Synchronisation · neu in v18 · später
+
+Unterstützung für G-Sync und andere variable Bildwiederholraten (VRR, FreeSync). Anzeigemodus exklusives Vollbild, randloses Fenster oder Fenster. VSync aus, an, adaptiv oder Mailbox. Eine Bildratenbegrenzung knapp unter der Monitorfrequenz, damit G-Sync wirksam bleibt. Wahl von Monitor und Bildwiederholrate bei mehreren Monitoren. NVIDIA Reflex beziehungsweise ein Modus für niedrige Latenz, angebunden wie DLSS über Streamline. HDR-Ausgabe mit Helligkeitsabgleich. Machbarkeit in Godot und Treiberverhalten werden beim Umsetzen geprüft.
+
+Frame Generation · neu in v18 · später
+
+Frame Generation gibt es nur als zusätzliche Option. Die Pflicht von 143 echten Bildern pro Sekunde nach 10d gilt immer ohne Zwischenbilder und ohne Hochskalierung. Jede Option wird getrennt gemessen und in der Leistungsanzeige ausgewiesen.
+
+10f Trefferreaktionen, Ragdoll, Gore und Blut · neu in v18
+
+Grundsatz
+
+Getroffene Zombies reagieren prozedural und physikalisch. Sie wanken, stolpern oder fallen, je nach Trefferzone, Wucht, Waffe und Richtung. Es gibt keine immer gleiche Trefferanimation.
+
+Reaktionen
+
+Leichte Treffer lassen Kopf oder Oberkörper zurückschnellen. Treffer an den Beinen bringen den Zombie ins Stolpern oder zu Fall. Schwere Schläge und Explosionen werfen ihn um. Gefallene Zombies stehen nach kurzer Zeit wieder auf oder kriechen weiter, wenn ein Bein zerstört ist. Bei Tod geht die Figur vollständig in die Ragdoll über.
+
+Umsetzung
+
+Animation und Physik werden gemischt: Die Figur folgt ihrer Animation und weicht bei Treffern physikalisch davon ab. Hindernisse, Treppen und Gelände wirken auf das Fallen ein. Im Koop sind Fallen und Aufstehen auf allen Rechnern gleich.
+
+Gore
+
+Gore ist prozedural. Zombies verlieren bei Treffern Körperteile, je nach Trefferzone, Wucht, Waffenart und verbleibenden Lebenspunkten. Waffenarten sind stumpf, Klinge, Kugel, Schrot und Explosion. Der Kopf kann platzen oder abfallen, der Unterkiefer abgehen, Arme und Beine ganz oder teilweise abgetrennt werden. Bauch und Brust lassen sich aufreißen oder aufschießen: Gedärm hängt heraus, Rippen werden sichtbar.
+
+Folgen für das Verhalten
+
+Ohne Arm greift ein Zombie nur noch einhändig an. Ohne Bein oder Unterschenkel stürzt er und kriecht oder hinkt weiter. Trefferreaktion und Gliedverlust passen zusammen.
+
+Umsetzung Gore
+
+Die Zombiemodelle tragen je Eckpunkt eine Bereichsnummer. Abgetrennte Bereiche blendet der Shader aus. Stümpfe, Wundränder, Rippen und Eingeweide sind verborgen im Modell enthalten und erscheinen erst bei einem Treffer. Abgetrennte Teile fliegen als eigene Physikkörper weg. Wunden, Risse und Blutläufe zeichnet der Shader an der echten Trefferstelle, so dass jeder Zombie danach anders aussieht.
+
+Blut
+
+Blut ist prozedural. Treffer erzeugen Spritzer in Schlagrichtung, die Menge folgt der Wucht. Spritzmuster landen an Boden, Wänden und eigenen Bauten je nach Abstand und Winkel. Die Blutmenge am Körper wächst mit jedem Treffer, Kleidung färbt sich dunkel. Unter Toten wächst eine Blutlache, die später eintrocknet. Zombieblut wirkt dunkel und alt.
+
+Einstellungen
+
+Gore voll, reduziert oder aus sowie Effektqualität von niedrig bis ultra sind im Menü einstellbar.
+
+Leistung
+
+Volle Ragdoll-Physik nur für nahe Zombies, Startwert 32 gleichzeitig. Weiter entfernte Figuren erhalten eine vereinfachte Reaktion. Startwerte für Gore und Blut: höchstens 48 abgetrennte Teile als Physikkörper, genaue Wundstellen für die 64 nächsten Zombies, 256 Decals in der Welt und 64 Blutlachen. Alle Effekte zusammen kosten höchstens 0,8 ms GPU- und 0,3 ms CPU-Zeit je Bild. Wird es knapp, sinken zuerst ferne Effekte, nie die Treffer direkt vor dem Spieler. Alles zählt zum 143-FPS-Budget nach 10d. Den Plan führt die VFX-Rolle: https://claude.ai/artifact/1ctxiSB7dwKK8CsGJYRPYZ.
+
+Abnahme
+
+Denselben Zombie an Kopf, Rumpf und Bein treffen: Die drei Reaktionen unterscheiden sich sichtbar. Mit verschiedenen Waffen Arm, Bein, Bauch und Brust treffen: Teile gehen ab oder reißen auf, das Verhalten ändert sich passend, Blut landet an Boden und Wand. Bei einer Horde von 600 Zombies mehrere gleichzeitig umwerfen und zerlegen und die Bildzeiten messen.
+
+11 Elektrik und Fahrzeuge
+
+Netz
+
+Erzeuger, Solarversorgung, Batterien, Verbraucher, Leitungen, Schalter, Relais, Zeitsteuerung, Signale, Beleuchtung, Türen und elektrische Basisobjekte als verbundenes Netz speichern. Leistung, Ladezustand und Schaltzustand getrennt anzeigen.
+
+Mobilität · geändert in v17
+
+Fahrrad, motorisierte Bodenfahrzeuge und Flugverkehr mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand, Stauraum, Markern und Besitz abbilden. Begleiter und tragbare Fahrzeuge separat persistieren. Alle Landfahrzeuge entstehen aus dem gemeinsamen Teilebaukasten nach 11c und 11h bis 11j.
+
+UL
+
+Zusätzliche Fahrzeugtypen, Weltfunde, Bergung, Wiederherstellung, Flüssigkeitstransfer, Ausbau und Transportgrenzen anhand der jeweiligen Fahrzeugdefinition prüfen. Dekoration und interaktive Funde unterscheidbar machen.
+
+Probe
+
+Stromversorgung bei laufender Zeitschaltung unterbrechen. Danach mit beladenem Fahrzeug und Passagier eine Regionsgrenze passieren und den Host neu starten. Sitz, Inventar und Energie vergleichen.
+
+11a Realistische Fahrzeugsteuerung
+
+Fahrgefühl
+
+Jedes Fahrzeug erhält eigene Masse, Schwerpunktlage, Radstand, Antrieb, Lenkeinschlag und Bremsleistung. Fahrrad, Motorrad, Pkw und schwere Transporter müssen sich bereits bei Anfahrt, Kurvenfahrt und Bremsen spürbar unterscheiden.
+
+Reifen und Untergrund
+
+Bodenkontakt je Rad berechnen. Asphalt, Schotter, Schlamm, Schnee und Nässe verändern Haftung, Rollwiderstand und Bremsweg. Gleichzeitiges Bremsen und Lenken teilt die verfügbare Haftung. Untersteuern, Übersteuern und kontrollierbares Rutschen aus der Physik ableiten.
+
+Fahrwerk
+
+Federweg, Dämpfung, Bodenfreiheit, Lastwechsel, Seitenneigung und Radentlastung berücksichtigen. Schlaglöcher, Bordsteine und selbst gebaute Rampen wirken unmittelbar. In der Luft fehlt Reifenhaftung. Landung, Aufsetzen, Überschlag und Kollisionsschäden hängen von Geschwindigkeit und Aufprall ab.
+
+Antrieb und Last
+
+Drehmoment, Übersetzung, Motorbremse, Rückwärtsgang, Handbremse und Steigfähigkeit modellieren. Passagiere und Ladung beeinflussen Gesamtmasse und Schwerpunkt. Zweiräder benötigen Schräglage und Balance. Fluggeräte erhalten eine eigene Flugphysik.
+
+Bedienung
+
+Analoge Eingaben für Gas, Bremse und Lenkung unterstützen. Tastatureingaben dosiert aufbauen. Rückstellung, Empfindlichkeit, Totzonen und Fahrhilfen einstellbar machen. Cockpit und Außenansicht mit nachvollziehbaren Motor-, Reifen- und Federungsgeräuschen verbinden.
+
+Parkour und Koop
+
+Auf geeignete Fahrzeugflächen steigen und von dort abspringen. Bei bewegten Fahrzeugen die Relativgeschwindigkeit berücksichtigen. Der Server synchronisiert Fahrzeug, Insassen und Spieler auf dem Dach. Ein Ausstieg während der Fahrt übernimmt die Bewegung.
+
+Abnahme
+
+Je Fahrzeug Leerfahrt und volle Beladung vergleichen. Beschleunigung, Wendekreis, Bremsweg, Steigung und Slalom auf trockener und nasser Strecke protokollieren. Rampe, zerstörte Brücke, seitlichen Aufprall und Landung im Koop wiederholen. Physik mit festem Zeitschritt bei unterschiedlichen Bildraten prüfen.
+
+11b Schlamm, Spurrinnen und Verschmutzung
+
+Spielziel
+
+SnowRunner dient als Orientierung. Die gewünschten 40 bis 50 Prozent Intensität beschreiben das Spielgefühl. Gewöhnliche Waldwege bleiben bei Regen mit angepasster Geschwindigkeit befahrbar. Festfahren soll vor allem in erkennbar tiefen Senken mit ungeeigneten Reifen oder hoher Last drohen.
+
+Untergrund
+
+Trockene Erde, nasse Erde, Schlamm, tiefer Matsch, Sand, Schnee und Asphalt getrennt behandeln. Regen durchfeuchtet offenen Boden. Sonne und Wind trocknen ihn ab. Wasser sammelt sich bevorzugt in Senken. Asphalt wird rutschiger, bildet aber keine Schlammrinnen.
+
+Verformung
+
+Radlast, Reifenbreite, Schlupf und Feuchte bestimmen Einsinken und Verdrängung. Wiederholte Überfahrten vertiefen begrenzte dreidimensionale Rinnen und drücken Material seitlich auf. Trockene Spuren bleiben zunächst sichtbar. Fußabdrücke sind flacher.
+
+Fahrgefühl
+
+Nasser Boden verändert Traktion, Lenkung, Bremsweg und Rollwiderstand. Geländereifen helfen. Spieler und Zombies bewegen sich im tiefen Matsch langsamer. Rückwärtsfahren und eine bessere Linienwahl sollen meist zur Befreiung reichen.
+
+Darstellung
+
+Reifen, Karosserie, Schuhe und Kleidung verschmutzen abhängig von Kontakt und Geschwindigkeit. Regen wäscht einen Teil ab. Staub, Spritzer, Glanz, Geräusche und Fußspuren müssen zum Untergrund passen.
+
+Technik
+
+Lokale Höhenfelder mit dem Voxelgelände verbinden. Nur aktive Bereiche detailliert berechnen. Sichtbare Effekte auf der GPU skalieren. Der Server verwaltet spielrelevante Veränderungen. Spuren und Feuchte nach Regionswechsel und Neustart erhalten.
+
+Abnahme
+
+Dieselbe Strecke trocken, nach Regen und nach dem Abtrocknen mit Pkw und Geländewagen leer und beladen fahren. Spurprofil, Schlupf und Fahrzeit vergleichen. Fußtempo, Mehrspielerabgleich und Wiederherstellung testen. Bei 600 Figuren und 1440p Bildzeiten gegen 6,99 ms prüfen.
+
+11c Modulare Fahrzeuge
+
+Grundidee · geändert in v17
+
+Nach dem Vorbild von Rust entsteht jedes Fahrzeug aus einem Fahrgestell und wechselbaren Einzelteilen. Das gilt nicht nur für Lkw, sondern für alle Fahrzeugklassen nach 11h. Eigene Modelle, Bedienung und Regeln verwenden. Ein Fundfahrzeug darf unvollständig sein. Eine vorhandene Plattform soll sich später für andere Aufgaben umbauen lassen.
+
+Fahrgestell
+
+Kurze, mittlere und lange Rahmen mit zunächst zwei, drei und vier Aufbauplätzen vorsehen. Sonderrahmen für weitere Fahrzeugklassen ermöglichen. Radstand, Eigengewicht, zulässige Gesamtmasse, Achslasten und Anschlüsse begrenzen die Kombinationen. Große Module belegen mehrere zusammenhängende Plätze.
+
+Technik · geändert in v17
+
+Motor, Getriebe, Batterie, Tank, Kühlung, Federung, Bremsen und einzelne Räder als wartbare Komponenten führen. Antrieb, Reifenprofil und Bodenfreiheit an den Einsatzzweck anpassen. Defekte lokal auswerten. Fehlende Teile und ihre Auswirkungen im Fahrzeugmenü erklären. Die vollständige Liste der Pflicht- und Kleinteile steht in 11i, das Schadensmodell in 11j.
+
+Aufbauten
+
+Fahrerkabine, Doppelkabine, Sitzbank, Pritsche, geschlossener Frachtraum, Flüssigkeitstank, Kühlbox, mobile Werkstatt, Generator, Zusatzbatterie, Scheinwerfer, Abschleppausrüstung, Seilwinde, Sanitätsbereich und Schlafmodul ermöglichen. Jeder Aufbau muss seine Funktion tatsächlich bereitstellen.
+
+Umbau
+
+Teile finden, bergen, herstellen, handeln und verbessern. An der Fahrzeughebebühne Module abnehmen, verschieben und einsetzen. Kleine Wartungsarbeiten auch unterwegs erlauben. Eine drehbare Vorschau zeigt freie Anschlüsse, Konflikte, Masse, verbleibende Nutzlast, Strombedarf und Sitzplätze vor der Bestätigung.
+
+Besitz und Erhaltung
+
+Jedes Modul behält Identität, Zustand, Qualität und Inhalt. Besetzte Sitze, angeschlossene Leitungen oder fehlender Ablageplatz verhindern einen unsicheren Ausbau. Im Koop Umbauten serverseitig sperren und vollständig übernehmen oder zurückrollen. Keine verlorenen oder verdoppelten Gegenstände.
+
+Fahrphysik
+
+Position und Gewicht jedes Bauteils sowie tatsächliche Ladung bestimmen Schwerpunkt und Achslasten. Dachlast erhöht Kippneigung. Ein voller Tank verändert Masse und Reichweite. Reifen, Antrieb und Radlast beeinflussen Schlupf, Einsinken und Spurtiefe. Parkour berücksichtigt die tatsächlichen Aufbauten.
+
+11d Einsatzprofile und Abnahme
+
+Erkundung
+
+Leichter kurzer Rahmen mit Fahrerkabine, kleinem Lager und Geländereifen. Geringe Masse und gute Beweglichkeit bei begrenztem Stauraum.
+
+Transport und Versorgung
+
+Langer Rahmen mit Kabine, großem Frachtraum und Zusatzlager. Alternativ den Frachtraum gegen einen Wassertank austauschen und eine Siedlung versorgen.
+
+Bergung und Reparatur
+
+Geländegängiger Rahmen mit Winde, Werkzeuglager und Werkstatt. Ein festgefahrenes Gruppenfahrzeug bergen. Zugkraft, Untergrund und verfügbare Energie berücksichtigen.
+
+Expedition und Rettung
+
+Doppelkabine, Schlafplatz, Kühlung oder Sanitätsbereich kombinieren. Stromverbrauch im Stand berücksichtigen. Zusätzliche Sitzplätze konkurrieren mit Vorräten und Ausrüstung um Platz.
+
+Bau und Landwirtschaft
+
+Pritsche, Wasserbehälter, Generator und Arbeitslicht für abgelegene Baustellen oder Höfe kombinieren. Optionale Anhänger erweitern die Kapazität und verändern Wendekreis und Bremsweg.
+
+Abnahme
+
+Dasselbe Fahrgestell nacheinander für Transport, Bergung und Expedition umbauen. Überlappung, Überlast, fehlenden Antrieb und doppelte Modulzuweisung prüfen. Beladene Module nach Neustart vergleichen. Verbindungsabbruch während eines Umbaus und gleichzeitigen Zugriff zweier Spieler testen.
+
+11e Spezialaufbauten und Anbaupunkte
+
+Getrennte Montageplätze
+
+Neben den großen Aufbauplätzen gibt es kompatible Front-, Heck-, Dach-, Seiten- und Unterbodenplätze. Breite, Freiraum, Belastbarkeit und Stromversorgung je Anschluss prüfen. Ein Frontpflug und eine Winde können denselben Platz beanspruchen. Mehrere Frachtcontainer bleiben zulässig, solange der Rahmen sie tragen kann.
+
+Schutz
+
+Leichte und schwere Kabinenpanzerung, Seitenschutz, Unterbodenschutz, verstärkte Scheiben und Schutz für den Frachtraum getrennt bewerten. Mehr Schutz kostet Nutzlast und kann Sicht, Bodenfreiheit und Beschleunigung verschlechtern.
+
+Frontgeräte
+
+Räum- oder Schneepflug für Schnee und kleine Trümmer, Schiebeschild für Erde, Frontlader und abschleppbare Arbeitsgeräte. Material sichtbar verlagern. Große Hindernisse begrenzen den Einsatz. Arbeitsgeräte anheben oder absenken und ihren Zustand speichern.
+
+Spielrollen
+
+Ein optionales Maschinengewehr (MG) als abstraktes Spielmodul mit eigenem Platzbedarf, Masse und Besatzungsrolle vorsehen. Es konkurriert mit Dachgepäck, Arbeitslicht und anderen Dachaufbauten.
+
+Fracht
+
+Mehrere kleine oder große Wechselcontainer, abschließbare Werkzeugkisten, Dachträger, Ersatzradhalter, Kühlcontainer, Flüssigkeitstanks und ausziehbare Ladefläche. Jeder Behälter hat eine eigene Kennung, Masse, Kapazität und Zugriffsrechte. Ein beladener Container kann zwischen kompatiblen Fahrzeugen wechseln.
+
+Weitere Einsätze
+
+Abschleppwagen mit Hebevorrichtung, mobiler Kran, Kipper, Wasserpumpe, Bewässerungsanhänger, tragbare Stromversorgung, Funkstation, Flutlichtmast, mobile Krankenstation und ausfahrbare Campingausstattung. Eingeklappte und ausgefahrene Geometrie bei Kollision und Parkour berücksichtigen.
+
+Abnahme
+
+Zwei volle Container getrennt speichern, einen auf ein anderes Fahrzeug übertragen und beide Bestände vergleichen. Mit und ohne Panzerung dieselbe Schlammstrecke fahren. Frontgeräte auf Platzkonflikte prüfen. Ein angehobener Pflug darf den Boden nicht verändern.
+
+11f Funktionierendes Cockpit in der Egoansicht
+
+Verbindliche Vorgabe
+
+Jede fahrbare Kabine benötigt einen begehbaren Innenraum und eine nutzbare Fahrerperspektive. Sitzposition, Scheiben, Armaturen, Spiegel und Bedienelemente passen zur Fahrzeugklasse. Ein offener Fahrerplatz erhält eigene passende Anzeigen.
+
+Instrumente
+
+Geschwindigkeit, Drehzahl, eingelegten Gang, Kraftstoff oder Batterieladung, Temperatur und Warnleuchten aus tatsächlichen Simulationswerten speisen. Eine defekte Versorgung darf keine funktionierenden Anzeigen vortäuschen. Zusatzmodule erhalten passende Zustandsanzeigen.
+
+Bedienung
+
+Lenkrad, Pedale, Schalthebel, Handbremse, Beleuchtung, Scheibenwischer und Motorstart nachvollziehbar animieren. Tastatur und Controller unterstützen. Optional direkt bedienbare Schalter anbieten. Hände und Sitzhaltung der Figur anpassen.
+
+Sicht
+
+Freies Umsehen und Rücksetzen auf die Fahrtrichtung erlauben. Spiegel oder Rückfahrkamera helfen beim Rangieren. Panzerung, Dachaufbauten, Schmutz, Regen und beschädigte Scheiben verändern Sicht und Durchblick. Scheibenwischer säubern ihren tatsächlichen Wischbereich.
+
+Fahrgefühl
+
+Kamerabewegung folgt Federung, Beschleunigung und Bodenunebenheiten dosiert. Intensität und Sichtfeld einstellbar halten. Anzeigen müssen nachts lesbar sein. Instrumentenbeleuchtung und Scheinwerfer getrennt behandeln.
+
+Abnahme
+
+Dieselbe Fahrt in Cockpit und Außenansicht vergleichen. Anzeigen gegen Physikprotokoll prüfen. Rückwärtsfahrt, Modulwechsel, Regen, beschädigte Scheiben und Neustart einbeziehen. Spiegel und Instrumente im Leistungstest berücksichtigen.
+
+11g Wetter und Verschmutzung am gesamten Fahrzeug
+
+Ablagerung
+
+Regen, Spritzwasser, Schnee, Schlamm, Staub und Straßenschmutz sammeln sich an Scheiben, Scheinwerfern, Spiegeln, Rädern, Radkästen, Unterboden, Karosserie und Aufbauten. Fahrtwind, Geschwindigkeit, Fahrtrichtung und Verdeckung beeinflussen die Verteilung.
+
+Frontscheibe
+
+Tropfen, Wasserfilme, anhaftender Matsch, Schnee und Vereisung verändern die Sicht aus dem Cockpit. Lichtquellen dürfen durch nasse Scheiben gestreut werden. Die Sichtbehinderung muss zur tatsächlich vorhandenen Verschmutzung passen.
+
+Scheibenwischer
+
+Intervall, langsame und schnelle Stufe vorsehen. Wischerblätter räumen nur die erreichten Flächen frei und hinterlassen nachvollziehbare Schlieren. Waschwasser hilft gegen Schlamm. Ein leerer Behälter, verschlissene Blätter oder fehlende Energie begrenzen die Wirkung.
+
+Schnee und Eis
+
+Schnee kann auf Dach und Haube liegen bleiben, bei Bewegung abrutschen oder durch Wärme schmelzen. Scheibenheizung und Abtauen unterstützen die Freisicht. Den Aufwand auf das zugängliche Survival-Spielgefühl abstimmen.
+
+Karosserie und Wartung
+
+Reifen schleudern Matsch bevorzugt an Seiten und Heck. Regen spült losen Staub teilweise ab. Fester Schmutz braucht gezielte Reinigung. Scheinwerfer und Spiegel werden durch Verschmutzung beeinträchtigt. Abnehmbare Module behalten ihren Zustand beim Umbau.
+
+Technik und Speicherung
+
+Spielrelevante Sichtbehinderung und Ablagerungsmengen speichern. Oberflächendetails lokal und skalierbar darstellen. Scheiben und Cockpit priorisieren. Im Koop müssen sichtbarer Zustand und Reinigungsaktionen nachvollziehbar übereinstimmen.
+
+Abnahme
+
+Durch Regen, Schneefall und eine Schlammpfütze fahren. Ablagerung aus Cockpit und Außenansicht vergleichen. Alle Wischerstufen, Waschwasserverbrauch, Abtauen und Reinigung prüfen. Beladene verschmutzte Module übertragen und nach Neustart vergleichen. Die Effekte in den Leistungstest einbeziehen.
+
+11h Fahrzeugklassen und gemeinsamer Teilebaukasten · neu in v17
+
+Reihenfolge
+
+Fahrzeuge folgen nach Welt, Gebäuden und Zombies. Dieses Kapitel legt den Umfang fest, damit Daten, Speicherformat und Schnittstellen früh dazu passen.
+
+Klassen
+
+Fahrrad: leise, ohne Treibstoff, wenig Stauraum. Motorrad: schnell und wendig, wenig Stauraum, verlangt Balance. Kleinwagen: sparsam, wenig Platz und geringe Bodenfreiheit. Limousine: schnell und ruhig auf der Straße. Kombi: großer Laderaum bei Pkw-Fahrverhalten. Pickup: offene Pritsche, Anhängelast und Anbaupunkte. Geländewagen: Allrad, Untersetzung, große Bodenfreiheit und gute Schlammtauglichkeit. Lkw: modulare Aufbauten nach 11c bis 11e.
+
+Jede Klasse erhält eigene Masse, Radstand, Antrieb, Sitzplätze, Stauraum, Zuladung, Verbrauch und Geländetauglichkeit nach 11a und 11b.
+
+Gemeinsamer Baukasten
+
+Alle Klassen nutzen dieselbe Teiledefinition. Jedes Teil hat Art, Passform, Qualität, Zustand und Gewicht. Passformen sind beispielsweise Fahrrad, Motorrad, Pkw klein, Pkw groß und Nutzfahrzeug. Ein Teil passt nur in Fahrzeuge seiner Passform. Der Ausbau aus einem Wrack und der Einbau in ein anderes Fahrzeug ist ausdrücklich vorgesehen.
+
+Fundzustand
+
+Fahrzeuge stehen in der Welt als Wrack, als unvollständiger Fund oder selten fahrbereit. Häufig fehlen Batterie, Treibstoff, Reifen oder Schlüssel. Der Zustand entsteht reproduzierbar aus Seed und Fundort.
+
+Anbauten
+
+Pickup und Geländewagen erhalten Anbaupunkte nach 11e, etwa Dachträger, Schutzgitter, Seilwinde und Pritschenaufbau. Pkw erhalten Dachbox und Anhängerkupplung. Jeder Anbau verändert Masse und Schwerpunkt.
+
+Abnahme
+
+Je Klasse ein Fahrzeug mit Teilen aus einem Wrack fahrbereit machen. Gleiche Teile zwischen zwei Fahrzeugen derselben Passform tauschen. Unpassende Teile werden mit Begründung abgelehnt. Fahrwerte nach 11a je Klasse protokollieren.
+
+11i Teilesystem: Pflichtteile, Kleinteile und Flüssigkeiten · neu in v17
+
+Prinzip
+
+Das Prinzip ist an Project Zomboid angelehnt, Umsetzung und Daten sind eigen. Ein Fahrzeug fährt nur, wenn alle Pflichtteile vorhanden und funktionsfähig sind. Die Kleinteile entscheiden, wie zuverlässig und wie gut es läuft.
+
+Pflichtteile
+
+Motor, Batterie, Getriebe, Zündung mit Schlüssel oder Kurzschluss, Reifen, Bremsen, Lenkung, Tank mit Treibstoff und Kühler. Beim Fahrrad entfallen die Motorteile. Dort zählen Rahmen, Kette, Reifen, Bremsen und Lenker.
+
+Kleinteile
+
+Zündkerzen, Zündspule, Anlasser, Lichtmaschine, Keilriemen, Kraftstoffpumpe, Kraftstofffilter, Ölfilter, Luftfilter, Sicherungen, Relais, Kabelbaum, Bremsbeläge, Kupplung und Auspuff.
+
+Flüssigkeiten
+
+Ölstand und Kühlmittelstand werden geführt und verbraucht. Zu wenig Öl erhöht den Motorverschleiß bis zum Festfressen. Zu wenig Kühlmittel führt zu Überhitzung, Dampf und Leistungsverlust. Der Treibstoff muss zum Motor passen. Beschädigte Tanks und Kühler verlieren Flüssigkeit.
+
+Wirkung
+
+Beim Start greifen Batterie, Sicherungen, Relais, Anlasser, Zündspule, Zündkerzen und Kraftstoffpumpe ineinander. Lichtmaschine und Keilriemen laden die Batterie. Verstopfte Filter senken die Leistung. Abgenutzte Bremsbeläge verlängern den Bremsweg. Eine verschlissene Kupplung rutscht. Ein defekter Auspuff macht das Fahrzeug lauter und lockt Zombies an.
+
+Zündung
+
+Mit passendem Schlüssel starten. Schlüssel finden sich in der Nähe des Fahrzeugs, in Gebäuden oder bei Zombies. Ohne Schlüssel ist Kurzschließen mit Fertigkeit und Werkzeug möglich. Fehlversuche kosten Zeit, machen Lärm und können Sicherungen oder Kabelbaum beschädigen.
+
+Diagnose und Werkzeug
+
+Nach dem Öffnen der Motorhaube zeigt das Fahrzeugmenü jedes Teil mit Zustand und Wirkung. Kleine Teile lassen sich mit Grundwerkzeug tauschen. Motor und Getriebe brauchen Hebezeug oder die Fahrzeughebebühne. Ein Ausbau kann Teile beschädigen. Fertigkeit verbessert Erfolg und Zustand.
+
+Abnahme
+
+Ein Fundfahrzeug mit fehlender Batterie, leerem Tank und defekter Zündkerze Schritt für Schritt startklar machen. Jedes fehlende Pflichtteil verhindert Start oder Fahrt mit verständlicher Meldung. Schäden an Kleinteilen zeigen eine messbare Wirkung. Nach Speichern und Laden ist alles unverändert.
+
+11j Schadensmodell optisch und technisch · neu in v17
+
+Grundsatz
+
+Jeder Schaden wirkt zugleich sichtbar und technisch. Was man sieht, hat eine Ursache im Zustand der Teile, und ein technischer Schaden zeigt sich, soweit möglich, auch am Fahrzeug.
+
+Optisch
+
+Beulen und Verformungen, gerissene, gesplitterte oder fehlende Scheiben, hängende und abfallende Teile wie Stoßstange, Tür, Motorhaube und Spiegel, dazu Rost, Schmutz, Schlamm nach 11g und Blut. Aus dem Motorraum steigen je nach Schaden Rauch oder Dampf.
+
+Technisch
+
+Jedes Teil hat eine Haltbarkeit von 0 bis 100. Unfälle, Zombieangriffe, Beschuss, Überhitzung und Verschleiß senken sie an der getroffenen Stelle. Ein beschädigter Reifen zieht zur Seite und kann platzen. Ein Lenkschaden verzieht die Spur. Beschädigte Bremsen verlängern den Bremsweg. Ein Motorschaden senkt die Leistung bis zum Ausfall. Ein Kühlerleck führt zur Überhitzung, ein Tankleck zu Verlust. Schäden an Batterie und Elektrik verursachen Startprobleme und Lichtausfall.
+
+Trefferzonen
+
+Front, Heck, Seiten, Dach und Unterboden getrennt auswerten. Ein Frontaufprall trifft Stoßstange, Kühler, Motor und Scheinwerfer. Kontakt am Unterboden trifft Ölwanne, Auspuff und Tank. Zombies auf Motorhaube und Dach beschädigen Scheiben und Karosserie.
+
+Reparatur
+
+Teile tauschen oder mit Material reparieren. Karosserie ausbeulen, Scheiben ersetzen, Rost und Schmutz entfernen. Notreparaturen halten nur begrenzt.
+
+Technik
+
+Verformungen über vorbereitete Schadensstufen und begrenzte Netzverformung darstellen. Lose Teile als einfache Physikkörper führen. Abgefallene Teile bleiben als Fundstück liegen. Der Zustand wird vollständig gespeichert und im Koop vom Server verwaltet. Schadenseffekte zählen zum 143-FPS-Budget nach 10d.
+
+Abnahme
+
+Frontaufprall mit 30 und 60 km/h: sichtbare Verformung, Kühlerleck, Dampf und steigende Temperatur. Einen Reifen beschädigen: Das Fahrzeug zieht zur Seite. Nach Speichern und Laden sehen die Fahrzeuge gleich aus und fahren sich gleich.
+
+12 Bedienung, Audio und Spielmodi
+
+Oberfläche · geändert in v18
+
+Hauptmenü, Weltverwaltung, Serverbrowser, Charakter, Karte, Tagebuch, soziale Kontakte, Fertigkeiten, Ausrüstung und Stationsfenster unterstützen. Symbole erklären, Werte mit Einheiten anzeigen und deutsche Texte skalierbar halten. Gestaltung und Aufbau regelt 12a.
+
+Rückmeldung
+
+Egoansicht, sichtbare Ausrüstung, Bewegungsübergänge, räumliche Schritte, Materialklänge, Umgebungsmusik, Wetter, Untertitel und visuelle Warnungen abstimmen. Lautstärke, Sichtfeld, Grafikqualität und Tastenbelegung speichern.
+
+Betrieb
+
+Einzelspieler, Koop, dedizierten Server, PvP-Regeln, Kreativzugriff, Debugfunktionen, Karten- und Gebäudeeditor sowie optionale Streaming-Ereignisse separat erfassen. Plattformabhängige Dienste als externe Integrationen ausweisen.
+
+Probe
+
+Mit Controller und vergrößerter deutscher Oberfläche einen Auftrag teilen, Zutaten prüfen und eine Belohnung wählen. Alle Schritte auch ohne Ton nachvollziehen.
+
+12a Oberfläche nach Vorbild Undead Legacy · neu in v18
+
+Grundsatz
+
+Die gesamte Oberfläche orientiert sich sehr stark an Undead Legacy: Aufbau, Anordnung der Fenster, Bedienlogik, Informationsdichte und Farbcodierung der Qualitätsstufen. Grafiken, Symbole, Schriften und Texte sind eigene Entwürfe. Dateien aus Undead Legacy werden nicht übernommen.
+
+Fenster
+
+Rucksack mit Herstellung nach 08, Ausrüstung und Charakter, Stationsfenster, Händler, Aushang und Aufträge, Karte, Tagebuch, Fertigkeiten und Wissen sowie Fahrzeugmenü folgen demselben Aufbau wie im Vorbild. Das HUD mit Schnellleiste, Zustandsanzeigen, Kompass und Auftragsanzeige ebenso.
+
+Vorgehen
+
+Der UI-Designer legt je Fenster eine Vergleichstafel an: Vorbild als interne Referenz neben dem eigenen Entwurf. Erst nach Abnahme der Tafel wird das Fenster umgesetzt. Die ersten UI-Tafeln hat der Auftraggeber am 06.12.2026 abgenommen.
+
+Schnellleiste
+
+Der Gürtel beziehungsweise die Schnellleiste hat 10 Plätze. Sie werden mit den Tasten 1 bis 9 und 0 gewählt, außerdem mit dem Mausrad.
+
+Hauptmenü
+
+Ein richtiges Hauptmenü mit Hintergrundbild aus der eigenen Welt und Menüpunkten wie im Vorbild: neues Spiel, fortsetzen, laden, Koop, Optionen, Mitwirkende und Beenden. Die Optionen umfassen Grafik nach 10e, Anzeige, Ton, Steuerung und Spiel.
+
+Karte
+
+Das Kartenfenster entspricht in Aufbau und Bedienung dem Kartenfenster des Vorbilds. Es zeigt aber keine Pixelkarte, sondern ein detailliertes Luftbild der tatsächlichen Welt mit Gelände, Wald, Straßen, Gewässern und Gebäuden, aufgedeckt nach Kartenwissen. Wegpunkte, Marker, Aufträge und Händler liegen darüber.
+
+Abnahme
+
+Jedes Fenster ist mit Maus, Tastatur und Controller bedienbar und in deutscher Sprache vergrößerbar. Ein Spieler, der das Vorbild kennt, findet sich ohne Erklärung zurecht. Die Abnahme übernehmen UI-Designer und Beta-Tester.
+
+13 Server, Weltstände und Windows-Technik
+
+Netzwerk
+
+Server entscheidet über Weltzeit, Besitz, Treffer, Handel und Aufträge. Gruppen, Freunde, Chat, Kartenfreigaben, Einladungen, Rechte, Sperren und Verwaltung unterstützen. Späte Teilnehmer erhalten Grundzustand und nachfolgende Änderungen in Reihenfolge.
+
+Speichern
+
+Seed, Regionen, Spieler, Fahrzeuge, Stationen und Ereignisse versionieren. Atomare Speicherstände, Sicherung, Wiederherstellung und Migration testen. Regeln für Chunk-Reset, Loot-Respawn und geschützte Gebiete getrennt anwenden.
+
+Windows
+
+Rendering und Eingabe vom Simulationsschritt trennen. Chunkaufbau und Wegsuche auf Hintergrundprozesse verteilen. Lokale Datenbank mit Export und Speicherplatzwarnung vorsehen. Im Mehrspielerbetrieb bleibt die Welt beim Fensterwechsel servergeführt.
+
+Probe
+
+Stadt, Fahrzeugfahrt und Horde mit identischem Weltstand messen. Bildzeiten, Server-Tick, Speicher, Netzlast und Ladepausen dokumentieren. Ein abgebrochener Schreibvorgang muss einen lesbaren Stand hinterlassen.
+
+13a Entwicklungsstände und Übergabe
+
+Projektort · geändert in v17
+
+LordSurvival wird als eigenständige Windows-Anwendung mit Godot 4 und C# (.NET) entwickelt. Stammordner ist I:\LordSurvival mit den Bereichen game für das Godot-Projekt, docs, tools und tests. Godot liegt portabel unter tools\godot und wird nicht versioniert. Das Projekt beginnt von Grund auf neu. Quellcode, eigene Inhalte, Builds, Tests, Dokumentation und Sicherungen getrennt ablegen. Die bestehende Spielinstallation bleibt unverändert.
+
+Alle 15 Minuten · geändert in v17
+
+Während aktiver Entwicklung geänderte Dateien automatisch versionieren. Bei unverändertem Stand nur den Zeitpunkt der Prüfung protokollieren. Vor größeren Eingriffen zusätzlich einen benannten Wiederherstellungspunkt anlegen. Sicherungsordner von der Quellerfassung ausschließen. Das Skript tools\sicherung.ps1 ist vorhanden. Die geplante Windows-Aufgabe richtet der Auftraggeber einmalig mit tools\sicherung_einrichten.ps1 ein.
+
+Stabile Versionen
+
+Nach jeder funktionierenden Erweiterung Quellstand, Abhängigkeiten, Buildanleitung, ausführbare Version und Testergebnis gemeinsam kennzeichnen. Den letzten geprüften Stand vor automatischer Löschung schützen. Ungeprüfte Zwischenstände deutlich markieren.
+
+Übergabe und Bericht · geändert in v17
+
+UEBERGABE.md nach jedem Sicherungslauf und vor Sitzungsende aktualisieren. Datum, Versionskennung, letzte erfolgreiche Sicherung, Änderungen, offene Fehler, Testergebnisse und nächsten konkreten Schritt festhalten. Während aktiver Arbeit alle 30 Minuten kurz berichten. Eine Chatpause darf die lokale Sicherung bei laufendem Entwicklungsdienst nicht verhindern.
+
+Wiederanlauf
+
+Beim Fortsetzen zuerst die Übergabe lesen und mit den tatsächlich vorhandenen Dateien vergleichen. Wiederherstellungen in einem separaten Verzeichnis prüfen. Bei Platzmangel oder Schreibfehler sichtbar warnen und den letzten gültigen Stand erhalten. Für Schutz vor Laufwerksausfall eine zusätzliche Kopie auf einem zweiten Datenträger vorsehen.
+
+13b Automatische Spielstände
+
+Zeitplan
+
+Während des Spiels alle fünf Minuten realer Laufzeit sichern. Beim regulären Beenden und vor dem Herunterfahren des Servers einen abschließenden Stand schreiben und dessen Abschluss bestätigen. Im Koop verwaltet der Host den gemeinsamen Weltstand.
+
+Umfang
+
+Weltzeit, Wetter, veränderte Voxel, Gebäude, Stromnetze, Lager, Arbeitsaufträge, Fahrzeuge, Spieler, Fortschritt, Aufträge und Ereignisse gemeinsam erfassen. Für Zombies und Wanderhorden Position, Zustand, Verluste und Route erhalten.
+
+Konsistenz
+
+Alle Daten auf denselben Simulationstakt beziehen. Geänderte Regionen im Hintergrund schreiben. Erst nach erfolgreicher Prüfung den neuen Stand als gültig markieren. Die bisherige Generation bis dahin unverändert behalten.
+
+Aufbewahrung
+
+Als konfigurierbaren Startwert zehn gültige automatische Generationen je Welt behalten. Manuelle Sicherungen getrennt führen. Beim Laden Formatversion, Vollständigkeit und Prüfsummen kontrollieren. Defekte Kopien für die Diagnose erhalten. Bei Rückgriff auf einen älteren Stand Zeitpunkt und möglichen Fortschrittsverlust anzeigen.
+
+Abnahme
+
+Einen Schreibvorgang in einer Testwelt abbrechen, eine Kopie beschädigen und Platzmangel simulieren. Danach den jüngsten gültigen Stand laden und Inventare, Weltänderungen und Hordenbestand vergleichen. Während des Tests mit 600 Zombies die Bildzeiten vor, während und nach jeder Speicherung messen. Speicherpausen zählen zum 143-FPS-Test.
+
+13c Entwicklungsteam und Leistungsprüfung
+
+Aufteilung · geändert in v17
+
+Der Hauptagent integriert Änderungen und sichert geprüfte Stände. Entwicklungsagenten erhalten abgegrenzte Komponenten. Ein Koordinator übernimmt zugleich die Supervisor-Rolle, gleicht Aufgaben mit dieser Arbeitsmappe ab und prüft Freigabekriterien. Ein unabhängiger Beta-Prüfer reproduziert Fehler und kontrolliert den integrierten Stand. Die verbindlichen Rollen und ihre Abnahmen stehen in 13e.
+
+Performance-Agent
+
+Ein eigener Agent untersucht CPU-Zeit, GPU-Zeit soweit verfügbar, Speicherbedarf, Ladezeiten, Speichervorgänge und Bildzeiten. Er prüft insbesondere Zombie-Simulation, Wegsuche, Fahrzeugkollision, Voxeländerungen, Wettereffekte und Sicherungen auf Engpässe. Gemessene Befunde von statischen Vermutungen unterscheiden.
+
+Messverfahren
+
+Reproduzierbare Szenen, feste Seeds und gleiche Einstellungen nutzen. Aufwärmphase, Messdauer, Hardware, Build und Testumfang dokumentieren. Veränderungen mit derselben Strecke vergleichen. Mittelwerte, Ausreißer und Speicherentwicklung berichten.
+
+Leistungsziel
+
+143 echte FPS bei 1440p auf der Referenzhardware bleiben das Entwicklungsziel. Fensterlose Tests belegen ausschließlich die gemessenen CPU- und Speicheraufgaben. Sie ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
+
+Arbeitsfluss
+
+Statusmeldungen benötigen keine Bestätigung. Nach Befunden folgen Umsetzung, Integration und erneute gezielte Prüfung. Quelländerungen auf klar abgegrenzte Zuständigkeiten verteilen. Ausführbare Dateien während laufender Tests nicht überschreiben.
+
+Laufzeit
+
+Die Rollen gelten während aktiver Arbeitssitzungen. Ein dauerhaft laufendes Team oder eine ununterbrochene Hintergrundausführung wird dadurch nicht eingerichtet.
+
+13d Verbindlicher Studioablauf
+
+Aufgabenboard
+
+Ein gemeinsames Board führt Aufgabe, Priorität, Verantwortlichen, Status, Abhängigkeit, Nachweis und nächsten Schritt. Status sind geplant, in Arbeit, in Prüfung, freigegeben und blockiert. Neue Wünsche werden dort eingeordnet und in der Arbeitsmappe festgehalten.
+
+Priorisierung
+
+P0 umfasst Datenverlust, Abstürze und nicht baubare Stände. P1 umfasst den nächsten spielbaren Meilenstein und nachgewiesene Leistungsprobleme. P2 umfasst Erweiterungen und Feinschliff. Der Supervisor begrenzt parallele Arbeiten an denselben Dateien.
+
+Verantwortung
+
+Der Supervisor plant und prüft den Arbeitsfluss. Entwicklungsagenten liefern abgegrenzte Änderungen. Der Hauptagent integriert. Beta und Performance melden unabhängig Ergebnisse und offene Risiken. Der Auftraggeber bestimmt Ziele und Prioritäten.
+
+Abnahme
+
+Eine Aufgabe gilt erst als freigegeben, wenn Verhalten und Prüfumfang klar beschrieben, Code integriert, Build erfolgreich und passende Tests bestanden sind. Sichtbare Änderungen benötigen einen Darstellungstest. Ohne diesen bleibt die grafische Abnahme offen.
+
+Versionen
+
+Technische Checkpoints und freigegebene spielbare Meilensteine getrennt kennzeichnen. Ein Paket mit bestandenen Simulationstests ist ein technischer Checkpoint, solange Darstellung oder Bedienung ungeprüft sind. Jeder Stand enthält Übergabe und bekannte Fehler.
+
+Arbeitsrhythmus · geändert in v17
+
+Planen, umsetzen, prüfen, integrieren und dokumentieren bilden einen fortlaufenden Ablauf. Statusberichte sind keine Haltepunkte. Bei einem Blocker unabhängig mögliche Aufgaben weiterbearbeiten. Keine Arbeit oder Testabdeckung behaupten, die nicht ausgeführt wurde. Stillstand ist zu vermeiden. Solange Aufgaben auf dem Board bearbeitbar sind, wird ohne Rückfrage weitergearbeitet.
+
+13e Studiorollen und Abnahme je Rolle · neu in v17
+
+Grundsatz
+
+Gearbeitet wird wie in einem Entwicklerstudio. Jede Aufgabe hat eine verantwortliche Rolle und nennt auf dem Board die Rollen, die abnehmen. Erst wenn alle genannten Rollen abgenommen haben, gibt der Controller sie frei. Die Rollen werden während aktiver Arbeitssitzungen von getrennten Claude-Durchgängen besetzt. Der Auftraggeber ist Lord.
+
+Auftraggeber
+
+Bestimmt Ziele, Prioritäten und Stilrichtung, misst am Referenz-PC und nimmt Meilensteine ab.
+
+Direktor
+
+Plant Meilensteine, verteilt Aufgaben, integriert Änderungen, sichert geprüfte Stände, pflegt die Übergabe und berichtet alle 30 Minuten. Nimmt technische Checkpoints ab: Build, Integration und Tests.
+
+Controller und QS
+
+Gleicht jede Aufgabe mit dieser Arbeitsmappe ab, prüft Freigabekriterien, führt die Befundliste P0 bis P2 und begrenzt parallele Arbeit an denselben Dateien. Setzt den Board-Status „freigegeben“.
+
+Designer
+
+Legt Regeln, Balance, Zahlen, Auftragsinhalte und Texte fest. Nimmt Regelverhalten und Balance ab.
+
+Grafiker · geändert in v18
+
+Verantwortet Modelle und Konzeptgrafiken nach 04a bis 04c. Nimmt neue Modelle mit Darstellungstest und Vergleichsbildern ab.
+
+UI-Designer · neu in v18
+
+Verantwortet Oberfläche und HUD nach 12 und 12a: Fensteraufbau, Bedienung, Symbole, Schrift und Vergleichstafeln zum Vorbild Undead Legacy. Nimmt jede Änderung an der Oberfläche ab.
+
+Technical Artist · neu in v18
+
+Verantwortet Optik und Bildqualität: Licht, Schatten, Shader, Materialien, Nachbearbeitung, Himmel und Wetter, also alles Optische nach 04a bis 04d und 10e. Betreut die Asset-Pipeline einschließlich Unreal-Export per Remote Control. Nimmt jede optische Änderung mit Darstellungstest, Vergleichsbildern und Leistungsmessung ab.
+
+VFX Artist · neu in v18
+
+Verantwortet Effekte nach 10f und 04b: Blut, Gore, Partikel, Decals, Staub, Splitter, Feuer, Rauch und Wasserspritzer, mit festen Obergrenzen und Vorschaubildern. Nimmt jede Änderung an Effekten zusammen mit Performance ab.
+
+Sound Artist
+
+Verantwortet Schritte, Materialklänge, Horden, Wetter, Fahrzeuge und Untertitel. Nimmt mit einer Hörprobe ab.
+
+Performance
+
+Misst CPU, GPU, Speicher, Ladezeiten und Bildzeiten und trennt Messung von Vermutung. Nimmt gegen das Leistungsziel nach 10d ab.
+
+Beta-Tester · geändert in v18
+
+Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Prüft auch die Optik anhand von Screenshots, etwa Löcher in Gelände und Gebäuden, Figuren in T-Pose, HUD am Bildrand, Brücken und Leitern. Der PC des Auftraggebers dient nur der Leistungsmessung.
+
+Programmierer
+
+Liefern abgegrenzte Änderungen an einer Komponente mit passenden Tests. Sie nehmen nicht selbst ab.
+
+Abnahme nach Aufgabenart · geändert in v18
+
+Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta.
+
+Dokumente
+
+STUDIO.md beschreibt Rollen und Ablauf. BOARD.md führt Aufgaben mit verantwortlicher und abnehmenden Rollen. MEILENSTEINE.md enthält die Planung, UEBERGABE.md den letzten Stand und MESSANLEITUNG.md die Leistungsmessung. Alle liegen in I:\LordSurvival\docs.
+
+13f Entwicklungsstand und Meilensteinfolge · neu in v17
+
+Stand · geändert in v18
+
+Stand 06.12.2026 vormittags. Die genauen Nachweise stehen in BOARD.md, MEILENSTEINE.md und UEBERGABE.md.
+
+M1 Verlassenes Tal
+
+Technischer Checkpoint M1-0.1.0-cp liegt in I:\LordSurvival. Er enthält Welt aus Seed mit Stadt, Kleinstädten, Dörfern, Weilern, Einzellagen und Straßen, Spielfigur mit Parkour-Grundlagen, Versorgung und Zustände, Ortszombies nach Dichte, Wanderhorden, Tag und Nacht, Wetter, Autosave sowie Leistungsanzeige mit Messlauf. Bekannte Grenzen: Platzhaltergrafik, noch kein Klang, Zombies betreten noch keine Häuser.
+
+M2 Bunker und Zerstörung · geändert in v18
+
+Die Entwicklung ist bis zum technischen Checkpoint M2-0.32.0-cp fortgeschritten. Enthalten sind unter anderem Bunkerstufen 1 bis 5, Häuser mit Innenräumen, Keller und Obergeschoss, ein Straßennetz mit Autobahn, Brücken und Verschleiß, Ortsaufbau mit Bezirken, Gewässer, Aufträge Stufe 1 bis 6, Händler, Automaten, Schatzkarten, Herstellung an sechs Stationen, Bauen mit Statik, Werkzeuge mit Qualität und Verschleiß, Blutmond, Test-Zombies aus Modellen sowie Fällen von Bäumen. Begehung und Messung am PC sind offen.
+
+Weitere Reihenfolge · geändert in v18
+
+Spielinhalte haben Vorrang vor Grafik. Die realistische Grafik nach M6 ruht, bis professionelle Assets gewählt sind. Als Nächstes wird die Welt auf Blöcke umgestellt: Blockkatalog, Kollision nach Form, Wohnhäuser aus Blöcken, Zustände je POI-Art und freie Deko nach 01d und 04d. Parallel folgen Trefferreaktionen, Gore und Blut nach 10f und die Oberfläche nach 12a. Vor dem Fahrzeugmeilenstein M3 wird am PC gespielt und gemessen. M3 beginnt erst, wenn Welt, Gebäude und Zombies spielbar abgenommen sind.
+
+Abnahme
+
+Ein Meilenstein heißt erst spielbar, wenn er am Referenz-PC gespielt und nach 10d gemessen wurde. Bis dahin bleibt er ein technischer Checkpoint.
+
+14 Freigabe und Vollständigkeit
+
+Vergleich
+
+Je Funktion Profil, Build, Quelle, Voraussetzungen, Aktion, beobachtetes Ergebnis, Sollwert, Abweichung und Wiederholung erfassen. Status offen, dokumentiert, implementiert und im Vergleich bestanden getrennt führen.
+
+Datenabgleich
+
+Vanilla laden, UL-Patches in tatsächlicher Reihenfolge anwenden und das Ergebnis exportieren. Entfernte, ersetzte und ergänzte Einträge unterscheiden. Referenzen, Übersetzungen, Kreise ohne Einstieg und unerreichbare Belohnungen melden.
+
+Laufzeit
+
+DLL-Verhalten, Eingabemenüs, Serveroptionen, Ereignisse und Speicherformate separat untersuchen. XML allein belegt weder die aktive Regel noch deren korrekte Umsetzung. Zufallsregeln über viele Durchläufe vergleichen.
+
+Abnahme
+
+Beide Profile von einem frischen Start bis zur späten Progression spielen. Zusätzlich einen alten Spielstand migrieren, eine Horde im Koop abschließen und eine Sicherung zurückspielen. Offene Unterschiede einzeln ausweisen.
+
+Quellen
+
+Lokale Data/Config und Mods/UndeadLegacy/Config. Ergänzend 7daystodie.com und ul.subquake.com. Roadmap-Einträge erst nach Versionsnachweis übernehmen.
+
+Datenregister / Vanilla
+
+Je Datei folgen die häufigsten XML-Elemente mit ihrer Anzahl im Rohbestand. Patchbefehle und verschachtelte Elemente zählen mit. Die Zahlen geben keine spielbaren Objektmengen an.
+
+archetypes.xml / equipment 96, archetype 34, archetypes 1
+
+biomes.xml / decoration 691, layer 166, CloudThickness 59, resource 58, weather 55, Wind 54
+
+blockplaceholders.xml / block 2365, placeholder 436, blockplaceholders 1
+
+blocks.xml / property 47061, block 6289, drop 3570, dropextendsoff 222, blocks 1
+
+buffs.xml / triggered_effect 3133, requirement 1704, effect_group 1148, passive_effect 881, buff 461, stack_type 388
+
+challenges.xml / objective 202, challenge 175, challenge_group 19, challenge_category 4, effect_group 2, passive_effect 2
+
+dialogs.xml / response_entry 77, quest_entry 54, response 51, requirement 41, statement 26, action 11
+
+dmscontent.xml / layer 75, configuration 13, content 7, section 4, contents 1, root 1
+
+entityclasses.xml / property 3748, entity_class 292, passive_effect 271, effect_group 170, drop 111, triggered_effect 108
+
+entitygroups.xml / entitygroup 1873, entitygroups 1
+
+events.xml / event 4, events 1
+
+gameevents.xml / property 3037, variable 2774, action_sequence 889, action 800, requirement 121, loop 14
+
+gamestages.xml / spawn 2450, gamestage 1771, spawner 210, group 206, config 1, gamestages 1
+
+item_modifiers.xml / property 827, passive_effect 168, item_property_overrides 139, effect_group 110, item_modifier 107, triggered_effect 82
+
+items.xml / property 15424, passive_effect 3080, triggered_effect 2279, requirement 1428, item 1380, effect_group 1037
+
+loadingscreen.xml / tip 39, tex 4, tips 1, doc 1, backgrounds 1
+
+loot.xml / item 4590, loot 1541, lootgroup 1005, qualitytemplate 348, lootcontainer 337, requirement 90
+
+materials.xml / property 1259, material 165, materials 1
+
+misc.xml / hold_type 85, trigger_effect 20, animation 1, iteminfo 1, trigger_effects 1
+
+music.xml / placement 162, instrument_ID 54, layer 9, configuration 4, threat_level 3, configurations 2
+
+nav_objects.xml / property 826, nav_object_class 73, onscreen_settings 67, compass_settings 34, map_settings 27, inactive_map_settings 8
+
+npc.xml / relationship 11, npc_info 7, faction 6, npc 1, factions 1
+
+painting.xml / property 469, paint 156, paints 1
+
+physicsbodies.xml / property 2150, collider 215, body 20, bodies 1
+
+progression.xml / requirement 879, passive_effect 626, effect_group 351, effect_description 328, level_requirements 301, triggered_effect 212
+
+qualityinfo.xml / quality 7, qualityinfo 1
+
+quests.xml / property 821, reward 716, variable 298, quest 229, objective 111, action 16
+
+recipes.xml / ingredient 1891, recipe 588, passive_effect 532, effect_group 204, wildcard_forge_category 32, recipes 1
+
+rwgmixer.xml / property 365, prefab_spawn_adjust 114, township 11, district 11, streettile 8, world 4
+
+shapes.xml / property 17800, shape 2245, drop 258, category 14, shapes 1, categories 1
+
+sounds.xml / AudioClip 7605, SoundDataNode 2472, MaxVoices 2472, MaxRepeatRate 2472, AudioSource 2470, LocalCrouchVolumeScale 2456
+
+spawning.xml / property 227, spawn 54, day 27, entityspawner 27, biome 5, spawning 1
+
+subtitles.xml / Subtitle 1336, Color 3, SpeakerColors 1, Subtitles 1
+
+traders.xml / item 921, entry 83, trader_item_group 54, traderstage_template 36, trader_items 14, trader_info 10
+
+twitch_events.xml / gift_sub_event 20, raid_event 11, sub_event 8, events_preset 4, hype_train_event 3, channel_point_event 3
+
+twitch.xml / property 6094, cooldown_addition 381, action 353, vote_entry 339, random_group 23, cooldown_entry 17
+
+ui_display.xml / display_entry 567, item_display_info 187, crafting_category 31, trader_category 10, crafting_category_list 7, trader_category_display 1
+
+utilityai.xml / consideration 39, action 15, task 15, ai_package 4, ai_packages 1, utility_ai 1
+
+vehicles.xml / property 556, vehicle 6, vehicles 1
+
+videos.xml / Videos 1
+
+weathersurvival.xml / TemperatureHeight 1, weathersurvival 1
+
+worldglobal.xml / property 14, environment 1, worldglobal 1
+
+Datenregister / UL
+
+Je Datei folgen die häufigsten XML-Elemente mit ihrer Anzahl im Rohbestand. Patchbefehle und verschachtelte Elemente zählen mit. Die Zahlen geben keine spielbaren Objektmengen an.
+
+archetypes.xml / configs 1
+
+biomes.xml / decoration 24, blockontop 7, set 7, removeattribute 5, layer 5, resource 4
+
+blockplaceholders.xml / block 897, randomizer 197, Subquake 1, append 1
+
+blocks.xml / property 27394, set 3373, drop 2400, block 841, append 75, dropextendsoff 52
+
+buffs.xml / triggered_effect 506, requirement 325, effect_group 213, passive_effect 146, stack_type 79, duration 66
+
+challenges.xml / objective 59, set 18, remove 10, challenge 10, insertBefore 1, Subquake 1
+
+dialogs.xml / response_entry 62, response 36, quest_entry 35, requirement 34, statement 18, action 7
+
+entityclasses.xml / property 426, passive_effect 55, set 46, entity_class 46, drop 40, triggered_effect 20
+
+entitygroups.xml / entitygroup 24, set 4, Subquake 1, append 1
+
+gameevents.xml / property 28, action 8, set 7, Subquake 1, requirement 1
+
+gamestages.xml / spawn 433, gamestage 339, set 35, spawner 5, group 3, Subquake 1
+
+item_modifiers.xml / property 1269, passive_effect 226, effect_group 201, requirement 172, triggered_effect 172, item_property_overrides 170
+
+items.xml / property 7218, passive_effect 1404, triggered_effect 495, effect_group 441, set 424, item 393
+
+loot.xml / include 5, Subquake 1, set 1
+
+materials.xml / property 874, material 97, set 8, Subquake 1, append 1
+
+misc.xml / Subquake 1
+
+nav_objects.xml / property 83, onscreen_settings 9, nav_object_class 7, map_settings 4, compass_settings 3, set 2
+
+npc.xml / npc_info 8, append 3, relationship 2, Subquake 1, faction 1
+
+painting.xml / set 17, Subquake 1
+
+physicsbodies.xml / property 520, collider 52, body 4, Subquake 1, append 1
+
+progression.xml / effect_group 368, requirement 265, passive_effect 220, book 152, triggered_effect 145, perk 102
+
+qualityinfo.xml / quality 10, Subquake 1, set 1
+
+quests.xml / property 960, reward 769, variable 316, objective 124, set 92, action 27
+
+recipes.xml / ingredient 3810, recipe 893, wildcard_forge_category 44, output 36, effect_group 13, passive_effect 13
+
+rwgmixer.xml / Subquake 1
+
+shapes.xml / category 20, Subquake 1, append 1
+
+sounds.xml / AudioClip 1147, SoundDataNode 235, AudioSource 235, MaxVoices 235, MaxRepeatRate 235, LocalCrouchVolumeScale 234
+
+spawning.xml / spawn 47, set 5, Subquake 1
+
+traders.xml / item 1798, entry 322, trader_item_group 182, traderstage_template 61, trader_info 17, trader_items 15
+
+ui_display.xml / display_entry 567, crafting_category 189, set 100, item_display_info 64, crafting_category_list 40, remove 12
+
+vehicles.xml / property 4342, vehicle 29, set 8, remove 2, append 1, Subquake 1
+
+worldglobal.xml / set 1, Subquake 1
+
+Datenregister / UL · Custom
+
+Je Datei folgen die häufigsten XML-Elemente mit ihrer Anzahl im Rohbestand. Patchbefehle und verschachtelte Elemente zählen mit. Die Zahlen geben keine spielbaren Objektmengen an.
+
+blocks_crops.xml / property 732, set 85, drop 75, block 3, append 2, dropextendsoff 2
+
+blocks_doors.xml / property 3517, set 428, drop 376, block 126, append 21, dropextendsoff 1
+
+blocks_fixes.xml / property 9, set 3, Subquake 1
+
+blocks_terrain.xml / property 768, drop 180, set 53, block 5, insertAfter 3, Subquake 1
+
+blocks_trees.xml / property 1167, drop 301, set 170, dropextendsoff 2, Subquake 1
+
+blocks_vehicles.xml / property 2995, drop 398, set 359, block 99, dropextendsoff 3, append 2
+
+buffs_headcandle.xml / triggered_effect 53, requirement 30, effect_group 19, buff 8, stack_type 8, duration 8
+
+buffs_headgear.xml / triggered_effect 158, requirement 75, effect_group 60, duration 25, stack_type 25, buff 25
+
+buffs_lungs.xml / triggered_effect 56, requirement 44, effect_group 26, passive_effect 10, duration 6, stack_type 6
+
+buffs_progression.xml / triggered_effect 329, requirement 262, effect_group 105, passive_effect 89, stack_type 36, duration 28
+
+dialogs_test.xml / response_entry 54, quest_entry 35, response 28, requirement 23, statement 15, action 4
+
+items_armor.xml / property 2608, effect_group 421, passive_effect 405, item 209, triggered_effect 192, requirement 81
+
+items_bundles.xml / property 622, set 92, item 2, Subquake 1, append 1
+
+items_effects.xml / passive_effect 579, effect_group 84, requirement 62, triggered_effect 56, insertAfter 47, set 16
+
+items_vehicles.xml / property 715, item 185, passive_effect 64, effect_group 16, set 5, append 1
+
+loot_containers.xml / lootcontainer 321, item 315, Subquake 1, append 1
+
+loot_groups.xml / item 3317, lootgroup 783, requirement 3, Subquake 1, append 1
+
+loot_quests_and_airdrops.xml / item 159, lootgroup 74, Subquake 1, append 1
+
+loot_templates.xml / loot 2144, qualitytemplate 118, lootprobtemplate 31, lootqualitytemplate 19, lootqualitytemplates 2, loot_settings 1
+
+loot_twitch.xml / item 130, lootgroup 66, Subquake 1, append 1
+
+recipes_armor.xml / ingredient 430, recipe 71, Subquake 1, append 1
+
+recipes_extractors.xml / output 65, extractor 15, ingredient 2, Subquake 1, append 1
+
+recipes_maintenance.xml / ingredient 8159, repair 1244, upgrade 810, modify 100, Subquake 1, append 1
+
+recipes_recycler.xml / output 979, recycle 289, Subquake 1, append 1
+
+recipes_research.xml / ingredient 3299, research 588, unlocks 471, Subquake 1, append 1
+
+recipes_skills.xml / skill 622, requirement 306, passive_effect 220, effect_group 156, triggered_effect 144, progression 127
+
+recipes_upgrades.xml / ingredient 147, upgrade 17, Subquake 1, append 1
+
+recipes_vehicles.xml / ingredient 411, vehicle 38, Subquake 1, append 1
+
+sounds_hugh.xml / AudioClip 135, NoiseScale 7, set 7, MaxVoices 7, LocalCrouchVolumeScale 7, CrouchNoiseScale 7
+
+
+==============================
+NACHTRÄGE SEIT v18 (5.12.–10.12.2026) – gelten vor dem Haupttext
+v19 = v18 + diese Nachträge, Stand 10.12.2026 (Ober-QS). Bei Widerspruch gilt der Nachtrag (jüngerer vor älterem).
+==============================
+
+
+# Nachtrag Master v18 – Referenz 7 Days to Die für jede Optik (Lord 7.12.2026, 08:32 Berlin)
+
+Einzutragen in die Änderungsliste sowie in 04a (Realistische Bildgestaltung), 04c (Vorschaubilder) und 13d (Abnahme je Rolle). Ober-QS, 7.12.2026.
+
+**Änderungsliste (neue Zeile):**
+04a, 04c und 13d: Ist unklar, wie etwas aussehen soll, sucht jede Rolle selbst nach Referenzbildern aus 7 Days to Die. Das Ziel ist „in diese Richtung, nur noch realistischer“. Jede Optik-Abgabe nennt ihre Referenz (Lord 7.12.2026).
+
+**04a, neuer Absatz „Referenz 7 Days to Die“:**
+Richtschnur für Aussehen und Stimmung ist 7 Days to Die, in Richtung mehr Realismus weitergedacht. Lords 13 Referenzbilder (7.12. 07:30) liegen projektintern in lordsurvival/referenz/optik_7days/ (LIESMICH.md), weitere in konzeptgrafiken/referenz_lord. Fehlt dort eine passende Vorlage, sucht die Rolle selbst nach Bildern oder Videos aus dem Spiel und gibt die Quelle an. Referenzen dienen nur dem Vergleich. Texturen, Modelle oder Bilder aus 7 Days werden nicht übernommen.
+
+**04c/13d, Abnahme:**
+Jede Optik-Abgabe nennt in QS_CHECK.md die Referenz und zeigt den Vergleich (Prüfliste A, docs/QS_PRUEFLISTEN.md). Ohne Referenz geht die Abgabe ungeprüft zurück.
+
+**04a, neuer Absatz „Optik-Ziele R1–R8“ (aus Lords Referenz 7.12., Abnahme je Ziel mit Vergleichsbild durch Technical Artist):**
+R1 tiefstehende, warme Sonne, Gegenlicht mit Lichtschleier um die Sonne und über Dachkanten. R2 Dunst in der Ferne, Hügel und Hochhäuser heller und blauer, Volumenstrahlen bei tiefer Sonne. R3 weiche, satte Schatten mit Streuung zur Spitze, dunkle, aber nie schwarze Schattenseiten. R4 Wolkenhimmel mit Haufenwolken und Tiefe, Abendhimmel violett bis orange. R5 verwitterte Holzfassaden mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern. R6 dichtes, büscheliges Gras mit Blüten (weiß, blau, rot) und trockenen Halmen. R7 Ödland und Wüste in Ocker bis Rotbraun, Felsnadeln am Horizont. R8 Stadt im Verfall: Staub in der Luft, verbranntes Grau, Schutt mit warmem Streiflicht.
+Realistischer als das Vorbild: kein Comic-Kontrast (AgX statt ACES, weiche Lichter, kein Überstrahlen), echte Schattenstreuung und Kontaktschatten, Materialien aus Fotoscans, Pflanzen mit Lichtdurchgang durch das Blatt, Farbabstimmung je Tageszeit.
+
+**Umgang mit Referenzbildern aus fremden Spielen (Regel):**
+Sie sind nur projektintern. Sie gehen nicht an Discord, nicht in Abgaben oder Vorschaubilder und werden nicht in Dokumente eingebettet. Verweise erfolgen nur über den Pfad. Kopiert wird nichts, weder Texturen noch Modelle noch Gebäudeformen. Abgeleitet werden nur Licht-, Farb- und Stimmungsziele.
+
+
+# Nachtrag Master v18 – Leistung als Dauerregel (Lord 7.12.2026 05:54)
+
+Einzutragen in die Änderungsliste am Anfang und in Kapitel 10e (Leistung) sowie 13d/13e (Abnahme je Rolle). Ober-QS, 7.12.2026.
+
+**Änderungsliste (neue Zeile):**
+10e, 13d und 13e: Maximale Leistung ist Dauerregel für alle Rollen. Jede Arbeit wird mit maximaler Performance im Hinterkopf gemacht, und alles wird optimiert, was ohne Qualitätsverlust möglich ist (Lord 7.12.2026).
+
+**10e, neuer Absatz „Dauerregel Leistung“:**
+Bei jeder Arbeit, ob Code, Modell, Textur, Shader, Licht, VFX, Animation, Klang, Welt, POI oder Oberfläche, wird die Leistung von Anfang an mitgedacht. Alles, was ohne sichtbaren oder hörbaren Qualitätsverlust schneller, kleiner oder sparsamer geht, wird umgesetzt, etwa LOD, Culling, Instancing, weniger Draw Calls, Atlanten, passende Texturgrößen, wenige Shader-Varianten, keine Speicherzuweisungen pro Bild und gestaffelte Berechnung. Polygone werden weiterhin nur als letztes Mittel reduziert. Qualität hat Vorrang: Eine Optimierung, die man im Spiel sieht, wird nicht übernommen. Ziel bleiben 143 echte FPS bei 1440p, das Budget je System steht in docs/LEISTUNG.md.
+
+**13d/13e, Abnahme:**
+Jede Abgabe enthält in QS_CHECK.md einen Abschnitt „Leistung“ nach Prüfliste P (docs/QS_PRUEFLISTEN.md). Fehlt er, geht die Abgabe ungeprüft zurück. Der Leistungsprüfer misst am Referenz-PC und gibt Budgets frei.
+
+
+# Nachtrag Master v18 – Gestaltung von Häusern und POIs (Lord 7.12.2026, 05:20 Berlin)
+
+Einzutragen in die Änderungsliste und in 01d (POI-Arten und Zustände). Grundlage ist docs/POI.md, Abschnitt „Gestaltungsregeln“. Ober-QS, 7.12.2026.
+
+**Änderungsliste (neue Zeile):**
+01d und 04d: Häuser und POIs orientieren sich viel stärker an 7 Days to Die, ohne zu kopieren. Es gibt keine viereckigen Schuhkartons. Gefordert sind gegliederte Baukörper mit Anbauten, Veranda, Erkern, Dachüberständen, Gauben, Schornstein und Fenstern mit Rahmen und Glas (Lord 7.12.2026).
+
+**01d, neuer Absatz „Gestaltungsregeln“:**
+Jede POI-Vorlage hat einen gegliederten Baukörper. Ein Grundriss ist nie nur ein Kasten. Er bekommt Veranda oder Vordach, Anbau, Erker oder eine L- bzw. T-Form, mit versetzten Bauteilen. Die Dächer sind vielfältig: Giebel-, Walm-, Pult- und Flachdach mit Gauben und verschnittenen Dächern bei L-/T-Grundrissen. Dazu kommen Dachüberstand an Traufe und Ortgang sowie ein Schornstein. Fenster haben Rahmen, Glas, je nach Zustand gesprungen oder vernagelt, und teils Fensterläden. Ein Sockel und ein Gesims gliedern die Fassade, Türen haben eine Stufe vor dem Sockel. Manche Häuser haben eine Garage (Einfahrt nach 04f mit lichter Fahrlänge ≥ 5,25 m), Zaun oder Gartenmauer und ein Obergeschoss. Fassaden aus verwitterter Holzverschalung mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern folgen dem Optik-Ziel R5 aus 04a.
+Alle Teile bestehen aus herstellbaren Blöcken nach 01d/04d, es gibt keine fertigen Hausmodelle. Vorbild sind die Häuser aus 7 Days to Die. Übernommen werden nur Gliederung und Stimmung, keine Formen, Grundrisse oder Texturen.
+
+**Abnahme:**
+Jede POI-Abgabe zeigt je Gebäudeart mindestens drei Varianten aus verschiedenen Seeds. Keine davon darf ein ungegliederter Quader sein (Bau/Welt-QS). Dazu kommen die Referenz nach Prüfliste A und der Maßstab nach Liste M.
+
+
+# Nachtrag Master v18 – Kapitel 10g Blutmond und Hordennacht (Ober-QS, 7.12.2026)
+
+Anlass: Lord 7.12. 06:08 „Im Masterdokument sollte alles zum Blutmond/Hordennächten stehen“. Bisher steht in Kapitel 10 nur ein Absatz (Intervall, Warnung, Budget getrennt führen) und in 10c „Blutmond separat budgetieren“. Es fehlen Ablauf, Stärke, Zusammensetzung, Spawnregeln, Zielsuche, Blockzerstörung, Verteidigung, Beute, Schwierigkeit und Leistungsziel.
+Vorbild: 7 Days to Die (Ablauf und Einstellungen nach 7daystodie.wiki.gg „Blood Moon Horde“, Stand 1.x). Alle Zahlen sind einstellbare Startwerte in data/blutmond.json. Sie stammen nicht aus dem Original und werden im Beta abgestimmt.
+
+**Änderungsliste (neue Zeile):** 10, 10c und neu 10g: Blutmond und Hordennacht vollständig beschrieben: Rhythmus, Ablauf, Wellen nach Gruppenstufe, Zusammensetzung, Spawnregeln, Zielsuche zur Basis, Blockzerstörung durch Zombies, Fallen und Geschütze, Beute, Schwierigkeit, Koop und Leistungsziel (Lord 7.12.2026).
+
+## 10g Blutmond und Hordennacht · neu in v18
+
+**Rhythmus.** Standard alle 7 Tage, Zufallsfenster ±1 Tag. Der Abstand wird ab der letzten Nacht gezählt und ist deterministisch aus Seed und Tag. Häufigkeit (0 = aus, 1–30 Tage) und Fenster (0–3) sind im Menü „Neues Spiel“ einstellbar. Tod, Laden, spätes Beitreten und Zeitsprung lösen die Nacht weder doppelt aus noch holen sie sie nach.
+
+**Ablauf.** Tag der Nacht: die Tageszahl in der Oberfläche wird ab 8 Uhr rot. Um 18 Uhr kommen Donner und Wetterumschwung, der Himmel färbt sich langsam rot. Um 21 Uhr ist der Himmel tiefrot, Sturm und Nebel. Um 22 Uhr setzt ein richtungsloser Schrei ein, und die erste Welle beginnt. Die Nacht endet um 4 Uhr. Danach wird der Himmel klar, übrige Blutmondzombies werden normale Zombies mit Wahrnehmung nach 10, und eingesetztes Wetter klingt aus. Warnzeit, Beginn und Ende sind einstellbar. Klang nach 12 (Horden-Bus, Schrei, Donner, Wind), Licht nach 04a (rotes Mond- und Himmelslicht, Lesbarkeit der Nacht bleibt erhalten).
+
+**Stärke und Wellen.** Die Gruppenstufe wird beim Beginn festgelegt, aus überlebten Tagen, Kills und Aufträgen. Im Koop gilt die Stufe der Gruppe vor Ort. Jede Nacht hat ein Gesamtbudget und läuft in Wellen. Die nächste Welle beginnt, wenn die laufende auf einen einstellbaren Anteil geschrumpft ist. Die Wellen sind endlich: Wer die letzte Welle räumt, hat Ruhe bis 4 Uhr. Wahlweise gibt es eine endlose letzte Welle. Getrennt geführt werden: Budget der Nacht, gleichzeitig lebende Gegner je Spieler und eine harte Obergrenze für die ganze Welt (Startwerte: Budget 12 + 3 × Stufe bis 400, gleichzeitig 8 + Stufe/2 je Spieler, Obergrenze 64, einstellbar bis mindestens 128). Natürliche Zombies zählen zur Obergrenze. Zähigkeit steigt mit der Stufe.
+
+**Zusammensetzung.** Gegnergruppen je Stufenband als Daten. Früh Schlurfer und Hunde, später mehr Läufer, Wilde (Feral), Verstrahlte (gestärkt), Sondergegner (Spucker, Schreier, Bomber, Schwergewicht) und Flieger (Geier). Feste Anteile je Band, keine reine Zufallsliste. Sondergegner höchstens mit einstellbarem Anteil je Welle.
+
+**Spawnregeln.** Erste Welle und Nachschub erscheinen außerhalb der Sicht, 38–60 m vom Ziel entfernt, auf begehbarem Gelände im Freien. Sie erscheinen nicht in geschlossenen Räumen, nicht in Wasser, nicht in Schutzgebieten der Händler und nicht in fremden Grundstücksschutzzonen. Abgehängte Gegner werden ab 140 m näher neu gesetzt, ohne doppelt zu zählen. Im Koop werden die Gegner je Spieler beziehungsweise je Spielergruppe verteilt. Spieler weit auseinander bekommen getrennte Wellen.
+
+**Zielsuche zur Basis.** Blutmondgegner kennen die Position jedes Spielers, unabhängig von Lautstärke, Wänden oder Tiefe. Die Wegsuche bewertet Blöcke nach Haltbarkeit (Weg des geringsten Widerstands). Wenn kein Laufweg existiert, wählen die Gegner den schwächsten Durchbruch und greifen dort Blöcke an. Sie klettern, springen und stapeln sich nicht durch Wände. Gegner, die nicht vorankommen, wechseln das Ziel auf den nächsten Block oder das nächste Bauteil. Kein Durchqueren geschlossener Wände.
+
+**Blockzerstörung.** Zombies beschädigen Blöcke, Türen, Luken, Fenster und Bauteile nach Material (Haltbarkeit aus 04d). Schaden zeigt sich in den vier Stufen aus 04d. Bauteile verlieren den Halt nach der Statik aus 04. Graben durch Erde und Fels ist langsamer als durch Holz. Sondergegner (Bomber, Schwergewicht, Spucker) verursachen Flächenschaden an Blöcken. Alle Schäden werden gespeichert und im Koop vom Server verwaltet.
+
+**Fallen und Geschütze.** Verteidigung aus 08 und Strom aus Kapitel „Strom“: Holz- und Eisenstacheln, Stacheldraht, Klingenfalle, Elektrozaun, Pfeilfalle, Flammenfalle, Selbstschussanlagen (Schrot, Automatik) und Minen. Sie nutzen sich ab, brauchen Strom bzw. Munition, und Gegner können sie angreifen. Gegner meiden bekannte Fallen nicht vollständig. Freund-Feind-Regeln im Koop nach Weltregel.
+
+**Beute und Erfahrung.** Blutmondgegner geben normale Erfahrung, Sondergegner mehr. Beutebeutel fallen in der Nacht seltener als am Tag (Schutz vor Beute-Farmen), Wahrscheinlichkeit und Qualität nach Gruppenstufe. Die Werte stehen als Daten bei der Beute (beute.json).
+
+**Schwierigkeit.** Eigene Einstellungen: Häufigkeit, Fenster, Warnzeit, Gegner je Spieler, Obergrenze, Tempo der Blutmondgegner (gehen bis rennen), Zähigkeit. Voreinstellungen je Schwierigkeitsgrad. Wer stirbt, steigt wieder ein, ohne die Nacht neu zu starten.
+
+**Speichern.** Gespeichert werden die nächste Nacht, die laufende Nacht, die Gruppenstufe, das Budget, die erzeugten und getöteten Gegner, die Welle, die Ersatzspawns und die Blockschäden. Laden während der Nacht setzt die Nacht nahtlos fort.
+
+**Leistungsziel (Lord 7.12.).** Eine Hordennacht mit mindestens 100 nahen Gegnern an einer Basis hält 144 echte FPS bei 1440p mit voller Endoptik: p99 ≤ 6,94 ms, 1-%-Low ≥ 144, keine Sekunde unter 144, das längste Bild wird ausgewiesen. Dabei laufen Gebäudezerstörung, Wegsuche zur Basis, animierte Fallen, feuernde Geschütze und Trefferreaktionen. Feste Messstrecke L8 in docs/LEISTUNG.md, CPU-Budget dort mit eigenen Posten für Zerstörung (0,5 ms) und Fallen/Geschütze (0,4 ms). Der Lastfall Obergrenze 128 wird zusätzlich dokumentiert. Ob 10d insgesamt von 143 auf 144 FPS geht, entscheidet Lord.
+
+**Probe.** Erstens dieselbe Nacht allein und zu zweit, zur Halbzeit neu verbinden. Zweitens eine Basis aus Holz, Beton und Stahl: Durchbruch am schwächsten Block, keine Gegner in Wänden, Fallen und Geschütze wirken. Drittens Laden während der Nacht. Viertens 10.000 Nächte ohne Grafik für Budget, Wellen und Zusammensetzung. Fünftens ein Leistungslauf mit 100 und 128 Gegnern.
+
+**Stand Code (7.12.):** BloodMoon.cs hat Rhythmus, Warnung, Budget, Wellen, Gruppenstufe, Ersatzspawns, Speichern und Kenntnis der Spielerposition. Es fehlen Blockzerstörung durch Zombies und Wegsuche nach Haltbarkeit, Fallen und Geschütze, die Zusammensetzung je Stufenband, Sondergegner, roter Himmel und Schrei, die Beuteregel der Nacht und der Leistungslauf mit 100 Gegnern.
+
+
+# Nachtrag Master v18 – 10g Blutmond, Änderung 2 (Lord 7.12.: nur Hordenzombies, reguläre ruhen, mehr als 100 erlaubt)
+
+Ersetzt bzw. ergänzt die genannten Unterabschnitte von 10g (Nachtrag vom 7.12., ddd28e3f). Grundlage: docs/BLUTMOND.md (PR #31, Gegner-KI) mit Vorbild-Recherche. Ober-QS, 7.12.2026.
+
+**Änderungsliste (Zeile 10g ergänzen):** … In der Blutmondnacht kommen nur Hordenzombies, reguläre Zombies ruhen. Mehr als 100 gleichzeitige Hordenzombies sind erlaubt, die Obergrenze legt die Messung fest (Lord 7.12.2026).
+
+**10g „Stärke und Wellen“ (ersetzt):** Eine Stufenleiter wie im Vorbild bestimmt die Nacht. Es gilt die höchste Sprosse, die nicht über der Gruppenstufe liegt. Jede Sprosse hat Wellen mit Hordengruppe, Gesamtzahl, gleichzeitig je Spieler, Dauer und Pause. Startwerte: unter Stufe 10 zwei Wellen, unter 40 drei, ab 40 vier. Die Wellengröße steigt von 1,5× auf 3× der Gleichzeitig-Zahl. Gleichzeitig je Spieler sind es 8 bei Stufe 1 plus 0,95 je Stufe. Ab Stufe 60 läuft die letzte Welle bis zum Morgen. Pausen dauern 30 bzw. 20 s, eine Welle höchstens 2 Spielstunden, die letzte bis zu 6. Es gilt das Kleinere aus Wellen-Gleichzeitig × Spieler und der Welt-Obergrenze. Die Welt-Obergrenze hat den Startwert 150. Endgültig legt sie die Messung L8 fest, nach oben offen, solange 144 FPS gehalten werden. Gruppenstufe: 1 + Tag + Kills/40 + Aufträge/2, beim Beginn festgelegt. Im Koop gewichtet nach Rang (1 / 0,5 / 0,25 …) und mit der Spielerzahl gespeichert. Alle Werte stehen in data/blutmond.json.
+
+**10g „Zusammensetzung“ (ergänzt):** Neue Gegner der Nacht stammen nur aus eigenen Hordengruppen (Startgruppen: Schlurfer, Läufer, Wilde, Verseuchte, jeweils mit eigenem Tempo, eigener Zähigkeit und eigenem Sprinteranteil). Sobald es Modelle gibt, bekommt jede Gruppe eigene Hordenmodelle. Sondergegner, Hunde und Geier kommen als weitere Gruppen hinzu (BOARD BM-03).
+
+**10g neuer Unterabschnitt „Ruhemodus“ (Abweichung vom Vorbild auf Lords Wunsch):** Mit Nachtbeginn ruhen alle regulären Zombies: Ortszombies, Schläfer, Mitglieder von Wanderhorden und Bunkerbewohner, auch solche, die in der Nacht entstehen. Ruhende werden nicht berechnet und bewegen sich nicht. Wer zu Beginn schon jagt und näher als 25 m ist, bleibt wach. Ein Treffer oder ein Spieler näher als 3 m weckt einen Ruhenden. In der Nacht entsteht nichts Reguläres: keine neue Ortsbevölkerung, keine Wiederbesiedlung, keine neue Wanderhorde. Eine fällige Wanderhorde kommt frühestens nach 4 Uhr. Um 4 Uhr übernehmen die Ruhenden wieder ihren alten Zustand, und die übrigen Hordenzombies werden zu normalen Zombies.
+
+**10g „Spawnregeln“ (Zahl ersetzt):** Die Obergrenze ist nicht mehr „64, einstellbar bis mindestens 128“, sondern der Startwert 150, festgelegt durch L8. Natürliche Zombies zählen nicht mit, weil sie ruhen.
+
+**10g „Leistungsziel“ (ergänzt):** L8 misst zusätzlich mit N = 120, 250, 400 und 600 Hordenzombies. Die Leiter wird bis zur höchsten gemessenen Zahl angehoben, die 144 FPS hält. Die KI allein trägt mit Ruhemodus etwa 400 (Cloud-Messung PR #31), die Grenze setzt die GPU.
+
+**Probe (ergänzt):** In einer Stadt mit vielen Ortszombies: Mit Nachtbeginn steht die Ortsbevölkerung still, und es entstehen keine neuen regulären Gegner. Ein Treffer oder Nähe unter 3 m weckt. Um 4 Uhr laufen alle weiter, ohne Sprung und ohne doppelte Figuren. Laden während der Nacht erhält ruhende und wache Zustände.
+
+## Änderung 3 (Lord 8.12., Ober-QS 08:30): vereinfachte Horden-KI
+Hordenzombies kennen die Position des Spielers ohne Wahrnehmung (Geräusch, Sicht entfallen). Ab 12 m Abstand planen sie nur jeden zweiten Takt neu und laufen dazwischen zum gemerkten Ziel. Nah am Spieler, in Häusern und auf Treppen gilt immer die volle KI. Pflicht: Das Verhalten bleibt sichtbar gleich (Ankunft, Angriffe, kein Eindringen in Hindernisse > 15 cm, Test BloodSimpleBehaviour), und der Leistungsgewinn wird belegt (PR #34: −27 % KI-Zeit, 0 B je Takt).
+
+
+# Master v18 – Nachtrag 8.12. (Lord-Wünsche, Ober-QS)
+
+Stand 8.12. 09:40 Berlin. Der Spiel-Thread trägt diese Punkte in docs/LordSurvival_Master_v18.txt/.docx ein (Änderungsliste + Kapitel). Bis dahin gilt dieser Nachtrag als Teil des Masters.
+
+## A. Regel zur Master-Treue (Lord 8.12. 09:33)
+Alle Rollen halten sich an das Masterdokument. Abweichungen gibt es nur auf ausdrücklichen Wunsch von Lord. Ein solcher Wunsch wird am selben Tag als Nachtrag festgehalten und in v18 eingetragen. Jede Abgabe nennt im QS_CHECK den Abschnitt „Master-Abgleich“ mit Kapitel je Änderung. Ohne diesen Abschnitt ist eine Abgabe UNGEPRÜFT. Die Ober-QS gibt nur frei, was einer Master-Stelle oder einem Nachtrag entspricht.
+
+## B. Öffnungen aus ganzen Blöcken (Lord 8.12. 07:05; Kapitel 04d, 04f)
+Blöcke und Öffnungen richten sich nach 7 Days: Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Pkw-Garagentor 3 × 3, Werkstatt/Lkw 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halbe Öffnung als Durchgang. Maße: docs/MASSSTAB.md 3.2. Umgesetzt: PR #33 (Tür, Doppeltür, Luke, Glasblock, Garagentor 3 × 3); übrige Größen M-40.
+
+Ergänzung Lord 8.12. 15:09 (Karte Block-Designer, „Tore jetzt, Bruchstein später“): ländliche Öffnungsblöcke Scheunentor 4×3/5×3 (Flügel nach außen), Schiebetor 4×3 (außen vor der Wand), Hoftor 3×1/4×1 (Lattentor im 1-m-Zaun), Stalltür 1×2 (Ober-/Unterteil getrennt). Aufschlagbereich vor der Wand bleibt frei. Baustoff Bruchstein nach dem Grundgerüst.
+
+## C. Haltbarkeit und Schaden nach 7 Days (Lord 8.12. 08:06; Kapitel 04d, 08, 10g)
+Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte aus materials.xml/blocks.xml des Vorbilds; Werkzeug-, Waffen-, Zombie- und Sprengstoff-Blockschaden aus items.xml/entityclasses.xml. Beide Seiten immer zusammen. Abbau- und Durchbruchzeiten ±20 % am Vorbild (Test). Balance-Abnahme Game Designer (R-Z1 bis R-Z3). PR #37; Sprengstoff/Waffen: BOARD M2-27j.
+
+## D. Horde: übrige Zombies ruhen, vereinfachte KI (Lord 7.12./8.12.; Kapitel 10g)
+In der Blutmondnacht sind nur Hordenzombies aktiv, reguläre ruhen (Ruhemodus im Spielstand). Obergrenze aktive Horde AliveMax 150, mehr erst nach Leistungsnachweis L8 mit Endgrafik (LP-9). Hordenzombies kennen die Position des Spielers ohne Wahrnehmung; ab 12 m planen sie jeden zweiten Takt neu, nah, im Haus und auf Treppen volle KI. Verhalten sichtbar gleich (Test). Siehe auch NACHTRAG_BLUTMOND_2_7-12.md (Stufenleiter, Ruhemodus, Änderung 3).
+
+## E. Rezepte nach Undead Legacy (siehe auch K) (Lord 8.12. 09:00: „Rezepte etc sollten sich an undead legacy orientieren....ausser es ist anders gewünscht“; Kapitel 08, 12a)
+Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy (Vorbild: Lords Mods/UndeadLegacy/Config, ul.subquake.com), mit eigenen Namen und Texten. Abweichung nur auf Lords Wunsch. Abgabe: Rezeptliste mit Vorbild-Zuordnung je Rezept, Abnahme Game Designer.
+
+## F. Schusswaffen aus Einzelteilen (Lord 8.12. 08:55: „Waffenteilen......bolzen und Feder, Pistolen Gehäuse und Magazin und Schlitten als Rezept zb.....so in der Art bei allen Schusswaffen“; Kapitel 07, 08)
+Jede Schusswaffe wird aus Waffenteilen hergestellt (Beispiel Pistole: Gehäuse/Rahmen, Schlitten, Lauf, Magazin, Bolzen und Feder). Teile sind Beute, Händlerware und herstellbar nach E. Gilt für alle Schusswaffen. Teilemodelle passen maßlich zur Waffe (Liste M).
+
+## G. Wetter nach Lords Atmo-Mod (Lord 8.12. 09:06: „sehr stark an dem System aus dem Atmo Mod aus meinem 7 days to die orientiern“; Kapitel 03, 04b, 12)
+Wetterzustände, Übergänge, Häufigkeiten je Biom, Wind, Niederschlag, Nebel, Gewitter, Licht- und Klangwirkung folgen sehr stark dem System aus Lords 7DtD-Atmo-Mod (nur lesen, eigene Umsetzung). Abgabe mit Gegenüberstellung Mod ↔ Spiel je Zustand.
+
+## H. Gebäude ohne Grundplatte, nach den Referenzbildern (Lord 8.12. 09:23–09:28: „Die Gebäude stehen jetzt auf so komischen Grundplatten!? … so sein wie im Vorbild 7 days“, „Muss alles nicht exakt so aussehen, aber nach diesen Vorbildern, das gilt für alle Gebäude“; Kapitel 01d, 04d, 04a Referenz)
+Gebäude sitzen wie im Vorbild direkt im Gelände: Fundament/Sockel folgt dem Gelände bzw. das Gelände wird an das Gebäude angeglichen; keine sichtbare Grundplatte oder Betonplatte unter Häusern. Gilt für alle Gebäudearten. Prüfung gegen referenz/optik_7days (intern, nichts kopieren).
+
+## I. Hordennacht: alle anderen Zombies abgeschaltet (Lord 8.12. 09:31; Kapitel 10g)
+„In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind vollständig abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, kein Wecken, keine Ausnahme); die Weckregel aus NACHTRAG_BLUTMOND_2 (Treffer/Nähe < 3 m) entfällt für die Nacht. Um 4 Uhr alle wieder an ihrem Platz.
+
+## J. Keine Nachladeruckler und Freezes, Vorladen beim Weltstart (Lord 8.12. 09:40/09:41; Kapitel 10d, 10e)
+Keine Nachladeruckler oder Freezes, vor allem in der Hordennacht. Prüfregel R in jedem Messlauf L1–L10: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms (Ruckler, P1), keins über 33,3 ms (Freeze, P1). Neue Läufe L9 Durchquerung (3,6 km mit Sicherung) und L10 Hordenstart. Beim Weltstart wird vorgeladen (Shader/Pipelines, Zombie-Pool, Texturen, Abschnitte); kalt/warm wird gemessen. L8 (längstes Bild ≤ 6,94 ms) bleibt strenger. Umsetzung PR #39.
+
+## K. Undead Legacy als allgemeines Vorbild der Spielmechanik (Lord 8.12. 09:00, 09:44, 09:45; Kapitel 05–09, 11, 12a)
+„Rezepte etc sollten sich an undead legacy orientieren“, „Das selbe gilt für loot, exp etc, skills und alles … wie es undead legacy vorgibt ähnlich verhält“, „Sonstiges was undead legacy vorgibt sollte so ähnlich umgesetzt werden, außer ich möchte etwas anders.“
+Rezepte, Beute, Erfahrung, Stufen, Skills/Perks, Bücher/Freischaltung, Händler, Stationen und sonstige Mechanik orientieren sich ähnlich an Undead Legacy (Quelle nur lesen: Lords Mods/UndeadLegacy/Config, ul.subquake.com; eigene Namen, Texte, Grafiken). Vorrang: 1. ausdrücklicher Wunsch von Lord, 2. Undead Legacy, 3. 7 Days (Grundspiel), 4. übrige Master-Festlegungen. Steht eine Master-Stelle, die nicht auf Lords ausdrücklichem Wunsch beruht, gegen UL, gilt UL; der Lieferant meldet den Fall im Master-Abgleich, die Ober-QS trägt die Änderung als Nachtrag ein. Jede Mechanik-Abgabe nennt die UL-Entsprechung (Datei/Eintrag) oder „kein UL-Vorbild“.
+
+## L. Alles einstellbar, Hordenzombies je Spieler als Option (Lord 8.12. 09:43; Kapitel 10g, 12, 13)
+„Horden Zombies sollten wie beim Original eine Einstellung in den Optionen bekommen, wie viele pro Spieler erscheinen.“ „Generell sollte alles erdenklich mögliche einstellbar sein.“
+Spielregeln werden als Einstellungen angeboten (Welt-/Spieloptionen wie im Vorbild, z. B. Blutmond-Häufigkeit und -Gegner je Spieler, Beutemenge, Erfahrung, Schwierigkeit, Tageslänge, Zombie-Tempo, Gegnerzahl). Hordenzombies je Spieler: Option wie im Vorbild; die Leistungsgrenze (AliveMax, 10g) bleibt als Deckel und wird in der Option angezeigt. Neue Werte kommen als Daten mit Standard aus dem Vorbild, nie fest im Code.
+Lord 8.12. 10:09/10:09 („Ja lass 64 als Standart …“, korrigiert „150 natürlich“): „Hordenzombies je Spieler“ Standard 64, Höchstwert 150 (Stufen 4/6/8/12/16/24/32/48/64/96/128/150). Gleichzeitig gilt das Kleinste aus Wellenwert × Spieler, Einstellung × Spieler und AliveMax (150). Ausnahme von Prüfliste L (Standard nach Vorbild) auf Lords Wunsch.
+
+## M. Verbindliches Optik-Zielbild (Lord 8.12. 09:51 laut TA: „Das kommt dem sehr nahe, wie ich mir das vorstelle“; Kapitel 04a, 04b)
+referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern) mit Zielen Z1–Z8 (Abendlicht warm/kühle Schatten, Wolkenhimmel, gedeckte Palette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt, Ortsbild mit Zäunen/Masten/Autos). Ergänzt die 7-Days-Referenz R1–R8. Gibt Stimmung und Richtung vor, keine Maße oder Formen; Häuser bleiben aus Blöcken, Maßstab nach MASSSTAB. Umsetzung nach dem Grundgerüst.
+
+## N. Herstellen im Grundgerüst vereinfacht nach UL, volle Kette später (Lord 8.12. 15:01 auf Entscheidungskarte des Game Designers, Option „Vereinfacht jetzt, voll danach“; Kapitel 08, 12a, 13d)
+Im Grundgerüst bleiben die vorhandenen Stationen und wenige Grundstoffe; Werte und Rezepte nach Undead Legacy, wo sie passen (R-C1, SPIELREGELN Abschnitt 7). Die volle UL-Herstellkette (Äste, Seil, Steinwerkzeuge, Zimmerei, Brennofen, Ausbau per Hammer, Recycler; BOARD M4-13 bis M4-16) folgt nach dem Grundgerüst. Bis dahin gilt die Vereinfachung als gewollte Abweichung auf Lords Wunsch, nicht als Verstoß gegen K/E.
+
+## O. Waffenklänge aus Lords eigenen Mods (Lord 8.12. 16:11 auf Entscheidungskarte des Sound-Designers „Aus deinem 7 Days / Undead Legacy“, 16:11 „Alle Waffen Sounds aus meinen Mods nehmen für die Waffen“, 16:12 „Geräusche fürs feiern [feuern], nachladen, laufen, bewegen der Waffe wen der Spieler sich bewegt“; Kapitel 03 Lizenzen, Klang, KLANGREGELN)
+Alle Waffenklänge (Schuss nah/fern/Dämpfer, Leerklick, Nachladen in Teilen, Verschluss, Feuerwahl, Zielen, Ziehen/Wegstecken, Waffenbewegung beim Laufen) kommen aus Lords 7DtD-/Undead-Legacy-Mods (nur lesend geholt, Katalog I:\LordSurvival\_quellen\sounds\waffen_mods\katalog.csv). Rote Lizenz, privat zulässig (Privatprojekt), in docs/LIZENZEN.md und waffen/LIZENZ_ROT.txt markiert. Anzahl der Varianten je Ereignis wie im Mod (Handhabung 1–4 Clips) – gewollte Abweichung von der Variantenregel der KLANGREGELN auf Lords Wunsch; Pegel/True Peak/Stimmenbegrenzung nach KLANGREGELN gelten weiter. Spieler-Schritte bleiben für ganz zum Schluss. Einbau je Waffe mit ihrer Umwandlung.
+
+## P. Häuser und POIs nicht steril, näher an 7 Days (Lord 8.12. 19:27 Berlin: „da müsste ich jemand nochmal genauer die Referenz Bilder ansehen bzw sich mehr an 7 Days orientieren, die sind immer noch sehr steril und nicht sonderlich ansprechend“; Kapitel 04a, 04b, 04d, 01e)
+Jedes Gebäude steht in einem belebten, verwahrlosten Umfeld (Zaun, Zuweg, Streugut, Nebenteile, Bewuchs), mischt Baustoffe, hat gebrochene Fassaden, Fenster-/Dachzustand je Zustandsstufe und Unordnung innen. Verbindlich ist Prüfliste S (S1–S12) in docs/GEGEN_STERIL.md (POI-Designer, 8.12.). Gilt für POI-Designer und alle POI-Bauer ab der nächsten Runde, nur in ls-gen-3.1 (3.0 bleibt eingefroren). Jede POI-Abgabe hakt Liste S im QS_CHECK ab und zeigt je Art ein Bild neben passender 7-Days-Referenz und Zielbild (nur Richtung, nichts nachbauen; Referenzbilder bleiben intern). Streugut/Bewuchs als Instanzen ohne Schatten unter 0,5 m, aus ab 40 m; Liste P und C-Deko gelten weiter. Fehlt ein S-Punkt ohne Begründung = P1 (Ober-QS).
+Ergänzung Lord 8.12. 19:31 Berlin: „das ganze soll möglichst authentisch und stimmig wirken, wie es die Vorlage hergibt … es muss sich mehr an die Vorgaben gehalten werden“. Folge: POI-Endfreigabe nur, wenn das Spielbild neben der 7-Days-Referenz in Aufbau, Umfeld, Baustoff und Verfall stimmig wirkt; Abweichung von der Vorlage ohne Lord-Wunsch = P1. Gilt auch für Stadt- und Ortsbild.
+Präzisierung Lord 8.12. 19:36 Berlin: „Ohne sie komplett zu kopieren“. Sehr stark an 7 Days orientieren (Aufbau, Umfeld, Baustoff, Verfall, Stimmung), aber keine 1:1-Kopie: keine nachgebauten Grundrisse, Fassaden oder Vorbild-POIs, keine übernommenen Texturen, Modelle oder Namen. Eine erkennbare Kopie eines bestimmten Vorbild-POIs = P1, genauso wie eine sterile Abweichung.
+Ergänzung Lord 8.12. 19:46 Berlin („Nochmals Referenzen, auch zur Inneneinrichtung“, 16 weitere 7-Days-Bilder, nur intern unter referenz/optik_7days/lord_8-12/, nie Discord): Liste S um Innenräume S13–S18 erweitert (Raumart je Raum, Möblierung je Raumart, ≥ 2 Wandbeläge, Dielen/Fliesen + großer Teppich, Lampe je Raum, Verfall innen). Lampenlicht nur nah und ohne Schatten, mit Abschaltung nach Entfernung (Liste P). Tapete und Holzvertäfelung als Blockmaterial: Block-Designer + TA.
+
+## Q. Nahkampf-Griffe nur vorläufig (Lord 8.12. 19:52 Berlin zu Griffe R5 Rohr/Machete/Axt: „Da ist erstmal ok, aber für später absolut inakzeptabel“; ergänzt Lord 10:38 „Griffe/Animationen viel genauer“; Kapitel 05, Liste D)
+Die Griffe aus #58 (9b2007f3) gelten nur als Stand fürs Grundgerüst. Für die finale Fassung sind sie nicht abnahmefähig. Gefordert sind Griffe und Schwünge auf Referenzniveau: Faust geschlossen um den Stiel, kein Hautdreieck, Finger einzeln aufliegend, natürliche Schwungbahn mit Körpereinsatz. Abgleich mit Foto- oder Videobelegen echter Haltung und mit dem Vorbild (UL/7 Days), jede Phase einzeln. Endfreigabe fürs Finale nur, wenn Lord die Griffe ausdrücklich abnimmt. Zuständig sind die Animations-Regie und der Waffen-Designer, nach dem Grundgerüst.
+
+## R. Treppen bis auf den Boden (Lord 8.12. 20:26 Berlin: „Nur wichtig das die Treppe auch wirklich bis auf den Boden geht und nicht vorher aufhört“; Kapitel 04d, MASSSTAB)
+Jede Treppe, Stufe und Außentreppe (Eingang, Veranda, Keller, Geschoss, Feuertreppe) endet unten auf begehbarem Boden: unterste Stufe aufliegend, Spalt zum Gelände/Boden ≤ 2 cm, letzte Steigung ≤ Stufenhöhe nach MASSSTAB, kein schwebendes Treppenende, kein Absatz ins Leere – auch am Hang, auf Fundament/Sockel und in jedem Zustand (intakt/zerstört/Ruine; zerstörte Treppe nur mit sichtbarem Bruch und Schutt, nicht schwebend). Ausgleich nur mit gemauerten Stufen/Sockel (FreeSlabEdges), nie mit Luft. Prüfung: Code-Test je POI-Art (unterste Stufe ↔ Gelände-/Bodenhöhe) + Bild seitlich auf Bodenhöhe. Verstoß = P1.
+Ergänzung Lord 8.12. 20:27 Berlin: „Sie sollte auch nicht total abstehen und unnatürlich aussehen“. Treppen fügen sich ins Gebäude ein: angelehnt an Wand, Veranda oder Sockel, mit Wange, Unterbau oder Pfosten bis zum Boden (keine offene, schwebende Unterseite); natürliches Stufenmaß nach dem Blockraster des Vorbilds (Stufenzahl/-höhe wie 7-Days-Blocktreppen, Steigung ≤ MASSSTAB; Schrittmaß 59–65 cm nur Richtwert P2, kein Umbau bestehender Treppenformen – Korrektur Ober-QS 20:30, das Schrittmaß war Ober-QS-Zusatz, nicht Lords Vorgabe); keine lange freistehende Treppe, die weit vor die Fassade ragt – größere Höhen am Hang über Podest, Sockel oder gemauerte Stufen ausgleichen. Bild-QS beurteilt zusätzlich „wirkt natürlich, wie im Vorbild?“; unnatürlich abstehend = P1.
+
+## S. Zäune und Geländer an allen Ecken verbunden (Lord 9.12. 05:50 Berlin: „der Zaun braucht noch Ecke Stücke, so daß er an allen Ecken verbunden ist.....sowas sollte auch die QS sehen“)
+Zäune, Geländer, Brüstungen, Mauern und Leisten schließen an jeder Ecke, jedem Richtungswechsel, an Toren/Pforten und an Wänden geschlossen an: Eckpfosten oder Eckstück, Spalt ≤ 2 cm, keine offenen oder überstehenden Enden. Jede Abgabe zeigt alle Ecken (Draufsicht/Rundumbild) und ein Nahbild je Eckart. Verstoß = P1 (Prüfliste S-Anschluss).
+Ergänzung Lord 9.12. 05:50 Berlin: „Und schweben sollte der Zaun auch nicht, sondern auf dem Boden stehen“. Zäune und alle Außenobjekte stehen auf dem Boden, Spalt ≤ 2 cm, auch am Hang (Pfosten/Felder folgen dem Gelände). Seitenbild Zaunfuß auf Bodenhöhe Pflicht. Verstoß = P1.
+
+## S2. Wandmöbel an die Wand (Lord 9.12. 05:54 Berlin: „Möbel wie Schränke und Kamine sollten nicht mitten im Raum stehen, das macht absolut keinen Sinn, außer die Schränke sind als Raumtrenner gedacht“)
+Schränke, Regale, Kommoden, Kamine, Öfen und andere Wandmöbel stehen an einer Wand (Rückseite ≤ 5 cm, Kamin bündig an Wand/Schornstein). Frei stehende Schränke nur als erkennbarer Raumteiler. Gilt auch für Asset-Vorschaubilder. Verstoß = P1 (Prüfliste S-Stellung).
+Ergänzung Lord 9.12. 05:55 Berlin: „Auch sonst, Möbel nur sinnvoll verteilen, wie es realistisch ist“. Möbel passen zur Raumfunktion, Laufwege ≥ 0,8 m frei, Türen/Fenster nicht verstellt, sinnvolle Gruppen; Grundriss-Draufsicht je Geschoss im QS_CHECK. Verstoß = P1.
+
+## S3. Abwechslung statt gleicher Ausstattung (Lord 9.12. 06:00 Berlin: „Einige Dubletten waren ok, es sollten nicht in jedem Haus die selben Bilder, Bücher pflanzen oder Deko stehen, das darf sich alles gerne hier und da wieder holen, aber mehr Abwechslung ist schöner, das gilt auch für Möbel und sonstiges“)
+Varianten derselben Art sind erwünscht (kein Dubletten-Sperrgrund). Häuser gleicher Art bekommen unterschiedliche Auswahl aus Varianten-Pools; Wiederholung vereinzelt ok, überall dasselbe Teil/dieselbe Anordnung = P1 (Prüfliste S-Vielfalt).
+Ergänzung Lord 9.12. 06:01 Berlin: „Das gilt auch für Lampen, Teppiche Tapeten etc.......“ – S3 gilt für alle Ausstattung einschließlich Lampen, Teppiche, Tapeten und Beläge.
+
+
+## S4. Ausrichtung zur Straße (Lord 9.12. 06:03 Berlin: „Gebäude sollten so ausgerichtet sein, das Haustüren, Einfahrten, Parkplätze an der Straßen Seite anliegen“)
+Haustür/Haupteingang, Einfahrt, Garage/Tor und Parkplätze liegen an der Straßenseite und sind mit der Straße verbunden. Test je Art über mehrere Seeds + Lageplan im QS_CHECK. Verstoß = P1 (Prüfliste S-Straße).
+
+## S5. Feuer im Kamin muss möglich sein (Lord 9.12. 06:06 Berlin: „Solche Muster Kamine, sollten die Ausmaße und colliosion besitzen das man in der Öffnung später wirklich ein Feuer platzieren kann“)
+Brennraum hohl in Geometrie und Kollision, Präzisierung Lord 06:06 „Feuer 1x1 Block, wie in der Vorlage“: der Brennraum ist eine ganze freie Blockzelle (1 × 1 × 1 m, im Raster), ebener Zellenboden, keine Kollision darin; ein Feuer-Block muss sich dort setzen lassen. Verstoß = P1 (Prüfliste S-Feuerstelle).
+
+## S6 Griff-Zielbild Nahkampf (9.12. 08:55 Berlin, Ober-QS nach Lord)
+Lord 9.12.: „vor allem die Griff/Handposition geht gar nicht“. Für Nahkampf in Ruhe/Halten gilt Lords Zielbild (referenz/griffe_ziel_lord_8-12/, nahkampf_griff_lord_8-12/): Hand voll im Bild, Fingerkuppen sichtbar am Stiel, Handfläche zur Kamera bis +0,7 bei geschlossener Faust, Handgelenk ≤25°. Ersetzt für Nahkampf-Ruhe die Prüfregel „Handfläche < 0“ (Liste D, D-Zielbild).
+
+## S7 Bauweise wie Vorbild (9.12. 09:18/09:19 Berlin, Lord)
+Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen 3D-Modelle. Allgemein: Der technische Aufbau jeder Sache folgt dem 7-Days-Vorbild und dem Master (Gelände/Splat, Blöcke, Prefabs aus Blöcken). Die QS prüft das selbst bei jeder Abgabe (Prüfliste V) und lässt Abweichungen anpassen.
+- S6 Ergänzung (Lord 9.12. 08:53Z zur Probe „Arme 1:1“, über Regie): „sieht gut aus“, aber mehr Hände/Arme im Bild als in 7 Days, wie bei der Pistole auf den KI-Zielbildern. Daraus: 7DtD-Griffe und Bahnen 1:1 als Basis; Hände in Ruhe und beim Ausholen weiter im Bild (D-Zielbild 35–45 % über Unterkante); Axt und Vorschlaghammer beidhändig; Maßstab-Auflagen (Auge 1,66, Waffen 1:1, FOV 55°, Hand 0,18–0,20 m, Blick nach unten ohne Bruch).
+
+## S8 Merge nach Ober-QS-Endfreigabe ohne Push-Ja (Lord 9.12. 11:22 Berlin: „2 und 3 bitte“ auf den Vorschlag des Koordinators)
+- Stände mit ENDFREIGABE Ober-QS gehen ohne Lords Push-Ja auf main; der Spiel-Thread mergt direkt, Lord wird nur informiert. Die Endfreigabe der Ober-QS ist damit das letzte Tor.
+- Endfreigabe gilt nur für den genannten Commit. Merge-Prüfung bleibt Pflicht: merge-tree (first-parent) gegen den freigegebenen Commit, kein Beifang; Abweichung = Revert.
+- Ausdrückliche Abnahmen durch Lord selbst bleiben bestehen (z. B. Musterhaus: Merge erst nach Lords Abnahme). Löschen von Discord-Nachrichten und andere nicht rückholbare Schritte außerhalb des Repos brauchen weiter Lords eigenes Ja.
+- Punkt 3: dauerhafte PC-Erlaubnis für Epic Launcher und Blender in der Claude-App (Lord), ändert keine QS-Regel.
+
+## S9 Weltrand wie 7 Days (Lord 9.12. 10:15 UTC „Klingt gut“ auf Welt-Plan plan_weltrand/PLAN.md)
+- Keine Randwand: Gelände läuft in den letzten 256 m flach aus (Böschung ≤1:1, Täler offen nach außen), dahinter Fernkulisse bis zum Horizont, Sichtgrenze über Dunst (ls-gen-3.2; 2.5–3.1 bleiben bit-gleich).
+- Strahlungszone 128 m vor dem Rand (gilt in allen Weltversionen, auch alten Ständen mit Randwall): Schaden steigt quadratisch bis 20/s an der harten Grenze, Schub zur Mitte bis 3 m/s (unter Gehgeschwindigkeit), Meldung alle 6 s; harte Grenze (KeepInWorld) 40 m vor dem Rand bleibt.
+- Später nach Grundgerüst: Strahlungsanzeige im HUD (UI), Geigerzähler-Klang (Sound), Dunst/Farbstich der Zone (TA).
+- S6-Ergänzung (Ober-QS 9.12. 12:00, Folge aus Lord 09:53 „Griffe/Bahnen 7DtD 1:1“): Im Ausholen über Schulter/Kopf darf die geschlossene Faust ihre Innenseite zur Kamera zeigen, wie im 7DtD-Original (Regie misst HK 0,6–0,98 im Clip pur). Bedingung: Faust geschlossen, keine gespreizten Finger, keine Risse/Durchdringung, Waffe bleibt in der Hand (Liste D „D-Ausholen 7DtD“).
+
+## S10 Weltboden ohne sichtbare Wiederholung (Lord 9.12. 13:42/13:44 Berlin, über Asset-Thread)
+- Bodentexturen dürfen sich nicht sichtbar wiederholen (kein Kachelmuster, auch nicht aus der Höhe/Ferne).
+- Viele verschiedene Bodentexturen sind erwünscht; Übergänge sehr sauber und gründlich über Höhen-/Mischmasken, keine harten Linien.
+- Quelle Scans: lordsurvival/assets/texturen/materialien/boden_cc0/ (15 CC0-Böden, Asset-Thread); Shader: TA. Prüfung: Liste E/A – Fernbild und Schrägbild aus Höhe Pflicht, sichtbare Wiederholung oder harte Übergangslinie = P1.
+
+## S11 Möbel im Blockraster des Vorbilds (Lord 9.12. 14:30 Berlin, FESTE REGEL)
+- Jedes Möbel und jede Station belegt eine Stellfläche in ganzen Blöcken wie das 7-Days-Vorbild: Doppelbett 2×2 (Lord 14:35 bestätigt Vorbild bed02 statt Beispiel 2×3), Stuhl 1×1, Tisch 1×1 oder 1×3 je nach Tisch; ebenso Badewanne, Schränke, Sessel, Theken usw. Maßgeblich ist die Blockbelegung des Vorbilds (Lords 7DtD-Config, blocks.xml multiBlockDim; Maßstab-Wächter liest nur).
+- Das Modell füllt seine Blockfläche stimmig aus (nicht winzig in großer Zelle, nicht über die Zelle hinaus); Lage, Drehen und Kollision rasten auf das Blockraster.
+- Asset-Verteiler führt im Katalog je Möbel die Stellfläche B×T(×H) in Blöcken + Vorbildbeleg. Inneneinrichter und POI-Bauer setzen Möbel nur auf ganze Blockzellen.
+- Prüfung: Liste M – Stellfläche in Blöcken ≠ Vorbild oder Modell passt nicht in seine Zellen = P1. Gilt auch für schon freigegebene Möbel (Neuprüfung vor Einbau).
+
+## S12 Räume passen zum Haus (Lord 9.12. 14:28 Berlin, über Koordinator/POI-Designer, FESTE REGEL)
+- „Die Räume sollten sich ans Haus anpassen oder anders herum, so dass es immer Sinn ergibt.“ Ausformulierung BAUANLEITUNG §8: Wohnhaus ab ~8×10 m mit OG → oben ≥2 Schlafzimmer + Bad + Flur (OG als Einraum = P1); Schlafzimmer/Bad nie Durchgangszimmer (P1); jedes Wohn-/Schlafzimmer mit Fenster (P1); Mindestgrößen Schlaf 3×3, Kind 2,5×3, Bad 2×2,5, Flur 1 m (P2). Grundrissbild je Geschoss Pflicht (sonst UNGEPRÜFT).
+
+## S13 Geschosshöhe 4 Blöcke (Lord 9.12. 16:15 Berlin, Karte Option B)
+- Wohn-/Kleingebäude: Geschoss zu Geschoss 4 Blöcke = 3 Blöcke lichte Raumhöhe + 1 Block Decke (Platz für Balkenlage, Lampen, Leitungen). Ersetzt EG+3,25 aus MASSSTAB 3.2. Treppen über 4 Blöcke Steigung; Musterhaus, Treppen, Fassaden anpassen. Lord 16:17: gilt ebenso für alle Gebäudearten (Läden, Höfe, Großbauten): Geschosshöhe nach Art und Stil, angelehnt ans Vorbild, mit Decke im Blockraster.
+- Lord 16:16 Ergänzung: Geschosshöhe darf je Haus variieren (4 Blöcke = Regelfall, keine starre Pflicht; z.B. 4–5 wie im Vorbild). Innerhalb eines Hauses stimmig (Treppe passt, Fassade/Fenster sauber). Lord 16:16: Geschosshöhe passt zum Stil des Hauses (z.B. Altbau/Villa höher, schlichtes Siedlungshaus niedriger); unpassend zum Stil = P1 (Bildvergleich mit Vorbild).
+- Prüfung Liste M: Raum unter 3 Blöcken lichte Höhe in Wohnräumen, Treppe passt nicht zur Geschosshöhe oder unstimmige Geschosse = P1; Variation zwischen Häusern ist erwünscht (S-Vielfalt).
+
+## S14 Kamine und Anbauten verdecken keine Öffnungen (Lord 10.12., FESTE REGEL, BAUANLEITUNG §12)
+- Kamine, Schornsteine, Anbauten, Vordächer usw. dürfen keine Fenster, Türen oder Läden verdecken oder anschneiden. Verstoß = P1 (Bau/Welt + Bild-QS, Draufsicht und Fassadenbild). Offen: Musterhaus-Rückgiebel (zurückgestellt, Gameplay-Loop zuerst).
+
+## S15 Vielfalt der Zufallswelt (Lord 10.12., FESTE REGEL)
+- Zufallswelt, Landschaft und Gebäude unterscheiden sich sehr stark voneinander (je Seed und innerhalb einer Welt).
+- Gebäude dürfen sich wiederholen, gleiche Gebäude aber nicht nah beieinander (Mindestabstand im Generator, Test). Von möglichst vielen Gebäuden möglichst viele Varianten (Fassade, Grundriss, Einrichtung, Zustand).
+- Prüfung: 2 Seeds vergleichen (S-Vielfalt); gleiches Gebäude im Sichtbereich/Nachbargrundstück = P1.
+
+## S16 Vorgemerkt für später (Lord 10.12., Roadmap)
+- Weltgrößen 6K, 8K, 10K, 12K, 16K wählbar, ohne FPS-Verlust (Liste P gilt je Größe).
+- Obstbäume mit Früchten, mit E durchsuchbar; Bäume bleiben fällbar.
+- Wasser-Meilenstein Januar: Regen läuft sichtbar von Dächern und Dachrinnen ab; Regentonne unter dem Fallrohr sammelt Wasser, abgekocht = Trinkwasser. Keine echte Fluidsimulation.
+
+## S17 Arbeitsregeln aus der Projekt-Memory (Stand 10.12., gesammelt)
+- Rangfolge: Lord > Undead Legacy (Rezepte, Beute, EXP, Skills, UI) > 7 Days > Rest. Master strikt, Abweichung nur auf Lords Wunsch (Ober-QS trägt am selben Tag nach). Optik „wie 7 Days, nur realistischer“, KI-Zielbilder lordsurvival/referenz/optik_ziel/.
+- Nur Gratis-Assets, keine Käufe; Lizenzen in docs/LIZENZEN*.md.
+- Gebäude nur aus Blöcken, stark ans Vorbild angelehnt, nicht kopiert; Zustände heil/zerstört/völlig zerstört; Grundriss passt zum Haus; Möbel im Blockraster (Doppelbett 2×2); Wandmöbel an Wänden; Zäune geschlossen, nichts schwebt; Tür/Einfahrt zur Straße; Kamine um 1×1-Feuerzelle; Geschoss Regelfall 4 Blöcke (3+1), je Stil variabel; 7-Days-POI-Auswertung = Richtwerte. Kollision nach Form. Straßen = Geländetextur. Welt stark überwuchert, viel Streugut.
+- Leistung: 144 echte FPS, Hordennacht ≥100 Zombies mit Zerstörung/Fallen (Standard 64 je Spieler, max 150), keine Ruckler, LOD/Culling für alles, Polygone nur ohne sichtbaren Verlust reduzieren; alles einstellbar (Effekte einzeln in Stufen). PC-Leistungsläufe 1× täglich gebündelt + 3-Uhr-Nachtlauf.
+- Ablauf: Endfreigabe nur Ober-QS, danach Merge auf main ohne Push-Ja (S8); Musterhaus/Lord-Abnahmen weiter mit Lords Ja. Vor jedem main-Merge volle Testsuite nach frischem Import (seit 10.12.).
+- Discord: jede ENDFREIGABE-Bildrunde sofort an Lords Kanal, Betatest-/Leistungstest-Bilder als „ungeprüft“ gekennzeichnet; nie Referenz-/Fremdspielbilder.
+- Token sparen: QS nur bei Abgabe, 2–3 Prüfbilder je Abgabe, Lord-Updates alle 2–3 h gesammelt (Dringendes sofort); Vollgas nur auf Lords Wort mit Endzeit. Lord 10.12. 07:55: vorerst nur Arbeit für den Gameplay-Loop.
+- Stand 10.12.: Musterhaus von Lord abgenommen und auf main (#88 + Deko #63); Grundgerüst-Abnahme am PC ab 10.12.
+
+## S18 Gebäude auf ebenem Grundstück mit weicher Böschung (Lord 10.12. 08:20, FESTE REGEL, ersetzt Nachtrag H)
+- Jedes Gebäude steht samt Grundstück auf einer ebenen, flachen Fläche; das Gelände passt sich mit einer weichen, natürlichen Böschung an (Höhenunterschied mit Rauschen, keine geraden Stufen, Stützmauer erst ab ca. 1,5 m). Ersetzt Nachtrag H „keine ganzen Lots einebnen“ und das Prüfbild FreeSlabEdges.
+- Prüfung (Bau/Welt + Bild-QS): Grundstück eben (≤2 cm), Böschung ohne Kante/Treppenstufen/Klippe, Seitenbild am Hang; harte Kante oder schief stehendes Grundstück = P1. Umsetzung Welt-Designer nach dem Grundgerüst (nächste Generatorversion).
+- Lord 10.12. 08:21: gilt für alle Gebäude, Straßen usw.: Fahrbahnen quer eben und sauber geglättet, Gelände daneben natürlich angeböscht, keine Felswände/Stufen an Einschnitten = P1.
