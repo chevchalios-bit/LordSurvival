@@ -423,7 +423,7 @@ public static class WaffenTest
             bool clip7d = d.SchwungClip?.StartsWith("ego_7d_") == true;
             ok = durchImBild && (clip7d || (ausholFrei && blattWinkel < 10f)) && alleOk;
             PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
-            return (ok, $"{(ausnahmen.Count > 0 ? "AUSNAHME 7DtD 1:1 (Faust am/unter dem Rand wie im Original, Lord 15:34): " + string.Join(", ", ausnahmen) + "; " : "")}{(ego7 ? "7DtD-Weg, Sichtfeld 65, alle 7DtD-Waffen Ruhe+Durchziehen " + (alleOk ? "im Bild" : alleText.ToString()) + "; " : "")}Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
+            return (ok, $"{(ausnahmen.Count > 0 ? "AUSNAHME 7DtD 1:1 (Faust am/unter dem Rand wie im Original, Lord 10.12. 15:34 (S19)): " + string.Join(", ", ausnahmen) + "; " : "")}{(ego7 ? "7DtD-Weg, Sichtfeld 65, alle 7DtD-Waffen Ruhe+Durchziehen " + (alleOk ? "im Bild" : alleText.ToString()) + "; " : "")}Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
         finally { cam.Free(); }
     }
