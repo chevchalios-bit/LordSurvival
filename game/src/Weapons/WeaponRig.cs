@@ -290,6 +290,13 @@ public partial class WeaponRig : Node3D
 
     private void SetWeapon(string id)
     {
+        var swSet = System.Diagnostics.Stopwatch.StartNew();
+        SetWeaponInnen(id);
+        if (swSet.Elapsed.TotalMilliseconds > 2.0) GD.Print($"WAFFEN SetWeapon {id}: {swSet.Elapsed.TotalMilliseconds:0.0} ms");
+    }
+
+    private void SetWeaponInnen(string id)
+    {
         _curId = id;
         Def = WeaponDefs.Get(id);
         // Alte Regie-Clips nur für Waffen ohne 7DtD-Weg vorladen (Leistungsprüfer 10.12.: 19–28 ms beim ersten Ausrüsten von
@@ -474,7 +481,7 @@ public partial class WeaponRig : Node3D
         if (_ego7Fehlt) return;
         var ps = ResourceLoader.Exists(Ego7Path) ? GD.Load<PackedScene>(Ego7Path) : null;
         if (ps == null) { _ego7Fehlt = true; GD.PushError($"FEHLER: 7DtD-Arme nicht geladen ({Ego7Path}), Assets importieren: godot --headless --import"); return; }
-        _arms7 = ps.Instantiate<Node3D>(); _arms7.Name = "Arme7Paket";
+        _arms7 = ps.Instantiate<Node3D>(); _arms7.Name = "Arme7Paket"; _arms7.Visible = false;   // sichtbar erst mit einer Ego7-Waffe
         AddChild(_arms7);
         _ap7 = FindChildOf<AnimationPlayer>(_arms7);
         _anker7 = FindNode(_arms7, "Waffe7R");
@@ -515,9 +522,9 @@ public partial class WeaponRig : Node3D
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
             warm.AddChild(m); Prepare(m); SetVmFov(m, Ego7Fov);
         }
-        // Arme7 hängt für die 3 Bilder ebenfalls am verkleinerten Knoten (vor der Kamera, sonst fiele es hinter die Nahebene)
-        RemoveChild(_arms7); warm.AddChild(_arms7);
-        _arms7.Visible = true; _warmFrames = 3;
+        // Arme7 nicht umhängen (Leistungsprüfer 10.12.: Umhängen ließ im 3. Bild das Rohr ohne Arme stehen); die Arme sind für alle
+        // Waffen dasselbe Netz und werden mit der ersten Waffe beim Start ohnehin gezeichnet
+        _warmFrames = 3;
     }
     private readonly List<Node3D> _warmNodes = new();
     private int _warmBild;
@@ -540,11 +547,8 @@ public partial class WeaponRig : Node3D
         // Leistungsprüfer 10.12.: im Messlauf (LS_MESS_WAFFEN) die Vorwärm-Bilder und das erste Bild danach als Beleg speichern
         if (_warmBild < 4 && (_warmFrames > 0 || _warmBild == 3) && WarmBelegAn) WarmBild(++_warmBild);
         if (_warmFrames <= 0 || --_warmFrames > 0) return;
-        if (_arms7 != null && _arms7.GetParent() != this) { _arms7.GetParent().RemoveChild(_arms7); AddChild(_arms7); _arms7.Transform = Transform3D.Identity; }
         foreach (var m in _warmNodes) m.QueueFree();
         _warmNodes.Clear();
-        if (_arms7 != null) _arms7.Visible = Ego7Aktiv;
-        if (_arms != null) _arms.Visible = !Ego7Aktiv;
     }
 
     private static T FindChildOf<T>(Node n) where T : Node

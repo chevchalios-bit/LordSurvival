@@ -185,6 +185,7 @@ public partial class Main
                     }
                     sw.Restart(); letzt = 0;   // vor Equip: Equip-Zeit liegt im ersten Bild
                     _player.Equip(id);
+                    GD.Print(System.FormattableString.Invariant($"WAFFEN Equip-Aufruf {id}: {sw.Elapsed.TotalMilliseconds:0.0} ms"));
                     await Messen(1.5, "wechsel");
                     // Swing ohne Neustart: die Uhr läuft seit dem letzten Bildsignal, Swing-Arbeit zählt ins erste Schlagbild
                     _player.Rig.Swing();
