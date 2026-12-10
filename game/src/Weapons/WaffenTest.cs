@@ -22,6 +22,7 @@ public static class WaffenTest
         }
         Try("Waffen: Werte aus waffen.json", DefsTest);
         Try("Assets: PNG nur mit Chunks, die Godots PNG-Leser verträgt (Release-Export)", PngChunkTest);
+        Try("Waffen: unbekannter Schwungclip gibt null ohne Ausnahme", () => { var c = WeaponRig.LoadSwingClip("gibt_es_nicht", null); return (c == null, c == null ? "null, keine Ausnahme" : "Clip geliefert"); });
         Try("Waffen: Modelle mit Griffmarkern", ModelTest);
         Try("Waffen: Hand-IK erreicht den Griff", IkTest);
         Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
@@ -661,10 +662,10 @@ public static class WaffenTest
     }
 
     /// <summary>Ober-QS 10.12. (P1 Release-Export): Zusatz-Chunks wie cICP/eXIf/oFFs lassen Godots PNG-Leser beim Export mit
-    /// „Not a PNG file“ abbrechen. Alle PNGs unter res://assets dürfen nur IHDR, PLTE, tRNS, sRGB, IDAT, IEND enthalten.</summary>
+    /// „Not a PNG file“ abbrechen. Erlaubt sind die PNG-Standardchunks (IHDR, PLTE, tRNS, sRGB, gAMA, cHRM, iCCP, pHYs, tEXt, zTXt, iTXt, tIME, bKGD, IDAT, IEND).</summary>
     private static (bool, string) PngChunkTest()
     {
-        var erlaubt = new HashSet<string> { "IHDR", "PLTE", "tRNS", "sRGB", "IDAT", "IEND" };
+        var erlaubt = new HashSet<string> { "IHDR", "PLTE", "tRNS", "sRGB", "IDAT", "IEND", "gAMA", "cHRM", "iCCP", "pHYs", "tEXt", "zTXt", "iTXt", "tIME", "bKGD" };   // Ober-QS P2: Standardchunks erlaubt, gesperrt bleibt z. B. cICP, eXIf, oFFs
         var root = ProjectSettings.GlobalizePath("res://assets");
         int n = 0; var schlecht = new List<string>();
         foreach (var f in System.IO.Directory.EnumerateFiles(root, "*.png", System.IO.SearchOption.AllDirectories))
