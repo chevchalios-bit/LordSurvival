@@ -174,9 +174,6 @@ public static class Art
 
     /// <summary>Erdfleck/ausgetretener Pfad als Decal (Projektion nach unten, nur flache Flächen). groesseM = (Länge x, Breite z).
     /// 4 Texturvarianten (256², einmal erzeugt), Saat wählt Variante und Drehung bleibt dem Aufrufer.</summary>
-    /// <summary>Renderebene für Bewuchs-Kreuzquads (Unkraut/Busch): Erd-Decals schließen sie aus.</summary>
-    public const uint BewuchsLayer = 1u << 1;
-
     public static Decal ErdFleck(Vector2 groesseM, int seed)
     {
         int v = ((seed % 4) + 4) % 4;
@@ -186,7 +183,6 @@ public static class Art
             Name = "ErdFleck", Size = new Vector3(groesseM.X, 0.8f, groesseM.Y), TextureAlbedo = _erdTex[v], AlbedoMix = 1f,
             UpperFade = 0.3f, LowerFade = 0.3f, NormalFade = 0.5f, Modulate = new Color(1, 1, 1, 0.92f),
             DistanceFadeEnabled = true, DistanceFadeBegin = 60f, DistanceFadeLength = 20f,
-            CullMask = 0xFFFFF & ~BewuchsLayer,   // nicht auf Halme/Büsche (deren Normalen zeigen nach oben: Erde lag sonst als Fläche auf den Quads)
         };
     }
 
@@ -215,7 +211,7 @@ public static class Art
         }
         st.GenerateTangents();
         var mesh = st.Commit();
-        var mi = new MeshInstance3D { Mesh = mesh, Name = name, MaterialOverride = mat, VisibilityRangeEnd = sicht, Layers = BewuchsLayer };   // eigene Ebene: Erd-Decals malen nicht auf die Quads
+        var mi = new MeshInstance3D { Mesh = mesh, Name = name, MaterialOverride = mat, VisibilityRangeEnd = sicht };
         mi.SetInstanceShaderParameter("groesse", g);
         mi.SetInstanceShaderParameter("saat", (float)(seed % 997) * 0.731f);
         return mi;
