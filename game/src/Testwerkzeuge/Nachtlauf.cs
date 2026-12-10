@@ -120,6 +120,7 @@ public partial class Main
         // Phasenwechsel: FinishMeasure schreibt die CSV (bis 40 MB) und räumt Listen ab → GC-Lauf im Folgebild; kein Fehlerbericht dafür
         _wacheRuheBis = _now + 2;
         StartMeasure(name, sek);
+        _nlKillsBild = _kills;   // Kills zwischen den Phasen nicht als zombie_tot im ersten Bild zählen (Code-QS P2)
         if (nacht) _nlEreignis |= NlNachtsprung;
         _nlRucksackZeiten.Clear(); _nlRucksackNaechster = 0; _nlPhaseSek = sek;
         if (nacht) _nlRucksackZeiten.Add(sek * 0.5); else { _nlRucksackZeiten.Add(sek * 0.3); _nlRucksackZeiten.Add(sek * 0.7); }
