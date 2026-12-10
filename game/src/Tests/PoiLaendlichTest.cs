@@ -183,7 +183,8 @@ public static class PoiLaendlichTest
     private static (bool, string) Farms(List<WorldGen> worlds)
     {
         var problems = new List<string>();
-        int farms = 0, fences = 0, layouts = 0;
+        int farms = 0, fences = 0, layouts = 0, zaunEnden = 0;
+        float zaunFuss = 0;
         var forms = new HashSet<string>();
         foreach (var w in worlds)
             foreach (var s in w.Settlements.Where(s => s.Type == SettlementType.Farm))
@@ -206,6 +207,15 @@ public static class PoiLaendlichTest
                 int fc = p.Cells.Count(kv => kv.Value.Part == PoiBlocks.Part.Gelaender && !(kv.Key.x >= p.X0 - 3 && kv.Key.x <= p.X1 + 3 && kv.Key.z >= p.Z0 - 3 && kv.Key.z <= p.Z1 + 3));
                 fences += fc;
                 if (house.State != PoiState.Ruine && fc < 60) problems.Add($"{s.Name}: Zaun fehlt ({fc} Felder)");
+                // Nachtrag S-Anschluss (Lord 9.12., Bau/Welt P1 hof_e5): Ecken geschlossen, keine offenen Enden, Zaunfuß ≤ 2 cm auf dem Gelände
+                if (house.State != PoiState.Ruine)
+                {
+                    var zc = MusterhausAussen.ZaunCheck(p, (x, z) => w.Height(x, z));
+                    zaunEnden += zc.enden; zaunFuss = MathF.Max(zaunFuss, zc.fuss);
+                    if (zc.enden > 0) problems.Add($"{s.Name} ({house.State}): {zc.enden} offene Zaunenden");
+                    if (house.State == PoiState.Intakt && zc.ecken != 4) problems.Add($"{s.Name}: {zc.ecken} Zaunecken statt 4");
+                    if (zc.fuss > 0.02f) problems.Add($"{s.Name}: Zaunfuß {zc.fuss:0.00} m über Gelände");
+                }
                 // Tor: 4 Zellen frei in der Mitte der Torseite
                 var f = new LandBau.Frame((int)yard.Position.X, (int)yard.Position.Y, (int)yard.End.X - 1, (int)yard.End.Y - 1, house.YardGate);
                 for (int u = f.Wu / 2 - Hof.GateW / 2; u < f.Wu / 2 + Hof.GateW / 2; u++)
@@ -215,7 +225,7 @@ public static class PoiLaendlichTest
                 }
             }
         if (farms == 0) problems.Add("keine Höfe");
-        string detail = $"{farms} Höfe, {forms.Count} verschiedene Anordnungen, Ø {(farms > 0 ? fences / farms : 0)} Zaunfelder";
+        string detail = $"{farms} Höfe, {forms.Count} verschiedene Anordnungen, Ø {(farms > 0 ? fences / farms : 0)} Zaunfelder, offene Zaunenden {zaunEnden}, Zaunfuß max {zaunFuss:0.000} m";
         return (problems.Count == 0, problems.Count == 0 ? detail : string.Join("; ", problems.Take(12)) + $" ({problems.Count} Befunde) · " + detail);
     }
 }

@@ -100,7 +100,7 @@ internal static class LandBau
     /// Gut erhalten offen (fluchtartig verlassen), zerstört ein Flügel offen und einer abgerissen am Boden, Ruine ohne Flügel.
     /// Die Angeln liegen an der Wandaußenfläche (Wand q_r8_r8_m2 mittig in der Zelle).
     /// </summary>
-    public static void GateLeaves(Plan p, Frame f, int u0, int w, string key, int? yBase = null)
+    public static void GateLeaves(Plan p, Frame f, int u0, int w, string key, int? yBase = null, float inset = 0.5f - 0.125f)
     {
         var d = BuildDoors.Find(key);
         if (d == null || p.State == PoiState.Ruine) return;
@@ -113,7 +113,7 @@ internal static class LandBau
         foreach (var (cx, cy, cz) in cells)
             if (cy == yb && BuildDoors.Cells(d, (cx, cy, cz), rot).ToHashSet().SetEquals(cells)) { anchor = (cx, cy, cz); break; }
         if (anchor is not { } a) return;
-        var shift = new Vector3(-o.x, 0, -o.z) * (0.5f - 0.125f);   // von der Zellkante an die Wandaußenfläche
+        var shift = new Vector3(-o.x, 0, -o.z) * inset;   // von der Zellkante an die Wandaußenfläche (Zaun am Rand: 0,05)
         var boxes = BuildDoors.WorldLeaves(d, a, rot, 3).ToList();
         for (int i = 0; i < boxes.Count; i++)
         {
