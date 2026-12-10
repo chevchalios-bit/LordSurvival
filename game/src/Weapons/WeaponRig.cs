@@ -499,10 +499,10 @@ public partial class WeaponRig : Node3D
         var off = new Transform3D(Basis.Identity, new Vector3(0f, d.Ego7.Versatz, 0f));
         if (_rw7 == null || _anker7 == null || _ap7 == null || d.Ego7.Ruhe == null || !_ap7.HasAnimation(d.Ego7.Ruhe)) return off;
         if (_bezug7.TryGetValue(d.Id, out var b)) return b;
-        // Zweihänder (7DtD Axe/SledgeHammer): die linke Faust liegt im ganzen Clip auf der Y-Achse von RightWeapon7
+        // ego7.achse (Axt, Hammer, Machete): Zweihänder – die linke Faust liegt im ganzen Clip auf der Y-Achse von RightWeapon7
         // (Axt Y −0,48, Hammer Y −0,25, seitlich ≤6 cm). Der Stiel muss also genau auf dieser Achse liegen wie beim 7DtD-Item
         // (Ursprung = Griff, Y = Stiel); nur die Klingenseite ist bei unseren Platzhaltern gespiegelt (180° um Y), Versatz längs Y.
-        if (d.Haende >= 2) return _bezug7[d.Id] = new Transform3D(new Basis(Vector3.Up, MathF.PI), new Vector3(0f, d.Ego7.Versatz, 0f));
+        if (d.Ego7.Achse) return _bezug7[d.Id] = new Transform3D(new Basis(Vector3.Up, MathF.PI), new Vector3(0f, d.Ego7.Versatz, 0f));
         var rw = _rw7.Transform;
         var a = _ap7.GetAnimation(d.Ego7.Ruhe);
         for (int i = 0; i < a.GetTrackCount(); i++)
