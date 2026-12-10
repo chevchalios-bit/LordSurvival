@@ -24,3 +24,6 @@ game/assets/models/kisten/*.jpg.import
 fehlerberichte/
 _nachtlauf_daten/
 _geheim/
+
+# Godot entpackt eingebettete Deko-Texturen beim Import
+game/assets/deko/*.webp
