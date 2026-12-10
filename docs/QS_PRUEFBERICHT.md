@@ -122,3 +122,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 07:05Z #88-Nachtrag 16d09e92 (26 Dateien auf main 4d919900): BlockCatalogTest-Änderung strenger, ok; BloodCrowdSpikes-Einzelspitze Cloud, nicht im Diff. Kommode-Texturname (P1) + Pfadlängen-Test fehlen noch → nachgefordert.
 - 10.12. 07:06Z #77 R17 5837f5b3: Bild-QS Leistungsumbau FREI (kein Band 30–40 m, Fernton gleich), aber GESPERRT: P1 Riss mit weißem scharfem Glanzstrich im Streiflichtbild (seit R16) → TA. Tageslauf 11.12. misst nur einen Stand mit Bild-QS FREI.
 - 10.12. 07:10Z #77 R18 ee134eb9: Bild-QS FREI (Glanzstrich weg, >200-Pixel 84→0). Offen: Code-QS auf R18, Bewegtbild (PC), Liste P Tageslauf 11.12. (≤+0,05 ms) → dann ENDFREIGABE.
+- 10.12. 07:20Z POI-Bauer 1 R2 973e53a9 (0scr4k, Bauernhaus auf Musterhaus-Körper, Hofzaun neu) gemeldet, Fach-QS parallel; wartet. Bauer 1 sieht BlockCatalogTest bau_tapete_* rot (Code-QS auf main grün) → mit #88-Nachtrag klären.
