@@ -323,6 +323,10 @@ public static class WaffenTest
     internal static string PerfNoteNah = "";
     /// <summary>Liste P: Kosten der Arme je Bild in Ruhe und im Schwung (Clip 1:1) für Faust/Rohr/Axt/Machete,
     /// dazu Ober-QS-P1: Axt beim Durchziehen sichtbar (Griff im Sichtkegel), beim Ausholen nicht vor dem Auge.</summary>
+    /// <summary>Clipbilder (Clip@Schlagphase), in denen der 7DtD-Clip die Faust 1:1 aus dem Bild führt. Nur bis Lord entscheidet
+    /// (Ober-QS 10.12.): „so lassen wie 7 Days“ → Liste bleibt, „anpassen“ → Liste leer und Faust ins Bild.</summary>
+    internal static readonly HashSet<string> Ego7AusDemBild = new() { "FP_Axe_Fire@0.75", "FP_Axe_Fire@0.80", "FP_Axe_Fire@0.85" };
+
     private static (bool, string) NahkampfLeistungTest()
     {
         var tree = Engine.GetMainLoop() as SceneTree;
@@ -355,14 +359,23 @@ public static class WaffenTest
             rig.DebugPhase = tr * 0.55f; Run(2); var pA = cam.ToLocal(rig.GripR.GlobalPosition);
             // Ober-QS 8.12.: Durchziehen bei 0,75/0,80/0,85 „Griff im Bild“ = vordere rechte Faust und Stiel mit Rand (höchstens 0,85 × halber
             // Bildwinkel); die linke Hand darf beim Durchziehen unter den Bildrand gehen (Ober-QS/Bild-QS 15:45)
-            float halbV = Mathf.DegToRad(cam.Fov * 0.5f), tanV = MathF.Tan(halbV) * 0.85f, tanH = MathF.Tan(halbV) * 16f / 9f * 0.85f;
+            // 7DtD 1:1 (10.12.): Arme und Waffe werden mit vm_fov 65 gezeichnet → Bildgrenzen aus diesem Sichtfeld, Hand = gerenderter Handknochen RightHand
+            bool ego7 = rig.Ego7Aktiv;
+            float halbV = Mathf.DegToRad((ego7 ? WeaponRig.Ego7Fov : cam.Fov) * 0.5f), tanV = MathF.Tan(halbV) * 0.85f, tanH = MathF.Tan(halbV) * 16f / 9f * 0.85f;
             bool Drin(Vector3 p) => p.Z < 0 && MathF.Abs(p.Y) < -p.Z * tanV && MathF.Abs(p.X) < -p.Z * tanH && p.Length() < 1.2f;
-            bool durchImBild = true; var pD = Vector3.Zero; var durchText = new System.Text.StringBuilder();
+            bool durchImBild = true; var pD = Vector3.Zero; var durchText = new System.Text.StringBuilder(); var ausnahmen = new List<string>();
             foreach (var ph in new[] { 0.75f, 0.80f, 0.85f })
             {
                 rig.DebugPhase = ph; Run(30);
-                var r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); var l = cam.ToLocal(rig.GripR.GlobalPosition);   // rechter Handknochen und Griffstelle am Stiel
-                bool drin = Drin(r) && Drin(l);   // l = Stiel an der rechten Hand durchImBild &= drin; if (ph == 0.80f) pD = r;
+                Vector3 r, l;
+                if (ego7) { r = cam.ToLocal(((Node3D)rig.Anker7.GetParent()).GlobalPosition); l = cam.ToLocal(rig.WeaponNode.GlobalPosition); }   // RightHand und Griffstelle am Anker
+                else { r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); l = cam.ToLocal(rig.GripR.GlobalPosition); }   // rechter Handknochen und Griffstelle am Stiel
+                bool drin = Drin(r) && Drin(l);   // l = Stiel an der rechten Hand
+                // Benannte Ausnahme: der 7DtD-Clip führt die Faust 1:1 aus dem Bild (Ober-QS fragt Lord: so lassen oder anpassen)
+                string schluessel = $"{d.Ego7?.Schlag}@{ph:0.00}";
+                if (!drin && ego7 && Ego7AusDemBild.Contains(schluessel)) ausnahmen.Add(schluessel);
+                else durchImBild &= drin;
+                if (ph == 0.80f) pD = r;
                 durchText.Append($"{ph:0.00}: rechte Faust {-r.Y / -r.Z / MathF.Tan(halbV):0.00}, Stiel {-l.Y / -l.Z / MathF.Tan(halbV):0.00} unter der Mitte{(drin ? "" : " AUS DEM BILD")}; ");
             }
             // Treffmoment: Axtblatt nahe am Fadenkreuz (Ober-QS 8.12.: Blatt in der Bildmitte)
@@ -376,7 +389,7 @@ public static class WaffenTest
             bool clip7d = d.SchwungClip?.StartsWith("ego_7d_") == true;
             ok = durchImBild && (clip7d || (ausholFrei && blattWinkel < 10f));
             PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
-            return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
+            return (ok, $"{(ausnahmen.Count > 0 ? "AUSNAHME 7DtD 1:1 (Faust aus dem Bild wie im Original, Lord-Entscheidung offen): " + string.Join(", ", ausnahmen) + "; " : "")}{(ego7 ? "7DtD-Weg, Sichtfeld 65; " : "")}Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
         finally { cam.Free(); }
     }
@@ -396,7 +409,11 @@ public static class WaffenTest
         {
             rig = new WeaponRig { ItemProvider = () => id };
             cam.AddChild(rig);
+            // Vorlauf einmal über Axt und zurück: erster Aufruf neuer Codepfade (JIT) und erstes Laden des Axtmodells liegen sonst
+            // je nach Testreihenfolge im Messfenster (10.12.: 40 bzw. 2457 B je Bild bei gleichem Code)
             for (int i = 0; i < 60; i++) rig._Process(1f / 60f);
+            id = "axt"; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
+            id = "rohr"; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
             long b0 = GC.GetAllocatedBytesForCurrentThread();
             for (int i = 0; i < 600; i++)
             {

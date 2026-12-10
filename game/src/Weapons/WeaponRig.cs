@@ -124,6 +124,8 @@ public partial class WeaponRig : Node3D
             Prepare(_arms);
         }
         WeaponDefs.Load();
+        // Leistungsprüfer 10.12. (Liste P, 3 Freezes 44–50 ms beim Waffenwechsel): 7DtD-Paket, Clips und Nahkampfmodelle beim Start laden
+        if (WeaponDefs.All.Values.Any(d => d.Ego7 != null)) { Ego7Laden(); Ego7Vorwaermen(); }
     }
 
     private static Skeleton3D FindSkeleton(Node n)
@@ -484,8 +486,20 @@ public partial class WeaponRig : Node3D
                 _clips7[n] = (new StringName(n), (float)a.Length);   // je Bild keine Zeichenketten-Umwandlung (0 B je Bild)
             }
         }
+        Texture2D tex7 = null;   // vor Prepare: danach liegt das Ich-Sicht-Material darüber
+        foreach (var n in _arms7.FindChildren("*", "MeshInstance3D", true, false)) if (n is MeshInstance3D m && m.GetActiveMaterial(0) is BaseMaterial3D bm && bm.AlbedoTexture != null) tex7 = bm.AlbedoTexture;
         Prepare(_arms7); SetVmFov(_arms7, Ego7Fov);
-        GD.Print($"WAFFEN Arme7 {Ego7Scene}: Clips {_ap7?.GetAnimationList().Length ?? 0}, Anker {(_anker7 != null ? "Waffe7R" : "FEHLT")}");
+        GD.Print($"WAFFEN Arme7 {Ego7Path}: Clips {_ap7?.GetAnimationList().Length ?? 0}, Anker {(_anker7 != null ? "Waffe7R" : "FEHLT")}, Hauttextur {(tex7 != null ? tex7.GetWidth() + " px " + tex7.ResourcePath : "FEHLT")}");
+    }
+
+    /// <summary>Alle Ego7-Waffenmodelle laden und jeden Clip einmal anspielen, damit der erste Wechsel nichts nachlädt.</summary>
+    private void Ego7Vorwaermen()
+    {
+        if (_ap7 == null) return;
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+            if (!_scenes.ContainsKey(d.Modell)) _scenes[d.Modell] = GD.Load<PackedScene>(d.Modell);
+        foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
+        _ap7.Stop(); _clip7 = null;
     }
 
     private static T FindChildOf<T>(Node n) where T : Node
