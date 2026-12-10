@@ -97,6 +97,7 @@ public partial class WeaponRig : Node3D
         // Mit Physik-Interpolation (project.godot) liefen Knoten und Knochen in schneller Bewegung auseinander → hier immer aus.
         PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
         AddChild(_weapon); AddChild(_virtL); AddChild(_restL);
+        AddChild(_reloadL);   // Code-QS 10.12. (ObjectDB-Leck): früher erst beim Nachladen eingehängt → je Rig ohne Nachladen 1 verwaister Knoten
         _weapon.AddChild(_virtR);
         _restL.Position = new Vector3(-0.30f, -0.70f, -0.02f);
         _restL.Basis = Basis.FromEuler(new Vector3(0, 0, Mathf.DegToRad(-90)));
@@ -686,10 +687,38 @@ public partial class WeaponRig : Node3D
         float step = MathF.Min(dt, t);
         _ap7.Seek(t - step, false);
         _ap7.Advance(step);
+        if (e.FingerFest && (clip == e.Schlag || clip == e.Schwer)) FingerFest7(e);
         if (_letzteWaffe7 != _curId) { _letzteWaffe7 = _curId; GD.Print($"WAFFEN Ego7 {Def.Id}: Ruhe {e.Ruhe}, Schlag {e.Schlag}, Versatz {e.Versatz:0.00}"); }
         _arms7.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X), _swayPos.X + _movePos.X + _land.X);
     }
     private string _letzteWaffe7;
+    private static readonly float FingerFaktor = float.TryParse(OS.GetEnvironment("LS_FINGER_FEST"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ff) ? ff : 1.7f;
+    private Skeleton3D _sk7; private int[] _fingerB7; private Quaternion[] _fingerR7; private string _fingerClip7;
+    /// <summary>Lord 10.12. 17:46 (Machete „nur Fingerspitzen“, Ober-QS-Empfehlung): FP_Machete_Fire öffnet die rechte Hand im Schlag,
+    /// die Machete läge dann auf der offenen Hand. Arm und Bahn bleiben 1:1, nur die rechten Finger behalten die Faust aus Bild 0 des Ruheclips.
+    /// Je Bild keine Zuweisung von Speicher (Knochen und Drehungen einmal je Ruheclip zwischengespeichert).</summary>
+    private void FingerFest7(Ego7Def e)
+    {
+        _sk7 ??= FindChildOf<Skeleton3D>(_arms7);
+        if (_sk7 == null) return;
+        if (_fingerClip7 != e.Ruhe)
+        {
+            _fingerClip7 = e.Ruhe;
+            var a = _ap7.GetAnimation(e.Ruhe); var b = new List<int>(); var r = new List<Quaternion>();
+            for (int i = 0; i < a.GetTrackCount(); i++)
+            {
+                if (a.TrackGetType(i) != Animation.TrackType.Rotation3D) continue;
+                var pfad = a.TrackGetPath(i).ToString(); var bn = pfad[(pfad.LastIndexOf(':') + 1)..];
+                if (!bn.StartsWith("RightHand") || bn == "RightHand") continue;
+                int k = _sk7.FindBone(bn); if (k < 0) continue;
+                // Faust enger: Drehung Ruhelage→Ruheclip um den Faktor LS_FINGER_FEST (Standard 1,7) verlängert
+                var q = a.RotationTrackInterpolate(i, 0.0); var q0 = _sk7.GetBoneRest(k).Basis.GetRotationQuaternion();
+                b.Add(k); r.Add(q0.Slerp(q, FingerFaktor));
+            }
+            _fingerB7 = b.ToArray(); _fingerR7 = r.ToArray();
+        }
+        for (int i = 0; i < _fingerB7.Length; i++) _sk7.SetBonePoseRotation(_fingerB7[i], _fingerR7[i]);
+    }
 
     private void ApplyPose()
     {

@@ -69,6 +69,8 @@ public sealed class Ego7Def
     public float Versatz;
     /// <summary>Stiel genau auf der Y-Achse des 7DtD-Waffenknochens RightWeapon7 (Platzhalter in 7DtD-Item-Lage, 180° um Y).</summary>
     public bool Achse;
+    /// <summary>Rechte Finger im Schlag auf der Ruhepose des 7DtD-Ruheclips halten (Arm und Bahn 1:1), z. B. Machete.</summary>
+    public bool FingerFest;
 }
 
 /// <summary>Lädt und hält alle Waffenwerte. Der Code liest nur Werte, keine Waffe ist fest verdrahtet (Kap. 10).</summary>
@@ -121,7 +123,7 @@ public static class WeaponDefs
             }
             if (e.TryGetProperty("ego7", out var e7) && e7.ValueKind == JsonValueKind.Object)
             {
-                d.Ego7 = new Ego7Def { Ruhe = Str(e7, "ruhe", null), Schlag = Str(e7, "schlag", null), Schwer = Str(e7, "schwer", null), Ziehen = Str(e7, "ziehen", null), Weg = Str(e7, "weg", null), Versatz = Num(e7, "versatz", 0f), Achse = e7.TryGetProperty("achse", out var a7) && a7.ValueKind == JsonValueKind.True };
+                d.Ego7 = new Ego7Def { Ruhe = Str(e7, "ruhe", null), Schlag = Str(e7, "schlag", null), Schwer = Str(e7, "schwer", null), Ziehen = Str(e7, "ziehen", null), Weg = Str(e7, "weg", null), Versatz = Num(e7, "versatz", 0f), Achse = e7.TryGetProperty("achse", out var a7) && a7.ValueKind == JsonValueKind.True, FingerFest = e7.TryGetProperty("finger_fest", out var ff7) && ff7.ValueKind == JsonValueKind.True };
                 d.Dauer = Num(e7, "dauer", d.Dauer); d.Treffer = Num(e7, "treffer", d.Treffer);
             }
             if (e.TryGetProperty("halt", out var h))

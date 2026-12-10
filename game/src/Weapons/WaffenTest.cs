@@ -43,6 +43,7 @@ public static class WaffenTest
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: 7DtD-Ego 1:1 (Clip unverändert, Waffe am 7DtD-Anker, Dauer = Clip)", Ego7Test);
         Try("Waffen: erstes Ausrüsten ohne Ego7 (Makarov, Spitzhacke) ≤5 ms Rig-Zeit (Regel R)", ErstAusruestenTest);
+        Try("Waffen: Machete – rechte Faust im ganzen Schlag geschlossen, ohne Durchdringung des Griffs (Lord 10.12. 17:12)", MacheteFaustTest);
         Try("Waffen: Zweihänder 7DtD – linke Faust am Stiel in Ruhe und im ganzen Schlag (Lord 10.12. 17:35)", LinkeHandStielTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
@@ -831,6 +832,53 @@ public static class WaffenTest
         }
         finally { cam.Free(); }
     }
+    /// <summary>Lord 10.12. 17:12: Beim Machetenschlag bleibt die Faust geschlossen (Finger der rechten Hand im ganzen Schlag um den Griff),
+    /// Arm und Bahn 7DtD 1:1. Gemessen: Fingergelenke (Glied 2–4 von Zeige- bis Kleinfinger) im Griffraum (Griff 18 × 42 mm, Y −0,07…0,07).
+    /// Abstand Gelenkmitte zur Grifffläche: mindestens 6 mm (Fingerhaut, keine Durchdringung), Fingerspitzen (Glied 4) höchstens 22 mm (Faust zu).</summary>
+    private static (bool, string) MacheteFaustTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        if (WeaponDefs.Get("machete")?.Ego7 is not { FingerFest: true }) return (false, "machete ohne ego7.finger_fest");
+        var cam = new Camera3D { Name = "MacheteKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        var rig = new WeaponRig { ItemProvider = () => "machete" }; cam.AddChild(rig);
+        try
+        {
+            int n = 0; while (n++ < 900 && !(rig.AktuelleWaffe == "machete" && rig.EquipFortschritt >= 1f)) rig._Process(1f / 60f);
+            for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+            Skeleton3D sk = null; void F(Node x) { if (x is Skeleton3D s) sk = s; foreach (var c in x.GetChildren()) F(c); } F(rig.Arme7);
+            int rb = sk.FindBone("RightHand");
+            var finger = new List<(int b, bool spitze)>();
+            foreach (var f in new[] { "Index", "Middle", "Ring", "Pinky" }) for (int g = 2; g <= 4; g++) { int b = sk.FindBone($"RightHand{f}{g}"); if (b >= 0) finger.Add((b, g == 4)); }
+            float minAbst = 9f, maxSpitze = 0f, minRuhe = 9f, maxSpitzeRuhe = 0f; string wo = "", woS = "";
+            for (int k = -1; k <= 20; k++)
+            {
+                rig.DebugPhase = k < 0 ? null : k / 20f;
+                rig._Process(1f / 60f);
+                var w = KnochenWelt(sk, rb) * rig.WeaponNode.GetParent<Node3D>().Transform * rig.WeaponNode.Transform;
+                var inv = w.AffineInverse();
+                foreach (var (b, spitze) in finger)
+                {
+                    var p = inv * KnochenWelt(sk, b).Origin;
+                    // Abstand zum Griffquader (halbe Maße 9 × 21 mm, Y −0,07…0,07); innen negativ
+                    var q = new Vector3(MathF.Abs(p.X) - 0.009f, MathF.Abs(p.Y) - 0.07f, MathF.Abs(p.Z) - 0.021f);
+                    float aussen = new Vector3(MathF.Max(q.X, 0), MathF.Max(q.Y, 0), MathF.Max(q.Z, 0)).Length();
+                    float d = aussen > 0 ? aussen : MathF.Max(q.X, MathF.Max(q.Y, q.Z));
+                    string ph = k < 0 ? "Ruhe" : $"{k / 20f:0.00}";
+                    if (k < 0) { minRuhe = MathF.Min(minRuhe, d); if (spitze) maxSpitzeRuhe = MathF.Max(maxSpitzeRuhe, d); continue; }
+                    if (d < minAbst) { minAbst = d; wo = $"{sk.GetBoneName(b)} {ph}"; }
+                    if (spitze && d > maxSpitze) { maxSpitze = d; woS = $"{sk.GetBoneName(b)} {ph}"; }
+                }
+            }
+            rig.DebugPhase = null;
+            bool ok = minAbst >= minRuhe - 0.001f && maxSpitze <= 0.0065f;
+            return (ok, $"Schlag: Gelenkmitte–Grifffläche min {minAbst * 1000f:0.0} mm ({wo}), Ruhe {minRuhe * 1000f:0.0} mm (Bild-QS frei, Spalt ≤1,5 mm); Fingerspitze–Griff max {maxSpitze * 1000f:0.0} mm ({woS}), Ruhe {maxSpitzeRuhe * 1000f:0.0} mm; Grenzen: nicht tiefer als Ruhe −1 mm, Spitzen ≤6,5 mm (7DtD-Faust 1:1: 7,7 mm)");
+        }
+        finally { cam.Free(); }
+    }
+
     private static Node3D FindByName(Node n, string name) { if (n.Name == name) return n as Node3D; foreach (var c in n.GetChildren()) if (FindByName(c, name) is { } r) return r; return null; }
 
     /// <summary>Weltlage eines Knochens aus den lokalen Posen (Kette bis zur Wurzel). Im Testlauf (Bild 0) aktualisieren weder das Skelett
