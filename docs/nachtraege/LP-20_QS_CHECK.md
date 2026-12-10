@@ -34,3 +34,13 @@
 
 ## M/Master
 Keine Änderung an Geometrie, Maßen oder Kollision: Mesh-, Akzessor- und Knotendaten sind byteweise übernommen, nur die Bild-Puffer sind entfernt.
+
+## G/V – Nachtrag Pflichtbild 0,6 m (Bild-QS 10.12. 11:13)
+Tafel `lordsurvival/bilder/lp20/sessel_kommode_06m_vorher_nachher.jpg`: gleiche Kamera, 0,6 m vor der Front, Godot Forward+. Unter den 42 Möbeln gibt es kein Gemälde und keinen Bilderrahmen. Als Feinmuster dient deshalb der Stoff von sessel_alt, als Maserung kommode_1.
+- **sessel_alt (Stoff):** Albedo 2048 → 1024 (BC7), Normal/ORM 2048 → 1024. Mittlere Abweichung 0,09/255, 0,0 % > 8/255, Kantenenergie 87 % von vorher.
+- **kommode_1 (Holz):** Albedo 2048 → 1024 (BC7), Normal/ORM 2048 → 1024. Mittlere Abweichung 0,65/255, 0,6 % > 8/255, Kantenenergie 86 % von vorher. Im 3×-Ausschnitt sind die feinsten Maserlinien leicht weicher, Astlöcher, Kratzer und Beschläge bleiben klar.
+- **Stärkste Verkleinerung bei allen Kleinteilen:** Faktor 2 (2048 → 1024), keine Quelle war größer als 2048.
+- **Falls die Bild-QS das als sichtbaren Verlust wertet:** Albedo aller 28 verkleinerten Kleinteile auf 2048 lassen. Das kostet etwa 118 MB VRAM mehr (281 → ≈ 400 MB).
+
+## ICC/APP2 (Ober-QS 10.12. 11:14)
+Von den 139 Bildern sind 58 jpg und 81 png. Die JPEG-Marker bis SOS habe ich einzeln durchgelesen: kein APP2 (ICC) und kein APP1 (EXIF) in den 58 jpg. Bei den 81 png ist kein iCCP, cICP, eXIf oder oFFs übrig, das iCCP ist aus 28 Dateien entfernt. Der Möbel-Import läuft ohne ERROR.
