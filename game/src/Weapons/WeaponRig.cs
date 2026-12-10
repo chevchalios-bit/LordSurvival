@@ -117,6 +117,10 @@ public partial class WeaponRig : Node3D
                 var ba = new BoneAttachment3D { BoneName = "hand_r" }; _sk.AddChild(ba); HandGizmo = ba;
             }
             if (_sk != null) { _ik = new ArmRig(_sk); LoadClipGrips(_ik); }
+            // Leistungsprüfer 10.12.: Arme/Skelett/Textur einmal ins Log (Release-Fehlersuche)
+            Texture2D tex = null;
+            foreach (var n in _arms.FindChildren("*", "MeshInstance3D", true, false)) if (n is MeshInstance3D m && m.GetActiveMaterial(0) is BaseMaterial3D bm && bm.AlbedoTexture != null) tex = bm.AlbedoTexture;
+            GD.Print($"WAFFEN Arme {ArmsPath}: Skelett {(_sk != null ? _sk.GetBoneCount() + " Knochen" : "FEHLT")}, Hauttextur {(tex != null ? tex.GetWidth() + " px" : "FEHLT")}");
             Prepare(_arms);
         }
         WeaponDefs.Load();
@@ -565,7 +569,10 @@ public partial class WeaponRig : Node3D
     private SwingClip GetClip(string name)
     {
         if (_clipCache.TryGetValue(name, out var c)) return c;
-        return _clipCache[name] = LoadSwingClip(name, _sk);
+        c = _clipCache[name] = LoadSwingClip(name, _sk);
+        // Leistungsprüfer 10.12.: im Release fiel das Rohr still auf die IK-Haltung zurück → einmal je Clip melden, was geladen wurde
+        GD.Print(c != null ? $"WAFFEN Clip {name}: geladen ({c.Tracks.Length} Spuren, {c.Dauer:0.00} s)" : $"WAFFEN Clip {name}: NICHT geladen (json {(WeaponDefs.ClipJsonFor(name) != null ? "da" : "fehlt")}) → Rückfall IK-Haltung");
+        return c;
     }
 
     /// <summary>Knochen, die ein Schwungclip bewegen darf: Schlüsselbein, Arm, Hand, Finger.</summary>
