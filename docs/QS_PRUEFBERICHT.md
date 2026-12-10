@@ -141,3 +141,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 09:53Z claude/aktualisieren-ohne-untracked 90720c33 (nur Aktualisieren.bat: kein Stash ungetrackter Dateien mehr, Trockenlauf belegt) → ENDFREIGABE Ober-QS 90720c33. P2: Hinweis an Lord, dass getrackte lokale Änderungen weiter im Stash landen (git stash list).
 - 10.12. 09:55Z main 81637f3a (90720c33) MT_OK.
 - 10.12. 09:59Z Musterhaus-Abschlussrunde g9tovz c69f9878 (Lord 09:22 wieder frei): Innenwand Holz, §12 Öffnungen abgerückt + OeffnungenFrei, GrundstueckEbnen ls-gen-3.1; an Code-, Bau/Welt-, Bild-QS verteilt.
+- 10.12. 10:00Z Musterhaus c69f9878 Bild-QS: Rückfassade FREI, P1 Efeu über Gartentür x7 → POI (Bewuchs-Sperre neue Türlage, 1 Zuschnitt). Code/Bau-Welt offen.
