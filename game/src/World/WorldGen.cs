@@ -1027,6 +1027,25 @@ public sealed partial class WorldGen
         }
     }
 
+    /// <summary>Grundstück mit eigenem Boden (Ober-QS/Bau-Welt R75, Liste V): Ortsboden-Erdmaske innerhalb von r auf 0, außen weicher Rand
+    /// über rand Meter zurück auf die Siedlungsmaske. Nur Geländetextur (wie RoadMask), kein eigenes Netz. Erster Fall des Ortsboden-Umbaus
+    /// (Welt-Designer); bisher nur vom Musterhaus (ls-gen-3.1) gerufen, ls-gen-3.0 unverändert.</summary>
+    public void GrundstueckStempel(Rect2 r, float rand)
+    {
+        int i0 = Math.Max(0, (int)((r.Position.X - rand + Half) / Cell)), i1 = Math.Min(N - 1, (int)((r.End.X + rand + Half) / Cell) + 1);
+        int j0 = Math.Max(0, (int)((r.Position.Y - rand + Half) / Cell)), j1 = Math.Min(N - 1, (int)((r.End.Y + rand + Half) / Cell) + 1);
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                float dx = MathF.Max(MathF.Max(r.Position.X - x, x - r.End.X), 0f), dz = MathF.Max(MathF.Max(r.Position.Y - z, z - r.End.Y), 0f);
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                if (d >= rand) continue;
+                int k = j * N + i;
+                _dirt[k] = (byte)(_dirt[k] * Smooth(d / rand));
+            }
+    }
+
     // ---------------------------------------------------------------- Straßen
 
     public float DistanceToRoad(Vector2 p, out Road nearest)

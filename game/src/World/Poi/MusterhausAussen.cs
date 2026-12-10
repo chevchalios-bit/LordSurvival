@@ -148,25 +148,10 @@ internal static class MusterhausAussen
                 prevY = y;
             }
         }
-        // ---- Eigener Boden (Bild-QS R1m P1: Zaunfuß stand auf nacktem Ortsboden der Siedlung): Grundstück bis 0,5 m vor dem Zaun als
-        // Geländedecke im Geländematerial (Art.Terrain, gleiche Grasnarbe wie die Welt, Vertexfarbe r = 0 = keine Erde), außen 1 m Übergang
-        // auf die Maske der Welt (keine harte Kante, S10). Erdwege/Einfahrt liegen als Decals darauf. Höhen je Rasterpunkt aus dem Gelände.
-        {
-            float gx0 = fx0 - 1.5f, gz0 = fz0 - 1.5f; int nx = fx1 - fx0 + 4, nz = fz1 - fz0 + 4;
-            rasen = new Rect2(fx0 - 0.5f, fz0 - 0.5f, fx1 - fx0 + 2f, fz1 - fz0 + 2f);
-            float by = u.Ground(X0 + gx0, Z0 + gz0);
-            var hs = new System.Text.StringBuilder(); var ms = new System.Text.StringBuilder();
-            for (int k = 0; k <= nz; k++)
-                for (int i = 0; i <= nx; i++)
-                {
-                    float x = gx0 + i, z = gz0 + k; bool rand = i == 0 || k == 0 || i == nx || k == nz;
-                    int hc = (int)MathF.Round((u.Ground(X0 + x, Z0 + z) - by) * 100f);
-                    int mr = rand ? (int)MathF.Round(w.DirtMask(X0 + x, Z0 + z) * 255f) : 0;
-                    if (hs.Length > 0) { hs.Append(','); ms.Append(','); }
-                    hs.Append(hc); ms.Append(mr);
-                }
-            p.Deko.Add((new Vector3(X0 + gx0, by, Z0 + gz0), new Vector2(0, 1), FormattableString.Invariant($"rasen:{nx}:{nz}:1:{hs}:{ms}")));
-        }
+        // ---- Eigener Boden (Bild-QS R1m P1 Ortsboden am Zaunfuß; Bau/Welt R75 Liste V: nur Geländetextur, kein eigenes Netz):
+        // Erdmaske des Ortsbodens auf dem Grundstück bis 0,5 m vor dem Zaun auf 0, weicher Rand 1,5 m. Erdwege/Einfahrt liegen als Decals darauf.
+        rasen = new Rect2(fx0 - 0.5f, fz0 - 0.5f, fx1 - fx0 + 2f, fz1 - fz0 + 2f);
+        w.GrundstueckStempel(new Rect2(X0 + rasen.Position.X, Z0 + rasen.Position.Y, rasen.Size), 1.5f);
         // Pfosten an jedem offenen Ende (Tor, Einfahrt)
         // Eckpfosten (Bild-QS A2: Sockel-/Lattenenden an den Ecken sauber fassen), 12 cm, Gelände bis Lattenoberkante + 5 cm
         foreach (var (ex, ez, ox, oz) in new[] { (fx0, fz0, -1, -1), (fx1, fz0, 1, -1), (fx0, fz1, -1, 1), (fx1, fz1, 1, 1) })
