@@ -1,5 +1,5 @@
 # LP-20: eingebettete Bilder aus glb auslagern (jpg/png neben der glb), Größe begrenzen, glb ohne Bilddaten neu packen.
-# Aufruf: python3 glb_extern.py <ordner> [--gross 1.5]  -> groß (max. Kante >= 1,5 m) 2048 px, sonst 1024 px
+# Aufruf: python3 glb_extern.py <ordner> [--gross 1.5]  -> Albedo immer ≤2048; Normal/ORM: groß (max. Kante >= 1,5 m) 2048 px, sonst 1024 px
 import sys,os,io,json,struct,hashlib
 from PIL import Image
 d=sys.argv[1]; GR=float(sys.argv[sys.argv.index('--gross')+1]) if '--gross' in sys.argv else 1.5
@@ -31,7 +31,7 @@ for fn in sorted(os.listdir(d)):
         if 'bufferView' not in im: continue
         bv=j['bufferViews'][im['bufferView']]; o=bv.get('byteOffset',0); data=bin_[o:o+bv['byteLength']]
         img=Image.open(io.BytesIO(data)); fmt=img.format; img.load()
-        r=rolle.get(i,'bild'); w,h=img.size; s=min(1,lim/max(w,h))
+        r=rolle.get(i,'bild'); w,h=img.size; s=min(1,(2048 if r=='albedo' else lim)/max(w,h))  # Bild-QS 10.12.: Albedo immer bis 2048 (Ornamente/Nähte)
         hatalpha=img.mode in ('RGBA','LA') or (img.mode=='P' and 'transparency' in img.info)
         if hatalpha:
             img=img.convert('RGBA'); A=img.getchannel('A')
@@ -62,4 +62,7 @@ for fn in sorted(os.listdir(d)):
     s=json.dumps(j,separators=(',',':'),ensure_ascii=False).encode(); s+=b' '*((4-len(s)%4)%4)
     out=b'glTF'+struct.pack('<II',2,12+8+len(s)+8+len(neu))+struct.pack('<I',len(s))+b'JSON'+s+struct.pack('<I',len(neu))+b'BIN\0'+bytes(neu)
     open(p,'wb').write(out); rep.append((k,f'glb {len(b)//1024} KB -> {len(out)//1024} KB, {"groß 2048" if gross else "klein 1024"}'))
+# Nachfilter (Code-QS 10.12.): Metadaten-Chunks/-Marker sicher entfernen (caBX/APP11 C2PA, iCCP/APP2, eXIf/APP1, cICP, oFFs), Pixeldaten bit-gleich
+import subprocess,glob as _g
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'c2pa_weg.py')]+_g.glob(os.path.join(d,'*.png'))+_g.glob(os.path.join(d,'*.jpg')))
 for r in rep: print(*r)
