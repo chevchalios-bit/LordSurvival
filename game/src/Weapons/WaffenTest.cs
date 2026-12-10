@@ -873,8 +873,16 @@ public static class WaffenTest
                 }
             }
             rig.DebugPhase = null;
-            bool ok = minAbst >= minRuhe - 0.001f && maxSpitze <= 0.0065f;
-            return (ok, $"Schlag: Gelenkmitte–Grifffläche min {minAbst * 1000f:0.0} mm ({wo}), Ruhe {minRuhe * 1000f:0.0} mm (Bild-QS frei, Spalt ≤1,5 mm); Fingerspitze–Griff max {maxSpitze * 1000f:0.0} mm ({woS}), Ruhe {maxSpitzeRuhe * 1000f:0.0} mm; Grenzen: nicht tiefer als Ruhe −1 mm, Spitzen ≤6,5 mm (7DtD-Faust 1:1: 7,7 mm)");
+            // Code-QS 10.12.: kein Sprung der Fingerspitzen (Mittel im Handraum) an Schlagbeginn/-ende, Ruhe stabil
+            var spitzen = finger.Where(f => f.spitze).Select(f => f.b).ToArray();
+            Vector3 Mittel() { var h = KnochenWelt(sk, rb).AffineInverse(); var m = Vector3.Zero; foreach (var b in spitzen) m += h * KnochenWelt(sk, b).Origin; return m / spitzen.Length; }
+            for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
+            var vor = Mittel(); float sprung = 0f, ruheDrift = 0f;
+            for (int i = 0; i < 10; i++) { rig._Process(1f / 60f); var m = Mittel(); ruheDrift = MathF.Max(ruheDrift, m.DistanceTo(vor)); vor = m; }
+            rig.Swing();
+            for (int i = 0; i < 120; i++) { rig._Process(1f / 60f); var m = Mittel(); sprung = MathF.Max(sprung, m.DistanceTo(vor)); vor = m; }
+            bool ok = minRuhe >= -0.001f && minAbst >= -0.001f && maxSpitze <= 0.0065f && sprung <= 0.002f && ruheDrift <= 0.0001f;
+            return (ok, $"Gelenkmitte–Grifffläche Schlag min {minAbst * 1000f:0.0} mm ({wo}), Ruhe {minRuhe * 1000f:0.0} mm; Fingerspitze–Griff Schlag max {maxSpitze * 1000f:0.0} mm ({woS}), Ruhe {maxSpitzeRuhe * 1000f:0.0} mm; Spitzen-Sprung je Bild im ganzen Schlag {sprung * 1000f:0.00} mm, Ruhe {ruheDrift * 1000f:0.00} mm; Grenzen: Gelenke ≥ −1 mm, Spitzen ≤6,5 mm (7DtD 1:1: 7,7 mm), Sprung ≤2 mm, Ruhe ≤0,1 mm");
         }
         finally { cam.Free(); }
     }
