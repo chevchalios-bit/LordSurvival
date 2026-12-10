@@ -128,7 +128,17 @@ public partial class WeaponRig : Node3D
         }
         WeaponDefs.Load();
         // Leistungsprüfer 10.12. (Liste P, 3 Freezes 44–50 ms beim Waffenwechsel): 7DtD-Paket, Clips und Nahkampfmodelle beim Start laden
-        if (WeaponDefs.All.Values.Any(d => d.Ego7 != null)) { Ego7Laden(); Ego7Vorwaermen(); }
+        if (WeaponDefs.All.Values.Any(d => d.Ego7 != null)) Ego7Laden();
+        // Code-QS 10.12. (Regel R): Waffen ohne Ego7 luden Modell und Halte-/Schwungclips erst beim ersten Ausrüsten
+        // (Makarov 223–247 ms, Spitzhacke 10 ms) → alle Clips beim Start laden, Modelle in Ego7Vorwaermen
+        if (_sk != null)
+            foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 == null))
+            {
+                foreach (var n in new[] { d.SchwungClip, d.RuheClipName, d.ZiehenClip, d.WegsteckenClip }) if (n != null) GetClip(n);
+                if (d.HalteDatei != null && d.HalteClip != null) GetHold(d.HalteDatei, d.HalteJson, d.HalteClip);
+                if (d.HalteDatei != null && d.SchussClip != null) GetHold(d.HalteDatei, d.HalteJson, d.SchussClip);
+            }
+        Ego7Vorwaermen();
     }
 
     private static Skeleton3D FindSkeleton(Node n)
@@ -510,11 +520,14 @@ public partial class WeaponRig : Node3D
     /// <summary>Alle Ego7-Waffenmodelle laden und jeden Clip einmal anspielen, damit der erste Wechsel nichts nachlädt.</summary>
     private void Ego7Vorwaermen()
     {
-        if (_ap7 == null) return;
-        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+        // alle Waffenmodelle (auch ohne Ego7, z. B. Makarov/Spitzhacke) beim Start laden
+        foreach (var d in WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell)))
             if (!_scenes.ContainsKey(d.Modell)) _scenes[d.Modell] = GD.Load<PackedScene>(d.Modell);
-        foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
-        _ap7.Stop(); _clip7 = null;
+        if (_ap7 != null)
+        {
+            foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
+            _ap7.Stop(); _clip7 = null;
+        }
         // Ober-QS 10.12. (Regel R, 44–48 ms beim ersten Wechsel, Upload): Arme7 und jedes Ego7-Modell in den ersten Bildern einmal
         // sichtbar zeichnen, damit Netz-Upload und Shader-Varianten (Skin, Ich-Sicht-Material) vor dem ersten Wechsel fertig sind.
         // Ober-QS: nichts darf sichtbar aufblitzen → alles auf 1/10000 verkleinert (Hammer 0,95 m → 0,2 Bildpunkte) mitten im Bild zeichnen:
@@ -523,10 +536,10 @@ public partial class WeaponRig : Node3D
         var warm = new Node3D { Name = "Vorwaermen", Position = new Vector3(0f, 0f, -0.5f), Scale = Vector3.One * 0.0001f };
         // am Elternknoten (Kamera) statt am Rig: das Rig selbst bleibt in den Vorwärmbildern ganz leer (Ober-QS: nichts Halbes)
         (GetParent() ?? this).CallDeferred(Node.MethodName.AddChild, warm); _warmNodes.Add(warm);
-        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+        foreach (var d in WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell)))
         {
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
-            warm.AddChild(m); Prepare(m); SetVmFov(m, Ego7Fov);
+            warm.AddChild(m); Prepare(m); if (d.Ego7 != null) SetVmFov(m, Ego7Fov);
         }
         // Arme7 als eigene Kopie mitzeichnen (gleiches Netz, gleiche Haut, gleicher Skin-Shader), unabhängig von der Startwaffe
         // (Ober-QS 10.12.: Start mit Faust/Makarov zeichnet Arme7 sonst erst beim ersten Ego7-Wechsel). Das echte Arme7 bleibt am Rig.

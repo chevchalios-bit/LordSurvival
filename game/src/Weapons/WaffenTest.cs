@@ -42,6 +42,7 @@ public static class WaffenTest
         Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: 7DtD-Ego 1:1 (Clip unverändert, Waffe am 7DtD-Anker, Dauer = Clip)", Ego7Test);
+        Try("Waffen: erstes Ausrüsten ohne Ego7 (Makarov, Spitzhacke) ≤5 ms Rig-Zeit (Regel R)", ErstAusruestenTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -689,6 +690,34 @@ public static class WaffenTest
     /// <summary>Lord 10.12. 15:01: Nahkampf auf 7DtD 1:1. Je Waffe: 7DtD-Arme sichtbar, eigene Arme aus, Clip = Ruhe bzw. Schlag aus waffen.json,
     /// Waffe hängt am 7DtD-Faustanker Waffe7R (Anker ≤ 12 cm von der Hand), Schlagdauer = Cliplänge, alle vier Clips vorhanden,
     /// erstes Schlagbild springt höchstens 10 mm (Überblendung), Rig ohne Belegung je Bild.</summary>
+    /// <summary>Code-QS 10.12.: Waffen ohne Ego7 luden Modell und Halteclips erst beim ersten Ausrüsten (Makarov 223–247 ms).
+    /// Frisches Rig (Clip-Caches je Rig), Start mit Faust, dann jede Waffe zum ersten Mal: kein Bild über 5 ms.</summary>
+    private static (bool, string) ErstAusruestenTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        var cam = new Camera3D { Name = "ErstKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = "faust";
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+            bool ok = true; var sb = new System.Text.StringBuilder();
+            foreach (var w in new[] { "makarov_pm", "spitzhacke", "schaufel" }.Where(x => WeaponDefs.All.ContainsKey(x)))
+            {
+                id = w; int n = 0; double maxMs = 0;
+                while (n < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) { var sw = Stopwatch.StartNew(); rig._Process(1f / 60f); maxMs = Math.Max(maxMs, sw.Elapsed.TotalMilliseconds); n++; }
+                for (int i = 0; i < 30; i++) { var sw = Stopwatch.StartNew(); rig._Process(1f / 60f); maxMs = Math.Max(maxMs, sw.Elapsed.TotalMilliseconds); }
+                ok &= maxMs <= 5 && rig.AktuelleWaffe == w;
+                sb.Append($"{w} {maxMs:0.0} ms; ");
+            }
+            return (ok, sb + "Grenze 5 ms je Bild (Modelle und Halteclips beim Start geladen)");
+        }
+        finally { cam.QueueFree(); }
+    }
+
     private static (bool, string) Ego7Test()
     {
         var tree = Engine.GetMainLoop() as SceneTree;
