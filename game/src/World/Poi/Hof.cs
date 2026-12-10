@@ -33,24 +33,28 @@ internal static class Hof
     {
         new[]
         {
-            (BuildingKind.Farmhouse, 3, 4, 12, 11, 1), (BuildingKind.Barn, 12, 21, 18, 12, 0), (BuildingKind.Stable, 32, 4, 8, 14, 3),
+            (BuildingKind.Farmhouse, 5, 4, 10, 8, 1), (BuildingKind.Barn, 12, 21, 18, 12, 0), (BuildingKind.Stable, 32, 4, 8, 14, 3),
             (BuildingKind.Shed, 3, 21, 5, 5, 1), (BuildingKind.Shelter, 32, 23, 9, 6, 3),
         },
         new[]
         {
-            (BuildingKind.Farmhouse, 3, 3, 13, 10, 1), (BuildingKind.Barn, 3, 17, 13, 15, 1), (BuildingKind.Stable, 24, 24, 14, 7, 0),
+            (BuildingKind.Farmhouse, 5, 4, 10, 8, 1), (BuildingKind.Barn, 3, 17, 13, 15, 1), (BuildingKind.Stable, 24, 24, 14, 7, 0),
             (BuildingKind.Shelter, 32, 5, 9, 6, 3), (BuildingKind.Shed, 37, 15, 5, 5, 3),
         },
         new[]
         {
-            (BuildingKind.Farmhouse, 28, 3, 12, 11, 3), (BuildingKind.Stable, 3, 4, 14, 7, 2), (BuildingKind.Barn, 10, 21, 18, 12, 0),
+            (BuildingKind.Farmhouse, 28, 4, 10, 8, 3), (BuildingKind.Stable, 3, 4, 14, 7, 2), (BuildingKind.Barn, 10, 21, 18, 12, 0),
             (BuildingKind.Shelter, 31, 23, 10, 6, 0), (BuildingKind.Shed, 3, 23, 5, 5, 1),
         },
     };
 
-    /// <summary>Zaun, Hoftor und Mauersockel des Hofs (gebaut mit dem Plan des Bauernhauses): Lattenzaun an der Torseite, Koppelzaun sonst,
-    /// Pfosten an den Ecken und am Tor. Jede Zaunzelle steht auf dem Gelände; wo es tiefer liegt, trägt ein Mauersockel aus Ziegel
-    /// (Stützmauer am Hang). Zerstört fehlen Felder, völlig zerstört bleibt wenig (ApplyState).</summary>
+    /// <summary>Zaunfelder wie am Musterhaus (Lord 10.12. Maßstab): Latten am Rand, volle Höhe; Ecke immer lze_8.</summary>
+    static readonly (string name, double weight)[] ZaunPool = { ("lz_8_6_0_r", 3), ("lz_8_6_1_r", 2), ("lz_8_4_0_r", 1.5) };
+
+    /// <summary>Zaun und Hoftor des Hofs (gebaut mit dem Plan des Bauernhauses) nach der Musterhaus-Lösung (Nachtrag S-Anschluss, Lord 9.12.):
+    /// Lattenzaun am Rand ringsum, Eckstück lze_8 an allen vier Ecken, Latten laufen bis ins Gelände (Zaunsockel je Latte), Pfosten an jeder
+    /// Höhenstufe, an jeder Lücke und an den Ecken, kräftige Torpfosten am 4-m-Hoftor. Zerstört fehlen Felder (Lücken mit Pfosten an beiden Enden),
+    /// völlig zerstört bleibt wenig (ApplyState). Prüfung: MusterhausAussen.ZaunCheck (offene Enden 0, Fuß ≤ 2 cm).</summary>
     public static void Fence(WorldGen w, Building b, PoiBlocks.Plan p)
     {
         var lot = b.Yard;
@@ -58,38 +62,87 @@ internal static class Hof
         int x1 = x0 + (int)MathF.Round(lot.Size.X) - 1, z1 = z0 + (int)MathF.Round(lot.Size.Y) - 1;
         var f = new LandBau.Frame(x0, z0, x1, z1, b.YardGate);
         int g0 = f.Wu / 2 - GateW / 2;
-        int latten = Blocks.Find("lz_8_6_1_m"), koppel = Blocks.Find("kop_3_0");
-        if (latten < 0 || koppel < 0) return;
         var rg = new Rng(Rng.Mix((ulong)b.HouseId + 29, 0xF3C3));
-        float Ground(int x, int z) => PreviewPlinth is float pp ? p.Yg - pp : w.Height(x + 0.5f, z + 0.5f);
-        void Cell(int x, int z, BShape s, int rot, int height)
+        string zaunName = ZaunPool[0].name;
+        { double sum = ZaunPool.Sum(z => z.weight), t = rg.Range(0f, 1f) * sum; foreach (var (n, wt) in ZaunPool) { if (t < wt) { zaunName = n; break; } t -= wt; } }
+        int latten = Blocks.Find(zaunName), corner = Blocks.Find("lze_8");
+        if (latten < 0 || corner < 0) return;
+        var u = new Umfeld.Ctx(w, b, p);
+        int nl = zaunName.Contains("_4_") ? 4 : 6;
+        var zaunY = new Dictionary<(int, int), int>();
+        void Pfosten(Vector2 at, int y, float t, float hoch, string name)
         {
-            float h = Ground(x, z);
-            int y = (int)MathF.Ceiling(h - 0.25f);
-            float lo = PreviewPlinth is float ? h : MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
-            int bottom = y;
-            if (y - lo > 0.3f) bottom = Math.Max(y - 6, (int)MathF.Floor(lo));
-            for (int yy = bottom; yy < y; yy++) Put(p, x, yy, z, BShape.Block, yy == y - 1 ? BMat.Holz : BMat.Ziegel, 0, Part.Fundament);   // oberste Lage Holzsockel (Ziegel-Oberseite wirkte als weißes Band)
-            for (int k = 0; k < height; k++) Put(p, x, y + k, z, s, BMat.Holz, rot, Part.Gelaender);
-            p.Ground.Add((x, bottom, z));
+            float fb = u.Low(new Rect2(at - new Vector2(t / 2, t / 2), new Vector2(t, t))), top = y + hoch;
+            p.Props.Add((new Vector3(at.X, (fb - 0.05f + top) / 2, at.Y), new Vector3(t, top - fb + 0.05f, t), name, Mat.Wood));
         }
         for (int side = 0; side < 4; side++)
         {
-            var sf = new LandBau.Frame(x0, z0, x1, z1, (b.YardGate + side) % 4);
-            for (int u = 0; u <= sf.Wu; u++)
+            int sd = (b.YardGate + side) % 4;
+            var sf = new LandBau.Frame(x0, z0, x1, z1, sd);
+            var o = sf.Out; var uu = sf.U;
+            int prevY = int.MinValue;
+            // Kante zwischen Zelle k−1 und k auf der Lattenlinie
+            Vector2 Kante(int k) { var c = sf.At(k, 0); return new Vector2(c.x + 0.5f, c.z + 0.5f) - new Vector2(uu.x, uu.z) * 0.5f + new Vector2(o.x, o.z) * 0.45f; }
+            for (int k = 0; k <= sf.Wu; k++)
             {
-                var c = sf.At(u, 0);
-                bool corner = u == 0 || u == sf.Wu;
-                if (side == 0 && u >= g0 && u < g0 + GateW) continue;                     // Toröffnung 4 m
-                if (side == 0 && (u == g0 - 1 || u == g0 + GateW)) { Cell(c.x, c.z, BShape.Saeule, 0, 2); continue; }   // Torpfosten
-                if (corner) { Cell(c.x, c.z, BShape.Saeule, 0, 1); continue; }
-                if (p.State == PoiState.Zerstoert && rg.Chance(0.2)) continue;            // fehlende Zaunfelder
-                Cell(c.x, c.z, (BShape)(side == 0 ? latten : koppel), sf.WallRot(true), 1);
+                var c = sf.At(k, 0);
+                bool ecke = k == 0 || k == sf.Wu;
+                bool tor = side == 0 && k >= g0 && k < g0 + GateW;
+                bool luecke = !ecke && !tor && p.State == PoiState.Zerstoert && rg.Chance(0.12);   // fehlende Zaunfelder (S-Zaunlücken)
+                if (tor || luecke)
+                {
+                    if (prevY != int.MinValue && !tor) Pfosten(Kante(k), prevY, 0.12f, 1.05f, "Zaunpfosten");   // Ende vor der Lücke
+                    prevY = int.MinValue;
+                    continue;
+                }
+                var strip = Musterhaus.ZaunStreifen(c.x, c.z, o);
+                float hi = MathF.Max(MathF.Max(u.Ground(strip.Position.X, strip.Position.Y), u.Ground(strip.End.X, strip.Position.Y)), MathF.Max(u.Ground(strip.Position.X, strip.End.Y), u.Ground(strip.End.X, strip.End.Y)));
+                int y = (int)MathF.Ceiling(hi - 0.05f);
+                if (ecke && zaunY.TryGetValue((c.x, c.z), out int yc)) y = yc;
+                else if (ecke)
+                {
+                    int rr = c.x == x0 ? (c.z == z0 ? 2 : 1) : (c.z == z0 ? 3 : 0);
+                    Put(p, c.x, y, c.z, (BShape)corner, BMat.Holz, rr, Part.Gelaender);
+                }
+                else Put(p, c.x, y, c.z, (BShape)latten, BMat.Holz, (sd + 2) & 3, Part.Gelaender);
+                zaunY[(c.x, c.z)] = y;
+                p.Ground.Add((c.x, y, c.z));
+                float lo = u.Low(strip);
+                if (y - lo > 0.02f)
+                {
+                    // Latten laufen bis ins Gelände (Musterhaus R1l): je Latte ein Stück gleicher Breite unter dem Zaunblock
+                    var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.05f;
+                    for (int li = 0; li < nl; li++)
+                    {
+                        float t = (li + 0.5f) / nl - 0.5f, bw = 0.6f / nl;
+                        var sz = alongX ? new Vector3(bw, hgt, 0.1f) : new Vector3(0.1f, hgt, bw);
+                        p.Props.Add((new Vector3(sc.X + (alongX ? t : 0), lo - 0.05f + hgt / 2, sc.Y + (alongX ? 0 : t)), sz, "Zaunsockel", Mat.Wood));
+                    }
+                }
+                if (prevY == int.MinValue && k > 0 && !(side == 0 && k == g0 + GateW)) Pfosten(Kante(k), y, 0.12f, 1.05f, "Zaunpfosten");          // Anfang nach Lücke/Tor
+                else if (prevY != int.MinValue && prevY != y) Pfosten(Kante(k), Math.Max(prevY, y), 0.12f, 1.05f, "Zaunpfosten");   // Höhenstufe
+                prevY = y;
             }
         }
-        // Hoftor (Katalog hoftor_4x1, PR #47): Flügel offen nach außen auf dem Geländeniveau der Tormitte
+        // Eckpfosten außen an allen vier Ecken (fasst Latten- und Sockelenden)
+        foreach (var (ex, ez, ox, oz) in new[] { (x0, z0, -1, -1), (x1, z0, 1, -1), (x0, z1, -1, 1), (x1, z1, 1, 1) })
+            if (zaunY.TryGetValue((ex, ez), out int yy))
+                Pfosten(new Vector2(ex + 0.5f + ox * 0.45f, ez + 0.5f + oz * 0.45f), yy, 0.12f, 1.05f, "Zaunpfosten");
+        // Torpfosten 16 cm, 1,35 m an beiden Seiten des Hoftors
+        {
+            var o = f.Out; var uu = f.U;
+            foreach (int k in new[] { g0, g0 + GateW })
+            {
+                var c = f.At(k, 0);
+                var at = new Vector2(c.x + 0.5f, c.z + 0.5f) - new Vector2(uu.x, uu.z) * 0.5f + new Vector2(o.x, o.z) * 0.45f;
+                var nb = f.At(k == g0 ? g0 - 1 : g0 + GateW, 0);
+                int yy = zaunY.TryGetValue((nb.x, nb.z), out int y1) ? y1 : (int)MathF.Ceiling(u.Ground(at.X, at.Y) - 0.05f);
+                Pfosten(at, yy, 0.16f, 1.35f, "Torpfosten");
+            }
+        }
+        // Hoftor (Katalog hoftor_4x1, PR #47): Flügel offen nach außen, Angel auf der Lattenlinie, Geländeniveau der Tormitte
         var gm = f.At(g0 + GateW / 2, 0);
-        LandBau.GateLeaves(p, f, g0, GateW, "hoftor_4x1", (int)MathF.Ceiling(Ground(gm.x, gm.z) - 0.25f));
+        LandBau.GateLeaves(p, f, g0, GateW, "hoftor_4x1", (int)MathF.Ceiling(u.Ground(gm.x + 0.5f, gm.z + 0.5f) - 0.05f), 0.05f);
     }
 }
 
@@ -119,6 +172,7 @@ public sealed partial class WorldGen
         {
             // kleine Streuung der Maße (ganze Meter), gespiegelt entlang u
             int ju = Math.Max(4, du - r.Int(0, 3)), jv = Math.Max(4, dv - r.Int(0, 2));
+            if (kind == BuildingKind.Farmhouse) { ju = du; jv = dv; }   // Musterhaus-Körper 10 × 8 fest (Bauernhaus.Plan), Veranda/Schornstein außerhalb
             float uc = u0 + ju / 2f, vc = v0 + jv / 2f;
             int dr = door;
             if (mirror) { uc = Hof.Width - uc; if (door is 1 or 3) dr = 4 - door; }

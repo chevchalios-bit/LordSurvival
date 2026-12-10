@@ -48,7 +48,8 @@ public static class PoiLaendlichTest
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
         var variants = new Dictionary<BuildingKind, HashSet<int>>();
-        int n = 0, maxCells = 0, litterB = 0; long cells = 0, litterN = 0;
+        int n = 0, maxCells = 0, litterB = 0, s1Min = int.MaxValue, farmhouses = 0; long cells = 0, litterN = 0;
+        var dekoSets = new HashSet<string>();
         var lintel = PoiBlocks.Lintel;
         foreach (var w in worlds)
             foreach (var s in w.Settlements)
@@ -86,6 +87,14 @@ public static class PoiLaendlichTest
                     if (litter.Count == 0) problems.Add($"{id}: ohne Streugut");
                     foreach (var o in b.Openings.Where(o => o.Door))
                         if (litter.Any(q => q.name != "Stroh" && new Vector2(q.c.X, q.c.Z).DistanceTo(o.Outside) < 0.9f)) { problems.Add($"{id}: Streugut vor Tür/Tor"); break; }
+                    // Liste S1 (GEGEN_STERIL.md): Umfeldring 0–5 m belegt
+                    {
+                        var ring = b.Footprint.Grow(5f);
+                        int outN = p.Props.Concat(p.Litter).Count(q => !b.Footprint.HasPoint(new Vector2(q.c.X, q.c.Z)) && ring.HasPoint(new Vector2(q.c.X, q.c.Z)));
+                        int need = b.State switch { PoiState.Intakt => 8, PoiState.Zerstoert => 12, _ => 15 };
+                        s1Min = Math.Min(s1Min, outN);
+                        if (outN < need) problems.Add($"{id}: Umfeld nur {outN} Teile (S1 ≥ {need})");
+                    }
                     // Schläfer (Roadmap R28): Zombie-Art „bauer“, mindestens ein Platz
                     if (b.ZombieArt != "bauer" || p.Sleepers.Count == 0) problems.Add($"{id}: ohne Schläfer/Zombie-Art ({b.ZombieArt}, {p.Sleepers.Count})");
                     // Grundplatten (gemeinsame Prüfung #18 f366f48): keine Betonfläche auf Bodenhöhe mit freier Kante > 0,55 m über Gelände
@@ -114,6 +123,10 @@ public static class PoiLaendlichTest
                                     if (x != p.X0 && x != p.X1 && z != p.Z0 && z != p.Z1) continue;
                                     if (p.Cells.ContainsKey((x, y, z))) continue;
                                     if (Near(b, x, z)) continue;
+                                    // Herdkamin (Musterhaus, S-Feuerstelle): Öffnung 1 × 1 auf Fußbodenhöhe zur freien Brennzelle im Schornsteinkasten
+                                    if (b.Kind == BuildingKind.Farmhouse && y == p.Yg && new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }.Any(d =>
+                                        (x + d.Item1 < p.X0 || x + d.Item1 > p.X1 || z + d.Item2 < p.Z0 || z + d.Item2 > p.Z1) && !p.Cells.ContainsKey((x + d.Item1, y, z + d.Item2))
+                                        && p.Cells.ContainsKey((x + d.Item1, y + 1, z + d.Item2)) && p.Cells.ContainsKey((x + d.Item1, y - 1, z + d.Item2)))) continue;
                                     gaps++;
                                 }
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
@@ -133,6 +146,20 @@ public static class PoiLaendlichTest
                             if (p.Cells.Values.Count(c => c.Part == PoiBlocks.Part.Gelaender) < 4) problems.Add($"{id}: Stall ohne Boxen");
                             break;
                         case BuildingKind.Farmhouse:
+                        {
+                            // Musterhaus-Körper (Lord 10.12.): Brennzelle 1 × 1 × 1 frei hinter der Kaminöffnung (S-Feuerstelle), Platz für Schornstein
+                            // hinten und Veranda vorn frei von Nachbargebäuden, Deko-Vielfalt je Haus (S-Vielfalt)
+                            var back = b.DoorSide switch { 0 => new Vector2(0, 1), 1 => new Vector2(-1, 0), 2 => new Vector2(0, -1), _ => new Vector2(1, 0) };
+                            var reach = b.Plot.Merge(new Rect2(b.Footprint.GetCenter() + back * (MathF.Abs(back.X) > 0 ? b.Size.X : b.Size.Y) / 2 + back * 1.5f - Vector2.One * 0.5f, Vector2.One));
+                            foreach (var o2 in s.Buildings) if (o2 != b && o2.Plot.Grow(0.3f).Intersects(reach.Grow(-0.3f))) { problems.Add($"{id}: Bauernhaus überdeckt {o2.Kind}"); break; }
+                            var hearth = p.Cells.Keys.Where(k => k.y == p.Yg).Select(k => (k.x, k.z)).ToHashSet();
+                            bool fire = Enumerable.Range(p.X0 - 1, p.X1 - p.X0 + 3).Any(x => Enumerable.Range(p.Z0 - 1, p.Z1 - p.Z0 + 3).Any(z =>
+                                (x < p.X0 || x > p.X1 || z < p.Z0 || z > p.Z1) && !p.Cells.ContainsKey((x, p.Yg, z)) && p.Cells.ContainsKey((x, p.Yg - 1, z)) && p.Cells.ContainsKey((x, p.Yg + 1, z))
+                                && !p.Props.Any(q => MathF.Abs(q.c.X - x - 0.5f) < 0.5f + q.s.X / 2 - 0.01f && MathF.Abs(q.c.Z - z - 0.5f) < 0.5f + q.s.Z / 2 - 0.01f && q.c.Y - q.s.Y / 2 < p.Yg + 1 && q.c.Y + q.s.Y / 2 > p.Yg)));
+                            if (!fire) problems.Add($"{id}: keine freie Brennzelle 1 × 1 × 1");
+                            dekoSets.Add(string.Join(",", p.Deko.Where(d => d.set.StartsWith("dm:")).Select(d => d.set).OrderBy(x => x)));
+                            farmhouses++;
+                        }
                             if (!p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) problems.Add($"{id}: Bauernhaus ohne Schornstein");
                             if (b.Porch == 0 && b.AnnexSide < 0) problems.Add($"{id}: Bauernhaus ohne Veranda und Anbau");
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster && c.Shape == PoiBlocks.WindowFrame)) problems.Add($"{id}: Bauernhaus ohne Fenster");
@@ -147,13 +174,15 @@ public static class PoiLaendlichTest
                     var q2 = DesignOf(w, s, bi);
                     if (q2.Cells.Count != p.Cells.Count || q2.Cells.Any(kv => !p.Cells.TryGetValue(kv.Key, out var c0) || c0.Shape != kv.Value.Shape || c0.Rot != kv.Value.Rot)) problems.Add($"{id}: Entwurf nicht reproduzierbar");
                 }
+        bool dekoSatz = DekoModelle.Teile().Any();   // Deko-Satz (PR #63) kommt mit dem Musterhaus auf main
+        if (dekoSatz && farmhouses >= 4 && dekoSets.Count < farmhouses / 2) problems.Add($"S-Vielfalt: nur {dekoSets.Count} verschiedene Deko-Sätze in {farmhouses} Bauernhäusern");
         foreach (var k in Kinds)
         {
             foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                 if (seen.GetValueOrDefault((k, st)) == 0) problems.Add($"{k} {st} kommt in keiner Welt vor");
             if (variants.GetValueOrDefault(k)?.Count is not >= 3) problems.Add($"{k}: nur {variants.GetValueOrDefault(k)?.Count ?? 0} Varianten");
         }
-        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
+        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile, Umfeld min. {s1Min}, Bauernhäuser gut erhalten {farmhouses} mit {(dekoSatz ? dekoSets.Count.ToString() : "– (Deko-Satz #63 fehlt)")} verschiedenen Deko-Sätzen; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
         return (problems.Count == 0, problems.Count == 0 ? detail : string.Join("; ", problems.Take(12)) + $" ({problems.Count} Befunde) · " + detail);
     }
 
@@ -175,7 +204,8 @@ public static class PoiLaendlichTest
     private static (bool, string) Farms(List<WorldGen> worlds)
     {
         var problems = new List<string>();
-        int farms = 0, fences = 0, layouts = 0;
+        int farms = 0, fences = 0, layouts = 0, zaunEnden = 0;
+        float zaunFuss = 0;
         var forms = new HashSet<string>();
         foreach (var w in worlds)
             foreach (var s in w.Settlements.Where(s => s.Type == SettlementType.Farm))
@@ -198,6 +228,15 @@ public static class PoiLaendlichTest
                 int fc = p.Cells.Count(kv => kv.Value.Part == PoiBlocks.Part.Gelaender && !(kv.Key.x >= p.X0 - 3 && kv.Key.x <= p.X1 + 3 && kv.Key.z >= p.Z0 - 3 && kv.Key.z <= p.Z1 + 3));
                 fences += fc;
                 if (house.State != PoiState.Ruine && fc < 60) problems.Add($"{s.Name}: Zaun fehlt ({fc} Felder)");
+                // Nachtrag S-Anschluss (Lord 9.12., Bau/Welt P1 hof_e5): Ecken geschlossen, keine offenen Enden, Zaunfuß ≤ 2 cm auf dem Gelände
+                if (house.State != PoiState.Ruine)
+                {
+                    var zc = MusterhausAussen.ZaunCheck(p, (x, z) => w.Height(x, z));
+                    zaunEnden += zc.enden; zaunFuss = MathF.Max(zaunFuss, zc.fuss);
+                    if (zc.enden > 0) problems.Add($"{s.Name} ({house.State}): {zc.enden} offene Zaunenden");
+                    if (house.State == PoiState.Intakt && zc.ecken != 4) problems.Add($"{s.Name}: {zc.ecken} Zaunecken statt 4");
+                    if (zc.fuss > 0.02f) problems.Add($"{s.Name}: Zaunfuß {zc.fuss:0.00} m über Gelände");
+                }
                 // Tor: 4 Zellen frei in der Mitte der Torseite
                 var f = new LandBau.Frame((int)yard.Position.X, (int)yard.Position.Y, (int)yard.End.X - 1, (int)yard.End.Y - 1, house.YardGate);
                 for (int u = f.Wu / 2 - Hof.GateW / 2; u < f.Wu / 2 + Hof.GateW / 2; u++)
@@ -207,7 +246,7 @@ public static class PoiLaendlichTest
                 }
             }
         if (farms == 0) problems.Add("keine Höfe");
-        string detail = $"{farms} Höfe, {forms.Count} verschiedene Anordnungen, Ø {(farms > 0 ? fences / farms : 0)} Zaunfelder";
+        string detail = $"{farms} Höfe, {forms.Count} verschiedene Anordnungen, Ø {(farms > 0 ? fences / farms : 0)} Zaunfelder, offene Zaunenden {zaunEnden}, Zaunfuß max {zaunFuss:0.000} m";
         return (problems.Count == 0, problems.Count == 0 ? detail : string.Join("; ", problems.Take(12)) + $" ({problems.Count} Befunde) · " + detail);
     }
 }

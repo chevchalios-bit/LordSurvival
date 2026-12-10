@@ -51,7 +51,7 @@ internal static class Musterhaus
     const int StairMirror = 32;   // gespiegelt: Geländer zur offenen Flurseite (x 6), Vorschau geprüft
     static BShape StairRail => (BShape)Blocks.Find("trh_3_2");   // Lauf ohne eigenes Geländer; durchgehender Handlauf als Schrägteil (Deko "handlauf")
 
-    static readonly (int x, int z, Vector2 o)[] GroundWindows =
+    internal static readonly (int x, int z, Vector2 o)[] GroundWindows =
     {
         (2, D, new(0, 1)),                       // Küche vorn zur Veranda
         (0, 7, new(-1, 0)), (0, 2, new(-1, 0)),  // Küche, Wohnzimmer links
@@ -61,6 +61,14 @@ internal static class Musterhaus
     static readonly (int x, int z)[] UpperWindows = { (2, D), (6, D), (0, 8), (0, 2), (W, 2), (W, 7), (2, 0), (6, 0) };   // Westfenster vorn ins Bad (z 8), nicht in die Querwand z 7
 
     public static void Design(WorldGen w, Building b, Plan p, Rng r)
+    {
+        Koerper(w, b, p, r);
+        MusterhausAussen.Aussen(w, p, b, p.X0, p.Z0, r);   // Fassade/Grundstück/Haustechnik (Helfer-Thread, Lord 9.12. 11:24)
+    }
+
+    /// <summary>Haus ohne Grundstück (Wände, Decke, Treppe, Dach, Kamin, Veranda, Einrichtung): Musterhaus.Design ruft es mit den abgenommenen
+    /// Baustoffen, das Bauernhaus (POI-Bauer 1, Lord 10.12. „Musterhaus als Maßstab“) mit seinen Varianten. Örtlich: Haustür +z, Grundriss 8 × 10.</summary>
+    internal static void Koerper(WorldGen w, Building b, Plan p, Rng r, BMat wandEG = BMat.HolzGestrichen, BMat wandOG = BMat.HolzGestrichen, BMat dach = BMat.Schindel)
     {
         p.OwnState = true;
         p.Door = true;
@@ -93,8 +101,8 @@ internal static class Musterhaus
         var doors = b.Openings.Where(o => o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winG = b.Openings.Where(o => !o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winU = UpperWindows.Select(t => L(t.x, t.z)).ToHashSet();
-        OuterWalls(p, Y, BMat.HolzGestrichen, doors, winG, Geschoss);   // gestrichene Stülpschalung (TA 90bd3466, ref_02/ref_06)
-        OuterWalls(p, Up, BMat.HolzGestrichen, new HashSet<(int, int)>(), winU);
+        OuterWalls(p, Y, wandEG, doors, winG, Geschoss);   // gestrichene Stülpschalung (TA 90bd3466, ref_02/ref_06)
+        OuterWalls(p, Up, wandOG, new HashSet<(int, int)>(), winU);
         Trim(p, doors);
 
         // Geschossdecke (Holzbalkendecke), Treppenloch über dem Treppenlauf
@@ -187,7 +195,7 @@ internal static class Musterhaus
         }
         // Satteldach, First längs (z), Giebel zur Straße und nach hinten; Dachboden mit Giebelfenster vorn
         var keep = (p.X0, p.Z0, p.X1, p.Z1);
-        var mats = (BMat.HolzGestrichen, BMat.HolzGestrichen, BMat.Putz, BMat.Holz, BMat.Schindel, PlinthMat, BMat.Holz);   // Dach Bitumenschindeln
+        var mats = (wandOG, wandOG, BMat.Putz, BMat.Holz, dach, PlinthMat, BMat.Holz);   // Dach Bitumenschindeln
         GableRoof(p, Roof, mats, false);
         var gw = L(4, D);
         if (p.Cells.TryGetValue((gw.Item1, Roof + 1, gw.Item2), out var gc) && gc.Part == Part.Giebel)
@@ -227,7 +235,6 @@ internal static class Musterhaus
         { var (x, z) = L(6, 0); StepsAt(w, p, (x, z), (0, -1), BMat.Holz, 0, PlinthMat); p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), new Vector2(0, -1), Y, false)); }
 
         Einrichtung(b, p, r);
-        MusterhausAussen.Aussen(w, p, b, p.X0, p.Z0, r);   // Fassade/Grundstück/Haustechnik (Helfer-Thread, Lord 9.12. 11:24)
     }
 
     // ------------------------------------------------------------------ Einrichtung (S13–S18)

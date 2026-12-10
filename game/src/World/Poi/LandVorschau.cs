@@ -28,6 +28,7 @@ public partial class LandVorschau : Node3D
         string seed = spec.Length > 2 ? spec[2] : "LORD-16";
         string want = System.Environment.GetEnvironmentVariable("LS_LAND_VAR") ?? "";
         bool hof = System.Environment.GetEnvironmentVariable("LS_LAND_HOF") == "1";
+        int seite = int.TryParse(System.Environment.GetEnvironmentVariable("LS_LAND_SEITE"), out int sd0) ? sd0 : -1;   // nur Gebäude mit dieser Haustürseite (gedrehte Bauernhäuser, Bau/Welt R76)
         WorldGen w = null; (Settlement s, Building b, int i) pick = default;
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
         {
@@ -36,6 +37,7 @@ public partial class LandVorschau : Node3D
             pick = w.Settlements.Where(s => !hof || s.Type == SettlementType.Farm).OrderBy(s => s.Type == SettlementType.Farm ? 0 : 1).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                 .Where(x => x.b.Kind == kind && x.b.State == state && (want.Length == 0 || PoiBlocks.VariantOf(x.b).Contains(want))
+                    && (seite < 0 || x.b.DoorSide == seite)
                     && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
                 .FirstOrDefault();
             if (pick.b != null) { seed = sd; break; }

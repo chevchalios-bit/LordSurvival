@@ -730,8 +730,13 @@ public sealed partial class WorldGen
         });
     }
 
+    /// <summary>Örtlicher Rahmen beim Entwurf eines gedrehten Gebäudes (PlanDrehung, POI-Bauer 1, ab ls-gen-3.1): bildet Entwurfskoordinaten
+    /// auf die Welt ab, damit Fundament, Stufen und Veranda das Gelände am echten Ort abfragen. Nur während des Entwurfs gesetzt, je Thread.</summary>
+    [ThreadStatic] internal static Func<Vector2, Vector2> Ortsrahmen;
+
     public float Height(float x, float z)
     {
+        if (Ortsrahmen != null) { var ov = Ortsrahmen(new Vector2(x, z)); x = ov.X; z = ov.Y; }
         float fx = Math.Clamp((x + Half) / Cell, 0, N - 1.001f);
         float fz = Math.Clamp((z + Half) / Cell, 0, N - 1.001f);
         int i = (int)fx, j = (int)fz;
@@ -754,12 +759,14 @@ public sealed partial class WorldGen
 
     public float RoadMask(float x, float z)
     {
+        if (Ortsrahmen != null) { var ov = Ortsrahmen(new Vector2(x, z)); x = ov.X; z = ov.Y; }
         int i = (int)MathF.Round((x + Half) / Cell), j = (int)MathF.Round((z + Half) / Cell);
         return RoadMaskAtIndex(i, j);
     }
 
     public float DirtMask(float x, float z)
     {
+        if (Ortsrahmen != null) { var ov = Ortsrahmen(new Vector2(x, z)); x = ov.X; z = ov.Y; }
         int i = (int)MathF.Round((x + Half) / Cell), j = (int)MathF.Round((z + Half) / Cell);
         return DirtMaskAtIndex(i, j);
     }

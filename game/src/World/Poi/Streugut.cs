@@ -18,6 +18,12 @@ internal static class Streugut
     public static PoiBlocks.KindDesign With(PoiBlocks.KindDesign design) => (w, b, p, r) =>
     {
         design(w, b, p, r);
+        // gemeinsame Bausteine gegen „steril“ (Poi/Umfeld.cs, POI-Designer): S6 vernagelte Fenster, S3 Weg (Bauernhaus außerhalb eines Hofs), S8 Bewuchs-Anker;
+        // S1 Umfeldring liefert Add unten (ländliche Teile), S2 Zaun ist der Hofzaun (Hof.Fence)
+        var u = new Umfeld.Ctx(w, b, p);
+        Umfeld.Boarded(u);
+        if (b.Kind == BuildingKind.Farmhouse && b.YardGate < 0 && b.Yard.Size == Vector2.Zero) Umfeld.Path(u);
+        if (b.Kind != BuildingKind.Farmhouse) Umfeld.Anchors(u);   // Bauernhaus: Bewuchs wie Musterhaus (eigene Efeu-Stellen), kein Efeu unter dem Verandadach
         Add(w, b, p);
         Sleepers(b, p);
     };
@@ -93,14 +99,16 @@ internal static class Streugut
         var outside = new List<(Vector2 c, (int x, int z) n)>();
         for (int x = p.X0; x <= p.X1; x++) { outside.Add((new Vector2(x + 0.5f, p.Z0 - 0.9f), (0, -1))); outside.Add((new Vector2(x + 0.5f, p.Z1 + 1.9f), (0, 1))); }
         for (int z = p.Z0; z <= p.Z1; z++) { outside.Add((new Vector2(p.X0 - 0.9f, z + 0.5f), (-1, 0))); outside.Add((new Vector2(p.X1 + 1.9f, z + 0.5f), (1, 0))); }
-        int nOut = (int)MathF.Round(outside.Count * d * 0.22f);
-        for (int i = 0, tries = 0; i < nOut && tries < nOut * 6; tries++)
+        // Liste S1 (GEGEN_STERIL.md): Umfeldring belegt, Intakt ≥ 8, Zerstört ≥ 12, Ruine ≥ 15 Teile
+        int minOut = p.State switch { PoiState.Intakt => 8, PoiState.Zerstoert => 12, _ => 15 };
+        int nOut = Math.Max(minOut, (int)MathF.Round(outside.Count * d * 0.22f));
+        for (int i = 0, tries = 0; i < nOut && tries < nOut * 12; tries++)
         {
             var (c0, nrm) = outside[r.Int(0, outside.Count)];
-            var c = c0 + new Vector2(nrm.x, nrm.z) * r.Range(-0.3f, 1.0f) + new Vector2(nrm.z, nrm.x) * r.Range(-0.4f, 0.4f);
+            var c = c0 + new Vector2(nrm.x, nrm.z) * r.Range(-0.3f, tries > nOut * 4 ? 3.2f : 1.4f) + new Vector2(nrm.z, nrm.x) * r.Range(-0.4f, 0.4f);
             if (NearOpening(c, 2.6f)) continue;
             bool alongX = nrm.z != 0;
-            int kind = r.Int(0, 7);
+            int kind = r.Int(0, 11);
             Vector2 half = kind switch
             {
                 0 => new Vector2(0.3f, 0.3f),                                           // Fass stehend
@@ -109,6 +117,10 @@ internal static class Streugut
                 3 => alongX ? new Vector2(1.0f, 0.3f) : new Vector2(0.3f, 1.0f),        // Brettstapel
                 4 => new Vector2(0.2f, 0.2f),                                           // Eimer
                 5 => new Vector2(0.2f, 0.12f),                                          // Kanister
+                7 => new Vector2(0.35f, 0.35f),                                         // Reifen
+                8 => alongX ? new Vector2(0.62f, 0.42f) : new Vector2(0.42f, 0.62f),    // Palette
+                9 => alongX ? new Vector2(1.1f, 0.25f) : new Vector2(0.25f, 1.1f),      // Holzstapel
+                10 => new Vector2(0.6f, 0.6f),                                          // Schuttkegel
                 _ => new Vector2(0.4f, 0.3f),                                           // Säcke
             };
             if (!Free(c, half)) continue;
@@ -125,6 +137,20 @@ internal static class Streugut
                     break;
                 case 4: Put(c, y, new Vector3(0.3f, 0.3f, 0.3f), "Eimer", Mat.Steel); break;
                 case 5: Put(c, y, S(0.35f, 0.45f, 0.17f), "Kanister", Mat.Steel); break;
+                case 7:
+                    int nr = r.Int(1, 4);
+                    for (int k = 0; k < nr; k++) Put(c + new Vector2(r.Range(-0.04f, 0.04f), r.Range(-0.04f, 0.04f)), y + k * 0.2f, new Vector3(0.66f, 0.2f, 0.66f), "Reifen", Mat.Roof);
+                    break;
+                case 8: Put(c, y, S(1.2f, 0.14f, 0.8f), "Palette", Mat.Wood); break;
+                case 9: LandBau.Firewood(p, new Vector3(c.X, y, c.Y), alongX, 2.0f, r.Range(0.6f, 1.1f)); break;
+                case 10:
+                    // Schuttkegel aus Ziegelbrocken
+                    for (int k = 0; k < 7; k++)
+                    {
+                        float a = k * 0.9f, rr = k == 0 ? 0 : 0.35f;
+                        Put(c + new Vector2(MathF.Cos(a), MathF.Sin(a)) * rr, y + (k == 0 ? 0.12f : 0), new Vector3(r.Range(0.2f, 0.35f), r.Range(0.1f, 0.2f), r.Range(0.15f, 0.3f)), "Schutt", Mat.Brick);
+                    }
+                    break;
                 default:
                     Put(c, y, S(0.8f, 0.22f, 0.5f), "Sack", Mat.Carpet);
                     if (r.Chance(0.5)) Put(c + new Vector2(0.05f, 0.05f), y + 0.22f, S(0.75f, 0.2f, 0.45f), "Sack", Mat.Carpet);
