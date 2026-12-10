@@ -21,6 +21,7 @@ public static class WaffenTest
             catch (Exception e) { GD.Print("STACK " + e); res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
         }
         Try("Waffen: Werte aus waffen.json", DefsTest);
+        Try("Assets: PNG nur mit Chunks, die Godots PNG-Leser verträgt (Release-Export)", PngChunkTest);
         Try("Waffen: Modelle mit Griffmarkern", ModelTest);
         Try("Waffen: Hand-IK erreicht den Griff", IkTest);
         Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
@@ -657,5 +658,29 @@ public static class WaffenTest
         }
         catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
         finally { cam.Free(); }
+    }
+
+    /// <summary>Ober-QS 10.12. (P1 Release-Export): Zusatz-Chunks wie cICP/eXIf/oFFs lassen Godots PNG-Leser beim Export mit
+    /// „Not a PNG file“ abbrechen. Alle PNGs unter res://assets dürfen nur IHDR, PLTE, tRNS, sRGB, IDAT, IEND enthalten.</summary>
+    private static (bool, string) PngChunkTest()
+    {
+        var erlaubt = new HashSet<string> { "IHDR", "PLTE", "tRNS", "sRGB", "IDAT", "IEND" };
+        var root = ProjectSettings.GlobalizePath("res://assets");
+        int n = 0; var schlecht = new List<string>();
+        foreach (var f in System.IO.Directory.EnumerateFiles(root, "*.png", System.IO.SearchOption.AllDirectories))
+        {
+            n++;
+            var d = System.IO.File.ReadAllBytes(f); int i = 8; var fremd = new SortedSet<string>();
+            while (i + 8 <= d.Length)
+            {
+                int len = (d[i] << 24) | (d[i + 1] << 16) | (d[i + 2] << 8) | d[i + 3];
+                var t = System.Text.Encoding.ASCII.GetString(d, i + 4, 4);
+                if (!erlaubt.Contains(t)) fremd.Add(t);
+                if (len < 0) break;
+                i += 12 + len;
+            }
+            if (fremd.Count > 0) schlecht.Add($"{System.IO.Path.GetRelativePath(root, f)} ({string.Join(",", fremd)})");
+        }
+        return (n > 0 && schlecht.Count == 0, $"{n} PNG geprüft, unerlaubte Chunks: {(schlecht.Count == 0 ? "keine" : string.Join("; ", schlecht))}");
     }
 }
