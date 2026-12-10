@@ -44,12 +44,13 @@ uniform sampler2DArray asph_scan_nrm : hint_default_black, filter_linear_mipmap_
 uniform float asph_scan_m = 2.2;   // Kachel in m
 uniform sampler2D asph_korn : filter_linear_mipmap_anisotropic, repeat_enable;   // 4 m: R/G Korn, B Splitt, A Ausfransung
 // Leistungsprüfer #77 (Tageslauf 10.12.: +0,27 ms): Messschalter je Zweig (LS_AUS=asphaltkorn|asphaltrisse|asphaltloch) und
-// Fernton = Mittel der Scanlagen 0/1, einmal auf der CPU berechnet (Art.Init), fern ohne Abfrage
+// Fernton = lineares Mittel der Scanlagen 0/1 (Code-QS R18: aus den BPTC-Lagen linear gemittelt, Konstanten), fern ohne Abfrage
 uniform bool asph_korn_aktiv = true;
 uniform bool asph_risse_aktiv = true;
 uniform bool asph_loch_aktiv = true;
-uniform vec3 asph_fern_0 = vec3(0.050, 0.046, 0.041);
-uniform vec3 asph_fern_1 = vec3(0.070, 0.066, 0.060);
+uniform vec3 asph_fern_0 = vec3(0.0499, 0.0460, 0.0409);
+uniform float asph_fern_rau = 0.905;   // Mittel der Lagen-Alpha (Rauheit)
+uniform vec3 asph_fern_1 = vec3(0.0799, 0.0750, 0.0679);
 
 uniform float baum_weite = 0.0;            // Walddach (Bau/Welt P1 8.12.): Bäume enden hier (TerrainManager.TreeDistance), 0 = aus
 uniform vec2 baum_mitte = vec2(0.0);       // Mittelpunkt der Baumabschnitte (Spielerposition beim Abtasten)
@@ -354,7 +355,7 @@ void fragment() {
 		vec2 su = p / asph_scan_m, gx = dwx / asph_scan_m, gy = dwy / asph_scan_m;
 		mat2 R = mat2(vec2(0.7986, 0.6018), vec2(-0.6018, 0.7986));
 		vec2 su2 = R * su + vec2(0.37, 0.71);
-		vec4 s0 = vec4(asph_fern_0, 0.86), n0 = vec4(0.5, 0.5, 0.5, 1.0);
+		vec4 s0 = vec4(asph_fern_0, asph_fern_rau), n0 = vec4(0.5, 0.5, 0.5, 1.0);
 		if (asph_scan_aktiv && r_nah > 0.0) {
 			// Anti-Kachel-Drehung nur in einem schmalen Band (~10 % der Pixel doppelt statt ~30 %); Normale nur bis 18 m
 			float sh = smoothstep(0.45, 0.55, clamp((n_mid - 0.55) / 0.53, 0.0, 1.0));

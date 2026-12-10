@@ -38,17 +38,6 @@ public static class Art
         {
             Terrain.SetShaderParameter("asph_scan_alb", sa); Terrain.SetShaderParameter("asph_scan_nrm", sn);
             Terrain.SetShaderParameter("asph_scan_aktiv", true);
-            // Fernton (Leistungsprüfer #77 10.12.): Mittelwert der Lagen 0 (frisch) und 1 (ausgeblichen) einmal auf der CPU, fern ohne Abfrage
-            for (int l = 0; l < 2; l++)
-            {
-                var im = sa.GetLayerData(l);
-                if (im == null) continue;
-                im = (Image)im.Duplicate(); if (im.IsCompressed()) im.Decompress();
-                im.ClearMipmaps();
-                while (im.GetWidth() > 1 || im.GetHeight() > 1) im.Resize(Math.Max(1, im.GetWidth() / 2), Math.Max(1, im.GetHeight() / 2), Image.Interpolation.Bilinear);   // Halbieren = 2×2-Mittel bis 1 px
-                var c = im.GetPixel(0, 0).SrgbToLinear();
-                Terrain.SetShaderParameter(l == 0 ? "asph_fern_0" : "asph_fern_1", new Vector3(c.R, c.G, c.B));
-            }
         }
         // Messschalter je Zweig (Leistungsprüfer Tageslauf 11.12.): ohne LS_AUS bleibt alles an, Uniform-Verzweigung kostet nichts
         Terrain.SetShaderParameter("asph_korn_aktiv", !LordSurvival.Env.EnvController.Aus("asphaltkorn"));
