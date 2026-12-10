@@ -461,7 +461,9 @@ public static class WaffenTest
             }
             long per = (GC.GetAllocatedBytesForCurrentThread() - b0 - wechselB) / 600;
             bool gemeldet = WeaponRig.ArmeFehlerGemeldet;
-            return (per < 64 && gemeldet, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild ohne den Wechsel, Wechsel einmalig {wechselB} B, Fehlermeldung einmal sichtbar: {gemeldet}");
+            // Wechselbild eigene Grenze 32 KB (Code-QS 10.12.). Die früheren 1,5-MB-Ausreißer waren das erste Laden von axt.glb in den
+            // Modell-Cache (je nach Testreihenfolge im Fenster); der Vorlauf über die Axt lädt es jetzt vorher, im Fenster bleibt nur Instanziieren.
+            return (per < 64 && wechselB <= 32 * 1024 && gemeldet, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild ohne den Wechsel, Wechsel einmalig {wechselB} B (Grenze 32768 B), Fehlermeldung einmal sichtbar: {gemeldet}");
         }
         catch (Exception e) { return (false, "Ausnahme ohne Arme: " + e.Message); }
         finally { WeaponRig.ArmsPath = alt; WeaponRig.Ego7Path = alt7; cam.Free(); }

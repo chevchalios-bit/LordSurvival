@@ -44,7 +44,7 @@ public partial class WeaponRig : Node3D
     public WeaponDef Def { get; private set; } = new();
     /// <summary>Messlauf (LS_MESS_START_FAUST=1): mit leeren Händen starten, bis die Messstrecke den ersten Wechsel macht (Beleg Regel R
     /// für Spieler, die nicht mit einer Ego7-Waffe starten).</summary>
-    public bool ErzwingeFaust = OS.GetEnvironment("LS_MESS_START_FAUST") == "1";
+    public bool ErzwingeFaust = OS.GetEnvironment("LS_MESS_START_FAUST") == "1" && OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 };   // nur im Waffen-Messlauf
     public bool Swinging => _swingT >= 0;
     /// <summary>Fortschritt des laufenden Schwungs 0–1, sonst -1.</summary>
     public float? DebugPhase;
@@ -538,6 +538,14 @@ public partial class WeaponRig : Node3D
         _warmFrames = 3;
     }
     private readonly List<Node3D> _warmNodes = new();
+    /// <summary>Code-QS 10.12.: Der Vorwärmknoten hängt an der Kamera – wird das Rig vorher freigegeben, gibt es ihn hier mit frei.</summary>
+    public override void _ExitTree() => WarmFreigeben();
+    private void WarmFreigeben()
+    {
+        foreach (var m in _warmNodes)
+            if (GodotObject.IsInstanceValid(m)) m.QueueFree();   // auch noch nicht eingehängte (CallDeferred) Knoten: QueueFree gilt außerhalb des Baums
+        _warmNodes.Clear(); _warmFrames = 0;
+    }
     private int _warmBild;
     private bool _startLeer = true;
     private static readonly bool WarmBelegAn = OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } && DisplayServer.GetName() != "headless";
@@ -559,8 +567,7 @@ public partial class WeaponRig : Node3D
         // Leistungsprüfer 10.12.: im Messlauf (LS_MESS_WAFFEN) die Vorwärm-Bilder und das erste Bild danach als Beleg speichern
         if (_warmBild < 3 && _warmFrames > 0 && WarmBelegAn) WarmBild(++_warmBild);
         if (_warmFrames <= 0 || --_warmFrames > 0) return;
-        foreach (var m in _warmNodes) m.QueueFree();
-        _warmNodes.Clear();
+        WarmFreigeben();
     }
 
     private static T FindChildOf<T>(Node n) where T : Node
