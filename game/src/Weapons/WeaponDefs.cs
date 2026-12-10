@@ -31,10 +31,6 @@ public sealed class WeaponDef
     public Vector3[] VmKurve;
     /// <summary>Drehung der Schlaghand um die Unterarmachse im Schwungclip (Grad), damit die Finger in der Ich-Sicht den Griff sichtbar umschließen.</summary>
     public float ClipUnterarm;
-    /// <summary>Lord 10.12.: Drehung des ganzen rechten Unterarms um seine Achse (Grad), Hand und Waffe folgen, Handgelenk bleibt gerade.</summary>
-    public float ClipUnterarmKnochen;
-    /// <summary>Lord 10.12.: Arme samt Waffe um den rechten Griffpunkt drehen [x, y, z, Grad] im Kameraraum (Zweihänder).</summary>
-    public float[] ClipGruppeDreh;
     /// <summary>Optional: Kippen der Schlaghand am Handgelenk um eine Achse im Kameraraum [x, y, z, Grad], nach clip_unterarm.
     /// Zusammen mit clip_unterarm liegt so der Handrücken zum Auge und der Stiel bleibt in Schlagrichtung.</summary>
     public float[] ClipKipp;
@@ -54,6 +50,8 @@ public sealed class WeaponDef
     public Vector3? GriffMitte;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
+    /// <summary>Lord 10.12. 15:01: 7DtD-Ego 1:1 (ROT, nur privat). Arme, Finger und Waffenanker kommen unverändert aus dem 7DtD-Clip, keine IK, keine Drehung, keine Bahnrechnung.</summary>
+    public Ego7Def Ego7;
     // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
     public bool Fern => Klasse is "pistole" or "gewehr";
     public int Magazin; public string Munition; public float Kadenz, AbfallAb, Streuung = 1.5f, SerienFaktor = 2f, Nachladen = 2f;
@@ -62,6 +60,13 @@ public sealed class WeaponDef
     public (Vector3, Vector3)? RahmenR, RahmenL;   // Rückstoß senkrecht in Grad (min, max)
     /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
     public Vector3 HaltPos = new(0.2f, -0.25f, -0.36f), HaltRot;
+}
+
+/// <summary>7DtD-Ego-Clips einer Waffe (Namen im glb), Versatz der Waffe längs des Stiels am Anker Waffe7R (m).</summary>
+public sealed class Ego7Def
+{
+    public string Ruhe, Schlag, Schwer, Ziehen, Weg;
+    public float Versatz;
 }
 
 /// <summary>Lädt und hält alle Waffenwerte. Der Code liest nur Werte, keine Waffe ist fest verdrahtet (Kap. 10).</summary>
@@ -104,13 +109,18 @@ public static class WeaponDefs
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
-                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipUnterarmKnochen = Num(e, "clip_unterarm_knochen", 0f); if (e.TryGetProperty("clip_gruppe_dreh", out var cgd) && cgd.ValueKind == JsonValueKind.Array) d.ClipGruppeDreh = cgd.EnumerateArray().Select(x => x.GetSingle()).ToArray(); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f); d.RuheClip = e.TryGetProperty("ruhe_clip", out var rcj) && (rcj.ValueKind == JsonValueKind.True || rcj.ValueKind == JsonValueKind.String); d.RuheClipName = rcj.ValueKind == JsonValueKind.String ? rcj.GetString() : null; d.FingerClip = e.TryGetProperty("finger_clip", out var fcj) && fcj.ValueKind == JsonValueKind.True; d.ZiehenClip = e.TryGetProperty("ziehen_clip", out var zcj) ? zcj.GetString() : null; d.WegsteckenClip = e.TryGetProperty("wegstecken_clip", out var wcj) ? wcj.GetString() : null; if (e.TryGetProperty("griff_quer", out var gqj) && gqj.ValueKind == JsonValueKind.Array) d.GriffQuer = new Vector2(gqj[0].GetSingle(), gqj[1].GetSingle()); if (e.TryGetProperty("griff_mitte", out var gmj) && gmj.ValueKind == JsonValueKind.Array) d.GriffMitte = new Vector3(gmj[0].GetSingle(), gmj[1].GetSingle(), gmj[2].GetSingle());
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f); d.RuheClip = e.TryGetProperty("ruhe_clip", out var rcj) && (rcj.ValueKind == JsonValueKind.True || rcj.ValueKind == JsonValueKind.String); d.RuheClipName = rcj.ValueKind == JsonValueKind.String ? rcj.GetString() : null; d.FingerClip = e.TryGetProperty("finger_clip", out var fcj) && fcj.ValueKind == JsonValueKind.True; d.ZiehenClip = e.TryGetProperty("ziehen_clip", out var zcj) ? zcj.GetString() : null; d.WegsteckenClip = e.TryGetProperty("wegstecken_clip", out var wcj) ? wcj.GetString() : null; if (e.TryGetProperty("griff_quer", out var gqj) && gqj.ValueKind == JsonValueKind.Array) d.GriffQuer = new Vector2(gqj[0].GetSingle(), gqj[1].GetSingle()); if (e.TryGetProperty("griff_mitte", out var gmj) && gmj.ValueKind == JsonValueKind.Array) d.GriffMitte = new Vector3(gmj[0].GetSingle(), gmj[1].GetSingle(), gmj[2].GetSingle());
                 if (e.TryGetProperty("clip_kipp", out var ck) && ck.ValueKind == JsonValueKind.Array && ck.GetArrayLength() == 4)
                     d.ClipKipp = ck.EnumerateArray().Select(x => x.GetSingle()).ToArray();
                 if (e.TryGetProperty("vm_kurve", out var vk) && vk.ValueKind == JsonValueKind.Array)
                     d.VmKurve = vk.EnumerateArray().Select(k => new Vector3(k[0].GetSingle(), k[1].GetSingle(), k[2].GetSingle())).ToArray(); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
                 // Dauer und Trefferzeit kommen 1:1 aus dem Clip
                 if (ClipTiming(d.SchwungClip) is (float du, float tr)) { d.Dauer = du; d.Treffer = tr / du; }
+            }
+            if (e.TryGetProperty("ego7", out var e7) && e7.ValueKind == JsonValueKind.Object)
+            {
+                d.Ego7 = new Ego7Def { Ruhe = Str(e7, "ruhe", null), Schlag = Str(e7, "schlag", null), Schwer = Str(e7, "schwer", null), Ziehen = Str(e7, "ziehen", null), Weg = Str(e7, "weg", null), Versatz = Num(e7, "versatz", 0f) };
+                d.Dauer = Num(e7, "dauer", d.Dauer); d.Treffer = Num(e7, "treffer", d.Treffer);
             }
             if (e.TryGetProperty("halt", out var h))
             {
