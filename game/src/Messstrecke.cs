@@ -155,6 +155,15 @@ public partial class Main
                 // (GetImage = GPU-Rücklesen + JPEG-Kodierung). Deshalb zuerst ein Durchgang OHNE Bilder: je Waffe ausrüsten, ruhen, schlagen,
                 // Bildzeiten messen → Zeile „WAFFEN Wechselzeit“ (max ms, Bilder > 13,99 / > 33,3 ms) und waffen_wechsel_<stamp>.csv. Danach erst die Bilder.
                 var csv = new System.Text.StringBuilder("waffe;phase;bild;bild_ms\n");
+                {
+                    // Phase „vorlauf“: 1 s nach den drei Spielbildern (bild3 = GetImage, ~40 ms) bis zum ersten Wechsel, damit keine Lücke bleibt
+                    var swv = System.Diagnostics.Stopwatch.StartNew(); double lv = 0; int nv = 0; double endev = _now + 1.0;
+                    while (_now < endev)
+                    {
+                        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        double j = swv.Elapsed.TotalMilliseconds; csv.Append(System.FormattableString.Invariant($"-;vorlauf;{++nv};{j - lv:0.00}\n")); lv = j;
+                    }
+                }
                 foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
                     string id = raw.ToLowerInvariant();

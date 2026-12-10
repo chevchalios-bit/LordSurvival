@@ -520,10 +520,25 @@ public partial class WeaponRig : Node3D
         _arms7.Visible = true; _warmFrames = 3;
     }
     private readonly List<Node3D> _warmNodes = new();
+    private int _warmBild;
+    private static readonly bool WarmBelegAn = OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } && DisplayServer.GetName() != "headless";
+    private async void WarmBild(int k)
+    {
+        try
+        {
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            var res = System.IO.Path.GetFullPath(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
+            GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffen_start_{(k <= 3 ? "vorwaermen" + k : "danach")}_{DateTime.Now:yyyyMMdd_HHmm}.jpg"), 0.9f);
+            GD.Print($"WAFFEN Startbild {k}: Vorwärmen {(k <= 3 ? "läuft" : "fertig")}");
+        }
+        catch (Exception e) { GD.PushError("WAFFEN Startbild: " + e.Message); }
+    }
     private int _warmFrames;
     /// <summary>Nach dem Vorwärmen: Hilfsmodelle freigeben, Sichtbarkeit wieder nach aktueller Waffe.</summary>
     private void Ego7WarmEnde()
     {
+        // Leistungsprüfer 10.12.: im Messlauf (LS_MESS_WAFFEN) die Vorwärm-Bilder und das erste Bild danach als Beleg speichern
+        if (_warmBild < 4 && (_warmFrames > 0 || _warmBild == 3) && WarmBelegAn) WarmBild(++_warmBild);
         if (_warmFrames <= 0 || --_warmFrames > 0) return;
         if (_arms7 != null && _arms7.GetParent() != this) { _arms7.GetParent().RemoveChild(_arms7); AddChild(_arms7); _arms7.Transform = Transform3D.Identity; }
         foreach (var m in _warmNodes) m.QueueFree();
