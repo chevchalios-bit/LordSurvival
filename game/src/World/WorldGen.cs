@@ -1042,7 +1042,7 @@ public sealed partial class WorldGen
                 float d = MathF.Sqrt(dx * dx + dz * dz);
                 if (d >= rand) continue;
                 int k = j * N + i;
-                _dirt[k] = (byte)(_dirt[k] * Smooth(d / rand));
+                _dirt[k] = (byte)Math.Min((int)_dirt[k], (int)(255f * Smooth(d / rand)));   // idempotent (Bau/Welt R75b): Obergrenze statt Multiplikation
             }
     }
 
