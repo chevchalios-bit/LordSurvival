@@ -144,7 +144,7 @@ public static partial class TestRunner
         var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
         int[] ns = { 100, 150, 200, 300, 400 };
         var rows = new List<string>();
-        double avg150 = 0, p99150 = 0, before150 = 0, full150 = 0; long alloc = 0;
+        double avg150 = 0, p99150 = 0, before150 = 0, full150 = 0; long alloc = 0, al150;
         foreach (int mode in new[] { 0, 1, 2 })   // 0 vorher, 1 Ruhemodus, 2 Ruhemodus + vereinfachte Horden-KI
             foreach (int n in ns)
             {
@@ -184,9 +184,45 @@ public static partial class TestRunner
                 rows.Add(string.Format(De, "{0} {1}: Ø {2:0.000}/p99 {3:0.000} ms, nah {4}", mode == 0 ? "vorher" : mode == 1 ? "Ruhe" : "einfach", n, avg, p99, sim.CountNear));
                 if (n == 150) { if (mode == 2) { avg150 = avg; p99150 = p99; alloc = al; } else if (mode == 1) full150 = avg; else before150 = avg; }
             }
+        // Vergleich vorher ↔ einfach bei 150 abwechselnd messen (Code-QS P2 8.12.: getrennte Läufe schwanken in der Cloud stärker als der Unterschied)
+        {
+            ZombieSim Make(int mode)
+            {
+                var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { BloodSimple = mode == 2 };
+                var rnd = new Random(150); var r = new Rng(150UL);
+                while (sim.Active < 1500)
+                {
+                    float a = r.Range(0, MathF.Tau), d = r.Range(60, 900);
+                    float x = city.Pos.X + MathF.Cos(a) * d, z = city.Pos.Y + MathF.Sin(a) * d;
+                    if (MathF.Abs(x) < w.Half - 40 && MathF.Abs(z) < w.Half - 40 && !w.Obstacles.Inside(x, z, 0.5f)) sim.Spawn(x, z, rnd, ZState.Wander);
+                }
+                if (mode >= 1) sim.RestRegulars();
+                for (int k = 0; k < 150; k++)
+                {
+                    float a = r.Range(0, MathF.Tau), d = r.Range(BloodMoon.S.SpawnMinDistance, BloodMoon.S.SpawnMaxDistance);
+                    int i = sim.Spawn(pl.X + MathF.Cos(a) * d, pl.Z + MathF.Sin(a) * d, rnd, ZState.Chase);
+                    sim.BloodMark[i] = 1; sim.TX[i] = pl.X; sim.TZ[i] = pl.Z; sim.Timer[i] = 10f;
+                }
+                for (int t = 0; t < 90; t++) sim.Update(1f / 60f, sense, rnd);
+                return sim;
+            }
+            var sims = new[] { Make(0), Make(2) }; var rnds = new[] { new Random(1), new Random(2) };
+            var blk = new double[2][] { new double[5], new double[5] }; var all = new List<double>(600); var sw2 = new Stopwatch();
+            al150 = 0;
+            for (int round = 0; round < 5; round++)
+                for (int m = 0; m < 2; m++)
+                {
+                    double tot = 0; long q0 = GC.GetAllocatedBytesForCurrentThread();
+                    for (int t = 0; t < 100; t++) { sw2.Restart(); sims[m].Update(1f / 60f, sense, rnds[m]); sw2.Stop(); tot += sw2.Elapsed.TotalMilliseconds; if (m == 1) all.Add(sw2.Elapsed.TotalMilliseconds); }
+                    if (m == 1) al150 += GC.GetAllocatedBytesForCurrentThread() - q0;
+                    blk[m][round] = tot / 100;
+                }
+            Array.Sort(blk[0]); Array.Sort(blk[1]); all.Sort();
+            before150 = blk[0][2]; avg150 = blk[1][2]; p99150 = all[(int)(all.Count * 0.99)]; alloc = al150;
+        }
         // L8-Budget KI (LEISTUNG.md): Ø 1,2 ms, p99 1,8 ms bei 150 Hordenzombies (Vorschlag Obergrenze); Ruhe muss günstiger sein als vorher
         Check("Blutmond 10g Leistung: 150 Hordenzombies + 1.500 ruhende Ortszombies im KI-Budget, Staffel 100–400", avg150 <= 1.2 && p99150 <= 1.8 && avg150 < before150 && alloc == 0,
-            string.Format(De, "150 (Ruhe + einfache Horden-KI, Median aus 3): Ø {0:0.000} ms, p99 {1:0.000} ms (nur Ruhe Ø {4:0.000}, vorher Ø {2:0.000}); Belegung {3} B in 900 Takten · ", avg150, p99150, before150, alloc, full150) + string.Join(" · ", rows));
+            string.Format(De, "150 (Ruhe + einfache Horden-KI, abwechselnd gegen vorher, Median aus 5 × 100 Takten): Ø {0:0.000} ms, p99 {1:0.000} ms (nur Ruhe Ø {4:0.000}, vorher Ø {2:0.000}); Belegung {3} B in 500 Takten · ", avg150, p99150, before150, alloc, full150) + string.Join(" · ", rows));
     }
 
     /// <summary>Lord 8.12.: vereinfachte Horden-KI darf das Verhalten nicht sichtbar ändern: gleiche Ankunft am Spieler, Angriffe, kein Durchlaufen von Hindernissen.</summary>

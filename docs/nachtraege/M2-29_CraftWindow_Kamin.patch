@@ -1,0 +1,85 @@
+--- a/game/src/UI/CraftWindow.cs
++++ b/game/src/UI/CraftWindow.cs
+@@ -211,7 +211,7 @@
+             var row = new HBoxContainer();
+             row.AddThemeConstantOverride("separation", 4);
+             var lv = new VBoxContainer { CustomMinimumSize = new Vector2(150, 0) };
+-            lv.AddChild(UiStyle.Head(_st.Kind == StationKind.Lagerfeuer ? "Brennstoff" : "Schmiedebestand", 15, UiStyle.Dim));
++            lv.AddChild(UiStyle.Head(Craft.IsFire(_st.Kind) ? "Brennstoff" : "Schmiedebestand", 15, UiStyle.Dim));
+             _burn = UiStyle.Text("", 14, UiStyle.Ink);
+             _burn.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+             _burn.CustomMinimumSize = new Vector2(150, 0);
+@@ -274,7 +274,7 @@
+         mid.AddChild(gv);
+         v.AddChild(mid);
+ 
+-        _queueHead = UiStyle.Head(Hand ? "Herstellungsliste · läuft auch unterwegs" : _st.Kind == StationKind.Lagerfeuer ? "Warteschlange · läuft, solange das Feuer brennt" : "Warteschlange", 14, UiStyle.Dim);
++        _queueHead = UiStyle.Head(Hand ? "Herstellungsliste · läuft auch unterwegs" : Craft.IsFire(_st.Kind) ? "Warteschlange · läuft, solange das Feuer brennt" : "Warteschlange", 14, UiStyle.Dim);
+         v.AddChild(_queueHead);
+         var q = new HBoxContainer();
+         q.AddThemeConstantOverride("separation", 4);
+@@ -333,8 +333,8 @@
+ 
+     /// <summary>Rezepte der Liste: an Stationen die eigenen, im Rucksack alle (fremde mit Stationshinweis, wie im Vorbild).</summary>
+     private IEnumerable<Recipe> Recipes() => Craft.All
+-        .Where(r => Hand ? r.Station != StationKind.Schlafplatz : r.Station == _st.Kind)
+-        .OrderBy(r => r.Station == _st.Kind ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1);
++        .Where(r => Hand ? r.Station != StationKind.Schlafplatz : r.Station == Craft.RecipeKind(_st.Kind))
++        .OrderBy(r => r.Station == Craft.RecipeKind(_st.Kind) ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1);
+ 
+     private List<string> Categories() => new[] { "Alle" }.Concat(Recipes().Select(r => r.Category).Distinct()).ToList();
+ 
+@@ -409,7 +409,7 @@
+             {
+                 var r = off + k < _shown.Count ? _shown[off + k] : null;
+                 if (r == null) { s.Set(null, 0); continue; }
+-                bool known = Known(r), here = r.Station == _st.Kind;
++                bool known = Known(r), here = r.Station == Craft.RecipeKind(_st.Kind);
+                 bool can = here && known && Craft.Missing(r, inv, _host.Known, 1, _st) == null;
+                 s.Set(r.Out.id, r.Out.n, Inventory.IsDurable(r.Out.id) ? Craft.QualityOf(r.Station) : 0);
+                 s.Locked = !known;
+@@ -471,7 +471,7 @@
+         }
+         if (_burn != null)
+         {
+-            if (_st.Kind == StationKind.Lagerfeuer)
++            if (Craft.IsFire(_st.Kind))
+             {
+                 float m = Craft.FuelMinutes(_st);
+                 _burn.Text = m > 0 ? $"Brennzeit {UiStyle.Min(m)}" + (_st.Burn > 0 ? " · brennt" : "") : "Kein Brennstoff";
+@@ -490,7 +490,7 @@
+         var r = Craft.Get(_st.Queue[0].Recipe);
+         if (!Hand && !_st.Output.ContainsKey(r.Out.id) && _st.Output.Count >= StationState.OutputSlots) return "Ausgabe ist voll.";
+         if (r.Tool != null && _st.Stock.GetValueOrDefault(r.Tool) <= 0) return $"{UiItems.Name(r.Tool)} fehlt in der Station.";
+-        if (_st.Kind == StationKind.Lagerfeuer && Craft.FuelMinutes(_st) <= 0) return "Kein Brennstoff im Feuer.";
++        if (Craft.IsFire(_st.Kind) && Craft.FuelMinutes(_st) <= 0) return "Kein Brennstoff im Feuer.";
+         return null;
+     }
+ 
+@@ -500,7 +500,7 @@
+ 
+     private void ShowFirst()
+     {
+-        if (_side == Side.Herstellen && _sel == null) _sel = _shown.FirstOrDefault(r => r.Station == _st.Kind && Known(r)) ?? _shown.FirstOrDefault();
++        if (_side == Side.Herstellen && _sel == null) _sel = _shown.FirstOrDefault(r => r.Station == Craft.RecipeKind(_st.Kind) && Known(r)) ?? _shown.FirstOrDefault();
+         if (_side == Side.Reparieren && _repair == null && _repairs.Count > 0) (_repairId, _repair) = _repairs[0];
+         ShowSelection();
+     }
+@@ -518,7 +518,7 @@
+     {
+         var r = _sel;
+         var inv = Inv;
+-        bool known = Known(r), here = r.Station == _st.Kind;
++        bool known = Known(r), here = r.Station == Craft.RecipeKind(_st.Kind);
+         int max = MaxCraft(r);
+         _amount = Math.Clamp(_amount, 1, Math.Max(1, max));
+         string miss = here ? Craft.Missing(r, inv, _host.Known, _amount, _st) : null;
+@@ -642,7 +642,7 @@
+         var r = _shown[s.Index];
+         if (_sel != r) _amount = 1;
+         _sel = r; _item = null; _inv.Current = null;
+-        if (shift && r.Station == _st.Kind) { Enqueue(1); return; }
++        if (shift && r.Station == Craft.RecipeKind(_st.Kind)) { Enqueue(1); return; }
+         ShowSelection();
+     }
+ 

@@ -46,6 +46,7 @@ public partial class Main : Node3D
     private (int active, int done) _smokeQuest = (-1, 0);
     private bool _dialogOpen;
     private Interactable _lookInteract;
+    private readonly Seating _seats = new();   // Sitzmöbel (Board M2-28, World/Seating.cs)
     private readonly Random _rnd = new();
     private readonly FrameStats _frames = new(1200);
     private readonly Stopwatch _simWatch = new();
@@ -109,6 +110,7 @@ public partial class Main : Node3D
     private double _pipePrev, _nodesPrev;
     private readonly List<int> _measureFlags = new(16384);
     private readonly List<float> _measureHauptCpu = new(16384);
+    private readonly List<float> _measureWand = new(16384);
 
     public override void _Ready()
     {
@@ -187,6 +189,34 @@ public partial class Main : Node3D
         if (SmokeLineFails(line)) { _smokeFails++; _smokeFailLines.Add(line); }
     }
 
+    /// <summary>Freie, flache Stelle ohne Straße, Gebäude, Hindernis und Wald nahe dem Start (Rauchtest).</summary>
+    private Vector3 SmokeFreeSpot()
+    {
+        var p = new Vector3(_spawn.X + 25, 0, _spawn.Y + 25);
+        for (int k = 0; k < 400; k++)
+        {
+            float x = _spawn.X + 25 + (k % 20) * 9f, z = _spawn.Y + 25 + (k / 20) * 9f;
+            if (_w.RoadMask(x, z) > 0.01f || _w.Obstacles.Find(x, z, 8f) >= 0 || _w.Slope(x, z) > 0.25f || _w.Forest(x, z) > 0.15f || _w.SettlementAt(x, z, 12f) != null) continue;
+            p = new Vector3(x, 0, z); break;
+        }
+        p.Y = _w.Height(p.X, p.Z) + 0.2f;
+        return p;
+    }
+
+    /// <summary>Längstes von n folgenden Bildern (Hauptfaden, ms), für gestuftes Fensteröffnen.</summary>
+    private async System.Threading.Tasks.Task<double> SmokeWorstFrame(int n)
+    {
+        double worst = 0;
+        var sw = Stopwatch.StartNew();
+        for (int i = 0; i < n; i++)
+        {
+            sw.Restart();
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            worst = Math.Max(worst, sw.Elapsed.TotalMilliseconds);
+        }
+        return worst;
+    }
+
     private async void RunSmoke()
     {
         _smokeLog = new SmokeLogger(); OS.AddLogger(_smokeLog);   // G-Rauch: auch Ausnahmen aus _Process anderer Knoten zählen
@@ -194,6 +224,7 @@ public partial class Main : Node3D
         catch (Exception e)
         {
             SmokeLine("RAUCHTEST Ausnahme: " + e.GetType().Name + ": " + e.Message);
+            GD.Print("RAUCHTEST Stapel: " + e.StackTrace);   // Fundstelle für Code-QS
             SmokeEnd();
         }
     }
@@ -255,6 +286,8 @@ public partial class Main : Node3D
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { SmokeEnd(); return; }
         await SmokeVault();
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { SmokeEnd(); return; }
+        await SmokeEdge();
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "rand") { SmokeEnd(); return; }
         await SmokeM2();
         // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
         {
@@ -295,6 +328,41 @@ public partial class Main : Node3D
         SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         SmokeLine($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         SmokeLine($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
+            if (_containers.Count >= 2)
+            {
+                // Leistungsprüfer 8.12. P1: Kistenfenster öffnen ohne Neuaufbau (Ziel < 200 neue Knoten, < 1 ms Hauptfaden am PC)
+                var res2 = new List<string>();
+                { long b0 = NodesTotal(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); res2.Add($"Grundrauschen 1 Bild +{NodesTotal() - b0} Knoten, schlechtestes von 4 Bildern ohne Fenster {await SmokeWorstFrame(4):0.0} ms"); }
+                for (int k = 0; k < 3; k++)
+                {
+                    int ci = k % 2;
+                    long n0 = NodesTotal();
+                    var sw = Stopwatch.StartNew();
+                    OpenContainerWindow(ci);
+                    double ms = sw.Elapsed.TotalMilliseconds;
+                    double fms = await SmokeWorstFrame(4);   // gestuftes Öffnen: schlechtestes der nächsten 4 Bilder
+                    long dn = NodesTotal() - n0;
+                    CloseDialog();
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Beute {BoxLootMs:0.0}/Binden {BoxBindMs:0.0}/Einblenden {BoxOpenMs:0.0} (Klang {UI.Kit.UiWindow.SoundMs:0.0}, Anzeige aus {HudHideMs:0.0}) · Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, schlechtestes Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
+                    if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
+                }
+                SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
+                // Leistungsprüfer 8.12. P1: Rucksackfenster ebenso wiederverwendet (vorab im Ladeablauf vorgewärmt)
+                var res3 = new List<string>();
+                for (int k = 0; k < 3; k++)
+                {
+                    long m0 = NodesTotal();
+                    var sw2 = Stopwatch.StartNew(); OpenCraftWindow(-1); double cms = sw2.Elapsed.TotalMilliseconds;
+                    double cfm = await SmokeWorstFrame(4);
+                    long cdn = NodesTotal() - m0;
+                    CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0} · Kategorien {CraftWindow.ProfCats:0.0}/Plätze {CraftWindow.ProfList:0.0}/Rest {CraftWindow.ProfRest:0.0}, schlechtestes Bild danach {cfm:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
+                    if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
+                }
+                SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
+                GD.Print($"RAUCHTEST Info Vorwärmen im Ladeablauf: {UI.Kit.UiWarm.Textures} Bilder/Symbole, {WarmSounds} Klänge, {WarmMs:0.0} ms, Formenmenü-Beschriftungen {WarmShapeMs:0.0} ms");
+            }
             {
                 // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit
                 _player.Inv.Add("verband", 1); int bp0 = _backpacks.Count;
@@ -359,6 +427,36 @@ public partial class Main : Node3D
             img.SavePng(Path.Combine(dir, name + ".png"));
             _player.Cam.Fov = fov0;
             GD.Print("BILD: " + name);
+        }
+        // Maßstab M-46a (Ober-QS 9.12.): Lagerfeuer 1 × 1 mit Figur 1,80 m und Blockraster, Tag und Nacht; --alt = alte Maße (vorher)
+        if (OS.GetCmdlineUserArgs().Contains("--nur-lagerfeuer"))
+        {
+            bool alt = OS.GetCmdlineUserArgs().Contains("--alt");
+            if (alt) (FireRingR, FireStoneR, FireLogLen) = (0.55f, 0.13f, 0.7f);
+            string tag = alt ? "vorher" : "nachher";
+            var c = SmokeFreeSpot();
+            int cx = (int)MathF.Floor(c.X), cz = (int)MathF.Floor(c.Z);
+            float gy = _w.Height(cx + 0.5f, cz + 0.5f);
+            _stations.Add(new StationState { Kind = StationKind.Lagerfeuer, X = cx + 0.5f, Y = gy, Z = cz + 0.5f });
+            int fi = _stations.Count - 1;
+            BuildStation(fi);
+            var lineMat = new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.6f, 1f), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+            for (int k = -2; k <= 3; k++)   // Blockraster 5 × 5 Felder um die Feuerzelle
+            {
+                _worldRoot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(5f, 0.01f, 0.015f), Material = lineMat }, Position = new Vector3(cx + 0.5f, gy + 0.02f, cz + k) });
+                _worldRoot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.015f, 0.01f, 5f), Material = lineMat }, Position = new Vector3(cx + k, gy + 0.02f, cz + 0.5f) });
+            }
+            var figMat = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.45f, 0.05f) };
+            _worldRoot.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.22f, Height = 1.8f, Material = figMat }, Position = new Vector3(cx + 1.5f, _w.Height(cx + 1.5f, cz + 0.5f) + 0.9f, cz + 0.5f) });
+            var glow = _stationIt[fi].Pivot.GetNodeOrNull<OmniLight3D>("Glut");
+            var eye = new Vector2(cx + 0.5f, cz + 3.6f); var look = new Vector2(cx + 0.9f, cz + 0.5f);
+            var bed = _stationIt[fi].Pivot.GetNodeOrNull<Node3D>("GlutBett");
+            pin = () => { bool night = _clock.GameMinutes > 20 * 60; if (glow != null) glow.LightEnergy = night ? 2.5f : 0f; if (bed != null) bed.Visible = night; };
+            await Shot($"lagerfeuer_{tag}_tag", eye, 1.9f, look, -0.42f, hour: 11, fov: 50);
+            await Shot($"lagerfeuer_{tag}_nacht", eye, 1.9f, look, -0.42f, hour: 22.5, fov: 50);
+            pin = null;
+            GD.Print($"LAGERFEUER {tag}: Durchmesser {2 * (FireRingR + FireStoneR):0.00} m, Zelle ({cx}, {cz})");
+            GetTree().Quit(); return;
         }
         // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
         if (OS.GetCmdlineUserArgs().Contains("--nur-landschaft") && _w.Land != null)
@@ -1171,6 +1269,40 @@ public partial class Main : Node3D
         return res;
     }
 
+    /// <summary>Weltrand (Lord 9.12. 10:15, Nachtrag S9): echte Figur 70 m vor dem Ostrand – Schaden, Schub zur Mitte, Meldung; Schub nicht durch eine Wand.</summary>
+    private async Task SmokeEdge()
+    {
+        var sv = _player.Surv;
+        var home = _player.GlobalPosition;
+        float h0 = sv.Health, p0 = sv.Protect;
+        var msg = _player.Message; int msgs = 0;
+        _player.Message = m => { if (m == Player.RadMessage) msgs++; msg?.Invoke(m); };
+        float half = _player.WorldHalf, x = half - 70f, z = 0f;
+        var start = new Vector3(x, _w.Height(x, z) + 0.1f, z);
+        await Teleport(start, MathF.PI / 2);
+        sv.Protect = 0f; sv.Health = 100f;
+        for (int f = 0; f < 120; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+        float dmg = 100f - sv.Health, moved = start.X - _player.GlobalPosition.X;
+        bool open = dmg > 0.5f && moved > 0.5f && msgs >= 1 && _player.Radiation > 0f;
+        // Wand 0,6 m zur Mitte hin: Schub darf nicht hindurch
+        await Teleport(start, MathF.PI / 2);
+        sv.Health = 100f;
+        float wallX = start.X - 0.9f;
+        var wall = new StaticBody3D { Position = new Vector3(wallX, start.Y + 2f, z) };
+        wall.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.3f, 4f, 6f) } });
+        AddChild(wall);
+        await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+        float minX = float.MaxValue;
+        for (int f = 0; f < 180; f++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); minX = MathF.Min(minX, _player.GlobalPosition.X); }
+        bool held = minX > wallX + 0.15f;
+        wall.QueueFree();
+        sv.Health = h0; sv.Protect = p0; _player.Message = msg;
+        await Teleport(home, 0);
+        string line = $"Weltrand: 2 s bei 70 m Schaden {dmg:0.0}, Schub {moved:0.00} m zur Mitte, Meldungen {msgs}; Wand hält {held} (Figur min. {minX - wallX:0.00} m vor der Wand)";
+        if (!(open && held)) line += " FEHLER";
+        SmokeLine("RAUCHTEST " + line);
+    }
+
     private async Task SmokeVault()
     {
         _player.Inv.Add("bau_holz_block", 4);
@@ -1271,11 +1403,24 @@ public partial class Main : Node3D
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];
         var house = _w.Settlements[bk.Settlement].Buildings[bk.Building];
-        var wall = st.Pieces.First(pc => pc.Alive && pc.Kind == PieceKind.Box && pc.Collide && !pc.Indestructible && pc.S.Y > 2.5f && pc.Mat != Mat.Concrete
-                                          && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 1);
+        // ab ls-gen-3.0 bestehen Häuser aus Blöcken (Shaped/Box je Zelle, ~1 m hoch) statt geschosshoher Wandkästen (Code-QS 8.12. P1)
+        float wallH = 2.5f;
+        Piece wall = null;
+        foreach (float h in new[] { 2.5f, 0.9f })
+        {
+            wall = st.Pieces.Where(pc => pc.Alive && (pc.Kind == PieceKind.Box || pc.Kind == PieceKind.Shaped) && pc.Collide && !pc.Indestructible && pc.S.Y > h && pc.Mat != Mat.Concrete
+                                          && pc.C.Y - pc.S.Y / 2 < bk.TopY + 0.5f && pc.S.X * pc.S.Z < 2.5f
+                                          && pc.C.Y - pc.S.Y / 2 > _w.Height(pc.C.X, pc.C.Z) + 0.2f && pc.C.Y < _w.Height(pc.C.X, pc.C.Z) + 2.2f   // über Gelände, in Schlaghöhe
+                                          && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 1)
+                .OrderByDescending(pc => new Vector2(pc.C.X, pc.C.Z).DistanceSquaredTo(house.Center)).FirstOrDefault();   // Außenwand
+            if (wall != null) { wallH = h; break; }
+        }
+        if (wall == null) { SmokeLine("RAUCHTEST M2: Wand einschlagen FEHLT (keine zerstörbare Wand am Haus gefunden)"); goto Graben; }
+        GD.Print($"RAUCHTEST Info Wand: Art {wall.Kind}, Stoff {wall.Mat}, Mitte {wall.C}, Größe {wall.S}, Hp {wall.Hp}, Hausmitte {house.Center}");
         var hc = new Vector3(house.Center.X, 0, house.Center.Y);
         var nrm = new Vector3(wall.C.X - hc.X, 0, wall.C.Z - hc.Z);
-        nrm = wall.S.X < wall.S.Z ? new Vector3(MathF.Sign(nrm.X), 0, 0) : new Vector3(0, 0, MathF.Sign(nrm.Z));
+        bool alongX = MathF.Abs(wall.S.X - wall.S.Z) < 0.01f ? MathF.Abs(nrm.X) > MathF.Abs(nrm.Z) : wall.S.X < wall.S.Z;   // Block 1×1: Seite nach der größeren Abweichung von der Hausmitte
+        nrm = alongX ? new Vector3(MathF.Sign(nrm.X), 0, 0) : new Vector3(0, 0, MathF.Sign(nrm.Z));
         var stand = new Vector3(wall.C.X, 0, wall.C.Z) + nrm * 1.6f;
         stand.Y = _w.Height(stand.X, stand.Z) + 0.2f;
         await Teleport(stand);
@@ -1284,8 +1429,19 @@ public partial class Main : Node3D
         while (wall.Alive && hits < 400)   // Vorbild-Werte: Ziegelwand 1.200 / Vorschlaghammer ≈ 16 je Schlag
         {
             var cam = _player.Cam.GlobalPosition;
-            var target = new Vector3(wall.C.X, MathF.Min(cam.Y, wall.C.Y + wall.S.Y / 2 - 0.2f), wall.C.Z);
+            var target = wall.S.Y < 1.5f ? wall.C : new Vector3(wall.C.X, MathF.Min(cam.Y, wall.C.Y + wall.S.Y / 2 - 0.2f), wall.C.Z);
             _player.Surv.Stamina = 100;
+            if (hits == 0)
+            {
+                var rw = Ray(cam, cam + (target - cam).Normalized() * 2.6f);
+                string what = "nichts";
+                if (rw.Count > 0 && rw["collider"].AsGodotObject() is Node cn)
+                {
+                    int pid0 = cn.HasMeta("structure") && cn.GetMeta("structure").AsInt32() == bk.Settlement ? st.PieceFromHit(rw) : -2;
+                    what = $"{cn.Name} bei {(Vector3)rw["position"]}, Teil {pid0} (Wand {wall.Id})";
+                }
+                GD.Print($"RAUCHTEST Info Wand-Strahl: Kamera {cam}, Ziel {target}, trifft {what}");
+            }
             HandleSwing(cam, (target - cam).Normalized());
             hits++;
         }
@@ -1293,12 +1449,13 @@ public partial class Main : Node3D
         int deadBefore = st.Pieces.Count(pc => !pc.Alive);
         int collapsed = 0;
         foreach (var pc in st.Pieces.ToList())
-            if (pc.Alive && !pc.Indestructible && pc.Kind == PieceKind.Box && pc.Supports.Length == 1 && pc.S.Y > 2.5f && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 0.5f)
+            if (pc.Alive && !pc.Indestructible && (pc.Kind == PieceKind.Box || pc.Kind == PieceKind.Shaped) && pc.Supports.Length == 1 && pc.S.Y > wallH && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 0.5f)
                 collapsed += st.Kill(pc.Id);
         st.RequestRebuild();
         await Frames(20);
-        SmokeLine($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
+        SmokeLine($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht FEHLER" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
 
+    Graben:
         // e) Graben
         // freie, flache Stelle ohne Straße, Gebäude und Bäume in Schlagrichtung suchen
         var dig = new Vector3(_spawn.X + 25, 0, _spawn.Y + 25);
@@ -1501,6 +1658,8 @@ public partial class Main : Node3D
                 // h6) Herstellung: Handarbeit, Werkbank aufstellen, Bretter herstellen, Ausgabe nehmen
                 {
                     var inv = _player.Inv;
+                    // ab ls-gen-3.0 stehen um den Händler Blockhäuser: Stationen auf freier, flacher Fläche aufstellen (Code-QS 8.12. P1)
+                    await Teleport(SmokeFreeSpot());
                     inv.Add("stoff", 2); inv.Add("holz", 12); inv.Add("schrott", 6);
                     int vb0 = inv.Count("verband");
                     OpenInventory(); bool hdlg = _hud.Dialog.Visible; OpenCraft(-1); hdlg &= _hud.Dialog.Visible;
@@ -1511,6 +1670,7 @@ public partial class Main : Node3D
                     PlaceStation("werkbank");
                     int wi = _stations.Count - 1;
                     bool placed = wi >= 0 && _stationIt.ContainsKey(wi) && inv.Count("werkbank") == 0;
+                    if (!placed) { SmokeLine($"RAUCHTEST M4: Werkbank aufstellen FEHLT bei {_player.GlobalPosition}"); goto Bauen; }
                     Interact(_stationIt[wi]);
                     bool wdlg = _hud.Dialog.Visible || _window is CraftWindow;
                     CloseDialog();
@@ -1545,6 +1705,7 @@ public partial class Main : Node3D
                     SmokeLine($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
                 }
+            Bauen:
                 // h7) Bauen: Baumodus, Blockturm mit Kragarm, Stütze einschlagen, Einsturz, wieder aufbauen
                 {
                     var inv = _player.Inv;
@@ -1802,6 +1963,7 @@ public partial class Main : Node3D
         _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
+        DropPooledWindows();   // Rucksackfenster hält die Hand-Station der alten Welt; PrebuildWindows baut neu
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _vend = _w.Vending.Select(Vending.NewState).ToList();
         _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
@@ -1830,6 +1992,7 @@ public partial class Main : Node3D
         _grass.Init(_w);
         if (_quality != 0) _grass.SetRadius(_quality == 1 ? 34f : 24f);
         _env.GrassMat = _grass.Mat;
+        _grass.Cleared = FireCellAt;   // kein Gras im Lagerfeuer
         if (_w.Ponds.Count > 0) _worldRoot.AddChild(WaterMesh.Build(_w));   // Gewässer (ls-gen-2.0)
         if (_w.Land != null) _worldRoot.AddChild(LandWaterMesh.Build(_w));   // Seen und Flüsse (ls-gen-2.5)
         // Schneegrenze: alte Welten 150 m, Großlandschaft (ls-gen-2.5) erst im Hochgebirge; mit Weltplan W2 übernimmt das Biom
@@ -1911,13 +2074,55 @@ public partial class Main : Node3D
 
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
+        PrebuildWindows();
+        await PreloadAround(_player.GlobalPosition);
         _playing = true; _busy = false;
+        // LP-17: nach dem Ladebild keine Physik-Nachholschritte aus einem langen ersten Bild (3 s lang höchstens 1 Schritt je Bild)
+        int restoreSteps = PhysicsStepsToRestore(Engine.MaxPhysicsStepsPerFrame);   // Code-QS P2: Doppelstart macht 1 nicht dauerhaft
+        Engine.MaxPhysicsStepsPerFrame = 1;
+        GetTree().CreateTimer(3.0).Timeout += () => Engine.MaxPhysicsStepsPerFrame = restoreSteps;
         SetStatus(null);
         PrepareMap();
         _hud.Show(true);
         SetPaused(false);
         _hud.Message($"{farm.Name}. {_clock.Format()}. Seed \"{seed}\".", _now, 8);
         if (!stress && load == null) _hud.Message("In den Häusern stehen Kisten mit Vorräten (E). Horden kündigen sich über Geräusche an.", _now, 10);
+    }
+
+    /// <summary>Ladebild-Dauer LP-17 (Rauchtest/Messlauf-Info): Geländevorladen und Speicherbereinigung in ms, Abschnitte.</summary>
+    public static double PreloadMs, PreloadGcMs; public static int PreloadChunks;
+    private static int _physStepsOrig = -1;
+    /// <summary>LP-17 / Code-QS P2: Wert, auf den die Physik-Kappe nach 3 s zurückgeht. Der Ausgangswert wird nur beim ersten Start gemerkt,
+    /// ein zweiter Start während der Kappe (aktueller Wert 1) übernimmt ihn also nicht.</summary>
+    public static int PhysicsStepsToRestore(int current) { if (_physStepsOrig < 1) _physStepsOrig = current; return _physStepsOrig; }
+
+    /// <summary>
+    /// LP-17 (Leistungsprüfer 9.12., Regel R: 7–9 s nach Spielstart Ruckler aus Upload, Gen1 und Physik-Nachholern):
+    /// Gelände in Sichtweite und Gras im Ladebild fertig aufbauen und hochladen (höchstens 20 s), danach eine volle
+    /// Speicherbereinigung, solange noch das Ladebild steht.
+    /// </summary>
+    private async Task PreloadAround(Vector3 p)
+    {
+        SetStatus("Gelände wird geladen …");
+        var sw = Stopwatch.StartNew();
+        int maxUp = _terrain.MaxUploadsPerFrame; ulong budget = _terrain.UploadBudgetUs;
+        _terrain.MaxUploadsPerFrame = 16; _terrain.UploadBudgetUs = 12000;
+        int calm = 0;
+        while (sw.ElapsedMilliseconds < 20000)
+        {
+            bool done = _terrain.PreloadStep(p);
+            calm = done ? calm + 1 : 0;
+            if (calm >= 3) break;   // drei Abtastungen in Folge ohne fehlende Abschnitte
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        _terrain.MaxUploadsPerFrame = maxUp; _terrain.UploadBudgetUs = budget;
+        _grass?.UpdateAround(p, true);
+        PreloadMs = sw.Elapsed.TotalMilliseconds; PreloadChunks = _terrain.LoadedChunks;
+        var sg = Stopwatch.StartNew();
+        GC.Collect(2, GCCollectionMode.Forced, true, true);
+        GC.WaitForPendingFinalizers();
+        PreloadGcMs = sg.Elapsed.TotalMilliseconds;
+        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Speicherbereinigung {PreloadGcMs:0} ms");
     }
 
     private void SetupStressTest()
@@ -1947,7 +2152,7 @@ public partial class Main : Node3D
     {
         GetTree().CreateTimer(1).Timeout += () =>
         {
-            if (!_playing) return;
+            if (!_playing) { if (_busy) WaitStreamingThenMeasure(name, waited); return; }   // LP-17: Ladebild läuft noch (Vorladen) → weiter warten
             bool ready = _terrain.PendingJobs == 0 && waited >= 5;
             if (ready || waited >= 45)
             {
@@ -2156,6 +2361,7 @@ public partial class Main : Node3D
         LordSurvival.Core.AllocProbe.Begin();
         LordSurvival.Core.AllocProbe.Frame();
         _frames.Add(delta * 1000.0);
+        _seats.Update(_player);   // Aufstehen bei Bewegung (M2-28)
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
         if (_measuring || _wacheAn) { long rfT0 = Stopwatch.GetTimestamp(); _frameFlags = RucklerFlags(g0, g1, g2, delta * 1000.0); WacheRfTicks += Stopwatch.GetTimestamp() - rfT0; }   // auch für automatische Fehlerberichte (Ruckler-Merkmale), Kosten gemessen (Ober-QS P1-2)
         if (_measuring && !_messAnlauf && delta * 1000.0 > FrameStats.BudgetMs)
@@ -2180,10 +2386,11 @@ public partial class Main : Node3D
         if (_measuring)
         {
             // LP-13: Das erste Bild nach Messbeginn (25–26 ms, Szenenwechsel/Physik-Anlauf) zählt nicht in R
-            if (_messAnlauf) { _messAnlauf = false; _allocPrev = GC.GetTotalAllocatedBytes(false); SysTime.Reset(); goto MessRest; }
+            if (_messAnlauf) { _messAnlauf = false; _wandPrev = 0; _allocPrev = GC.GetTotalAllocatedBytes(false); SysTime.Reset(); goto MessRest; }
             _measure.Add(delta * 1000.0);
             _measureFlags.Add(_frameFlags);
             _measureHauptCpu.Add(_hauptCpu);
+            _measureWand.Add(_wandMs);
             if (_nachtlaufAn) NachtlaufEreignisBild();   // L11: was der Bot in diesem Bild tat (Spalte ereignis)
             if (_messSzene != null) MessTick(_autoSeconds - _measureLeft);
             _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
@@ -2335,7 +2542,8 @@ public partial class Main : Node3D
 
     private void BeginSearch()
     {
-        int id = LookContainer(out _);
+        int id = LookContainer(out var lookAt);
+        if (_seats.Use(_player, _w, id, lookAt)) return;   // Hinsetzen/Aufstehen (M2-28)
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
         if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
@@ -2749,8 +2957,8 @@ public partial class Main : Node3D
     {
         if (_measuring) return;
         LordSurvival.Core.AllocProbe.Start();
-        _measuring = true; _messAnlauf = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _measureFlags.Clear(); _measureHauptCpu.Clear(); _gcAtStart = GC.CollectionCount(0);
-        int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); _measureFlags.EnsureCapacity(cap); _measureHauptCpu.EnsureCapacity(cap); RucklerFlags(GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
+        _measuring = true; _messAnlauf = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _measureFlags.Clear(); _measureHauptCpu.Clear(); _measureWand.Clear(); _gcAtStart = GC.CollectionCount(0);
+        int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); _measureFlags.EnsureCapacity(cap); _measureHauptCpu.EnsureCapacity(cap); _measureWand.EnsureCapacity(cap); RucklerFlags(GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
@@ -2769,7 +2977,7 @@ public partial class Main : Node3D
                       $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active} (Blutmond {MessBlutCount()}, ruhend {_sim.Resting}, nah {_sim.CountNear}, jagend {_sim.CountChasing}), sichtbar {_zr.VisibleCount} · Blutmondnacht {(_bm.ActiveDay >= 0 ? "aktiv" : "AUS")} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)};{(i < _measureFlags.Count ? RucklerText(_measureFlags[i]) : "")};{(i < _measureHauptCpu.Count ? _measureHauptCpu[i].ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) : "")}{(_nachtlaufAn ? ";" + NachtlaufEreignisText(i) : "")}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader + ";ursachen;haupt_cpu" + (_nachtlaufAn ? ";ereignis" : ""));   // Nachtlauf L11: Spalte ereignis (Leistungsprüfer 8.12.)
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)};{(i < _measureFlags.Count ? RucklerText(_measureFlags[i]) : "")};{(i < _measureHauptCpu.Count ? _measureHauptCpu[i].ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) : "")};{(i < _measureWand.Count ? _measureWand[i].ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) : "")}{(_nachtlaufAn ? ";" + NachtlaufEreignisText(i) : "")}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader + ";ursachen;haupt_cpu;wand_ms" + (_nachtlaufAn ? ";ereignis" : ""));   // Nachtlauf L11: Spalte ereignis (Leistungsprüfer 8.12.)
         WriteLog("messlaeufe.txt", $"{_measureName}: {s.RucklerText}\nLängste Bilder: {LaengsteBilder(_measure, _measureFlags, 10)}\n", true);
         // bei automatischen Läufen keine Meldung: sie läge sonst mitten in den Messbildern für Discord
         if (!_autoQuit) _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
@@ -2791,9 +2999,15 @@ public partial class Main : Node3D
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }
             catch (Exception e) { GD.PushError(e.Message); }
+            // Messbilder zeigen die Werte der Messung, nicht die Bildphase danach (Bildspeichern hob p99,9/Max auf 41/50 ms, PC 8.12.)
+            _messFest = $"MESSUNG Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
+                        $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n";
             MessBilderUndEnde(_messSzene == null ? "pflichttest" : "messlauf_" + _messSzene);
         }
     }
+
+    /// <summary>Feste Kopfzeilen der Leistungsanzeige nach Messende (Messbilder), sonst null.</summary>
+    private string _messFest;
 
     private void UpdatePerf()
     {
@@ -2806,8 +3020,8 @@ public partial class Main : Node3D
         double mem = OS.GetStaticMemoryUsage() / (1024.0 * 1024.0);
         string budget = s.P99Ms <= FrameStats.BudgetMs ? "im Budget" : "über Budget";
         _hud.SetPerf(
-            $"Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
-            $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n" +
+            (_messFest ?? $"Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
+            $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n") +
             $"Ziel {FrameStats.BudgetText}: {budget} ({s.OverBudget} Bilder darüber)\n" +
             $"Logik {cpu:0.00} ms · Physik {phys:0.00} ms\n" +
             $"Zombie-Sim {_simMs:0.00} ms (Spitze {_simMsMax:0.0})\n" +
@@ -3556,7 +3770,7 @@ public partial class Main : Node3D
             if (st.Removed || st.Queue.Count == 0) continue;
             foreach (var o in Craft.Tick(st, minutes))
             {
-                var r = Craft.All.First(x => x.Out.id == o.id && x.Station == st.Kind);
+                var r = Craft.All.First(x => x.Out.id == o.id && x.Station == Craft.RecipeKind(st.Kind));
                 if (st.Kind == StationKind.Schmiede && r.Category is "Werkzeug" or "Waffen") LearnByPractice();
             }
             UpdateStationLight(i);
@@ -3637,14 +3851,14 @@ public partial class Main : Node3D
             sb.Append("Herstellen aus dem Rucksack. Läuft nebenbei weiter, auch unterwegs.\n");
         }
         sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Capacity:0} kg");
-        var cats = Craft.All.Where(r => r.Station == st.Kind && (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
+        var cats = Craft.All.Where(r => r.Station == Craft.RecipeKind(st.Kind) && (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
         if (_craftFilter != null && !cats.Contains(_craftFilter)) _craftFilter = null;
         if (cats.Count > 1)
         {
             buttons.Add(((_craftFilter == null ? "▸ " : "") + "Filter: alle", () => { _craftFilter = null; OpenCraft(idx); }));
             foreach (var c in cats) { string cc = c; buttons.Add(((_craftFilter == c ? "▸ " : "") + $"Filter: {c}", () => { _craftFilter = cc; OpenCraft(idx); })); }
         }
-        foreach (var r in Craft.All.Where(r => r.Station == st.Kind && (_craftFilter == null || r.Category == _craftFilter)))
+        foreach (var r in Craft.All.Where(r => r.Station == Craft.RecipeKind(st.Kind) && (_craftFilter == null || r.Category == _craftFilter)))
         {
             var miss = Craft.Missing(r, inv, _known, 1, st);
             var rr = r;
@@ -3736,15 +3950,18 @@ public partial class Main : Node3D
         if (_w.Obstacles.Inside(p.X, p.Z, 0.6f) && !_indoors) { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
         float y = _indoors ? _player.GlobalPosition.Y : _w.Height(p.X, p.Z);
         // B41-7 / Maßstab M-27: Stationen stehen auf dem Feldraster und belegen ihre Grundfläche (Werkbank 2 × 1)
-        if (!Craft.StationFits(Craft.Kits[kit], p.X, y, p.Z, MathF.Atan2(-f.X, -f.Z), _stations, _build.Occupied, out float sx, out float sz, out float syaw))
+        // M2-29b: der Kamin rastet vorher in eine Feuerzelle ein (Zellmitte, Blick aus der Öffnung), die Zelle ist frei
+        var st0 = new StationState { Kind = Craft.Kits[kit], X = p.X, Y = y, Z = p.Z, Yaw = MathF.Atan2(-f.X, -f.Z) };
+        string fpNote = Fireplace.Snap(_build, st0);
+        if (!Craft.StationFits(st0.Kind, st0.X, st0.Y, st0.Z, st0.Yaw, _stations, _build.Occupied, out float sx, out float sz, out float syaw))
         { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
         if (!_player.Inv.Take(kit, 1)) return;
-        var st = new StationState { Kind = Craft.Kits[kit], X = sx, Y = y, Z = sz, Yaw = syaw };
+        var st = new StationState { Kind = st0.Kind, X = sx, Y = st0.Y, Z = sz, Yaw = syaw };
         _stations.Add(st);
         BuildStation(_stations.Count - 1);
         CloseDialog();
         if (st.Kind == StationKind.Schlafplatz) { _bed = _stations.Count - 1; _hud.Message("Schlafsack ausgelegt. Hier steigst du nach dem Tod wieder ein.", _now, 5); return; }
-        _hud.Message($"{Craft.StationName(st.Kind)} aufgestellt. E zum Benutzen.", _now, 4);
+        _hud.Message(fpNote ?? $"{Craft.StationName(st.Kind)} aufgestellt. E zum Benutzen.", _now, fpNote != null ? 6 : 4);
     }
 
     private void RemoveStation(int idx)
@@ -3761,6 +3978,22 @@ public partial class Main : Node3D
     }
 
     private static StandardMaterial3D _stoneMat, _ashMat, _metalMat;
+    // Lagerfeuer = 1 × 1 Block wie im Vorbild (Lord 9.12. 06:07, Maßstab M-46a): Steinkranz Ø ≤ 0,95 m (vorher 1,36 m)
+    public const float FireRingR0 = 0.34f, FireStoneR0 = 0.10f, FireLogLen0 = 0.62f, FireLogTilt = 0.9f;
+    // nur der Bildmodus --nur-lagerfeuer --alt setzt die alten Maße für das Vorher-Bild (1,36 m)
+    private static float FireRingR = FireRingR0, FireStoneR = FireStoneR0, FireLogLen = FireLogLen0;
+    /// <summary>Liegt (x, z) in der Zelle eines Lagerfeuers? (Gras ausnehmen, Bild-QS 9.12. P1)</summary>
+    private bool FireCellAt(float x, float z) => FireCellIn(_stations, x, z);
+    public static bool FireCellIn(List<StationState> stations, float x, float z)
+    {
+        foreach (var st in stations)
+            if (st.Kind == StationKind.Lagerfeuer && !st.Removed && MathF.Abs(x - st.X) < 0.6f && MathF.Abs(z - st.Z) < 0.6f) return true;
+        return false;
+    }
+    /// <summary>Größter Durchmesser des Lagerfeuers (Steinkranz oder schräge Scheite) in m.</summary>
+    public static float FireDiameter() => MathF.Max(2 * (FireRingR0 + FireStoneR0), 2 * (MathF.Sin(FireLogTilt) * FireLogLen0 / 2 + 0.06f));
+
+    private StandardMaterial3D _emberMat;
     private void BuildStation(int idx)
     {
         var st = _stations[idx];
@@ -3769,18 +4002,40 @@ public partial class Main : Node3D
         _metalMat ??= new StandardMaterial3D { AlbedoColor = new Color(0.3f, 0.31f, 0.32f), Metallic = 0.7f, Roughness = 0.45f };
         var pos = new Vector3(st.X, st.Y, st.Z);
         Interactable it;
-        if (st.Kind == StationKind.Lagerfeuer)
+        if (st.Kind == StationKind.Kamin) it = Fireplace.Build(_worldRoot, _iw, st, _build);   // Kamin (M2-29)
+        else if (st.Kind == StationKind.Lagerfeuer)
         {
+            for (int q = 0; q < 4; q++) _grass?.Invalidate(st.X + ((q & 1) == 0 ? -0.6f : 0.6f), st.Z + ((q & 2) == 0 ? -0.6f : 0.6f));   // Felder ohne Gras in der Feuerzelle neu aufbauen
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.12f, 0), new Vector3(0.9f, 0.24f, 0.9f), _ashMat, "Lagerfeuer");
+            // Kollision bleibt der Kasten in der Zelle; sichtbar nur ein flaches Aschebett innerhalb des Steinkranzes (M-46a)
+            if (it.Body.GetChildCount() > 1 && it.Body.GetChild(1) is MeshInstance3D ash)
+            {
+                ash.Mesh = new CylinderMesh { TopRadius = FireRingR - 0.02f, BottomRadius = FireRingR, Height = 0.05f, RadialSegments = 12, Material = _ashMat };
+                ash.Position = new Vector3(0, -0.095f, 0);
+            }
             for (int k = 0; k < 9; k++)
             {
                 float a = k * MathF.Tau / 9f;
-                it.Pivot.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.13f, Height = 0.2f, RadialSegments = 6, Rings = 3, Material = _stoneMat }, Position = new Vector3(MathF.Cos(a) * 0.55f, 0.08f, MathF.Sin(a) * 0.55f) });
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = FireStoneR, Height = FireStoneR * 1.5f, RadialSegments = 6, Rings = 3, Material = _stoneMat }, Position = new Vector3(MathF.Cos(a) * FireRingR, 0.07f, MathF.Sin(a) * FireRingR) });
             }
             for (int k = 0; k < 3; k++)
-                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.06f, Height = 0.7f, Material = Art.Wood }, Position = new Vector3(0, 0.25f, 0), Rotation = new Vector3(0.9f, k * 2.1f, 0) });
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.06f, Height = FireLogLen, Material = Art.Wood }, Position = new Vector3(0, 0.22f, 0), Rotation = new Vector3(FireLogTilt, k * 2.1f, 0) });
             var light = new OmniLight3D { Name = "Glut", Position = new Vector3(0, 0.5f, 0), LightColor = new Color(1f, 0.55f, 0.25f), LightEnergy = 0f, OmniRange = 7f, ShadowEnabled = false };
             it.Pivot.AddChild(light);
+            // Glutbett im Kreuz und an den Scheitenden (Bild-QS 9.12. P1: Stirnseiten nachts reinschwarz); leuchtet nur, wenn das Feuer brennt
+            _emberMat ??= new StandardMaterial3D { AlbedoColor = new Color(0.25f, 0.08f, 0.03f), EmissionEnabled = true, Emission = new Color(1f, 0.35f, 0.08f), EmissionEnergyMultiplier = 2.2f, Roughness = 1f };
+            var ember = new Node3D { Name = "GlutBett", Visible = false };
+            ember.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.14f, Height = 0.12f, RadialSegments = 8, Rings = 3, Material = _emberMat }, Position = new Vector3(0, 0.05f, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            for (int k = 0; k < 3; k++)
+            {
+                // unteres Scheitende: Mitte 0,22 m hoch, um FireLogTilt gekippt, halbe Länge nach unten
+                var rot = new Basis(Vector3.Up, k * 2.1f) * new Basis(Vector3.Right, FireLogTilt);
+                var end = new Vector3(0, 0.22f, 0) + rot * new Vector3(0, -FireLogLen / 2, 0);
+                ember.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.055f, Height = 0.09f, RadialSegments = 6, Rings = 3, Material = _emberMat }, Position = end, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                var top = new Vector3(0, 0.22f, 0) + rot * new Vector3(0, FireLogLen / 2, 0);
+                ember.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.05f, Height = 0.08f, RadialSegments = 6, Rings = 3, Material = _emberMat }, Position = top, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            }
+            it.Pivot.AddChild(ember);
         }
         else if (st.Kind == StationKind.Schmiede)
         {
@@ -3833,9 +4088,10 @@ public partial class Main : Node3D
 
     private void UpdateStationLight(int idx)
     {
-        if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind is not (StationKind.Lagerfeuer or StationKind.Schmiede)) return;
+        if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind is not (StationKind.Lagerfeuer or StationKind.Schmiede or StationKind.Kamin)) return;
         var l = it.Pivot.GetNodeOrNull<OmniLight3D>("Glut");
         if (l != null) l.LightEnergy = _stations[idx].Queue.Count > 0 ? 1.6f : 0f;
+        if (it.Pivot.GetNodeOrNull<Node3D>("GlutBett") is { } eb) eb.Visible = _stations[idx].Queue.Count > 0;
     }
 
     // ------------------------------------------------------------------ Schatzkarten und Herausforderungen (Kapitel 09)

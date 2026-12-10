@@ -18,7 +18,15 @@ public sealed class ContainerData
     public bool Own;
     /// <summary>Klangart der Kiste (holz/metall). Leer: aus dem Titel geraten (Schrank, Blech, Spind … = metall).</summary>
     public string Material;
-    public string SoundArt => Material ?? (System.Text.RegularExpressions.Regex.IsMatch(Title ?? "", "(?i)schrank|blech|metall|kühl|tresor|safe|spind|werkzeug|kasten|briefkasten|automat") ? "metall" : "holz");
+    // ohne Regex: das erste Regex.IsMatch baute den Ausdruck und kostete beim ersten Kistenöffnen ~5 ms (Leistungsprüfer 9.12.)
+    private static readonly string[] MetalWords = { "schrank", "blech", "metall", "kühl", "tresor", "safe", "spind", "werkzeug", "kasten", "briefkasten", "automat" };
+    public string SoundArt => Material ?? (IsMetal(Title) ? "metall" : "holz");
+    public static bool IsMetal(string title)
+    {
+        if (string.IsNullOrEmpty(title)) return false;
+        foreach (var w in MetalWords) if (title.Contains(w, StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
+    }
     /// <summary>Zusatzzeilen unter dem Raster (Ort, Durchsucht, Neu gefüllt …), Farbe optional.</summary>
     public List<(string name, string value, Color? color)> Facts = new();
     /// <summary>Nach jeder Änderung (Kiste als durchsucht markieren, speichern).</summary>
@@ -38,7 +46,12 @@ public partial class ContainerWindow : UiWindow
 {
     private const float Cell = 80;
     private readonly IUiHost _host;
-    private readonly ContainerData _c;
+    private ContainerData _c;
+    // LP (Leistungsprüfer 8.12. P1): Fenster wird einmal gebaut und für jede Kiste neu gebunden (Rebind), statt je Öffnen ~200+ Knoten anzulegen
+    private Label _headTop, _headBox;
+    private Button _ren, _up;
+    private ScrollContainer _scroll;
+    private bool _readyDone;
     private readonly GridContainer _grid = new() { Columns = 6 };
     private readonly List<Slot> _slots = new();
     private List<InvEntry> _entries = new();
@@ -47,6 +60,7 @@ public partial class ContainerWindow : UiWindow
     private Label _count;
     private InvEntry _sel;      // gewähltes Fach der Kiste
     private VBoxContainer _facts;
+    private readonly List<(Control row, Label name, Label value)> _factRows = new();
 
     public ContainerWindow(IUiHost host, ContainerData c) : base(host.Close)
     {
@@ -74,10 +88,58 @@ public partial class ContainerWindow : UiWindow
     public override void _Ready()
     {
         base._Ready();
-        RefreshAll();
+        _readyDone = true;
+        Fill();
+    }
+
+    // Wiederverwendet: Befüllen auf 3 Bilder verteilt (Kiste, Rucksack, Infotafel), dann ins Bild (Leistungsprüfer 8.12. 19:29)
+    protected override int ReopenSteps => 3;
+    protected override void OnReopenStep(int step)
+    {
+        if (!_readyDone) return;
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        if (step == 0) { _sel = null; _inv.Current = null; RefreshBox(); FillBoxMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        else if (step == 1) { _inv.Refresh(); FillInvMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        else { _sel = _entries.FirstOrDefault(); ShowSelection(); FillInfoMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+    }
+    protected override void OnShown() => (_slots.FirstOrDefault() as Control)?.CallDeferred(Control.MethodName.GrabFocus);
+
+    public static double FillBoxMs, FillInvMs, FillInfoMs;
+    private void Fill()
+    {
+        _sel = null; _inv.Current = null;
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        RefreshBox();
+        long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
+        _inv.Refresh();
+        long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
         _sel = _entries.FirstOrDefault();
         ShowSelection();
+        long t3 = System.Diagnostics.Stopwatch.GetTimestamp();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        (FillBoxMs, FillInvMs, FillInfoMs) = ((t1 - t0) * f, (t2 - t1) * f, (t3 - t2) * f);   // Rauchtest-Abschnitte (Leistungsprüfer 19:29)
         (_slots.FirstOrDefault() as Control)?.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    /// <summary>Fenster für eine andere Kiste wiederverwenden (vor dem Einhängen aufrufen). Baut keine Knoten neu, nur Texte und Zustände.</summary>
+    public void Rebind(ContainerData c)
+    {
+        _c = c;
+        SetTitle(c.Title);
+        _headTop.Text = (c.Own ? "Lagerkiste" : "Inhalt").ToUpperInvariant();
+        _headBox.Text = (c.Own ? "Lagerkiste" : "Kiste").ToUpperInvariant();
+        ApplyButtons();
+        int rows = Math.Clamp((c.Slots + 5) / 6, 2, 6);
+        _scroll.CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4);
+    }
+
+    private void ApplyButtons()
+    {
+        _ren.Disabled = _c.Rename == null;
+        _ren.TooltipText = _c.Rename == null ? "Nur eigene Lagerkisten" : "Namen ändern";
+        _up.Disabled = _c.PickUp == null;
+        _up.TooltipText = _c.PickUp == null ? "Nur leere eigene Lagerkisten" : "Lagerkiste als Bausatz einstecken";
     }
 
     private Control BuildBox()
@@ -95,7 +157,7 @@ public partial class ContainerWindow : UiWindow
         p.AddChild(v);
 
         var top = new HBoxContainer();
-        var t = UiStyle.Head(_c.Own ? "Lagerkiste" : "Inhalt", 20); t.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var t = UiStyle.Head(_c.Own ? "Lagerkiste" : "Inhalt", 20); t.SizeFlagsHorizontal = SizeFlags.ExpandFill; _headTop = t;
         top.AddChild(t);
         _count = UiStyle.Text("", 14, UiStyle.Faint); _count.VerticalAlignment = VerticalAlignment.Center;
         top.AddChild(_count);
@@ -115,11 +177,12 @@ public partial class ContainerWindow : UiWindow
 
         _grid.AddThemeConstantOverride("h_separation", 4); _grid.AddThemeConstantOverride("v_separation", 4);
         int rows = Math.Clamp((c.Slots + 5) / 6, 2, 6);
-        var sc = new ScrollContainer { CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var sc = _scroll = new ScrollContainer { CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         sc.AddChild(_grid);
         v.AddChild(sc);
 
-        v.AddChild(UiStyle.Head(_c.Own ? "Lagerkiste" : "Kiste", 14, UiStyle.Dim));
+        var hb = UiStyle.Head(_c.Own ? "Lagerkiste" : "Kiste", 14, UiStyle.Dim); _headBox = hb;
+        v.AddChild(hb);
         _facts = new VBoxContainer();
         _facts.AddThemeConstantOverride("separation", 0);
         v.AddChild(_facts);
@@ -127,16 +190,13 @@ public partial class ContainerWindow : UiWindow
         v.AddChild(new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
         var foot = new HBoxContainer();
         foot.AddThemeConstantOverride("separation", 5);
-        var ren = KeyBtn("Umbenennen", "N", false, 150, 36);
-        ren.Disabled = _c.Rename == null;
-        ren.TooltipText = _c.Rename == null ? "Nur eigene Lagerkisten" : "Namen ändern";
+        var ren = _ren = KeyBtn("Umbenennen", "N", false, 150, 36);
         ren.Pressed += AskRename;
         var lockb = KeyBtn("Abschließen", "L", false, 150, 36);
         lockb.Disabled = true;
         lockb.TooltipText = "Schlösser kommen mit dem Koop-Spiel (Kapitel 09)";
-        var up = KeyBtn("Aufheben", "Z", false, 130, 36);
-        up.Disabled = _c.PickUp == null;
-        up.TooltipText = _c.PickUp == null ? "Nur leere eigene Lagerkisten" : "Lagerkiste als Bausatz einstecken";
+        var up = _up = KeyBtn("Aufheben", "Z", false, 130, 36);
+        ApplyButtons();
         up.Pressed += () => { if (_c.Box.Items.Count > 0) { _host.Message("Erst leeren."); return; } _c.PickUp?.Invoke(); Close(); };
         foot.AddChild(ren); foot.AddChild(lockb); foot.AddChild(up);
         v.AddChild(foot);
@@ -170,8 +230,25 @@ public partial class ContainerWindow : UiWindow
         }
         _count.Text = $"{_entries.Count} / {_c.Slots} Plätze";
         SetChips(("Plätze", $"{_entries.Count} / {_c.Slots}", _entries.Count >= _c.Slots ? UiStyle.Bad : null), ("Last", $"{UiStyle.Kg(_host.Inv.Mass)} / {_host.Inv.Capacity:0} kg", _host.Inv.Mass > _host.Inv.Capacity ? UiStyle.Bad : UiStyle.Ink));
-        ClearChildren(_facts);
-        foreach (var (n, val, col) in _c.Facts) _facts.AddChild(Row(n, val, col));
+        // Zeilen wiederverwenden (vorher je Auffrischen neu gebaut: +16 Knoten beim Wiederöffnen, Leistungsprüfer P2)
+        while (_factRows.Count < _c.Facts.Count)
+        {
+            var r = Row("", "");
+            _facts.AddChild(r);
+            var hb = r.GetChild(0);
+            _factRows.Add((r, (Label)hb.GetChild(0), (Label)hb.GetChild(1)));
+        }
+        for (int i = 0; i < _factRows.Count; i++)
+        {
+            var (r, ln, lv) = _factRows[i];
+            bool on = i < _c.Facts.Count;
+            r.Visible = on;
+            if (!on) continue;
+            var (n, val, col) = _c.Facts[i];
+            if (ln.Text != n) ln.Text = n;
+            if (lv.Text != val) lv.Text = val;
+            lv.AddThemeColorOverride("font_color", col ?? UiStyle.Ink);
+        }
     }
 
     private InvEntry EntryOf(Slot s) => s != null && s.Index < _entries.Count ? _entries[s.Index] : null;
