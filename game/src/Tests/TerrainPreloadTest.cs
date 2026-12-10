@@ -48,3 +48,24 @@ public static partial class TestRunner
         Check("Physik-Kappe nach dem Laden (LP-17, Code-QS P2): Doppelstart stellt den Ausgangswert wieder her, nicht 1", ok, $"1. Start {a}, Doppelstart {b}, dritter {c}");
     }
 }
+
+public static partial class TestRunner
+{
+    /// <summary>LP-17-Rest (Leistungsprüfer 10.12.): Bluttexturen hängen nach dem Vorwärmen fest im Abziehbild-Atlas.</summary>
+    private static void VfxAtlasWarm()
+    {
+        var vfx = new LordSurvival.Vfx.VfxSystem(null, new LordSurvival.Vfx.VfxSettings());
+        vfx.Build();
+        int n0 = vfx.GetChildCount();
+        int a = vfx.AnchorAtlas();
+        int n1 = vfx.GetChildCount();
+        int b = vfx.AnchorAtlas();   // zweiter Aufruf legt nichts mehr an
+        int n2 = vfx.GetChildCount();
+        var T = LordSurvival.Vfx.VfxTextures.BloodSplat.Length * 3 + LordSurvival.Vfx.VfxTextures.BloodDrip.Length * 3 + LordSurvival.Vfx.VfxTextures.BloodRun.Length * 3 + 6;
+        int anchors = n1 - n0;
+        bool ok = a >= T && a == b && n2 == n1 && anchors == (a + 2) / 3;
+        vfx.Free();
+        Check("Effekte im Ladebild vorwärmen (LP-17-Rest, Regel R): alle Bluttexturen dauerhaft im Abziehbild-Atlas", ok,
+            $"{a} Texturen an {anchors} unsichtbaren Ankern (mindestens {T}), zweiter Aufruf +{n2 - n1} Knoten");
+    }
+}

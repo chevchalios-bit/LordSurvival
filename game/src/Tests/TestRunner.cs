@@ -72,6 +72,7 @@ public static partial class TestRunner
         Run(TerrainJobPool);
         Run(TerrainPreload);
         Run(PhysicsCapRestore);
+        Run(VfxAtlasWarm);
         Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
