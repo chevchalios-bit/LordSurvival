@@ -27,3 +27,4 @@ _geheim/
 
 # Godot entpackt eingebettete Deko-Texturen beim Import
 game/assets/deko/*.webp
+game/assets/deko/*.webp.import
