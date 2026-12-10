@@ -213,3 +213,5 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - [ ] Kein Rauschen, Brummen oder Hall, der nicht zum Ort passt. Bei Schritten ist jede Untergrundart einzeln benannt.
 - [ ] Höreindruck kurz beschrieben (Zweck im Spiel, passt zum Endzeit-Stil, kein Comic- oder Sci-Fi-Klang).
 - [ ] Hörprobe als Zusammenschnitt (≤60 s je Gruppe) neben QS_CHECK.md.
+
+- S18 (Lord 10.12. 08:20, ersetzt H/FreeSlabEdges): Grundstück eben (≤2 cm) mit weicher Böschung (Rauschen, keine Stufen/Kanten, Stützmauer erst ab ~1,5 m); Seitenbild am Hang Pflicht; harte Kante/schiefes Grundstück = P1. Gilt ab nächster Generatorversion (nach Grundgerüst).
