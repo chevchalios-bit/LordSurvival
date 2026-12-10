@@ -146,3 +146,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 10:06Z LP-20 TA-Lösung (importer_defaults VRAM-komprimiert, Mips, max 1024; 139 Möbeltexturen 2,7 GB → 129 MB): eigener PR von main (nicht grj5i0). Bedingungen: Code-QS (frischer Import, Suite, keine Assets mit eigener .import betroffen, Normal-Maps korrekt, UI/Font unberührt), Bild-QS Nahaufnahme vorher/nachher (Stoff, Maserung, Gemälde, Deko), Liste P Tageslauf 11.12. VRAM ≤1.700 MB.
 - 10.12. 10:10Z claude/gitignore-ausgaben 1ad1eea7 (nur .gitignore +16, Erzeugtes auf Lords PC; versionierte ignorierte nur testbericht_M1/karte_LORD-16 wie gewollt) → ENDFREIGABE Ober-QS 1ad1eea7, ohne Suite.
 - 10.12. 10:11Z main da0c52ba (1ad1eea7) MT_OK.
+- 10.12. 10:12Z Musterhaus 79761e6a Bild-QS FREI (Gartentür frei; P2 mehr Efeu abseits Öffnungen). Offen: Code-QS 79761e6a, Bau/Welt S18-Seitenbild.
