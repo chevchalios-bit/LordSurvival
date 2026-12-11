@@ -1,0 +1,133 @@
+using System;
+using Godot;
+
+namespace LordSurvival.Env;
+
+/// <summary>
+/// Endgrafik Stufe 2/3 (Master v19 04a „Kamera und Farbe“, 04b „Tageslicht“/„Wetter“, Nachtrag M Z1–Z4):
+/// Sonnenfarbe nach Farbtemperatur, Farbabstimmung als 3D-LUT (gedeckte Palette, kühle Schatten, warme Lichter,
+/// keine knalligen Grüntöne) und Nebelschwaden als FogVolume. Reine Rechenfunktionen sind statisch und ohne Szene testbar.
+/// Jede Stufe hat eine eigene Zeile im Grafikmenü (GameSettings.Farbabstimmung, .Wolken, .Schwaden) und einen
+/// Messschalter LS_AUS=farblut|wolkenschicht|schwaden.
+/// </summary>
+public static class Endgrafik
+{
+    /// <summary>Farbe eines schwarzen Strahlers (Näherung nach Tanner Helland), auf den hellsten Kanal = 1 normiert.</summary>
+    public static Color Kelvin(float k)
+    {
+        float t = Math.Clamp(k, 1000f, 40000f) / 100f;
+        float r = t <= 66f ? 255f : 329.698727446f * MathF.Pow(t - 60f, -0.1332047592f);
+        float g = t <= 66f ? 99.4708025861f * MathF.Log(t) - 161.1195681661f : 288.1221695283f * MathF.Pow(t - 60f, -0.0755148492f);
+        float b = t >= 66f ? 255f : t <= 19f ? 0f : 138.5177312231f * MathF.Log(t - 10f) - 305.0447927307f;
+        r = Math.Clamp(r, 0f, 255f); g = Math.Clamp(g, 0f, 255f); b = Math.Clamp(b, 0f, 255f);
+        float m = MathF.Max(r, MathF.Max(g, b));
+        return new Color(r / m, g / m, b / m);
+    }
+
+    /// <summary>Farbtemperatur der Sonne nach Höhe über dem Horizont (Sinus der Höhe): knapp über dem Horizont
+    /// etwa 3300 K (Z1: 3200–3800 K), ab etwa 30° Höhe Tageslicht 5600 K.</summary>
+    public static float SonnenKelvin(float elevSin)
+    {
+        float s = Math.Clamp(elevSin / 0.5f, 0f, 1f);
+        s = s * s * (3f - 2f * s);
+        return 3300f + (5600f - 3300f) * s;
+    }
+
+    /// <summary>Sonnenlichtfarbe für das Richtungslicht (linear, hellster Kanal 1).</summary>
+    public static Color SonnenFarbe(float elevSin) => Kelvin(SonnenKelvin(elevSin));
+
+    /// <summary>Kantenlänge der Farb-LUT (32³ RGB8 = 96 KB, eine Abtastung im Tonemap-Durchgang).</summary>
+    public const int LutN = 32;
+
+    /// <summary>
+    /// Farbabstimmung einer Farbe im Anzeigeraum (sRGB 0..1, nach der Tonkurve): gedeckte Palette, kräftige Grüntöne
+    /// Richtung Oliv/Gelbgrün (Z4: Gras gelblich-grün), kühle Schatten, warme Lichter (Z2/Z4). Neutralgrau bleibt fast neutral.
+    /// </summary>
+    public static Vector3 Abstimmung(Vector3 c)
+    {
+        float l = c.X * 0.2126f + c.Y * 0.7152f + c.Z * 0.0722f;
+        // 1) knalliges Grün entsättigen und zu Gelbgrün schieben (nur dort, wo Grün klar überwiegt)
+        float gd = Math.Clamp(c.Y - MathF.Max(c.X, c.Z), 0f, 1f);
+        float w = Smooth(0.02f, 0.22f, gd);
+        c = c.Lerp(new Vector3(l, l, l), 0.30f * w);
+        c.X += 0.16f * gd * w;
+        c.Z -= 0.04f * gd * w;
+        // 2) insgesamt leicht gedeckt (Sättigung 0,93)
+        l = c.X * 0.2126f + c.Y * 0.7152f + c.Z * 0.0722f;
+        c = new Vector3(l, l, l).Lerp(c, 0.93f);
+        // 3) Teiltonung: Schatten kühl (blau-violett), Lichter warm; Mitten unverändert
+        float ws = 1f - Smooth(0.05f, 0.45f, l);
+        float wh = Smooth(0.55f, 0.95f, l);
+        c += ws * new Vector3(-0.010f, -0.004f, 0.018f) * Smooth(0f, 0.08f, l);   // Schwarz bleibt schwarz
+        c += wh * new Vector3(0.016f, 0.004f, -0.018f);
+        return new Vector3(Math.Clamp(c.X, 0f, 1f), Math.Clamp(c.Y, 0f, 1f), Math.Clamp(c.Z, 0f, 1f));
+    }
+
+    private static float Smooth(float a, float b, float x)
+    {
+        float t = Math.Clamp((x - a) / (b - a), 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+
+    /// <summary>Rohdaten der LUT: Scheibe z = Blau, darin x = Rot, y = Grün. Texelmitten (i+0,5)/N, damit die lineare
+    /// Abtastung der Engine bei c die Abstimmung von c liefert.</summary>
+    public static byte[] LutDaten(int n = LutN)
+    {
+        var d = new byte[n * n * n * 3];
+        int o = 0;
+        for (int z = 0; z < n; z++)
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    var g = Abstimmung(new Vector3((x + 0.5f) / n, (y + 0.5f) / n, (z + 0.5f) / n));
+                    d[o++] = (byte)MathF.Round(g.X * 255f); d[o++] = (byte)MathF.Round(g.Y * 255f); d[o++] = (byte)MathF.Round(g.Z * 255f);
+                }
+        return d;
+    }
+
+    public static ImageTexture3D LutTextur()
+    {
+        var raw = LutDaten();
+        int n = LutN, sl = n * n * 3;
+        var slices = new Godot.Collections.Array<Image>();
+        for (int z = 0; z < n; z++)
+        {
+            var b = new byte[sl];
+            Buffer.BlockCopy(raw, z * sl, b, 0, sl);
+            slices.Add(Image.CreateFromData(n, n, false, Image.Format.Rgb8, b));
+        }
+        var t = new ImageTexture3D();
+        t.Create(Image.Format.Rgb8, n, n, n, false, slices);
+        return t;
+    }
+
+    /// <summary>Dichte der Nebelschwaden (Faktor auf den Shader) nach Wetter und Tageszeit: nie ganz null am Tag (Ferndunst
+    /// über Wald und Tal, Z3), kräftig bei Morgennebel, Nebelwetter und Regen. Stufe 0 = aus, 1 = niedrig, 2 = hoch.</summary>
+    public static float SchwadenDichte(float mist, float fogAmt, float rainAmt, float sunLow, float day, int stufe)
+    {
+        if (stufe <= 0) return 0f;
+        float d = 0.006f + 0.010f * sunLow * day + 0.050f * mist + 0.030f * fogAmt + 0.010f * rainAmt;
+        return d * (stufe >= 2 ? 1.15f : 1f);
+    }
+
+    /// <summary>Halbe Kantenlänge der Schwadenbox: so weit reicht der Volumennebel (VolumetricFogLength 120 m).</summary>
+    public const float SchwadenRadius = 120f;
+
+    public static FogVolume SchwadenErzeugen(out ShaderMaterial mat)
+    {
+        var noise = new FastNoiseLite
+        {
+            NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth, Frequency = 0.035f, Seed = 1611,
+            FractalType = FastNoiseLite.FractalTypeEnum.Fbm, FractalOctaves = 3,
+        };
+        var tex = new NoiseTexture3D { Width = 64, Height = 32, Depth = 64, Seamless = true, Noise = noise };
+        mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/fog_schwaden.gdshader") };
+        mat.SetShaderParameter("noise_tex", tex);
+        return new FogVolume
+        {
+            Shape = RenderingServer.FogVolumeShape.Box,
+            Size = new Vector3(SchwadenRadius * 2f, 60f, SchwadenRadius * 2f),
+            Material = mat,
+        };
+    }
+}

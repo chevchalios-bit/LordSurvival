@@ -182,6 +182,13 @@ public partial class SettingsWindow : DesignScreen
                 Seg("Sichtfeld", "Blickwinkel der Kamera in Grad.", new[] { "70°", "80°", "90°", "100°" }, Math.Clamp((s.Fov - 70) / 10, 0, 3), k => s.Fov = 70 + k * 10);
                 Seg("Zombie-Schatten", "Wie viele der nächsten Zombies einen Schatten werfen. Jeder Schatten kostet Grafikleistung, in der Hordennacht deutlich.",
                     new[] { "aus", "12", "24", "50", "alle" }, Math.Clamp(s.ZombieShadows, 0, 4), k => s.ZombieShadows = k);
+                Group("Licht und Atmosphäre");
+                Seg("Farbabstimmung", "„Natürlich“: filmische Tonkurve, gedeckte Farben, warmes Sonnenlicht und kühle Schatten. „Neutral“ ist die alte Abstimmung. Kostet fast nichts.",
+                    new[] { "neutral", "natürlich" }, Math.Clamp(s.Farbabstimmung, 0, 1), k => s.Farbabstimmung = k);
+                Seg("Wolken", "„Geschichtet“ zeigt zusätzlich hohe Schleierwolken und von der tiefen Sonne angestrahlte Wolken.",
+                    new[] { "einfach", "geschichtet" }, Math.Clamp(s.Wolken, 0, 1), k => s.Wolken = k);
+                Seg("Nebelschwaden", "Ziehende Nebelbänke und Dunst über Tälern und Wald. Nah bleibt die Sicht frei. Braucht Volumennebel.",
+                    new[] { "aus", "niedrig", "hoch" }, Math.Clamp(s.Schwaden, 0, 2), k => s.Schwaden = k);
                 Group("Anzeige · grau = später (Master 10e)");
                 Seg("Anzeigemodus", "Exklusives Vollbild, randloses Fenster oder Fenster.", new[] { "Exklusives Vollbild", "Randlos", "Fenster" }, 1, _ => { }, true);
                 Seg("Auflösung", "Fenstergröße im Fenstermodus.", new[] { "1920 × 1080", "2560 × 1440", "3840 × 2160" }, s.Resolution, k => s.Resolution = k, false, false);

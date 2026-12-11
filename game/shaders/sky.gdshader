@@ -9,6 +9,10 @@ uniform float rain : hint_range(0.0, 1.0) = 0.0;
 uniform float daylight : hint_range(0.0, 1.0) = 1.0;
 uniform float energy = 1.0;
 uniform vec2 wind = vec2(0.006, 0.0025);
+// Endgrafik (Master v19 04b Tageslicht, Nachtrag M Z3): geschichtete Wolken (hohe Schleierwolken über den Haufenwolken),
+// tiefe Sonne färbt Wolkenunterseiten und Horizont warm. cloud_layers 0 = einfach (wie bisher), 1 = geschichtet.
+uniform float cloud_layers : hint_range(0.0, 1.0) = 1.0;
+uniform float sun_low : hint_range(0.0, 1.0) = 0.0;   // 0 Sonne hoch, 1 Sonne am Horizont
 
 float hash2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vnoise(vec2 p) {
@@ -36,6 +40,19 @@ void sky() {
 
 	vec3 L = LIGHT0_DIRECTION;
 	float cs = dot(d, L);
+	// Abendhof: breiter warmer Schein um die tiefe Sonne, zum Zenit hin schwächer (Mie-Streuung im Dunst)
+	vec3 warm = sun_tint * vec3(1.0, 0.74, 0.5);
+	col += warm * pow(max(cs, 0.0), 5.0) * 0.45 * sun_low * daylight * (1.0 - up) * (1.0 - cloud_cover * 0.5);
+	if (cloud_layers > 0.5 && d.y > 0.0) {
+		// hohe Schleierwolken: gestreckt in Windrichtung, dünn, von der tiefen Sonne angestrahlt
+		vec2 uc = d.xz / (d.y * 0.6 + 0.04) * 0.32 + TIME * wind * 1.7;
+		uc = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * uc;
+		float ci = fbm(uc * vec2(0.55, 2.6), AT_CUBEMAP_PASS ? 2 : 4);
+		float cir = smoothstep(0.52, 0.86, ci) * 0.5 * (1.0 - cloud_cover * 0.75) * smoothstep(0.02, 0.22, d.y);
+		vec3 ccol = mix(vec3(0.96, 0.97, 1.0), warm * 1.15, sun_low * 0.8) * (0.15 + 0.85 * daylight);
+		ccol += warm * pow(max(cs, 0.0), 8.0) * 0.5 * daylight;
+		col = mix(col, ccol, cir);
+	}
 	float density = 0.0;
 	vec3 cloud_col = vec3(0.0);
 	if (d.y > 0.0) {
@@ -49,6 +66,10 @@ void sky() {
 		vec3 dark = mix(vec3(0.46, 0.48, 0.52), vec3(0.26, 0.27, 0.30), max(rain, cloud_cover * 0.6));
 		vec3 bright = mix(vec3(1.0), sun_tint, 0.5) * mix(1.0, 0.7, cloud_cover);
 		cloud_col = mix(dark, bright, lit) * (0.12 + 0.88 * daylight);
+		// tiefe Sonne: horizontnahe Wolken unten orange angestrahlt, höhere grau (Z3), zur Sonne hin stärker
+		float lowsky = 1.0 - smoothstep(0.04, 0.5, d.y);
+		vec3 under = warm * (0.55 + 0.65 * lit);
+		cloud_col = mix(cloud_col, under, cloud_layers * sun_low * daylight * lowsky * (0.45 + 0.4 * max(cs, 0.0)) * (1.0 - rain));
 		cloud_col = mix(cloud_col, horizon_color, 1.0 - smoothstep(0.0, 0.25, d.y));   // Dunst am Horizont
 		// Silberrand nahe der Sonne
 		cloud_col += sun_tint * pow(max(cs, 0.0), 24.0) * 0.6 * daylight * (1.0 - density);
