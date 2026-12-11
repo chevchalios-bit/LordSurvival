@@ -14,5 +14,5 @@
 - G: nur Treffer, kein Dauerbetrieb.
 - M: Test „Waffen: Treffer-Feedback“ (Haltemoment-Staffel, Ruck, Blutfaktor-Staffel): bestanden.
 - P Leistung: je Bild nur zwei Multiplikationen, 0 B je Bild. Der Zeitgeber je Schlag entfällt. Nicht gemessen.
-- V Vergleich 7 Days: Werte nach Gefühl (3–6 Bilder Halt), nicht ausgelesen. Spielbilder vorher/nachher fehlen.
+- V Vergleich 7 Days: Haltemoment (0,035–0,09 s) und Ruck sind EIGENE Werte, nicht im 7DtD-Original nachgemessen. Begründung: grobe Schätzung 3–6 Bilder bei 60 fps, Nachmessen im Original steht aus (Ober-QS Punkt 4). Spielbilder vorher/nachher fehlen.
 - Master-Abgleich: Rangfolge Lord > Undead Legacy > 7 Days, eigene Werte.
