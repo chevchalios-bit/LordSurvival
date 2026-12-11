@@ -10,9 +10,11 @@
 - Blut/Spritzer und Zombie-Reaktion waren schon da (`VfxSystem.ZombieHit`, `Sim.Hit`), nicht doppelt gebaut. Neue Blut-Dateien aus der Fab-Liste: keine nötig, und in `fab_neu_9-12.md` steht kein Blut-/Gore-Eintrag.
 
 ## Punkte
+- Code-QS-Fixes (PR 94): neuer Test „Treffer-Feedback über den echten Treffer-Pfad“ (Spieler, Sim, Zombie in Reichweite, ein Schlag: OnMeleeHit gerufen, Haltemoment angefordert, Ruck gesetzt, Klang in der Bank; Fehlschlag tut nichts). Gegenprobe: Aufrufe in SwingHit gelöscht → Test rot (gemeldet False, Haltemoment False, Ruck 0). BloodFactor gilt nur für Nahkampf; Schüsse bleiben bei Faktor 1 (wucht-Standard −1).
+- Ruck und Zielrichtung: Der Ruck dreht die Kamera bis 0,05 rad für ca. 0,15 s. Strahlen laufen über Cam.GlobalTransform, das Ziel weicht in dieser Zeit leicht ab (`_pitch` bleibt unverändert). Bewusst so, wie bei 7 Days.
 - A: Treffer = Klang + Halt + Ruck + Blut. Fehlschlag: nichts davon.
 - G: nur Treffer, kein Dauerbetrieb.
 - M: Test „Waffen: Treffer-Feedback“ (Haltemoment-Staffel, Ruck, Blutfaktor-Staffel): bestanden.
-- P Leistung: je Bild nur zwei Multiplikationen, 0 B je Bild. Der Zeitgeber je Schlag entfällt. Nicht gemessen.
+- P Leistung (Stoppzähler `StopRequests` und `_stopT` im Bildpfad der Rig: eine Ganzzahl und eine Subtraktion, 0 B): je Bild nur zwei Multiplikationen, 0 B je Bild. Der Zeitgeber je Schlag entfällt. Nicht gemessen.
 - V Vergleich 7 Days: Haltemoment (0,035–0,09 s) und Ruck sind EIGENE Werte, nicht im 7DtD-Original nachgemessen. Begründung: grobe Schätzung 3–6 Bilder bei 60 fps, Nachmessen im Original steht aus (Ober-QS Punkt 4). Spielbilder vorher/nachher fehlen.
 - Master-Abgleich: Rangfolge Lord > Undead Legacy > 7 Days, eigene Werte.

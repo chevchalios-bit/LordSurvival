@@ -359,7 +359,8 @@ public partial class WeaponRig : Node3D
 
     private float _stopT;
     /// <summary>Haltemoment: Schwungzeit friert kurz ein (Treffer-Gefühl). Nur während eines Schwungs, nicht stapelnd.</summary>
-    public void HitStop(float sek) { if (_swingT >= 0) _stopT = MathF.Max(_stopT, sek); }
+    internal int StopRequests;   // Tests: wie oft der Treffer-Pfad einen Haltemoment angefordert hat
+    public void HitStop(float sek) { StopRequests++; if (_swingT >= 0) _stopT = MathF.Max(_stopT, sek); }
     internal bool Stopped => _stopT > 0f;
 
     /// <summary>Startet einen Schwung. Gibt false zurück, wenn noch einer läuft oder die Waffe nicht bereit ist.</summary>

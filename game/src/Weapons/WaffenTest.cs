@@ -32,6 +32,7 @@ public static class WaffenTest
         Try("Waffen: Ego-Schwungclips 1:1", ClipTest);
         Try("Waffen: Nahkampf-Treffer auf dem Strahl", HitRayTest);
         Try("Waffen: Treffer-Feedback (Haltemoment, Kamera-Ruck)", TrefferFeedbackTest);
+        Try("Waffen: Treffer-Feedback über den echten Treffer-Pfad", TrefferPfadTest);
         Try("Waffen: Makarov-Werte wie Lords Mod", MakarovWerteTest);
         Try("Waffen: Ballistik (Abfall, Streuung, Kadenz)", BallistikTest);
         Try("Waffen: Magazin und Nachladen", NachladenTest);
@@ -590,6 +591,41 @@ public static class WaffenTest
                     GD.Print($"RUHE {id} dreh {dx},{dy},{dz} verdeckt {v} lage {sl.X:0.00},{sl.Y:0.00},{sl.Z:0.00} / {fl.X:0.00},{fl.Y:0.00},{fl.Z:0.00} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} {t}");
                 }
         rig.DebugLageStiel = null; rig.DebugLageFlaeche = null; cam.Free();
+    }
+
+    /// <summary>Code-QS PR 94 P1: echter Pfad Player.SwingHit mit Zombie in Reichweite: Treffer ruft OnMeleeHit, fordert Haltemoment an, setzt Ruck;
+    /// Fehlschlag (kein Zombie) tut nichts davon. Wer die Aufrufe in SwingHit löscht, macht den Test rot.</summary>
+    private static (bool, string) TrefferPfadTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
+        var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
+        var pl = new Actors.Player { Name = "TrefferPfadSpieler" }; pl.Message = _ => { };
+        host.AddChild(pl);
+        try
+        {
+            pl.Sim = sim; pl.Frozen = true;
+            int meldungen = 0; pl.OnMeleeHit = (_, _, _) => meldungen++;
+            pl.Quick[pl.ActiveSlot] = "rohr"; pl.Inv.Add("rohr", 1);
+            pl.GlobalPosition = Vector3.Zero; pl.SetLook(0f, 0f);
+            // Fehlschlag: kein Zombie
+            int stop0 = pl.Rig?.StopRequests ?? 0;
+            pl.SwingHitForTest();
+            bool leer = meldungen == 0 && (pl.Rig?.StopRequests ?? 0) == stop0 && pl.KickPitch == 0f;
+            // Treffer
+            var rnd = new Random(5);
+            int z = sim.Spawn(0f, -1.2f, rnd); sim.Lod[z] = 0; sim.Scale[z] = 1f;
+            pl.GlobalPosition = new Vector3(0f, sim.Y[z], 0f); pl.SetLook(0f, 0f);
+            pl.Cam.GlobalPosition = new Vector3(0f, sim.Y[z] + 1.3f, 0f);
+            pl.SwingHitForTest();
+            bool melden = meldungen == 1, halt = pl.Rig != null && pl.Rig.StopRequests == stop0 + 1, ruck = pl.KickPitch != 0f;
+            // Treffergeräusch: Schlüssel liegt in der Bank
+            var bank = new Audio.SoundBank(); bank.LoadFolder("waffen"); bool klang = bank.Count("nahkampf_treffer") >= 2 && bank.Pick("nahkampf_treffer") != null;
+            return (leer && melden && halt && ruck && klang, $"Fehlschlag still {leer}, Treffer: gemeldet {melden}, Haltemoment angefordert {halt}, Ruck {pl.KickPitch:0.000}, Klang nahkampf_treffer in Bank {klang}");
+        }
+        finally { host.RemoveChild(pl); pl.Free(); }
     }
 
     /// <summary>Beta P1 8.12. (Code-QS: über den echten Spielweg): Spieler mit Makarov im Gürtel, Zombie 5 m vor der Kamera,

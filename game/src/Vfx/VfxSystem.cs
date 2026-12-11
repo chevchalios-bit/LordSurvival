@@ -146,14 +146,14 @@ public partial class VfxSystem : Node3D
     /// Treffer an einem Zombie (Nahkampf jetzt, Fernkampf später). from = Ausgangspunkt des Schlags/Schusses.
     /// Gibt die Trefferzone zurück; Blut wächst am Körper, Spritzer landen an Boden und Wänden dahinter.
     /// </summary>
-    /// <summary>Blutmenge je Waffe: Wucht (0,3 Faust … 1,0 Vorschlaghammer) und Wundart (Klinge blutet mehr als Stumpf). 1 = bisheriger Wert, Grenzen halten das Budget.</summary>
+    /// <summary>Blutmenge je Waffe: Wucht (0,3 Faust … 1,0 Vorschlaghammer) und Wundart (Klinge blutet mehr als Stumpf). Nur Nahkampf (ZombieHit mit wucht ≥ 0); Schüsse rufen ohne wucht auf und bleiben bei Faktor 1. Grenzen halten das Budget.</summary>
     public static float BloodFactor(WoundType w, float wucht)
     {
         float art = w == WoundType.Blade ? 1.35f : w == WoundType.Bullet ? 1.1f : 1f;
         return Math.Clamp((0.55f + 0.9f * wucht) * art, 0.6f, 2f);
     }
 
-    public HitZone ZombieHit(int zi, Vector3 from, Vector3 dir, float damage, WoundType w = WoundType.Blunt, float wucht = 0.55f)
+    public HitZone ZombieHit(int zi, Vector3 from, Vector3 dir, float damage, WoundType w = WoundType.Blunt, float wucht = -1f)
     {
         if (Sim == null || zi < 0) return HitZone.Chest;
         float sc = Sim.Scale[zi];
@@ -169,7 +169,7 @@ public partial class VfxSystem : Node3D
         float side = (at - new Vector3(feet.X, at.Y, feet.Z)).Dot(right) + (float)(_rng.Next() - 0.5) * 0.3f;
         var zone = VfxGore.ZoneFromHit(height, side, sc);
         float strength = Math.Clamp(damage / 45f, 0.15f, 1f);
-        float bf = BloodFactor(w, wucht);
+        float bf = wucht < 0f ? 1f : BloodFactor(w, wucht);
         Gore.AddBlood(zi, (0.08f + strength * 0.12f * Cfg.BloodScale) * bf);
         if (Cfg.Gore > 0)
         {
