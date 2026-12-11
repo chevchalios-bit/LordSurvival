@@ -463,3 +463,4 @@ Reihenfolge, nur Spielidee nachgebaut, nichts aus der Mod übernommen:
 4. **Waffenteile und Zusammenbau:** nach Waffen-Umwandlung.
 - Nicht eingeplant: Magazine als Gegenstände, Medkit-Rad (auf Wunsch später).
 - Fertig, wenn je Teil: Test grün, QS_CHECK.md, am PC gemessen (Teil 1) bzw. Bild aus dem Spiel.
+- Real Limbs (Lord 11.12.): abtrennbare Zombie-Gliedmaßen auf den Gore-Stümpfen aufbauen, später, mit VFX/Gore und Leistungsprüfer (Master-Nachtrag S20).

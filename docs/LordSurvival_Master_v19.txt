@@ -1847,3 +1847,8 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - S19.3 Gewicht und Traglast: Jeder Gegenstand hat Gewicht; Überlast verlangsamt. Rucksack, Taschen und Rüstung schalten zusätzliche Raster-Reihen frei und erhöhen das Limit.
 - S19.4 Waffenteile und Zusammenbau: Waffen aus Einzelteilen (Anbauteile getrennt, Zusammenbau im Menü), anschließend an die Waffen-Umwandlung (waffen-design).
 - Prüfung: je Teil Test und QS_CHECK.md; Optik mit Vorher/Nachher-Spielbild; UI nach UL-Vorbild und Bild-QS.
+
+## S20 Real Limbs: abtrennbare Gliedmaßen bei Zombies (Lord 11.12. 18:33, vorgemerkt „für später“)
+- Zombies bekommen später abtrennbare Gliedmaßen (Arme, Beine, Kopf) bei Treffern, Idee wie die gleichnamige 7DtD-Mod; nur die Idee, nichts aus der Mod übernommen.
+- Anknüpfung: vorhandene Gore-Stümpfe der MakeHuman-Zombies (VFX/Gore) und Zombie-Treffzonen. Abgetrennte Teile als eigene Objekte mit Physik, Lebensdauer begrenzt (Leistungsbudget Liste P, Hordennacht ≥100 Zombies, Effekte einstellbar in Stufen).
+- Folgen im Spiel (Kriechen ohne Beine, Verhalten ohne Arm) mit Game Designer klären. Nicht vor PiP-Scopes und Rasterinventar.
