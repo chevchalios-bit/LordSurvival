@@ -2043,6 +2043,7 @@ public partial class Main : Node3D
         _player.GroundHeight = _w.Height;
         _player.WaterLevel = (x, z) => _w.WaterLevelAt(x, z);
         _player.OnSwing = HandleSwing;
+        _player.OnMeleeHit = (pos, dir, w) => Audio.AudioHub.Instance?.MeleeHit(pos);   // Treffergeräusch (nahkampf_treffer_01..14, Sonniss, nicht rot)
         _player.OnLadderAt = _iw.OnLadder;
         _player.LadderBoxAt = _iw.LadderBoxAt;
         _player.InCavity = p => _w.BunkerAt(p) != null;

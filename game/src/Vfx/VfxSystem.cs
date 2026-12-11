@@ -146,7 +146,14 @@ public partial class VfxSystem : Node3D
     /// Treffer an einem Zombie (Nahkampf jetzt, Fernkampf später). from = Ausgangspunkt des Schlags/Schusses.
     /// Gibt die Trefferzone zurück; Blut wächst am Körper, Spritzer landen an Boden und Wänden dahinter.
     /// </summary>
-    public HitZone ZombieHit(int zi, Vector3 from, Vector3 dir, float damage, WoundType w = WoundType.Blunt)
+    /// <summary>Blutmenge je Waffe: Wucht (0,3 Faust … 1,0 Vorschlaghammer) und Wundart (Klinge blutet mehr als Stumpf). 1 = bisheriger Wert, Grenzen halten das Budget.</summary>
+    public static float BloodFactor(WoundType w, float wucht)
+    {
+        float art = w == WoundType.Blade ? 1.35f : w == WoundType.Bullet ? 1.1f : 1f;
+        return Math.Clamp((0.55f + 0.9f * wucht) * art, 0.6f, 2f);
+    }
+
+    public HitZone ZombieHit(int zi, Vector3 from, Vector3 dir, float damage, WoundType w = WoundType.Blunt, float wucht = 0.55f)
     {
         if (Sim == null || zi < 0) return HitZone.Chest;
         float sc = Sim.Scale[zi];
@@ -162,14 +169,15 @@ public partial class VfxSystem : Node3D
         float side = (at - new Vector3(feet.X, at.Y, feet.Z)).Dot(right) + (float)(_rng.Next() - 0.5) * 0.3f;
         var zone = VfxGore.ZoneFromHit(height, side, sc);
         float strength = Math.Clamp(damage / 45f, 0.15f, 1f);
-        Gore.AddBlood(zi, 0.08f + strength * 0.12f * Cfg.BloodScale);
+        float bf = BloodFactor(w, wucht);
+        Gore.AddBlood(zi, (0.08f + strength * 0.12f * Cfg.BloodScale) * bf);
         if (Cfg.Gore > 0)
         {
-            var spec = VfxCatalog.Flesh(strength * (zone == HitZone.Head ? 1.2f : 1f), Cfg.BloodScale);
+            var spec = VfxCatalog.Flesh(Math.Min(1f, strength * (zone == HitZone.Head ? 1.2f : 1f) * (0.7f + 0.3f * bf)), Cfg.BloodScale * bf);
             Fire(at, (dir * 0.8f + Vector3.Up * 0.25f).Normalized(), spec);
             // Spritzer dahinter und darunter suchen
             // dickes Blut: ein Hauptspritzer in Flugrichtung, dazu Tropfen am Boden rund um die Figur
-            int rays = Math.Max(1, (int)MathF.Round(Cfg.RaysPerHit * (0.4f + 0.6f * strength)));
+            int rays = Math.Clamp((int)MathF.Round(Cfg.RaysPerHit * (0.4f + 0.6f * strength) * bf), 1, 8);
             for (int k = 0; k < rays; k++)
             {
                 var jitter = new Vector3((float)_rng.Next() - 0.5f, (float)_rng.Next() - 0.7f, (float)_rng.Next() - 0.5f) * 0.7f;

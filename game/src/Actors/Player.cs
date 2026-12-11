@@ -89,16 +89,29 @@ public partial class Player : CharacterBody3D
     }
 
     private float _eyeY = 1.66f, _camRoll;
+    // Treffer-Ruck (Master: Nahkampf-Treffer-Feedback wie 7 Days): kurzer Kick, klingt exponentiell ab, ändert nie das Ziel (_pitch)
+    private float _kickPitch, _kickRoll;
+    /// <summary>Kameraruck nach Nahkampftreffer; wucht ≈ 0,1 (Faust) bis 1,2 (Beil).</summary>
+    public void HitKick(float wucht, float side)
+    {
+        float k = Math.Clamp(wucht, 0.1f, 1.5f);
+        _kickPitch = -0.012f - 0.022f * k;      // Blick ruckt kurz nach unten/hinten
+        _kickRoll = side * (0.006f + 0.012f * k);
+    }
+    internal float KickPitch => _kickPitch;
+    internal void KickStep(float dt) { float f = MathF.Exp(-dt * 22f); _kickPitch *= f; _kickRoll *= f; if (MathF.Abs(_kickPitch) < 1e-5f) _kickPitch = 0; if (MathF.Abs(_kickRoll) < 1e-5f) _kickRoll = 0; }
+    /// <summary>Treffer auf Zombie: Position, Blickrichtung, Wucht. Klang und Haltemoment setzt das Spiel.</summary>
+    public Action<Vector3, Vector3, float> OnMeleeHit;
 
     /// <summary>Kamera an die (interpolierte) Spielfigur setzen: jedes Bild, unabhängig vom Physiktakt.</summary>
     public void UpdateCam()
     {
         if (Cam == null || !IsInsideTree()) return;
         var o = IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated().Origin : GlobalPosition;
-        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + new Vector3(0, _eyeY, 0));
+        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch + _kickPitch) * new Basis(Vector3.Back, _camRoll + _kickRoll), o + new Vector3(0, _eyeY, 0));
     }
 
-    public override void _Process(double delta) => UpdateCam();
+    public override void _Process(double delta) { KickStep((float)delta); UpdateCam(); }
 
     public override void _UnhandledInput(InputEvent e)
     {
@@ -585,16 +598,24 @@ public partial class Player : CharacterBody3D
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)
         {
-            var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
-            // Trefferreaktion 10f (wanken, stolpern, fallen): Wundart und Wucht aus data/waffen.json
+            // Wundart und Wucht aus data/waffen.json: bestimmen Blutmenge (VfxSystem.BloodFactor) und Trefferreaktion 10f
             var wt = System.Enum.TryParse<Vfx.WoundType>(def.Wunde, out var w) ? w : Vfx.WoundType.Blunt;
+            var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg, wt, def.Wucht) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
             Sim.Hit(hit, zone, wt, dmg, fwd, Random.Shared, def.Wucht / 0.55f);   // Wucht-Faktor: Rohr = 1
         }
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
-        _camRoll = 0.03f * MathF.Min(1.5f, 0.6f + def.Wucht);
-        GetTree().CreateTimer(0.1).Timeout += () => _camRoll = 0f;
+        if (hit >= 0)
+        {
+            float wucht = def.Wucht;
+            HitKick(wucht, Random.Shared.NextSingle() < 0.5f ? -1f : 1f);
+            Rig?.HitStop(HitStopDauer(wucht));
+            OnMeleeHit?.Invoke(new Vector3(Sim.X[hit], Sim.Y[hit] + 1.2f, Sim.Z[hit]), fwd, wucht);
+        }
     }
+
+    /// <summary>Haltemoment der Waffe beim Treffer: 7 Days ≈ 3–6 Bilder; hier 0,04 s (leicht) bis 0,09 s (schwer).</summary>
+    public static float HitStopDauer(float wucht) => Math.Clamp(0.035f + 0.045f * wucht, 0.035f, 0.09f);
 
     public void ToggleLamp()
     {
