@@ -27,6 +27,18 @@ public static partial class TestRunner
                 d1.Name, d1.Buildings.Count, h1?.Name ?? "FEHLT", s1.X, s1.Y, zumDorf, zumHof, gleich ? "" : ", ABWEICHEND", frei ? "" : ", IM HINDERNIS"));
     }
 
+    /// <summary>Nachtlauf-Welt (11.12.): ls-gen-3.1 oder neuer, unterstützt, baut dieselbe Testwelt mit den angemeldeten POI-Arten; Spielerwelten bleiben auf 3.0.</summary>
+    private static void NachtlaufWeltStand()
+    {
+        string g = Main.NachtlaufGeneratorWahl();
+        var w = new WorldGen(new WorldConfig { Seed = Main.TestweltSeed, Generator = g });
+        var alt = new WorldGen(new WorldConfig { Seed = Main.TestweltSeed });
+        int neu = w.Settlements.SelectMany(s => s.Buildings).Count(b => PoiBlocks.Handles(w, b.Kind) && !PoiBlocks.Handles(b.Kind));
+        Check("Nachtlauf-Welt: aktueller Weltstand (≥ ls-gen-3.1), Spielerwelten bleiben ls-gen-3.0",
+            WorldConfig.Supported.Contains(g) && new WorldConfig { Generator = g }.AtLeast("ls-gen-3.1") && alt.Cfg.Generator == "ls-gen-3.0" && WorldConfig.GeneratorVersion == "ls-gen-3.0" && neu > 0,
+            $"Nachtlauf {g}, Spielerwelt {alt.Cfg.Generator}, {neu} Gebäude aus angemeldeten Arten (3.0: 0)");
+    }
+
     /// <summary>Fehlerlogger: Warnungen nicht, Fehler ja, Warteschlange auf 64 begrenzt (auch bei Fehlerflut kein Speicherwachstum).</summary>
     private static void FehlerLoggerGrenzen()
     {

@@ -83,6 +83,7 @@ public partial class Main
         _nlAngriff = typeof(Player).GetMethod("Attack", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         _nlAllesNehmen = typeof(UI.Loot.ContainerWindow).GetMethod("TakeAll", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         GD.Print($"NACHTLAUF: {_nlTage} Spieltage à {_nlTagesMinuten:0.#} min, Bericht {_nlOrdner}");
+        _nlWelt = true;   // StartWorld nimmt für den Nachtlauf den aktuellen Weltstand (NachtlaufGenerator)
         StartWorld(TestweltSeed, null, false);
     }
 

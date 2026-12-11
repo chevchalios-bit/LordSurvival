@@ -55,6 +55,7 @@ public static partial class TestRunner
         Run(MessstreckeWege);
         Run(MessstreckeFahrt);
         Run(TestweltFest);
+        Run(NachtlaufWeltStand);
         Run(FehlerLoggerGrenzen);
         Run(AenderungsprotokollDa);
         Run(SpielstandSicherungKopie);

@@ -17,6 +17,15 @@ namespace LordSurvival;
 public partial class Main
 {
     internal const string TestweltSeed = "LORD-16";
+    /// <summary>Weltversion des 3-Uhr-Nachtlaufs: der aktuelle Weltstand mit den Bau-Thread-POIs (Musterhaus, Bauernhaus, Scheune). Spielerwelten bleiben auf WorldConfig.GeneratorVersion
+    /// (ls-gen-3.0, bit-gleich); LS_NACHT_GEN=ls-gen-3.0 stellt den Nachtlauf zurück (Lord 11.12.).</summary>
+    internal const string NachtlaufGenerator = "ls-gen-3.2";
+    internal static string NachtlaufGeneratorWahl()
+    {
+        string e = System.Environment.GetEnvironmentVariable("LS_NACHT_GEN");
+        return !string.IsNullOrEmpty(e) && WorldConfig.Supported.Contains(e) ? e : NachtlaufGenerator;
+    }
+    private bool _nlWelt;
     private bool _testwelt, _testweltStartOffen;
     /// <summary>Echte Sekunden bis zur Hordennacht (0 = aus); läuft nur im Spiel, nicht im Menü oder in der Pause.</summary>
     private double _testweltHordeNach;

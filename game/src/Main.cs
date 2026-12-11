@@ -1953,6 +1953,7 @@ public partial class Main : Node3D
         _quality = _hud.QualityOpt.Selected;
         float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
         var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
+        if (load == null && _nlWelt) { cfg.Generator = NachtlaufGeneratorWahl(); _nlWelt = false; }   // Nachtlauf: aktueller Weltstand statt ls-gen-3.0
         if (load?.Data != null)
         {
             cfg.Size = load.Data.WorldSize;
