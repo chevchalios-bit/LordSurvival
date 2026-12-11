@@ -27,6 +27,7 @@ public static class EndgrafikTest
         Try("Endgrafik: Farb-LUT gedeckt, Grau neutral, Grün zu Gelbgrün (Z2/Z4)", Lut);
         Try("Endgrafik: Menü-Stufen Farbabstimmung/Wolken/Schwaden gespeichert", Menue);
         Try("Endgrafik: Schwadendichte nach Wetter, Stufe aus = 0", Schwaden);
+        Try("Endgrafik: EnvController mit Farbabstimmung 0 = ACES, Sättigung 0,92, keine LUT; 1 = AgX + LUT", Umgebung);
         return res;
     }
 
@@ -92,5 +93,27 @@ public static class EndgrafikTest
         float nebel = Endgrafik.SchwadenDichte(0.6f, 1f, 0f, 0f, 1f, 2);
         bool ok = aus == 0f && mittagKlar > 0f && abend > mittagKlar && morgen > mittagKlar * 4f && nebel > morgen * 0.9f;
         return (ok, $"aus {aus}, Mittag {mittagKlar:0.000}, Abend {abend:0.000}, Morgennebel {morgen:0.000}, Nebel hoch {nebel:0.000}");
+    }
+
+    private static (bool, string) Umgebung()
+    {
+        var alt = GameSettings.Current;
+        var env = new EnvController();
+        try
+        {
+            var s0 = new GameSettings { Farbabstimmung = 0, Wolken = 0, Schwaden = 0 };
+            GameSettings.SetzeFuerTest(s0);
+            env.Init(0x10D5, 10.0, null);
+            bool aus = env.Env.TonemapMode == Godot.Environment.ToneMapper.Aces && Math.Abs(env.Env.AdjustmentSaturation - 0.92f) < 1e-4f
+                       && env.Env.AdjustmentColorCorrection == null && !env.Farbabstimmung;
+            GameSettings.SetzeFuerTest(new GameSettings { Farbabstimmung = 1, Wolken = 1, Schwaden = 0 });
+            env.EndgrafikAnwenden();
+            bool an = env.Env.TonemapMode == Godot.Environment.ToneMapper.Agx && env.Env.AdjustmentColorCorrection != null && env.Farbabstimmung;
+            GameSettings.SetzeFuerTest(s0);
+            env.EndgrafikAnwenden();
+            bool zurueck = env.Env.TonemapMode == Godot.Environment.ToneMapper.Aces && env.Env.AdjustmentColorCorrection == null;
+            return (aus && an && zurueck, $"aus {aus}, an {an}, zurück {zurueck}");
+        }
+        finally { GameSettings.SetzeFuerTest(alt); env.Free(); }
     }
 }

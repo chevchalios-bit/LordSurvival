@@ -54,6 +54,8 @@ public sealed class GameSettings
 
     private static GameSettings _current;
     public static GameSettings Current => _current ??= Load();
+    /// <summary>Nur für Tests: Einstellungen setzen, ohne die Datei zu schreiben.</summary>
+    public static void SetzeFuerTest(GameSettings s) => _current = s;
 
     public static GameSettings Load()
     {

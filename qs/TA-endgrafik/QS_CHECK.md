@@ -38,7 +38,7 @@ Keine Maße, keine Modelle, keine Kollision geändert (nur Licht, Himmel, Nebel,
 - Bitte im Tageslauf: Stadt 120 s main gegen Branch-Spitze je 2×, dazu je 1 Lauf mit LS_AUS=schwaden, wolkenschicht, farblut.
 
 ## V Vorher/Nachher
-Vorher = gleicher Stand mit LS_AUS=agx,wolkenschicht,schwaden (entspricht exakt dem alten Bild, im Code geprüft: alle neuen Zweige hängen an diesen Schaltern; Pixel-Diff gegen main macht die Bild-QS).
+Vorher = gleicher Stand mit allen vier Schaltern aus (LS_AUS=agx,farblut,wolkenschicht,schwaden bzw. Menü neutral/einfach/aus); NUR dann gleich main (entspricht exakt dem alten Bild, im Code geprüft: alle neuen Zweige hängen an diesen Schaltern; Pixel-Diff gegen main macht die Bild-QS).
 7-Days-Vergleich: zielbild_01 Dorf am Abend und optik_7days R1–R8 (projektintern), Bildtafel nennt nur Pfade.
 
 ## Offen / nächste Stufe

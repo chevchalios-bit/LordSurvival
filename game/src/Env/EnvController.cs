@@ -237,7 +237,7 @@ public partial class EnvController : Node3D
     /// Farbabstimmung: AgX-Tonkurve + Farb-LUT (Z4) + Sonnenfarbe nach Kelvin (Z1) + kühle Schatten (Z2).
     /// Wolken: geschichtet (Schleierwolken, warme Unterseiten, Z3). Schwaden: FogVolume mit Rauschdichte (04b Wetter).
     /// </summary>
-    private void EndgrafikAnwenden()
+    internal void EndgrafikAnwenden()
     {
         var gs = LordSurvival.UI.Menu.GameSettings.Current;
         int grade = Aus("agx") ? 0 : Math.Clamp(gs.Farbabstimmung, 0, 1);
