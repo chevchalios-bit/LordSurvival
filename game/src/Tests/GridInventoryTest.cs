@@ -1,0 +1,47 @@
+using System.Collections.Generic;
+using System.Linq;
+using LordSurvival.Actors;
+
+namespace LordSurvival.Tests;
+
+/// <summary>Master v19 S19.2 (Lord 11.12.): Rasterinventar-Kern.</summary>
+public static class GridInventoryTest
+{
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>(); var errs = new List<string>();
+        var g = new GridInventory(8, 2, 6);
+        // Größen: Daten und Rückfall nach Masse
+        if (GridInventory.SizeOf("axt") != (2, 3, 1)) errs.Add("Größe Axt");
+        if (GridInventory.SizeOf("gibt_es_nicht").b < 1) errs.Add("Rückfallgröße");
+        // Platzieren, Überlappung, Rand
+        if (g.Place("axt", 1, 0, 0, false) == 0) errs.Add("Axt (2x3) passt in nur 2 Reihen");
+        g.SetRows(4);
+        if (g.Place("axt", 1, 0, 0, false) != 0 || g.Stacks.Count != 1) errs.Add("Axt platzieren");
+        if (g.Place("rohr", 1, 1, 0, false) == 0) errs.Add("Überlappung erlaubt");
+        if (g.Place("rohr", 1, 7, 0, false) != 0) errs.Add("Rohr am Rand");
+        if (g.Place("rohr", 1, 7, 2, false) == 0) errs.Add("Rohr über den unteren Rand");
+        // Drehen: Rohr 1x4 liegend 4x1 passt, wenn frei
+        var rohr = g.At(7, 0);
+        if (!g.Rotate(rohr) || rohr.W != 4 || rohr.H != 1) { /* rechts nicht frei */ }
+        if (!g.Move(rohr, 2, 3, true) || rohr.W != 4 || rohr.H != 1) errs.Add("Drehen/Verschieben");
+        // Stapeln mit Grenze
+        var k = new GridInventory(8, 2, 6);
+        if (k.Add("konserve", 10) != 0 || k.Count("konserve") != 10 || k.Stacks.Count != 3) errs.Add($"Stapel Konserve: {k.Stacks.Count} Stapel");
+        if (!k.Remove("konserve", 6) || k.Count("konserve") != 4) errs.Add("Entnehmen");
+        if (k.Remove("konserve", 99)) errs.Add("Entnehmen über Bestand");
+        // voll: Rest kommt zurück
+        var v = new GridInventory(2, 1, 1);
+        if (v.Add("axt", 1) != 1) errs.Add("zu großer Gegenstand");
+        if (v.Add("verband", 100) <= 0) errs.Add("voll meldet keinen Rest");
+        // Reihen: nur verkleinern, wenn unten frei
+        var r = new GridInventory(8, 2, 6); r.SetRows(4); r.Place("holz", 1, 0, 2, false);
+        if (r.SetRows(2)) errs.Add("Verkleinern trotz Belegung");
+        if (r.Rows != 4) errs.Add("Reihen verändert");
+        // Automatisch drehen, wenn es nur gedreht passt
+        var d = new GridInventory(4, 1, 1);
+        if (d.Add("rohr", 1) != 0 || !d.Stacks[0].Rot) errs.Add("Auto-Drehen");
+        res.Add(("Rasterinventar: Größen, Platzieren, Drehen, Stapeln, Reihen (S19.2)", errs.Count == 0, errs.Count == 0 ? "Größen aus Daten, Überlappung und Rand abgewiesen, Drehen, Stapelgrenze, Reihen nur frei verkleinerbar" : string.Join("; ", errs)));
+        return res;
+    }
+}

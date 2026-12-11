@@ -171,6 +171,7 @@ public static partial class TestRunner
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in GridInventoryTest.Run()) Check(n, ok, d);   // Rasterinventar S19.2
         foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in MusterhausTest.Run()) Check(n, ok, d);   // Musterhaus R1f: Zaun, Brennzelle, Straße (Lord 9.12.)
         foreach (var (n, ok, d) in GeneratorMatsTest.Run()) Check(n, ok, d);   // Musterhaus-Baustoffe nur für den Generator (Ober-QS 9.12.)   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)

@@ -1,0 +1,23 @@
+{
+  "_info": "Rasterinventar (Master v19 S19.2, Lord 11.12.): Größe je Gegenstand in Feldern (b = breit, h = hoch) und Stapelgrenze je Feld. Eigene Werte. Nicht aufgeführte Gegenstände: Größe nach Masse, siehe GridInventory.SizeOf.",
+  "version": 1,
+  "groessen": {
+    "makarov_pm":      { "b": 2, "h": 2, "stapel": 1 },
+    "rohr":            { "b": 1, "h": 4, "stapel": 1 },
+    "keule":           { "b": 1, "h": 3, "stapel": 1 },
+    "machete":         { "b": 1, "h": 3, "stapel": 1 },
+    "axt":             { "b": 2, "h": 3, "stapel": 1 },
+    "spitzhacke":      { "b": 2, "h": 4, "stapel": 1 },
+    "schaufel":        { "b": 2, "h": 4, "stapel": 1 },
+    "vorschlaghammer": { "b": 2, "h": 4, "stapel": 1 },
+    "rotpunkt":        { "b": 1, "h": 1, "stapel": 1 },
+    "zf_4x":           { "b": 2, "h": 1, "stapel": 1 },
+    "zf_8x":           { "b": 3, "h": 1, "stapel": 1 },
+    "konserve":        { "b": 1, "h": 1, "stapel": 4 },
+    "wasser":          { "b": 1, "h": 2, "stapel": 1 },
+    "verband":         { "b": 1, "h": 1, "stapel": 8 },
+    "holz":            { "b": 2, "h": 2, "stapel": 10 },
+    "stein":           { "b": 1, "h": 1, "stapel": 10 },
+    "schrott":         { "b": 1, "h": 1, "stapel": 20 }
+  }
+}
