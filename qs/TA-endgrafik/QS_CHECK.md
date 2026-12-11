@@ -49,8 +49,3 @@ Stufe 5 Überwucherung (Bäume aus Megascans-Rotbuche auf Lords PC, Unterholz, B
 
 ## Nachtrag 22:50 Berlin: Ursache Bodenstreifen eingegrenzt
 Höhenbild mit LS_AUS=scans (links) gegen Spitze (rechts): `lordsurvival/bilder/TA-endgrafik/r1_streifen_ohne_scans_links.jpg`. Ohne Bodenscans keine Bänder und deutlich mehr Abwechslung (Erdflecken, Grasinseln); mit Scans wird der Boden gleichförmig hell und zeigt die Bänder. Die Bänder kommen also aus dem Scan-Zweig des Geländeshaders (nicht vom Gras, das endet bei 42 m). Runde 2: Scan-Zweig so mischen, dass die Makro-Variation erhalten bleibt, und die Bänder (Hex-Tiling/Mip) beseitigen.
-
-## Runde 2 Boden (22:35 Berlin)
-Änderung im Scan-Zweig (terrain.gdshader): Scan wirkt als Detail auf der Makrofarbe (Scan / Lagenmittel × Grundfarbe), 40 % Scan-Eigenton bleiben, Detail flacht 20–90 m ab. Vorher ersetzte der Scan die Grundfarbe ganz.
-Bild: `lordsurvival/bilder/TA-endgrafik/r2_boden_links_vorher_rechts_nachher.jpg` (oben Höhe 16 m, unten Nahbild). Bänder aus der Höhe weg, trockene Flecken und Grasinseln wieder da, nah unverändert scharf. Kein SHADER ERROR.
-P: +2 Abfragen (oberste Mip, je Lage gleich, im Cache) je Bodenpixel mit Scans, ≈ +0,02–0,04 ms geschätzt; im Tageslauf mit LS_AUS=scans gegenprüfen. Stufe 4 damit zur Prüfung frei.

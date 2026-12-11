@@ -284,16 +284,7 @@ void fragment() {
 		a.a = mix(a.a, a.a * 0.62, ba.g);
 		// Steinscan (Lage 7) ist nass fotografiert (Rauheit bis 0,29): im Hochgebirge trocken und matt, sonst weiße Glanzflecken
 		a.a = mix(a.a, max(a.a, 0.85), bb.g);
-		// Endgrafik R2 (Nachtrag S10, 11.12.): Scan als DETAIL auf der Makrofarbe statt als Ersatz. Vorher ersetzte der
-		// Scan die Grundfarbe ganz → Erdflecken/Grasinseln der Grundfarbe weg, Boden gleichförmig, aus der Höhe waagerechte Bänder
-		// (Kachelkontrast im Mip). Jetzt: Scan / eigenes Mittel × Grundfarbe, zur Ferne hin flacheres Detail; 40 % Scan-Eigenton bleibt.
-		vec3 m1 = textureLod(boden_alb, vec3(0.5, 0.5, float(i1)), 12.0).rgb * lage_ton[i1];
-		vec3 m2 = textureLod(boden_alb, vec3(0.5, 0.5, float(i2)), 12.0).rgb * lage_ton[i2];
-		vec3 a_mittel = max(mix(m1, m2, f), vec3(0.01));
-		float det_k = 1.0 - 0.75 * smoothstep(20.0, 90.0, dist);
-		vec3 scan_det = mix(vec3(1.0), clamp(a.rgb / a_mittel, vec3(0.25), vec3(2.5)), det_k);
-		vec3 a_makro = mix(c * scan_det, a.rgb, 0.4 * det_k);
-		c = mix(c, a_makro, scan_m);
+		c = mix(c, a.rgb, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
 		// Ferne: Scan-Normale und -AO abschwächen; einzelne steile Kiesel im Normalbild glänzten von oben als Raster je Kachel
 		s_n = vec3(n.rg * scan_m * (1.0 - 0.75 * fern_k), 1.0);
