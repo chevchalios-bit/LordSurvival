@@ -52,9 +52,9 @@ public static class Endgrafik
         c = c.Lerp(new Vector3(l, l, l), 0.30f * w);
         c.X += 0.16f * gd * w;
         c.Z -= 0.04f * gd * w;
-        // 2) insgesamt leicht gedeckt (Sättigung 0,93)
+        // 2) AgX entsättigt helle Farben schon selbst: Gesamtsättigung nicht weiter senken, Mitten leicht anheben (Z4 gedeckt, nicht grau)
         l = c.X * 0.2126f + c.Y * 0.7152f + c.Z * 0.0722f;
-        c = new Vector3(l, l, l).Lerp(c, 0.93f);
+        c = new Vector3(l, l, l).Lerp(c, 1.04f);
         // 3) Teiltonung: Schatten kühl (blau-violett), Lichter warm; Mitten unverändert
         float ws = 1f - Smooth(0.05f, 0.45f, l);
         float wh = Smooth(0.55f, 0.95f, l);
