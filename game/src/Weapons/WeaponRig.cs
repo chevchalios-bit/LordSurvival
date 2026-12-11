@@ -357,6 +357,11 @@ public partial class WeaponRig : Node3D
         return new Basis(y.Cross(z), y, z);
     }
 
+    private float _stopT;
+    /// <summary>Haltemoment: Schwungzeit friert kurz ein (Treffer-Gefühl). Nur während eines Schwungs, nicht stapelnd.</summary>
+    public void HitStop(float sek) { if (_swingT >= 0) _stopT = MathF.Max(_stopT, sek); }
+    internal bool Stopped => _stopT > 0f;
+
     /// <summary>Startet einen Schwung. Gibt false zurück, wenn noch einer läuft oder die Waffe nicht bereit ist.</summary>
     public bool Swing()
     {
@@ -385,7 +390,8 @@ public partial class WeaponRig : Node3D
         if (_startLeer && _warmFrames <= 0 && _curId == _wantId && _equip >= 1f) { _startLeer = false; if (WarmBelegAn) WarmBild(4); }
         Visible = (_curId != "\u0001" || _equip > 0f) && !_startLeer;
 
-        if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
+        if (_stopT > 0f) _stopT = MathF.Max(0f, _stopT - dt);
+        else if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
         _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)
 
         _dtClip = dt;

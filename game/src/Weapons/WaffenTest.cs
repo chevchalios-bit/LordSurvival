@@ -31,6 +31,7 @@ public static class WaffenTest
         Try("Waffen: Griffposen aus Animationsquellen", GripTest);
         Try("Waffen: Ego-Schwungclips 1:1", ClipTest);
         Try("Waffen: Nahkampf-Treffer auf dem Strahl", HitRayTest);
+        Try("Waffen: Treffer-Feedback (Haltemoment, Kamera-Ruck)", TrefferFeedbackTest);
         Try("Waffen: Makarov-Werte wie Lords Mod", MakarovWerteTest);
         Try("Waffen: Ballistik (Abfall, Streuung, Kadenz)", BallistikTest);
         Try("Waffen: Magazin und Nachladen", NachladenTest);
@@ -158,6 +159,20 @@ public static class WaffenTest
         }
         root.Free();
         return (n + n7 >= 6 && errs.Count == 0, errs.Count == 0 ? $"{n} Waffen mit Regie-Clip, Spuren nur Arme/Finger, Bahn = Clip; {n7} Waffen auf 7DtD 1:1 (eigener Test)" : string.Join("; ", errs));
+    }
+
+    /// <summary>Treffer-Feedback Nahkampf: Haltemoment wächst mit Wucht und bleibt in 0,035–0,09 s, Ruck klingt ab und lässt das Ziel unberührt.</summary>
+    private static (bool, string) TrefferFeedbackTest()
+    {
+        float a = Actors.Player.HitStopDauer(0.1f), b = Actors.Player.HitStopDauer(0.55f), c = Actors.Player.HitStopDauer(9f);
+        bool stop = a >= 0.035f && a < b && b < c && c <= 0.09f + 1e-6f;
+        var pl = new Actors.Player();
+        pl.HitKick(0.55f, 1f); float k0 = pl.KickPitch;
+        for (int i = 0; i < 10; i++) pl.KickStep(1f / 60f);
+        float k1 = pl.KickPitch; for (int i = 0; i < 60; i++) pl.KickStep(1f / 60f);
+        bool kick = k0 < -0.02f && k0 > -0.06f && MathF.Abs(k1) < MathF.Abs(k0) * 0.5f && pl.KickPitch == 0f;
+        pl.Free();
+        return (stop && kick, $"Haltemoment {a * 1000:0}/{b * 1000:0}/{c * 1000:0} ms (leicht/Rohr/schwer), Ruck {k0:0.000} rad → nach 10 Bildern {k1:0.000}, nach 1 s 0");
     }
 
     /// <summary>ZombieSim.HitRay (W2): trifft den nächsten Zombie auf dem Strahl, überspringt skip, nur nahe Zombies (Lod 0),
