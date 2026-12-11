@@ -407,7 +407,8 @@ public partial class EnvController : Node3D
         // weiche Belichtungsanpassung beim Betreten von Häusern (Kapitel 04b)
         IndoorFactor = Mathf.Lerp(IndoorFactor, indoors ? 1f : 0f, Math.Clamp(dt * 1.4f, 0, 1));
         float baseExp = 0.95f + (1 - day) * 0.55f;
-        Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor);
+        // AgX ohne den inneren 1,8-Faktor von ACES: gleiche Bildhelligkeit erst mit ×1,25 (Vorschau 11.12.: Mittel −20 %)
+        Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor) * (Farbabstimmung ? 1.25f : 1f);
         // Drinnen fällt kein blaues Himmelslicht von allen Seiten ein (Lords PC-Fund 0.40: Innenräume blaugrau):
         // Himmelsanteil des Umgebungslichts senken, Rest neutral warm (Licht, das über Wände und Boden hereinkommt),
         // Himmelsspiegelung auf Böden und Wänden aus.

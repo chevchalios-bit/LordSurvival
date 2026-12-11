@@ -41,8 +41,11 @@ void sky() {
 	vec3 L = LIGHT0_DIRECTION;
 	float cs = dot(d, L);
 	// Abendhof: breiter warmer Schein um die tiefe Sonne, zum Zenit hin schwächer (Mie-Streuung im Dunst)
-	vec3 warm = sun_tint * vec3(1.0, 0.74, 0.5);
-	col += warm * pow(max(cs, 0.0), 5.0) * 0.45 * sun_low * daylight * (1.0 - up) * (1.0 - cloud_cover * 0.5);
+	vec3 warm = sun_tint * vec3(1.0, 0.64, 0.34);
+	// (nur mit Endgrafik-Wolken, damit „einfach“ exakt der alte Himmel bleibt)
+	col += warm * (pow(max(cs, 0.0), 3.0) * 0.9 + pow(max(cs, 0.0), 24.0) * 0.8) * sun_low * daylight * (1.0 - up * 0.7) * (1.0 - cloud_cover * 0.5) * cloud_layers;
+	// Horizontband um die Sonnenseite warm (Z3: Himmel unten orange, oben grau)
+	col = mix(col, col * vec3(1.18, 0.98, 0.82), cloud_layers * sun_low * daylight * (1.0 - smoothstep(0.0, 0.35, abs(d.y))) * (0.4 + 0.6 * max(cs, 0.0)));
 	if (cloud_layers > 0.5 && d.y > 0.0) {
 		// hohe Schleierwolken: gestreckt in Windrichtung, dünn, von der tiefen Sonne angestrahlt
 		vec2 uc = d.xz / (d.y * 0.6 + 0.04) * 0.32 + TIME * wind * 1.7;
@@ -69,7 +72,7 @@ void sky() {
 		// tiefe Sonne: horizontnahe Wolken unten orange angestrahlt, höhere grau (Z3), zur Sonne hin stärker
 		float lowsky = 1.0 - smoothstep(0.04, 0.5, d.y);
 		vec3 under = warm * (0.55 + 0.65 * lit);
-		cloud_col = mix(cloud_col, under, cloud_layers * sun_low * daylight * lowsky * (0.45 + 0.4 * max(cs, 0.0)) * (1.0 - rain));
+		cloud_col = mix(cloud_col, under, clamp(cloud_layers * sun_low * daylight * (0.35 + 0.65 * lowsky) * (0.55 + 0.6 * max(cs, 0.0)) * (1.0 - rain), 0.0, 0.85));
 		cloud_col = mix(cloud_col, horizon_color, 1.0 - smoothstep(0.0, 0.25, d.y));   // Dunst am Horizont
 		// Silberrand nahe der Sonne
 		cloud_col += sun_tint * pow(max(cs, 0.0), 24.0) * 0.6 * daylight * (1.0 - density);
