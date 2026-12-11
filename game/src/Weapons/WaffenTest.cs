@@ -12,6 +12,27 @@ namespace LordSurvival.Weapons;
 /// </summary>
 public static class WaffenTest
 {
+    private static (bool, string) ScopeTest()
+    {
+        if (ScopeDefs.All.Count < 3) return (false, $"nur {ScopeDefs.All.Count} Zielfernrohre");
+        var errs = new List<string>();
+        foreach (var d in ScopeDefs.All.Values)
+        {
+            float v = ScopeDefs.Vergroesserung(d);
+            if (MathF.Abs(v - d.Zoom) > 0.01f * d.Zoom) errs.Add($"{d.Id}: Vergrößerung {v:0.00} ≠ {d.Zoom}");
+            if (ScopeDefs.KameraFov(d) < 1f || ScopeDefs.KameraFov(d) >= ScopeDefs.LinsenWinkel(d) + 0.001f) errs.Add($"{d.Id}: Kamerawinkel unplausibel");
+            var node = ScopePip.Create(d);
+            if (node.View.RenderTargetUpdateMode != SubViewport.UpdateMode.Disabled) errs.Add($"{d.Id}: Kamera läuft ohne Zielen");
+            node.Sync(null, 0f);
+            if (node.View.RenderTargetUpdateMode != SubViewport.UpdateMode.Disabled) errs.Add($"{d.Id}: Kamera nach Sync ohne Zielen an");
+            if (MathF.Abs(node.Okular.Position.DistanceTo(node.Objektiv.Position) - d.LaengeM) > 1e-4f) errs.Add($"{d.Id}: Visierlinie ≠ Rohrlänge");
+            node.Free();
+        }
+        if (ScopeDefs.Get("zf_8x").Zoom <= ScopeDefs.Get("zf_4x").Zoom) errs.Add("8x nicht stärker als 4x");
+        if (!LordSurvival.Actors.Inventory.Defs.ContainsKey("zf_4x")) errs.Add("zf_4x nicht als Gegenstand");
+        return (errs.Count == 0, errs.Count == 0 ? $"{ScopeDefs.All.Count} Zielfernrohre, Zoom stimmt, Kamera aus ohne Zielen" : string.Join("; ", errs));
+    }
+
     public static List<(string name, bool ok, string detail)> Run()
     {
         var res = new List<(string, bool, string)>();
@@ -20,6 +41,7 @@ public static class WaffenTest
             try { var (ok, d) = f(); res.Add((name, ok, d)); }
             catch (Exception e) { GD.Print("STACK " + e); res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
         }
+        Try("Zielfernrohr: Daten, Vergrößerung = Zoom, Kamera aus ohne Zielen (S19.1)", ScopeTest);
         Try("Waffen: Werte aus waffen.json", DefsTest);
         Try("Assets: PNG nur mit Chunks, die Godots PNG-Leser verträgt (Release-Export)", PngChunkTest);
         Try("Assets: eingebettete glb-Bilder unter waffen/ laden in Godot (kein ICC-APP2)", GlbBildTest);

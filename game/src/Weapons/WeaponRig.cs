@@ -302,6 +302,34 @@ public partial class WeaponRig : Node3D
     {
         _model?.QueueFree(); _model = null; _gripR = _virtR; _gripL = null;
         _slide = _mag = _trigger = _muzzle = _kimme = _korn = null;
+        _scope = null;
+    }
+
+    // ---- Zielfernrohr mit Bild-in-Bild (Master v19 S19.1) ----
+    private ScopePip _scope;
+    private string _scopeId;
+    /// <summary>Aufgesetztes Zielfernrohr (Id aus zielfernrohre.json) oder null = Eisenvisier. Wechsel baut das Waffenmodell neu auf.</summary>
+    public string ScopeId
+    {
+        get => _scopeId;
+        set { if (value == _scopeId) return; _scopeId = value; if (_curId != null && _curId != "\u0001" && Def != null && Def.Fern) SetWeaponInnen(_curId); }
+    }
+    public bool HasScope => _scope != null;
+    public ScopePip Scope => _scope;
+
+    /// <summary>Rohr über der Visierlinie montieren; Okular und Objektiv ersetzen Kimme und Korn (die Waffe wird auf die Rohrachse gelegt).</summary>
+    private void MountScope()
+    {
+        if (_scopeId == null || ScopeDefs.Get(_scopeId) is not { } sd || _model == null || _kimme == null || _korn == null || !Def.Fern) return;
+        var inv = _model.GlobalTransform.AffineInverse();
+        Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
+        Vector3 fwd = (c - k).Normalized();
+        Vector3 up = (Vector3.Up - fwd * Vector3.Up.Dot(fwd)).Normalized();
+        Vector3 right = fwd.Cross(up).Normalized();
+        _scope = ScopePip.Create(sd);
+        _scope.Transform = new Transform3D(new Basis(right, up, -fwd), k + up * 0.05f);
+        _model.AddChild(_scope);
+        _kimme = _scope.Okular; _korn = _scope.Objektiv;
     }
 
     private void SetWeapon(string id)
@@ -334,6 +362,7 @@ public partial class WeaponRig : Node3D
                 if (Def.RahmenR is (Vector3 rs, Vector3 rf)) _gripR = FrameNode(_gripR, rs, rf, "Griff_R");
                 if (_gripL != null && Def.RahmenL is (Vector3 ls, Vector3 lf)) _gripL = FrameNode(_gripL, ls, lf, "Griff_L");
                 _slide = FindNode(_model, "Schlitten"); _mag = FindNode(_model, "Magazin"); _trigger = FindNode(_model, "Abzug"); _muzzle = FindNode(_model, "Muendung"); _kimme = FindNode(_model, "Visier_Kimme"); _korn = FindNode(_model, "Visier_Korn");
+                MountScope();
                 var magL = FindNode(_model, "Hand_L_Magazin");
                 if (FindNode(_model, "Magazin_Lang") is { } ml) ml.Visible = false;   // Anbauteil (W7); Grundgerüst = Standardmagazin 8 Schuss, bündig
                 if (_slide != null) _slideRest = _slide.Transform;
@@ -390,6 +419,7 @@ public partial class WeaponRig : Node3D
 
         _dtClip = dt;
         UpdateMotion(dt);
+        _scope?.Sync(GetViewport()?.GetCamera3D(), Aim);
         UpdateFirearm(dt);
         if (Ego7Aktiv) { Ego7Step(dt); return; }
         ApplyPose();

@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using Godot;
@@ -319,7 +320,10 @@ public partial class Player : CharacterBody3D
         if (Aim <= 0f) _baseFov = Cam.Fov;
         float was = Aim;
         Aim = Mathf.MoveToward(Aim, want ? 1f : 0f, dt / 0.18f);
-        if (Aim > 0f || was > 0f) Cam.Fov = _baseFov * (1f - 0.2f * Smooth01(Aim));   // Eisenvisier: ca. 1,25-fach
+        // Zielfernrohr (Master v19 S19.1): ein Zielfernrohr im Gepäck wird aufgesetzt; das Bild wird nur in der Linse vergrößert, das Sichtfeld bleibt
+        if (Rig != null) Rig.ScopeId = Weapons.ScopeDefs.All.Keys.FirstOrDefault(k => Inv.Count(k) > 0);
+        bool scoped = Rig?.HasScope == true;
+        if (Aim > 0f || was > 0f) Cam.Fov = scoped ? _baseFov : _baseFov * (1f - 0.2f * Smooth01(Aim));   // Eisenvisier: ca. 1,25-fach
         if (Rig != null) Rig.Aim = Smooth01(Aim);
     }
     private static float Smooth01(float x) => x * x * (3f - 2f * x);
