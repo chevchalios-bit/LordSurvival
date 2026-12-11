@@ -453,3 +453,13 @@ Verzögert sich ein Schritt auf dieser Linie, rutscht alles dahinter mit.
 - Weltgrößen 6K, 8K, 10K, 12K und 16K wählbar, ohne FPS-Verlust (Welt-Designer, Leistungsprüfer).
 - Obstbäume mit Früchten, mit E durchsuchbar; Bäume bleiben fällbar (Welt, Game Designer).
 - Feste Regel Welt: Zufallswelt, Landschaft und Gebäude sehr stark verschieden; gleiche Gebäude nur mit Mindestabstand, viele Varianten je Gebäude (Master-Nachtrag S15).
+
+## Vorgemerkt (Lord 11.12., Idee Nexus-Mod 14428 „Scavenger UI“, Master-Nachtrag S19)
+
+Reihenfolge, nur Spielidee nachgebaut, nichts aus der Mod übernommen:
+1. **PiP-Scopes** (Bild-in-Bild-Zielfernrohre): zuerst, wegen der Leistungsmessung. Zuständig: Spiel-Thread/Waffen, Leistungsprüfer.
+2. **Rasterinventar:** Grundlage für 3 und 4. Zuständig: Spiel-Thread, UI.
+3. **Gewicht und Traglast:** Rucksack, Taschen, Rüstung schalten Reihen frei; Überlast verlangsamt.
+4. **Waffenteile und Zusammenbau:** nach Waffen-Umwandlung.
+- Nicht eingeplant: Magazine als Gegenstände, Medkit-Rad (auf Wunsch später).
+- Fertig, wenn je Teil: Test grün, QS_CHECK.md, am PC gemessen (Teil 1) bzw. Bild aus dem Spiel.
