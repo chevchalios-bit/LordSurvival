@@ -22,6 +22,10 @@ public sealed class GameSettings
     public int Effects = 2;           // 0 niedrig … 3 ultra
     public bool ScreenBlood = true;
     public int CameraShake = 1;       // 0 voll, 1 schwach, 2 aus
+    // Endgrafik (Master v19 04a/04b, Nachtrag M; Lord 8.12.: jeder Effekt einzeln in Stufen)
+    public int Farbabstimmung = 1;    // 0 neutral (ACES, wie bisher), 1 natürlich (AgX + Farb-LUT + Sonnenfarbe nach Kelvin)
+    public int Wolken = 1;            // 0 einfach, 1 geschichtet
+    public int Schwaden = 1;          // Nebelschwaden: 0 aus, 1 niedrig, 2 hoch
     public int ZombieShadows = 3;     // Index in ZombieShadowCounts: aus/12/24/50/alle; Standard 50 (Leistungsprüfer 8.12.: +0,19 ms p99 gegenüber 24)
     // Anzeige
     public int Resolution = 1;        // Index in Resolutions

@@ -36,6 +36,7 @@ Qualitätsstufen. Grundlage für die Einstellungsliste des Game Designers. Vorbi
 | Umgebungsverdeckung (SSAO) | aus / niedrig / mittel / hoch / ultra | mittel | | da (ssao) |
 | Bildschirmspiegelungen (SSR) | aus / niedrig / mittel / hoch | mittel | 0,26 ms (gemessen) | da (ssr) |
 | Lampen Anzahl/Reichweite | niedrig / mittel / hoch | hoch | | da (punktlichter) |
+| Farbabstimmung (Endgrafik Z1/Z2/Z4) | neutral (ACES, alt) / natürlich (AgX, Farb-LUT 32³, Sonne nach Kelvin, kühle Schatten) | natürlich | AgX +0,02 ms (gemessen 6.12.), LUT 1 Abfrage im Tonemap-Durchgang ≈ 0,01 ms; Beleg Liste P offen | **da, im Menü** (LS_AUS=agx, farblut) |
 | Lichtstrahlen (Gottstrahlen) | aus / niedrig / hoch | niedrig | ≈ 0,2 ms | später (Endoptik) |
 | Raytracing / Pathtracing | aus (Option, sobald Engine es kann) | aus | nicht im FPS-Ziel | später |
 
@@ -43,7 +44,8 @@ Qualitätsstufen. Grundlage für die Einstellungsliste des Game Designers. Vorbi
 | Option | Stufen | Standard | Kosten / Hinweis | Status |
 |---|---|---|---|---|
 | Volumennebel | aus / niedrig (64×48) / mittel (128×96) / hoch (192×128) | mittel | 0,02–0,06 ms (gemessen) | da (nebel) |
-| Wolken | einfach / volumetrisch niedrig / hoch | einfach | | später (Himmel T5) |
+| Wolken | einfach / geschichtet (Schleierwolken, warme Unterseiten bei tiefer Sonne) | geschichtet | nur Himmelsshader (Pixel mit Himmel, Radiance schrittweise) ≈ 0,02–0,05 ms; Beleg Liste P offen; volumetrisch später | **da, im Menü** (LS_AUS=wolkenschicht) |
+| Nebelschwaden | aus / niedrig (1 Rauschabfrage je Nebelzelle) / hoch (2) | niedrig | FogVolume 240 × 60 × 240 m um die Kamera, braucht Volumennebel; ≈ 0,05–0,15 ms; Beleg Liste P offen | **da, im Menü** (LS_AUS=schwaden) |
 | Niederschlag Partikel (Regen/Schnee) | niedrig / mittel / hoch | mittel | | später (Wetter W4/W5) |
 | Nässe und Pfützen | aus / an / an + Spiegelung | an | | da im max-Modus |
 | Blitze/Gewitterlicht | aus / an | an | | da (gewitter) |
