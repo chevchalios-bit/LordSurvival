@@ -5,7 +5,7 @@
 - **P (Leistung):** vorher/nachher unverändert, ein 256-px-PNG, einmal geladen (Cache `ItemPic`), 0 B je Bild.
 - **V (Vergleich):** Vorher `vorher_lord.jpg` (Lords Screenshot), Nachher `nachher_icon.png` (Cloud-Render, lavapipe). 7 Days/UL zeigen Waffen ebenfalls als gerendertes Modell.
 - **Master-Abgleich:** Kap. 12a (gerenderte Gegenstandsbilder). Kein Spielbild aus dem Release auf Lords PC – bitte dort ansehen (Aktualisieren.bat, dann `--import` legt die .import an).
-- Volle Suite nicht gelaufen (nur GameDesignTest-Gruppe, grün).
+- Volle Suite nach frischem Import: 260/260 grün (Code-QS bestätigt). LIZENZEN.md: ROT-Zeile für Makarov-Modell und Symbol ergänzt.
 - **Schrift/Logos:** keine eigenen; Aufkleber am Magazin stammt aus der Modelltextur (Lords Makarov-Kit), nicht verändert.
 - **Maße:** Symbol 256×256 px RGBA, Pistole füllt ~90 % der Höhe; Modell unverändert in Originalgröße.
 - **Bild-QS (19:15):** FREI mit 3 P2 (Kontrast dunkel auf dunkel, Magazin steht vor, QS_CHECK-Zeilen). Kontrast/Magazin/Seitenansicht später.
