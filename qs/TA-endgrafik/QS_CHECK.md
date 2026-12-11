@@ -46,3 +46,6 @@ Vorher = gleicher Stand mit LS_AUS=agx,wolkenschicht,schwaden (entspricht exakt 
 
 ## Offen / nächste Stufe
 Stufe 5 Überwucherung (Bäume aus Megascans-Rotbuche auf Lords PC, Unterholz, Birken, Efeu, Gras aus Rissen) mit LOD/Impostoren; Ist-Bilder Release-PC (=dorf,=abend,=wald) im nächsten Tageslauf angemeldet.
+
+## Nachtrag 22:50 Berlin: Ursache Bodenstreifen eingegrenzt
+Höhenbild mit LS_AUS=scans (links) gegen Spitze (rechts): `lordsurvival/bilder/TA-endgrafik/r1_streifen_ohne_scans_links.jpg`. Ohne Bodenscans keine Bänder und deutlich mehr Abwechslung (Erdflecken, Grasinseln); mit Scans wird der Boden gleichförmig hell und zeigt die Bänder. Die Bänder kommen also aus dem Scan-Zweig des Geländeshaders (nicht vom Gras, das endet bei 42 m). Runde 2: Scan-Zweig so mischen, dass die Makro-Variation erhalten bleibt, und die Bänder (Hex-Tiling/Mip) beseitigen.
