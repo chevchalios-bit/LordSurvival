@@ -2,6 +2,9 @@
 
 Stand 11.12.2026. Gilt für jede Arbeit in diesem Ordner. Was Lord im Gespräch sagt, geht vor.
 
+## Wissen aus den Claude-Threads (verbindlich)
+`docs/wissen/MEMORY.md` ist der **Einstieg**: Dort stehen die **festen Lord-Regeln**, sie sind verbindlich und gehen jeder eigenen Annahme vor. Danach `docs/wissen/README.md` (Übersicht der kopierten Rollen- und Stand-Dateien, mit Fallen und Merge-Regeln). Bei Widerspruch gilt Lords aktuelle Aussage vor diesen Dateien.
+
 ## Zuerst lesen (in dieser Reihenfolge)
 1. `docs/STAND_11-12.md` – was seit 10.12. dazukam, **nächste Schritte nach Priorität**; danach `docs/STAND_10-12.md` für Orte, Befehle, Regeln
 2. `docs/LordSurvival_Master_v19.txt` – verbindliches Masterdokument; vor jedem Feature das Kapitel lesen
