@@ -473,6 +473,29 @@ public partial class Main : Node3D
             GetTree().Quit(); return;
         }
         // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
+        // TA #77 R14 (Ober-QS): echte schräge Asphaltstraße aus der Höhe (Zackenkante, Flicken-Drehung). Erste Teerstraße mit 30–60° zur Weltachse.
+        if (OS.GetCmdlineUserArgs().Contains("--nur-strasse"))
+        {
+            int n = 0;
+            foreach (var r in _w.Roads)
+            {
+                if (r.Unpaved || r.Class is RoadClass.Autobahn or RoadClass.Rampe || r.Spans.Count > 0) continue;
+                for (int i = 2; i + 3 < r.Points.Count && n < 2; i++)
+                {
+                    Vector2 a = r.Points[i], b = r.Points[i + 3], d = b - a;
+                    if (d.Length() < 18f) continue;
+                    float ang = Mathf.RadToDeg(MathF.Atan2(MathF.Abs(d.Y), MathF.Abs(d.X)));
+                    if (ang < 30f || ang > 60f) continue;
+                    Vector2 m = (a + b) * 0.5f, t = d.Normalized(), q = new(-t.Y, t.X);
+                    await Shot($"strasse_schraeg_{n}_hoch", m - t * 6f + q * 3f, 16f, m + t * 8f, -1.05f, hour: 11);
+                    await Shot($"strasse_schraeg_{n}_nah", m - t * 4f + q * 1.5f, 1.7f, m + t * 3f, -0.45f, hour: 11);
+                    GD.Print($"STRASSE {n}: {r.Class} {ang:0}° bei {m}");
+                    n++; break;
+                }
+                if (n >= 2) break;
+            }
+            GetTree().Quit(); return;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--nur-landschaft") && _w.Land != null)
         {
             var L = _w.Land; string tag = welt;
