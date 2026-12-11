@@ -359,7 +359,9 @@ public partial class EnvController : Node3D
 
         // Himmel: Farben nach Tageszeit und Bewölkung (nur alle 0,5 s, die Radiance-Map wird schrittweise erneuert)
         var top = new Color(0.20f, 0.36f, 0.62f).Lerp(new Color(0.42f, 0.45f, 0.48f), Cloud);
-        var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(new Color(0.85f, 0.55f, 0.35f), low * day * (1 - Cloud)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
+        // Z1/Z3 mit Farbabstimmung: Abendhorizont goldener (Orange statt Rosa) und kräftiger
+        var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(Farbabstimmung ? new Color(0.98f, 0.62f, 0.28f) : new Color(0.85f, 0.55f, 0.35f),
+                Math.Clamp(low * day * (1 - Cloud) * (Farbabstimmung ? 1.25f : 1f), 0f, 1f)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
         var night = new Color(0.010f, 0.014f, 0.025f).Lerp(new Color(0.33f, 0.07f, 0.05f), BloodTint);   // gedämpftes Dunkelrot (04a: keine Bonbonfarben)
         hor = hor.Lerp(new Color(0.75f, 0.22f, 0.12f), BloodTint * 0.6f);
         _skyT -= dt;
