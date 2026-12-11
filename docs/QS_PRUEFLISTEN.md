@@ -218,3 +218,8 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - S18 (Lord 10.12. 08:20, ersetzt H/FreeSlabEdges): Grundstück eben (≤2 cm) mit weicher Böschung (Rauschen, keine Stufen/Kanten, Stützmauer erst ab ~1,5 m); Seitenbild am Hang Pflicht; harte Kante/schiefes Grundstück = P1. Gilt ab nächster Generatorversion (nach Grundgerüst).
 - S18 Ergänzung Lord 10.12. 08:21: auch Straßen – Fahrbahn quer eben, Böschung natürlich, keine Felswand/Stufe am Einschnitt = P1.
 - S14-Messung (verschärft 10.12. nach Lord 13:20): Jede Öffnung (Tür, Fenster inkl. Laden und Laibung) hat zu jedem Kamin/Sockel/Wange/Anbau mindestens 1 volle Blockzelle (≥1,0 m) freie Wand. Messung im Frontalbild in Pixeln gegen die Blockbreite (Fensterbreite 1 m), Messwert je Öffnung in QS_CHECK und Befund Pflicht; ohne Messwert = UNGEPRÜFT. Kamin/Sockel ohne sichtbar versetzte Stufen an der Fassade (zweistufig = P1), außer Lord gibt ein Vorbild frei. Ober-QS misst vor jeder Endfreigabe mit Anbau selbst nach. Discord-Text nennt nur Gemessenes.
+
+## Liste Z – Master-Treue (Pflicht ab 11.12. 19:21Z, Lord: „ich sage immer wieder, haltet euch ans Master-Dokument“)
+- Jeder QS_CHECK nennt je Funktion das Master-v19-Kapitel (Nummer + wörtliches Zitat, auch Nachträge S/A–M). Fehlt Kapitel/Zitat oder weicht die Umsetzung ab (z. B. Aufsatz automatisch statt Mod-Slots wie 7 Days) = P1, GESPERRT.
+- Gibt es zur Funktion kein Kapitel: ausdrücklich „kein Master-Kapitel“ schreiben, Vorbild (7 Days/UL) nennen, Ober-QS fragt Lord.
+- Fach-QS prüft die Zeile mit; Ober-QS prüft vor jeder Endfreigabe selbst nach.
