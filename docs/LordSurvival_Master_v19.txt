@@ -1852,3 +1852,8 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Zombies bekommen später abtrennbare Gliedmaßen (Arme, Beine, Kopf) bei Treffern, Idee wie die gleichnamige 7DtD-Mod; nur die Idee, nichts aus der Mod übernommen.
 - Anknüpfung: vorhandene Gore-Stümpfe der MakeHuman-Zombies (VFX/Gore) und Zombie-Treffzonen. Abgetrennte Teile als eigene Objekte mit Physik, Lebensdauer begrenzt (Leistungsbudget Liste P, Hordennacht ≥100 Zombies, Effekte einstellbar in Stufen).
 - Folgen im Spiel (Kriechen ohne Beine, Verhalten ohne Arm) mit Game Designer klären. Nicht vor PiP-Scopes und Rasterinventar.
+
+## S21 „Nanite-light“ für Wälder (Lord 11.12. 18:37, vorgemerkt „für später“)
+- Eigenbau in Godot, kein volles Nanite: automatische LODs je Baum (z. B. meshoptimizer), GPU-getriebene Instanzen mit Compute-Culling (Frustum + Verdeckung), Occlusion Culling und Impostors (Octahedral) für ferne Bäume.
+- Ziel: dichte Wälder bei 144 echten FPS ohne sichtbaren Verlust (Liste P, Bild unter 13,99 ms, 0 B je Bild, Messung nur im Release-Build am Lords PC). Qualität einstellbar in Stufen.
+- Zuständig später: Technical Artist, Welt, Leistungsprüfer. Nicht vor PiP-Scopes und Rasterinventar.
