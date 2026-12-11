@@ -465,3 +465,4 @@ Reihenfolge, nur Spielidee nachgebaut, nichts aus der Mod übernommen:
 - Fertig, wenn je Teil: Test grün, QS_CHECK.md, am PC gemessen (Teil 1) bzw. Bild aus dem Spiel.
 - Real Limbs (Lord 11.12.): abtrennbare Zombie-Gliedmaßen auf den Gore-Stümpfen aufbauen, später, mit VFX/Gore und Leistungsprüfer (Master-Nachtrag S20).
 - Nanite-light für Wälder (Lord 11.12.): automatische Baum-LODs, GPU-Instanzen mit Compute-Culling, Occlusion Culling, Impostors für ferne Bäume; Ziel dichte Wälder bei 144 FPS (Master-Nachtrag S21). Später, mit Technical Artist, Welt, Leistungsprüfer.
+- Dynamisches Blut (Lord 11.12.): dickflüssig, fließt langsam, läuft an Wänden herab, tropft, neue Lache, reagiert auf Untergrund; baut auf VfxBloodFlow und Master 10f auf (Nachtrag S22). Später, mit VFX, Technical Artist, Leistungsprüfer.

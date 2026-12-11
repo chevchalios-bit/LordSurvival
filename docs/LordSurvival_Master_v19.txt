@@ -1857,3 +1857,9 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Eigenbau in Godot, kein volles Nanite: automatische LODs je Baum (z. B. meshoptimizer), GPU-getriebene Instanzen mit Compute-Culling (Frustum + Verdeckung), Occlusion Culling und Impostors (Octahedral) für ferne Bäume.
 - Ziel: dichte Wälder bei 144 echten FPS ohne sichtbaren Verlust (Liste P, Bild unter 13,99 ms, 0 B je Bild, Messung nur im Release-Build am Lords PC). Qualität einstellbar in Stufen.
 - Zuständig später: Technical Artist, Welt, Leistungsprüfer. Nicht vor PiP-Scopes und Rasterinventar.
+
+## S22 Dynamisches, realistisch fließendes Blut (Lord 11.12. 18:46, vorgemerkt „für später“, erweitert 10f Absatz „Blut“)
+- Stand im Master: 10f beschreibt prozedurales Blut (Spritzer nach Schlagrichtung, Lachen unter Toten, Eintrocknen, Budget 256 Decals und 64 Lachen). Nicht beschrieben war das Fließverhalten; das kommt hier dazu.
+- Verhalten (Lords Vorgabe 6.12., VfxBloodFlow): Blut ist dickflüssig, fließt langsam, bleibt liegen, läuft an Wänden herab, tropft ab, bildet unten eine neue Lache und reagiert auf den Untergrund (Neigung, Material, Saugfähigkeit, Wasser/Regen verdünnt). Kein echtes Fluidsystem; Näherung per Shader, Decals und wenigen Tropfenpartikeln.
+- Leistung: gehört in das Gore-/Blutbudget nach 10f (0,8 ms GPU, 0,3 ms CPU, Liste P), Fließeffekte nur nah und sichtbar, sinken zuerst bei Knappheit; einstellbar in Stufen.
+- Zuständig später: VFX-Rolle mit Technical Artist und Leistungsprüfer. Nach PiP-Scopes und Rasterinventar.
