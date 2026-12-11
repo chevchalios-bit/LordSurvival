@@ -18,3 +18,10 @@
 - P Leistung (Stoppzähler `StopRequests` und `_stopT` im Bildpfad der Rig: eine Ganzzahl und eine Subtraktion, 0 B): je Bild nur zwei Multiplikationen, 0 B je Bild. Der Zeitgeber je Schlag entfällt. Nicht gemessen.
 - V Vergleich 7 Days: Haltemoment (0,035–0,09 s) und Ruck sind EIGENE Werte, nicht im 7DtD-Original nachgemessen. Begründung: grobe Schätzung 3–6 Bilder bei 60 fps, Nachmessen im Original steht aus (Ober-QS Punkt 4). Spielbilder vorher/nachher fehlen.
 - Master-Abgleich: Rangfolge Lord > Undead Legacy > 7 Days, eigene Werte.
+
+## Master-Abgleich je Funktion (Liste Z, Master v19)
+- **Blutmenge:** Kapitel 10f, Abschnitt „Blut“: „Blut ist prozedural. Treffer erzeugen Spritzer in Schlagrichtung, die Menge folgt der Wucht.“ Dazu 10f Gore: „je nach Trefferzone, Wucht, Waffenart und verbleibenden Lebenspunkten“. `BloodFactor` (Wucht und Wundart) setzt genau das um. Budget bleibt nach 10f/04b („feste Obergrenzen“, höchstens 8 Strahlen je Treffer).
+- **Treffergeräusch:** kein Kapitel, das Nahkampf-Trefferklänge beschreibt (nur 10f-Trefferreaktion ohne Ton). Vorbild 7 Days: Nahkampf-Treffer spielt ein Fleisch-/Aufprallgeräusch. Verwendet werden die vorhandenen Klänge `nahkampf_treffer_01..14` (Sonniss GDC EULA, nicht rot, Eintrag in LIZENZEN.md).
+- **Haltemoment der Waffe:** kein Kapitel, 7-Days-Vorbild: kurzes Stocken des Schwungs beim Treffer. Eigener Wert 0,035–0,09 s, nicht nachgemessen (Messung im PC-Lauf angemeldet).
+- **Kamera-Ruck:** kein Kapitel, 7-Days-Vorbild: leichter Kamera-Stoß beim Nahkampftreffer. Eigener Wert, bis 0,05 rad, ca. 0,15 s, nicht nachgemessen.
+- Die 10f-Trefferreaktion des Zombies (Wanken, Fallen nach Wucht) bleibt unverändert aus `Sim.Hit`.
