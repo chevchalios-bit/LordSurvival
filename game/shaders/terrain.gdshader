@@ -65,50 +65,34 @@ vec2 biom_versatz(vec2 p) {
 
 // Eine Lage mit Kachelbruch: zweite Abtastung gedreht und versetzt, Überblendung per Rauschen mit Kontrasterhalt.
 // Ergebnis: Farbe (rgb) + Rauheit (a), Normal xy + Höhe + AO.
-// Hex-Tiling (Lord 9.12.: keine sichtbare Kachelwiederholung im Weltboden): drei Abtastungen je Lage aus einem
-// Sechseckraster, jede Zelle mit eigener Drehung und Verschiebung, Mischung nach Schwerpunktgewicht und Höhe.
-// Ableitungen kommen von außen (textureGrad), sonst Mip-Nähte an den Zellgrenzen.
-void hex_zellen(vec2 st, out vec2 v1, out vec2 v2, out vec2 v3, out vec3 w) {
-	vec2 sk = mat2(vec2(1.0, -0.57735027), vec2(0.0, 1.15470054)) * st;
-	vec2 b = floor(sk);
-	vec3 t = vec3(fract(sk), 0.0); t.z = 1.0 - t.x - t.y;
-	float s = step(0.0, -t.z), s2 = 2.0 * s - 1.0;
-	w = vec3(-t.z * s2, s - t.y * s2, s - t.x * s2);
-	v1 = b + vec2(s, s); v2 = b + vec2(s, 1.0 - s); v3 = b + vec2(1.0 - s, s);
-}
-mat2 hex_dreh(vec2 v) { float a = wr_hash(v + vec2(71.0, 3.0)) * 6.2831853; float c = cos(a), sn = sin(a); return mat2(vec2(c, sn), vec2(-sn, c)); }
-
-// Variantenwahl je Hex-Zelle (Gitterkoordinate v ≈ 2,2 m): Wolke ~20 m plus Streuung je Zelle, eigene Lage je i
-float boden_var(vec2 v, int i) { return wr(v * 0.11 + vec2(float(i) * 7.3, float(i) * 3.1)) + (wr_hash(v + vec2(float(i) * 11.0, 5.0)) - 0.5) * 0.35; }
-void lage(int i, vec2 p, vec2 gx, vec2 gy, float fern, out vec4 alb, out vec4 nrm) {
+void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
 	float L = float(i);
-	vec2 u = p / scan_meter, ux = gx / scan_meter, uy = gy / scan_meter;
-	vec2 v1, v2, v3; vec3 w;
-	hex_zellen(p / (scan_meter * 0.9) + vec2(float(i) * 0.37, float(i) * 0.61), v1, v2, v3, w);
-	mat2 R1 = hex_dreh(v1), R2 = hex_dreh(v2), R3h = hex_dreh(v3);
-	vec2 o1 = vec2(wr_hash(v1), wr_hash(v1 + vec2(9.0, 2.0))), o2 = vec2(wr_hash(v2), wr_hash(v2 + vec2(9.0, 2.0))), o3 = vec2(wr_hash(v3), wr_hash(v3 + vec2(9.0, 2.0)));
-	vec2 t1 = R1 * u + o1, t2 = R2 * u + o2, t3 = R3h * u + o3;
-	// Varianten (Lord 9.12. 11:44: viele Texturen, sauber ineinander): jede Hex-Zelle nimmt die Grundlage L oder ihre Variante
-	// L + 8 (anderer CC0-Scan, Farbmittel angeglichen). Wahl nach 15–25-m-Wolken mit Zellstreuung am Rand, Übergang über die
-	// höhengewichtete Hex-Mischung: verzahnt statt Linie, ohne zusätzliche Abfrage.
-	vec3 Lv = vec3(L) + 8.0 * step(vec3(0.5), vec3(boden_var(v1, i), boden_var(v2, i), boden_var(v3, i)));
-	vec4 a1 = textureGrad(boden_alb, vec3(t1, Lv.x), R1 * ux, R1 * uy), n1 = textureGrad(boden_nrm, vec3(t1, Lv.x), R1 * ux, R1 * uy);
-	vec4 a2 = textureGrad(boden_alb, vec3(t2, Lv.y), R2 * ux, R2 * uy), n2 = textureGrad(boden_nrm, vec3(t2, Lv.y), R2 * ux, R2 * uy);
-	vec4 a3 = textureGrad(boden_alb, vec3(t3, Lv.z), R3h * ux, R3h * uy), n3 = textureGrad(boden_nrm, vec3(t3, Lv.z), R3h * ux, R3h * uy);
-	// Gewicht: Schwerpunkt hoch 6 × Höhe (Steine/Halme liegen oben), die Fuge folgt der Struktur statt einer Linie
-	vec3 ww = pow(w, vec3(6.0)) * (vec3(n1.b, n2.b, n3.b) * 1.5 + 0.25);
-	ww /= max(dot(ww, vec3(1.0)), 1e-5);
-	vec4 mean = textureLod(boden_alb, vec3(u, L), 12.0);
-	float k = min(inversesqrt(max(dot(ww, ww), 1e-4)), 1.6);
-	alb = mean + (a1 * ww.x + a2 * ww.y + a3 * ww.z - mean) * mix(1.0, k, 0.6);   // Kontrast der Mischzone teilweise wiederherstellen
-	// Ferne: Kachelkontrast zum Mittel hin abbauen, großräumige Struktur kommt aus Biom- und Helligkeitswolken
-	alb = mean + (alb - mean) * (1.0 - 0.5 * fern);
-	// Einzelne helle Steine eines Scans begrenzen (Bild-QS R2/R3)
-	alb.rgb = min(alb.rgb, mean.rgb * ((i == 5 || i == 7) ? 1.15 : 1.5));
+	vec2 u1 = p / scan_meter;
+	const mat2 R = mat2(vec2(0.7374, 0.6755), vec2(-0.6755, 0.7374));   // 42,5°
+	vec2 u2 = R * (p / (scan_meter * 1.17)) + vec2(0.37, 0.71);
+	vec4 a1 = texture(boden_alb, vec3(u1, L)), a2 = texture(boden_alb, vec3(u2, L));
+	vec4 n1 = texture(boden_nrm, vec3(u1, L)), n2 = texture(boden_nrm, vec3(u2, L));
+	// Höhe entscheidet mit, welche Abtastung oben liegt (kein weiches Verschwimmen)
+	float h = clamp((n2.b - n1.b) * 1.0 + (t - 0.5) * 3.0 + 0.5, 0.0, 1.0);   // Höhe schwächer: hohe Kiesel einer Kachel gewannen immer → Raster je 2,4 m
+	h = smoothstep(0.3, 0.7, h);
+	vec4 mean = textureLod(boden_alb, vec3(u1, L), 12.0);
+	float k = inversesqrt(h * h + (1.0 - h) * (1.0 - h));
+	alb = mean + (mix(a1, a2, h) - mean) * k;
+	// Ferne (Bau/Welt-QS: Kachelraster im Laub von oben sichtbar): dritte, große und anders gedrehte Abtastung einmischen
+	// und den Kachelkontrast zum Mittelwert hin abbauen; großräumige Struktur kommt dann aus Biom- und Helligkeitswolken
+	if (fern > 0.01) {
+		const mat2 R3 = mat2(vec2(0.2588, -0.9659), vec2(0.9659, 0.2588));   // −75°
+		vec4 a3 = texture(boden_alb, vec3(R3 * (p / (scan_meter * 3.7)) + vec2(0.13, 0.52), L));
+		alb = mix(alb, mix(a3, mean, 0.35), fern * 0.55);
+		alb = mean + (alb - mean) * (1.0 - 0.6 * fern);
+	}
+	// Einzelne helle Steine eines Scans (Kiesel, graue Steinchen im Laub) liegen in jeder Kachel an derselben Stelle und
+	// lesen sich von oben als Raster (Bild-QS R2/R3). Helle Ausreißer auf das 1,5-fache des Kachelmittels begrenzen.
+	alb.rgb = min(alb.rgb, mean.rgb * ((i == 5 || i == 7) ? 1.15 : 1.5));   // Kies/Steine: enger (Hochgebirge-Raster)
 	alb.rgb = max(alb.rgb, vec3(0.0)) * lage_ton[i];
-	// Normale jeder Abtastung zurückdrehen
-	vec2 d1 = transpose(R1) * (n1.rg * 2.0 - 1.0), d2 = transpose(R2) * (n2.rg * 2.0 - 1.0), d3 = transpose(R3h) * (n3.rg * 2.0 - 1.0);
-	nrm = vec4(d1 * ww.x + d2 * ww.y + d3 * ww.z, dot(vec3(n1.b, n2.b, n3.b), ww), dot(vec3(n1.a, n2.a, n3.a), ww));
+	// Normal der gedrehten Abtastung zurückdrehen
+	vec2 d1 = n1.rg * 2.0 - 1.0, d2 = transpose(R) * (n2.rg * 2.0 - 1.0);
+	nrm = vec4(mix(d1, d2, h), mix(n1.b, n2.b, h), mix(n1.a, n2.a, h));
 }
 
 void vertex() {
@@ -129,7 +113,6 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 ggx = dFdx(wpos.xz), ggy = dFdy(wpos.xz);   // für textureGrad im Hex-Tiling (lage wird in Zweigen gerufen)
 	float n_lo = texture(detail, wpos.xz * 0.013).r;
 	float n_mid = texture(detail, wpos.xz * 0.09 + vec2(0.31, 0.77)).r;
 	float n_hi = texture(detail, wpos.xz * 0.55).r;
@@ -137,17 +120,14 @@ void fragment() {
 
 	// Die Rauschtextur liegt bei 0,55–1,08 (nicht 0–1): erst auf 0–1 bringen. Vorher stand überall das trockene Gras_b,
 	// der Boden wirkte sandgelb (QS W5, Lords Regel Vorschau = Spiel).
-	float g_lo = clamp((n_lo - 0.55) / 0.53, 0.0, 1.0), g_mid = clamp((n_mid - 0.55) / 0.53, 0.0, 1.0), g_hi = clamp((wr(vec2(0.8 * wpos.x - 0.6 * wpos.z, 0.6 * wpos.x + 0.8 * wpos.z) * 0.55 + vec2(3.0, 8.0)) * 0.65 + wr(mat2(vec2(0.966, 0.259), vec2(-0.259, 0.966)) * wpos.xz * 1.7 + vec2(41.0, 5.0)) * 0.35 - 0.5) * 2.2 + 0.5, 0.0, 1.0);   // vorher Rauschtextur ×0,55: Periode 1,8 m = Punktraster von oben
+	float g_lo = clamp((n_lo - 0.55) / 0.53, 0.0, 1.0), g_mid = clamp((n_mid - 0.55) / 0.53, 0.0, 1.0), g_hi = clamp((wr(vec2(0.8 * wpos.x - 0.6 * wpos.z, 0.6 * wpos.x + 0.8 * wpos.z) * 0.55 + vec2(3.0, 8.0)) * 0.65 + wr(wpos.xz * 1.7 + vec2(41.0, 5.0)) * 0.35 - 0.5) * 2.2 + 0.5, 0.0, 1.0);   // vorher Rauschtextur ×0,55: Periode 1,8 m = Punktraster von oben
 	vec3 grass_a = vec3(0.038, 0.068, 0.020);   // sattes Wiesengrün (Boden zwischen den Büscheln ist dichte Grasnarbe)
 	vec3 grass_b = vec3(0.075, 0.095, 0.035);   // trockener, gelblicher
 	vec3 grass = mix(grass_a, grass_b, smoothstep(0.45, 0.85, g_lo) * 0.7) * (0.8 + 0.4 * g_hi);
 	// Fleckenmaske ohne Periode (R40: Leopardenmuster/Streuraster von oben, das Rauschbild wiederholt sich bei 0,09 alle 11 m):
 	// zwei gedrehte Abtastungen mit unverwandten Maßstäben gemittelt, dazu großräumige Bündelung
 	vec2 pr = mat2(vec2(0.825, 0.565), vec2(-0.565, 0.825)) * wpos.xz;
-	vec2 pr2 = mat2(vec2(0.342, 0.940), vec2(-0.940, 0.342)) * wpos.xz;   // 70°
-	// Wertrauschen hat ein Gitter; steil gestellt (×2,4) zeichnete die 1,6-m-Lage ein Schachbrett ins Laub (Lord 9.12.: Kachelwiederholung).
-	// Deshalb zwei gedrehte Abtastungen mit verschiedenem Maßstab statt einer achsparallelen.
-	float fl = wr(pr * 0.17 + vec2(5.0, 9.0)) * 0.6 + (wr(pr2 * 0.61 + vec2(9.0, 2.0)) + wr(pr * 0.47 + vec2(3.0, 14.0))) * 0.14 + wr(pr2 * 2.3) * 0.12;   // Flecken 2–6 m, organisch
+	float fl = wr(pr * 0.17 + vec2(5.0, 9.0)) * 0.6 + wr(wpos.xz * 0.61 + vec2(9.0, 2.0)) * 0.28 + wr(pr * 2.3) * 0.12;   // Flecken 2–6 m, organisch
 	float g_fl = clamp((fl - 0.5) * 2.4 + 0.5, 0.0, 1.0);
 	float buendel = smoothstep(0.38, 0.62, wr(wpos.xz * 0.022 + vec2(71.0, 3.0)) * 0.7 + wr(pr * 0.07 + vec2(1.0, 33.0)) * 0.3);
 	vec4 ba = vec4(0.0), bb = vec4(0.0);
@@ -251,11 +231,11 @@ void fragment() {
 			if (w[i] > w[i1]) { i2 = i1; i1 = i; } else if (w[i] > w[i2]) { i2 = i; }
 		}
 		vec4 a1, n1, a2, n2;
-		lage(i1, wpos.xz, ggx, ggy, fern_k, a1, n1);
+		lage(i1, wpos.xz, t_mix, fern_k, a1, n1);
 		float f = w[i2] / max(w[i1] + w[i2], 1e-4);
 		vec4 a = a1, n = n1;
 		if (f > 0.02) {
-			lage(i2, wpos.xz + vec2(13.7, 5.3), ggx, ggy, fern_k, a2, n2);
+			lage(i2, wpos.xz + vec2(13.7, 5.3), t_mix, fern_k, a2, n2);
 			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
 			float hb = smoothstep(-0.12, 0.12, 0.4 * (n2.b - n1.b) + 2.0 * f - 1.0);   // Höhe nur noch schwach (Bild-QS: graue Steine der Waldbodenlage je Kachel als Tupfen)
 			// Hochgebirge: Kieslage (hell) stach mit ihren Steinspitzen durch die Steinlage, je Kachel an derselben Stelle
