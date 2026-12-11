@@ -12,6 +12,8 @@ Stand 11.12.2026, Branch `claude/project-thread-rr7usl`. Nur Idee aus Nexus 1442
 | Eigene Modelle, gratis | Grundregel | Rohr/Linse aus Grundkörpern, eigener Shader |
 | UI nach UL | 12a | Fenster zum Einsetzen noch offen, kommt mit Rasterinventar (nach UI-Vergleichstafel) |
 
+Liste Z: Vorbild für Mod-Slots = 7 Days (Waffen-Mod-Slots, Lord 11.12. 20:20); Kapitel dazu ist S19.5 (von Lord diktiert). Zielfernrohr-Datenwerte (Zoom, Linse) haben kein Master-Kapitel außer S19.1 „z. B. Rotpunkt 1x, 4x, 8x“; Werte sind eigene Startwerte.
+
 ## A (Abnahme)  Test `Zielfernrohr: …` und `Waffen: Mod-Slots …` grün; Suite „Waffen“-Filter 49/49 (Cloud, frischer Import).
 ## G (Gesamt)  Kein Fenster zum Einsetzen: bis Teil 2 nur per Code/Test. Kein Spielbild.
 ## M (Maßstab)  Linsenradius 3,0–4,2 cm, Rohr 7–30 cm, Auge 0,45 m (WeaponRig.AimEye).
