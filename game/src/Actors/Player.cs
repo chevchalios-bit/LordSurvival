@@ -598,9 +598,9 @@ public partial class Player : CharacterBody3D
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)
         {
-            var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
-            // Trefferreaktion 10f (wanken, stolpern, fallen): Wundart und Wucht aus data/waffen.json
+            // Wundart und Wucht aus data/waffen.json: bestimmen Blutmenge (VfxSystem.BloodFactor) und Trefferreaktion 10f
             var wt = System.Enum.TryParse<Vfx.WoundType>(def.Wunde, out var w) ? w : Vfx.WoundType.Blunt;
+            var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg, wt, def.Wucht) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
             Sim.Hit(hit, zone, wt, dmg, fwd, Random.Shared, def.Wucht / 0.55f);   // Wucht-Faktor: Rohr = 1
         }
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);

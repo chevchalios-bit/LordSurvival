@@ -172,7 +172,10 @@ public static class WaffenTest
         float k1 = pl.KickPitch; for (int i = 0; i < 60; i++) pl.KickStep(1f / 60f);
         bool kick = k0 < -0.02f && k0 > -0.06f && MathF.Abs(k1) < MathF.Abs(k0) * 0.5f && pl.KickPitch == 0f;
         pl.Free();
-        return (stop && kick, $"Haltemoment {a * 1000:0}/{b * 1000:0}/{c * 1000:0} ms (leicht/Rohr/schwer), Ruck {k0:0.000} rad → nach 10 Bildern {k1:0.000}, nach 1 s 0");
+        float bFaust = Vfx.VfxSystem.BloodFactor(Vfx.WoundType.Blunt, 0.3f), bRohr = Vfx.VfxSystem.BloodFactor(Vfx.WoundType.Blunt, 0.55f), bAxt = Vfx.VfxSystem.BloodFactor(Vfx.WoundType.Blade, 0.7f), bHammer = Vfx.VfxSystem.BloodFactor(Vfx.WoundType.Blunt, 1f);
+        bool blut = bFaust < bRohr && bRohr < bHammer && bRohr < bAxt && bFaust >= 0.6f && bAxt <= 2f && bHammer <= 2f;
+        if (!blut) return (false, $"Blutfaktor Faust {bFaust:0.00} Rohr {bRohr:0.00} Axt {bAxt:0.00} Hammer {bHammer:0.00} nicht gestuft");
+        return (stop && kick, $"Haltemoment {a * 1000:0}/{b * 1000:0}/{c * 1000:0} ms (leicht/Rohr/schwer), Ruck {k0:0.000} rad → nach 10 Bildern {k1:0.000}, nach 1 s 0, Blutfaktor Faust {bFaust:0.00} / Rohr {bRohr:0.00} / Hammer {bHammer:0.00} / Axt {bAxt:0.00}");
     }
 
     /// <summary>ZombieSim.HitRay (W2): trifft den nächsten Zombie auf dem Strahl, überspringt skip, nur nahe Zombies (Lod 0),
