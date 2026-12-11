@@ -2797,7 +2797,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), WaffenMods = _player.Mods.Export(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
@@ -2888,6 +2888,7 @@ public partial class Main : Node3D
         if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
         _player.Equipped = d.Equipped != null && Inventory.Defs.ContainsKey(d.Equipped) ? d.Equipped : null;
+        _player.Mods.Import(d.WaffenMods);
         if (d.Quick is { Length: > 0 }) _player.Quick = Enumerable.Range(0, Player.QuickSlots).Select(k => k < d.Quick.Length && d.Quick[k] != null && Inventory.Defs.ContainsKey(d.Quick[k]) ? d.Quick[k] : null).ToArray();   // alte Stände mit 6 Plätzen auffüllen
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();

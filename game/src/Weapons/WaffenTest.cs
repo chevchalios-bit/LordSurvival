@@ -33,6 +33,25 @@ public static class WaffenTest
         return (errs.Count == 0, errs.Count == 0 ? $"{ScopeDefs.All.Count} Zielfernrohre, Zoom stimmt, Kamera aus ohne Zielen" : string.Join("; ", errs));
     }
 
+    private static (bool, string) ModSlotTest()
+    {
+        WeaponDefs.Load();
+        var inv = new LordSurvival.Actors.Inventory(); var m = new WeaponMods(inv); var errs = new List<string>();
+        const string w = "makarov_pm";
+        if (m.SlotCount(w) < 1 || m.SlotType(w, 0) != "visier") errs.Add("Makarov ohne Visier-Slot");
+        if (m.SlotCount("axt") != 0) errs.Add("Nahkampfwaffe hat Slots");
+        inv.Add("zf_4x", 1); inv.Add("zf_8x", 1);
+        if (m.Installed(w, "visier") != null) errs.Add("Visier wirkt ohne Einbau");
+        if (m.Install(w, 0, "zf_4x") != null || inv.Count("zf_4x") != 0 || m.Installed(w, "visier") != "zf_4x") errs.Add("Einbau");
+        if (m.Install(w, 0, "zf_8x") != null || inv.Count("zf_4x") != 1 || m.Installed(w, "visier") != "zf_8x") errs.Add("Tausch gibt altes Teil nicht zurück");
+        if (m.Install(w, 0, "konserve") == null) errs.Add("falsches Teil passt");
+        if (m.Install("axt", 0, "zf_4x") == null) errs.Add("Axt nimmt Teil");
+        var exp = m.Export(); var m2 = new WeaponMods(new LordSurvival.Actors.Inventory()); m2.Import(exp);
+        if (m2.Installed(w, "visier") != "zf_8x") errs.Add("Speichern/Laden");
+        if (m.Remove(w, 0) != null || inv.Count("zf_8x") != 1 || m.Installed(w, "visier") != null) errs.Add("Ausbau");
+        return (errs.Count == 0, errs.Count == 0 ? "Einbau, Tausch, Ausbau, falsche Teile abgewiesen, Speichern/Laden" : string.Join("; ", errs));
+    }
+
     public static List<(string name, bool ok, string detail)> Run()
     {
         var res = new List<(string, bool, string)>();
@@ -42,6 +61,7 @@ public static class WaffenTest
             catch (Exception e) { GD.Print("STACK " + e); res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
         }
         Try("Zielfernrohr: Daten, Vergrößerung = Zoom, Kamera aus ohne Zielen (S19.1)", ScopeTest);
+        Try("Waffen: Mod-Slots wie 7 Days (Einbauen, Ausbauen, nur im Slot wirksam, Speichern)", ModSlotTest);
         Try("Waffen: Werte aus waffen.json", DefsTest);
         Try("Assets: PNG nur mit Chunks, die Godots PNG-Leser verträgt (Release-Export)", PngChunkTest);
         Try("Assets: eingebettete glb-Bilder unter waffen/ laden in Godot (kein ICC-APP2)", GlbBildTest);

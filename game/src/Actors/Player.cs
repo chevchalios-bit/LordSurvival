@@ -72,6 +72,7 @@ public partial class Player : CharacterBody3D
         Lamp.Visible = false;
         Cam.AddChild(Lamp);
         // Waffe und Arme in der Hand (Waffen-Rolle W1): Waffe kommt aus dem aktiven Gürtelplatz
+        Mods = new Weapons.WeaponMods(Inv);
         Rig = new Weapons.WeaponRig { Motion = new Weapons.PlayerWeaponMotion(this), ItemProvider = () => Craft.WeaponOf(Inv, Held) };
         Cam.AddChild(Rig);
         FloorMaxAngle = Mathf.DegToRad(50);
@@ -321,7 +322,7 @@ public partial class Player : CharacterBody3D
         float was = Aim;
         Aim = Mathf.MoveToward(Aim, want ? 1f : 0f, dt / 0.18f);
         // Zielfernrohr (Master v19 S19.1): ein Zielfernrohr im Gepäck wird aufgesetzt; das Bild wird nur in der Linse vergrößert, das Sichtfeld bleibt
-        if (Rig != null) Rig.ScopeId = Weapons.ScopeDefs.All.Keys.FirstOrDefault(k => Inv.Count(k) > 0);
+        if (Rig != null) Rig.ScopeId = Mods.Installed(Craft.WeaponOf(Inv, Held) ?? "faust", Weapons.ScopeDefs.SlotTyp);   // nur was im Mod-Slot der Waffe steckt
         bool scoped = Rig?.HasScope == true;
         if (Aim > 0f || was > 0f) Cam.Fov = scoped ? _baseFov : _baseFov * (1f - 0.2f * Smooth01(Aim));   // Eisenvisier: ca. 1,25-fach
         if (Rig != null) Rig.Aim = Smooth01(Aim);
@@ -499,6 +500,8 @@ public partial class Player : CharacterBody3D
 
     // ---- Waffen-Rolle (W1): Waffe in der Hand, Schlag mit Werten aus data/waffen.json ----
     public Weapons.WeaponRig Rig;
+    /// <summary>Mod-Slots der Waffen (7-Days-Prinzip, Master v19 S19.1).</summary>
+    public Weapons.WeaponMods Mods;
 
     // ---- Schusswaffen (Grundgerüst: Makarov) ----
     /// <summary>Patronen im Magazin je Waffe (Gegenstands-Id). Neu aufgenommene Waffen kommen leer.</summary>

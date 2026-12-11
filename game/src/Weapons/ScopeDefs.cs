@@ -30,6 +30,9 @@ public static class ScopeDefs
         }
     }
 
+    /// <summary>Slot-Typ, in den Zielfernrohre und Visiere passen.</summary>
+    public const string SlotTyp = "visier";
+
     public static ScopeDef Get(string id) => id != null && All.TryGetValue(id, out var d) ? d : null;
 
     /// <summary>Sichtwinkel (Grad), den die Linse im Auge des Spielers einnimmt.</summary>

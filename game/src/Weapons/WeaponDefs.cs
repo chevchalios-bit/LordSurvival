@@ -56,6 +56,8 @@ public sealed class WeaponDef
     public bool Fern => Klasse is "pistole" or "gewehr";
     public int Magazin; public string Munition; public float Kadenz, AbfallAb, Streuung = 1.5f, SerienFaktor = 2f, Nachladen = 2f;
     public Vector2 Kick = new(0.7f, 0.9f);
+    /// <summary>Mod-Slots wie in 7 Days (Master v19 S19.1/S19.4): Typ je Platz. Ein Anbauteil wirkt erst, wenn es in einem passenden Slot steckt. Wirksam ist bisher "visier".</summary>
+    public string[] ModSlots = Array.Empty<string>();
     /// <summary>Griffrahmen im Waffenraum (Y Griffachse, Z Handfläche → Griff), wenn die Modellmarker anders liegen.</summary>
     public (Vector3, Vector3)? RahmenR, RahmenL;   // Rückstoß senkrecht in Grad (min, max)
     /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
@@ -112,6 +114,7 @@ public static class WeaponDefs
                 d.HalteDatei = hc.GetProperty("datei").GetString(); d.HalteJson = hc.GetProperty("json").GetString();
                 d.HalteClip = hc.GetProperty("halten").GetString(); d.SchussClip = hc.TryGetProperty("schuss", out var hs) ? hs.GetString() : null;
             }
+            d.ModSlots = e.TryGetProperty("mod_slots", out var ms) ? ms.EnumerateArray().Select(x => x.GetString()).ToArray() : d.Fern ? new[] { "visier", "mundung", "unterlauf" } : Array.Empty<string>();
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
