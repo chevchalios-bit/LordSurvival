@@ -118,5 +118,133 @@
    70,
    54
   ]
+ },
+ {
+  "lage": 8,
+  "name": "variante_von_0_Grass007",
+  "quelle": "ambientCG",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   151,
+   131,
+   89
+  ],
+  "hinweis": "Farbmittel auf Lage 0 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 9,
+  "name": "variante_von_1_dry_decay_leaves",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   142,
+   112,
+   59
+  ],
+  "hinweis": "Farbmittel auf Lage 1 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 10,
+  "name": "variante_von_2_forrest_ground_03",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   106,
+   90,
+   68
+  ],
+  "hinweis": "Farbmittel auf Lage 2 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 11,
+  "name": "variante_von_3_brown_mud_03",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   101,
+   84,
+   51
+  ],
+  "hinweis": "Farbmittel auf Lage 3 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 12,
+  "name": "variante_von_4_Ground037",
+  "quelle": "ambientCG",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   141,
+   129,
+   99
+  ],
+  "hinweis": "Farbmittel auf Lage 4 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 13,
+  "name": "variante_von_5_gravel_ground_01",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   162,
+   134,
+   101
+  ],
+  "hinweis": "Farbmittel auf Lage 5 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 14,
+  "name": "variante_von_6_dry_ground_01",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   77,
+   68,
+   55
+  ],
+  "hinweis": "Farbmittel auf Lage 6 angeglichen (tools/boden_varianten.py)"
+ },
+ {
+  "lage": 15,
+  "name": "variante_von_7_leaf_scattered_gravel",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   81,
+   70,
+   54
+  ],
+  "hinweis": "Farbmittel auf Lage 7 angeglichen (tools/boden_varianten.py)"
  }
 ]

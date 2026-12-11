@@ -224,7 +224,8 @@ public static class Art
         var img = Image.CreateEmpty(S, S, true, Image.Format.Rgba8);
         var r = new Random(1000 + v);
         float o1 = (float)r.NextDouble() * 50f, o2 = (float)r.NextDouble() * 50f;
-        float H(float x, float y) { float d = MathF.Sin(x * 127.1f + y * 311.7f) * 43758.5453f; return d - MathF.Floor(d); }
+        // Ganzzahl-Hash statt sin()*43758: bei großen Argumenten verliert float32-sin die Genauigkeit und zeichnet Blöcke (Fassaden-Helfer 9.12.: weiße Haken/Balken)
+        float H(float x, float y) { uint h = (uint)(int)x * 0x8DA6B343u ^ (uint)(int)y * 0xD8163841u; h ^= h >> 13; h *= 0x5BD1E995u; h ^= h >> 15; return (h & 0xFFFFFF) / 16777215f; }
         float N(float x, float y)
         {
             float ix = MathF.Floor(x), iy = MathF.Floor(y), fx = x - ix, fy = y - iy;
@@ -245,7 +246,8 @@ public static class Art
                 float al = Mathf.Clamp((1.0f - rr2 + (fb - 0.5f) * 1.1f) / 0.4f, 0f, 1f) * Mathf.Clamp(0.65f + fl * 1.2f - rr2 * 0.35f, 0f, 1f);
                 float ton = N(u * 7f + 3f, w * 7f + o1) * 0.6f + N(u * 40f, w * 40f) * 0.4f;
                 var c = new Color(0.34f, 0.29f, 0.23f).Lerp(new Color(0.22f, 0.19f, 0.15f), ton);   // graubraun, nicht rot
-                if (N(u * 90f + o1, w * 90f) > 0.82f) c = c.Lerp(new Color(0.50f, 0.47f, 0.42f), 0.7f);       // Kiesel
+                // Kiesel als weiche, gedeckte Tupfen: vorher hart über Schwelle 0,82 bei ~3 px Zellen = eckige weiße Pixelformen, gestreckt lange Striche
+                c = c.Lerp(new Color(0.40f, 0.37f, 0.33f), Mathf.SmoothStep(0.8f, 0.95f, N(u * 70f + o1, w * 70f)) * 0.45f);
                 if (N(u * 60f, w * 60f + o2) > 0.86f && rr > 0.5f) c = c.Lerp(new Color(0.20f, 0.24f, 0.10f), 0.6f);   // Grasreste am Rand
                 c.A = al * 0.95f;
                 img.SetPixel(x, y, c);

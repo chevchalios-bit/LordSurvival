@@ -94,3 +94,6 @@ Privatprojekt, Namensnennung nach CC BY 4.0:
 | bett_doppel | Bed with a bed cover | Helindu.Art | CC BY 4.0 (vorsorglich, Fab gratis) | Fab/Sketchfab |
 
 Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch, k_* (Old Worn Furniture Pack); fernseher_roehre (CRT TV). Eigenes Modell: kuehlschrank_alt (Asset-Thread).
+
+## Bodenlagen 8–15 (Endgrafik Stufe 4, 11.12.)
+Grass007, Ground037 (ambientCG, CC0); dry_decay_leaves, forrest_ground_03, brown_mud_03, gravel_ground_01, dry_ground_01, leaf_scattered_gravel (Poly Haven, CC0). Quelle `lordsurvival/assets/texturen/materialien/boden_cc0/`, eingebaut per `tools/boden_varianten.py`, Liste `game/assets/materials/ground/boden_lagen.json`.
