@@ -35,3 +35,13 @@ Repo-Größe: +≈355 MB (Bilder). Möbel gingen denselben Weg (312 MB).
 ## Hinweis für Lords PC / Aktualisieren
 Nach dem Pull: `game/.godot/imported` löschen und neu importieren (`godot --headless --path game --import`), sonst bleiben veraltete Cache-Einträge
 (Ursache der 276 „Unrecognized UID“-Fehler) und alte unkomprimierte Deko-/Möbel-Kopien. Alte `game/assets/deko/*.webp` und `*.webp.import` löschen (verschieben statt löschen auf dem PC).
+
+## Nachtrag 12.12. (Bild-QS-Rückfrage 07:16)
+- Fass (fass_stahl_alt) und Mülltonne (muelltonne_rost): gleiche Instanz, gleiche Drehung (200°), gleiche Kamera, Sonne 16 Uhr (Spitzlicht auf Deckelrand/Sicke),
+  vorher = Original-glb mit entpackten Texturen, nachher = extern BC7/RGTC/BC1. Mittlere Abweichung im Modellbereich 0,92 / 1,11 Tonstufen,
+  1,4 % der Pixel > 16 (Schattenkante/Rost-Mikrokontrast). Echter 4×-Zoom (200×120 px → 800×480, Nearest) auf das Spitzlicht: Verlauf, Rostfleck,
+  Deckelkante gleich, keine Streifen, keine 4×4-Blockartefakte, Rundung ohne Normal-Kante. Tafel: bilder/TA-lp20b-deko/spitzlicht_fass_tonne.tar
+  (oben Zoom vorher|nachher, darunter Gesamtbild). Davor: europalette Diff 0,70 (Bild-QS FREI), Fass/Tonne/Hackklotz nebeneinander.
+- Zeile Schrift/Logos: Texturen unverändert in Quellgröße (nur Kompression), Albedo BC7; Kantenenergie nachher ≥ vorher (11,7/12,8/12,8 gegen 11,5/12,4/12,4).
+  Aufdrucke aus dem Quellsatz bleiben so lesbar wie vorher; nicht jeder der 109 Sätze einzeln geprüft (Stichprobe Palette, Fass, Tonne, Klotz).
+- Zeile M (Maßstab): Geometrie und Knoten unverändert, POSITION-Min/Max aller 109 glb vor/nach identisch (nur Bildpuffer entfernt), keine Skalierung berührt.
