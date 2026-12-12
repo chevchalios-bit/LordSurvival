@@ -51,4 +51,6 @@ public interface IUiHost
     LordSurvival.Weapons.WeaponMods Mods => null;
     /// <summary>Schusswaffe in der Hand für die Slot-Anzeige, null = keine.</summary>
     string WeaponInHand => null;
+    /// <summary>Tragende Ausrüstung (Master v19 S19.3); null = keine Plätze im Fenster.</summary>
+    Gear Gear => null;
 }

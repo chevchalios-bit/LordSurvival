@@ -2797,7 +2797,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), WaffenMods = _player.Mods.Export(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), WaffenMods = _player.Mods.Export(), Ausruestung = _player.Gear.Export(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
@@ -2889,6 +2889,7 @@ public partial class Main : Node3D
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
         _player.Equipped = d.Equipped != null && Inventory.Defs.ContainsKey(d.Equipped) ? d.Equipped : null;
         _player.Mods.Import(d.WaffenMods);
+        _player.Gear.Import(d.Ausruestung);
         if (d.Quick is { Length: > 0 }) _player.Quick = Enumerable.Range(0, Player.QuickSlots).Select(k => k < d.Quick.Length && d.Quick[k] != null && Inventory.Defs.ContainsKey(d.Quick[k]) ? d.Quick[k] : null).ToArray();   // alte Stände mit 6 Plätzen auffüllen
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
@@ -3875,7 +3876,7 @@ public partial class Main : Node3D
         {
             sb.Append("Herstellen aus dem Rucksack. Läuft nebenbei weiter, auch unterwegs.\n");
         }
-        sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Capacity:0} kg");
+        sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Limit:0} kg");
         var cats = Craft.All.Where(r => r.Station == Craft.RecipeKind(st.Kind) && (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
         if (_craftFilter != null && !cats.Contains(_craftFilter)) _craftFilter = null;
         if (cats.Count > 1)
@@ -3912,7 +3913,7 @@ public partial class Main : Node3D
         var inv = _player.Inv;
         var sb = new System.Text.StringBuilder();
         if (note != null) sb.Append(note).Append("\n\n");
-        sb.Append($"Last {inv.Mass:0.0} / {inv.Capacity:0} kg" + (inv.Encumbrance > 0 ? " · überladen, du bist langsamer" : "") + "\n\n");
+        sb.Append($"Last {inv.Mass:0.0} / {inv.Limit:0} kg" + (inv.Encumbrance > 0 ? " · überladen, du bist langsamer" : "") + "\n\n");
         foreach (var (id, n) in inv.Items.Where(kv => kv.Value > 0).OrderByDescending(kv => Inventory.Defs[kv.Key].Mass * kv.Value))
         {
             var d = Inventory.Defs[id];

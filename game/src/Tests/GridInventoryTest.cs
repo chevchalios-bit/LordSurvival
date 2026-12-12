@@ -54,7 +54,28 @@ public static class GridInventoryTest
         var vol = new Inventory { Capacity = 16f }; vol.Add("vorschlaghammer", 20);
         if (InventoryPanel.SyncLayout(vol) <= 0) errs.Add("Überlauf nicht gemeldet");
         InventoryPanel.Layout.Stacks.Clear();
-        res.Add(("Rasterinventar: Größen, Platzieren, Drehen, Stapeln, Reihen (S19.2)", errs.Count == 0, errs.Count == 0 ? "Größen aus Daten, Überlappung und Rand abgewiesen, Drehen, Stapelgrenze, Reihen nur frei verkleinerbar" : string.Join("; ", errs)));
+        // Tragende Ausrüstung (S19.3)
+        var gi = new Inventory(); var gear = new Gear(gi);
+        gi.Add("holz", 40); float encVor = gi.Encumbrance;
+        gi.Add("rucksack_klein", 1); gi.Add("weste_taktisch", 1);
+        if (InventoryPanel.RowsFor(gi) != Gear.BaseRows) errs.Add("Grundreihen");
+        Gear.RowsInUse = () => 0;
+        if (gear.Wear("rucksack_klein") != null || gi.Count("rucksack_klein") != 0) errs.Add("Anlegen nimmt Teil nicht aus dem Gepäck");
+        if (gear.Wear("weste_taktisch") != null) errs.Add("Weste");
+        var pc = Gear.Pieces["rucksack_klein"]; var pw = Gear.Pieces["weste_taktisch"];
+        if (gi.ExtraRows != pc.Rows + pw.Rows || System.Math.Abs(gi.Limit - (gi.Capacity + pc.Kg + pw.Kg)) > 1e-3f) errs.Add("Reihen/Tragkraft addieren sich nicht");
+        if (InventoryPanel.RowsFor(gi) != Gear.BaseRows + pc.Rows + pw.Rows) errs.Add("RowsFor mit Ausrüstung");
+        if (gi.Encumbrance >= encVor) errs.Add("Last bremst trotz Tragkraft gleich stark");
+        Gear.RowsInUse = () => Gear.BaseRows + 3 + 2;   // unten liegt etwas (mehr als nach dem Ablegen bliebe)
+        if (gear.TakeOff("ruecken") == null) errs.Add("Ablegen trotz belegter Reihen");
+        Gear.RowsInUse = () => 0;
+        gi.Add("rucksack_gross", 1);
+        if (gear.Wear("rucksack_gross") != null || gi.Count("rucksack_klein") != 1) errs.Add("Tausch gibt altes Teil nicht zurück");
+        var gi2 = new Inventory(); var g2 = new Gear(gi2); g2.Import(gear.Export());
+        if (g2.Worn("ruecken") != "rucksack_gross" || gi2.ExtraRows != gi.ExtraRows) errs.Add("Speichern/Laden der Ausrüstung");
+        if (gear.Wear("axt") == null) errs.Add("Nicht-Ausrüstung angelegt");
+        Gear.RowsInUse = () => 0;
+        res.Add(("Rasterinventar: Größen, Platzieren, Drehen, Stapeln, Reihen (S19.2)", errs.Count == 0, errs.Count == 0 ? "Größen aus Daten, Überlappung und Rand abgewiesen, Drehen, Stapelgrenze, Reihen nur frei verkleinerbar, Ausrüstung schaltet Reihen und Tragkraft" : string.Join("; ", errs)));
         return res;
     }
 }

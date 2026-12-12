@@ -2,8 +2,8 @@
   "_info": "Zielfernrohre mit Bild-in-Bild (Master v19 S19.1). Eigene Werte, nichts aus der Nexus-Mod. Zoom = Vergrößerung, linse_m = Radius der sichtbaren Linse (m), laenge_m = Länge des Rohrs, absehen = punkt | fadenkreuz | duplex, aufloesung = Kantenlänge des Linsenbildes in Pixeln.",
   "version": 1,
   "zielfernrohre": {
-    "rotpunkt":  { "name": "Rotpunktvisier",  "zoom": 1.0, "linse_m": 0.030, "laenge_m": 0.07, "absehen": "punkt",      "aufloesung": 256 },
-    "zf_4x":     { "name": "Zielfernrohr 4x", "zoom": 4.0, "linse_m": 0.034, "laenge_m": 0.20, "absehen": "duplex",     "aufloesung": 384 },
-    "zf_8x":     { "name": "Zielfernrohr 8x", "zoom": 8.0, "linse_m": 0.042, "laenge_m": 0.30, "absehen": "fadenkreuz", "aufloesung": 512 }
+    "rotpunkt":  { "name": "Rotpunktvisier",  "zoom": 1.0, "linse_m": 0.030, "laenge_m": 0.07, "absehen": "punkt",      "aufloesung": 256, "wert": 120 },
+    "zf_4x":     { "name": "Zielfernrohr 4x", "zoom": 4.0, "linse_m": 0.034, "laenge_m": 0.20, "absehen": "duplex",     "aufloesung": 384, "wert": 220 },
+    "zf_8x":     { "name": "Zielfernrohr 8x", "zoom": 8.0, "linse_m": 0.042, "laenge_m": 0.30, "absehen": "fadenkreuz", "aufloesung": 512, "wert": 380 }
   }
 }

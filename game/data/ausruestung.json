@@ -1,0 +1,11 @@
+{
+  "_info": "Tragende Ausrüstung (Master v19 S19.3, Lord 11.12.): Rucksack, Weste, Taschen. reihen = zusätzliche Rasterreihen, kg = zusätzliche Tragkraft, masse = Eigengewicht (zählt nicht zur Last, solange es getragen wird). Eigene Startwerte; Rezepte/Beute dafür legt der Game Designer nach Undead Legacy fest.",
+  "version": 1,
+  "plaetze": { "ruecken": "Rücken", "weste": "Weste", "tasche": "Tasche" },
+  "teile": {
+    "rucksack_klein":  { "name": "Kleiner Rucksack",  "platz": "ruecken", "reihen": 3, "kg": 14, "masse": 0.8, "wert": 90 },
+    "rucksack_gross":  { "name": "Großer Rucksack",   "platz": "ruecken", "reihen": 6, "kg": 30, "masse": 1.6, "wert": 210 },
+    "weste_taktisch":  { "name": "Taktische Weste",   "platz": "weste",   "reihen": 2, "kg": 8,  "masse": 1.2, "wert": 130 },
+    "umhaengetasche":  { "name": "Umhängetasche",     "platz": "tasche",  "reihen": 1, "kg": 5,  "masse": 0.5, "wert": 60 }
+  }
+}

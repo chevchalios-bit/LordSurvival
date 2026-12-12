@@ -332,6 +332,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     // 0.41 Rechtsklick „Ausrüsten“ (UI-PR #3, Master v18 12a): Hand = aktiver Gürtelplatz, sonst Player.Equipped
     string IUiHost.Equipped => _player.Held;
     LordSurvival.Weapons.WeaponMods IUiHost.Mods => _player.Mods;
+    Gear IUiHost.Gear => _player.Gear;
     string IUiHost.WeaponInHand => Craft.WeaponOf(_player.Inv, _player.Held);
     bool IUiHost.CanEquip(string id) => Craft.IsWeapon(id) && _player.Inv.Count(id) > 0;
     void IUiHost.Equip(string id) => _player.Equip(id);

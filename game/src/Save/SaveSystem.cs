@@ -98,6 +98,7 @@ public sealed class SaveData
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;
+    public Dictionary<string, string> Ausruestung;   // angelegte Tragausrüstung je Platz (Master v19 S19.3)
     public Dictionary<string, string[]> WaffenMods;   // Mod-Slots je Waffe (Master v19 S19.1)
     public string Equipped;   // 0.41: Waffe/Werkzeug in der Hand (Rechtsklick „Ausrüsten“)
     public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof

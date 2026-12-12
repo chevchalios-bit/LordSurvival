@@ -73,6 +73,7 @@ public partial class Player : CharacterBody3D
         Cam.AddChild(Lamp);
         // Waffe und Arme in der Hand (Waffen-Rolle W1): Waffe kommt aus dem aktiven Gürtelplatz
         Mods = new Weapons.WeaponMods(Inv);
+        Gear = new Gear(Inv);
         Rig = new Weapons.WeaponRig { Motion = new Weapons.PlayerWeaponMotion(this), ItemProvider = () => Craft.WeaponOf(Inv, Held) };
         Cam.AddChild(Rig);
         FloorMaxAngle = Mathf.DegToRad(50);
@@ -502,6 +503,8 @@ public partial class Player : CharacterBody3D
     public Weapons.WeaponRig Rig;
     /// <summary>Mod-Slots der Waffen (7-Days-Prinzip, Master v19 S19.1).</summary>
     public Weapons.WeaponMods Mods;
+    /// <summary>Tragende Ausrüstung: Rucksack, Weste, Taschen (Master v19 S19.3).</summary>
+    public Gear Gear;
 
     // ---- Schusswaffen (Grundgerüst: Makarov) ----
     /// <summary>Patronen im Magazin je Waffe (Gegenstands-Id). Neu aufgenommene Waffen kommen leer.</summary>

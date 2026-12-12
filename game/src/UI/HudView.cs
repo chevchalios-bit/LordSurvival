@@ -263,7 +263,7 @@ public partial class HudView : Control
         _food.SetOne(s.Food, 100, 100, s.Food < 20);
         _water.SetOne(s.Water, 100, 100, s.Water < 20);
         var inv = p.Inv;
-        _load.SetLoad(inv.Mass, inv.Capacity);
+        _load.SetLoad(inv.Mass, inv.Limit);
 
         UpdateEffects(p);
 

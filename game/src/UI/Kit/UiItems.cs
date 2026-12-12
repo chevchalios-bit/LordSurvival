@@ -17,7 +17,7 @@ public static class UiItems
         ["holzkohle"] = "kohle", ["eintopf"] = "eintopf", ["lagerfeuer"] = "feuer", ["werkbank"] = "werkbank", ["schmiede"] = "amboss",
         ["chemiestation"] = "kolben", ["betonmischer"] = "mischer", ["schlafsack"] = "schlafsack", ["kochtopf"] = "topf", ["stein"] = "stein",
         ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",
-        ["rotpunkt"] = "such", ["zf_4x"] = "such", ["zf_8x"] = "such",
+        ["rucksack_klein"] = "sack", ["rucksack_gross"] = "sack", ["weste_taktisch"] = "sack", ["umhaengetasche"] = "sack", ["rotpunkt"] = "such", ["zf_4x"] = "such", ["zf_8x"] = "such",
     };
 
     public static string Icon(string id) => id == null ? null : id.StartsWith("bau_") ? "block" : IconOf.GetValueOrDefault(id, "paket");
@@ -27,6 +27,7 @@ public static class UiItems
     {
         if (id == null) return "";
         if (id.StartsWith("bau_")) return "Bauteil";
+        if (Gear.IsGear(id)) return "Ausrüstung";
         if (Craft.Kits.ContainsKey(id)) return "Station";
         if (Inventory.IsDurable(id)) return id is "keule" or "machete" or "rohr" ? "Waffe" : "Werkzeug";
         return id switch

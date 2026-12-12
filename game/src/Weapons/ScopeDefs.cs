@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace LordSurvival.Weapons;
 
 /// <summary>Ein Zielfernrohr aus data/zielfernrohre.json (Master v19 S19.1).</summary>
-public sealed record ScopeDef(string Id, string Name, float Zoom, float LinseM, float LaengeM, int Absehen, int Aufloesung);
+public sealed record ScopeDef(string Id, string Name, float Zoom, float LinseM, float LaengeM, int Absehen, int Aufloesung, int Wert);
 
 /// <summary>Daten und Rechnung der Bild-in-Bild-Zielfernrohre, ohne Grafik testbar.</summary>
 public static class ScopeDefs
@@ -26,12 +26,15 @@ public static class ScopeDefs
             var e = p.Value;
             int ab = e.GetProperty("absehen").GetString() switch { "punkt" => 0, "duplex" => 2, _ => 1 };
             All[p.Name] = new ScopeDef(p.Name, e.GetProperty("name").GetString(), (float)e.GetProperty("zoom").GetDouble(),
-                (float)e.GetProperty("linse_m").GetDouble(), (float)e.GetProperty("laenge_m").GetDouble(), ab, e.GetProperty("aufloesung").GetInt32());
+                (float)e.GetProperty("linse_m").GetDouble(), (float)e.GetProperty("laenge_m").GetDouble(), ab, e.GetProperty("aufloesung").GetInt32(), e.GetProperty("wert").GetInt32());
         }
     }
 
     /// <summary>Slot-Typ, in den Zielfernrohre und Visiere passen.</summary>
     public const string SlotTyp = "visier";
+
+    /// <summary>Grundwerte für den Handel (Regel R-H1).</summary>
+    public static void AddValues(Dictionary<string, int> values) { foreach (var d in All.Values) values.TryAdd(d.Id, d.Wert); }
 
     public static ScopeDef Get(string id) => id != null && All.TryGetValue(id, out var d) ? d : null;
 

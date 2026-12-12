@@ -64,6 +64,7 @@ public static class Trade
     /// </summary>
     static Trade()
     {
+        LordSurvival.Weapons.ScopeDefs.AddValues(Value); Gear.AddValues(Value);   // Zielfernrohre (S19.1), Tragausrüstung (S19.3)
         WeaponParts.AddValues(Value);   // Grundwerte der Waffenteile (R-W2)
         for (int pass = 0; pass < 4; pass++)
             foreach (var r in Craft.All)

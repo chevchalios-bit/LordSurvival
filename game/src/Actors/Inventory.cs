@@ -78,12 +78,16 @@ public sealed class Inventory
 
     public readonly Dictionary<string, int> Items = new();
     public float Capacity = 32f;
+    /// <summary>Zusätzliche Tragkraft (kg) und Rasterreihen durch angelegte Ausrüstung (Master v19 S19.3).</summary>
+    public float Bonus; public int ExtraRows;
+    /// <summary>Gesamte Tragkraft: Grundwert plus Ausrüstung.</summary>
+    public float Limit => Capacity + Bonus;
 
     // B41-3: ohne LINQ (Sum mit Lambda legte je Aufruf einen Enumerator an; Encumbrance läuft beim Bewegen)
     public float Mass { get { float m = 0; foreach (var kv in Items) m += Defs[kv.Key].Mass * kv.Value; return m; } }
 
     /// <summary>0 bis 1: wie stark die Last die Bewegung bremst.</summary>
-    public float Encumbrance => Math.Clamp((Mass - Capacity) / (Capacity * 0.5f), 0f, 1f);
+    public float Encumbrance => Math.Clamp((Mass - Limit) / (Limit * 0.5f), 0f, 1f);
 
     public int Count(string id) => Items.TryGetValue(id, out var n) ? n : 0;
 
@@ -96,6 +100,7 @@ public sealed class Inventory
     static Inventory()
     {
         foreach (var sd in LordSurvival.Weapons.ScopeDefs.All.Values) Defs.TryAdd(sd.Id, new ItemDef(sd.Id, sd.Name, 0.4f, $"Zielfernrohr {sd.Zoom:0.#}x (Bild in der Linse)"));   // Master v19 S19.1
+        foreach (var gp in Gear.Pieces.Values) Defs.TryAdd(gp.Id, new ItemDef(gp.Id, gp.Name, gp.Mass, $"Ausrüstung ({Gear.SlotNames[gp.Slot]}): +{gp.Rows} Reihen, +{gp.Kg:0} kg Tragkraft"));   // Master v19 S19.3
         WeaponParts.AddDefs(Defs);   // Waffenteile aus game/data/waffenteile.json (R-W2)
         var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };   // Tapete/Vertäfelung/Stülpschalung/Schindel: nur Generator, kein Gegenstand im Spielerbestand (Ober-QS 9.12., bis der Game Designer Rezepte/Werte festlegt)
         foreach (var (key, name, mass) in mats)

@@ -43,6 +43,7 @@ public static class ItemMenu
             acts.Add(inHand ? new("Aus der Hand nehmen", "", () => { UiSound.Item("ausruesten", id); host.Equip(null); changed($"{def.Name} weggesteckt."); })
                             : new("Ausrüsten", "E", () => { UiSound.Item("ausruesten", id); host.Equip(id); changed($"{def.Name} in der Hand."); }, acts.Count == 0));
         }
+        if (Gear.IsGear(id) && host.Gear != null) acts.Add(new("Anlegen", "E", () => { var err = host.Gear.Wear(id); changed(err ?? $"{def.Name} angelegt."); }, acts.Count == 0));
         if (Craft.Kits.ContainsKey(id)) acts.Add(new("Aufstellen", "E", () => host.Place(id), true));
         if (id == "forschungsakte") acts.Add(new("Lesen", "E", () => { UiSound.Play("wissen_gelernt"); host.Read(id); changed(null); }, true));
         int slot = Array.IndexOf(host.Quick, id);

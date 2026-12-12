@@ -16,7 +16,8 @@ public partial class UiPreview : Node
     {
         public UiPreview Owner;
         public Inventory Inv { get; } = new();
-        public FakeHost() { Mods = new LordSurvival.Weapons.WeaponMods(Inv); }
+        public FakeHost() { Mods = new LordSurvival.Weapons.WeaponMods(Inv); Gear = new Gear(Inv); }
+        public Gear Gear { get; private set; }
         public HashSet<string> Known { get; } = new() { "schmieden" };
         public string[] Quick { get; } = { "verband", "konserve", null, "wasser", null, null, null, null, "antibiotika", null };
         public readonly StationState Hand = new() { Kind = StationKind.Hand };
@@ -55,7 +56,8 @@ public partial class UiPreview : Node
             ("verband", 5), ("holzkohle", 3), ("marken", 245), ("forschungsakte", 1), ("antibiotika", 1),
             ("lagerfeuer", 1), 
         }) inv.Add(id, n);
-        inv.Add("makarov_pm", 1, 3); inv.Add("zf_4x", 1); inv.Add("zf_8x", 1); inv.Add("rotpunkt", 1); inv.Add("axt", 1, 3); inv.Add("keule", 1, 1); inv.Add("machete", 1, 5); inv.Add("spitzhacke", 1, 2);
+        inv.Add("rucksack_klein", 1); inv.Add("umhaengetasche", 1); inv.Add("makarov_pm", 1, 3); inv.Add("zf_4x", 1); inv.Add("zf_8x", 1); inv.Add("rotpunkt", 1); inv.Add("axt", 1, 3); inv.Add("keule", 1, 1); inv.Add("machete", 1, 5); inv.Add("spitzhacke", 1, 2);
+        _host.Gear.Wear("rucksack_klein");
         inv.Inst["keule"][0].Cond = 0.18f; inv.Inst["axt"][0].Cond = 0.62f; inv.Inst["spitzhacke"][0].Cond = 0.9f;
         _host.Hand.Queue.Add(new CraftJob { Recipe = "verband", Count = 2, Done = 2 });
 

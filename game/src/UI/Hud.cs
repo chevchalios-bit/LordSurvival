@@ -253,7 +253,7 @@ public partial class Hud : CanvasLayer
         _effects.Text = sb.ToString();
         var inv = p.Inv;
         _quick.Text = $"1 Konserve ×{inv.Count("konserve")}   2 Wasser ×{inv.Count("wasser")}   3 Verband ×{inv.Count("verband")}   4 Schiene ×{inv.Count("schiene")}\n" +
-                      $"Last {inv.Mass:0.0} / {inv.Capacity:0} kg" + (inv.Encumbrance > 0 ? " · überladen" : "") +
+                      $"Last {inv.Mass:0.0} / {inv.Limit:0} kg" + (inv.Encumbrance > 0 ? " · überladen" : "") +
                       $"   Holz {inv.Count("holz")} · Schrott {inv.Count("schrott")} · Stoff {inv.Count("stoff")}\nF Lampe · Tab Rucksack / Herstellen · B Bauen · J Tagebuch · E Durchsuchen · C Ducken/Rutschen\nF3 Leistung · F4 Messlauf · Esc Menü";
     }
 

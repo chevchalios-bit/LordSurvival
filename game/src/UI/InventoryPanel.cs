@@ -23,7 +23,7 @@ public partial class InventoryPanel : PanelContainer
     private bool _dragRot;
     private int _overflow;
     private Label _warn;
-    private HBoxContainer _modRow;
+    private HBoxContainer _modRow, _gearRow;
     private Label _modHead;
     private readonly Dictionary<Slot, GridInventory.Placed> _map = new();
 
@@ -106,6 +106,12 @@ public partial class InventoryPanel : PanelContainer
         scroll.AddChild(_board);
         v.AddChild(scroll);
 
+        // Tragende Ausrüstung (Master v19 S19.3): Rucksack, Weste, Tasche; schalten Reihen frei und erhöhen die Tragkraft
+        v.AddChild(UiStyle.Head("Ausrüstung · schaltet Reihen frei", 13, UiStyle.Dim));
+        _gearRow = new HBoxContainer();
+        _gearRow.AddThemeConstantOverride("separation", 4);
+        v.AddChild(_gearRow);
+
         // Mod-Slots der Waffe in der Hand (Master v19 S19.5): Anbauteil auf den Slot ziehen, Rechtsklick baut aus
         _modHead = UiStyle.Head("Waffe · Mod-Slots", 13, UiStyle.Dim);
         v.AddChild(_modHead);
@@ -168,8 +174,8 @@ public partial class InventoryPanel : PanelContainer
         foreach (var (id, n) in all) Layout.Add(id, n);
     }
 
-    /// <summary>Reihen aus der Tragkraft (S19.3): bis die Ausrüstung eigene Reihen liefert, 1 Reihe je 4 kg.</summary>
-    public static int RowsFor(Inventory inv) => Math.Clamp((int)(inv.Capacity / 4f), 4, 12);
+    /// <summary>Reihen (S19.3): Grundreihen („nur Taschen“) plus angelegte Ausrüstung.</summary>
+    public static int RowsFor(Inventory inv) => Math.Clamp(Gear.BaseRows + inv.ExtraRows, Gear.BaseRows, 12);
 
     /// <summary>Raster an die Mengen im Inventar angleichen: was fehlt, wird abgelegt, was weg ist, entfernt.</summary>
     public static int SyncLayout(Inventory inv)
@@ -261,11 +267,12 @@ public partial class InventoryPanel : PanelContainer
         }
         foreach (var (f, b) in _filterBtns) UiStyle.SetActive(b, f == _filter);
         _money.Text = $"{inv.Count("marken")} Marken";
-        _load.Text = $"{UiStyle.Kg(inv.Mass)} / {inv.Capacity:0} kg";
-        _load.AddThemeColorOverride("font_color", inv.Mass > inv.Capacity ? UiStyle.Bad : UiStyle.Ink);
+        _load.Text = $"{UiStyle.Kg(inv.Mass)} / {inv.Limit:0} kg";
+        _load.AddThemeColorOverride("font_color", inv.Mass > inv.Limit ? UiStyle.Bad : UiStyle.Ink);
         _load.TooltipText = inv.Encumbrance > 0 ? "Überladen: du bist langsamer." : "";
         _warn.Text = _overflow > 0 ? $"{_overflow} ohne Platz" : "";
         _warn.TooltipText = _overflow > 0 ? "Raster voll: Platz schaffen oder ablegen." : "";
+        RefreshGear();
         RefreshMods();
     }
 
@@ -278,6 +285,28 @@ public partial class InventoryPanel : PanelContainer
         if (Current != null && _host.Mods.SlotCount(Current.Id) > 0) return Current.Id;
         var h = _host.WeaponInHand;
         return h != null && _host.Mods.SlotCount(h) > 0 ? h : null;
+    }
+
+    private void RefreshGear()
+    {
+        foreach (var c in _gearRow.GetChildren()) c.QueueFree();
+        var gear = _host.Gear;
+        _gearRow.GetParent<Control>().GetChild<Control>(_gearRow.GetIndex() - 1).Visible = _gearRow.Visible = gear != null;
+        if (gear == null) return;
+        Gear.RowsInUse = () => Layout.Stacks.Count == 0 ? 0 : Layout.Stacks.Max(p => p.Y + p.H);
+        foreach (var (slot, label) in Gear.SlotNames)
+        {
+            string sl = slot;
+            var s = new Slot(56) { Tag = "gear", CanDrag = false, Dashed = true };
+            var worn = gear.Worn(sl);
+            s.Set(worn, worn == null ? 0 : 1);
+            s.Caption = label; s.CaptionColor = UiStyle.Faint;
+            s.Accepts = d => d.From?.Tag == "inv" && Gear.Pieces.TryGetValue(d.Id, out var pc) && pc.Slot == sl;
+            s.Dropped = d => { var err = gear.Wear(d.Id); if (err != null) _host.Message(err); else UiSound.Play("guertel_belegen"); Refresh(); };
+            s.Clicked = (_, mb, _2) => { if (mb == MouseButton.Right && gear.Worn(sl) != null) { var err = gear.TakeOff(sl); if (err != null) _host.Message(err); Refresh(); } };
+            s.TooltipText = worn == null ? $"{label}: leer. Rucksack, Weste oder Tasche hierher ziehen." : $"{UiItems.Name(worn)} · Rechtsklick: ablegen";
+            _gearRow.AddChild(s);
+        }
     }
 
     private void RefreshMods()
