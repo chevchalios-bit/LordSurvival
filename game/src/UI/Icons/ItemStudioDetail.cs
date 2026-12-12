@@ -144,7 +144,7 @@ public partial class ItemStudio
         ["makarov_pm"] = s =>
         {
             var gm = GD.Load<PackedScene>("res://assets/waffen/makarov_pm/makarov_pm.glb")?.Instantiate<Node3D>();
-            if (gm != null) { (gm.FindChild("Magazin_Lang", true, false) as Node3D)?.Hide(); gm.RotationDegrees = new Vector3(0, -90, 40); s._root.AddChild(gm); }   // Seitenansicht, schräg liegend wie die anderen Waffenbilder   // langes Zusatzmagazin ausblenden
+            if (gm != null) { (gm.FindChild("Magazin_Lang", true, false) as Node3D)?.Hide(); s._root.AddChild(gm); }   // langes Zusatzmagazin ausblenden; Seitenansicht kommt aus der Kamera (ItemStudio.Frame)
         },
         ["konserve"] = s =>
         {
