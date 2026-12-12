@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using LordSurvival.Actors;
+using LordSurvival.UI;
 
 namespace LordSurvival.Tests;
 
@@ -41,6 +42,18 @@ public static class GridInventoryTest
         // Automatisch drehen, wenn es nur gedreht passt
         var d = new GridInventory(4, 1, 1);
         if (d.Add("rohr", 1) != 0 || !d.Stacks[0].Rot) errs.Add("Auto-Drehen");
+        // Angleich an die Mengen im Inventar (Fenster): Layout folgt Inv, Überlauf wird gemeldet
+        var inv = new Inventory(); inv.Add("holz", 12); inv.Add("axt", 1); inv.Add("konserve", 5);
+        InventoryPanel.Layout.Stacks.Clear();
+        int over = InventoryPanel.SyncLayout(inv);
+        if (over != 0 || InventoryPanel.Layout.Count("holz") != 12 || InventoryPanel.Layout.Count("axt") != 1 || InventoryPanel.Layout.Count("konserve") != 5) errs.Add("Angleich ans Inventar");
+        inv.Take("holz", 7); inv.Add("verband", 3);
+        InventoryPanel.SyncLayout(inv);
+        if (InventoryPanel.Layout.Count("holz") != 5 || InventoryPanel.Layout.Count("verband") != 3) errs.Add("Angleich nach Änderung");
+        InventoryPanel.Layout.Stacks.Clear(); InventoryPanel.Layout.SetRows(4);
+        var vol = new Inventory { Capacity = 16f }; vol.Add("vorschlaghammer", 20);
+        if (InventoryPanel.SyncLayout(vol) <= 0) errs.Add("Überlauf nicht gemeldet");
+        InventoryPanel.Layout.Stacks.Clear();
         res.Add(("Rasterinventar: Größen, Platzieren, Drehen, Stapeln, Reihen (S19.2)", errs.Count == 0, errs.Count == 0 ? "Größen aus Daten, Überlappung und Rand abgewiesen, Drehen, Stapelgrenze, Reihen nur frei verkleinerbar" : string.Join("; ", errs)));
         return res;
     }

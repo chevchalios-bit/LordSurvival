@@ -9,6 +9,7 @@ public partial class SlotDrag : RefCounted
     public string Id;
     public int Count;
     public Slot From;
+    public Vector2 Grab;   // Griffpunkt im Fach (Raster: Ablage relativ dazu)
 }
 
 /// <summary>
@@ -160,14 +161,14 @@ public partial class Slot : Control
     {
         if (!CanDrag || Id == null || Count <= 0) return default;
         bool half = Input.IsMouseButtonPressed(MouseButton.Right);
-        var preview = new Slot(Size.X) { Modulate = new Color(1, 1, 1, 0.85f), CanDrag = false };
+        var preview = new Slot(Size.X) { Modulate = new Color(1, 1, 1, 0.85f), CanDrag = false, CustomMinimumSize = Vector2.Zero, Size = Size };
         preview.Set(Id, half ? Math.Max(1, Count / 2) : Count, Quality, Condition);
         var holder = new Control();
         holder.AddChild(preview);
-        preview.Position = -Size / 2;
+        preview.Position = -atPosition;
         SetDragPreview(holder);
         UiSound.Item(half ? "stapel_teilen" : "gegenstand_nehmen", Id);
-        return new SlotDrag { Id = Id, Count = half ? Math.Max(1, Count / 2) : Count, From = this };
+        return new SlotDrag { Id = Id, Count = half ? Math.Max(1, Count / 2) : Count, From = this, Grab = atPosition };
     }
 
     public override bool _CanDropData(Vector2 atPosition, Variant data)

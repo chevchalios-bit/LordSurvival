@@ -36,12 +36,14 @@ public sealed class GridInventory
 
     public GridInventory(int width = 8, int baseRows = 2, int maxRows = 12) { Width = width; Rows = baseRows; MaxRows = maxRows; }
 
-    /// <summary>Größe in Feldern (b, h) und Stapelgrenze; ohne Eintrag nach Masse: bis 0,5 kg 1×1, bis 1,5 kg 1×2, sonst 2×2; Stapel nur bei leichten Dingen.</summary>
+    /// <summary>Größe in Feldern (b, h) und Stapelgrenze; ohne Eintrag nach Masse: bis 0,5 kg 1×1, bis 1,5 kg 1×2, sonst 2×2; Stapelgrenze wie die Fächeransicht.</summary>
     public static (int b, int h, int stapel) SizeOf(string id)
     {
-        if (Sizes.TryGetValue(id, out var s)) return s;
+        if (Sizes.TryGetValue(id, out var s)) return Inventory.IsDurable(id) ? (s.b, s.h, 1) : s;
         float m = Inventory.Defs.TryGetValue(id, out var d) ? d.Mass : 1f;
-        return m <= 0.5f ? (1, 1, 10) : m <= 1.5f ? (1, 2, 4) : (2, 2, 2);
+        bool dur = Inventory.IsDurable(id);
+        int stapel = dur ? 1 : id is "naegel" ? 500 : id.StartsWith("bau_") ? 25 : m >= 4f ? 5 : m >= 1f ? 50 : 100;   // wie die bisherige Fächeransicht (UiItems.Stack)
+        return m <= 0.5f ? (1, 1, stapel) : m <= 1.5f ? (1, 2, stapel) : (2, 2, stapel);
     }
 
     public int Count(string id) => Stacks.Where(p => p.Id == id).Sum(p => p.N);

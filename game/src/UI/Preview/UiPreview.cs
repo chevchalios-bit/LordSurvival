@@ -16,6 +16,7 @@ public partial class UiPreview : Node
     {
         public UiPreview Owner;
         public Inventory Inv { get; } = new();
+        public FakeHost() { Mods = new LordSurvival.Weapons.WeaponMods(Inv); }
         public HashSet<string> Known { get; } = new() { "schmieden" };
         public string[] Quick { get; } = { "verband", "konserve", null, "wasser", null, null, null, null, "antibiotika", null };
         public readonly StationState Hand = new() { Kind = StationKind.Hand };
@@ -31,6 +32,8 @@ public partial class UiPreview : Node
         public void Message(string text) => GD.Print("Meldung: " + text);
         public void Close() => Owner.CloseWindow();
         public string Equipped { get; private set; } = "machete";
+        public LordSurvival.Weapons.WeaponMods Mods { get; private set; }
+        public string WeaponInHand => "makarov_pm";
         public bool CanEquip(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "rohr" or "schaufel";
         public void Equip(string id) => Equipped = id;
         public bool CanScrap(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "stoff" or "brett";   // volle Konserve nicht (QS: erst leer)
@@ -52,7 +55,7 @@ public partial class UiPreview : Node
             ("verband", 5), ("holzkohle", 3), ("marken", 245), ("forschungsakte", 1), ("antibiotika", 1),
             ("lagerfeuer", 1), 
         }) inv.Add(id, n);
-        inv.Add("axt", 1, 3); inv.Add("keule", 1, 1); inv.Add("machete", 1, 5); inv.Add("spitzhacke", 1, 2);
+        inv.Add("makarov_pm", 1, 3); inv.Add("zf_4x", 1); inv.Add("zf_8x", 1); inv.Add("rotpunkt", 1); inv.Add("axt", 1, 3); inv.Add("keule", 1, 1); inv.Add("machete", 1, 5); inv.Add("spitzhacke", 1, 2);
         inv.Inst["keule"][0].Cond = 0.18f; inv.Inst["axt"][0].Cond = 0.62f; inv.Inst["spitzhacke"][0].Cond = 0.9f;
         _host.Hand.Queue.Add(new CraftJob { Recipe = "verband", Count = 2, Done = 2 });
 

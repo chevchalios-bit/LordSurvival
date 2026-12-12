@@ -47,4 +47,8 @@ public interface IUiHost
     bool CanScrap(string id) => false;
     /// <summary>n Stück zerlegen; Rückgabe ist die Meldung für den Spieler.</summary>
     string Scrap(string id, int n) => null;
+    /// <summary>Mod-Slots der Waffen (Master v19 S19.5); null = Fenster zeigt keine Slots.</summary>
+    LordSurvival.Weapons.WeaponMods Mods => null;
+    /// <summary>Schusswaffe in der Hand für die Slot-Anzeige, null = keine.</summary>
+    string WeaponInHand => null;
 }
