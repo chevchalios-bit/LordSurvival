@@ -163,6 +163,42 @@ public partial class SpielVorschau : Node3D
                     n.Position = new Vector3(c[0], 0f, c[1]);
                     AddChild(n);
                 }
+        // --baum name,x,z[,mass[,drehung°]]: Scan-Baum (TreeModels.Birke, Stufe 5) mit Spielmaß 0,7 × mass, wie im Wald
+        if (_a.TryGetValue("baum", out var bm5))
+            foreach (var e in bm5)
+            {
+                var c = e.Split(',');
+                float P(int i, float d) => c.Length > i ? float.Parse(c[i], System.Globalization.CultureInfo.InvariantCulture) : d;
+                var mesh = TreeModels.Birke(c[0]);
+                if (mesh == null) { GD.PrintErr($"VORSCHAU: Baum {c[0]} fehlt"); continue; }
+                float s5 = 0.7f * P(3, 1f);
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh, InstanceCount = 1 };
+                mm.SetInstanceTransform(0, new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(P(4, 0f))).Scaled(new Vector3(s5, s5, s5)), new Vector3(P(1, 0f), -0.15f, P(2, 0f))));
+                mm.SetInstanceColor(0, Colors.White);
+                AddChild(new MultiMeshInstance3D { Multimesh = mm, Name = "Baum_" + c[0] });
+            }
+        // --wald x0,z0,x1,z1[,abstand[,nahM]]: Birkenwald wie im Spiel (TreeModels.BirkenHalter je 64-m-Feld, nah voll, fern Impostor)
+        if (_a.TryGetValue("wald", out var wd))
+            foreach (var e in wd)
+            {
+                var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
+                float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM;
+                var rw = new Rng(4711);
+                for (float cx = c[0]; cx < c[2]; cx += 64f)
+                    for (float cz = c[1]; cz < c[3]; cz += 64f)
+                    {
+                        var liste = new List<Transform3D>();
+                        for (float x = cx; x < Math.Min(cx + 64f, c[2]); x += ab)
+                            for (float z = cz; z < Math.Min(cz + 64f, c[3]); z += ab)
+                            {
+                                float s = rw.Range(0.75f, 1.35f);
+                                var b = new Basis(Vector3.Up, rw.Range(0, MathF.Tau)).Scaled(new Vector3(s, s * rw.Range(0.9f, 1.15f), s));
+                                liste.Add(new Transform3D(b, new Vector3(x + rw.Range(-0.4f, 0.4f) * ab, -0.15f, z + rw.Range(-0.4f, 0.4f) * ab)));
+                            }
+                        var mitte = new Vector3(cx + 32f, 0, cz + 32f);
+                        AddChild(TreeModels.BirkenHalter(liste, 0, mitte, nahM));
+                    }
+            }
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)
             {

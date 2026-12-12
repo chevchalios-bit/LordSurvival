@@ -515,7 +515,9 @@ public partial class TerrainManager : Node3D
         if (j.HasTrees)
         {
             c.Pines = MakeTrees(_pineMesh, _pineNear, j.Pines, j.Lod);
-            c.Broads = MakeTrees(_broadMesh, _broadNear, j.Broads, j.Lod);
+            c.Broads = BirkenAktiv
+                ? MakeBirken(j.Broads, j.Lod, new Vector3(-_w.Half + (j.Cx + 0.5f) * ChunkSize, 0, -_w.Half + (j.Cz + 0.5f) * ChunkSize))
+                : MakeTrees(_broadMesh, _broadNear, j.Broads, j.Lod);
             c.TreeCount = j.Pines.Count + j.Broads.Count;
             if (j.Stumps.Count > 0 && j.Lod == 0)
             {
@@ -569,6 +571,18 @@ public partial class TerrainManager : Node3D
         var m = st.Commit();
         m.SurfaceSetMaterial(0, new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.9f, CullMode = BaseMaterial3D.CullModeEnum.Disabled });
         return m;
+    }
+
+    /// <summary>Stufe 5 Endgrafik: Laubbäume als Scan-Birken (LS_AUS=birken = alte Laubbäume, Vorher-Bild).</summary>
+    public static bool BirkenAktiv => !LordSurvival.Env.EnvController.Aus("birken") && TreeModels.Birke(TreeModels.BirkenNamen[0]) != null;
+    /// <summary>Bis zu diesem Abstand (Kamera – Abschnittsmitte) volle Birken, dahinter Impostor.</summary>
+    public static float BirkeNahM = 140f;
+
+    private Node3D MakeBirken(List<Transform3D> list, int lod, Vector3 center)
+    {
+        var holder = TreeModels.BirkenHalter(list, lod, center, BirkeNahM);
+        AddChild(holder);
+        return holder;
     }
 
     /// <summary>Nahe Abschnitte: eigene Baummodelle (drei Formen, Maßstab 0,7 passend zur fernen Stufe); ferne: Grundkörper.</summary>

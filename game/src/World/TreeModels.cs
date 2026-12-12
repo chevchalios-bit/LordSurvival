@@ -189,4 +189,150 @@ public static class TreeModels
         m.SurfaceSetMaterial(1, Foliage());
         return m;
     }
+
+    // ---------------- Stufe 5 Endgrafik: Scan-Birken (FC_BirchTreeSample, Fab-Standard, nur privat; tools/baeume/birken_umwandeln.py) ----------------
+
+    /// <summary>Große Birken (Waldbild); Höhe im Modell 15–31 m, im Spiel × 0,7 × Instanzmaß.</summary>
+    public static readonly string[] BirkenNamen = { "birke_01", "birke_02", "birke_03", "birke_04", "birke_05", "birke_06", "birke_07", "birke_08" };
+    /// <summary>Jungbirken (Unterholz, Waldrand, Ruinenbewuchs).</summary>
+    public static readonly string[] JungbirkenNamen = { "birke_jung_01", "birke_jung_02", "birke_jung_03" };
+    private const string BirkenPfad = "res://assets/baeume/birke/";
+    private static readonly Dictionary<string, Mesh> _birken = new();
+    private static ShaderMaterial _laub;
+    private static readonly ShaderMaterial[] _rinde = new ShaderMaterial[3];
+
+    /// <summary>Rindenatlas je Modell laut Fab-Materialliste (manifest.json): 01 und 03 nutzen Rinde 1, sonst Rinde 2.</summary>
+    public static int RindeVon(string name) => name is "birke_01" or "birke_03" ? 1 : 2;
+
+    private static ShaderMaterial ScanMat(bool laub, int rinde)
+    {
+        var sh = GD.Load<Shader>("res://shaders/baum_scan.gdshader");
+        var m = new ShaderMaterial { Shader = sh };
+        string k = laub ? "laub" : "rinde" + rinde;
+        m.SetShaderParameter("is_laub", laub);
+        m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(BirkenPfad + k + "_albedo.webp"));
+        m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(BirkenPfad + k + "_normal.webp"));
+        m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(BirkenPfad + k + "_smra.webp"));
+        if (laub) m.SetShaderParameter("normal_staerke", 0.5f);
+        return m;
+    }
+
+    /// <summary>Netz einer Scan-Birke mit Rinde (Fläche 0) und Laub (Fläche 1); null, wenn das Modell fehlt.</summary>
+    public static Mesh Birke(string name)
+    {
+        if (_birken.TryGetValue(name, out var cached)) return cached;
+        Mesh mesh = null;
+        var scene = ResourceLoader.Exists(BirkenPfad + name + ".glb") ? GD.Load<PackedScene>(BirkenPfad + name + ".glb") : null;
+        if (scene != null)
+        {
+            var root = scene.Instantiate();
+            mesh = FindMesh(root);
+            root.Free();
+        }
+        if (mesh != null)
+        {
+            int r = RindeVon(name);
+            _rinde[r] ??= ScanMat(false, r);
+            _laub ??= ScanMat(true, 0);
+            mesh.SurfaceSetMaterial(0, _rinde[r]);
+            if (mesh.GetSurfaceCount() > 1) mesh.SurfaceSetMaterial(1, _laub);
+        }
+        _birken[name] = mesh;
+        return mesh;
+    }
+
+    private static Mesh FindMesh(Node n)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null) return mi.Mesh;
+        foreach (var c in n.GetChildren()) { var m = FindMesh(c); if (m != null) return m; }
+        return null;
+    }
+
+    // ---------------- Impostor (Fernstufe der Scan-Birken) ----------------
+    private static ArrayMesh _impostorMesh;
+    private static readonly Dictionary<string, int> _impostorZeile = new();
+
+    /// <summary>Zeile der Baumform im Impostor-Atlas (impostor.json), −1 wenn nicht gebacken.</summary>
+    public static int ImpostorZeile(string name) { ImpostorMesh(); return _impostorZeile.TryGetValue(name, out var z) ? z : -1; }
+
+    /// <summary>Ein Rechteck (x −0,5..0,5, y 0..1), das der Shader zur Kamera dreht und je Zeile auf Baummaß bringt.</summary>
+    public static ArrayMesh ImpostorMesh()
+    {
+        if (_impostorMesh != null) return _impostorMesh;
+        var masse = new Vector2[8];
+        float maxH = 1f, maxW = 1f;
+        using (var f = FileAccess.Open(BirkenPfad + "impostor.json", FileAccess.ModeFlags.Read))
+        {
+            var d = Json.ParseString(f?.GetAsText() ?? "{}").AsGodotDictionary();
+            if (d.TryGetValue("baeume", out var b))
+                foreach (var (k, v) in b.AsGodotDictionary())
+                {
+                    var e = v.AsGodotDictionary();
+                    int z = (int)e["zeile"]; float w = (float)e["breite_m"], h = (float)e["hoehe_m"];
+                    _impostorZeile[k.AsString()] = z;
+                    if (z < 8) masse[z] = new Vector2(w, h);
+                    maxH = MathF.Max(maxH, h); maxW = MathF.Max(maxW, w);
+                }
+        }
+        var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
+        st.SetNormal(Vector3.Back);
+        foreach (var p in new[] { new Vector3(-0.5f, 0, 0), new Vector3(0.5f, 0, 0), new Vector3(0.5f, 1, 0), new Vector3(-0.5f, 0, 0), new Vector3(0.5f, 1, 0), new Vector3(-0.5f, 1, 0) })
+            st.AddVertex(p);
+        _impostorMesh = st.Commit();
+        // Der Shader verschiebt die Ecken: Begrenzungsquader auf das größte Baummaß setzen, sonst falsches Wegschneiden
+        _impostorMesh.CustomAabb = new Aabb(new Vector3(-maxW * 0.5f, 0, -maxW * 0.5f), new Vector3(maxW, maxH, maxW));
+        var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/baum_impostor.gdshader") };
+        mat.SetShaderParameter("albedo_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_albedo.webp"));
+        mat.SetShaderParameter("normal_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_normal.webp"));
+        mat.SetShaderParameter("masse", masse);
+        mat.SetShaderParameter("zeilen", 8f);
+        _impostorMesh.SurfaceSetMaterial(0, mat);
+        return _impostorMesh;
+    }
+
+    /// <summary>
+    /// Scan-Birken eines Abschnitts (Kapitel 04a, Stufe 5): Halter in der Abschnittsmitte, damit die Sichtweiten je Abschnitt
+    /// gelten. Nahe Abschnitte: je Baumform eine volle Mehrfachinstanz (bis nahM, mit Schatten) plus eine Impostor-Instanz
+    /// für alle Bäume ab nahM (ohne Schatten). Ferne Abschnitte: nur Impostor.
+    /// </summary>
+    public static Node3D BirkenHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
+    {
+        var holder = new Node3D { Position = center };
+        var r = new Rng((ulong)list.Count * 31 + 7);
+        var names = BirkenNamen;
+        var groups = new List<(Transform3D t, Color c)>[names.Length];
+        for (int g = 0; g < names.Length; g++) groups[g] = new();
+        for (int k = 0; k < list.Count; k++)
+        {
+            float v = r.Range(0.85f, 1.08f);
+            var col = new Color(v * r.Range(0.95f, 1.04f), v, v * r.Range(0.9f, 1f));
+            int g = (int)(Math.Abs(list[k].Origin.X * 7.3f + list[k].Origin.Z * 3.1f) % names.Length);
+            var t = list[k];
+            t = new Transform3D(t.Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), t.Origin - center);
+            groups[g].Add((t, col));
+        }
+        if (lod == 0)
+            for (int g = 0; g < names.Length; g++)
+            {
+                if (groups[g].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Birke(names[g]), InstanceCount = groups[g].Count };
+                for (int k = 0; k < groups[g].Count; k++) { mm.SetInstanceTransform(k, groups[g][k].t); mm.SetInstanceColor(k, groups[g][k].c); }
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM });
+            }
+        int n = list.Count;
+        if (n > 0)
+        {
+            var mi = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = true, Mesh = ImpostorMesh(), InstanceCount = n };
+            int i = 0;
+            for (int g = 0; g < names.Length; g++)
+                foreach (var (t, c) in groups[g])
+                {
+                    mi.SetInstanceTransform(i, t); mi.SetInstanceColor(i, c);
+                    mi.SetInstanceCustomData(i, new Color(Math.Max(0, ImpostorZeile(names[g])), 0, 0, 0));
+                    i++;
+                }
+            holder.AddChild(new MultiMeshInstance3D { Multimesh = mi, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = lod == 0 ? nahM : 0f });
+        }
+        return holder;
+    }
 }

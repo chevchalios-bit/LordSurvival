@@ -1,0 +1,80 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.World;
+
+namespace LordSurvival.Tests;
+
+/// <summary>
+/// Stufe 5 Endgrafik (Master v19 Kap. 04a Vegetation, 13d Leistung): Scan-Birken, Impostor-Fernstufe, Abschnittshalter.
+/// Einzeln: LS_TEST=BaumScanTest.
+/// </summary>
+public static class BaumScanTest
+{
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>();
+        var only = System.Environment.GetEnvironmentVariable("LS_TEST");
+        void Try(string name, Func<(bool, string)> f)
+        {
+            if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains("BaumScanTest")) return;
+            try { var (ok, d) = f(); res.Add((name, ok, d)); }
+            catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/"))); }
+        }
+        Try("Stufe 5: alle Birken laden mit Rinde + Laub, ≤ 12.000 Dreiecke, Höhe 12–32 m", Birken);
+        Try("Stufe 5: Impostor-Atlas kennt jede große Birke, Maße > 0", Impostor);
+        Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, fern = nur Impostor", Halter);
+        return res;
+    }
+
+    private static (bool, string) Birken()
+    {
+        var fehler = new List<string>(); int maxT = 0;
+        foreach (var n in TreeModels.BirkenNamen.Concat(TreeModels.JungbirkenNamen))
+        {
+            var m = TreeModels.Birke(n);
+            if (m == null) { fehler.Add(n + " fehlt"); continue; }
+            int tris = 0;
+            for (int s = 0; s < m.GetSurfaceCount(); s++) tris += ((int[])m.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Index]).Length / 3;
+            maxT = Math.Max(maxT, tris);
+            if (m.GetSurfaceCount() != 2) fehler.Add($"{n}: {m.GetSurfaceCount()} Flächen");
+            if (tris > 12000) fehler.Add($"{n}: {tris} Dreiecke");
+            if (m.SurfaceGetMaterial(0) is not ShaderMaterial || m.SurfaceGetMaterial(1) is not ShaderMaterial) fehler.Add($"{n}: Material fehlt");
+            float h = m.GetAabb().End.Y;
+            if (TreeModels.BirkenNamen.Contains(n) && (h < 12f || h > 32f)) fehler.Add($"{n}: Höhe {h:0.0}");
+        }
+        return (fehler.Count == 0, fehler.Count == 0 ? $"größte Form {maxT} Dreiecke" : string.Join("; ", fehler));
+    }
+
+    private static (bool, string) Impostor()
+    {
+        var mesh = TreeModels.ImpostorMesh();
+        var fehlt = TreeModels.BirkenNamen.Where(n => TreeModels.ImpostorZeile(n) < 0).ToList();
+        var aabb = mesh.CustomAabb;
+        return (fehlt.Count == 0 && aabb.Size.Y > 10f && mesh.SurfaceGetMaterial(0) is ShaderMaterial,
+            fehlt.Count == 0 ? $"Begrenzung {aabb.Size.X:0.0} × {aabb.Size.Y:0.0} m" : "fehlt: " + string.Join(",", fehlt));
+    }
+
+    private static (bool, string) Halter()
+    {
+        var liste = new List<Transform3D>();
+        var r = new LordSurvival.Core.Rng(5);
+        for (int k = 0; k < 40; k++) liste.Add(new Transform3D(Basis.Identity, new Vector3(r.Range(0, 64), 0, r.Range(0, 64))));
+        var nah = TreeModels.BirkenHalter(liste, 0, new Vector3(32, 0, 32), 140f);
+        var fern = TreeModels.BirkenHalter(liste, 1, new Vector3(32, 0, 32), 140f);
+        try
+        {
+            var mmN = nah.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0).ToList();
+            var imp = mmN.Where(m => m.VisibilityRangeBegin > 0).ToList();
+            int summe = voll.Sum(m => m.Multimesh.InstanceCount);
+            var mmF = fern.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+            bool ok = voll.Count >= 1 && voll.Count <= TreeModels.BirkenNamen.Length && summe == 40 && imp.Count == 1 && imp[0].Multimesh.InstanceCount == 40
+                && imp[0].CastShadow == GeometryInstance3D.ShadowCastingSetting.Off && mmF.Count == 1 && mmF[0].VisibilityRangeBegin == 0
+                && Math.Abs(nah.Position.X - 32) < 0.01f;
+            return (ok, $"nah {voll.Count} Formen/{summe} Bäume + {imp.Count} Impostor, fern {mmF.Count}");
+        }
+        finally { nah.Free(); fern.Free(); }
+    }
+}
