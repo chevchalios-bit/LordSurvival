@@ -9,6 +9,15 @@ for fn in sorted(os.listdir(d)):
     k=fn[:-4]; p=os.path.join(d,fn); b=open(p,'rb').read()
     n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); bin_=b[20+n+8:20+n+8+struct.unpack('<I',b[20+n:24+n])[0]]
     if not j.get('images') or all('uri' in i for i in j['images']): rep.append((k,'keine eingebetteten Bilder')); continue
+    # EXT_texture_webp (Deko): Quelle steckt in der Erweiterung -> normale source, Erweiterung entfernen (Bilder werden png/jpg)
+    for t in j.get('textures',[]):
+        ex=t.get('extensions',{}).pop('EXT_texture_webp',None)
+        if ex is not None and 'source' not in t: t['source']=ex['source']
+        if 'extensions' in t and not t['extensions']: del t['extensions']
+    for key in ('extensionsUsed','extensionsRequired'):
+        if key in j:
+            j[key]=[e for e in j[key] if e!='EXT_texture_webp']
+            if not j[key]: del j[key]
     # Größe aus POSITION-Akzessoren
     mx=[-1e9]*3; mn=[1e9]*3
     for m in j['meshes']:

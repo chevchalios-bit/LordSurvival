@@ -25,9 +25,6 @@ fehlerberichte/
 _nachtlauf_daten/
 _geheim/
 
-# Godot entpackt eingebettete Deko-Texturen beim Import
-game/assets/deko/*.webp
-game/assets/deko/*.webp.import
 # Musterhaus-Möbel: Texturen liegen seit LP-20 als eingecheckte jpg/png neben der glb (nicht mehr eingebettet)
 
 # Ausgaben/Ablage auf Lords PC (10.12., 2.412 ungetrackte Dateien geprüft: nur Erzeugtes, kein eigener Code)
