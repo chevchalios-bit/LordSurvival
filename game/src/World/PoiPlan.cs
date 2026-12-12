@@ -39,11 +39,12 @@ public sealed partial class WorldGen
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(this, b.Kind)) continue;
                 PoiBlocks.KindPlan plan = null;
-                if (!PoiBlocks.Handles(b.Kind) && PoiBlocks.PlanKinds.TryGetValue(b.Kind, out plan)) plan(this, s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
+                bool own = PoiBlocks.Own(this, b.Kind);
+                if (own && PoiBlocks.PlanKinds.TryGetValue(b.Kind, out plan)) plan(this, s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
                 else Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
                 b.State = RollState(s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x5747E)));
                 b.Ruined = b.State == PoiState.Ruine;
-                if (b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation) b.Height = PoiBlocks.StoreyCells;   // erste Version: ein Geschoss
+                if (!own && b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation) b.Height = PoiBlocks.StoreyCells;   // erste Version: ein Geschoss
             }
     }
 

@@ -19,6 +19,9 @@ public static partial class PoiBlocks
     /// <summary>Grundarten von ls-gen-3.0 (Hütte, Wohnhaus, Tankstelle).</summary>
     public static bool Handles(BuildingKind k) => k is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation;
     /// <summary>Baut diese Welt die Art aus Blöcken? Grundarten ab ls-gen-3.0, angemeldete Arten (Kinds) erst ab ls-gen-3.1, damit 3.0-Welten gleich bleiben.</summary>
+    /// <summary>Art baut ein eigener Entwurf aus Poi/Arten.cs (ab ls-gen-3.1): alle angemeldeten Arten außerhalb des Kerns, dazu die
+    /// Tankstelle (POI-Bauer 2, POI-Designer 10.12.: Tankstelle.cs ersetzt ab 3.1 den Kernbau; 3.0 bleibt bit-gleich).</summary>
+    public static bool Own(WorldGen w, BuildingKind k) => w.Cfg.AtLeast("ls-gen-3.1") && Kinds.ContainsKey(k) && (!Handles(k) || k == BuildingKind.GasStation);
     public static bool Handles(WorldGen w, BuildingKind k) => w.BlockHouses && (Handles(k) || w.Cfg.AtLeast("ls-gen-3.1") && Kinds.ContainsKey(k));
 
     /// <summary>Entwurf einer weiteren Gebäudeart (Bau-Threads, lordsurvival/poi/BAUANLEITUNG.md): füllt den Plan mit Fundament, Wänden,
@@ -35,7 +38,7 @@ public static partial class PoiBlocks
     public delegate void KindOpener(Building b, Rng r);
     public static readonly Dictionary<BuildingKind, KindOpener> KindOpenings = new();
     /// <summary>Eigene Öffnungen und Räume für diese Art (nur ab ls-gen-3.1).</summary>
-    public static bool OwnOpenings(WorldGen w, BuildingKind k) => Handles(w, k) && !Handles(k) && KindOpenings.ContainsKey(k);
+    public static bool OwnOpenings(WorldGen w, BuildingKind k) => Handles(w, k) && Own(w, k) && KindOpenings.ContainsKey(k);
     static PoiBlocks() { RegisterKinds(); }
     static partial void RegisterKinds();
 
@@ -168,7 +171,7 @@ public static partial class PoiBlocks
         }
 
         KindDesign design = null;
-        bool own = !Handles(b.Kind) && w.Cfg.AtLeast("ls-gen-3.1") && Kinds.TryGetValue(b.Kind, out design);
+        bool own = Own(w, b.Kind) && Kinds.TryGetValue(b.Kind, out design);
         if (Musterhaus.Target == b) { own = true; design = Musterhaus.Design; }   // Vorschau: Musterhaus (Lord 8.12. 19:21)
         if (own) design!(w, b, p, r);
         else
@@ -225,7 +228,7 @@ public static partial class PoiBlocks
             if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
             ApplyState(b, p, r);
         }
-        if (Umfeld.Applies(w, b)) Umfeld.Apply(w, b, p);   // Liste S gegen „steril“ (Lord 8.12. 18:27), nur ls-gen-3.1
+        if (!own && Umfeld.Applies(w, b)) Umfeld.Apply(w, b, p);   // Liste S gegen „steril“ (Lord 8.12. 18:27), nur ls-gen-3.1
         Settle(p);
         return p;
     }
