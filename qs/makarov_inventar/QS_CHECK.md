@@ -13,3 +13,7 @@
 ## Master-Treue (v19, Liste Z)
 - **Gruppe Waffe (Makarov):** Kapitel 12a, Zeile 1109: „Die gesamte Oberfläche orientiert sich sehr stark an Undead Legacy: Aufbau, Anordnung der Fenster, Bedienlogik, Informationsdichte und Farbcodierung der Qualitätsstufen.“ Vorbild Undead Legacy: Inventarfilter Waffen/Werkzeug getrennt, Schusswaffen unter Waffen. Ein eigenes Kapitel nur für die Gruppenzuordnung gibt es nicht (kein Kapitel, Vorbild UL).
 - **Item-Bild:** Kapitel 12a, Zeile 1109: „Grafiken, Symbole, Schriften und Texte sind eigene Entwürfe. Dateien aus Undead Legacy werden nicht übernommen.“ Das Bild ist ein eigener Render, abgeleitet vom Mod-Modell (Lords Makarov_Kit, ROT in LIZENZEN.md), nichts aus UL kopiert. Das Bildstudio folgt der 12a-Vorgabe „gerenderte Gegenstände“ aus docs/LIZENZEN.md; ein wörtliches Kapitel dazu gibt es nicht (kein Kapitel, Vorbild UL/7DtD gerenderte Item-Icons).
+
+## Nachbesserung 12.12. (Lord: „Icons sollten so sein, wie die Vorlage es verlangt“)
+- Bild-QS-P2 umgesetzt: Seitenansicht schräg liegend wie axt/machete/hammer, hell statt dunkel auf dunkel, Magazin bündig (Zusatzmagazin „Magazin_Lang“ wirklich ausgeblendet, vorher blieb es sichtbar). Neu: `nachher_icon_v2.png`.
+- Vorlage = 12a/UL: gerenderte Gegenstandsbilder im gleichen Stil wie die übrigen Waffensymbole. Falls Lord eine andere Vorlage meint (Vorlage.png im Projektordner zeigt ein Haus), bitte nennen.
