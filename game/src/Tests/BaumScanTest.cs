@@ -24,7 +24,7 @@ public static class BaumScanTest
         }
         Try("Stufe 5: alle Birken laden mit Rinde + Laub, ≤ 12.000 Dreiecke, Höhe 12–32 m", Birken);
         Try("Stufe 5: Impostor-Atlas kennt jede große Birke, Maße > 0", Impostor);
-        Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, fern = nur Impostor", Halter);
+        Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz nur nah, fern = nur Impostor", Halter);
         return res;
     }
 
@@ -66,14 +66,16 @@ public static class BaumScanTest
         try
         {
             var mmN = nah.GetChildren().OfType<MultiMeshInstance3D>().ToList();
-            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0).ToList();
+            var voll = mmN.Where(m => m.VisibilityRangeEnd > 0 && !m.Name.ToString().StartsWith("Unterholz")).ToList();
+            int unter = mmN.Where(m => m.Name.ToString().StartsWith("Unterholz")).Sum(m => m.Multimesh.InstanceCount);
             var imp = mmN.Where(m => m.VisibilityRangeBegin > 0).ToList();
             int summe = voll.Sum(m => m.Multimesh.InstanceCount);
             var mmF = fern.GetChildren().OfType<MultiMeshInstance3D>().ToList();
             bool ok = voll.Count >= 1 && voll.Count <= TreeModels.BirkenNamen.Length && summe == 40 && imp.Count == 1 && imp[0].Multimesh.InstanceCount == 40
                 && imp[0].CastShadow == GeometryInstance3D.ShadowCastingSetting.Off && mmF.Count == 1 && mmF[0].VisibilityRangeBegin == 0
-                && Math.Abs(nah.Position.X - 32) < 0.01f;
-            return (ok, $"nah {voll.Count} Formen/{summe} Bäume + {imp.Count} Impostor, fern {mmF.Count}");
+                && Math.Abs(nah.Position.X - 32) < 0.01f && unter >= 10 && unter <= 80
+                && fern.GetChildren().OfType<MultiMeshInstance3D>().All(m => !m.Name.ToString().StartsWith("Unterholz"));
+            return (ok, $"nah {voll.Count} Formen/{summe} Bäume + {unter} Jungbirken + {imp.Count} Impostor, fern {mmF.Count}");
         }
         finally { nah.Free(); fern.Free(); }
     }

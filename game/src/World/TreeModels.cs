@@ -319,6 +319,34 @@ public static class TreeModels
                 for (int k = 0; k < groups[g].Count; k++) { mm.SetInstanceTransform(k, groups[g][k].t); mm.SetInstanceColor(k, groups[g][k].c); }
                 holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM });
             }
+        // Unterholz: Jungbirken um die Bäume (je Baum 0–2, 2–6 m entfernt), nur nah, ohne Schatten, bis nahM/2
+        if (lod == 0 && list.Count > 0)
+        {
+            var jung = JungbirkenNamen;
+            var jg = new List<Transform3D>[jung.Length];
+            for (int g = 0; g < jung.Length; g++) jg[g] = new();
+            var rj = new Rng((ulong)(Math.Abs(center.X * 13f + center.Z * 7f)) + 99);
+            for (int g = 0; g < names.Length; g++)
+                foreach (var (t, _) in groups[g])
+                {
+                    int anz = rj.Chance(0.35) ? 2 : rj.Chance(0.5) ? 1 : 0;
+                    for (int q = 0; q < anz; q++)
+                    {
+                        float a = rj.Range(0, MathF.Tau), d = rj.Range(2f, 6f), sk = rj.Range(0.7f, 1.25f);
+                        var o = t.Origin + new Vector3(MathF.Cos(a) * d, 0.1f, MathF.Sin(a) * d);
+                        int v = rj.Chance(0.5) ? 2 : rj.Chance(0.5) ? 1 : 0;   // jung_03 (7 m) am häufigsten
+                        jg[v].Add(new Transform3D(new Basis(Vector3.Up, rj.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), o));
+                    }
+                }
+            for (int g = 0; g < jung.Length; g++)
+            {
+                var m = Birke(jung[g]);
+                if (m == null || jg[g].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = m, InstanceCount = jg[g].Count };
+                for (int k = 0; k < jg[g].Count; k++) { mm.SetInstanceTransform(k, jg[g][k]); mm.SetInstanceColor(k, Colors.White); }
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.5f, Name = "Unterholz_" + g });
+            }
+        }
         int n = list.Count;
         if (n > 0)
         {
