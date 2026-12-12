@@ -39,7 +39,7 @@ void fragment() {
 	vec2 uv = UV * uv_kachel;
 	vec4 a = texture(albedo_tex, uv);
 	vec4 s = texture(smra_tex, uv);
-	ALBEDO = a.rgb * var_col * (is_laub ? laub_ton : vec3(1.0));
+	ALBEDO = a.rgb * (is_laub ? var_col * laub_ton : mix(vec3(1.0), var_col, 0.35));   // Rinde nur leicht getönt
 	NORMAL_MAP = texture(normal_tex, uv).rgb;
 	NORMAL_MAP_DEPTH = normal_staerke;
 	ROUGHNESS = clamp(s.b, is_laub ? 0.55 : 0.35, 1.0);
@@ -47,7 +47,10 @@ void fragment() {
 	AO = s.a;
 	AO_LIGHT_AFFECT = 0.25;
 	if (is_laub) {
-		ALPHA = a.a;
+		// Alpha in kleinen Mips bleibt erhalten (sonst verschwinden die Blätter ab ~80 m, Bild-QS R2):
+		// je Mip-Stufe +25 % Deckung, dazu am Kronenrand die Kante scharf halten
+		float mip = max(0.0, textureQueryLod(albedo_tex, uv).x);
+		ALPHA = a.a * (1.0 + mip * 0.25);
 		ALPHA_SCISSOR_THRESHOLD = alpha_schwelle;
 		ALPHA_ANTIALIASING_EDGE = alpha_schwelle;
 		BACKLIGHT = a.rgb * vec3(0.55, 0.65, 0.3) * (0.4 + 0.6 * reach);   // Licht scheint durch die Blätter

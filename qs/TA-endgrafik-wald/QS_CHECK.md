@@ -32,3 +32,28 @@ Risiko: Vegetation über 1,2 ms im Waldstück. Stellschrauben ohne Optikverlust 
 
 ## V – Verbleibend
 Waldboden (Laub, Farn), Scan-Fichte, Rotbuche (Megascans USD), Übergangsblende statt hartem Wechsel bei 140 m (im Bild kein Sprung sichtbar), Menüstufe für Baumdetail.
+
+## Runde 2 (Bild-QS R1: 3 × P1)
+Bilder `lordsurvival/bilder/TA-endgrafik/stufe5/r2/`.
+1. **Maßstab** (`r2mass_mass.png`: birke_01 + birke_06 + Jungbirke + Figur 1,80 m in gleicher Tiefe, 34 m Abstand). Maße im Spiel (Modell × 0,7 × Instanz 0,75–1,35, Höhe × 0,9–1,15):
+
+| Form | Modell m | Spiel Mittel m | Spanne m | Krone ⌀ m |
+|---|---|---|---|---|
+| birke_01 | 19,8 | 13,8 | 10,4–21,5 | 9,0 |
+| birke_02 | 15,5 | 10,9 | 8,2–16,9 | 8,6 |
+| birke_03 | 23,4 | 16,4 | 12,3–25,4 | 8,9 |
+| birke_04 | 29,2 | 20,4 | 15,3–31,7 | 9,9 |
+| birke_05 | 25,3 | 17,7 | 13,3–27,5 | 8,2 |
+| birke_06 | 31,0 | 21,7 | 16,3–33,7 | 8,1 |
+| birke_07 | 27,9 | 19,6 | 14,7–30,4 | 7,6 |
+| birke_08 | 18,8 | 13,1 | 9,9–20,4 | 5,3 |
+| Jungbirke 01/02/03 | 2,3/3,1/7,5 | 1,6/2,2/5,2 (× 0,7–1,25) | 1,1–6,5 | 1,0–3,3 |
+Runde-1-Angabe „10–28 m“ war falsch (richtig 8,2–33,7 m); die R1-Bäume in `birke1_nah` standen 6–22 m hinter der Figur.
+2. **Pflichtbilder:** Vorher `r2vor_rand/fern` (LS_AUS=birken, gleiche Kamera), Nachher `r2nach2_rand/fern`, Tafel `tafel_vorher_nachher.jpg`; Bildfolge 130 m/160 m (`r2folge_d130` = R1-Stand, `r2folgeD_d130/d160` = R2). Die Folge deckte zwei Fehler auf, beide behoben: Blätter verschwanden in kleinen Mips (Alpha je Mip-Stufe +25 %, `textureQueryLod`) und dunkle Kronen durch dunklen Atlashintergrund (Leerflächen = mittlere Blattfarbe). Rest-Helligkeitsunterschied voll/Impostor bei 130 m: Grünkanal 120 zu 137 (vorher 123 zu 144) → Impostor 0,9 × Albedo, AO 0,7. Ein Restsprung bleibt (P2, Überblendung nächste Runde).
+3. **Vielfalt:** Vorschauwald jetzt wie `PlaceTrees`: Zufallsstreuung statt Reihen, 45 % Fichten (unter 95 m Höhe). Farbstreuung je Baum: Helligkeit 0,85–1,15, Rot +0–24 % (sattgrün bis gelbgrün), Blau 0,85–1,0; Rinde nur 35 % davon. Größe siehe Tabelle. Weitere Laubart (Rotbuche/Ahorn) = nächste Runde.
+
+## Schrift/Logos
+Keine Schrift, keine Logos in Texturen oder Bildern (Atlanten gesichtet).
+
+## Neuer Befund (P2, für Folgerunde)
+Die alten Fichten wirken neben den Scan-Birken comichaft (`tafel_vorher_nachher.jpg`) → Scan-Fichte nötig.

@@ -304,8 +304,9 @@ public static class TreeModels
         for (int g = 0; g < names.Length; g++) groups[g] = new();
         for (int k = 0; k < list.Count; k++)
         {
-            float v = r.Range(0.85f, 1.08f);
-            var col = new Color(v * r.Range(0.95f, 1.04f), v, v * r.Range(0.9f, 1f));
+            // Farbstreuung je Baum (Bild-QS S15): Helligkeit ±15 %, Laub von sattgrün bis gelbgrün (Rot +0–18 %), Blau −0–15 %
+            float v = r.Range(0.85f, 1.15f), gelb = r.Range(0f, 1f);
+            var col = new Color(v * (0.94f + 0.24f * gelb * gelb), v, v * r.Range(0.85f, 1f));
             int g = (int)(Math.Abs(list[k].Origin.X * 7.3f + list[k].Origin.Z * 3.1f) % names.Length);
             var t = list[k];
             t = new Transform3D(t.Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), t.Origin - center);

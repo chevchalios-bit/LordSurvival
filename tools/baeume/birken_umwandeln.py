@@ -103,6 +103,11 @@ def schreibe(f, name, prims):
 def bild(src, dst, size, normal=False, alpha=False, q=88):
     im = Image.open(src)
     im = im.convert("RGBA" if alpha else "RGB").resize((size, size), Image.LANCZOS)
+    if alpha:
+        # Leere Atlasflächen (dunkler Hintergrund) auf die mittlere Blattfarbe setzen, sonst werden
+        # die Blätter in kleinen Mips dunkel (Bild-QS R2: dunkle Kronen bei 100–140 m)
+        a = np.asarray(im).copy(); m = a[..., 3] >= 128
+        a[~m, :3] = a[m, :3].mean(0).astype(np.uint8); im = Image.fromarray(a)
     if normal:
         a = np.asarray(im).copy(); a[..., 1] = 255 - a[..., 1]; im = Image.fromarray(a)
     im.save(dst, "WEBP", quality=q, method=6, exact=alpha)

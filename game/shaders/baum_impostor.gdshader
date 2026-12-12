@@ -39,12 +39,12 @@ void fragment() {
 	vec4 a0 = texture(albedo_atlas, uv0), a1 = texture(albedo_atlas, uv1);
 	vec4 a = mix(a0, a1, mischung);
 	vec3 n = mix(texture(normal_atlas, uv0).rgb, texture(normal_atlas, uv1).rgb, mischung) * 2.0 - 1.0;
-	ALBEDO = a.rgb * var_col;
+	ALBEDO = a.rgb * var_col * 0.9;   // an volle Birke bei 130 m angeglichen (Messung R2: Impostor 13 % heller)
 	ALPHA = a.a;
 	ALPHA_SCISSOR_THRESHOLD = alpha_schwelle;
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = 0.85;
 	SPECULAR = 0.3;
-	AO = 0.8;
+	AO = 0.7;
 	BACKLIGHT = a.rgb * vec3(0.4, 0.5, 0.22);
 }

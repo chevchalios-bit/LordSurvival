@@ -23,6 +23,7 @@ namespace LordSurvival.Render;
 /// </summary>
 public partial class SpielVorschau : Node3D
 {
+    private static Mesh[] _fichtenNetze;   // --wald: Fichten wie im Spiel
     private readonly Dictionary<string, List<string>> _a = new();
     private EnvController _env;
     private WorldClock _clock;
@@ -184,19 +185,43 @@ public partial class SpielVorschau : Node3D
                 var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
                 float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM;
                 var rw = new Rng(4711);
+                bool alt = LordSurvival.Env.EnvController.Aus("birken");   // Vorher-Bild: alte Laubbäume wie im Spiel
+                var altNetze = alt ? new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) } : null;
                 for (float cx = c[0]; cx < c[2]; cx += 64f)
                     for (float cz = c[1]; cz < c[3]; cz += 64f)
                     {
+                        // Zufallsstreuung wie PlaceTrees im Spiel (keine Reihen): Anzahl = Fläche / Abstand²
+                        float bx = Math.Min(64f, c[2] - cx), bz = Math.Min(64f, c[3] - cz);
+                        int anz = (int)(bx * bz / (ab * ab));
                         var liste = new List<Transform3D>();
-                        for (float x = cx; x < Math.Min(cx + 64f, c[2]); x += ab)
-                            for (float z = cz; z < Math.Min(cz + 64f, c[3]); z += ab)
-                            {
-                                float s = rw.Range(0.75f, 1.35f);
-                                var b = new Basis(Vector3.Up, rw.Range(0, MathF.Tau)).Scaled(new Vector3(s, s * rw.Range(0.9f, 1.15f), s));
-                                liste.Add(new Transform3D(b, new Vector3(x + rw.Range(-0.4f, 0.4f) * ab, -0.15f, z + rw.Range(-0.4f, 0.4f) * ab)));
-                            }
+                        for (int k = 0; k < anz; k++)
+                        {
+                            float s = rw.Range(0.75f, 1.35f);
+                            var b = new Basis(Vector3.Up, rw.Range(0, MathF.Tau)).Scaled(new Vector3(s, s * rw.Range(0.9f, 1.15f), s));
+                            liste.Add(new Transform3D(b, new Vector3(cx + rw.Range(0, bx), -0.15f, cz + rw.Range(0, bz))));
+                        }
                         var mitte = new Vector3(cx + 32f, 0, cz + 32f);
-                        AddChild(TreeModels.BirkenHalter(liste, 0, mitte, nahM));
+                        // wie PlaceTrees unter 95 m Höhe: 45 % Fichten (eigene Modelle, Maß 0,7), Rest Laubbäume
+                        var fichten = liste.Where((t, i) => (i * 7919 + 13) % 100 < 45).ToList();
+                        liste = liste.Where((t, i) => (i * 7919 + 13) % 100 >= 45).ToList();
+                        _fichtenNetze ??= new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
+                        for (int g = 0; g < 3; g++)
+                        {
+                            var teil = fichten.Where((t, i) => i % 3 == g).ToList();
+                            if (teil.Count == 0) continue;
+                            var mf = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = _fichtenNetze[g], InstanceCount = teil.Count };
+                            for (int k = 0; k < teil.Count; k++) { mf.SetInstanceTransform(k, new Transform3D(teil[k].Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), teil[k].Origin)); mf.SetInstanceColor(k, Colors.White); }
+                            AddChild(new MultiMeshInstance3D { Multimesh = mf });
+                        }
+                        if (!alt) { AddChild(TreeModels.BirkenHalter(liste, 0, mitte, nahM)); continue; }
+                        for (int g = 0; g < 3; g++)
+                        {
+                            var teil = liste.Where((t, i) => i % 3 == g).ToList();
+                            if (teil.Count == 0) continue;
+                            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = altNetze[g], InstanceCount = teil.Count };
+                            for (int k = 0; k < teil.Count; k++) { mm.SetInstanceTransform(k, new Transform3D(teil[k].Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), teil[k].Origin)); mm.SetInstanceColor(k, Colors.White); }
+                            AddChild(new MultiMeshInstance3D { Multimesh = mm });
+                        }
                     }
             }
         if (_a.TryGetValue("bloecke", out var bl))
