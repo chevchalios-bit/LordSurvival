@@ -42,6 +42,7 @@ public static class WaffenTest
         Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: 7DtD-Ego 1:1 (Clip unverändert, Waffe am 7DtD-Anker, Dauer = Clip)", Ego7Test);
+        Try("Waffen: Spitzhacke nach S19 – 7DtD-Clips FP_Pickaxe (beidhändig) 1:1 im Ego7-Paket (Ruhe/Schlag/Schwer/Ziehen/Wegstecken)", SpitzhackeEgo7Test);
         Try("Waffen: erstes Ausrüsten ohne Ego7 (Makarov, Spitzhacke) ≤5 ms Rig-Zeit (Regel R)", ErstAusruestenTest);
         Try("Waffen: Machete – rechte Faust im ganzen Schlag geschlossen, ohne Durchdringung des Griffs (Lord 10.12. 17:12)", MacheteFaustTest);
         Try("Waffen: Zweihänder 7DtD – linke Faust am Stiel in Ruhe und im ganzen Schlag (Lord 10.12. 17:35)", LinkeHandStielTest);
@@ -334,6 +335,8 @@ public static class WaffenTest
         "FP_Axe_Fire@0.75", "FP_Axe_Fire@0.80", "FP_Axe_Fire@0.85", "FP_SledgeHammer_Hold@ruhe",
         // Unter Lords Regel 15:34 (7DtD-eigene Abweichung bleibt), gemessen 10.12., Ober-QS bestätigt: Durchziehen am Rand bzw. Handgelenk unter dem Rand
         "FP_Machete_Fire@0.75", "FP_Axe_Hold@ruhe", "FP_SledgeHammer_Fire@0.85",
+        // Spitzhacke 12.12. (S19, FP_Pickaxe 1:1, gleiche Regel 15:34): Ruhe tief am Rand, Durchziehen unter dem Rand wie im Original
+        "FP_Pickaxe_Hold@ruhe", "FP_Pickaxe_Fire@0.80", "FP_Pickaxe_Fire@0.85",
     };
 
     private static (bool, string) NahkampfLeistungTest()
@@ -387,7 +390,7 @@ public static class WaffenTest
                 else { r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); l = cam.ToLocal(rig.GripR.GlobalPosition); }   // rechter Handknochen und Griffstelle am Stiel
                 bool drin = ego7 ? Drin7(r, l) : Drin(r) && Drin(l);   // l = Stiel an der rechten Hand
                 // Benannte Ausnahme: der 7DtD-Clip führt die Faust 1:1 aus dem Bild (Ober-QS fragt Lord: so lassen oder anpassen)
-                string schluessel = $"{d.Ego7?.Schlag}@{ph:0.00}";
+                string schluessel = $"{d.Ego7?.Schlag}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";   // 12.12.: Dezimalpunkt wie in Ego7AusDemBild (deutsches Windows schrieb 0,75)
                 if (!drin && ego7 && Ego7AusDemBild.Contains(schluessel)) ausnahmen.Add(schluessel);
                 else durchImBild &= drin;
                 if (ph == 0.80f) pD = r;
@@ -405,7 +408,7 @@ public static class WaffenTest
                     rig.DebugPhase = ph < 0 ? null : ph; Run(ph < 0 ? 30 : 2);
                     var (hw, gw) = Ego7HandGriff(rig); var r = cam.ToLocal(hw); var l = cam.ToLocal(gw);
                     bool drin = Drin7(r, l);
-                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph:0.00}";
+                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
                     // 1:1-Nachweis: richtiger Clip, Armgruppe nur mit Wippen (< 2 cm, < 2°), keine Korrektur
                     bool einsZuEins = rig.Clip7 == clip && rig.Arme7.Transform.Origin.Length() < 0.02f && rig.Arme7.Transform.Basis.GetRotationQuaternion().GetAngle() < Mathf.DegToRad(2f);
                     if (drin) continue;
@@ -779,6 +782,35 @@ public static class WaffenTest
         }
         catch (Exception ex) { return (false, "Ausnahme: " + ex.Message); }
         finally { cam.Free(); }
+    }
+
+    /// <summary>Spitzhacke 12.12. (S19): Ego-Clips 1:1 aus 7DtD (FP_Pickaxe_*, beidhändig: linke Faust am Stiel; FP_PickaxeIron_* führt die linke Hand 0,42 m neben dem Stiel, AssetRipper-Auszug, ROT) im Paket ego_7d_1zu1_v21.glb,
+    /// Längen wie im Original (30 Bilder/s), Schlagdauer = Clip, Waffe am 7DtD-Waffenknochen (Ego7Test prüft Anker, Sprung und Kosten).</summary>
+    private static (bool, string) SpitzhackeEgo7Test()
+    {
+        WeaponDefs.Load();
+        var d = WeaponDefs.Get("spitzhacke"); var e = d?.Ego7;
+        if (d == null || d.Id != "spitzhacke" || e == null) return (false, "spitzhacke ohne ego7-Block");
+        var soll = new (string clip, float s)[] { (e.Ruhe, 3.333f), (e.Schlag, 1.367f), (e.Schwer, 1.667f), (e.Ziehen, 0.333f), (e.Weg, 0.233f) };
+        var ps = GD.Load<PackedScene>(WeaponRig.Ego7Path); if (ps == null) return (false, "Ego7-Paket fehlt");
+        var n = ps.Instantiate<Node3D>();
+        try
+        {
+            AnimationPlayer ap = null; void F(Node x) { if (x is AnimationPlayer a) ap = a; foreach (var c in x.GetChildren()) F(c); } F(n);
+            if (ap == null) return (false, "kein AnimationPlayer im Paket");
+            var err = new List<string>(); var sb = new System.Text.StringBuilder();
+            foreach (var (clip, s) in soll)
+            {
+                if (clip == null || !clip.StartsWith("FP_Pickaxe_")) { err.Add($"Clip {clip ?? "-"} ist nicht FP_Pickaxe"); continue; }
+                if (!ap.HasAnimation(clip)) { err.Add($"{clip} fehlt im Paket"); continue; }
+                float l = (float)ap.GetAnimation(clip).Length; sb.Append($"{clip} {l:0.000} s; ");
+                if (MathF.Abs(l - s) > 0.02f) err.Add($"{clip} {l:0.000} s statt {s:0.000} s");
+            }
+            if (MathF.Abs(d.Dauer - 1.367f) > 0.01f) err.Add($"Schlagdauer {d.Dauer:0.000} s statt Clip 1,367 s");
+            if (d.SchwungClip == "ego_schwung_beidhaendig" && !e.Achse) err.Add("alter Schwungweg ohne 7DtD-Achse");
+            return (err.Count == 0, sb + (err.Count == 0 ? "S19 1:1" : string.Join(", ", err)));
+        }
+        finally { n.Free(); }
     }
 
     /// <summary>Lord 10.12. 17:35/17:46 „Linke Hand, nicht am Griff“: Bei Axt und Hammer hält die linke 7DtD-Faust den Stiel.

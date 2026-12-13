@@ -83,3 +83,8 @@ Quelle: items.bundle (SHA256 0A68F527…8D7A), Prefabs clubWoodPrefab, bat_Prefa
 - Achtung PipeBaton: Die Längsachse liegt auf +Z, nicht auf Y (Tonfa-Griff quer).
 - Damit eigene Modelle passen: Ursprung auf den Griffpunkt des Bezugsmodells legen und die Achsen gleich ausrichten. Danach ist kein Faust-Stielrahmen (Waffe7R) mehr nötig.
 Prüfbilder: bilder/animation-nahkampf/7dtd_1zu1_paket/tafel_w7_ich.jpg, tafel_w7_seite.jpg.
+
+## Nachtrag 12.12.2026: Spitzhacke (S19, ROT)
+- 5 Clips FP_Pickaxe_Hold 3.333 / _Fire 1.367 / _HeavyFire 1.667 / _Unholster 0.333 / _Holster 0.233 (s), beidhändig (linke Faust am Stiel, Waffe7L 6 mm neben der RightWeapon7-Achse, 0,445 m darunter; ego7.versatz −0,15), AssetRipper 2.0.0 aus der Archivkopie `_projektablage/archiv_2026-12-08/7dtd_kopie/.../common.bundle` (nicht aus dem Spielordner), Auszug `_quellen/7dtd_ego/clips/`.
+- Gebaut mit `bau7_paket.py` (Windows-Pfade, LS_7DTD_EGO); nur die Animationen per `clips_einfuegen.py` in dieses Paket übernommen (Knoten nach Namen), Armhaut und die 34 bisherigen Clips unverändert. Gegenprobe FP_Axe_Hold neu gebaut = Paket (184 Spuren, Abweichung 0,0).
+- FP_PickaxeIron_* (ebenfalls exportiert) NICHT eingebaut: dort liegt die linke Hand 0,42 m neben dem Stiel (LinkeHandStielTest: Ruhe 421 mm, Schlag-Median 551 mm).
