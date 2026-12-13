@@ -189,7 +189,7 @@ public partial class Main
                     GD.Print(System.FormattableString.Invariant($"WAFFEN Equip-Aufruf {id}: {sw.Elapsed.TotalMilliseconds:0.0} ms"));
                     await Messen(1.5, "wechsel");
                     // Swing ohne Neustart: die Uhr läuft seit dem letzten Bildsignal, Swing-Arbeit zählt ins erste Schlagbild
-                    _player.Rig.Swing();
+                    Ausloesen(_player.Rig);   // Fernwaffe: Schuss, sonst Schlag
                     await Messen(1.5, "schlag");
                     GD.Print($"WAFFEN Wechselzeit {id}: {n} Bilder, max {maxMs:0.0} ms, über 13,99 ms {ueber14}, über 33,3 ms {ueber33} (ohne Messbilder)");
                 }
@@ -204,12 +204,13 @@ public partial class Main
                     while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                     await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
                     GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffe_{id}_{stamp}_ruhe.jpg"), 0.9f);
-                    bool los = _player.Rig.Swing();
+                    bool fern = _player.Rig.Def.Fern;   // Makarov-Schussbild 12.12.: Fernwaffen zeigen den Schuss-Clip, nicht den Nahkampfschwung
+                    bool los = Ausloesen(_player.Rig);
                     double bis = _now + 1.5;
-                    while (_now < bis && _player.Rig.SwingPhase < 0.4f) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    while (_now < bis && (fern ? _player.Rig.SchussPhase : _player.Rig.SwingPhase) < 0.4f) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                     await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
                     GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffe_{id}_{stamp}_schlag.jpg"), 0.9f);
-                    GD.Print($"WAFFEN Messbild {id}: Held {_player.Held}, Schlag {(los ? "ja" : "NEIN")}, Phase {_player.Rig.SwingPhase:0.00}");
+                    GD.Print($"WAFFEN Messbild {id}: Held {_player.Held}, Schlag {(los ? "ja" : "NEIN")}, Phase {(fern ? _player.Rig.SchussPhase : _player.Rig.SwingPhase):0.00}{(fern ? " (Schuss)" : "")}");
                     until = _now + 1.2;
                     while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 }
@@ -270,6 +271,14 @@ public partial class Main
     /// gegen die echte Zeit verschoben (Nachtlauf 8.12.: 63 ms CPU in einem „2,2-ms-Bild“, Freeze ein Bild später). Spalte wand_ms.</summary>
     private float _wandMs = -1;
     private long _wandPrev;
+    /// <summary>Messbild/Messlauf: Fernwaffen (Pistole, Gewehr) lösen einen Schuss aus (Fire, Schuss-Clip der Regie),
+    /// Nahkampfwaffen und Faust einen Schlag (Swing). Gibt zurück, ob etwas ausgelöst wurde.</summary>
+    internal static bool Ausloesen(Weapons.WeaponRig rig)
+    {
+        if (rig.Def.Fern) { rig.Fire(false); return true; }
+        return rig.Swing();
+    }
+
     /// <summary>Erstes Messbild wird verworfen (Anlauf, LP-13 PC-Lauf O: immer 25–26 ms).</summary>
     private bool _messAnlauf;
 

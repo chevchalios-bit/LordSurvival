@@ -226,6 +226,13 @@ public partial class WeaponRig : Node3D
     /// <summary>Leerer Abzug: nur der Hahn klickt (Klang macht die Spielfigur), leichter Zucker der Hand.</summary>
     public void DryFire() => _kickRot.V += new Vector3(0.15f, 0, 0);
 
+    /// <summary>Dauer der Schussphase: mindestens 0,1 s (Schlitten vor und zurück), sonst so lang wie der Schuss-Clip der Regie
+    /// (Makarov ego_makarov_schuss 0,3 s), damit er ganz abläuft. Nutzt den in PlayHold gemerkten Clip (keine Zuweisung je Bild).</summary>
+    internal float SchussDauer() => MathF.Max(0.1f, ReferenceEquals(_holdDef, Def) && _holdS != null ? _holdS.Dauer : 0f);
+
+    /// <summary>Fortschritt der Schussphase 0–1, −1 ohne Schuss (Messbild der Fernwaffen).</summary>
+    public float SchussPhase => _fireT < 0f ? -1f : Math.Clamp(_fireT / SchussDauer(), 0f, 1f);
+
     /// <summary>Nachladen (Rückfall bis zur Ego-Animation): Waffe kippen, Magazin mit der linken Hand heraus, zur Tasche, neues hinein,
     /// bei leerer Waffe Schlitten vor. dauer in Sekunden.</summary>
     public void Reload(float dauer, bool leer) { _reloadT = 0f; _reloadDur = MathF.Max(0.5f, dauer); _reloadEmpty = leer; }
@@ -243,7 +250,7 @@ public partial class WeaponRig : Node3D
             if (_fireT >= 0f) back = _fireT < 0.05f ? _fireT / 0.05f : _fireT < 0.1f ? 1f - (_fireT - 0.05f) / 0.05f : 0f;
             if (_slideLocked && _fireT >= 0.05f) back = 1f;
             _slide.Transform = new Transform3D(_slideRest.Basis, _slideRest.Origin + new Vector3(0, 0, 0.03f * back));
-            if (_fireT > 0.1f && !_slideLocked) _fireT = -1f;
+            if (_fireT > SchussDauer() && !_slideLocked) _fireT = -1f;   // Makarov-Schussbild 12.12.: erst nach dem ganzen Schuss-Clip (0,3 s), nicht nach 0,1 s
         }
         if (_reloadT >= 0f)
         {
@@ -924,6 +931,8 @@ public partial class WeaponRig : Node3D
     /// <summary>Hüfthaltung: der Clip „halten“ steht im Anschlag (Visierlinie); an der Hüfte tiefer, rechts und näher.</summary>
     public static readonly Vector3 HueftVersatz = new(0.14f, 0.02f, 0.08f);
     public bool HoldAktiv { get; private set; }
+    /// <summary>Im letzten Bild lief der Schuss-Clip der Regie statt des Halteclips.</summary>
+    public bool SchussClipAktiv { get; private set; }
     /// <summary>Bereitschaft an der Hüfte: ganze Gruppe um die Kamera-X-Achse gesenkt (Grad, negativ = Mündung nach unten).</summary>
     public static float HueftNeigung = -10f, HueftGier = 20f;   // Bild-QS 8.12.: Mündung zum Ziel, gesenkt, Waffe seitlich lesbar
     /// <summary>Anschlag: näher ans Auge, damit Waffe, Kimme/Korn und beide Hände groß im Bild sind.</summary>
@@ -974,7 +983,7 @@ public partial class WeaponRig : Node3D
 
     private void PlayHold()
     {
-        HoldAktiv = false;
+        HoldAktiv = false; SchussClipAktiv = false;
         if (Def.HalteDatei == null || _sk == null || _model == null || _curId != Def.Id) return;
         // Clips je Waffe merken: der Schlüssel aus Zeichenketten kostet sonst Zuweisungen pro Bild
         if (!ReferenceEquals(_holdDef, Def)) { _holdDef = Def; _holdH = GetHold(Def.HalteDatei, Def.HalteJson, Def.HalteClip); _holdS = Def.SchussClip != null ? GetHold(Def.HalteDatei, Def.HalteJson, Def.SchussClip) : null; }
@@ -982,6 +991,7 @@ public partial class WeaponRig : Node3D
         if (hold == null) return;
         var shot = _fireT >= 0f ? _holdS : null;
         var h = shot != null && _fireT < shot.Dauer ? shot : hold;
+        SchussClipAktiv = shot != null && h == shot;
         float t = h == shot ? _fireT : _time % h.Dauer;
         for (int i = 0; i < h.Tracks.Length; i++) { var (b, tr) = h.Tracks[i]; _sk.SetBonePoseRotation(b, h.Anim.RotationTrackInterpolate(tr, t)); }
         _sk.ForceUpdateAllBoneTransforms();

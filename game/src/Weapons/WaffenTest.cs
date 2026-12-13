@@ -35,6 +35,7 @@ public static class WaffenTest
         Try("Waffen: Ballistik (Abfall, Streuung, Kadenz)", BallistikTest);
         Try("Waffen: Magazin und Nachladen", NachladenTest);
         Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
+        Try("Waffen: Makarov-Schussbild – Schuss-Clip läuft ganz (0,3 s), Messbild löst bei Fernwaffen Fire statt Swing aus", MakarovSchussbildTest);
         Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
         Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
@@ -323,6 +324,36 @@ public static class WaffenTest
         finally { cam.Free(); }
     }
 
+    /// <summary>Makarov-Schussbild 12.12.: (a) Messstrecke löst bei Fernwaffen Fire() statt Swing() aus (vorher Ruhe- = Schlagbild),
+    /// (b) der Schuss-Clip ego_makarov_schuss (0,3 s) läuft ganz ab und wird nicht nach 0,1 s (Schlitten) abgebrochen.</summary>
+    private static (bool, string) MakarovSchussbildTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "WaffenTestKameraSchuss", Position = new Vector3(0, 1.62f, 0) };
+        host.AddChild(cam);
+        if (!cam.IsInsideTree()) { cam.Free(); return (false, "Kamera nicht im Baum"); }
+        var rig = new WeaponRig { ItemProvider = () => "makarov_pm" };
+        cam.AddChild(rig);
+        try
+        {
+            void Run(float s) { for (float t = 0; t < s; t += 1f / 60f) rig._Process(1f / 60f); }
+            Run(1.2f);
+            if (rig.Def.Id != "makarov_pm" || !rig.Def.Fern) return (false, $"Waffe {rig.Def.Id}, Fern {rig.Def.Fern}");
+            float dauer = rig.SchussDauer();
+            bool vorher = rig.SchussPhase < 0f && !rig.SchussClipAktiv;
+            bool los = Main.Ausloesen(rig);
+            bool keinSchwung = !rig.Swinging;
+            Run(0.05f); bool an1 = rig.SchussClipAktiv;
+            Run(0.15f); bool an2 = rig.SchussClipAktiv; float ph2 = rig.SchussPhase;   // 0,2 s: früher nach 0,1 s schon wieder Halteclip
+            Run(0.25f); bool aus = !rig.SchussClipAktiv && rig.SchussPhase < 0f;
+            bool ok = vorher && los && keinSchwung && MathF.Abs(dauer - 0.3f) < 0.02f && an1 && an2 && ph2 > 0.4f && ph2 < 1f && aus;
+            return (ok, $"Schussdauer {dauer:0.000} s (Clip 0,3 s), Auslösen {(los ? "Schuss" : "NEIN")}, Schwung {(keinSchwung ? "nein" : "JA")}, Schuss-Clip bei 0,05 s {an1}, bei 0,2 s {an2} (Phase {ph2:0.00}), nach 0,45 s zurück im Halteclip {aus}");
+        }
+        finally { cam.Free(); }
+    }
+
     internal static string PerfNoteNah = "";
     /// <summary>Liste P: Kosten der Arme je Bild in Ruhe und im Schwung (Clip 1:1) für Faust/Rohr/Axt/Machete,
     /// dazu Ober-QS-P1: Axt beim Durchziehen sichtbar (Griff im Sichtkegel), beim Ausholen nicht vor dem Auge.</summary>
@@ -387,7 +418,7 @@ public static class WaffenTest
                 else { r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); l = cam.ToLocal(rig.GripR.GlobalPosition); }   // rechter Handknochen und Griffstelle am Stiel
                 bool drin = ego7 ? Drin7(r, l) : Drin(r) && Drin(l);   // l = Stiel an der rechten Hand
                 // Benannte Ausnahme: der 7DtD-Clip führt die Faust 1:1 aus dem Bild (Ober-QS fragt Lord: so lassen oder anpassen)
-                string schluessel = $"{d.Ego7?.Schlag}@{ph:0.00}";
+                string schluessel = $"{d.Ego7?.Schlag}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";   // 12.12.: Dezimalpunkt wie in Ego7AusDemBild (deutsches Windows schrieb 0,75)
                 if (!drin && ego7 && Ego7AusDemBild.Contains(schluessel)) ausnahmen.Add(schluessel);
                 else durchImBild &= drin;
                 if (ph == 0.80f) pD = r;
@@ -405,7 +436,7 @@ public static class WaffenTest
                     rig.DebugPhase = ph < 0 ? null : ph; Run(ph < 0 ? 30 : 2);
                     var (hw, gw) = Ego7HandGriff(rig); var r = cam.ToLocal(hw); var l = cam.ToLocal(gw);
                     bool drin = Drin7(r, l);
-                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph:0.00}";
+                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
                     // 1:1-Nachweis: richtiger Clip, Armgruppe nur mit Wippen (< 2 cm, < 2°), keine Korrektur
                     bool einsZuEins = rig.Clip7 == clip && rig.Arme7.Transform.Origin.Length() < 0.02f && rig.Arme7.Transform.Basis.GetRotationQuaternion().GetAngle() < Mathf.DegToRad(2f);
                     if (drin) continue;
