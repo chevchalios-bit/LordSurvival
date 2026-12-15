@@ -343,3 +343,7 @@ Regel ab jetzt: registriert und gepusht wird nur bei ehrlicher 9 oder 10, Zahl s
 | Wandsets Putz grau/ocker, Holz, Wellblech | p18_wandsets.py | 8,5 | Putz verwittert zu wolkig, Holz/Wellblech Rost zu glatt, Giebel/Tür-Form fehlt | zurückgezogen (zurueckgezogen_nicht_aaa), GLBs lokal |
 | Gleis (schotter, gerade, ende, weiche, übergang; Holz/Beton; 5 Zustände) | p19_gleis.py | gerade/ende/übergang 8,5; Weiche 7 | Weiche mit echter Zunge und Herzstück, mehr Schwellen (0,6 m Teilung), Befestigung/Laschen | lokal gebaut, NICHT registriert |
 | Boden (Asphalt, Pflaster, Schotter, Bordstein ×3, Gully; 5 Zustände) | p20_boden.py | 8 | Asphalt heil zu glatt (Kornrelief, Fahrbahnmarkierung), Bordstein abgesenkt ohne Rampe, Anschluss-Varianten | lokal gebaut, NICHT registriert |
+
+## Bauauftrag Strom/Fallen (Koordinator 15.12., nach Gleis/Boden/Dächer auf 9)
+Gatling-Turm, Flammenfalle, ausfahrende Stachelplatte, Benzingeneratoren Stufe 1–7, Batterie/Batteriebank, Windrad, Schalter, Relais, Zeitschaltuhr, Bewegungsmelder, Lampen mit Strom.
+Vorgaben: strom_rolle/strom_def/ls_power_port (docs/STROM_FALLEN_GESCHUETZE.md Abschn. 8, Branch claude/project-thread-c37n3u), Geschütze mit ls_muzzle/ls_camera, Fallen mit Clips aus/ein/ausgelöst, je Familie 4–5 Formen, mind. 3 Zustände, Note 9. Abstimmung mit dem Strom-Thread über den Koordinator.
