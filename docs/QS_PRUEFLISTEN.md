@@ -223,3 +223,6 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - Jeder QS_CHECK nennt je Funktion das Master-v19-Kapitel (Nummer + wörtliches Zitat, auch Nachträge S/A–M). Fehlt Kapitel/Zitat oder weicht die Umsetzung ab (z. B. Aufsatz automatisch statt Mod-Slots wie 7 Days) = P1, GESPERRT.
 - Gibt es zur Funktion kein Kapitel: ausdrücklich „kein Master-Kapitel“ schreiben, Vorbild (7 Days/UL) nennen, Ober-QS fragt Lord.
 - Fach-QS prüft die Zeile mit; Ober-QS prüft vor jeder Endfreigabe selbst nach.
+
+## Liste L – Lampen (S21, Lord 15.12.)
+- Jede Lampe/Leuchte: Schirm durchsichtig und leicht verschmutzt, Birne/Röhre sichtbar, leuchtet, Strom-Zustand als Datenfeld. Nahbild + Nachtbild. Verstoß = P1. Zeile im QS_CHECK mit Zitat S21.

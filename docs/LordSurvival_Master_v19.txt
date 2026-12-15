@@ -1854,3 +1854,8 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Später vorgemerkt: LimboAI (Tiere/Händler/Banditen), Steamworks.NET/GodotSteam (Koop-Lobby; Koop sonst Godot-ENet), Shift Advanced Vehicle Physics (Autos), Verdeckungs-Culling in Städten neu messen, DLSS/XeSS über Streamline, Voxel Tools für W7.
 - Abgelehnt: Mesh-Slicer zur Laufzeit, netfox, Beehave, friflo ECS, ProtonScatter/Spatial Gardener, Lua-Modding.
 - Prüfung: jede Übernahme mit Lizenzzeile (Liste Z/LIZENZEN.md, Eingaben und Werkzeug getrennt), Messung nach Liste P; GPL-Werkzeuge (OpenVAT) nur als Werkzeug, nie ins Spiel.
+
+## S21 Lampen (Lord 15.12. 09:04, FESTE REGEL)
+- Lampenschirme und -gläser sind durchsichtig, leicht verschmutzt (Staub/Fliegenschmutz, kein undurchsichtiges Weiß); im Inneren sind Birne bzw. Röhre, Fassung und Kabel sichtbar. Die Lampen leuchten (Lichtquelle, Hohlraumregel/Fülllicht und Liste P beachten) und brauchen später Strom (Stromsystem vormerken: Leitungen/Generator/Schalter; bis dahin Zustand „Strom an/aus“ als Datenfeld je Lampe, nicht fest verdrahtet).
+- Prüfung (Bild-QS + Block/Asset-Prüfung): jede neue Lampe/Leuchte (Decke, Wand, Steh-, Tisch-, Straßen-, Neonröhren) mit Nahbild: Schirm durchscheinend, Birne/Röhre erkennbar, leichter Schmutz, kein weiß ausgebrannter Körper; fehlende Durchsicht/Birne = P1. Leuchten auch im Dunkeln mit Licht prüfen (Lichtkegel, Blendung, Schatten ≥35 %-Regel).
+- Umsetzung: Block-Bauer rüstet die bestehenden Leuchten nach; Stromsystem als Vormerkung in der Roadmap (Game Designer).
