@@ -1,0 +1,15 @@
+# Fehlliste gesamt (Werkstatt + Tankstelle), nach Block-Bauer-Paketen
+
+Reihenfolge: A zuerst. Paketzuschnitt vorgeschlagen, damit jedes Paket in einem QS_CHECK abgenommen werden kann.
+
+| Paket | Inhalt | Prio | Quelle |
+|---|---|---|---|
+| P1 Vordächer & Stützen | Vordach Wellblech (gerade/Ecke/Ende), Vordach Stahl (gerade/Ecke/Ende/Blende), Stahlstütze 1×3, Fassaden-Abschlussprofil Blech | A | WS-01, WS-02, TK-02, TK-09/WS-07 |
+| P2 Tore | Rolltor 4×3, Rolltor-Kasten/Zarge, (Rolltor 7×4 aus SET-Analyse) | A/B | WS-03, WS-04 |
+| P3 Leuchten | Hallenleuchte hängend, Wandleuchte außen, Vordach-Einbauleuchte | A | WS-10/11, TK-03, TK-12 |
+| P4 Tankstellen-Ausstattung | Preismast, Preisstele, Gasflaschenkäfig, Poller, Prellbock, Domschacht, Luftsäule, Waschportal | A/B | TK-01/04–08 |
+| P5 Werkstatt-Ausstattung | Werkzeugwand, Schweißtisch, Stahlregal, Schrott-/Wellblechzaun, Lichtband, Bürocontainer, Seecontainer | A–C | WS-05/06/08/09/12–14 |
+| Modelle (Asset-Verteiler) | siehe WM-xx, TK-11, TK-15 | A–C | – |
+| Decals/Texturen (TA) | Ölflecken, Werkstattboden rau, Innenputz glatter | A/B | WD-01–04 |
+
+Hinweis an Block-Bauer: Alle IDs Vorschläge; bitte mit Katalogschlüsseln abgleichen (`PoiKatalog`/`LORDSURVIVAL_BLOCK_MASTERKATALOG.json`) und nach Fertigstellung im **Spielkatalog anmelden** (bisher keiner der 196+ `ls_block` im Spielkatalog, SET_LUECKEN S1).
