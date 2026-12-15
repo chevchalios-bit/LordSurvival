@@ -71,6 +71,7 @@ public sealed partial class ZombieSim
 
     public int Active { get; private set; }
     public int CountNear, CountMid, CountFar, CountChasing;
+    private int CountChasingPrev, _obsVersion;
 
     // Spatial Hash für Abstand untereinander (nur nahe Figuren)
     // Gedränge-Raster als festes Feld um den Spieler (LP-14): Zählsortierung statt Wörterbuch mit Listen
@@ -104,9 +105,25 @@ public sealed partial class ZombieSim
     /// <summary>Ende der Nacht: alle Ruhenden übernehmen wieder ihren alten Zustand.</summary>
     public void WakeRested() { for (int i = 0; i < Capacity; i++) Rest[i] = 0; }
 
+    /// <summary>Gemeinsames Flussfeld der Verfolger (Master v19 Kap. 10, 10c): ein Feld auf dem 1-m-Raster, Ziel = Spieler.</summary>
+    public readonly FlowField Flow = new(192);
+    public bool UseFlow = true;
+    public int FlowSteered;   // Figuren, die im letzten Takt dem Feld folgten (Messung)
+
+    /// <summary>Zelle fürs Flussfeld: feste Hindernisse gesperrt, eigene Bauten (zerstörbar) mit Zuschlag, tiefes Wasser gesperrt.</summary>
+    private byte FlowCell(int cx, int cz)
+    {
+        float x = cx + 0.5f, z = cz + 0.5f;
+        int box = _w.Obstacles.Find(x, z, 0.3f);
+        if (box >= 0) return IsBuildBox != null && IsBuildBox(box) ? FlowField.Soft : FlowField.Blocked;
+        if (_w.HasWater && _w.WaterDepth(x, z) > 1.3f) return FlowField.Blocked;
+        return FlowField.Free;
+    }
+
     public ZombieSim(WorldGen w, HordeDirector hordes)
     {
         _w = w; _hordes = hordes;
+        Flow.Sampler = FlowCell;
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
     }
 
@@ -216,9 +233,13 @@ public sealed partial class ZombieSim
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();
+        CountChasingPrev = CountChasing;
         CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
         _pDeck = _w.Bridges.Count > 0 && p.Valid ? _w.DeckAt(p.Pos.X, p.Pos.Z) : null;
         BuildHash(p.Pos);
+        FlowSteered = 0;
+        if (_obsVersion != _w.Obstacles.Version) { _obsVersion = _w.Obstacles.Version; Flow.MarkDirty(); }
+        if (UseFlow && p.Valid && CountChasingPrev > 0) Flow.Update(p.Pos.X, p.Pos.Z, dt);
         for (int i = 0; i < Capacity; i++)
         {
             if (State[i] == ZState.Free) continue;
@@ -408,6 +429,13 @@ public sealed partial class ZombieSim
                 var e = end + perp * side * (nb.Width / 2 + 10f);
                 if (me.DistanceTo(e) > 2f) { gx = e.X; gz = e.Y; } else _deckLeg[i] = 1;
             }
+        }
+        // Flussfeld (Kap. 10/10c): Verfolger draußen folgen dem gemeinsamen Feld um Hindernisse herum; Bauten schlagen sie ein
+        if (speed > 0 && UseFlow && Flow.Valid && State[i] == ZState.Chase && p.Valid && p.House < 0 && p.Bunker < 0 && House[i] < 0 && lod < 2
+            && OnDeck[i] == 0 && gx == TX[i] && gz == TZ[i] && dist > 2.5f && MathF.Abs(p.Pos.Y - Y[i]) < 4f
+            && Flow.TryDir(X[i], Z[i], out float fdx, out float fdz))
+        {
+            gx = X[i] + fdx * 4f; gz = Z[i] + fdz * 4f; FlowSteered++;
         }
         // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
         if (speed > 0 && lod < 2 && House[i] < 0 && _w.HasWater)

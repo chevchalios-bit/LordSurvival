@@ -1256,7 +1256,9 @@ public sealed class StaticGrid
 
     private long Key(int x, int z) => ((long)x << 32) ^ (uint)z;
 
-    public void SetOn(int id, bool on) { var b = Boxes[id]; b.On = on; Boxes[id] = b; }
+    /// <summary>Zählt jede Schaltung hoch (Flussfeld der Horde rechnet bei Änderung neu, Kap. 10).</summary>
+    public int Version;
+    public void SetOn(int id, bool on) { var b = Boxes[id]; if (b.On != on) Version++; b.On = on; Boxes[id] = b; }
 
     /// <summary>Box an neue Stelle legen, gleiche Kennung (Türblatt, M2-27h): aus alten Zellen austragen, in neue eintragen.</summary>
     public void Move(int id, Rect2 r, float y0, float y1)
