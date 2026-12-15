@@ -2200,7 +2200,10 @@ public partial class Main : Node3D
             default: vp.Scaling3DScale = 0.7f; _env.Env.SsaoEnabled = false; _env.Env.VolumetricFogEnabled = false; break;
         }
         RenderingServer.DirectionalShadowAtlasSetSize(_quality == 0 ? 4096 : 2048, true);
+        _hochskalierung = Math.Clamp(UI.Menu.GameSettings.Current.Hochskalierung, 0, 3);
+        Render.Hochskalierung.Anwenden(vp, _hochskalierung, vp.Scaling3DScale);
     }
+    private int _hochskalierung;
 
     private void TearDown()
     {

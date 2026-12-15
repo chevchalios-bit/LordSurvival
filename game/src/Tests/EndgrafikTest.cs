@@ -29,6 +29,7 @@ public static class EndgrafikTest
         Try("Endgrafik: Schwadendichte nach Wetter, Stufe aus = 0", Schwaden);
         Try("Endgrafik: Abendhimmel oben grau statt mauve (Z3), Gegenprobe alter Zenit mauve", AbendHimmel);
         Try("Endgrafik: Himmels-Hash ganzzahlig (keine Facettenkanten in Schleierwolken, Fund 15.12.)", HimmelHash);
+        Try("Endgrafik: Hochskalierung FSR 2 (Stufen 67/59/50 %, FXAA aus), aus = alter Weg, Standard aus (10e)", HochskalierungPruefen);
         Try("Endgrafik: EnvController mit Farbabstimmung 0 = ACES, Sättigung 0,92, keine LUT; 1 = AgX + LUT", Umgebung);
         return res;
     }
@@ -43,6 +44,27 @@ public static class EndgrafikTest
                   && tief.R / tief.B > 1.6f && hoch.B > 0.8f && hoch.R >= 0.99f
                   && Endgrafik.SonnenKelvin(0.1f) < Endgrafik.SonnenKelvin(0.3f);
         return (ok, $"D65 {d65.R:0.00}/{d65.G:0.00}/{d65.B:0.00}, tief {kTief:0} K R/B {tief.R / tief.B:0.00}, hoch {kHoch:0} K B {hoch.B:0.00}");
+    }
+
+    private static (bool, string) HochskalierungPruefen()
+    {
+        var vp = new SubViewport();
+        try
+        {
+            Render.Hochskalierung.Anwenden(vp, 2, 0.85f);
+            bool fsr = vp.Scaling3DMode == Viewport.Scaling3DModeEnum.Fsr2 && MathF.Abs(vp.Scaling3DScale - 0.59f) < 0.001f
+                       && vp.ScreenSpaceAA == Viewport.ScreenSpaceAAEnum.Disabled && !vp.UseTaa;
+            Render.Hochskalierung.Anwenden(vp, 9, 0.85f);   // außerhalb geklemmt auf „Leistung“
+            bool klemm = MathF.Abs(vp.Scaling3DScale - 0.5f) < 0.001f;
+            Render.Hochskalierung.Anwenden(vp, 0, 0.85f);
+            bool aus = vp.Scaling3DMode == Viewport.Scaling3DModeEnum.Bilinear && MathF.Abs(vp.Scaling3DScale - 0.85f) < 0.001f
+                       && vp.ScreenSpaceAA == Viewport.ScreenSpaceAAEnum.Fxaa;
+            bool std = new GameSettings().Hochskalierung == 0;
+            var cf = new ConfigFile(); cf.SetValue("einstellungen", nameof(GameSettings.Hochskalierung), 3);
+            bool rund = GameSettings.LoadFrom(cf).Hochskalierung == 3 && GameSettings.LoadFrom(new ConfigFile()).Hochskalierung == 0;
+            return (fsr && klemm && aus && std && rund, $"fsr {fsr}, klemm {klemm}, aus {aus}, Standard aus {std}, gespeichert {rund}");
+        }
+        finally { vp.Free(); }
     }
 
     private static float Sat(Vector3 c) { float mx = MathF.Max(c.X, MathF.Max(c.Y, c.Z)), mn = MathF.Min(c.X, MathF.Min(c.Y, c.Z)); return mx <= 0 ? 0 : (mx - mn) / mx; }

@@ -195,7 +195,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
             _player.InvertY = s.InvertY;
         }
         if (VfxSystem.I?.Cfg is { } v) { v.Gore = 2 - Math.Clamp(s.Gore, 0, 2); v.Quality = Math.Clamp(s.Effects, 0, 3); }
-        if (_playing && _quality != Math.Clamp(s.Quality, 0, 2)) { _quality = Math.Clamp(s.Quality, 0, 2); ApplyQuality(); }
+        if (_playing && (_quality != Math.Clamp(s.Quality, 0, 2) || _hochskalierung != Math.Clamp(s.Hochskalierung, 0, 3))) { _quality = Math.Clamp(s.Quality, 0, 2); ApplyQuality(); }   // Hochskalierung (10e) sofort
     }
 
     // ------------------------------------------------------------------ Händler und Tod (Tafeln 6a, 7b)

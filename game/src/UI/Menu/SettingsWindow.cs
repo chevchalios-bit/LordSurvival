@@ -182,6 +182,8 @@ public partial class SettingsWindow : DesignScreen
                 Seg("Sichtfeld", "Blickwinkel der Kamera in Grad.", new[] { "70°", "80°", "90°", "100°" }, Math.Clamp((s.Fov - 70) / 10, 0, 3), k => s.Fov = 70 + k * 10);
                 Seg("Zombie-Schatten", "Wie viele der nächsten Zombies einen Schatten werfen. Jeder Schatten kostet Grafikleistung, in der Hordennacht deutlich.",
                     new[] { "aus", "12", "24", "50", "alle" }, Math.Clamp(s.ZombieShadows, 0, 4), k => s.ZombieShadows = k);
+                Seg("Hochskalierung (FSR 2)", "Rendert intern kleiner und rechnet mit AMD FSR 2 hoch, mit eigener Kantenglättung. Mehr FPS, das Bild wird etwas weicher. „Qualität“ 67 %, „Ausgewogen“ 59 %, „Leistung“ 50 % der Auflösung. Die 144 echten FPS gelten ohne.",
+                    LordSurvival.Render.Hochskalierung.Stufen, Math.Clamp(s.Hochskalierung, 0, 3), k => s.Hochskalierung = k);
                 Group("Licht und Atmosphäre");
                 Seg("Farbabstimmung", "„Natürlich“: filmische Tonkurve, gedeckte Farben, warmes Sonnenlicht und kühle Schatten. „Neutral“ ist die alte Abstimmung. Kostet fast nichts.",
                     new[] { "neutral", "natürlich" }, Math.Clamp(s.Farbabstimmung, 0, 1), k => s.Farbabstimmung = k);
@@ -205,7 +207,7 @@ public partial class SettingsWindow : DesignScreen
                 Seg("Blut auf dem Bildschirm", "Rote Ränder bei Treffern.", OnOff, s.ScreenBlood ? 0 : 1, k => s.ScreenBlood = k == 0);
                 Seg("Kamerawackeln", "Bei Treffern, Stürzen und Explosionen.", new[] { "voll", "schwach", "aus" }, s.CameraShake, k => s.CameraShake = k);
                 Group("Später · Bildverbesserung (Master 10e)");
-                Seg("Hochskalierung", "FSR 2 oder DLSS (bis DLSS 5). Die 143 echten FPS gelten ohne.", new[] { "aus", "FSR 2", "DLSS (bis DLSS 5)" }, 0, _ => { }, true);
+                Seg("DLSS / XeSS", "Hochskalierung über NVIDIA DLSS (bis DLSS 5) oder Intel XeSS. Bis dahin FSR 2 oben unter „Hochskalierung (FSR 2)“.", new[] { "aus", "DLSS", "XeSS" }, 0, _ => { }, true);
                 Seg("Render-Skalierung", "Interne Auflösung.", new[] { "67 %", "77 %", "100 %" }, 2, _ => { }, true);
                 Seg("Kantenglättung", "Glättung der Kanten.", new[] { "aus", "FXAA", "TAA", "MSAA 4×" }, 2, _ => { }, true);
                 Seg("Frame Generation (Extra)", "Zählt nicht zu den echten FPS.", OnOff, 1, _ => { }, true);
