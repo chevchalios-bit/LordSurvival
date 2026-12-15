@@ -1,0 +1,188 @@
+[
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/SchoolChair_01/SchoolChair_01_2k.gltf",
+  "id": "ls_block_stuhl_schule_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/SchoolDesk_01/SchoolDesk_01_2k.gltf",
+  "id": "ls_block_tisch_schule_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/electric_stove/electric_stove_2k.gltf",
+  "id": "ls_block_elektroherd_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/wall_clock/wall_clock_2k.gltf",
+  "id": "ls_block_wanduhr_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/mantel_clock_01/mantel_clock_01_2k.gltf",
+  "id": "ls_block_standuhr_klein_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/vintage_electric_kettle/vintage_electric_kettle_2k.gltf",
+  "id": "ls_block_wasserkocher_alt_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/vintage_microwave/vintage_microwave_2k.gltf",
+  "id": "ls_block_mikrowelle_alt_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/boombox/boombox_2k.gltf",
+  "id": "ls_block_boombox_1x1",
+  "tris": 4500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/ceiling_fan/ceiling_fan_2k.gltf",
+  "id": "ls_block_deckenventilator_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/rollershutter_door/rollershutter_door_2k.gltf",
+  "id": "ls_block_rolltor_scan_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/rollershutter_window_01/rollershutter_window_01_2k.gltf",
+  "id": "ls_block_rollladen_fenster_a_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/rollershutter_window_02/rollershutter_window_02_2k.gltf",
+  "id": "ls_block_rollladen_fenster_b_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/stadt_dorf_hof/wooden_ladder_02.glb",
+  "id": "ls_block_leiter_holz_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/stadt_dorf_hof/outdoor_table_chair_set_01.glb",
+  "id": "ls_block_tisch_stuehle_aussen_2x2",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/stadt_dorf_hof/planter_box_01.glb",
+  "id": "ls_block_pflanzkasten_a_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/stadt_dorf_hof/planter_box_02.glb",
+  "id": "ls_block_pflanzkasten_b_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/stadt_dorf_hof/wine_barrel_01.glb",
+  "id": "ls_block_weinfass_1x1",
+  "tris": 4500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/stadt_dorf_hof/wooden_picnic_table.glb",
+  "id": "ls_block_picknicktisch_2x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/strasse_infrastruktur/street_lamp_01.glb",
+  "id": "ls_block_strassenlampe_a_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/street_lamp_02.glb",
+  "id": "ls_block_strassenlampe_b_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/strasse_infrastruktur/power_box_01.glb",
+  "id": "ls_block_zaehlerkasten_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/strasse_infrastruktur/water_manhole_cover.glb",
+  "id": "ls_block_kanaldeckel_1x1",
+  "tris": 1500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/strasse_infrastruktur/large_iron_gate.glb",
+  "id": "ls_block_hoftor_eisen_1x1",
+  "tris": 12000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/wooden_bucket_02.glb",
+  "id": "ls_block_eimer_holz_1x1",
+  "tris": 2500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/wooden_crate_02.glb",
+  "id": "ls_block_kiste_holz_klein_1x1",
+  "tris": 2500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/wooden_lantern_01.glb",
+  "id": "ls_block_laterne_holz_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/ziegel_truemmerhaufen.glb",
+  "id": "ls_block_truemmer_ziegel_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/parkbank_holz_a.glb",
+  "id": "ls_block_bank_park_a_2x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/dorfbank_holz.glb",
+  "id": "ls_block_bank_dorf_2x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/bahn_steuerkasten.glb",
+  "id": "ls_block_steuerkasten_bahn_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/holz_strommast_a.glb",
+  "id": "ls_block_strommast_holz_1x6",
+  "tris": 8000,
+  "tex": 1024
+ }
+]

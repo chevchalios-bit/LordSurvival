@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Pflegt GLB-Bloecke, die auf dem PC liegen, aber noch nicht im Masterkatalog stehen, in LORDSURVIVAL_BLOCK_MASTERKATALOG.json nach
 (Welle 14 Vordaecher/Markisen/Schaufenster, Dachrinnen/Fallrohre K1, Attika K1, spaeter neue Pakete des Block-Bauers).
@@ -26,7 +27,8 @@ def bbox(g):
                 mn[i] = min(mn[i], a["min"][i]); mx[i] = max(mx[i], a["max"][i])
     return mn, mx
 
-VEREDELT = set()
+import glob as _g
+VEREDELT = {os.path.basename(f)[:-4] for w in ('welle20_veredelung', 'welle21_props2') for f in _g.glob('I:/LordSurvival/_neue_bloecke/' + w + '/glb/*.glb')}
 
 def klassifiere(i):
     if i in VEREDELT or i.startswith(("ls_block_kompressor_alt", "ls_block_werkzeugwagen_gruen", "ls_block_werkbank_rostig", "ls_block_fass_", "ls_block_kanister_gruen", "ls_block_reifen_alt", "ls_block_reifen_haufen")): return ("Veredelt Fab/PH", ["Werkstatt", "Tankstelle", "Industrie/Fabrik", "Bauernhof", "Laden/Supermarkt"], "AAA-Prop (Poly Haven CC0 / Fab)")

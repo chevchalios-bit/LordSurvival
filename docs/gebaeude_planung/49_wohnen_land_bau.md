@@ -1,6 +1,6 @@
 # Bau-Blatt 49 – Generische Gebäude: Wohnhäuser, Scheunen, Schuppen, Ställe, Hütten
 
-Plan: `docs/poi_plaene/49_generische_gebaeude_wohnen_land.md` (Variationen dort) · Häuser sind **privat**: kein Schild/Billboard, nur Hausnummer (Lord 15.12.: Schilder für Nicht-Privatgebäude). Bauweise: Wohnhaus/Hütten nach Musterhaus-Körper (Dünnwand wie bisher, **Vollblock nur Werkstätten/Gewerbe**); Scheune/Stall/Schuppen als Nutzbauten nach Bauer 1 [Offen: Vollblock für Scheunen? Empfehlung Planer: ja, wenn „Gewerbe“ im Hof, sonst Musterhaus-Technik]. Regeln: **Lampe je Wohnraum**, eigene Blöcke aktiv, großzügig.
+Plan: `docs/poi_plaene/49_generische_gebaeude_wohnen_land.md` (Variationen dort) · Häuser sind **privat**: kein Schild/Billboard, nur Hausnummer (Lord 15.12.: Schilder für Nicht-Privatgebäude). Bauweise: Wohnhaus/Hütten nach Musterhaus-Körper (Dünnwand wie bisher, **Vollblock nur Werkstätten/Gewerbe**); Scheune/Stall/Schuppen als Nutzbauten nach Bauer 1 **Vollblock auch für Scheunen/Nutzbauten (Lord 15.12. 08:07 „Alles ja“)**. Regeln: **Lampe je Wohnraum**, eigene Blöcke aktiv, großzügig.
 
 ## 1. Lampenpflicht
 Wohnhaus: Diele, Küche, Wohnzimmer, jedes Schlaf-/Kinderzimmer, Bad, Flur je 1 Lampe (Hänge-/Steh-/Tischlampe, Wandlampe im Bad). Hütte: Ein-/Zweiraum je 1 (Petroleum-/Laterne-Look, nichts leuchtet grell). Scheune 1–2 Laternen, Stall 2 Stallleuchten, Schuppen 1 Lampe/Laterne, Garage 1 Deckenleuchte. Außen: Haustürlampe.

@@ -1,0 +1,206 @@
+[
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_001.glb",
+  "id": "ls_block_kuehlgeraet_001_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_002.glb",
+  "id": "ls_block_kuehlgeraet_002_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_003.glb",
+  "id": "ls_block_kuehlgeraet_003_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_005.glb",
+  "id": "ls_block_kuehlgeraet_005_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_008.glb",
+  "id": "ls_block_kuehlgeraet_008_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_010.glb",
+  "id": "ls_block_kuehlgeraet_010_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_012.glb",
+  "id": "ls_block_kuehlgeraet_012_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_014.glb",
+  "id": "ls_block_kuehlgeraet_014_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_015.glb",
+  "id": "ls_block_kuehlgeraet_015_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_016.glb",
+  "id": "ls_block_kuehlgeraet_016_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_022.glb",
+  "id": "ls_block_kuehlgeraet_022_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_037.glb",
+  "id": "ls_block_kuehlgeraet_037_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_038.glb",
+  "id": "ls_block_kuehlgeraet_038_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_043.glb",
+  "id": "ls_block_kuehlgeraet_043_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_053.glb",
+  "id": "ls_block_kuehlgeraet_053_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_054.glb",
+  "id": "ls_block_kuehlgeraet_054_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_060.glb",
+  "id": "ls_block_kuehlgeraet_060_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/InfinityAssets\\Mesh\\Kitchen\\Fr\\SM_Fridge_063.glb",
+  "id": "ls_block_kuehlgeraet_063_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/MC_Sample\\Demo\\Objects\\VendingMachine\\SM_Vend.glb",
+  "id": "ls_block_automat_getraenke_scan_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_HandForklift_01a.glb",
+  "id": "ls_block_hubwagen_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_Ladder_01a.glb",
+  "id": "ls_block_leiter_alu_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_Lunchbox_01.glb",
+  "id": "ls_block_brotdose_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_PaintBucket_01.glb",
+  "id": "ls_block_farbeimer_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_PlywoodTable_01a.glb",
+  "id": "ls_block_tisch_sperrholz_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_Jackhammer_01a.glb",
+  "id": "ls_block_abbruchhammer_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_WheelBarrel_01a.glb",
+  "id": "ls_block_schubkarre_bau_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_HardHat_01a.glb",
+  "id": "ls_block_schutzhelm_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_propanetank_01.glb",
+  "id": "ls_block_propantank_bau_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_ConcreteMixer_01a.glb",
+  "id": "ls_block_mischer_bau_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_PetrolCutter_01a.glb",
+  "id": "ls_block_trennschleifer_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_ElectricDrill_01a.glb",
+  "id": "ls_block_bohrmaschine_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_RebarCutter_01a.glb",
+  "id": "ls_block_bewehrungsschere_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_SurveyorStand_01a.glb",
+  "id": "ls_block_messstativ_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Construction_VOL2\\Meshes\\SM_TallGasCanister_01.glb",
+  "id": "ls_block_gasflasche_hoch_1x1",
+  "tris": 5000,
+  "tex": 1024
+ }
+]

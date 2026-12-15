@@ -34,8 +34,22 @@ Gemeinsame Familien (einmal bauen): Reihen-Theken-Modul (BK-03, AP-05, BN-04, MZ
 ## Batch 3 (15.12.)
 09 Zapfhaus Rasthof `09_zapfhaus_rasthof_bau.md` (ZP-01–15, P16, einmalig) · 13 Landgasthof Goldener Hirsch `13_landgasthof_bau.md` (GH-01–18, P17, einmalig).
 Neue Familien: Wegweiser-Straße (ZP-01), Diner-/Chrom-Theke (ZP-02), Duschkabine/Spind (ZP-05, = FW-08/WSx-23), Veranda/Fachwerk/Erker-Familie (BH-13, BK-11/12, GH-13/14, AP-11), Hirsch-/Wirtshausschild (GH-01, Ausleger-Schildfamilie), Lichtketten-/Hängeleuchten (GH-08, P3).
-Offen für Lord/POI-Designer: BuildingKind für Gasthof und Bank (Plan 13/25).
+Entschieden (Lord 15.12.): eigene BuildingKind für Gasthof und Bank, Vergabe durch POI-Designer.
 
 ## Batch 4 (15.12.)
 22 Kfz-Betriebe `22_kfz_betriebe_bau.md` (KZ/RB/KR, P18) · 49 Wohnen/Land `49_wohnen_land_bau.md` (WH/SC/SH/ST/HT/RUI, P19).
-Offen: Vollblock für Scheunen/Nutzbauten (Lord)? Wohnhäuser bleiben Musterhaus-Bauweise.
+Entschieden (Lord 15.12.): Vollblock für Scheunen/Nutzbauten ja; Wohnhäuser bleiben Musterhaus-Bauweise.
+
+## Fab-Ersatz (Lord 15.12. 08:41: eigene Blöcke vor Fab-Assets)
+Fremdmodelle, die in den Bau-Blättern als Übergang genannt sind, sollen durch eigene Blöcke (Remaster-Stufe, PBR) ersetzt werden, sobald der Block-Bauer Kapazität hat. Reihenfolge nach Häufigkeit im Spiel:
+| Fremdquelle (Bau-Blatt) | Eigenbau-Ersatz | Prio |
+|---|---|---|
+| Sketchfab-Regale Supermarkt/Tankstelle (SM-02, TKx-07, TK-11) | `ls_block_regal_laden_*`-Familie mit Füllungen (SM-02/03) | **A** |
+| Fab/Poly Haven Werkbank, Werkzeugwagen, Schraubstock, Kompressor (WM-01–07) | WSx-06/07/10, Werkzeugwagen-Block, Kompressor-Block | A |
+| Fab Fässer/Kanister/Reifen (WM-04–06) | Eigene runde Fass-/Kanister-/Reifenblöcke (WSx-35, RB-02) | A |
+| Büromöbel `_3c_tmp`, Fab Spind/Aktenschrank (WM-09) | schon eigene Modelle (Asset-Thread), Spind/Aktenschrank als Block (FW-08, WSx-23) | B |
+| Fab Klimageräte, Gasflaschen, Zählerkasten (Haustechnik) | `klima_aussengeraet_1x1` ✓ eigen; Gasflaschen-Rack TKx-15, Zählerkasten WSx-21 | B |
+| Fab Hausnummer/Wandleuchten (WS-11, WH-01) | WH-01, WS-11/TKx-17 (eigen) | A |
+| Fahrzeuge (Fab roh: Fire_Truck, ZIS, PAZ, Semi) | bleiben Modelle (keine Blöcke), Lizenz/Qualität durch Verteiler | – |
+Mega-Prompt v1.3: Bauer und Prüfer prüfen „eigener Block verwendet, wo vorhanden?“; Fremdmodell nur mit Begründung im QS_CHECK.
+Präzisierung Lord 15.12.: Fab/Fremd nur, wo ein eigener Block in AAA-Qualität und Detail nicht machbar ist (Begründung im QS_CHECK).
