@@ -12,7 +12,7 @@ import cc0mat as C
 
 import glbbau
 glbbau.SEITEN[0] = True
-ZC = 0.49; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
+ZC = 0.484; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
 FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
 TEILE = ["halb_unten", "halb_oben", "halb_links", "halb_rechts", "viertel_ul", "viertel_ur", "viertel_ol", "viertel_or"]          # Halb-/Viertelbloecke (Lord 15.12. 21:07)
@@ -183,7 +183,7 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                 xc = (qx0 + qx1) / 2; yc = (qy0 + qy1) / 2
                 if GIE[0] and SHAPE[0] and (SHAPE[0](qx0, qy1) or SHAPE[0](qx1, qy1)): continue      # Giebel: Ziegel nie ueber die Schraege
                 full = qx1 - qx0 >= BRICK_L - 1e-3 and qy1 - qy0 >= BRICK_H - FUGE - 1e-3
-                dz = (rng.random() - 0.5) * 0.004
+                dz = (rng.random() - 0.5) * 0.006
                 if remF(xc, yc) or (not WIN_ON[0] and (remF(qx0 + 0.012, qy0 + 0.006) and remF(qx1 - 0.012, qy0 + 0.006) or remF(xc, qy0 + 0.006) and remF(xc, qy1 - 0.006) or remF(qx0 + 0.012, qy1 - 0.006) and remF(qx1 - 0.012, qy1 - 0.006))):
                     if hint_layer and not remT(xc, yc):
                         mt = D["M"][int(rng.integers(len(D["M"])))]
@@ -199,7 +199,23 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                         m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.004, ZC + 0.002 + rng.random() * 0.006, ch=0.0015, col=False)
                 mt = D["M"][int(rng.integers(len(D["M"])))]
                 if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
-                m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0028, col=False)
+                m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0022 + 0.0045 * rng.random() ** 2, col=False)
+
+    if FORM[0] == "ecke":                                    # Eckverband: Stirnflaeche zeigt Steinkoepfe (0,115) abwechselnd zu den Laeufern der Vorderseite (Bild-QS 15.12. 21:35)
+        for i in range(12):
+            by0 = i * BRICK_H + FUGE / 2; by1 = (i + 1) * BRICK_H - FUGE / 2
+            if by1 <= y0 or by0 >= y1: continue
+            off = 0.0 if i % 2 else 0.125                    # gegenlaeufig zur Vorderseite: dort ist gerade = Laeufer bis zur Ecke, hier gerade = Kopf
+            m.box(D["KERN"], ZC - 0.014, 0.4955, by0 - FUGE / 2, by1 + FUGE / 2, -0.5, 0.5, ch=0.0, col=False)      # Moertelband: Stossfugen sichtbar
+            d = 0.5 + 0.25 - off                              # Tiefe z, vom Block-Vorderrand nach hinten
+            while d > -0.5:
+                z1 = min(d, 0.5); z0 = max(d - BRICK_L, -0.5); d -= BRICK_L + FUGE
+                if i % 2 == 0 and z1 > 0.5 - 0.115 - 1e-3 and z0 >= -0.5 and z1 - z0 > 0.2: z0 = z1 - 0.115     # Kopf an der Ecke
+                if z1 - z0 < 0.03: continue
+                zc = (z0 + z1) / 2; yc = (by0 + by1) / 2
+                if remF(zc, yc): continue
+                mt = D["M"][int(rng.integers(len(D["M"])))]
+                m.box(mt, ZC - 0.014, 0.5 - 0.0015, by0, by1, z0, z1, ch=0.0022 + 0.0045 * rng.random() ** 2, col=False)
 
 
 def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
@@ -487,6 +503,42 @@ def prism(m, mt, f, z0, z1):
         m.quad(mt, P_(i, z0), P_(j, z0), P_(j, z1), P_(i, z1), hint=np.array([dy, -dx, 0.0]))
 
 
+def poly_area(p):
+    return abs(sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p)))) / 2
+
+
+def clip_poly(p, xa, xb, ya=0.0, yb=1.0):
+    """Sutherland-Hodgman gegen das Rechteck [xa,xb] x [ya,yb]."""
+    def cl(pts, inside, inter):
+        out = []
+        for i in range(len(pts)):
+            a, b = pts[i], pts[(i + 1) % len(pts)]
+            if inside(a):
+                out.append(a)
+                if not inside(b): out.append(inter(a, b))
+            elif inside(b): out.append(inter(a, b))
+        return out
+    ix = lambda c: (lambda a, b: (c, a[1] + (b[1] - a[1]) * (c - a[0]) / (b[0] - a[0])))
+    iy = lambda c: (lambda a, b: (a[0] + (b[0] - a[0]) * (c - a[1]) / (b[1] - a[1]), c))
+    for ins, it in ((lambda q: q[0] >= xa - 1e-9, ix(xa)), (lambda q: q[0] <= xb + 1e-9, ix(xb)), (lambda q: q[1] >= ya - 1e-9, iy(ya)), (lambda q: q[1] <= yb + 1e-9, iy(yb))):
+        if not p: return []
+        p = cl(p, ins, it)
+    return p
+
+
+def prism_n(m, mt, f, z0, z1, ch=0.0, col=True):
+    """Prisma aus beliebigem konvexem Polygon f (XY), extrudiert in z."""
+    if len(f) < 3: return
+    P_ = lambda i, z: np.array([f[i][0], f[i][1], z])
+    m.poly(mt, [P_(i, z1) for i in range(len(f))], hint=np.array([0, 0, 1.0])); m.poly(mt, [P_(i, z0) for i in range(len(f))], hint=np.array([0, 0, -1.0]))
+    cx = sum(q[0] for q in f) / len(f); cy = sum(q[1] for q in f) / len(f)
+    for i in range(len(f)):
+        j = (i + 1) % len(f)
+        m.quad(mt, P_(i, z0), P_(j, z0), P_(j, z1), P_(i, z1), hint=np.array([(f[i][0] + f[j][0]) / 2 - cx, (f[i][1] + f[j][1]) / 2 - cy, 0.0]))
+    if col:
+        xs = [q[0] for q in f]; ys = [q[1] for q in f]; m.cols.append(("box", (min(xs), max(xs), min(ys), max(ys), z0, z1)))
+
+
 GIE = [False]; FORM = [""]
 VAR = [""]      # Geometrie-Variante (Lord 15.12.: je Familie 4-5 Varianten): "", "_v2", "_v3", "_v4"
 
@@ -593,14 +645,25 @@ def block(art, form, zust):
         else: wb_ecke_winkel(m, D, zust)
         if art != "wellblech": m.xform(mk, p2.rot_y(math.pi / 2), (0.0, 0.0, 0.0))
         elif False: pass
-    # Ortgang: gerade schraege Abdeckung (45 Grad) ueber den Ziegelstufen
+    # Ortgang: Rollschicht aus hochkant gestellten Ziegeln (Klinker) bzw. Abdeckplatten mit Stossfugen (andere), ueber Mauerstufen
     if form.startswith("giebel_"):
-        cm = D.get("KRONE") or D.get("ZINK") or D["SCHNITT"]; t = 0.34          # Abdeckung 34 cm: verdeckt die Ziegelstufen darunter (Bild-QS 15.12.)
-        if form == "giebel_rechts": prism(m, cm, [(-0.5, 0.0), (0.5, 1.0), (0.5, 1.0 - t), (-0.5 + t, 0.0)], -0.5, 0.512)
-        elif form == "giebel_links": prism(m, cm, [(0.5, 0.0), (-0.5, 1.0), (-0.5, 1.0 - t), (0.5 - t, 0.0)], -0.5, 0.512)
-        else:
-            prism(m, cm, [(-0.5, 0.0), (0.0, 0.5), (0.0, 0.5 - t), (-0.5 + t, 0.0)], -0.5, 0.512)
-            prism(m, cm, [(0.5, 0.0), (0.0, 0.5), (0.0, 0.5 - t), (0.5 - t, 0.0)], -0.5, 0.512)
+        t = 0.34; tp = t / math.sqrt(2)
+        if form == "giebel_rechts": sl = [((-0.5, 0.0), (1, 1), (1, -1), 1.4143, -0.5, 0.5)]
+        elif form == "giebel_links": sl = [((0.5, 0.0), (-1, 1), (-1, -1), 1.4143, -0.5, 0.5)]
+        else: sl = [((-0.5, 0.0), (1, 1), (1, -1), 0.7072, -0.5, 0.0), ((0.5, 0.0), (-1, 1), (-1, -1), 0.7072, 0.0, 0.5)]
+        k2 = 1 / math.sqrt(2)
+        for (O, sv, iv, L, xa, xb) in sl:
+            base = clip_poly([(O[0], O[1]), (O[0] + sv[0] * k2 * L, O[1] + sv[1] * k2 * L), (O[0] + sv[0] * k2 * L + iv[0] * k2 * tp, O[1] + sv[1] * k2 * L + iv[1] * k2 * tp), (O[0] + iv[0] * k2 * tp, O[1] + iv[1] * k2 * tp)], xa, xb)
+            prism_n(m, D["KERN"], base, -0.5, 0.5, col=True)
+            pitch = 0.085 if art == "klinker" else 0.5; wd = pitch - 0.011; a_ = 0.0
+            while a_ < L - 0.02:
+                a1 = min(a_ + wd, L)
+                rect = [(O[0] + sv[0] * k2 * q + iv[0] * k2 * d, O[1] + sv[1] * k2 * q + iv[1] * k2 * d) for (q, d) in ((a_, -0.004), (a1, -0.004), (a1, tp), (a_, tp))]
+                pg = clip_poly(rect, xa, xb)
+                if pg and poly_area(pg) > 0.0015:
+                    mt = D["M"][int(rng.integers(len(D["M"])))] if art == "klinker" and D.get("M") else (D.get("KRONE") or D["SCHNITT"])
+                    prism_n(m, mt, pg, -0.5, 0.512, ch=0.0, col=False)
+                a_ += pitch
     # Mauerkrone: Abdeckung mit Ueberstand/Tropfkante vorn (Klinker, flache Oberseite)
     if art == "klinker" and (form == "krone" or form.startswith(("halb_", "viertel_"))) and not form.startswith("bruch"):
         yt = REG[0][3]

@@ -51,3 +51,10 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - PBR vollstaendig ja: 235/235 (Albedo + Normal OpenGL + ORM je texturiertem Slot; Pruefung in uv_pruefung.py, Liste _pbr_fehlend.json nur bei Luecken). Streiflicht-Nahbild zeigt wirksame Normalmap.
 - Nahtprobe: Aussenecke, Innenecke (Fugen laufen durch), Stoss mit gestuetzten Halb-Steinen, Giebel mit geschlossener 34-cm-Abdeckung ohne Stufen/Luecken, Krone. Ecke: Stirnflaeche in Moertelfarbe.
 - Selbstnote ehrlich 8,5 (Ziegelstempel in Nahsicht nur gemindert: Normal 45 %, Crop-Auswahl; Kante Spitze-zu-Abdeckung simpel).
+
+### Nachtrag 15.12. 22:xx: Nahtprobe Klinker v3c (Fixliste Koordinator 21:35)
+- (1) Eckverband: Stirnflaeche der Aussenecke mit Einzelsteinen, Koepfe (0,115) gegenlaeufig zu den Laeufern der Vorderseite, Moertelband mit Stossfugen statt durchgehendem Streifen.
+- (2) Albedo-Flecken der Quelle per Hochpass-Ausreisser-Ersatz entfernt (cc0mat.crop_mat); Normal weiter 45 %.
+- (3) Giebelabdeckung: Rollschicht aus hochkant gestellten Ziegeln mit Fugen, an Block-/Spitzenkanten beschnitten, Moertelbett darunter.
+- (4) Fugentiefe 16 mm (ZC 0,484), Steinkanten mit zufaelliger Fase 2-7 mm, Tiefenversatz +-3 mm. Hoehenkarte/Parallax: nicht, Fuge ist echte Geometrie.
+- Pruefung: 235 GLB, UV 0 Probleme, PBR vollstaendig 235/235. Selbstnote 8,5.

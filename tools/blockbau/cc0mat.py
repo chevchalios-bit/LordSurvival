@@ -90,6 +90,12 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
         for k in range(3): full.paste(im if k % 2 == 0 else fl, (0, k * 108))
         return full
     a = np.asarray(cut("Color.jpg", "RGB"), np.float32)
+    if "ziegel" in name or "klinker" in name:       # Albedo-Flecken (helle Punkte/Ringe der Quelle) entfernen: Hochpass-Ausreisser durch Tiefpass ersetzen (Bild-QS 15.12. 21:35)
+        from scipy import ndimage as ndi
+        lm = a.mean(2); lb = ndi.gaussian_filter(lm, 7); dev = lm - lb
+        mask = ndi.binary_dilation(np.abs(dev) > 9, iterations=2); soft = ndi.gaussian_filter(mask.astype(np.float32), 1.5)[..., None]
+        bl = np.stack([ndi.gaussian_filter(a[..., k], 5) for k in range(3)], -1)
+        a = a * (1 - soft) + bl * soft
     if tint is not None:
         lum = a.mean(2, keepdims=True) / 255.0; a = np.clip(lum * 1.15 * np.array(tint, np.float32) + (a - a.mean(2, keepdims=True)) * 0.25, 0, 255)
     if zust != "heil": a = a * 0.8
