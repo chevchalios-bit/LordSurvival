@@ -39,6 +39,8 @@ public partial class RiderArms : Node3D
     private float _infoAbst, _infoArm, _infoL;
     /// <summary>Handgelenkwinkel der letzten Lösung (Grad, größerer der beiden Hände).</summary>
     public float LetztesHandgelenk;
+    public float HandgelenkR => _r?.Handgelenk ?? 0f;
+    public float HandgelenkL => _l?.Handgelenk ?? 0f;
     /// <summary>Restabstand der linken Faustmitte zum Griff (m) der letzten Lösung.</summary>
     public float LetzteFaustL;
     public Vector3 SchulterR, GriffR;
@@ -73,8 +75,38 @@ public partial class RiderArms : Node3D
         Verbreitere("RightArm"); Verbreitere("LeftArm");
         Array.Copy(_lok, _ruhe, n0);
         _r = Baue("Right", "Waffe7R"); _l = Baue("Left", "Waffe7L");
+        Aermel("Right"); Aermel("Left");
         if (_r == null || _l == null) { _r = _l = null; GD.PushWarning("FAHRZEUG: Ego-Arme ohne Faustrahmen"); }
     }
+
+    /// <summary>T-Shirt-Ärmel über Schulter und Oberarm: die Sichtmodell-Arme enden offen am Oberarm, beim Blick nach unten
+    /// sah man das offene Ende (PC-Bild 15.12.). Kapsel am Oberarmknochen, 24 cm lang, deckt das Ende ab.</summary>
+    private void Aermel(string seite)
+    {
+        int arm = _sk.FindBone(seite + "Arm"), unter = _sk.FindBone(seite + "ForeArm");
+        if (arm < 0 || unter < 0) return;
+        float sk = (_arms.GlobalTransform.AffineInverse() * _sk.GlobalTransform).Basis.Scale.X;
+        if (sk < 1e-4f) return;
+        var ga = Global(arm);
+        var d = ga.AffineInverse() * Global(unter).Origin;
+        float len = d.Length(); if (len < 1e-5f) return;
+        d /= len;
+        var att = new BoneAttachment3D { BoneName = seite + "Arm", Name = "Aermel_" + seite };
+        _sk.AddChild(att);
+        float r = 0.066f / sk, h = 0.24f / sk;
+        var mi = new MeshInstance3D
+        {
+            Mesh = new CapsuleMesh { Radius = r, Height = h, RadialSegments = 20, Rings = 6 },
+            MaterialOverride = AermelStoff,
+            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+        };
+        // Kapsel-Y entlang des Oberarms, Mitte 7 cm hinter dem Schultergelenk Richtung Ellbogen (reicht 5 cm über die Schulter)
+        var y = d; var x = MathF.Abs(y.Dot(Vector3.Up)) < 0.9f ? Vector3.Up.Cross(y).Normalized() : Vector3.Right.Cross(y).Normalized();
+        mi.Transform = new Transform3D(new Basis(x, y, x.Cross(y)), y * (0.07f / sk));
+        att.AddChild(mi);
+    }
+    private static StandardMaterial3D _stoff;
+    private static StandardMaterial3D AermelStoff => _stoff ??= new StandardMaterial3D { AlbedoColor = new Color(0.20f, 0.22f, 0.17f), Roughness = 0.95f };
 
     private const float Schulterbreite = 0.17f;
     private void Verbreitere(string knochen)
@@ -169,7 +201,13 @@ public partial class RiderArms : Node3D
         Array.Copy(_ruhe, _lok, _lok.Length);
         var zr = inv * _korr * (rad ? RadFrame(gripR, true, sinn) : GripFrame(gripR, true));
         var zl = inv * _korr * (rad ? RadFrame(gripL, false, sinn) : GripFrame(gripL, false));
-        float eR = Loese(_r, zr), eL = Loese(_l, zl);
+        bool fest = !rad && vv != null && vv.Def.Hand7R is Basis && Hand7An;
+        if (fest)
+        {
+            zr = Hand7Ziel(_r, vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv);
+            zl = Hand7Ziel(_l, vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv);
+        }
+        float eR = Loese(_r, zr, fest), eL = Loese(_l, zl, fest);
         for (int k = 0; k < 2; k++)
         {
             var s = k == 0 ? _r : _l;
@@ -191,19 +229,34 @@ public partial class RiderArms : Node3D
     private static readonly float[] RollWinkel = { 0f, -20f, 20f, -40f, 40f, -60f, 60f, -90f, 90f, 120f, -120f, 150f, -150f, 180f };
     private static readonly float[] Schwenk = { 0f, -20f, 20f, -40f, 40f };
     private const float Pronation = 85f;
-    private const float Vorschub = 0.10f;
+    private const float Vorschub = 0.12f;
 
     /// <summary>Zwei-Knochen-IK im Skelettraum: Faustrahmen auf den Griff (ziel), Ellenbogen aus der Ebene des Ruhebilds bis ±40° geschwenkt,
     /// Unterarm dreht bis ±85° mit, Faust rollt um den Griff (Stiel in beide Richtungen erlaubt). Gewählt wird das geradeste Handgelenk
     /// (Abweichung vom Grundwinkel kostet wenig). Schulter darf bis 10 cm vorschieben, wenn der Arm sonst nicht reicht. Gibt den Restabstand der Faustmitte zurück.</summary>
-    private float Loese(Seite s, Transform3D ziel)
+    /// <summary>Lenker-Handhaltung aus 7 Days übernehmen (Lord 15.12. 19:15). Abschaltbar für Vergleiche (LS_HAND7=0).</summary>
+    /// <summary>Umrechnung 7-Days-Handknochen → Ego-Handknochen: Weltdrehung W (Fahrzeugrahmen) und Knochenachsen C.</summary>
+    public static Basis Hand7W = Basis.Identity, Hand7C = new(Vector3.Up, MathF.PI);   // gemessen per Fahrerbild-Suche 15.12.: Knochenachsen X,Z gegenläufig (alle 3 Fahrzeuge 7–21°)
+    public static bool Hand7An = System.Environment.GetEnvironmentVariable("LS_HAND7") != "0";
+
+    /// <summary>Faustrahmen-Ziel im Skelettraum aus fester Handknochen-Lage (Welt) so, dass die Faustmitte auf dem Griff liegt.</summary>
+    private static Transform3D Hand7Ziel(Seite s, Basis handWelt, Vector3 griff, Transform3D inv)
+    {
+        var h = new Transform3D((inv.Basis * handWelt).Orthonormalized(), Vector3.Zero);
+        var faust = h * s.O;
+        var g = inv * griff;
+        h.Origin += g - faust.Origin;
+        return h * s.O;
+    }
+
+    private float Loese(Seite s, Transform3D ziel, bool fest = false)
     {
         var gArm0 = Global(s.Arm); var gUnt0 = Global(s.Unter); var gHand0 = Global(s.Hand);
         var S0 = gArm0.Origin;
         float bestW = float.MaxValue; Transform3D bestH = default, bestU = default, bestO = default;
         var y = ziel.Basis.Y.Normalized();
         var ruheOber = (gUnt0.Origin - S0).Normalized();
-        for (int k = 0; k < RollWinkel.Length * 2; k++)
+        for (int k = 0; k < (fest ? 1 : RollWinkel.Length * 2); k++)
         {
             float rw = RollWinkel[k % RollWinkel.Length]; bool flip = k >= RollWinkel.Length;
             var zb = flip ? new Basis(ziel.Basis.Z.Normalized(), MathF.PI) * ziel.Basis : ziel.Basis;
@@ -263,7 +316,7 @@ public partial class RiderArms : Node3D
     /// <summary>Nur Probe: Schulterlage statt VehicleDef.Oberkoerper.</summary>
     public static Vector3? HaltungTest;
     /// <summary>Anteil des Lenkeinschlags, um den die Schultern beim Lenker mitdrehen.</summary>
-    public static float SchulterMitLenker = float.TryParse(System.Environment.GetEnvironmentVariable("LS_SCHULTER_MIT"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var m) ? m : -0.5f;
+    public static float SchulterMitLenker = float.TryParse(System.Environment.GetEnvironmentVariable("LS_SCHULTER_MIT"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var m) ? m : 0.6f;
     /// <summary>Handflächenrichtung am Lenkrad als Gewichte (Lenksäule, nach außen, Kranz-Tangente). Gemessen 15.12. aus 7 Varianten × 15 Haltungen: nur Säulenrichtung gibt 0,0 cm bei Handgelenk ≤ 20°.</summary>
     public static Vector3 RadGewicht = new(1f, 0f, 0f);
 

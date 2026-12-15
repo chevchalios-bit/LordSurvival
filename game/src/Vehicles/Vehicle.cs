@@ -357,6 +357,30 @@ public partial class Vehicle : CharacterBody3D
         Schmutz = Math.Clamp(Schmutz, 0f, 1f);
     }
 
+    /// <summary>Handlage nach 7 Days (VehicleDef.Hand7L/R, Fahrzeugrahmen bei Lenkung 0) in Weltlage: mit Neigung und Lenkeinschlag gedreht.</summary>
+    public Basis Hand7Welt(Basis hand7)
+    {
+        var b = (_lean ?? (Node3D)this).GlobalTransform.Basis.Orthonormalized() * hand7;
+        if (_steer != null && _steer.GetParent() is Node3D p)
+        {
+            var pb = p.GlobalTransform.Basis.Orthonormalized();
+            var delta = pb * (_steer.Transform.Basis.Orthonormalized() * _steer0.Basis.Orthonormalized().Inverse()) * pb.Inverse();
+            b = delta * b;
+        }
+        return b;
+    }
+
+    /// <summary>Nur Fahrerbild-Werkzeug: Fahrzeug ohne Physik aufrecht hinstellen und Lenker/Lenkrad auf den Einschlag (Radwinkel, rad) drehen.</summary>
+    public void BildLenkung(float steer)
+    {
+        Sim.Steer = steer;
+        if (_lean != null) _lean.Transform = Transform3D.Identity;
+        if (_stand != null) _stand.Transform = _stand0 * new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(Def.StaenderKlapp)), Vector3.Zero);
+        float f = Vierrad ? Def.LenkradFaktor : 1f;
+        if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, steer * f), Vector3.Zero);
+        if (Vierrad) LenkradHaendeSync(steer * f);
+    }
+
     /// <summary>Teile bewegen: Räder, Lenker, Kurbel, Pedale, Ständer, Neigung.</summary>
     private void Pose(float dt)
     {
