@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3214 Einträge:** 2357 Formen im Code, 772 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 633; geplant (Fehllisten, noch nicht gebaut): 88.
+**3224 Einträge:** 2357 Formen im Code, 782 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 643; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -10,15 +10,15 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 
 | Gebäudetyp | GLB-Blöcke | geplant (Fehlliste) |
 |---|---|---|
-| Werkstatt | 283 | 59 |
-| Industrie/Fabrik | 282 | 0 |
-| Laden/Supermarkt | 269 | 0 |
-| Tankstelle | 261 | 29 |
+| Werkstatt | 293 | 59 |
+| Industrie/Fabrik | 292 | 0 |
+| Laden/Supermarkt | 278 | 0 |
+| Tankstelle | 270 | 29 |
 | Wohnhaus | 182 | 0 |
 | Büro | 140 | 0 |
-| Gastronomie | 133 | 0 |
-| Bauernhof | 119 | 0 |
-| Feuerwehr | 62 | 0 |
+| Gastronomie | 134 | 0 |
+| Bauernhof | 128 | 0 |
+| Feuerwehr | 63 | 0 |
 | Werbetafel | 44 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
@@ -424,6 +424,20 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_silo_trichter_2x2 | Silo-Trichter 2×2 | Raster 2×2; 1.806 × 2.0 × 1.806 m (B × H × T) | im Spiel |  |
+
+**Veredelt Fab/PH** (9)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
+| ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
+| ls_block_laborwagen_1x1 | Laborwagen 1X1 | 0.549 x 0.991 x 0.951 m (B x H x T) | im Spiel |  |
+| ls_block_leuchtstofflampe_decke_1x1 | Leuchtstofflampe Decke 1X1 | 0.129 x 0.08 x 0.506 m (B x H x T) | im Spiel |  |
+| ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
+| ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
+| ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
 
 **Zaun** (6)
 
@@ -937,12 +951,13 @@ Bau-Blätter: `docs/poi_plaene/08_bundeswehr_depot_kraehenau.md`, `docs/poi_plae
 
 Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kreisfeuerwehr_hauptwache_kaltenbach.md`
 
-**Ausstattung innen** (6)
+**Ausstattung innen** (7)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_spind_blech_1x1 | Spind Blech 1X1 | 2.179 x 2.047 x 0.527 m (B x H x T) | im Spiel |  |
 | ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
@@ -1182,12 +1197,13 @@ Bau-Blätter: `docs/poi_plaene/75_verkehrslandeplatz_rabenmark.md`
 
 Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_landgasthof_goldener_hirsch.md`, `docs/poi_plaene/31_marktplatz_kaltenbach.md`, `docs/poi_plaene/49_generische_gebaeude_wohnen_land.md`, `docs/poi_plaene/62_waldhotel_zur_alten_eiche.md`
 
-**Ausstattung innen** (11)
+**Ausstattung innen** (12)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_spind_blech_1x1 | Spind Blech 1X1 | 2.179 x 2.047 x 0.527 m (B x H x T) | im Spiel |  |
 | ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
@@ -1490,7 +1506,7 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
 
-**Ausstattung innen** (24)
+**Ausstattung innen** (25)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -1503,6 +1519,7 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
 | ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.018 x 1.02 m (B x H x T) | im Spiel |  |
 | ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_spind_blech_1x1 | Spind Blech 1X1 | 2.179 x 2.047 x 0.527 m (B x H x T) | im Spiel |  |
 | ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
@@ -1784,6 +1801,20 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+
+**Veredelt Fab/PH** (9)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
+| ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
+| ls_block_laborwagen_1x1 | Laborwagen 1X1 | 0.549 x 0.991 x 0.951 m (B x H x T) | im Spiel |  |
+| ls_block_leuchtstofflampe_decke_1x1 | Leuchtstofflampe Decke 1X1 | 0.129 x 0.08 x 0.506 m (B x H x T) | im Spiel |  |
+| ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
+| ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
+| ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
 
 **Wand/Boden Vollblock** (29)
 
@@ -2453,6 +2484,20 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+
+**Veredelt Fab/PH** (9)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
+| ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
+| ls_block_laborwagen_1x1 | Laborwagen 1X1 | 0.549 x 0.991 x 0.951 m (B x H x T) | im Spiel |  |
+| ls_block_leuchtstofflampe_decke_1x1 | Leuchtstofflampe Decke 1X1 | 0.129 x 0.08 x 0.506 m (B x H x T) | im Spiel |  |
+| ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
+| ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
+| ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
 
 **Wand/Boden Vollblock** (29)
 
@@ -3666,6 +3711,20 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_zapfsaeule_super_1x2_aufgeplatzt | Zapfsaeule Super 1X2 Aufgeplatzt | 0.884 x 1.7 x 0.638 m (B x H x T) | auf PC |  |
 | ls_block_zapfsaeule_super_1x2_umgestuerzt | Zapfsaeule Super 1X2 Umgestuerzt | 1.74 x 0.877 x 0.46 m (B x H x T) | auf PC |  |
 
+**Veredelt Fab/PH** (9)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
+| ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
+| ls_block_laborwagen_1x1 | Laborwagen 1X1 | 0.549 x 0.991 x 0.951 m (B x H x T) | im Spiel |  |
+| ls_block_leuchtstofflampe_decke_1x1 | Leuchtstofflampe Decke 1X1 | 0.129 x 0.08 x 0.506 m (B x H x T) | im Spiel |  |
+| ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
+| ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
+| ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
+
 **Zaun** (6)
 
 | ID | Name | Maße | Status | anim. |
@@ -3882,7 +3941,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_sandbox_streu_1x1 | Sandbox Streu 1X1 | 1.0 x 0.78 x 0.605 m (B x H x T) | auf PC |  |
 | ls_block_scheibenwaescher_eimer_1x1 | Scheibenwaescher Eimer 1X1 | 0.52 x 0.805 x 0.5 m (B x H x T) | auf PC |  |
 
-**Ausstattung innen** (24)
+**Ausstattung innen** (25)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -3895,6 +3954,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
 | ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.018 x 1.02 m (B x H x T) | im Spiel |  |
 | ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_spind_blech_1x1 | Spind Blech 1X1 | 2.179 x 2.047 x 0.527 m (B x H x T) | im Spiel |  |
 | ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
@@ -4190,6 +4250,20 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+
+**Veredelt Fab/PH** (9)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
+| ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
+| ls_block_laborwagen_1x1 | Laborwagen 1X1 | 0.549 x 0.991 x 0.951 m (B x H x T) | im Spiel |  |
+| ls_block_leuchtstofflampe_decke_1x1 | Leuchtstofflampe Decke 1X1 | 0.129 x 0.08 x 0.506 m (B x H x T) | im Spiel |  |
+| ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
+| ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
+| ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
 
 **Zaun** (6)
 
@@ -4626,7 +4700,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 |---|---|---|---|
 | Allgemein | 16 | 0 | 16 |
 | Ausstattung außen | 19 | 0 | 19 |
-| Ausstattung innen | 29 | 0 | 29 |
+| Ausstattung innen | 30 | 0 | 30 |
 | Außenanlage/Deko | 16 | 0 | 16 |
 | Bau/Ausstattung | 210 | 208 | 2 |
 | Bauteil (Eigenbau) | 6 | 0 | 6 |
@@ -4654,6 +4728,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Technik/Rohre | 241 | 222 | 19 |
 | Tor/Tür | 8 | 0 | 8 |
 | Treppe/Steg | 97 | 97 | 0 |
+| Veredelt Fab/PH | 9 | 0 | 9 |
 | Wand/Boden Vollblock | 29 | 0 | 29 |
 | Wand/Tür | 5 | 0 | 5 |
 | Wand/Voll | 477 | 477 | 0 |

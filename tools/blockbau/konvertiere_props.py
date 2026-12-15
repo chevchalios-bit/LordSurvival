@@ -7,10 +7,45 @@ from mathutils import Vector
 a = sys.argv[sys.argv.index("--") + 1:]
 cfg = json.load(open(a[0], encoding="utf-8")); out = a[1]; os.makedirs(out, exist_ok=True)
 res = []
+
+def bind_textures(tex_dir):
+    """Bindet PBR-Texturen aus tex_dir an Materialien ohne Basisfarb-Bild (FBX-Importe). Zuordnung ueber Materialname im Dateinamen, sonst Einzelmaterial."""
+    exts = (".png", ".jpg", ".jpeg", ".tga")
+    files = []
+    for r, _, fs in os.walk(tex_dir):
+        files += [os.path.join(r, f) for f in fs if f.lower().endswith(exts)]
+    kinds = {"base": ("basecolor", "base_color", "diffuse", "albedo", "color", "_d."), "rough": ("roughness", "rough", "_r."), "metal": ("metallic", "metalic", "metal", "_m."), "normal": ("normal", "nrm", "_n.")}
+    mats = [m for o in bpy.context.scene.objects if o.type == "MESH" for m in o.data.materials if m]
+    mats = list(dict.fromkeys(mats))
+    for m in mats:
+        m.use_nodes = True; nt = m.node_tree
+        bs = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bs is None: continue
+        if bs.inputs["Base Color"].is_linked: continue
+        key = m.name.lower().replace(" ", "").replace(".001", "")
+        def pick(kind):
+            cands = [f for f in files if any(t in os.path.basename(f).lower() for t in kinds[kind]) and "ambient" not in f.lower() and "_ao" not in f.lower() and "orm" not in os.path.basename(f).lower()]
+            sub = [f for f in cands if key and key[:6] in os.path.basename(f).lower().replace(" ", "").replace("_", "")]
+            if sub: return sorted(sub)[0]
+            if len(mats) == 1 and cands: return sorted(cands)[0]
+            return None
+        for kind in ("base", "rough", "metal", "normal"):
+            f = pick(kind)
+            if not f: continue
+            im = bpy.data.images.load(f); tn = nt.nodes.new("ShaderNodeTexImage"); tn.image = im
+            if kind != "base": im.colorspace_settings.name = "Non-Color"
+            if kind == "base": nt.links.new(tn.outputs["Color"], bs.inputs["Base Color"])
+            elif kind == "normal":
+                nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(tn.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
+            else:
+                sp = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(tn.outputs["Color"], sp.inputs["Color"])
+                nt.links.new(sp.outputs["Green" if kind == "rough" else "Blue"], bs.inputs["Roughness" if kind == "rough" else "Metallic"])
+
 def run(c):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     (bpy.ops.import_scene.fbx(filepath=c["src"]) if c["src"].lower().endswith(".fbx") else bpy.ops.import_scene.gltf(filepath=c["src"]))
     sc = bpy.context.scene
+    if c.get("tex_dir"): bind_textures(c["tex_dir"])
     objs = [o for o in sc.objects if o.type == "MESH"]
     for o in list(objs):
         if "col" in o.name.lower().replace("color", ""):

@@ -17415,6 +17415,12 @@
         "tiefe": 1.003
       },
       {
+        "id": "ls_block_automat_getraenke_1x1",
+        "breite": 0.508,
+        "hoehe": 0.918,
+        "tiefe": 0.376
+      },
+      {
         "id": "ls_block_bahnuebergang_schranke_2m_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -18693,6 +18699,12 @@
         "tiefe": 2
       },
       {
+        "id": "ls_block_klinikwagen_1x1",
+        "breite": 1.059,
+        "hoehe": 0.914,
+        "tiefe": 0.605
+      },
+      {
         "id": "ls_block_kompressor_alt_1x2",
         "breite": 0.598,
         "hoehe": 1.181,
@@ -18715,6 +18727,12 @@
         "breite": 0.24,
         "hoehe": 0.94,
         "tiefe": 0.984
+      },
+      {
+        "id": "ls_block_krankenbett_alt_1x1",
+        "breite": 1.333,
+        "hoehe": 1.303,
+        "tiefe": 2.098
       },
       {
         "id": "ls_block_kuehlraum_tuer_2x2",
@@ -18745,6 +18763,18 @@
         "breite": 1,
         "hoehe": 3,
         "tiefe": 0.13
+      },
+      {
+        "id": "ls_block_laborregal_1x1",
+        "breite": 0.552,
+        "hoehe": 2.5,
+        "tiefe": 1.203
+      },
+      {
+        "id": "ls_block_laborwagen_1x1",
+        "breite": 0.549,
+        "hoehe": 0.991,
+        "tiefe": 0.951
       },
       {
         "id": "ls_block_laden_schaufenster_2x2",
@@ -18811,6 +18841,12 @@
         "breite": 1.545,
         "hoehe": 0.832,
         "tiefe": 0.639
+      },
+      {
+        "id": "ls_block_leuchtstofflampe_decke_1x1",
+        "breite": 0.129,
+        "hoehe": 0.08,
+        "tiefe": 0.506
       },
       {
         "id": "ls_block_lichterkette_girlande_3x1",
@@ -19159,6 +19195,12 @@
         "breite": 0.833,
         "hoehe": 1.849,
         "tiefe": 0.417
+      },
+      {
+        "id": "ls_block_regal_holz_verwittert_1x1",
+        "breite": 1.129,
+        "hoehe": 1.79,
+        "tiefe": 0.637
       },
       {
         "id": "ls_block_regal_stahlrahmen_a_1x2",
@@ -19539,6 +19581,12 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_schrank_metall_rostig_1x1",
+        "breite": 0.676,
+        "hoehe": 1.744,
+        "tiefe": 0.519
+      },
+      {
         "id": "ls_block_schranke_komplett_4x1",
         "breite": 4,
         "hoehe": 1,
@@ -19567,6 +19615,12 @@
         "breite": 0.747,
         "hoehe": 0.839,
         "tiefe": 1.589
+      },
+      {
+        "id": "ls_block_schulbank_alt_1x1",
+        "breite": 0.773,
+        "hoehe": 0.717,
+        "tiefe": 0.523
       },
       {
         "id": "ls_block_schule_spindwand_2x2",
@@ -19651,6 +19705,12 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 1.047
+      },
+      {
+        "id": "ls_block_spind_blech_1x1",
+        "breite": 2.179,
+        "hoehe": 2.047,
+        "tiefe": 0.527
       },
       {
         "id": "ls_block_spind_rostig_schluessel_1x1",
