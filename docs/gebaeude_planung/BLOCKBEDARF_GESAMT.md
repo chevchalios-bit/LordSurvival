@@ -123,7 +123,7 @@ Die Reihenfolge der gemeinsamen Familien (Schild, Wandsets, Dach, Hallen, Lampen
 | 77 | Landhandel Rabenmark & Getreidesilo Krähenau | Emblem Ähren/Silo/Rabe LH-01, Schild „Landhandel Rabenmark“ LH-02, Annahme-Schild „Erntezeit täglich“, Waage-Hinweis. |
 | 78 | Autohaus Rabenmark & KFZ-Prüfstelle Kaltenbach (Industriestraße 12) | Emblem Lenkrad/Schlüssel/Flügel AR-01, Fassadenschrift „Autohaus Rabenmark“ AR-02, Prüfstelle-Schild „KFZ-Prüfstelle“ AR-03, Plaketten-Hinweis, Hausnummer. |
 
-**Lore-Farben:** Die Blätter nennen keine festen Firmenfarben, Farbe/Logo je Schild kommt aus dem Billboard-Katalog (`_billboards`, 85 Stück, PC). Planer-Bitte an den Block-Bauer: Schilder-Blöcke mit austauschbarer Hauptfarbe und Logo-Textur bauen (Lore-Farbe als Materialparameter), damit ein Block mehrere Marken trägt. [Offen] feste Markenfarben je Lore-Firma beim Lore-Autor klären.
+**Lore-Farben:** Die Blätter nennen keine festen Firmenfarben, Farbe/Logo je Schild kommt aus dem Billboard-Katalog (`_billboards`, 85 Stück, PC). Planer-Bitte an den Block-Bauer: Schilder-Blöcke mit austauschbarer Hauptfarbe und Logo-Textur bauen (Lore-Farbe als Materialparameter), damit ein Block mehrere Marken trägt. **Entschieden (Lord 15.12. 20:43):** Markenfarben dürfen Planer und Block-Bauer selbst wählen (je Firma eine stimmige Hauptfarbe, Logo-Textur austauschbar). Einzige Vorgabe: **Lursch's 3D Druck (bb_48, Gewerbegebiet Lindenau, Blatt 28) bekommt Grün.**
 
 ## Teil D – Vorschlag Bau-Reihenfolge nach Häufigkeit
 1. Schildfamilie + Pylon/Wegweiser (43 Blätter) und Dach-/Gliederungsfamilie (Teil B Zeile 1–3, alle Blätter).
