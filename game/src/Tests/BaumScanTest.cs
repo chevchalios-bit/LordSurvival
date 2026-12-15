@@ -28,6 +28,7 @@ public static class BaumScanTest
         Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz + Waldboden (Farn/Totast ohne Schatten) nur nah, fern = nur Impostor", Halter);
         Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
         Try("Stufe 5 R3: Abschnitt-Laubbäume = Birken, mit LS_AUS=birken alte Laubbäume (MakeLaub-Verdrahtung)", Verdrahtung);
+        Try("Stufe 5b Spielweg: echter Abschnitt (BaumOrte LORD-16 → TerrainManager.MakeLaub) setzt Farne/Totäste, Gegenprobe LS_AUS=waldboden = 0", WaldbodenSpielweg);
         Try("Stufe 5 R3: Überblendung voll ↔ Impostor um BirkeNahM (Fade Self, Rand > 0)", Ueberblendung);
         _tm?.Free(); _tm = null;
         return res;
@@ -155,5 +156,29 @@ public static class BaumScanTest
             return (ok, $"nah {voll.Count} Formen/{summe} Bäume + {unter} Jungbirken + {farne} Farne/{aeste} Totäste + {imp.Count} Impostor, fern {mmF.Count}");
         }
         finally { nah.Free(); fern.Free(); }
+    }
+
+    private static (bool, string) WaldbodenSpielweg()
+    {
+        // Spielweg wie im Release: Baumstandorte eines dichten Waldabschnitts aus der Welt, dann der Abschnittsbau des TerrainManager
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int cx = (int)MathF.Floor((-1128f + w.Half) / TerrainManager.ChunkSize), cz = (int)MathF.Floor((-562f + w.Half) / TerrainManager.ChunkSize);
+        var orte = new List<(Transform3D tr, bool pine, int t)>();
+        TerrainManager.BaumOrte(w, cx, cz, orte);
+        var laub = orte.Where(o => !o.pine).Select(o => o.tr).ToList();
+        var mitte = new Vector3(-w.Half + (cx + 0.5f) * TerrainManager.ChunkSize, 0, -w.Half + (cz + 0.5f) * TerrainManager.ChunkSize);
+        var tm = Tm();
+        int Zaehle(Node3D n, string art) => n.GetChildren().OfType<MultiMeshInstance3D>().Where(m => m.Name.ToString().StartsWith(art)).Sum(m => m.Multimesh.InstanceCount);
+        int f0 = TreeModels.FarneGesetzt;
+        var an = tm.MakeLaub(laub, 0, mitte);
+        int farne = Zaehle(an, "Farn"), aeste = Zaehle(an, "Totast"), zaehler = TreeModels.FarneGesetzt - f0;
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("waldboden", true);
+        Node3D aus;
+        try { aus = tm.MakeLaub(laub, 0, mitte); }
+        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("waldboden", false); }
+        int farneAus = Zaehle(aus, "Farn") + Zaehle(aus, "Totast");
+        an.QueueFree(); aus.QueueFree();
+        bool ok = laub.Count >= 5 && farne >= laub.Count && aeste > 0 && zaehler == farne && farneAus == 0;
+        return (ok, $"Abschnitt {cx},{cz}: {laub.Count} Laubbäume, {farne} Farne, {aeste} Totäste, Zähler {zaehler}; LS_AUS=waldboden: {farneAus}");
     }
 }

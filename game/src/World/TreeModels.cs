@@ -203,6 +203,8 @@ public static class TreeModels
     public static readonly string[] FarnNamen = { "farn_01", "farn_02", "farn_03", "farn_04" };
     public static readonly string[] TotastNamen = { "aeste_01", "aeste_02", "aeste_03" };
     private const string BodenPfad = "res://assets/baeume/boden/";
+    /// <summary>Spielnachweis (Prüfliste W): Summe der im Spiel gesetzten Farne seit Start (Logzeile im Bildmodus).</summary>
+    public static int FarneGesetzt;
     private static readonly Dictionary<string, Mesh> _boden = new();
 
     /// <summary>Netz eines Waldboden-Stücks (Material aus dem glb), null wenn es fehlt.</summary>
@@ -253,6 +255,7 @@ public static class TreeModels
             }
         }
         Setzen(FarnNamen, farn, nahM * 0.4f, "Farn");
+        for (int i = 0; i < farn.Length; i++) if (Bodenstueck(FarnNamen[i]) != null) FarneGesetzt += farn[i].Count;
         Setzen(TotastNamen, ast, nahM * 0.25f, "Totast");
     }
 
@@ -457,7 +460,9 @@ public static class TreeModels
         var sw = System.Diagnostics.Stopwatch.StartNew();
         foreach (var n in BirkenNamen) Birke(n);
         foreach (var n in JungbirkenNamen) Birke(n);
-        foreach (var n in FarnNamen.Concat(TotastNamen)) Bodenstueck(n);   // Waldboden (Stufe 5b) ebenfalls im Ladebild
+        int bodenDa = 0;   // Waldboden (Stufe 5b) ebenfalls im Ladebild; fehlende Netze laut melden (PC 15.12.: still ohne Farne)
+        foreach (var n in FarnNamen.Concat(TotastNamen)) { if (Bodenstueck(n) != null) bodenDa++; else GD.PushError($"WALD Boden: {BodenPfad}{n}.glb fehlt (Import/Export?)"); }
+        GD.Print($"WALD Boden: {bodenDa}/{FarnNamen.Length + TotastNamen.Length} Netze geladen");
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }

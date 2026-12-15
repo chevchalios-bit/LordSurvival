@@ -915,6 +915,7 @@ public partial class Main : Node3D
                 await Shot("wald_innen_morgen", w0, 1.7f, w0 + sonne * 60f, 0.12f, hour: 7.5, wxo: WeatherKind.Klar);
                 await Shot("wald_innen_morgen_weg", w0, 1.7f, w0 - sonne * 60f, 0.05f, hour: 7.5, wxo: WeatherKind.Klar);
                 await Shot("wald_boden_mittag", w0, 1.7f, bodenZiel, -0.2f, hour: 12.5, wxo: WeatherKind.Klar);
+                GD.Print($"BILD Waldboden: {TreeModels.FarneGesetzt} Farne gesetzt seit Start (Gegenprobe LS_AUS=waldboden → 0)");
             }
             else GD.Print("BILD Waldinnen: keine Stelle gefunden");
         }
