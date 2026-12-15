@@ -10,6 +10,9 @@ Branch `claude/endgrafik-lichtschaechte`, Basis main ed82c23, ein Commit. Anlass
 | Abschaltbar, kein eigener Pass | 13 GPU | „Schatten, Partikel, Reflexionen und volumetrischen Nebel nach gemessener GPU-Zeit skalieren.“ |
 | Schrift/Logos | – | keine |
 
+## Quellenprüfung (Lord-Regel 15.12. 18:16)
+Geprüft: Fab-Datenbank (KATSU God Rays, Pterosoft Illuminate = nur Unreal-Blueprints/Materialien, nicht übertragbar), HDRI-Starterpaket (nur Himmelsbilder, keine Strahlen), BlenderKit (Offline-Renderszenen, nichts für Echtzeit), 7-Days-Daten in I:\7 Days Mods (XML-Konfiguration, keine Lichttechnik übertragbar). Grund für den Eigenbau: Godot hat den Volumennebel schon an, zwei Zahlen reichen; jede fremde Lösung wäre ein zusätzlicher Pass mit Kosten.
+
 ## Änderung
 - `Endgrafik.Lichtschacht(sunLow, day, cloud)` → (Volumenenergie der Sonne 1…4, Zusatzdichte 0…0,006), weicher Übergang (smoothstep).
 - `EnvController`: setzt `Sun.LightVolumetricFogEnergy` und addiert die Dichte; `LS_AUS=lichtschaechte` = alter Stand.
