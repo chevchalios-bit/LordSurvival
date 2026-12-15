@@ -21,14 +21,16 @@ public static class VfxWandBruchSpec
         var b = VfxCatalog.Break(s);
         switch (s)
         {
-            case Surface.Brick:   b.PuffColor = new Color(0.66f, 0.36f, 0.27f, 0.78f); b.ChunkColor = new Color(0.58f, 0.26f, 0.17f); break;   // rötlicher Ziegelstaub
-            case Surface.Concrete: b.PuffColor = new Color(0.62f, 0.62f, 0.60f, 0.80f); break;                                                  // grauer Betonstaub
+            case Surface.Brick:   b.PuffColor = new Color(0.56f, 0.43f, 0.38f, 0.52f); b.ChunkColor = new Color(0.58f, 0.26f, 0.17f); break;   // rötlicher Ziegelstaub
+            case Surface.Concrete: b.PuffColor = new Color(0.62f, 0.62f, 0.60f, 0.55f); break;                                                  // grauer Betonstaub
             case Surface.Wood:    b.Puff *= 0.35f; b.Chunks = Mathf.Min(1f, b.Chunks * 1.3f); b.PuffColor = new Color(0.60f, 0.50f, 0.38f, 0.40f); break;   // Späne, wenig Staub
             case Surface.Metal:   b.Sparks = 1f; b.Chunks = Mathf.Max(b.Chunks, 0.25f); b.Puff *= 0.5f; break;                                  // Funken und Fetzen
         }
         if (bewehrt) { b.Chunks = Mathf.Min(1f, b.Chunks + 0.25f); b.Sparks = Mathf.Max(b.Sparks, 0.25f * k); b.ChunkColor = new Color(0.5f, 0.5f, 0.48f); b.Size *= 1.15f; }
-        b.Size *= 0.45f + 1.1f * k;
-        b.Chunks *= 0.35f + 0.65f * k; b.Puff = Mathf.Min(1f, b.Puff * (0.4f + 0.6f * k));
+        b.Size *= 0.7f + 0.9f * k;
+        // kleine Treffer: feiner, durchscheinender Staub; große Wolken dünner, damit das Loch sichtbar bleibt
+        b.PuffColor.A *= k < 0.5f ? Mathf.Lerp(0.45f, 1f, k * 2f) : Mathf.Lerp(1f, 0.65f, (k - 0.5f) * 2f);
+        b.Chunks = Mathf.Min(1f, b.Chunks * (0.5f + 0.5f * k) + 0.15f); b.Puff = Mathf.Min(1f, b.Puff * (0.3f + 0.7f * k));
         b.Speed *= 0.7f + 0.8f * k;
         if (art == EinschlagArt.Explosion) { b.Speed *= 1.4f; b.Spread = 100f; b.Sparks = Mathf.Max(b.Sparks, 0.4f); }
         else if (art == EinschlagArt.Projektil) { b.Spread = 40f; b.Puff *= 0.5f; b.Size *= 0.6f; }
