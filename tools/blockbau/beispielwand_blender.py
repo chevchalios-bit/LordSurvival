@@ -21,20 +21,20 @@ for j in range(4):
     for i in range(5):
         if j == 0 and i in (1, 2, 3): continue
         if j in (1, 2) and i in (1, 2, 3): continue
-        if j in (1, 2) and i in (0, 4): continue
+        if j == 1 and i in (0, 4): continue
+        if j == 2 and i in (0, 4): continue
         A.append(("krone" if j == 3 else "voll", "beschaedigt" if (i + j) % 4 == 0 else V, i, j))
-A += [("bruch_o_100_050", "beschaedigt", 1, 0), ("bruch_o_050_050", "zerstoert", 2, 0), ("bruch_o_050_100", "beschaedigt", 3, 0),
-      ("bruch_s_l_025_050", "zerstoert", 0, 1), ("bruch_s_l_050_025", "beschaedigt", 0, 2),
-      ("bruch_s_r_025_050", "beschaedigt", 4, 1), ("bruch_s_r_050_025", "zerstoert", 4, 2),
-      ("halb_oben", V, 1, 2), ("viertel_ol", V, 3, 2), ("viertel_or", V, 2, 2)]
+A += [("bruch_o_100_050", "beschaedigt", 1, 0), ("bruch_o_050_025", "zerstoert", 2, 0) if False else ("bruch_o_050_050", "zerstoert", 2, 0), ("bruch_o_050_100", "beschaedigt", 3, 0),
+      ("bruch_s_l_050_075", "zerstoert", 0, 2), ("bruch_s_l_075_050", "beschaedigt", 0, 1) if False else ("bruch_s_l_025_050", "zerstoert", 0, 1),
+      ("bruch_s_r_050_075", "beschaedigt", 4, 2), ("bruch_s_r_025_050", "zerstoert", 4, 1),
+      ("bruch_u_025_050", "beschaedigt", 1, 2), ("bruch_u_050_025", "zerstoert", 2, 2), ("bruch_u_025_075", "beschaedigt", 3, 2)]
 wall(0.0, A)
 B = []
 for j in range(3):
     for i in range(3):
-        if (i, j) == (1, 1): continue
+        if (i, j) in ((1, 1), (1, 0), (1, 2), (0, 1), (2, 1)): continue
         B.append(("krone" if j == 2 else "voll", "beschaedigt" if (i, j) in ((0, 2), (2, 0)) else V, i, j))
-B = [b for b in B if (b[2], b[3]) != (1, 0)] + [("bruch_o_050_050", "zerstoert", 1, 0)]
-B = [b for b in B if (b[2], b[3]) != (1, 2)] + [("halb_oben", V, 1, 2)]
+B += [("bruch_o_025_075", "zerstoert", 1, 0), ("bruch_u_050_025", "beschaedigt", 1, 2), ("bruch_s_l_075_050", "zerstoert", 0, 1), ("bruch_s_r_050_075", "beschaedigt", 2, 1)]
 wall(7.0, B)
 for (f, z, x, y, r) in [("schutt_gross", "zerstoert", 2.0, -0.8, 0.3), ("schutt_mittel", "beschaedigt", 1.0, -0.9, 1.0), ("schutt_klein", "beschaedigt", 3.0, -1.2, 2.0),
                        ("schutt_mittel", "zerstoert", 3.8, -0.7, 0.5), ("schutt_klein", "verwittert", 1.9, -1.6, 4.0), ("schutt_gross", "beschaedigt", 7.7, -0.8, 1.2), ("schutt_klein", "zerstoert", 8.8, -1.0, 2.5)]:

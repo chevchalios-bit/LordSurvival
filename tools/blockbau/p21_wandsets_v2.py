@@ -15,7 +15,9 @@ FEN = P.FENSTER
 FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
 TEILE = ["halb_unten", "halb_oben", "halb_links", "halb_rechts", "viertel_ul", "viertel_ur", "viertel_ol", "viertel_or"]          # Halb-/Viertelbloecke (Lord 15.12. 21:07)
 BRUCH = ["bruch_o_100_050", "bruch_o_050_100", "bruch_o_075_025", "bruch_o_025_075", "bruch_o_100_025", "bruch_o_025_100", "bruch_o_050_050", "bruch_o_075_075",
-         "bruch_s_l_025_050", "bruch_s_l_050_025", "bruch_s_r_025_050", "bruch_s_r_050_025"]      # Bruchbloecke: Randhoehen 0,25/0,5/0,75/1,0 an den Blockgrenzen, Nachbarn schliessen an
+         "bruch_s_l_025_050", "bruch_s_l_050_025", "bruch_s_r_025_050", "bruch_s_r_050_025",
+         "bruch_s_l_075_050", "bruch_s_l_050_075", "bruch_s_r_075_050", "bruch_s_r_050_075",
+         "bruch_u_025_050", "bruch_u_050_025", "bruch_u_025_025", "bruch_u_050_050", "bruch_u_075_025", "bruch_u_025_075"]      # Bruchbloecke: Randhoehen 0,25/0,5/0,75/1,0 an den Blockgrenzen, Nachbarn schliessen an
 SCHUTT = ["schutt_klein", "schutt_mittel", "schutt_gross"]
 REGIONEN = {"halb_unten": (-0.5, 0.5, 0.0, 0.5), "halb_oben": (-0.5, 0.5, 0.5, 1.0), "halb_links": (-0.5, 0.0, 0.0, 1.0), "halb_rechts": (0.0, 0.5, 0.0, 1.0),
             "viertel_ul": (-0.5, 0.0, 0.0, 0.5), "viertel_ur": (0.0, 0.5, 0.0, 0.5), "viertel_ol": (-0.5, 0.0, 0.5, 1.0), "viertel_or": (0.0, 0.5, 0.5, 1.0)}
@@ -157,7 +159,7 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                 xc = (qx0 + qx1) / 2; yc = (qy0 + qy1) / 2
                 full = qx1 - qx0 >= BRICK_L - 1e-3 and qy1 - qy0 >= BRICK_H - FUGE - 1e-3
                 dz = (rng.random() - 0.5) * 0.004
-                if remF(xc, yc):
+                if remF(xc, yc) or (not WIN_ON[0] and (remF(qx0 + 0.012, qy0 + 0.006) and remF(qx1 - 0.012, qy0 + 0.006) or remF(xc, qy0 + 0.006) and remF(xc, qy1 - 0.006) or remF(qx0 + 0.012, qy1 - 0.006) and remF(qx1 - 0.012, qy1 - 0.006))):
                     if hint_layer and not remT(xc, yc):
                         mt = D["M"][int(rng.integers(len(D["M"])))]
                         m.box(mt, qx0 + 0.004, qx1 - 0.004, qy0 + 0.003, qy1 - 0.003, RZ - 0.002, RZ + 0.016 + rng.random() * 0.006, ch=0.0025, col=False)
@@ -167,7 +169,8 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                     cut = 0.35 + 0.4 * rng.random(); ox0, ox1 = qx0, qx1
                     if rng.random() < 0.5: qx1 = qx0 + BRICK_L * cut; rx0, rx1 = qx1 + 0.004, ox1
                     else: qx0 = qx1 - BRICK_L * cut; rx0, rx1 = ox0, qx0 - 0.004
-                    if rx1 - rx0 > 0.02:
+                    rxc = (rx0 + rx1) / 2
+                    if rx1 - rx0 > 0.02 and not remF(rxc, yc) and not remF(rx0 + 0.01, yc) and not remF(rx1 - 0.01, yc):
                         m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.004, ZC + 0.002 + rng.random() * 0.006, ch=0.0015, col=False)
                 mt = D["M"][int(rng.integers(len(D["M"])))]
                 if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
@@ -351,7 +354,7 @@ def schutt_block(art, form, zust):
     if art == "klinker":
         boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (124, 74, 56), (88, 56, 50), (168, 104, 78)]
         mats = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
-        staub = C.flach((128, 94, 78) if v != 'heil' else (140, 100, 82), "ls_ziegelstaub", 0.97)
+        staub = C.flach((112, 100, 92), "ls_ziegelstaub", 0.97)
     elif art == "holz":
         mats = [P.defs("holz", zust)["M"][k] for k in range(5)]; staub = C.flach((60, 48, 38), "ls_holzstaub", 0.9)
     else:
@@ -427,6 +430,11 @@ def block(art, form, zust):
             jag = [0.0] + [(bn.random() - 0.5) * 0.26 for _ in range(4)] + [0.0]
             prof = lambda x, a_=a_, b_=b_, jag=jag: float(np.interp(x, [-0.5 + 0.2 * k for k in range(6)], [a_ + (b_ - a_) * (k / 5.0) + jag[k] for k in range(6)]))
             SHAPE[0] = lambda x, y, prof=prof: y > prof(x) + 1e-6
+        elif pr[1] == "u":     # Unterkante: haengendes Restmauerwerk, Tiefe a (links) -> b (rechts), Zacken
+            a_, b_ = int(pr[2]) / 100.0, int(pr[3]) / 100.0
+            jag = [0.0] + [(bn.random() - 0.5) * 0.24 for _ in range(4)] + [0.0]
+            prof = lambda x, a_=a_, b_=b_, jag=jag: 1.0 - float(np.interp(x, [-0.5 + 0.2 * k for k in range(6)], [a_ + (b_ - a_) * (k / 5.0) + jag[k] for k in range(6)]))
+            SHAPE[0] = lambda x, y, prof=prof: y < prof(x) - 1e-6
         else:                  # Seitenkante: massiv auf der einen Seite, ausgebrochene Kante nach aussen
             a_, b_ = int(pr[3]) / 100.0, int(pr[4]) / 100.0; jag = [0.0] + [(bn.random() - 0.5) * 0.24 for _ in range(4)] + [0.0]
             prof = lambda y, a_=a_, b_=b_, jag=jag: float(np.interp(y, [0.2 * k for k in range(6)], [a_ + (b_ - a_) * (k / 5.0) + jag[k] for k in range(6)]))
@@ -453,7 +461,7 @@ def block(art, form, zust):
     if art == "klinker":
         kern(m, D, art, y1, remF, remT, True, form)
         klinker_relief(m, D, rng, remF, remT, y0, y1)
-        if zust in ("beschaedigt", "zerstoert"): schutt(m, D, rng, blobs[:1], n=7)
+        if zust in ("beschaedigt", "zerstoert") and form in ("voll", "sockel", "ende", "krone") and y0 <= 0.0: schutt(m, D, rng, blobs[:1], n=7)
         if form != "ecke" or True: pass
     elif art == "holz":
         kern_h(m, D, art, y1, remF, remT, form)
