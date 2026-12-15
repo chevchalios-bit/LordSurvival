@@ -52,3 +52,4 @@ Fremdmodelle, die in den Bau-Blättern als Übergang genannt sind, sollen durch 
 | Fab Hausnummer/Wandleuchten (WS-11, WH-01) | WH-01, WS-11/TKx-17 (eigen) | A |
 | Fahrzeuge (Fab roh: Fire_Truck, ZIS, PAZ, Semi) | bleiben Modelle (keine Blöcke), Lizenz/Qualität durch Verteiler | – |
 Mega-Prompt v1.3: Bauer und Prüfer prüfen „eigener Block verwendet, wo vorhanden?“; Fremdmodell nur mit Begründung im QS_CHECK.
+Präzisierung Lord 15.12.: Fab/Fremd nur, wo ein eigener Block in AAA-Qualität und Detail nicht machbar ist (Begründung im QS_CHECK).
