@@ -30,6 +30,7 @@ public static class EndgrafikTest
         Try("Endgrafik: Abendhimmel oben grau statt mauve (Z3), Gegenprobe alter Zenit mauve", AbendHimmel);
         Try("Endgrafik: Himmels-Hash ganzzahlig (keine Facettenkanten in Schleierwolken, Fund 15.12.)", HimmelHash);
         Try("Endgrafik: Hochskalierung FSR 2 (Stufen 67/59/50 %, FXAA aus), aus = alter Weg, Standard aus (10e)", HochskalierungPruefen);
+        Try("Endgrafik: Hochskalierung verdrahtet (Main.ApplyQuality liest Einstellung + Anwenden, MainUi wendet bei Änderung an)", HochskalierungVerdrahtung);
         Try("Endgrafik: EnvController mit Farbabstimmung 0 = ACES, Sättigung 0,92, keine LUT; 1 = AgX + LUT", Umgebung);
         return res;
     }
@@ -65,6 +66,20 @@ public static class EndgrafikTest
             return (fsr && klemm && aus && std && rund, $"fsr {fsr}, klemm {klemm}, aus {aus}, Standard aus {std}, gespeichert {rund}");
         }
         finally { vp.Free(); }
+    }
+
+    /// <summary>Quelltext-Wächter (Code-QS P1): rot, sobald einer der beiden Aufrufwege fehlt.</summary>
+    private static (bool, string) HochskalierungVerdrahtung()
+    {
+        string Lies(string res) => System.IO.File.ReadAllText(ProjectSettings.GlobalizePath(res));
+        string main = Lies("res://src/Main.cs"), ui = Lies("res://src/MainUi.cs");
+        int a = main.IndexOf("private void ApplyQuality()", StringComparison.Ordinal);
+        int e = a < 0 ? -1 : main.IndexOf("\n    }\n", a, StringComparison.Ordinal);
+        string rumpf = a < 0 || e < 0 ? "" : main[a..e];
+        bool liest = System.Text.RegularExpressions.Regex.IsMatch(rumpf, @"_hochskalierung\s*=\s*Math\.Clamp\(UI\.Menu\.GameSettings\.Current\.Hochskalierung");
+        bool wendet = System.Text.RegularExpressions.Regex.IsMatch(rumpf, @"Hochskalierung\.Anwenden\(\s*\w+\s*,\s*_hochskalierung");
+        bool uiWeg = System.Text.RegularExpressions.Regex.IsMatch(ui, @"_hochskalierung\s*!=\s*Math\.Clamp\(s\.Hochskalierung[^\n]*ApplyQuality\(\)");
+        return (liest && wendet && uiWeg, $"ApplyQuality liest Einstellung {liest}, ruft Anwenden {wendet}, MainUi wendet bei Änderung an {uiWeg}");
     }
 
     private static float Sat(Vector3 c) { float mx = MathF.Max(c.X, MathF.Max(c.Y, c.Z)), mn = MathF.Min(c.X, MathF.Min(c.Y, c.Z)); return mx <= 0 ? 0 : (mx - mn) / mx; }

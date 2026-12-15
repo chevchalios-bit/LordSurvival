@@ -5,6 +5,7 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 
 | Datei(en) im Spiel | Inhalt | Quelle | Lizenz | Nennung Pflicht? | Stand |
 |---|---|---|---|---|---|
+| keine eigene Datei (Godot-Engine, `Viewport.Scaling3DMode = Fsr2`, genutzt in `game/src/Render/Hochskalierung.cs`) | Hochskalierung FSR 2 im Grafikmenü | AMD FidelityFX Super Resolution 2, in Godot 4.7 eingebaut (Engine-Quelle `thirdparty/amd-fsr2`, Original github.com/GPUOpen-Effects/FidelityFX-FSR2) | MIT (AMD) | Lizenztext steht in Godots `COPYRIGHT.txt`, das mit der Engine ausgeliefert wird | 15.12.2026 |
 | `game/assets/zombies/zm_*`, `zw_*` (Netze `_lod0/_lod1.res`, Texturen `_albedo/_normal/_rough.res`) | Körper, Haut, Kleidung, Schuhe, Haare, Augen der 8 Test-Zombies | MakeHuman „makehuman_system_assets“, erzeugt mit MPFB 2.0.18 (makehumancommunity.org) | CC0 1.0 | nein (freiwillig in den Mitwirkenden) | Testbetrieb, 6.12.2026 |
 | `game/assets/zombies/*_vpos.res`, `*_vnrm.res` (VAT) | Bewegungen idle, gehen, schlurfen, rennen, treffer, umfallen, liegen | Quaternius „Universal Animation Library“ (Standard), auf das MPFB-Skelett „game_engine“ übertragen | CC0 1.0 | nein | Testbetrieb |
 | dieselben VAT | angriff, kriechen, Zombie-Haltung, Zucken | eigenes Werk (Asset-Thread, Skripte in Projektdateien `lordsurvival/assets/zombies/werkzeug/`) | eigenes Werk | – | Testbetrieb |

@@ -18,3 +18,12 @@ Standard aus = unverändert gegenüber main. Mit FSR 2: weniger Pixel, dafür FS
 
 ## V – Bilder
 Bewegtschärfe/Geisterbilder (Gras, Laub, Zäune vor Himmel) nur am PC beurteilbar: Bildpaar aus/Qualität im Tageslauf, an Bild-QS.
+
+## Runde 2 (Code-QS-Befunde 15.12.)
+- **P1 Lizenz:** docs/LIZENZEN.md hat jetzt die Zeile „FSR 2 (AMD FidelityFX Super Resolution 2, in Godot 4.7 eingebaut, MIT)“ mit Quelle (Engine `thirdparty/amd-fsr2`, github.com/GPUOpen-Effects/FidelityFX-FSR2).
+- **P1 Verdrahtung:** neuer Test „Endgrafik: Hochskalierung verdrahtet“ (Quelltext-Wächter): `Main.ApplyQuality` muss die Einstellung lesen (`_hochskalierung = Math.Clamp(UI.Menu.GameSettings.Current.Hochskalierung …)`) und `Hochskalierung.Anwenden(vp, _hochskalierung …)` rufen; `MainUi` muss bei geänderter Hochskalierung `ApplyQuality()` auslösen.
+  - Gegenprobe 1: Zeile `_hochskalierung = …` in Main.cs entfernt → Test ROT („liest Einstellung False“).
+  - Gegenprobe 2: Bedingung `_hochskalierung != …` in MainUi.cs entfernt → Test ROT („MainUi wendet bei Änderung an False“).
+  - Wiederhergestellt → grün; EndgrafikTest 30/30.
+- **P2 TAA-Zeile:** bleibt grau neben FSR (FSR 2 bringt eigenes zeitliches Glätten; TAA zusätzlich wäre doppelt). Vorschlag: Hinweistext „bei FSR 2 nicht nötig“ – Entscheidung Ober-QS/UI.
+- **Selbstnote:** 9/10 (Funktion vollständig, Standard aus, 0 B je Bild; Bildwirkung erst mit PC-Beleg).
