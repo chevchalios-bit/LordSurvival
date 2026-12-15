@@ -14,12 +14,15 @@ public partial class AudioHub : Node
     public readonly SoundBank Bank = new();
     public WeatherAudio Weather { get; private set; }
     public AtmoAudio Atmo { get; private set; }
-    AudioStreamPlayer3D[] _steps, _world, _zomb, _weap, _shot, _hand;
+    AudioStreamPlayer3D[] _steps, _world, _zomb, _weap, _shot, _hand, _shotWet, _casing;
+    float _indoorF, _townF, _openF; RoomKind _roomK = RoomKind.Haus;
+    int _wetNext, _casNext;
+    readonly Verzoegert[] _later = new Verzoegert[24]; int _laterN;
     AudioStreamPlayer[] _ui;
     int _stepNext, _worldNext, _uiNext, _zombNext, _weapNext, _shotNext, _handNext;
 
     /// <summary>Klangordner, die beim Start geladen werden (res://assets/sounds/…).</summary>
-    public static readonly string[] Folders = { "wetter", "schritte", "oberflaeche", "atmo", "welt", "zombies", "waffen" };
+    public static readonly string[] Folders = { "wetter", "schritte", "oberflaeche", "atmo", "welt", "zombies", "waffen", "fahrzeuge" };
 
     public override void _EnterTree()
     {
@@ -36,6 +39,8 @@ public partial class AudioHub : Node
         _zomb = Pool3D(12, AudioBuses.Zombies, 50f);   // Stimmenbegrenzung Zombies 12 (KLANGREGELN 5)
         _weap = Pool3D(8, AudioBuses.Waffen, 30f);     // Nahkampf
         _shot = Pool3D(6, AudioBuses.Waffen, 400f);
+        _shotWet = Pool3D(6, AudioBuses.Waffen, 400f);   // Hall-Anteil des Schusses auf dem Raum-Bus (nur nass)
+        _casing = Pool3D(8, AudioBuses.Welt, 25f);       // Hülsen
         _hand = Pool3D(4, AudioBuses.Spieler, 12f);    // Waffenhandhabung (Nachladen, Zielen, Bewegung)    // Schüsse eigener Pool: ein Treffer schneidet nie einen Schuss ab (Ober-QS P2)
         _ui = new AudioStreamPlayer[6];
         for (int i = 0; i < _ui.Length; i++) { _ui[i] = new AudioStreamPlayer { Bus = AudioBuses.UI }; AddChild(_ui[i]); }
@@ -47,6 +52,7 @@ public partial class AudioHub : Node
     private void ProcessGemessen(double delta)
     {
         if (Bank.Pending > 0 && Bank.Poll() == 0) GD.Print($"Klang: Hintergrundladen fertig nach {(Time.GetTicksUsec() - _t0) / 1000.0:0} ms");
+        if (_laterN > 0) TickVerzoegert((float)delta);
     }
 
     public override void _ExitTree() { if (Instance == this) Instance = null; }
@@ -73,7 +79,7 @@ public partial class AudioHub : Node
     public void Precip(float regen, float schnee) { Weather.Rain = regen * (1f - Math.Clamp(schnee, 0f, 1f)); Weather.Snow = schnee; Atmo.Rain = regen; }
     public void SetWind(float wind) { Weather.Wind = wind; Atmo.Wind = wind; }
     /// <summary>Innenanteil 0..1 (z. B. EnvController.IndoorFactor), Dachart über dem Spieler und Raumart für den Raumton.</summary>
-    public void Indoor(float f, RoofKind roof = RoofKind.Holz, RoomKind room = RoomKind.Haus) { Weather.Indoor = f; Weather.Roof = roof; Atmo.Indoor = f; Atmo.Room = room; }
+    public void Indoor(float f, RoofKind roof = RoofKind.Holz, RoomKind room = RoomKind.Haus) { _indoorF = f; _roomK = room; Weather.Indoor = f; Weather.Roof = roof; Atmo.Indoor = f; Atmo.Room = room; }
 
     // ---------- Umgebung (Atmo je Biom) ----------
     /// <summary>Je Bild oder alle paar Bilder: Biom-Gewichte am Spieler (7 Werte wie WorldGen.BiomeMaps, Summe etwa 1),
@@ -81,6 +87,7 @@ public partial class AudioHub : Node
     public void Ambience(ReadOnlySpan<float> biome, float daylight, float town = 0f, float brook = 0f, float river = 0f)
     {
         for (int i = 0; i < AtmoAudio.BiomeCount; i++) Atmo.Biome[i] = i < biome.Length ? biome[i] : 0f;
+        _townF = town; _openF = 0f; for (int i = 3; i < AtmoAudio.BiomeCount && i < biome.Length; i++) _openF += biome[i];
         Atmo.Daylight = daylight; Atmo.Town = town; Atmo.Brook = brook; Atmo.River = river;
     }
     /// <summary>Blitz an Weltposition; Donner kommt nach Entfernung/343 s.</summary>
@@ -150,12 +157,96 @@ public partial class AudioHub : Node
     /// <summary>Tür auf/zu. metal = Metalltür (Bunker, Gewerbe), sonst Holz.</summary>
     public void Door(Vector3 pos, bool metal, bool open) => Play3D(DoorKey(metal, open), pos, 0f, 40f);
 
-    /// <summary>Schuss an der Mündung, hörbar bis 400 m. waffe = Schlüsselteil (Item-Id, z. B. makarov_pm): Dateien schuss_&lt;waffe&gt;_NN.ogg in waffen/.</summary>
+    /// <summary>Schuss an der Mündung, hörbar bis 400 m. waffe = Schlüsselteil (Item-Id, z. B. makarov_pm): Dateien schuss_&lt;waffe&gt;_NN.ogg in waffen/.
+    /// Der Klang kommt trocken auf dem Waffen-Bus und zusätzlich nass über den Raumbus der Umgebung (<see cref="HallBus"/>: Wald, Stadt, Offen,
+    /// Raum klein/groß, Keller). Ab 35 m Abstand kommt er mit der Schalllaufzeit d/343 s (Master v19 Kap. 12 „räumliche … Klänge“).</summary>
     public void Shot(Vector3 pos, string waffe = "makarov_pm")
     {
         // ab 80 m der Fernklang (Knall ohne Mechanik, Raum), sonst nah; Spiel dämpft zusätzlich nach Entfernung
-        string key = ListenerPos().DistanceSquaredTo(pos) > FernAb * FernAb && Bank.Has(ShotFarKey(waffe)) ? ShotFarKey(waffe) : ShotKey(waffe);
-        PlayOn(_shot, ref _shotNext, key, pos, 400f, 12f);
+        float d2 = ListenerPos().DistanceSquaredTo(pos);
+        string key = d2 > FernAb * FernAb && Bank.Has(ShotFarKey(waffe)) ? ShotFarKey(waffe) : ShotKey(waffe);
+        var s = Bank.Pick(key); if (s == null) return;
+        float laufzeit = d2 > LaufzeitAb * LaufzeitAb ? MathF.Sqrt(d2) / 343f : 0f;
+        string hall = HallBus(_indoorF, _roomK, _townF, _openF);
+        if (laufzeit <= 0f) { Abspielen(_shot, ref _shotNext, s, pos, 400f, 12f, null, 0f); Abspielen(_shotWet, ref _wetNext, s, pos, 400f, 12f, hall, HallPegel(_indoorF, _roomK)); }
+        else { Verzoegern(s, pos, laufzeit, 400f, 12f, null, 0f, 0); Verzoegern(s, pos, laufzeit, 400f, 12f, hall, HallPegel(_indoorF, _roomK), 1); }
+    }
+    public const float LaufzeitAb = 35f;
+
+    /// <summary>Hülsenart nach Waffenklasse: Pistole, Schrot (Flinte/Pump-Action: Kunststoffhülse), sonst Gewehr.</summary>
+    public static string CasingArt(string klasse, string id)
+    {
+        if (id != null && (id.Contains("m1897") || id.Contains("schrot") || id.Contains("shotgun") || id.Contains("flinte"))) return "schrot";
+        return klasse == "pistole" ? "pistole" : "gewehr";
+    }
+
+    /// <summary>Raumbus nach Umgebung: drinnen je Raumart (Haus klein, Halle groß, Keller Höhle), draußen Stadt, offenes Gelände oder Wald.</summary>
+    public static string HallBus(float indoor, RoomKind room, float town, float open)
+    {
+        if (indoor >= 0.5f) return room switch { RoomKind.Keller => "Hall_Keller_Hoehle", RoomKind.Halle => "Hall_Raum_Gross", _ => "Hall_Raum_Klein" };
+        if (town >= 0.5f) return "Hall_Aussen_Stadt";
+        return open >= 0.5f ? "Hall_Aussen_Offen" : "Hall_Aussen_Wald";
+    }
+
+    /// <summary>Pegel des Hallanteils in dB: der Raumbus hat nur den nassen Anteil, drinnen wirkt der Raum stärker als draußen.</summary>
+    public static float HallPegel(float indoor, RoomKind room) => indoor >= 0.5f ? (room == RoomKind.Keller ? 10f : 8f) : 6f;
+
+    /// <summary>Hülse fällt zu Boden, kurz nach dem Schuss. art: pistole, gewehr, schrot; flaeche: beton, holz, metall, erde, kies (Untergrund).
+    /// Dateien huelse_&lt;art&gt;_&lt;flaeche&gt;_NN.ogg; fehlt die Fläche, gilt beton. Lauter Auswurf bei Gewehr, leiser auf Erde.</summary>
+    public void Casing(Vector3 pos, string art, string surface, float verzoegerung = 0.28f)
+    {
+        var key = CasingKey(art, CasingSurface(surface));
+        if (!Bank.Has(key)) key = CasingKey(art, "beton");
+        var s = Bank.Pick(key); if (s == null) return;
+        Verzoegern(s, pos, verzoegerung, 25f, 2f, null, 0f, 2);
+    }
+
+    /// <summary>Schrittuntergrund → Hülsenfläche: weiche Böden (erde, gras, laub, schlamm, schnee, sand, teppich) = erde; kies; holz; metall; sonst Beton.</summary>
+    public static string CasingSurface(string surface) => surface switch
+    {
+        "erde" or "gras" or "laub" or "schlamm" or "schnee" or "sand" or "teppich" => "erde",
+        "kies" => "kies", "holz" => "holz", "metall" => "metall",
+        _ => "beton",
+    };
+    static readonly System.Collections.Generic.Dictionary<(string, string), string> CasingKeys = new();
+    public static string CasingKey(string art, string flaeche)
+    {
+        if (!CasingKeys.TryGetValue((art, flaeche), out var k)) CasingKeys[(art, flaeche)] = k = $"huelse_{art}_{flaeche}";
+        return k;
+    }
+
+    // ---- verzögerte Einzelklänge (Schalllaufzeit, Hülsen): Ring ohne Zuteilung ----
+    struct Verzoegert { public AudioStream S; public Vector3 Pos; public float Rest, Max, Unit, Db; public string Bus; public byte Pool; }
+    void Verzoegern(AudioStream s, Vector3 pos, float rest, float max, float unit, string bus, float db, byte pool)
+    {
+        if (_laterN >= _later.Length) return;   // Stimmenbudget: zu viele wartende Klänge → verwerfen (Horde, Dauerfeuer)
+        _later[_laterN++] = new Verzoegert { S = s, Pos = pos, Rest = rest, Max = max, Unit = unit, Db = db, Bus = bus, Pool = pool };
+    }
+    void TickVerzoegert(float dt)
+    {
+        for (int i = _laterN - 1; i >= 0; i--)
+        {
+            ref var e = ref _later[i];
+            e.Rest -= dt;
+            if (e.Rest > 0f) continue;
+            switch (e.Pool)
+            {
+                case 0: Abspielen(_shot, ref _shotNext, e.S, e.Pos, e.Max, e.Unit, null, 0f); break;
+                case 1: Abspielen(_shotWet, ref _wetNext, e.S, e.Pos, e.Max, e.Unit, e.Bus, e.Db); break;
+                default: Abspielen(_casing, ref _casNext, e.S, e.Pos, e.Max, e.Unit, null, 0f); break;
+            }
+            _later[i] = _later[--_laterN]; _later[_laterN] = default;
+        }
+    }
+    /// <summary>Anzahl wartender verzögerter Klänge (Test).</summary>
+    public int Wartend => _laterN;
+
+    void Abspielen(AudioStreamPlayer3D[] pool, ref int next, AudioStream s, Vector3 pos, float maxDist, float unit, string bus, float db)
+    {
+        var p = Free(pool, ref next, steal: true);
+        if (bus != null) p.Bus = bus;
+        p.GlobalPosition = pos; p.MaxDistance = maxDist; p.UnitSize = unit; p.Stream = s;
+        p.PitchScale = Bank.RandPitch(); p.VolumeDb = db + Bank.RandDb(); p.Play();
     }
     public const float FernAb = 80f;
 

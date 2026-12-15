@@ -528,9 +528,10 @@ public partial class Player : CharacterBody3D
         if (_reloadLeft >= 0f) return;
         _attackCd = Weapons.Ballistik.ShotInterval(def);
         int r = RoundsOf(def.Id);
-        if (r <= 0) { Rig?.DryFire(); Message?.Invoke("Magazin leer, nachladen mit R."); return; }
+        if (r <= 0) { Rig?.DryFire(); Audio.AudioHub.Instance?.Handling(Cam.GlobalPosition, def.Id, Audio.WaffenKlang.Leer); Message?.Invoke("Magazin leer, nachladen mit R."); return; }
         Rounds[def.Id] = r - 1;
         Rig?.Fire(r - 1 == 0);
+        KlangSchuss(def);
         Noise(90f, 3f);   // Schuss lockt weit an (Kapitel 10)
         var o = Cam.GlobalPosition; var fwd = -Cam.GlobalTransform.Basis.Z;
         var hv = new Vector2(Velocity.X, Velocity.Z).Length();
@@ -556,6 +557,37 @@ public partial class Player : CharacterBody3D
         SetLook(Rotation.Y + Mathf.DegToRad((Random.Shared.NextSingle() - 0.5f) * 0.36f), _pitch + kv);
     }
 
+    /// <summary>Untergrund unter dem Spieler für Klänge (Hülsen, später Schritte); Main kann eine genauere Quelle setzen.</summary>
+    public Func<string> GroundSurface;
+    private string GroundSurfaceNow()
+    {
+        if (GroundSurface != null) return GroundSurface();
+        for (int i = 0; i < GetSlideCollisionCount(); i++)
+            if (GetSlideCollision(i).GetCollider() is Node n && n.HasMeta("structure")) return "beton";   // gebautes Bauteil
+        return "erde";
+    }
+
+    /// <summary>Schussklang an der Mündung mit Hall der Umgebung und Hülse am Boden (Sound-Designer 15.12., Master v19 Nachtrag O, Kap. 12).</summary>
+    private void KlangSchuss(Weapons.WeaponDef def)
+    {
+        var hub = Audio.AudioHub.Instance; if (hub == null) return;
+        var fwd = -Cam.GlobalTransform.Basis.Z; var right = Cam.GlobalTransform.Basis.X;
+        hub.Shot(Cam.GlobalPosition + fwd * 0.9f, def.Id);
+        hub.Casing(GlobalPosition + fwd * 0.6f + right * 0.55f, Audio.AudioHub.CasingArt(def.Klasse, def.Id), GroundSurfaceNow());
+    }
+
+    private int _reloadStage;
+    /// <summary>Nachladeklänge zu festen Anteilen der Nachladezeit (feine Zeitmarken je Waffe kommen mit den Regie-Clips, Waffen-Designer W5).</summary>
+    private void KlangNachladen(Weapons.WeaponDef def, string id, float frac)
+    {
+        var hub = Audio.AudioHub.Instance; if (hub == null) return;
+        if (_reloadStage == 0 && frac >= 0.0f) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.MagazinRaus); _reloadStage = 1; }
+        if (_reloadStage == 1 && frac >= 0.45f) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.MagazinRein); _reloadStage = 2; }
+        if (_reloadStage == 2 && frac >= 0.72f) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.MagazinAnschlag); _reloadStage = 3; }
+        if (_reloadStage == 3 && frac >= 0.88f && _reloadFromEmpty) { hub.Handling(Cam.GlobalPosition, id, Audio.WaffenKlang.VerschlussVor); _reloadStage = 4; }
+    }
+    private bool _reloadFromEmpty;
+
     /// <summary>Nachladen mit R: füllt das Magazin aus dem Munitionsvorrat.</summary>
     public void Reload()
     {
@@ -564,8 +596,9 @@ public partial class Player : CharacterBody3D
         if (!def.Fern || _reloadLeft >= 0f || def.Munition == null) return;
         int r = RoundsOf(id);
         if (Weapons.Ballistik.ReloadCount(r, def.Magazin, Inv.Count(def.Munition)) <= 0) { if (Inv.Count(def.Munition) == 0) Message?.Invoke("Keine passende Munition."); return; }
-        _reloadLeft = def.Nachladen; _reloadId = id;
+        _reloadLeft = def.Nachladen; _reloadId = id; _reloadStage = 0; _reloadFromEmpty = r == 0;
         Rig?.Reload(def.Nachladen, r == 0);
+        KlangNachladen(def, id, 0f);
     }
 
     private void ReloadStep(float dt)
@@ -574,6 +607,7 @@ public partial class Player : CharacterBody3D
         if (_reloadLeft < 0f) return;
         _reloadLeft -= dt;
         if (Craft.WeaponOf(Inv, Held) != _reloadId) { _reloadLeft = -1f; return; }   // Waffe gewechselt: abgebrochen
+        { var dn = Weapons.WeaponDefs.Get(_reloadId); if (dn.Nachladen > 0f) KlangNachladen(dn, _reloadId, 1f - _reloadLeft / dn.Nachladen); }
         if (_reloadLeft > 0f) return;
         _reloadLeft = -1f;
         var def = Weapons.WeaponDefs.Get(_reloadId);

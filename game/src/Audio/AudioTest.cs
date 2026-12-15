@@ -24,6 +24,12 @@ public static class AudioTest
         Try("Klang: Atmo je Biom, Tag/Nacht, Regen, drinnen", Atmo);
         Try("Klang: Grundgerüst Zombie/Treffer/Tür je ≥8 Varianten", Grund);
         Try("Klang: Ereignisschlüssel ohne Belegung", KeysAlloc);
+        Try("Klang Fahrzeug: Motorrad Gänge, Drehzahl, Überblendung", MotorGaenge);
+        Try("Klang Fahrzeug: Anlassen, leerer Tank, Stottern, Aus", MotorZustaende);
+        Try("Klang Fahrzeug: Fahrrad Kette, Freilauf, Bremse", FahrradKlang);
+        Try("Klang Fahrzeug: Reifen nach Untergrund, 0 B je Takt", ReifenUndAlloc);
+        Try("Klang Waffen: Hall je Umgebung, Hülsenfläche und -art", HallUndHuelsen);
+        Try("Klang Fahrzeug/Hülsen: Dateien je ≥8 Varianten, Schleifen", FahrzeugDateien);
         return res;
     }
 
@@ -143,5 +149,142 @@ public static class AudioTest
         bool silent = bank.Pick("gibt_es_nicht") == null;
         bool ok = repeats == 0 && seen.Count == 4 && silent && bank.Count("probe") == 4;
         return (ok, $"400 Ziehungen: {repeats} direkte Wiederholungen, {seen.Count}/4 Varianten genutzt, fehlender Schlüssel {(silent ? "still" : "FEHLER")}");
+    }
+
+    // ---------------- Fahrzeuge und Waffen (Sound-Designer 15.12.) ----------------
+
+    static FahrzeugKlangEingabe Fahrt(float v, float gas = 1f, bool fahrer = true, float benzin = 6f, bool pedal = false, float weich = 0f, float nass = 0f, bool bremse = false)
+        => new() { Speed = v, Gas = gas, Fahrer = fahrer, Boden = true, Fahrbereit = true, Benzin = benzin, Pedaling = pedal, Weich = weich, Naesse = nass, Handbremse = bremse };
+
+    static (bool, string) MotorGaenge()
+    {
+        var m = new VehicleSoundModel(Vehicles.VehicleDef.Motorrad);
+        // anlassen, durchlaufen lassen
+        var e = Fahrt(0f, 0f); for (float t = 0; t < 2.2f; t += 0.02f) m.Update(e, 0.02f);
+        int schalten = 0, rueck = 0; int gangMax = 1, letzter = 1; float rpmMin = 1e9f, rpmMax = 0f;
+        for (float v = 0f; v <= 15.5f; v += 0.01f)   // 0 → 15,5 m/s in 15,5 s (0,01 m/s je 10 ms)
+        {
+            e = Fahrt(v); m.Update(e, 0.01f);
+            if (m.Ereignis == FahrzeugEreignis.Schalten) schalten++;
+            if (m.Gang < letzter) rueck++;
+            letzter = m.Gang; gangMax = Math.Max(gangMax, m.Gang);
+            if (m.Phase == VehicleSoundModel.Zustand.Laeuft) { rpmMin = MathF.Min(rpmMin, m.Rpm); rpmMax = MathF.Max(rpmMax, m.Rpm); }
+        }
+        // Abbremsen: zurückschalten ohne Pendeln
+        int runter = 0, pendeln = 0, vorher = m.Gang;
+        for (float v = 15f; v >= 0.6f; v -= 0.01f)
+        {
+            e = Fahrt(v, -0.5f); m.Update(e, 0.01f);
+            if (m.Gang != vorher) { if (m.Gang < vorher) runter++; else pendeln++; vorher = m.Gang; }
+        }
+        // Überblendung: gleichleistungs über alle Drehzahlen
+        var g = new float[5]; float pMin = 9, pMax = 0;
+        for (float r = 1000; r <= 9000; r += 25) { VehicleSoundModel.StufenGewichte(r, g); float p = 0; foreach (var x in g) p += x * x; pMin = MathF.Min(pMin, p); pMax = MathF.Max(pMax, p); }
+        bool ok = gangMax == 5 && schalten >= 4 && rueck == 0 && rpmMin >= 1390f && rpmMax <= VehicleSoundModel.Hoechstdrehzahl + 1f && runter >= 3 && pendeln == 0 && pMin > 0.999f && pMax < 1.001f;
+        return (ok, $"Hochfahren: {schalten}× geschaltet bis Gang {gangMax}, Drehzahl {rpmMin:0}–{rpmMax:0}, zurück 0; Abbremsen {runter}× runter, Pendeln {pendeln}; Überblendleistung {pMin:0.000}–{pMax:0.000}");
+    }
+
+    static (bool, string) MotorZustaende()
+    {
+        var def = Vehicles.VehicleDef.Motorrad;
+        // 1) aufsteigen mit Benzin: Anlassen, nach AnlassDauer läuft er, Leerlaufpegel hörbar
+        var m = new VehicleSoundModel(def);
+        m.Update(Fahrt(0f, 0f, fahrer: false), 0.02f);
+        m.Update(Fahrt(0f, 0f), 0.02f);
+        bool anlassen = m.Ereignis == FahrzeugEreignis.Anlassen && m.Phase == VehicleSoundModel.Zustand.Anlassen;
+        float gainWaehrend = 0; for (int i = 0; i < 4; i++) gainWaehrend += m.MotorGain[i];
+        for (float t = 0; t < VehicleSoundModel.AnlassDauer + 0.8f; t += 0.02f) m.Update(Fahrt(0f, 0f), 0.02f);
+        bool laeuft = m.Phase == VehicleSoundModel.Zustand.Laeuft && m.MotorGain[0] > 0.99f && m.MotorLaut > 0.3f && MathF.Abs(m.Rpm - VehicleSoundModel.Leerlauf) < 30f;
+        // 2) Tank läuft leer → Stottern, danach still
+        int stottern = 0; var m2 = m;
+        m2.Update(Fahrt(0f, 0f, benzin: 0f), 0.02f); if (m2.Ereignis == FahrzeugEreignis.Stottern) stottern++;
+        bool still = m2.Phase == VehicleSoundModel.Zustand.Aus && m2.MotorLaut == 0f && m2.WarLeer;
+        // 3) Absteigen → Aus-Klang
+        var m3 = new VehicleSoundModel(def); m3.Update(Fahrt(0f, 0f, fahrer: false), 0.02f); m3.Update(Fahrt(0f, 0f), 0.02f);
+        for (float t = 0; t < 2.2f; t += 0.02f) m3.Update(Fahrt(0f, 0f), 0.02f);
+        m3.Update(Fahrt(0f, 0f, fahrer: false), 0.02f);
+        bool aus = m3.Ereignis == FahrzeugEreignis.Aus && m3.Phase == VehicleSoundModel.Zustand.Aus;
+        // 4) mit leerem Tank aufsteigen: Orgeln, springt nicht an
+        var m4 = new VehicleSoundModel(def); m4.Update(Fahrt(0f, 0f, fahrer: false, benzin: 0f), 0.02f); m4.Update(Fahrt(0f, 0f, benzin: 0f), 0.02f);
+        bool leer = m4.Ereignis == FahrzeugEreignis.AnlassenLeer;
+        for (float t = 0; t < 2f; t += 0.02f) m4.Update(Fahrt(0f, 0f, benzin: 0f), 0.02f);
+        leer &= m4.Phase == VehicleSoundModel.Zustand.Aus && m4.MotorLaut == 0f;
+        // 5) das Fahrrad hat keinen Motor
+        var f = new VehicleSoundModel(Vehicles.VehicleDef.Fahrrad); f.Update(Fahrt(0f, 0f, fahrer: false), 0.02f); f.Update(Fahrt(3f, 1f, pedal: true), 0.02f);
+        bool fahrrad = f.Ereignis == FahrzeugEreignis.Keins && f.MotorLaut == 0f && f.Phase == VehicleSoundModel.Zustand.Aus;
+        return (anlassen && gainWaehrend == 0f && laeuft && stottern == 1 && still && aus && leer && fahrrad,
+            $"Anlassen {anlassen}, läuft nach {VehicleSoundModel.AnlassDauer:0.0} s im Leerlauf {laeuft}, Tank leer → Stottern {stottern}× und still {still}, Absteigen → Aus {aus}, leer aufsteigen orgelt nur {leer}, Fahrrad ohne Motor {fahrrad}");
+    }
+
+    static (bool, string) FahrradKlang()
+    {
+        var m = new VehicleSoundModel(Vehicles.VehicleDef.Fahrrad);
+        m.Update(Fahrt(5f, 1f, pedal: true), 0.02f);
+        bool tritt = m.KetteGain > 0.9f && m.FreilaufGain == 0f && m.BremseGain == 0f;
+        m.Update(Fahrt(5f, 0f, pedal: false), 0.02f);
+        bool rollt = m.KetteGain == 0f && m.FreilaufGain > 0.9f && m.BremseGain == 0f;
+        float p5 = m.FahrradPitch; m.Update(Fahrt(2.5f, 0f, pedal: false), 0.02f);
+        bool pitch = m.FahrradPitch < p5 && m.FahrradPitch >= 0.5f;
+        m.Update(Fahrt(5f, -1f, pedal: false), 0.02f);
+        bool bremst = m.BremseGain > 0.5f && m.FreilaufGain == 0f && m.KetteGain == 0f;
+        m.Update(Fahrt(0.4f, -1f, pedal: false), 0.02f);
+        bool langsam = m.BremseGain == 0f;   // unter 1,2 m/s kein Quietschen
+        m.Update(Fahrt(0f, 0f, pedal: false), 0.02f);
+        bool still = m.KetteGain == 0f && m.FreilaufGain == 0f && m.BremseGain == 0f;
+        m.Update(Fahrt(5f, 0f, fahrer: false), 0.02f);
+        bool ohneFahrer = m.KetteGain == 0f && m.FreilaufGain == 0f;
+        return (tritt && rollt && pitch && bremst && langsam && still && ohneFahrer,
+            $"treten→Kette {tritt}, rollen→Freilauf {rollt}, Tonhöhe folgt Tempo {pitch}, bremsen→Quietschen {bremst}, langsam still {langsam}, Stand still {still}, ohne Fahrer still {ohneFahrer}");
+    }
+
+    static (bool, string) ReifenUndAlloc()
+    {
+        var m = new VehicleSoundModel(Vehicles.VehicleDef.Motorrad);
+        m.Update(Fahrt(7f, 1f, weich: 0f), 0.02f); bool a = m.RollGain[0] > 0.3f && m.RollGain[1] == 0f && m.RollGain[2] == 0f && m.RollGain[3] == 0f;
+        m.Update(Fahrt(7f, 1f, weich: 0.5f), 0.02f); bool k = m.RollGain[1] > 0.3f && m.RollGain[0] == 0f && m.RollGain[2] == 0f;
+        m.Update(Fahrt(7f, 1f, weich: 1f, nass: 0f), 0.02f); bool e = m.RollGain[2] > 0.3f && m.RollGain[3] == 0f;
+        m.Update(Fahrt(7f, 1f, weich: 1f, nass: 1f), 0.02f); bool sl = m.RollGain[3] > 0.3f && m.RollGain[2] < 0.01f;
+        var lo = Fahrt(2f, 1f, weich: 0f); m.Update(lo, 0.02f); float leise = m.RollGain[0];
+        m.Update(Fahrt(9f, 1f, weich: 0f), 0.02f); bool laut = m.RollGain[0] > leise;
+        var luft = Fahrt(7f, 1f); luft.Boden = false; m.Update(luft, 0.02f); bool stille = m.RollGain[0] + m.RollGain[1] + m.RollGain[2] + m.RollGain[3] == 0f;
+        // 0 B je Takt (Aufwärmen, dann 20.000 Takte quer durch alle Zustände)
+        var e0 = Fahrt(5f); m.Update(e0, 0.01f);
+        long b0 = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 20000; i++) { var ev = Fahrt((i % 1500) / 100f, (i % 7) - 3, i % 9 != 0, (i % 31 == 0) ? 0f : 5f, (i & 1) == 0, (i % 11) / 10f, (i % 13) / 12f, i % 17 == 0); m.Update(ev, 0.01f); }
+        long b = GC.GetAllocatedBytesForCurrentThread() - b0;
+        return (a && k && e && sl && laut && stille && b == 0, $"Asphalt {a}, Kies {k}, Erde {e}, Schlamm bei nass {sl}, lauter bei Tempo {laut}, in der Luft still {stille}; 20.000 Takte: {b} B");
+    }
+
+    static (bool, string) HallUndHuelsen()
+    {
+        bool hall = AudioHub.HallBus(0f, RoomKind.Haus, 0f, 0f) == "Hall_Aussen_Wald" && AudioHub.HallBus(0f, RoomKind.Haus, 0.8f, 0f) == "Hall_Aussen_Stadt"
+                 && AudioHub.HallBus(0.1f, RoomKind.Haus, 0f, 0.9f) == "Hall_Aussen_Offen" && AudioHub.HallBus(1f, RoomKind.Haus, 0f, 0f) == "Hall_Raum_Klein"
+                 && AudioHub.HallBus(1f, RoomKind.Halle, 0f, 0f) == "Hall_Raum_Gross" && AudioHub.HallBus(1f, RoomKind.Keller, 0.9f, 0f) == "Hall_Keller_Hoehle";
+        bool busse = true; foreach (var r in AudioBuses.Reverbs) { }
+        var namen = new HashSet<string>(); foreach (var r in AudioBuses.Reverbs) namen.Add(r.name);
+        foreach (var n in new[] { "Hall_Aussen_Wald", "Hall_Aussen_Stadt", "Hall_Aussen_Offen", "Hall_Raum_Klein", "Hall_Raum_Gross", "Hall_Keller_Hoehle" }) busse &= namen.Contains(n);
+        bool pegel = AudioHub.HallPegel(1f, RoomKind.Keller) > AudioHub.HallPegel(1f, RoomKind.Haus) && AudioHub.HallPegel(1f, RoomKind.Haus) > AudioHub.HallPegel(0f, RoomKind.Haus);
+        bool flaeche = AudioHub.CasingSurface("gras") == "erde" && AudioHub.CasingSurface("laub") == "erde" && AudioHub.CasingSurface("kies") == "kies"
+                    && AudioHub.CasingSurface("holz") == "holz" && AudioHub.CasingSurface("metall") == "metall" && AudioHub.CasingSurface("fliese") == "beton" && AudioHub.CasingSurface(null) == "beton";
+        bool art = AudioHub.CasingArt("pistole", "makarov_pm") == "pistole" && AudioHub.CasingArt("gewehr", "kar98k") == "gewehr" && AudioHub.CasingArt("gewehr", "m1897") == "schrot";
+        bool key = AudioHub.CasingKey("pistole", "beton") == "huelse_pistole_beton" && ReferenceEquals(AudioHub.CasingKey("pistole", "beton"), AudioHub.CasingKey("pistole", "beton"));
+        float laufzeit = 343f / 343f; bool lz = AudioHub.LaufzeitAb > 20f && AudioHub.LaufzeitAb < 60f && MathF.Abs(laufzeit - 1f) < 1e-4f;
+        return (hall && busse && pegel && flaeche && art && key && lz, $"Raumbus je Umgebung {hall}, 6 Hallbusse angelegt {busse}, Pegel Keller>Raum>draußen {pegel}, Hülsenfläche {flaeche}, -art {art}, Schlüssel {key}");
+    }
+
+    static (bool, string) FahrzeugDateien()
+    {
+        var fehlt = new List<string>();
+        void Mind(string ordner, string key, int n)
+        {
+            int c = 0; while (ResourceLoader.Exists($"{SoundBank.Root}{ordner}/{key}_{c + 1:00}.ogg")) c++;
+            if (c < n) fehlt.Add($"{key} {c}/{n}");
+        }
+        foreach (var k in new[] { "motorrad_anlassen", "motorrad_anlassen_leer", "motorrad_stottern", "motorrad_aus", "motorrad_schalten", "fahrzeug_staender", "fahrzeug_aufsteigen", "fahrzeug_absteigen" }) Mind("fahrzeuge", k, 8);
+        foreach (var a in new[] { "pistole", "gewehr", "schrot" }) foreach (var f in new[] { "beton", "holz", "metall", "erde", "kies" }) Mind("waffen", AudioHub.CasingKey(a, f), 8);
+        foreach (var r in VehicleSoundModel.Stufen) if (!ResourceLoader.Exists($"{SoundBank.Root}fahrzeuge/motorrad_motor_{r}_loop.ogg")) fehlt.Add($"motorrad_motor_{r}_loop");
+        foreach (var k in new[] { "fahrzeug_reifen_asphalt_loop", "fahrzeug_reifen_kies_loop", "fahrzeug_reifen_erde_loop", "fahrzeug_reifen_schlamm_loop", "fahrrad_kette_loop", "fahrrad_freilauf_loop", "fahrzeug_bremse_loop" })
+            if (!ResourceLoader.Exists($"{SoundBank.Root}fahrzeuge/{k}.ogg")) fehlt.Add(k);
+        return (fehlt.Count == 0, fehlt.Count == 0 ? "8 Einzelklänge × 8 + 15 Hülsenarten × 8 + 12 Schleifen vorhanden" : "fehlt: " + string.Join(", ", fehlt));
     }
 }

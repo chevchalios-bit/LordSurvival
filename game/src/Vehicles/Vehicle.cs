@@ -36,6 +36,10 @@ public partial class Vehicle : CharacterBody3D
     public Func<float> Regen;
     /// <summary>Für Tests ohne Tastatur: ersetzt die Eingabe des Fahrers.</summary>
     public Func<DriveInput> InputOverride;
+    /// <summary>Eingabe des letzten Takts (nach Benzin-/Zustandsprüfung), für Klang und Anzeigen.</summary>
+    public DriveInput LastInput { get; private set; }
+    /// <summary>Klangknoten (Sound-Designer 15.12.): Motor, Reifen, Kette, Freilauf, Bremse.</summary>
+    public Audio.VehicleAudio Klang { get; private set; }
     /// <summary>Benzin im Tank (Liter, nur Fahrzeuge mit Treibstoff). Ohne Benzin kein Antrieb, nur Rollen und Schieben.</summary>
     public float Benzin;
     public bool Motor => Def.Treibstoff;
@@ -108,6 +112,7 @@ public partial class Vehicle : CharacterBody3D
             if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = 120f; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled; }
         _parkLean = Mathf.DegToRad(StandLeanDeg);
         if (Aufkleber != null) ZeigeAufkleber();
+        Klang = new Audio.VehicleAudio(); AddChild(Klang); Klang.Init(this);
         Pose(0f);
     }
 
@@ -252,6 +257,7 @@ public partial class Vehicle : CharacterBody3D
             var along = (fwd - n * fwd.Dot(n)).Normalized();
             inp.Steigung = along.Y;
         }
+        LastInput = inp;
         float before = Sim.Speed;
         Sim.Step(inp, dt);
         if (Rider != null && Sim.Sprinting && Def.SprintAusdauer > 0f) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * dt);
