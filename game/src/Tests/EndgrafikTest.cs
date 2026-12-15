@@ -169,14 +169,15 @@ public static class EndgrafikTest
         var nacht = Endgrafik.Lichtschacht(1f, 0f, 0f);
         var tief = Endgrafik.Lichtschacht(1f, 1f, 0f);
         var halb = Endgrafik.Lichtschacht(0.5f, 1f, 0.3f);
-        bool neutral = mittag == (1f, 0f) && bedeckt == (1f, 0f) && nacht == (1f, 0f);
-        bool stark = tief.energie > 3f && tief.dichte > 0.005f;
+        bool Neutral((float e, float d, float f, float a) x) => x.e == 1f && x.d == 0f && x.f == 1f && x.a == 0.6f;
+        bool neutral = Neutral(mittag) && Neutral(bedeckt) && Neutral(nacht);
+        bool stark = tief.energie > 4f && tief.dichte > 0.005f && tief.flach < 0.4f && tief.aniso > 0.8f;
         bool monoton = halb.energie > 1f && halb.energie < tief.energie && halb.dichte < tief.dichte;
         // Verdrahtung: EnvController setzt Volumenenergie der Sonne und Zusatzdichte, mit LS_AUS=lichtschaechte abschaltbar.
         var src = System.IO.File.ReadAllText(ProjectSettings.GlobalizePath("res://src/Env/EnvController.cs"));
         bool draht = System.Text.RegularExpressions.Regex.IsMatch(src,
-            @"if\s*\(!Aus\(""lichtschaechte""\)\)\s*\{[^}]*Endgrafik\.Lichtschacht\([^}]*Sun\.LightVolumetricFogEnergy\s*=[^}]*VolumetricFogDensity\s*\+=");
+            @"if\s*\(!Aus\(""lichtschaechte""\)\)\s*\{[^}]*Endgrafik\.Lichtschacht\([^}]*Sun\.LightVolumetricFogEnergy\s*=[^}]*FogDensity\s*\*=\s*lf[^}]*VolumetricFogDensity\s*\+=[^}]*VolumetricFogAnisotropy\s*=\s*la");
         return (neutral && stark && monoton && draht,
-            $"mittag {mittag.energie:0.00}/{mittag.dichte:0.0000}, bedeckt {bedeckt.energie:0.00}, nacht {nacht.energie:0.00}, tief {tief.energie:0.00}/{tief.dichte:0.0000}, halb {halb.energie:0.00}, verdrahtet {draht}");
+            $"mittag {mittag.energie:0.00}/{mittag.dichte:0.0000}, bedeckt {bedeckt.energie:0.00}, nacht {nacht.energie:0.00}, tief {tief.energie:0.00}/{tief.dichte:0.0000}/flach {tief.flach:0.00}/aniso {tief.aniso:0.00}, halb {halb.energie:0.00}, verdrahtet {draht}");
     }
 }

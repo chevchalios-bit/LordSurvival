@@ -913,6 +913,8 @@ public partial class Main : Node3D
                 var w0 = innen.Value;
                 GD.Print($"BILD Waldinnen: Stelle {w0.X:0},{w0.Y:0}, Bodenziel {bodenZiel.X:0},{bodenZiel.Y:0}");
                 await Shot("wald_innen_morgen", w0, 1.7f, w0 + sonne * 60f, 0.12f, hour: 7.5, wxo: WeatherKind.Klar);
+                if (_env?.Env != null && _env.Sun != null)   // Spielnachweis Lichtschächte (Prüfliste W): Werte im Bild, mit LS_AUS=lichtschaechte Gegenprobe
+                    GD.Print($"BILD Lichtschacht: Sonne Volumenenergie {_env.Sun.LightVolumetricFogEnergy:0.00}, Volumendichte {_env.Env.VolumetricFogDensity:0.0000}, flacher Nebel {_env.Env.FogDensity:0.00000}/Höhe {_env.Env.FogHeightDensity:0.000}, Anisotropie {_env.Env.VolumetricFogAnisotropy:0.00}");
                 await Shot("wald_innen_morgen_weg", w0, 1.7f, w0 - sonne * 60f, 0.05f, hour: 7.5, wxo: WeatherKind.Klar);
                 await Shot("wald_boden_mittag", w0, 1.7f, bodenZiel, -0.2f, hour: 12.5, wxo: WeatherKind.Klar);
             }

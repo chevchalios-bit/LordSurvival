@@ -399,10 +399,15 @@ public partial class EnvController : Node3D
         Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
         if (!Aus("lichtschaechte"))
         {
-            var (ls, ld) = Endgrafik.Lichtschacht(moon ? 0f : low, day, Cloud);
+            var (ls, ld, lf, la) = Endgrafik.Lichtschacht(moon ? 0f : low, day, Cloud);
             Sun.LightVolumetricFogEnergy = ls;
-            Env.VolumetricFogDensity += ld;
+            // flacher Nebel (ohne Schatten) → in den Volumennebel verlegen, damit Stämme und Kronen Strahlen ausschneiden
+            float flachWeg = (Env.FogDensity * 6f + Env.FogHeightDensity * 0.2f) * (1f - lf);
+            Env.FogDensity *= lf; Env.FogHeightDensity *= lf;
+            Env.VolumetricFogDensity += ld + flachWeg;
+            Env.VolumetricFogAnisotropy = la;
         }
+        else Env.VolumetricFogAnisotropy = 0.6f;
         EndgrafikAnwenden();
         if (_schwaden != null && _schwaden.Visible)
         {
