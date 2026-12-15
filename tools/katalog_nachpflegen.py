@@ -25,6 +25,10 @@ def bbox(g):
     return mn, mx
 
 def klassifiere(i):
+    if "regal_laden" in i: return ("Möbel/Regal", ["Laden/Supermarkt", "Tankstelle"], "Ladenregal")
+    if "werkbank" in i or "werkzeugwagen" in i or "kompressor" in i: return ("Ausstattung innen", ["Werkstatt", "Industrie/Fabrik", "Bauernhof"], "Werkstattgerät")
+    if "fass_" in i or "kanister" in i or "reifen" in i: return ("Streugut", ["Werkstatt", "Tankstelle", "Industrie/Fabrik", "Bauernhof"], "Fass/Kanister/Reifen")
+    if "hausnummer" in i or "wandleuchte_haus" in i: return ("Fassade Zubehör", ["Wohnhaus", "Bauernhof", "Büro", "Laden/Supermarkt"], "Hausnummer/Wandleuchte")
     if "vordach" in i and "blende" not in i or "markise" in i: return ("Dach/Aufbau", ["Tankstelle", "Werkstatt", "Laden/Supermarkt", "Gastronomie"], "Vordach/Markise")
     if "schaufenster" in i: return ("Fenster", ["Laden/Supermarkt", "Gastronomie", "Büro"], "Schaufenster")
     if "dachrinne" in i or "fallrohr" in i: return ("Dach/Aufbau", ["Wohnhaus", "Bauernhof", "Laden/Supermarkt", "Industrie/Fabrik"], "Entwässerung")

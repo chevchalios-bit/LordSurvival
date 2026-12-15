@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**2999 Einträge:** 2357 Formen im Code, 557 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 521; geplant (Fehllisten, noch nicht gebaut): 115.
+**3042 Einträge:** 2357 Formen im Code, 600 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 564; geplant (Fehllisten, noch nicht gebaut): 115.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -10,14 +10,14 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 
 | Gebäudetyp | GLB-Blöcke | geplant (Fehlliste) |
 |---|---|---|
-| Laden/Supermarkt | 225 | 0 |
-| Industrie/Fabrik | 214 | 0 |
-| Werkstatt | 179 | 60 |
-| Wohnhaus | 148 | 0 |
-| Tankstelle | 139 | 55 |
+| Laden/Supermarkt | 243 | 0 |
+| Industrie/Fabrik | 239 | 0 |
+| Werkstatt | 204 | 60 |
+| Tankstelle | 171 | 55 |
+| Wohnhaus | 152 | 0 |
 | Gastronomie | 128 | 0 |
-| Büro | 117 | 0 |
-| Bauernhof | 46 | 0 |
+| Büro | 121 | 0 |
+| Bauernhof | 75 | 0 |
 | Werbetafel | 44 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
@@ -267,6 +267,18 @@ Bau-Blätter: `docs/poi_plaene/18_bahnhof_kaltenbach.md`, `docs/poi_plaene/55_oe
 
 Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_rasthof_b47.md`, `docs/poi_plaene/13_landgasthof_goldener_hirsch.md`, `docs/poi_plaene/18_bahnhof_kaltenbach.md`, `docs/poi_plaene/20_autohof_kraemer.md`, `docs/poi_plaene/22_kfz_betriebe.md`
 
+**Ausstattung innen** (7)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_kompressor_1x1 | Kompressor 1X1 | 0.9 x 0.784 x 0.528 m (B x H x T) | im Spiel |  |
+| ls_block_kompressor_1x1_umgekippt | Kompressor 1X1 Umgekippt | 0.835 x 0.903 x 0.528 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1 | Werkbank 2X1 | 2.0 x 1.5 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1_umgekippt | Werkbank 2X1 Umgekippt | 2.0 x 0.779 x 1.495 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1_verbrannt | Werkbank 2X1 Verbrannt | 2.0 x 1.5 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwagen_1x1 | Werkzeugwagen 1X1 | 0.74 x 0.88 x 0.485 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwagen_1x1_umgekippt | Werkzeugwagen 1X1 Umgekippt | 0.927 x 0.773 x 0.485 m (B x H x T) | im Spiel |  |
+
 **Dach/Entwässerung** (28)
 
 | ID | Name | Maße | Status | anim. |
@@ -300,6 +312,15 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 | ls_block_fallrohr_revision_vollwand_1x1 | Fallrohr Revision Vollwand 1X1 | 0.432 x 1.095 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_giebelfeld_holz | Fachwerk-Giebelfeld (Halbgiebel) | 1.0 × 1.0 × 0.165 m (B × H × T) | im Spiel |  |
 
+**Fassade Zubehör** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.36 x 0.327 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+
 **Fenster/Tür/Tor** (4)
 
 | ID | Name | Maße | Status | anim. |
@@ -314,6 +335,29 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_bodenluke_holz_1x1 | Bodenluke Holz 1×1 | Raster 1×1; 1.0 × 0.104 × 1.0 m (B × H × T) | im Spiel | ja |
+
+**Streugut** (18)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_fass_blau_1x1 | Fass Blau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_blau_1x1_offen | Fass Blau 1X1 Offen | 0.604 x 0.895 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_grau_1x1 | Fass Grau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1 | Fass Rost 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1_umgekippt | Fass Rost 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1 | Fass Rot 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1_umgekippt | Fass Rot 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1 | Kanister Gelb 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1_umgekippt | Kanister Gelb 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1 | Kanister Oliv 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1_umgekippt | Kanister Oliv 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1 | Kanister Rot 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1_umgekippt | Kanister Rot 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel1_1x1 | Reifen Stapel1 1X1 | 0.74 x 0.2 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1 | Reifen Stapel3 1X1 | 0.74 x 0.58 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1_schief | Reifen Stapel3 1X1 Schief | 0.84 x 0.715 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel5_1x1 | Reifen Stapel5 1X1 | 0.74 x 0.96 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stehend_1x1 | Reifen Stehend 1X1 | 0.74 x 0.74 x 0.2 m (B x H x T) | im Spiel |  |
 
 **Technik/Rohre** (1)
 
@@ -512,6 +556,15 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_erker_fenster_3x1_ziegel_zerbrochen | Erker Fenster 3X1 Ziegel Zerbrochen | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
 | ls_block_gaube_satteldach_1x1 | Gaube Satteldach 1X1 | 1.6 x 1.75 x 1.4 m (B x H x T) | im Spiel |  |
 | ls_block_gaube_schlepp_1x1 | Gaube Schlepp 1X1 | 2.0 x 1.25 x 1.35 m (B x H x T) | im Spiel |  |
+
+**Fassade Zubehör** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.36 x 0.327 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (8)
 
@@ -1225,12 +1278,14 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
 
-**Ausstattung innen** (17)
+**Ausstattung innen** (24)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_kompressor_1x1 | Kompressor 1X1 | 0.9 x 0.784 x 0.528 m (B x H x T) | im Spiel |  |
+| ls_block_kompressor_1x1_umgekippt | Kompressor 1X1 Umgekippt | 0.835 x 0.903 x 0.528 m (B x H x T) | im Spiel |  |
 | ls_block_oberlicht_lichtband_2x1 | Oberlicht Lichtband 2X1 | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_oberlicht_lichtband_2x1_loch | Oberlicht Lichtband 2X1 Loch | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
@@ -1243,6 +1298,11 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
 | ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
 | ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.141 x 1.325 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1 | Werkbank 2X1 | 2.0 x 1.5 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1_umgekippt | Werkbank 2X1 Umgekippt | 2.0 x 0.779 x 1.495 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1_verbrannt | Werkbank 2X1 Verbrannt | 2.0 x 1.5 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwagen_1x1 | Werkzeugwagen 1X1 | 0.74 x 0.88 x 0.485 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwagen_1x1_umgekippt | Werkzeugwagen 1X1 Umgekippt | 0.927 x 0.773 x 0.485 m (B x H x T) | im Spiel |  |
 | ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
 | ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
 | ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.714 x 2.714 x 0.056 m (B x H x T) | im Spiel |  |
@@ -1384,6 +1444,29 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | bb_block_tafel_stahl_rand_o | Tafelfeld 1 x 1 m (stahl) Rueckwand + Rueckfachwerk, Rahmen: rand_o; Werbeflaeche bei z_lokal 0,945 | Raster 1×1; 1 × 1 × 1 m (B × H × T) | im Spiel |  |
 | bb_block_tafel_stahl_rand_r | Tafelfeld 1 x 1 m (stahl) Rueckwand + Rueckfachwerk, Rahmen: rand_r; Werbeflaeche bei z_lokal 0,945 | Raster 1×1; 1 × 1 × 1 m (B × H × T) | im Spiel |  |
 | bb_block_tafel_stahl_rand_u | Tafelfeld 1 x 1 m (stahl) Rueckwand + Rueckfachwerk, Rahmen: rand_u; Werbeflaeche bei z_lokal 0,945 | Raster 1×1; 1 × 1 × 1 m (B × H × T) | im Spiel |  |
+
+**Streugut** (18)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_fass_blau_1x1 | Fass Blau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_blau_1x1_offen | Fass Blau 1X1 Offen | 0.604 x 0.895 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_grau_1x1 | Fass Grau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1 | Fass Rost 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1_umgekippt | Fass Rost 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1 | Fass Rot 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1_umgekippt | Fass Rot 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1 | Kanister Gelb 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1_umgekippt | Kanister Gelb 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1 | Kanister Oliv 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1_umgekippt | Kanister Oliv 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1 | Kanister Rot 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1_umgekippt | Kanister Rot 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel1_1x1 | Reifen Stapel1 1X1 | 0.74 x 0.2 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1 | Reifen Stapel3 1X1 | 0.74 x 0.58 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1_schief | Reifen Stapel3 1X1 Schief | 0.84 x 0.715 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel5_1x1 | Reifen Stapel5 1X1 | 0.74 x 0.96 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stehend_1x1 | Reifen Stehend 1X1 | 0.74 x 0.74 x 0.2 m (B x H x T) | im Spiel |  |
 
 **Stütze/Träger** (15)
 
@@ -1903,6 +1986,15 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_vordach_wellblech_gruen_gerade_3x1 | Vordach Wellblech Gruen Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_rost_gerade_3x1 | Vordach Wellblech Rost Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 
+**Fassade Zubehör** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.36 x 0.327 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+
 **Fenster/Tür/Tor** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -1924,6 +2016,25 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_lichterkette_girlande_5x1_defekt | Lichterkette Girlande 5X1 Defekt | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+
+**Möbel/Regal** (14)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_regal_laden_doppelt_1x2 | Regal Laden Doppelt 1X2 | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_dosen | Regal Laden Doppelt 1X2 Dosen | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_flaschen | Regal Laden Doppelt 1X2 Flaschen | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_gepluendert | Regal Laden Doppelt 1X2 Gepluendert | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_kartons | Regal Laden Doppelt 1X2 Kartons | 1.101 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_ende_1x2 | Regal Laden Ende 1X2 | 1.02 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_ende_1x2_dosen | Regal Laden Ende 1X2 Dosen | 1.02 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_ende_1x2_flaschen | Regal Laden Ende 1X2 Flaschen | 1.02 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2 | Regal Laden Gerade 1X2 | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_dosen | Regal Laden Gerade 1X2 Dosen | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_flaschen | Regal Laden Gerade 1X2 Flaschen | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_gepluendert | Regal Laden Gerade 1X2 Gepluendert | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_kartons | Regal Laden Gerade 1X2 Kartons | 1.101 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_umgekippt | Regal Laden Gerade 1X2 Umgekippt | 2.066 x 1.139 x 0.5 m (B x H x T) | im Spiel |  |
 
 **Möbel/Theke** (39)
 
@@ -2887,6 +2998,25 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 
+**Möbel/Regal** (14)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_regal_laden_doppelt_1x2 | Regal Laden Doppelt 1X2 | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_dosen | Regal Laden Doppelt 1X2 Dosen | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_flaschen | Regal Laden Doppelt 1X2 Flaschen | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_gepluendert | Regal Laden Doppelt 1X2 Gepluendert | 1.0 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_doppelt_1x2_kartons | Regal Laden Doppelt 1X2 Kartons | 1.101 x 2.0 x 0.9 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_ende_1x2 | Regal Laden Ende 1X2 | 1.02 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_ende_1x2_dosen | Regal Laden Ende 1X2 Dosen | 1.02 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_ende_1x2_flaschen | Regal Laden Ende 1X2 Flaschen | 1.02 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2 | Regal Laden Gerade 1X2 | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_dosen | Regal Laden Gerade 1X2 Dosen | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_flaschen | Regal Laden Gerade 1X2 Flaschen | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_gepluendert | Regal Laden Gerade 1X2 Gepluendert | 1.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_kartons | Regal Laden Gerade 1X2 Kartons | 1.101 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_regal_laden_gerade_1x2_umgekippt | Regal Laden Gerade 1X2 Umgekippt | 2.066 x 1.139 x 0.5 m (B x H x T) | im Spiel |  |
+
 **Möbel/Theke** (39)
 
 | ID | Name | Maße | Status | anim. |
@@ -2955,6 +3085,29 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_wegweiser_gross_b47_2x3_schief | Wegweiser Gross B47 2X3 Schief | 2.162 x 3.325 x 0.15 m (B x H x T) | im Spiel |  |
 | ls_block_wegweiser_gross_b47_2x3_umgeknickt | Wegweiser Gross B47 2X3 Umgeknickt | 2.0 x 0.66 x 3.17 m (B x H x T) | im Spiel |  |
 | ls_block_wegweiser_gross_b47_pfosten_1x3 | Wegweiser Gross B47 Pfosten 1X3 | 0.3 x 3.2 x 0.3 m (B x H x T) | im Spiel |  |
+
+**Streugut** (18)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_fass_blau_1x1 | Fass Blau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_blau_1x1_offen | Fass Blau 1X1 Offen | 0.604 x 0.895 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_grau_1x1 | Fass Grau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1 | Fass Rost 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1_umgekippt | Fass Rost 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1 | Fass Rot 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1_umgekippt | Fass Rot 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1 | Kanister Gelb 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1_umgekippt | Kanister Gelb 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1 | Kanister Oliv 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1_umgekippt | Kanister Oliv 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1 | Kanister Rot 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1_umgekippt | Kanister Rot 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel1_1x1 | Reifen Stapel1 1X1 | 0.74 x 0.2 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1 | Reifen Stapel3 1X1 | 0.74 x 0.58 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1_schief | Reifen Stapel3 1X1 Schief | 0.84 x 0.715 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel5_1x1 | Reifen Stapel5 1X1 | 0.74 x 0.96 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stehend_1x1 | Reifen Stehend 1X1 | 0.74 x 0.74 x 0.2 m (B x H x T) | im Spiel |  |
 
 **Stütze/Träger** (15)
 
@@ -3209,12 +3362,14 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
 
-**Ausstattung innen** (17)
+**Ausstattung innen** (24)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_kompressor_1x1 | Kompressor 1X1 | 0.9 x 0.784 x 0.528 m (B x H x T) | im Spiel |  |
+| ls_block_kompressor_1x1_umgekippt | Kompressor 1X1 Umgekippt | 0.835 x 0.903 x 0.528 m (B x H x T) | im Spiel |  |
 | ls_block_oberlicht_lichtband_2x1 | Oberlicht Lichtband 2X1 | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_oberlicht_lichtband_2x1_loch | Oberlicht Lichtband 2X1 Loch | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
@@ -3227,6 +3382,11 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
 | ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
 | ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.141 x 1.325 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1 | Werkbank 2X1 | 2.0 x 1.5 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1_umgekippt | Werkbank 2X1 Umgekippt | 2.0 x 0.779 x 1.495 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_2x1_verbrannt | Werkbank 2X1 Verbrannt | 2.0 x 1.5 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwagen_1x1 | Werkzeugwagen 1X1 | 0.74 x 0.88 x 0.485 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwagen_1x1_umgekippt | Werkzeugwagen 1X1 Umgekippt | 0.927 x 0.773 x 0.485 m (B x H x T) | im Spiel |  |
 | ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
 | ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
 | ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.714 x 2.714 x 0.056 m (B x H x T) | im Spiel |  |
@@ -3374,6 +3534,29 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_schild_hof_1x1_gruen | Schild Hof 1X1 Gruen | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hof_1x1_rot | Schild Hof 1X1 Rot | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hof_1x1_weiss | Schild Hof 1X1 Weiss | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+
+**Streugut** (18)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_fass_blau_1x1 | Fass Blau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_blau_1x1_offen | Fass Blau 1X1 Offen | 0.604 x 0.895 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_grau_1x1 | Fass Grau 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1 | Fass Rost 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rost_1x1_umgekippt | Fass Rost 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1 | Fass Rot 1X1 | 0.604 x 0.92 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_fass_rot_1x1_umgekippt | Fass Rot 1X1 Umgekippt | 0.92 x 0.604 x 0.604 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1 | Kanister Gelb 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_gelb_1x1_umgekippt | Kanister Gelb 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1 | Kanister Oliv 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_oliv_1x1_umgekippt | Kanister Oliv 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1 | Kanister Rot 1X1 | 0.34 x 0.52 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_kanister_rot_1x1_umgekippt | Kanister Rot 1X1 Umgekippt | 0.525 x 0.374 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel1_1x1 | Reifen Stapel1 1X1 | 0.74 x 0.2 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1 | Reifen Stapel3 1X1 | 0.74 x 0.58 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel3_1x1_schief | Reifen Stapel3 1X1 Schief | 0.84 x 0.715 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stapel5_1x1 | Reifen Stapel5 1X1 | 0.74 x 0.96 x 0.74 m (B x H x T) | im Spiel |  |
+| ls_block_reifen_stehend_1x1 | Reifen Stehend 1X1 | 0.74 x 0.74 x 0.2 m (B x H x T) | im Spiel |  |
 
 **Stütze/Träger** (15)
 
@@ -3581,6 +3764,15 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_gaube_schlepp_1x1 | Gaube Schlepp 1X1 | 2.0 x 1.25 x 1.35 m (B x H x T) | im Spiel |  |
 | ls_block_giebelfeld_holz | Fachwerk-Giebelfeld (Halbgiebel) | 1.0 × 1.0 × 0.165 m (B × H × T) | im Spiel |  |
 
+**Fassade Zubehör** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.36 x 0.327 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | im Spiel |  |
+
 **Fenster/Tür/Tor** (19)
 
 | ID | Name | Maße | Status | anim. |
@@ -3785,22 +3977,25 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 |---|---|---|---|
 | Allgemein | 8 | 0 | 8 |
 | Ausstattung außen | 10 | 0 | 10 |
-| Ausstattung innen | 17 | 0 | 17 |
+| Ausstattung innen | 24 | 0 | 24 |
 | Außenanlage/Deko | 16 | 0 | 16 |
 | Bau/Ausstattung | 210 | 208 | 2 |
 | Boden/Entwässerung | 4 | 0 | 4 |
 | Dach/Entwässerung | 436 | 334 | 102 |
 | Dach/Rampe | 399 | 399 | 0 |
+| Fassade Zubehör | 4 | 0 | 4 |
 | Fenster/Tür | 154 | 154 | 0 |
 | Fenster/Tür/Tor | 44 | 0 | 44 |
 | Innenausstattung | 24 | 0 | 24 |
 | Licht | 11 | 0 | 11 |
+| Möbel/Regal | 14 | 0 | 14 |
 | Möbel/Sitz | 4 | 0 | 4 |
 | Möbel/Theke | 39 | 0 | 39 |
 | Ruine | 83 | 83 | 0 |
 | Schild/Billboard | 139 | 0 | 139 |
 | Schild/Werbung | 20 | 0 | 20 |
 | Straße/Gleis | 28 | 0 | 28 |
+| Streugut | 18 | 0 | 18 |
 | Stütze/Träger | 137 | 122 | 15 |
 | Technik/Rohre | 241 | 222 | 19 |
 | Tor/Tür | 8 | 0 | 8 |

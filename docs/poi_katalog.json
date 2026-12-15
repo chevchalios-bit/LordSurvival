@@ -17811,6 +17811,48 @@
         "tiefe": 0.498
       },
       {
+        "id": "ls_block_fass_blau_1x1",
+        "breite": 0.604,
+        "hoehe": 0.92,
+        "tiefe": 0.604
+      },
+      {
+        "id": "ls_block_fass_blau_1x1_offen",
+        "breite": 0.604,
+        "hoehe": 0.895,
+        "tiefe": 0.604
+      },
+      {
+        "id": "ls_block_fass_grau_1x1",
+        "breite": 0.604,
+        "hoehe": 0.92,
+        "tiefe": 0.604
+      },
+      {
+        "id": "ls_block_fass_rost_1x1",
+        "breite": 0.604,
+        "hoehe": 0.92,
+        "tiefe": 0.604
+      },
+      {
+        "id": "ls_block_fass_rost_1x1_umgekippt",
+        "breite": 0.92,
+        "hoehe": 0.604,
+        "tiefe": 0.604
+      },
+      {
+        "id": "ls_block_fass_rot_1x1",
+        "breite": 0.604,
+        "hoehe": 0.92,
+        "tiefe": 0.604
+      },
+      {
+        "id": "ls_block_fass_rot_1x1_umgekippt",
+        "breite": 0.92,
+        "hoehe": 0.604,
+        "tiefe": 0.604
+      },
+      {
         "id": "ls_block_fassade_abschlussprofil_blech_1x3",
         "breite": 0.12,
         "hoehe": 3,
@@ -18189,6 +18231,18 @@
         "tiefe": 0.146
       },
       {
+        "id": "ls_block_hausnummer_emaille_1x1",
+        "breite": 0.3,
+        "hoehe": 0.25,
+        "tiefe": 0.03
+      },
+      {
+        "id": "ls_block_hausnummer_emaille_1x1_schief",
+        "breite": 0.36,
+        "hoehe": 0.327,
+        "tiefe": 0.03
+      },
+      {
         "id": "ls_block_haustuer_holz_1x2",
         "breite": 1,
         "hoehe": 2,
@@ -18247,6 +18301,42 @@
         "breite": 1,
         "hoehe": 1.003,
         "tiefe": 1
+      },
+      {
+        "id": "ls_block_kanister_gelb_1x1",
+        "breite": 0.34,
+        "hoehe": 0.52,
+        "tiefe": 0.16
+      },
+      {
+        "id": "ls_block_kanister_gelb_1x1_umgekippt",
+        "breite": 0.525,
+        "hoehe": 0.374,
+        "tiefe": 0.16
+      },
+      {
+        "id": "ls_block_kanister_oliv_1x1",
+        "breite": 0.34,
+        "hoehe": 0.52,
+        "tiefe": 0.16
+      },
+      {
+        "id": "ls_block_kanister_oliv_1x1_umgekippt",
+        "breite": 0.525,
+        "hoehe": 0.374,
+        "tiefe": 0.16
+      },
+      {
+        "id": "ls_block_kanister_rot_1x1",
+        "breite": 0.34,
+        "hoehe": 0.52,
+        "tiefe": 0.16
+      },
+      {
+        "id": "ls_block_kanister_rot_1x1_umgekippt",
+        "breite": 0.525,
+        "hoehe": 0.374,
+        "tiefe": 0.16
       },
       {
         "id": "ls_block_kellertuer_doppel",
@@ -18415,6 +18505,18 @@
         "breite": 2,
         "hoehe": 2,
         "tiefe": 2
+      },
+      {
+        "id": "ls_block_kompressor_1x1",
+        "breite": 0.9,
+        "hoehe": 0.784,
+        "tiefe": 0.528
+      },
+      {
+        "id": "ls_block_kompressor_1x1_umgekippt",
+        "breite": 0.835,
+        "hoehe": 0.903,
+        "tiefe": 0.528
       },
       {
         "id": "ls_block_kontrollpunkt_schlagbaum_3x2",
@@ -18780,6 +18882,120 @@
         "id": "ls_block_rammschutz_buegel_1x1",
         "breite": 1.2,
         "hoehe": 0.79,
+        "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_regal_laden_doppelt_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.9
+      },
+      {
+        "id": "ls_block_regal_laden_doppelt_1x2_dosen",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.9
+      },
+      {
+        "id": "ls_block_regal_laden_doppelt_1x2_flaschen",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.9
+      },
+      {
+        "id": "ls_block_regal_laden_doppelt_1x2_gepluendert",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.9
+      },
+      {
+        "id": "ls_block_regal_laden_doppelt_1x2_kartons",
+        "breite": 1.101,
+        "hoehe": 2,
+        "tiefe": 0.9
+      },
+      {
+        "id": "ls_block_regal_laden_ende_1x2",
+        "breite": 1.02,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_ende_1x2_dosen",
+        "breite": 1.02,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_ende_1x2_flaschen",
+        "breite": 1.02,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_gerade_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_gerade_1x2_dosen",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_gerade_1x2_flaschen",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_gerade_1x2_gepluendert",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_gerade_1x2_kartons",
+        "breite": 1.101,
+        "hoehe": 2,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_regal_laden_gerade_1x2_umgekippt",
+        "breite": 2.066,
+        "hoehe": 1.139,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_reifen_stapel1_1x1",
+        "breite": 0.74,
+        "hoehe": 0.2,
+        "tiefe": 0.74
+      },
+      {
+        "id": "ls_block_reifen_stapel3_1x1",
+        "breite": 0.74,
+        "hoehe": 0.58,
+        "tiefe": 0.74
+      },
+      {
+        "id": "ls_block_reifen_stapel3_1x1_schief",
+        "breite": 0.84,
+        "hoehe": 0.715,
+        "tiefe": 0.74
+      },
+      {
+        "id": "ls_block_reifen_stapel5_1x1",
+        "breite": 0.74,
+        "hoehe": 0.96,
+        "tiefe": 0.74
+      },
+      {
+        "id": "ls_block_reifen_stehend_1x1",
+        "breite": 0.74,
+        "hoehe": 0.74,
         "tiefe": 0.2
       },
       {
@@ -19941,6 +20157,18 @@
         "tiefe": 0.151
       },
       {
+        "id": "ls_block_wandleuchte_haus_laterne_1x1",
+        "breite": 0.16,
+        "hoehe": 0.3,
+        "tiefe": 0.28
+      },
+      {
+        "id": "ls_block_wandleuchte_haus_laterne_1x1_zerbrochen",
+        "breite": 0.16,
+        "hoehe": 0.3,
+        "tiefe": 0.28
+      },
+      {
         "id": "ls_block_wartungsklappe_wand_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -19977,10 +20205,40 @@
         "tiefe": 0.3
       },
       {
+        "id": "ls_block_werkbank_2x1",
+        "breite": 2,
+        "hoehe": 1.5,
+        "tiefe": 0.75
+      },
+      {
+        "id": "ls_block_werkbank_2x1_umgekippt",
+        "breite": 2,
+        "hoehe": 0.779,
+        "tiefe": 1.495
+      },
+      {
+        "id": "ls_block_werkbank_2x1_verbrannt",
+        "breite": 2,
+        "hoehe": 1.5,
+        "tiefe": 0.75
+      },
+      {
         "id": "ls_block_werkstatt_hebebuehne_3x2",
         "breite": 3,
         "hoehe": 2,
         "tiefe": 2.996
+      },
+      {
+        "id": "ls_block_werkzeugwagen_1x1",
+        "breite": 0.74,
+        "hoehe": 0.88,
+        "tiefe": 0.485
+      },
+      {
+        "id": "ls_block_werkzeugwagen_1x1_umgekippt",
+        "breite": 0.927,
+        "hoehe": 0.773,
+        "tiefe": 0.485
       },
       {
         "id": "ls_block_werkzeugwand_2x2",

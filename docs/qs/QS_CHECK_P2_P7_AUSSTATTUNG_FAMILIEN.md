@@ -33,3 +33,12 @@ Werkzeug: `tools/blockbau/glbbau.py`, `p2_ausstattung.py` (P2–P6), `p7_familie
 
 ## Sicht-QS
 Kontaktbögen `welle16_p2_p5_ausstattung\bogen\`, `welle17_p7_familien\bogen\` (107 Vorschaubilder angesehen: Theken, Vollblöcke, Aufsteller, Diner). Bekannte kosmetische Schwächen: Wandleuchten-Gitterstäbe wirken wie Stangen, Einbauleuchte ist eine schlichte Platte, Zaun-Ecke teils nur angedeutet, Theken-Aufsätze „zerbrochen“ zeigen Rahmen mit Scherbenrest; Stahltextur wirkt dunkel (Quelle).
+
+---
+## Nachtrag P8 – Fab-Ersatz (Lord-Regel 15.12.: eigene Blöcke vor Fab-Assets)
+`tools/blockbau/p8_fabersatz.py`, Ausgabe `_neue_bloecke\welle18_p8_fabersatz\glb\` (43 Blöcke, 25 MB), im Projekt angemeldet (Index 564 Teile). Master v19 S19/S21/S23 wie oben.
+- **Ladenregal-Familie** (SM-02/03, TKx-07, TK-11): `regal_laden_{gerade,ende,doppelt}_1x2` je leer/`_dosen`/`_flaschen`/`_kartons`/`_gepluendert` (Ende ohne Kartons/Geplündert), `_gerade_1x2_umgekippt`.
+- **Werkstattgeräte** (WM-01–07, WSx-06/07/10): `werkbank_2x1` (+`_verbrannt`, `_umgekippt`), `werkzeugwagen_1x1` (+`_umgekippt`), `kompressor_1x1` (+`_umgekippt`).
+- **Streugut** (WM-04–06, WSx-35, RB-02): `fass_{blau,rot,grau,rost}_1x1` (+`_blau_offen`, `_rot/_rost_umgekippt`), `kanister_{gelb,rot,oliv}_1x1` (+`_umgekippt`), `reifen_stapel{1,3,5}_1x1`, `_stapel3_schief`, `reifen_stehend_1x1`.
+- **Fassade Zubehör** (WS-11, WH-01): `hausnummer_emaille_1x1` (+`_schief`, Textur über Material `ls_hausnummer_motiv` austauschbar), `wandleuchte_haus_laterne_1x1` (+`_zerbrochen`).
+- **Test:** NeueBloeckeTest 5/5 und MusterhausTest (Pfadlänge) grün, 261 Modelle geprüft. **Sicht:** 43 Vorschauen angesehen, Reifen nach Sichtung auf feinere Facetten gebracht. Nicht gebaut aus der Fab-Ersatz-Liste: Schraubstock als eigener Block (steckt als Aufsatz in der Werkbank), Zählerkasten, Gasflaschen-Rack (Prio B).
