@@ -199,7 +199,7 @@ Quelle: `qs/musterhaus_v13_vergleich/AUSWERTUNG.md` (Vorher/Nachher mit K1–K8,
 
 **4. Nachtlicht (K7/K8).** Die Nachtvorschau K7 ist erst bewertbar, wenn sie Lichtinseln zeigt. Pflicht: In der Nachtansicht sind mindestens die Raumlampen (Q7: je Wohnraum eine Leuchte) und die Eingangslampe sichtbar, und die Vorschau-Belichtung ist so eingestellt, dass der Außenraum nicht schwarz ist (Mondlicht-/Ambient-Wert aus dem verifizierten Aufruf, `--zeit 22.5`). Ist K7 trotzdem schwarz, ist das ein **Vorschau-Befund** (im Bericht mit Aufruf und Wert), nicht Freigabegrund; H6 wird dann mit K8 (Abendgegenlicht) bewertet.
 
-**5. Bewertungsbogen ehrlich ausfüllen.** Noten 4–5 nur mit Beleg aus dem Bild; „kein Stilmittel verfügbar“ (Format-Lücke) senkt die Note nicht beim Bauer, sondern steht als Lücke im Bericht. H5/H7 bei Bestandsbau „n. a.“.
+**5. Abnahmelatte 8–9 von 10 (Lord 15.12.2026, FESTE REGEL).** Der Bewertungsbogen H1–H7 läuft jetzt von **1 bis 10**; Freigabe nur bei **≥ 8 in jedem Kriterium, Ziel 9** (Prüfer §1 H). Du baust auf diese Latte hin: Silhouette, Fassade mit Alterung und eigenen Blöcken, Umfeld in vier Zonen, Innen voll eingerichtet, Story, Licht, Spielfluss. Wo das Format die Latte verhindert (Bauer §0.8 Nr. 2), meldest du es vor dem Bau als Auftrag (Block/Decal/Format), nicht erst im Bericht. **Bewertungsbogen ehrlich ausfüllen.** Noten 4–5 nur mit Beleg aus dem Bild; „kein Stilmittel verfügbar“ (Format-Lücke) senkt die Note nicht beim Bauer, sondern steht als Lücke im Bericht. H5/H7 bei Bestandsbau „n. a.“.
 
 ## 1. Identität, Mission & 7-Days-to-Die-Qualitätsanspruch
 

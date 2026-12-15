@@ -67,11 +67,12 @@ Kannst du eine Live-Quelle nicht erreichen, prüfst du gegen die beste verfügba
 - **Bild-Pflicht (Q3):** Feste Kameras K1–K8 (Bauer §0.7); K1, K2, K5 neben 7-Days-Referenz und Zielbild (nur intern).
 
 ### 0.7 Ergänzungen v1.4 (Musterhaus-Test, Bauer §0.8) – gilt vor widersprechendem Text
-- **Bestandsbau:** Q2, Q8, Q13, Q1 und die Noten H5/H7 sind „n. a. (Bestandsbau)“ und kein Mangel; Freigabe-Schwelle ≥ 4 gilt dann für H1–H4 und H6. Pflicht bleiben Innenausstattung, Dichte, Licht, Liste S, Zustände, Master-Abgleich, Bildsatz.
+- **Abnahmelatte (Lord 15.12.2026, FESTE REGEL):** Bewertung je Kriterium H1–H7 **mindestens 8–9 von 10**. Ist ein Kriterium wegen einer Format-Lücke (Bauer §0.8) nicht erreichbar, bleibt die Note unter 8 und die Abgabe **nicht freigegeben**; die Lücke geht als Auftrag an Code/TA/Asset-Verteiler. Die Ober-QS prüft mit dieser Latte.
+- **Bestandsbau:** Q2, Q8, Q13, Q1 und die Noten H5/H7 sind „n. a. (Bestandsbau)“ und kein Mangel; Freigabe-Schwelle ≥ 8 (Lord 15.12.) gilt dann für H1–H4 und H6. Pflicht bleiben Innenausstattung, Dichte, Licht, Liste S, Zustände, Master-Abgleich, Bildsatz.
 - **Format-Lücken:** Fehlen eigene GLB-Blöcke (Q15–Q17) oder Decals (Q4) nur, weil `ls-poi v1` sie nicht platzieren kann, und steht der Eintrag vollständig in der Einbauwunsch-Liste (Block/Decal, Ort in Zellen, Zweck, Zustand, Varianten) mit dem Vermerk „Format-Lücke, nicht umgesetzt“, ist das **Hinweis**, kein Mangel. Eine **scheinbare Erfüllung** (graue `farbe:`-Kästen als „Spritzwasser“, Platzhalter statt Block) ist dagegen **Wichtig**. Sobald der Live-Katalog `glb:`/`bk:` führt, gelten Q15–Q17 wieder voll.
 - **Zerstoert:** Ursache auf K2 lesbar (Lochform, Schutt, Ruß, Möbel zur Ursache) und Schadensdichte nach Q10; zu mildes `ApplyState` mit Zeile „Zerstoert zu mild“ im Bericht = **Engine-Befund**, ohne Zeile = Wichtig.
 - **Nacht:** K7 schwarz ist ein **Vorschau-Befund** (Aufruf und Wert im Bericht), kein Freigabegrund; H6 dann mit K8 bewerten. Raumlampen und Eingangslampe müssen in K7 sichtbar sein, sonst Wichtig.
-- Noten 4–5 nur mit Bildbeleg; die Begründung nennt, was gegenüber der Referenz fehlt.
+- Noten ≥ 8 nur mit Bildbeleg; die Begründung nennt, was gegenüber der Referenz fehlt.
 
 ### 0.4 Prüfablauf (Reihenfolge verbindlich)
 1. **Eingang:** Prefab `<name>.lspoi.json` + Bau-Bericht (Bauer §8.2) vorhanden? Fehlender Bau-Bericht = **Wichtig** (Ausnahme: Lord verlangt ihn nicht).
@@ -223,8 +224,8 @@ Lege zu jeder Sichtprüfung die Bildpfade im Prüfbericht ab (Zustand, Ansicht, 
 ---
 
 ### H. 7-Days-Vergleich – Bewertungsbogen (neu in v1.3b, Bauer §0.7 Q3)
-Je Kriterium 1–5 Punkte; **Freigabe erst ab ≥ 4 in jedem Kriterium**. Die Begründung je Note nennt, was im Vergleich zur Referenz fehlt.
-| Kriterium | 5 = 7-Days-Niveau |
+Je Kriterium **1–10 Punkte (Lord 15.12.2026: das Ergebnis muss „perfekt“ werden)**; **Freigabe erst ab ≥ 8 in jedem Kriterium H1–H7, Ziel 9**. Orientierung: 10 = von einem echten 7-Days-POI auf dem Zielbild nicht zu unterscheiden, 8–9 = erkennbar gleichwertig, nur Feinheiten fehlen, 5–7 = brauchbar mit sichtbaren Lücken, ≤ 4 = Nachbesserung. Alte Skala 1–5 (v1.3): 5 → 10, 4 → 8, 3 → 6, 2 → 4, 1 → 2. Die Begründung je Note nennt, was im Vergleich zur Referenz fehlt.
+| Kriterium | 9–10 = 7-Days-Niveau |
 |---|---|
 | H1 Silhouette | Gebäudeart am Umriss erkennbar, Dachlandschaft gegliedert |
 | H2 Fassade | Rahmen, Gesims, Sockel, Flicken, Alterung, nichts glatt, Regenrinnen/Fallrohre und weitere eigene Blöcke eingebaut |
