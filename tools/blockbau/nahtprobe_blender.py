@@ -53,6 +53,8 @@ def shot(name, loc, tgt, lens):
     co.location = loc; co.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); sc.camera = co
     sc.render.filepath = os.path.join(dst, name + ".png"); bpy.ops.render.render(write_still=True)
 shot("naht_aussenecke", (3.2, -3.6, 2.2), (-0.3, 0.0, 1.5), 34)
+shot("naht_ecke_nah1m", (1.9, -1.4, 1.3), (0.3, 0.3, 1.2), 42)
+shot("naht_ecke_fern6m", (5.2, -4.6, 1.9), (0.0, 0.8, 1.4), 34)
 shot("naht_innenecke", (OX + 3.2, -4.4, 2.2), (OX - 0.3, -0.4, 1.5), 34)
 shot("naht_stoss", (OX2 + 1.6, -4.0, 2.2), (OX2 + 1.6, 0.0, 1.9), 32)
 shot("naht_giebel", (OX3 + 0.5, -5.4, 3.4), (OX3 + 0.5, 0.0, 3.0), 32)

@@ -58,3 +58,9 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - (3) Giebelabdeckung: Rollschicht aus hochkant gestellten Ziegeln mit Fugen, an Block-/Spitzenkanten beschnitten, Moertelbett darunter.
 - (4) Fugentiefe 16 mm (ZC 0,484), Steinkanten mit zufaelliger Fase 2-7 mm, Tiefenversatz +-3 mm. Hoehenkarte/Parallax: nicht, Fuge ist echte Geometrie.
 - Pruefung: 235 GLB, UV 0 Probleme, PBR vollstaendig 235/235. Selbstnote 8,5.
+
+### Nachtrag 15.12. Nacht: Eckverband v3d (P1 Koordinator 21:51)
+- Ursache: Stirnflaeche der Ecke bekam Steine doppelt (zweiter Durchlauf rotiert + meine Ueberlagerung) und die Fugen waren verdeckt; Ueberlagerung entfernt.
+- Eckverband im Seitenwand-Durchlauf (ECK): gerade Lagen Kopf 0,115 + Passstueck 0,115, ungerade Lagen Laeufer + Passstueck, danach Standardraster 0,25 -> phasengleich zum Nachbarblock (Rasterpruefung gruen). Tafel docs/qs/bilder_wandsets_v3/nahtprobe_klinker_eckverband.jpg (Nah 1 m, Fern 6 m).
+- uv_pruefung.py neu: Dichte U/V je Material (+-2 %), Steinlaenge <= 0,26 m, Fugenraster-Phase (0,125); Gegenprobe: die fehlerhafte Fassung (doppelte Steine) war ROT (Raster 1404/2260), jetzt 235/235 gruen, PBR 235/235. Ausnahmen: Schutt, Giebel (Rollschicht diagonal).
+- Selbstnote 8,5.

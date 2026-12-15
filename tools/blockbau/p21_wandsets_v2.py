@@ -165,10 +165,13 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
         by0 = i * BRICK_H + FUGE / 2; by1 = (i + 1) * BRICK_H - FUGE / 2
         if by1 <= y0 or by0 >= y1: continue
         off = 0.125 if i % 2 else 0.0
-        x = -0.5 - 0.25 + off
+        x = -0.5 - 0.25 + off; lst = []
         while x < 0.5:
-            bx0 = max(x, -0.5); bx1 = min(x + BRICK_L, 0.5); x += BRICK_L + FUGE
-            if bx1 - bx0 < 0.03: continue
+            b0 = max(x, -0.5); b1 = min(x + BRICK_L, 0.5); x += BRICK_L + FUGE
+            if b1 - b0 >= 0.03: lst.append((b0, b1))
+        if ECK[0] and len(lst) > 2:                      # Eckverband an der Stirnseite (x=-0,5 = Ecke): Kopf/Laeufer gegenlaeufig zur Vorderseite, danach Standardraster -> Anschluss an den Nachbarblock bleibt phasengleich
+            lst = ([(-0.5, -0.385), (-0.375, -0.26)] + lst[1:]) if i % 2 == 0 else ([(-0.5, -0.26), (-0.25, -0.135)] + lst[2:])
+        for (bx0, bx1) in lst:
             R = REG[0]; pieces = [(max(bx0, R[0]), min(bx1, R[1]), max(by0, R[2]), min(by1, R[3]))]
             if pieces[0][1] - pieces[0][0] < 0.015 or pieces[0][3] - pieces[0][2] < 0.012: continue
             bx0, bx1, by0, by1 = pieces[0]
@@ -200,22 +203,6 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                 mt = D["M"][int(rng.integers(len(D["M"])))]
                 if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
                 m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0022 + 0.0045 * rng.random() ** 2, col=False)
-
-    if FORM[0] == "ecke":                                    # Eckverband: Stirnflaeche zeigt Steinkoepfe (0,115) abwechselnd zu den Laeufern der Vorderseite (Bild-QS 15.12. 21:35)
-        for i in range(12):
-            by0 = i * BRICK_H + FUGE / 2; by1 = (i + 1) * BRICK_H - FUGE / 2
-            if by1 <= y0 or by0 >= y1: continue
-            off = 0.0 if i % 2 else 0.125                    # gegenlaeufig zur Vorderseite: dort ist gerade = Laeufer bis zur Ecke, hier gerade = Kopf
-            m.box(D["KERN"], ZC - 0.014, 0.4955, by0 - FUGE / 2, by1 + FUGE / 2, -0.5, 0.5, ch=0.0, col=False)      # Moertelband: Stossfugen sichtbar
-            d = 0.5 + 0.25 - off                              # Tiefe z, vom Block-Vorderrand nach hinten
-            while d > -0.5:
-                z1 = min(d, 0.5); z0 = max(d - BRICK_L, -0.5); d -= BRICK_L + FUGE
-                if i % 2 == 0 and z1 > 0.5 - 0.115 - 1e-3 and z0 >= -0.5 and z1 - z0 > 0.2: z0 = z1 - 0.115     # Kopf an der Ecke
-                if z1 - z0 < 0.03: continue
-                zc = (z0 + z1) / 2; yc = (by0 + by1) / 2
-                if remF(zc, yc): continue
-                mt = D["M"][int(rng.integers(len(D["M"])))]
-                m.box(mt, ZC - 0.014, 0.5 - 0.0015, by0, by1, z0, z1, ch=0.0022 + 0.0045 * rng.random() ** 2, col=False)
 
 
 def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
@@ -539,7 +526,7 @@ def prism_n(m, mt, f, z0, z1, ch=0.0, col=True):
         xs = [q[0] for q in f]; ys = [q[1] for q in f]; m.cols.append(("box", (min(xs), max(xs), min(ys), max(ys), z0, z1)))
 
 
-GIE = [False]; FORM = [""]
+GIE = [False]; FORM = [""]; ECK = [False]
 VAR = [""]      # Geometrie-Variante (Lord 15.12.: je Familie 4-5 Varianten): "", "_v2", "_v3", "_v4"
 
 
@@ -639,7 +626,8 @@ def block(art, form, zust):
             m.xform(mk, p2.rot_z(-0.12), (0.0, 0.03, 0.0))
     if form == "ecke":
         mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((name + "x").encode()) & 0xFFFFFFF)
-        if art == "klinker": klinker_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, 0.0, 1.0)
+        if art == "klinker":
+            ECK[0] = True; klinker_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, 0.0, 1.0); ECK[0] = False
         elif art == "holz": holz_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, 0.0, 1.0, zust, [])
         elif art in ("beton", "stahlbeton"): beton_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, [], 0.0, 1.0, zust, False)
         else: wb_ecke_winkel(m, D, zust)
