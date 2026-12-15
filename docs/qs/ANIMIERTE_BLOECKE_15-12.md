@@ -34,3 +34,15 @@ Methode: alle GLB in `game/assets`, `_neue_bloecke` (PC-Originale) und `E:\…\_
 
 ## Dateiprüfung der Clips (15.12. 19:20)
 Alle 103 animierten Blöcke (ls_block/bb_block) auf Dauer, Kanäle und Keyframes in der glTF-Datei geprüft: **100 in Ordnung**, **3 auffällig**: `ls_block_markise_ecke_1x1`, `ls_block_markise_ende_1x1`, `ls_block_markise_gerade_2x1` (open/close haben Dauer 0 s und nur 1 Kanal, also keine sichtbare Bewegung). Maßnahme: Markisen-Clips neu bauen (Teil der Vordach/Markise-Nacharbeit). Weiterhin nicht geprüft: Abspielen in Godot, Kollision während der Bewegung, Spielanbindung.
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24) – im Spiel nachgewiesen?
+Ehrlich: **Funktion im laufenden Spiel ist für keine animierte Familie nachgewiesen.** Was belegt ist, steht in `NeueBloeckeTest` (Godot-Test, Lauf 15.12.: 28 bestanden): 
+| Familie | im Spiel nachgewiesen | wie / was fehlt |
+|---|---|---|
+| Rolltore 4×3, 7×4 | **teilweise** | Test platziert per `DekoModelle.PlaceId` und prüft AnimationPlayer + Clips open/close (Länge ≥ 0,5 s). **Offen:** Tor öffnet im Spiel (Code, der den Clip abspielt) fehlt |
+| Kurbel-Tore (`ls_crank_*`) | **teilweise** | Test: `ls_crank_mount`, Kurbeldaten, Clip `crank_turn`. **Offen:** Kurbel bedienen → Tor öffnet |
+| Tore/Rolltore mit Stromverbrauch | **teilweise** | Test: `braucht_strom` im Index gesetzt. **Offen:** Stromnetz-Anbindung |
+| Leuchten (27 im Projekt) | **teilweise** | Test: jede Lampe hat Marker `ls_light`, `braucht_strom` und `licht.reichweite_m` (27 von 27 Marker vorhanden). **Offen:** sichtbares Leuchten im Spiel nicht per Bild/Messlauf nachgewiesen |
+| Türen, Fenster, Läden, Markisen, Schranken, Geschütze, Fallen (PC-Originale, ca. 98) | **nein** | liegen nicht im Spielprojekt; Anbindungs-Code fehlt |
+| Windrad, Generator, Strom-Familie | **nein** | lokal, nicht registriert, keine Clips |
+Alle „offen“-Punkte sind Anbindungs-Code (Spielcode), nicht Blockbau → an Koordinator gemeldet.
