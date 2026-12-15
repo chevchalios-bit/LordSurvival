@@ -17,3 +17,12 @@ Hinweis an Block-Bauer: Alle IDs Vorschläge; bitte mit Katalogschlüsseln abgle
 
 ## Erweiterung großzügig (Lord 15.12.)
 Zusätzlich zu P1–P6: **P7 Werkstatt-Spezial** (WSx-01–36), **P8 Tankstellen-Spezial** (TKx-01–25). Vorschlag Reihenfolge: P1–P3, P6 → P4/P5 → P7/P8. Block-Bauer darf zusammenlegen (z. B. Textur-Varianten statt eigener Geometrie), nicht streichen; Streichung nur mit Begründung im QS_CHECK.
+
+## Weitere Gebäude (15.12., Vollgas)
+| Plan | Bau-Blatt (mit Fehlliste am Ende) | Pakete |
+|---|---|---|
+| 03 Bäckerei | `03_baeckerei_bau.md` | BK-01–17 (P9) |
+| 04 Feuerwehr | `04_feuerwehr_bau.md` | FW-01–22 (P10) |
+| 10 Frisch & Nah | `10_frisch_und_nah_bau.md` | SM-01–22 (P11) |
+| 02 Birkenhof | `02_birkenhof_bau.md` | BH-01–22 (P12) |
+Überschneidungen: Schilder (WS-15/16, TK-16/17, BK-01, FW-02, BH-01/02) = **eine Schild-Familie mit austauschbarer Textur**; Vollblock-Wandsets (WSx-28–30, TKx-22, FW-21, SM-14, BH-22) = **ein gemeinsames Vollblock-Set**; Leuchten (P3, SM-10) einmal bauen; Vordächer P1 einmal.
