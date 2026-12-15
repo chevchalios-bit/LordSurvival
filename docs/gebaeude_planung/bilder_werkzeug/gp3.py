@@ -237,7 +237,11 @@ def silhouette(b):
     fr=sorted({v['y']+v['h'] for v in b['vols']})
     return f"Silhouette: {len(tr)} Traufhöhen ({', '.join(map(str,tr))} m), {len(fs)} Firsthöhen, {len(fr)} Frontfluchten (Vor-/Rücksprünge), {len(b['vols'])} Baukörper, {sum(1 for f in b.get('feats',[]) if f[0] in('canopy','porch','erker','dormer','chimney','roofbox'))} Anbauten/Aufbauten"
 def build3(b,out):
-    norm(b); lot,_=gp.lot_img(b); e=elev3(b)
+    norm(b); lot,(lx0,ly0)=gp.lot_img(b); e=elev3(b)
+    import iso
+    lw,lh=b['lot']; bw0,bh0=b['fp']
+    isoim=iso.iso(b,lx0,ly0,max(0,lx0-8),max(0,ly0-6),min(lw,lx0+bw0+10),min(lh,ly0+bh0+12))
+    isoim.thumbnail((1100,720)); isoim.save(out.replace('.png','_iso.png'))
     panels=[]
     maxL=max(v.get('z',0)+v['fl'] for v in b['vols'])
     def lp(L,title):
@@ -253,12 +257,13 @@ def build3(b,out):
     if any(v.get('ke') for v in b['vols']): panels.append(lp(-1,'Keller (Ebene -1)'))
     panels.append(roof_img(b))
     head=70; side=250; pw=sum(p.width+10 for p in panels)
-    Wt=max(lot.width+side,e.width+pw+30)+30
+    Wt=max(isoim.width+20,lot.width+side,e.width+pw+30)+30
     row2=max(e.height,max([p.height for p in panels] or [0]))
-    Ht=head+lot.height+14+row2+20
+    Ht=head+isoim.height+14+lot.height+14+row2+20
     im=Image.new('RGB',(Wt,Ht),(250,250,248)); g=ImageDraw.Draw(im)
     g.text((20,10),f"Bau-Blatt {b['n']} – {b['title']}  (v3, gegliederte Baukörper)",fill=(20,20,20),font=F(19,True))
     g.text((20,38),b['sub'],fill=(80,80,80),font=F(11)); g.text((20,54),silhouette(b),fill=(20,90,40),font=F(11,True))
+    im.paste(isoim,(20,head)); g.text((24,head+4),'Isometrie (Blick von Südost, Licht von West)',fill=(20,20,20),font=F(12,True)); head2=head; head=head+isoim.height+14
     im.paste(lot,(20,head))
     lx=lot.width+40; ly=head
     items=[(WALL,'Außenwand (Vollblock)'),(ROOM,'Raum innen'),(DOOR,'Tür 1x2'),(GATE,'Tor / Rolltor'),(GLASS,'Glasfront/Windfang'),(WIN,'Fenster 1x1'),(SIGN,'Schild / Billboard'),(LAMP,'Lampe je Raum'),((95,95,110),'Vordach / Veranda / Tankdach'),(ASPH,'Asphalt'),(GRAV,'Schotter')]
