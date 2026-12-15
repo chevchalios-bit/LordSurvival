@@ -44,6 +44,7 @@ public partial class WandBruchSchau : Node3D
                 default: res.Add(st.EinschlagSofort(Einschlag.Dynamit(p, dir, 21 + i))); break;
             }
             AddChild(st.Instantiate());
+            schutt.HaufenZeigen(st);
             foreach (var r in res)
             {
                 GD.Print($"WANDBRUCH {m} {art}: Teile {r.Zuweisung.Count}, weg {r.Weg.Count}, Durchbruch {r.Durch}, Schutt {r.Schutt.Count} ({r.SchuttVolumen * 1000:0} l), {r.Millisekunden:0} ms");
@@ -59,7 +60,8 @@ public partial class WandBruchSchau : Node3D
                     var b = g.Y > g.X || g.Y > g.Z ? new Basis(Vector3.Forward, MathF.PI / 2) : Basis.Identity;
                     b = new Basis(Vector3.Up, t.Rot.GetEuler().Y) * b;
                     float dick = MathF.Min(g.X, MathF.Min(g.Y, g.Z));
-                    schutt.Zeigen(st, g, t.Block >= 0 ? 100 + t.Block : 0, new Transform3D(b, new Vector3(land.X, dick * 0.5f, land.Z)));
+                    float boden = MathF.Max(0f, WandSchutt.HaufenHoehe(st, land));
+                    schutt.Zeigen(st, g, t.Block >= 0 ? 100 + t.Block : 0, new Transform3D(b, new Vector3(land.X, boden + dick * 0.45f, land.Z)));
                 }
             }
         }

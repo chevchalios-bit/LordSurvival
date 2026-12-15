@@ -20,7 +20,7 @@ public partial class WandSchutt : Node3D
     private sealed class Aktiv { public RigidBody3D Body; public Structure St; public SchuttTeil T; public float Alter; }
     private readonly List<Aktiv> _aktiv = new();
     private readonly Dictionary<(Structure st, int key), (MultiMeshInstance3D mmi, List<Transform3D> xf)> _liegt = new();
-    private static readonly Dictionary<int, BoxMesh> _einheit = new();
+    private static readonly Dictionary<int, Mesh> _einheit = new();
     public int AktivAnzahl => _aktiv.Count;
     public int LiegtAnzahl { get { int n = 0; foreach (var v in _liegt.Values) n += v.xf.Count; return n; } }
 
@@ -29,18 +29,97 @@ public partial class WandSchutt : Node3D
 
     private static int Key(SchuttTeil t) => t.Block >= 0 ? 100 + t.Block : (int)(t.Art switch { Fracture.Break.Holz => Mat.Wood, Fracture.Break.Ziegel => Mat.Brick, Fracture.Break.Metall => Mat.Steel, _ => Mat.Concrete });
 
-    private static BoxMesh Einheit(int key)
+    /// <summary>Einheitswürfel je Baustoff. Ziegel: eigenes Netz, jede Fläche zeigt genau einen Stein der Wandtextur (der Block-Shader legt
+    /// sein Fugenraster nach Weltlage und zöge Fugen quer über das Stück). Andere: UV2 = Bruchfläche des Baustoffs.</summary>
+    private static Mesh Einheit(int key)
     {
         if (_einheit.TryGetValue(key, out var m)) return m;
-        m = new BoxMesh { Size = Vector3.One };
-        try { m.Material = Structure.MatFor(key); } catch (Exception) { }
-        _einheit[key] = m;
+        bool ziegel = key == 100 + (int)BMat.Ziegel || key == (int)Mat.Brick;
+        var arr = new BoxMesh { Size = Vector3.One }.GetMeshArrays();
+        var vs = (Vector3[])arr[(int)Mesh.ArrayType.Vertex];
+        var ns = (Vector3[])arr[(int)Mesh.ArrayType.Normal];
+        int n = vs.Length;
+        var am = new ArrayMesh();
+        if (ziegel)
+        {
+            var (u0, u1, v0, v1) = SteinRechteck();
+            var uv = new Vector2[n];
+            for (int i = 0; i < n; i++)
+            {
+                var p = vs[i] + Vector3.One * 0.5f; var q = ns[i];
+                // Flächenkoordinaten: Länge = x (bei ±x-Flächen z), Höhe = y (bei ±y-Flächen z)
+                float a = MathF.Abs(q.X) > 0.5f ? p.Z * 0.48f : p.X;
+                float b = MathF.Abs(q.Y) > 0.5f ? p.Z : p.Y;
+                uv[i] = new Vector2(u0 + (u1 - u0) * a, v0 + (v1 - v0) * (1f - b));
+            }
+            arr[(int)Mesh.ArrayType.TexUV] = uv;
+            am.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+            am.SurfaceSetMaterial(0, SteinMaterial());
+        }
+        else
+        {
+            var uv2 = new Vector2[n];
+            for (int i = 0; i < n; i++) uv2[i] = new Vector2(1f, 0.15f);
+            arr[(int)Mesh.ArrayType.TexUV2] = uv2;
+            am.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+            try { am.SurfaceSetMaterial(0, Structure.MatFor(key)); } catch (Exception) { }
+        }
+        _einheit[key] = am;
+        return am;
+    }
+
+    private static readonly Dictionary<Fracture.Break, StandardMaterial3D> _kern = new();
+    /// <summary>Kern des Haufens: feiner Schutt/Staub, Körnung aus der Betonkarte (Weltprojektion), Farbe nach Baustoff.</summary>
+    private static StandardMaterial3D KernMaterial(Fracture.Break art)
+    {
+        if (_kern.TryGetValue(art, out var m)) return m;
+        const string d = "res://assets/materials/blocks/beton/";
+        m = new StandardMaterial3D
+        {
+            AlbedoColor = art switch
+            {
+                Fracture.Break.Ziegel => new Color(0.62f, 0.4f, 0.32f), Fracture.Break.Holz => new Color(0.42f, 0.35f, 0.28f),
+                Fracture.Break.Metall => new Color(0.5f, 0.46f, 0.42f), _ => new Color(0.85f, 0.83f, 0.8f),
+            },
+            Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f,
+        };
+        if (ResourceLoader.Exists(d + "albedo.jpg")) m.AlbedoTexture = GD.Load<Texture2D>(d + "albedo.jpg");
+        if (ResourceLoader.Exists(d + "normal_gl.jpg")) { m.NormalEnabled = true; m.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
+        _kern[art] = m;
         return m;
+    }
+
+    private static StandardMaterial3D _stein;
+    /// <summary>Einzelstein-Material aus den Karten der Ziegelwand (gleiche Albedo/Normal/ORM wie die Wand, Farbe je Stück über Instanzfarbe).</summary>
+    private static StandardMaterial3D SteinMaterial()
+    {
+        if (_stein != null) return _stein;
+        const string d = "res://assets/materials/blocks/ziegel/";
+        _stein = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 1f, AlbedoColor = new Color(0.82f, 0.8f, 0.8f) };
+        if (ResourceLoader.Exists(d + "albedo.jpg")) _stein.AlbedoTexture = GD.Load<Texture2D>(d + "albedo.jpg");
+        if (ResourceLoader.Exists(d + "normal_gl.jpg")) { _stein.NormalEnabled = true; _stein.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
+        if (ResourceLoader.Exists(d + "orm.jpg"))
+        {
+            var orm = GD.Load<Texture2D>(d + "orm.jpg");
+            _stein.AOEnabled = true; _stein.AOTexture = orm; _stein.AOTextureChannel = BaseMaterial3D.TextureChannel.Red;
+            _stein.RoughnessTexture = orm; _stein.RoughnessTextureChannel = BaseMaterial3D.TextureChannel.Green;
+        }
+        return _stein;
+    }
+
+    /// <summary>Ein ganzer Stein der Kachel (Reihe 5, zweiter Stein) aus der Fugenkarte, 4 % Rand gegen Fugenreste.</summary>
+    private static (float u0, float u1, float v0, float v1) SteinRechteck()
+    {
+        var st = WandBruch.Steine.SteinInKachel(5, 1);
+        float du = (st.u1 - st.u0) * 0.09f;
+        float v0 = 5f / WandBruch.Steine.Reihen, v1 = 6f / WandBruch.Steine.Reihen, dv = (v1 - v0) * 0.2f;
+        return (st.u0 + du, st.u1 - du, v0 + dv, v1 - dv);
     }
 
     /// <summary>Einschlag übernommen: Stücke erzeugen (Hauptfaden).</summary>
     public void Neu(Structure st, BruchErgebnis r)
     {
+        if (r.Haufen.Count > 0) HaufenZeigen(st);
         foreach (var t in r.Schutt)
         {
             if (_aktiv.Count >= AktivMax) { Ablegen(st, t, Landen(t.Pos, t.Rot, t.Groesse)); continue; }
@@ -103,19 +182,70 @@ public partial class WandSchutt : Node3D
     {
         if (!_liegt.TryGetValue((st, key), out var v))
         {
-            var mmi = new MultiMeshInstance3D { Multimesh = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = Einheit(key) } };
+            var mmi = new MultiMeshInstance3D { Multimesh = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Einheit(key) } };
             AddChild(mmi);
             _liegt[(st, key)] = v = (mmi, new List<Transform3D>());
         }
         v.xf.Add(new Transform3D(xf.Basis.Orthonormalized().Scaled(Vector3.One) * Basis.FromScale(groesse), xf.Origin));
         var mm = v.mmi.Multimesh;
         mm.InstanceCount = v.xf.Count;
-        for (int i = 0; i < v.xf.Count; i++) mm.SetInstanceTransform(i, v.xf[i]);
+        for (int i = 0; i < v.xf.Count; i++) { mm.SetInstanceTransform(i, v.xf[i]); mm.SetInstanceColor(i, Ton(v.xf[i].Origin)); }
+    }
+
+    private readonly Dictionary<Structure, List<Node3D>> _haufen = new();
+
+    /// <summary>Alle Haufen eines Baus neu vernetzen (nach Einschlag/Laden; wenige je Bau). Kollision: Spieler/Zombies laufen darüber, Stücke bleiben darauf liegen.</summary>
+    public void HaufenZeigen(Structure st)
+    {
+        if (_haufen.TryGetValue(st, out var alt)) foreach (var n in alt) n.QueueFree();
+        var neu = new List<Node3D>();
+        _haufen[st] = neu;
+        foreach (var h in st.Haufen)
+        {
+            int key = h.Block >= 0 ? 100 + h.Block : (int)(h.Art switch { Fracture.Break.Holz => Mat.Wood, Fracture.Break.Ziegel => Mat.Brick, Fracture.Break.Metall => Mat.Steel, _ => Mat.Concrete });
+            Material mat = null;
+            try { mat = Structure.MatFor(key); } catch (Exception) { }
+            // Kern: feiner Bruch/Staub (Beton-Bruchfläche, eingefärbt nach Baustoff), darüber Brocken als MultiMesh
+            var mesh = h.Netz(KernMaterial(h.Art), out var tris);
+            var body = new StaticBody3D { CollisionLayer = 1u, CollisionMask = 0 };
+            var shape = new ConcavePolygonShape3D(); shape.SetFaces(tris);
+            body.AddChild(new CollisionShape3D { Shape = shape });
+            body.AddChild(new MeshInstance3D { Mesh = mesh });
+            var brocken = h.Brocken(out int anzahl);
+            if (anzahl > 0)
+            {
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Einheit(key), InstanceCount = anzahl };
+                for (int i = 0; i < anzahl; i++) { mm.SetInstanceTransform(i, brocken[i]); mm.SetInstanceColor(i, Ton(brocken[i].Origin + h.Fuss)); }
+                body.AddChild(new MultiMeshInstance3D { Multimesh = mm });
+            }
+            AddChild(body);
+            body.GlobalPosition = h.Fuss;
+            neu.Add(body);
+        }
+    }
+
+    /// <summary>Helligkeit je Stück (gebrannte Steine streuen), deterministisch aus der Lage.</summary>
+    private static Color Ton(Vector3 p)
+    {
+        uint h = (uint)((int)(p.X * 997f) * 73856093 ^ (int)(p.Y * 991f) * 19349663 ^ (int)(p.Z * 983f) * 83492791);
+        h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+        float t = 0.8f + 0.3f * ((h & 0xFFFF) / 65535f);
+        float r = 0.97f + 0.06f * (((h >> 16) & 0xFF) / 255f);
+        return new Color(t * r, t, t / r, 1f);
+    }
+
+    /// <summary>Höhe der Haufen eines Baus an p (für die Ablage ohne Physik, Vorschau); −1 = kein Haufen.</summary>
+    public static float HaufenHoehe(Structure st, Vector3 p)
+    {
+        float y = -1;
+        foreach (var h in st.Haufen) { float v = h.HoeheBei(p); if (v >= 0) y = MathF.Max(y, h.Fuss.Y + v); }
+        return y;
     }
 
     /// <summary>Gespeicherten Schutt eines Baus anzeigen.</summary>
     public void Laden(Structure st)
     {
+        if (st.Haufen.Count > 0) HaufenZeigen(st);
         foreach (var t in st.SchuttLiegt) Zeigen(st, t.Groesse, Key(t), new Transform3D(t.Rot, t.Pos));
     }
 }

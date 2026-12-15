@@ -135,6 +135,8 @@ public static class WandBruch
         internal readonly List<Fracture.Solid> Krater = new();
         internal readonly List<(Vector3 pc, float r, float a)> Dellen = new();
         internal readonly List<(Vector3 at, Vector3 dir, float w, float len, float t, Vector3 n)> Splitter = new();
+        /// <summary>Gelockerte Randsteine: Platz im Mauerwerk ist ausgeschnitten (offene Fugen), der Stein steht versetzt/verdreht darin (Mitte, Größe, Lage).</summary>
+        public readonly List<(Vector3 c, Vector3 g, Basis rot)> Lose = new();
         public Vector3 Min = new(float.MaxValue, float.MaxValue, float.MaxValue), Max = new(float.MinValue, float.MinValue, float.MinValue);
         public Fracture.Break Art;
         public Rahmen R;
@@ -282,6 +284,17 @@ public static class WandBruch
             if (ResourceLoader.Exists(p)) img = GD.Load<Texture2D>(p)?.GetImage();
             if (img == null && FileAccess.FileExists(p)) img = Image.LoadFromFile(p);
             Laden(img);
+        }
+
+        /// <summary>Stein i der Kachelreihe k als Anteil der Kachelbreite (ohne Karte: Läuferverband).</summary>
+        public static (float u0, float u1) SteinInKachel(int k, int i)
+        {
+            var fu = _fugen;
+            if (fu == null || fu[k].Length < 2) return (0.125f * i, 0.125f * (i + 1));
+            var row = fu[k];
+            i %= row.Length;
+            float a = row[i], b = i + 1 < row.Length ? row[i + 1] : 1f + row[0];
+            return (a, b);
         }
 
         /// <summary>Reihe j (Weltreihe, y in [j·h, (j+1)·h)): Steine, die [a0, a1] berühren, als (Anfang, Ende) in m entlang U.
@@ -459,8 +472,30 @@ public static class WandBruch
                     float na = Math.Clamp(a0, s, en), nb = Math.Clamp(b0, j * rh, (j + 1) * rh);
                     float dn = MathF.Sqrt((na - a0) * (na - a0) + (nb - b0) * (nb - b0));
                     float thn = MathF.Atan2(nb - b0, na - a0);
-                    if (dn >= rz * umriss.Faktor(thn) * 1.05f) continue;
-                    if (Hash(j, (int)MathF.Round(s * 100f), k + 7, e.Seed) >= randBruch * 1.6f) continue;   // gut ein Drittel der Randsteine bricht
+                    float faktorN = umriss.Faktor(thn);
+                    if (dn >= rz * faktorN * 1.3f) continue;
+                    bool bricht = dn < rz * faktorN * 1.05f && Hash(j, (int)MathF.Round(s * 100f), k + 7, e.Seed) < randBruch * 1.6f;   // gut ein Drittel der Randsteine bricht
+                    if (!bricht)
+                    {
+                        // vordere Lage: Randstein gelockert (Mörtel gerissen), in Schlagrichtung eingedrückt und leicht verdreht
+                        if (k == 0 && Hash(j, (int)MathF.Round(s * 100f), k + 23, e.Seed) < 0.25f)
+                        {
+                            float hz = Hash(j, (int)MathF.Round(s * 100f), k + 29, e.Seed), hd = Hash(j, (int)MathF.Round(s * 100f), k + 37, e.Seed);
+                            var g = new Vector3(en - s - 0.006f, rh - 0.008f, MathF.Min(0.115f, z1 - z0));
+                            var cw = W(r, (s + en) * 0.5f, (j + 0.5f) * rh, z0 + g.Z * 0.5f);
+                            var tc = new Vector2(ac - a0, yc - b0); if (tc.LengthSquared() > 1e-6f) tc = tc.Normalized();
+                            // eingedrückt 0,5–3 cm (näher am Loch mehr), radial 0–8 mm nach außen
+                            float nah = 1f - Math.Clamp(dn / MathF.Max(0.01f, rz * faktorN * 1.3f), 0f, 1f);
+                            var verschub = -r.N * (0.005f + 0.025f * nah * (0.5f + hz)) + (r.U * tc.X + r.V * tc.Y) * 0.008f * hd;
+                            var achse = (r.U * -tc.Y + r.V * tc.X).Normalized();
+                            var rot = new Basis(achse, (0.03f + 0.11f * nah) * (hd < 0.5f ? 1 : -1)) * new Basis(r.N, (hz - 0.5f) * 0.08f);
+                            // Steinachsen: U entlang, V hoch, N Tiefe → Basis aus dem Rahmen
+                            var b0s = new Basis(r.U, r.V, r.N);
+                            l.Add(Kasten(W(r, s - 0.003f, j * rh - 0.003f, zz0), W(r, en + 0.003f, (j + 1) * rh + 0.003f, z0 + g.Z + 0.004f)));
+                            l.Lose.Add((cw + verschub, g, rot * b0s));
+                        }
+                        continue;
+                    }
                     // Bruchebene: senkrecht zur Richtung Stein→Lochmitte, durch 35–65 % des Steins, gekippt in Tiefe und quer
                     var toC = new Vector2(a0 - ac, b0 - yc);
                     if (toC.LengthSquared() < 1e-6f) continue;

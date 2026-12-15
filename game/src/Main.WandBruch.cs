@@ -39,8 +39,10 @@ public partial class Main
     {
         d.Einschlaege = new List<float[]>();
         d.Schutt = new List<float[]>();
+        d.Haufen = new List<float[]>();
         foreach (var st in _structs)
         {
+            foreach (var h in st.Haufen) { var a = h.Speichern(); var r = new float[a.Length + 1]; r[0] = st.Id; a.CopyTo(r, 1); d.Haufen.Add(r); }
             foreach (var e in st.Einschlaege) { var a = e.Speichern(); var r = new float[a.Length + 1]; r[0] = st.Id; a.CopyTo(r, 1); d.Einschlaege.Add(r); }
             foreach (var t in st.SchuttLiegt)
             {
@@ -68,6 +70,12 @@ public partial class Main
                 var st = _structs[(int)a[0]];
                 st.SchuttLiegt.Add(new SchuttTeil(new Vector3(a[1], a[2], a[3]), new Vector3(a[8], a[9], a[10]), Vector3.Zero, new Basis(new Quaternion(a[4], a[5], a[6], a[7]).Normalized()), (Fracture.Break)(int)a[11], (int)a[12], a[13] > 0.5f));
             }
-        if (_wandSchutt != null) foreach (var st in _structs) if (st.SchuttLiegt.Count > 0) _wandSchutt.Laden(st);
+        if (d.Haufen != null)
+            foreach (var a in d.Haufen)
+            {
+                if (a.Length < 13 || a[0] < 0 || a[0] >= _structs.Count) continue;
+                _structs[(int)a[0]].Haufen.Add(SchuttHaufen.Laden(a, 1));
+            }
+        if (_wandSchutt != null) foreach (var st in _structs) if (st.SchuttLiegt.Count > 0 || st.Haufen.Count > 0) _wandSchutt.Laden(st);
     }
 }
