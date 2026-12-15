@@ -37,10 +37,11 @@ def wb_mat(zust, k, tint=None, dach=False):
                 for sy in (0.18, 0.5, 0.82):
                     if dach: continue
                     cx, cy = pxm(sxu), pym(sy)
-                    if (not dach) and rng.random() < 0.4 + 0.5 * st:
-                        r = 5 + rng.random() * 4 * st
+                    if (not dach) and rng.random() < 0.12 + 0.3 * st:
+                        sk = 0.25 + 1.8 * rng.random() ** 2.5      # wenige Schrauben stark, viele fast sauber
+                        r = (4 + rng.random() * 4 * st) * sk
                         halo = np.clip(1 - np.hypot(X - cx, Y - cy) / (r * 2.4), 0, 1) ** 1.5
-                        ln = int((40 + rng.random() * 160) * st); w = 2.2 + rng.random() * 3.0
+                        ln = int((30 + rng.random() * 200) * st * sk); w = 1.8 + rng.random() * 3.0 * sk
                         lauf = ((np.abs(X - cx) < w) & (Y >= cy) & (Y < cy + ln)) * np.clip(1 - (Y - cy) / max(ln, 1), 0, 1) ** 0.6
                         rust = np.maximum(rust, np.clip(halo * 1.6 + lauf * 0.9, 0, 1))
         nz = _fbm(rng, n, (30, 60, 120), (1, .6, .4))

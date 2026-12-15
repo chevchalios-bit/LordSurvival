@@ -12,6 +12,21 @@ import cc0mat as C
 
 ZC = 0.49; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
+FORMEN = ["voll", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
+TEILE = ["halb_unten", "halb_oben", "halb_links", "halb_rechts", "viertel_ul", "viertel_ur", "viertel_ol", "viertel_or"]          # Halb-/Viertelbloecke (Lord 15.12. 21:07)
+BRUCH = ["bruch_o_100_050", "bruch_o_050_100", "bruch_o_075_025", "bruch_o_025_075", "bruch_o_100_025", "bruch_o_025_100", "bruch_o_050_050", "bruch_o_075_075",
+         "bruch_s_l_025_050", "bruch_s_l_050_025", "bruch_s_r_025_050", "bruch_s_r_050_025"]      # Bruchbloecke: Randhoehen 0,25/0,5/0,75/1,0 an den Blockgrenzen, Nachbarn schliessen an
+SCHUTT = ["schutt_klein", "schutt_mittel", "schutt_gross"]
+REGIONEN = {"halb_unten": (-0.5, 0.5, 0.0, 0.5), "halb_oben": (-0.5, 0.5, 0.5, 1.0), "halb_links": (-0.5, 0.0, 0.0, 1.0), "halb_rechts": (0.0, 0.5, 0.0, 1.0),
+            "viertel_ul": (-0.5, 0.0, 0.0, 0.5), "viertel_ur": (0.0, 0.5, 0.0, 0.5), "viertel_ol": (-0.5, 0.0, 0.5, 1.0), "viertel_or": (0.0, 0.5, 0.5, 1.0)}
+SHAPE = [None]      # Umriss-Test (x, y) -> True wenn ausserhalb (Giebel/Schraegabschluss/Bruchkante)
+REG = [(-0.5, 0.5, 0.0, 1.0)]      # Bereich des Teilblocks (x0, x1, y0, y1): Halb-/Viertelbloecke
+def outside(x, y):
+    r = REG[0]
+    if x < r[0] - 1e-6 or x > r[1] + 1e-6 or y < r[2] - 1e-6 or y > r[3] + 1e-6: return True
+    return SHAPE[0] is not None and SHAPE[0](x, y)
+class Outside:      # Pseudo-Blob fuer Umriss
+    def inside(self, x, y): return outside(x, y)
 BRICK_H = 1.0 / 12; BRICK_L = 0.24; FUGE = 0.01     # NF 240 x 71 mm, Fuge 10 mm (Zeile 83,3 mm)
 HORIZ = "--wellblech-h" in sys.argv
 
@@ -66,14 +81,14 @@ def grid_rows(art, y1):
         ys = sorted(set([round(i * BRICK_H, 5) for i in range(13)] + wy + [y1]))
     else:
         st_ = 0.02 if art == 'wellblech' else 0.04; ys = sorted(set([round(i * st_, 5) for i in range(int(1 / st_) + 1)] + wy + [y1]))
-    ys = [y for y in ys if y <= y1 + 1e-6]
+    ys = sorted(set([y for y in ys + [REG[0][2], REG[0][3]] if REG[0][2] - 1e-6 <= y <= min(y1, REG[0][3]) + 1e-6]))
     rows = []
     for a, b in zip(ys[:-1], ys[1:]):
         if art == "klinker":
             i = min(int(((a + b) / 2) / BRICK_H), 11); xe = brick_edges(i)
-            xe = sorted(set(xe + wx))
+            xe = sorted(set(xe + wx + [REG[0][0], REG[0][1]]))
         else:
-            st_ = 0.02 if art == 'wellblech' else 0.04; xe = sorted(set([round(-0.5 + k * st_, 5) for k in range(int(1 / st_) + 1)] + wx))
+            st_ = 0.02 if art == 'wellblech' else 0.04; xe = sorted(set([round(-0.5 + k * st_, 5) for k in range(int(1 / st_) + 1)] + wx + [REG[0][0], REG[0][1]]))
         rows.append((a, b, xe))
     return rows
 
@@ -128,7 +143,9 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
         while x < 0.5:
             bx0 = max(x, -0.5); bx1 = min(x + BRICK_L, 0.5); x += BRICK_L + FUGE
             if bx1 - bx0 < 0.03: continue
-            pieces = [(bx0, bx1, by0, by1)]
+            R = REG[0]; pieces = [(max(bx0, R[0]), min(bx1, R[1]), max(by0, R[2]), min(by1, R[3]))]
+            if pieces[0][1] - pieces[0][0] < 0.015 or pieces[0][3] - pieces[0][2] < 0.012: continue
+            bx0, bx1, by0, by1 = pieces[0]
             if WIN_ON[0] and not (bx1 <= FEN[0] or bx0 >= FEN[1] or by1 <= FEN[2] or by0 >= FEN[3]):
                 pieces = []; xa, xb = max(bx0, FEN[0]), min(bx1, FEN[1])
                 if bx0 < FEN[0]: pieces.append((bx0, FEN[0], by0, by1))
@@ -151,8 +168,9 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                     if rng.random() < 0.5: qx1 = qx0 + BRICK_L * cut; rx0, rx1 = qx1 + 0.004, ox1
                     else: qx0 = qx1 - BRICK_L * cut; rx0, rx1 = ox0, qx0 - 0.004
                     if rx1 - rx0 > 0.02:
-                        m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.05, ZC - 0.026 + rng.random() * 0.012, ch=0.002, col=False)
+                        m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.004, ZC + 0.002 + rng.random() * 0.006, ch=0.0015, col=False)
                 mt = D["M"][int(rng.integers(len(D["M"])))]
+                if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
                 m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0028, col=False)
 
 
@@ -196,21 +214,25 @@ def holz_relief(m, D, rng, remF, remT, y0, y1, zust, blobs):
         pieces = [(0.0, 1.0)]
         if WIN_ON[0] and px + 0.06 > FEN[0] and px < FEN[1]: pieces = [(0.0, FEN[2]), (FEN[3], 1.0)]
         for (pa, pb) in pieces:
+            pa = max(pa, REG[0][2]); pb = min(pb, REG[0][3])
             if pb - pa < 0.02: continue
             if remT(px + 0.03, (pa + pb) / 2): continue
             fbox(m, dict(a=wood), px, px + 0.06, pa, pb, RZ, ZC - 0.004, col=False)
     for ry in (0.0, 0.47, 0.94):
         for (a, b) in ((-0.5, -0.0), (0.0, 0.5)):
             if WIN_ON[0] and ry + 0.06 > FEN[2] and ry < FEN[3] and b > FEN[0] and a < FEN[1]: continue
+            a = max(a, REG[0][0]); b = min(b, REG[0][1])
+            if b - a < 0.02 or ry + 0.06 > REG[0][3] or ry < REG[0][2] - 1e-6: continue
             fbox(m, dict(a=wood), a, b, ry, ry + 0.06, RZ, ZC - 0.034, col=False)
     rem = lambda x, y: remF(x, y) or in_win(x, y)
     for i in range(8):                          # Bretter: Stoss zufaellig, schraege Bruchenden, Schuesselung, offene Fugen
-        yb = i * 0.1275; yh = min(0.1325, 1.0 - yb)
-        if yb + yh <= y0 or yb >= y1: continue
+        yb = i * 0.1275; yh = min(0.1325, y1 - yb); R = REG[0]
+        yt_ = min(yb + yh, R[3]); yb = max(yb, R[2]); yh = yt_ - yb
+        if yh < 0.02 or yb + yh <= y0 or yb >= y1: continue
         gap = (0.004 + 0.012 * rng.random()) if old else 0.0; yh2 = yh - gap
-        pieces = [(-0.5, 0.5)]
+        pieces = [(R[0], R[1])]
         if rng.random() < 0.75:
-            c = -0.4 + 0.8 * rng.random(); pieces = [(-0.5, c - 0.0015), (c + 0.0015, 0.5)]
+            c = -0.4 + 0.8 * rng.random(); pieces = [(a_, b_) for (a_, b_) in ((R[0], min(R[1], c - 0.0015)), (max(R[0], c + 0.0015), R[1])) if b_ - a_ > 0.03]
         for (a, b_) in pieces:
             xs = np.linspace(a, b_, 81); ok = [not rem(x, yb + yh * 0.5) for x in xs]; seg = []; st = None
             for k, f in enumerate(ok):
@@ -247,12 +269,12 @@ def holz_relief(m, D, rng, remF, remT, y0, y1, zust, blobs):
 
 
 # ---------------------------------------------------------------- Wellblech
-def wb_relief(m, D, rng, blobs, y0, y1, zust, x0=-0.5, x1=0.5, horiz=False):
+def wb_relief(m, D, rng, blobs, y0, y1, zust, x0=-0.5, x1=0.5, horiz=False, extra=()):
     wave = 1.0 / 13; dep = 0.038; zb = 0.458; nseg = 6       # 7,7 cm Teilung, 3,8 cm Profiltiefe, Berg bei 0,496 m
     # Z-Pfetten hinter dem Blech
     st = D["PF"]
     for py in (0.25, 0.72):
-        if py + 0.12 > FEN[2] and py < FEN[3]: continue
+        if (WIN_ON[0] and py + 0.12 > FEN[2] and py < FEN[3]) or py < y0 - 0.001 or py + 0.06 > y1 + 0.001: continue
         fbox(m, dict(a=st), -0.5, 0.5, py, py + 0.004, 0.40, 0.455, col=False); fbox(m, dict(a=st), -0.5, 0.5, py, py + 0.06, 0.40, 0.404, col=False); fbox(m, dict(a=st), -0.5, 0.5, py + 0.06 - 0.004, py + 0.06, 0.40, 0.455, col=False)
     for pn in range(2):
         mt = D["PL"][int(rng.integers(len(D["PL"])))]
@@ -268,19 +290,19 @@ def wb_relief(m, D, rng, blobs, y0, y1, zust, x0=-0.5, x1=0.5, horiz=False):
                 xs = np.linspace(-0.5, 0.5, 26)
                 for q in range(25):
                     c0, c1 = xs[q], xs[q + 1]; cx = (c0 + c1) / 2; cy = (b0 + b1) / 2
-                    if in_win(cx, cy) or any_in(blobs, cx, cy): continue
+                    if in_win(cx, cy) or any_in(list(blobs) + list(extra), cx, cy): continue
                     P4 = [np.array(p, float) for p in ((c0, b0, zf(b0)), (c1, b0, zf(b0)), (c1, b1, zf(b1)), (c0, b1, zf(b1)))]
                     nn = lambda y: (lambda v: v / np.linalg.norm(v))(np.array([0.0, -dzf(y), 1.0]))
                     m._add(mt, P4, [nn(b0), nn(b0), nn(b1), nn(b1)], [m._uv(mt, p, np.array([0, 0, 1.0])) for p in P4])
             continue
         zf = lambda x: zb + lift + dep * 0.5 * (1 - math.cos(2 * math.pi * (x - xa) / wave))
         dzf = lambda x: dep * 0.5 * math.sin(2 * math.pi * (x - xa) / wave) * 2 * math.pi / wave
-        pts = sorted(set([xa + (xb - xa) * k / (13 * nseg // 2 * 2) for k in range(13 * nseg // 2 * 2 + 1)]))
+        pts = sorted(set([xa + (xb - xa) * k / (13 * nseg // 2 * 2) for k in range(13 * nseg // 2 * 2 + 1)] + [v for v in (REG[0][0], REG[0][1]) if xa < v < xb]))
         for k in range(len(pts) - 1):
             a0, a1 = pts[k], pts[k + 1]; xc = (a0 + a1) / 2
             if a1 <= x0 or a0 >= x1: continue
             # y-Intervalle ohne Fenster/Blobs: feine Abtastung (2 cm), Kanten folgen dem Blob organisch
-            ysamp = np.linspace(y0, y1, int((y1 - y0) / 0.02) + 1); keep = [not (any_in(blobs, xc, (ysamp[j] + ysamp[j + 1]) / 2) or in_win(xc, (ysamp[j] + ysamp[j + 1]) / 2)) for j in range(len(ysamp) - 1)]
+            ysamp = np.linspace(y0, y1, int((y1 - y0) / 0.02) + 1); keep = [not (any_in(list(blobs) + list(extra), xc, (ysamp[j] + ysamp[j + 1]) / 2) or in_win(xc, (ysamp[j] + ysamp[j + 1]) / 2)) for j in range(len(ysamp) - 1)]
             for (ya, yb2) in runs(keep, list(ysamp)):
                 if yb2 - ya < 0.005: continue
                 P4 = [np.array(p, float) for p in ((a0, ya, zf(a0)), (a1, ya, zf(a1)), (a1, yb2, zf(a1)), (a0, yb2, zf(a0)))]
@@ -289,12 +311,13 @@ def wb_relief(m, D, rng, blobs, y0, y1, zust, x0=-0.5, x1=0.5, horiz=False):
         for yy in (0.18, 0.5, 0.82):             # Schraubenreihen auf den Bergen, Dichtscheibe
             for k in range(6):
                 sx = xa + k * wave + wave * 0.5
-                if x0 < sx < x1 and y0 < yy < y1 and not in_win(sx, yy) and not any_in(blobs, sx, yy):
+                if x0 < sx < x1 and y0 < yy < y1 and not in_win(sx, yy) and not any_in(list(blobs) + list(extra), sx, yy):
                     zt = zf(sx); m.tube(D["SCHR"], (sx, yy, zt - 0.001), (sx, yy, zt + 0.003), 0.0105, segs=12, col=False); m.tube(D["SCHR"], (sx, yy, zt + 0.003), (sx, yy, zt + 0.0075), 0.0055, segs=6, col=False)
     # Ueberlappungsstoss (Falz) mit doppelter Schraubenreihe, Randprofile
     if not horiz:
         for yy in (0.3, 0.7):
             pass
+    if not horiz: fbox(m, dict(a=D["PL"][2]), -0.008, 0.008, y0, y1, zb - 0.004, zb + 0.012, col=False)      # Ueberlappungsstoss (Falzabdeckung)
     if y0 <= 0.0: fbox(m, dict(a=D["PL"][0]), -0.5, 0.5, 0.0, 0.016, zb - 0.002, zb + dep + 0.004, col=False)
     if y1 >= 1.0: fbox(m, dict(a=D["PL"][1]), -0.5, 0.5, 0.984, 1.0, zb - 0.002, zb + dep + 0.004, col=False)
     # aufgebogene, ausgefranste Blechlappen am Rand der Loecher (nach aussen/innen gebogen)
@@ -302,7 +325,7 @@ def wb_relief(m, D, rng, blobs, y0, y1, zust, x0=-0.5, x1=0.5, horiz=False):
         for t in range(7):
             th = rng.random() * 6.28; dx, dy = math.cos(th), math.sin(th)
             px = b.c[0] + dx * b.r[0] * 1.05; py = b.c[1] + dy * b.r[1] * 1.05
-            if not (x0 < px < x1 and y0 < py < y1) or in_win(px, py) or any_in(blobs, px, py): continue
+            if not (x0 < px < x1 and y0 < py < y1) or in_win(px, py) or any_in(list(blobs) + list(extra), px, py): continue
             L = 0.04 + 0.05 * rng.random(); out = (-1 if rng.random() < 0.3 else 1)
             zt = zb + dep * 0.5 + 0.006
             P4 = [np.array((px - 0.015, py, zt)), np.array((px + 0.015, py, zt)), np.array((px + 0.012 - dx * L * 0.3, py - dy * L, zt + out * L * 0.8)), np.array((px - 0.012 - dx * L * 0.3, py - dy * L, zt + out * L * 0.8))]
@@ -319,7 +342,43 @@ def wb_ecke_winkel(m, D, zust):
 
 
 # ---------------------------------------------------------------- Block
+def schutt_block(art, form, zust):
+    """Schutt-/Truemmerhaufen am Wandfuss (klein/mittel/gross), je Material aus echten Bruchstuecken. Pivot unten Mitte, Kollision eine Huellbox."""
+    name = f"ls_block_wandset_{art}_{form}_1x1" + ("" if zust == "heil" else "_" + zust)
+    rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
+    D = P.defs(art, zust); m = Mesh(); v = "verwittert" if zust != "heil" else "heil"
+    W, H, N = {"schutt_klein": (0.5, 0.22, 9), "schutt_mittel": (0.8, 0.42, 20), "schutt_gross": (1.0, 0.7, 36)}[form]
+    if art == "klinker":
+        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (124, 74, 56), (88, 56, 50), (168, 104, 78)]
+        mats = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
+        staub = C.flach((96, 92, 84), "ls_moertelstaub", 0.95)
+    elif art == "holz":
+        mats = [P.defs("holz", zust)["M"][k] for k in range(5)]; staub = C.flach((60, 48, 38), "ls_holzstaub", 0.9)
+    else:
+        mats = [P.wb_mat(v if v != "heil" else "verwittert", k, dach=True) for k in range(3)]; staub = C.flach((70, 66, 62), "ls_blechstaub", 0.9)
+    m.box(staub, -W / 2 * 0.95, W / 2 * 0.95, 0.0, 0.004, -W / 2 * 0.95, W / 2 * 0.95, ch=0.0, col=False)
+    for k in range(N):
+        r = (rng.random() ** 0.6) * W * 0.42; th = rng.random() * 6.28; cx, cz = math.cos(th) * r, math.sin(th) * r
+        hh = H * max(0.0, 1.0 - r / (W * 0.5)) ** 0.8; y = hh * rng.random()
+        mt = mats[int(rng.integers(len(mats)))]; mk = m.mark()
+        if art == "klinker":
+            L = BRICK_L * (1.0 if rng.random() < 0.35 else 0.3 + 0.5 * rng.random()); w = 0.115 * (0.8 + 0.3 * rng.random()); hgt = 0.071
+            m.box(mt, -L / 2, L / 2, 0, hgt, -w / 2, w / 2, ch=0.003, col=False)
+        elif art == "holz":
+            L = 0.25 + 0.55 * rng.random() * (W / 1.0); m.box(mt, -L / 2, L / 2, 0, 0.018 + 0.01 * rng.random(), -0.06, 0.06, ch=0.0015, col=False)
+            m.box(mt, L / 2, L / 2 + 0.02 + 0.04 * rng.random(), 0.002, 0.012, -0.03, 0.03, ch=0.001, col=False)       # Splitterende
+        else:
+            L = 0.3 + 0.5 * rng.random() * W; m.quad(mt, (-L / 2, 0.0, -0.2), (L / 2, 0.0, -0.2), (L / 2, 0.0, 0.2), (-L / 2, 0.0, 0.2), hint=np.array([0, 1.0, 0])); m.quad(mt, (-L / 2, 0.0, -0.2), (L / 2, 0.0, -0.2), (L / 2, 0.0, 0.2), (-L / 2, 0.0, 0.2), hint=np.array([0, -1.0, 0]))
+            m.box(D["PF"] if "PF" in D else staub, -L / 2, L / 2, 0.0, 0.012, -0.02, 0.02, ch=0.0, col=False)
+        R = p2.rot_y(rng.random() * 6.28)
+        if rng.random() < 0.6: R = R @ p2.rot_z((rng.random() - 0.5) * 1.1)
+        m.xform(mk, R, (cx, y, cz))
+    m.cols.append(("box", (-W * 0.45, W * 0.45, 0.0, H * 0.8, -W * 0.45, W * 0.45)))
+    P.fertig(name, m)
+
+
 def block(art, form, zust):
+    if form.startswith("schutt_"): return schutt_block(art, form, zust)
     name = f"ls_block_wandset_{art}_{form}_1x1" + ("" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
     D = P.defs(art, zust); m = Mesh(); v = "verwittert" if zust != "heil" else "heil"
@@ -331,13 +390,30 @@ def block(art, form, zust):
         boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (206, 122, 78), (124, 74, 56), (88, 56, 50), (168, 104, 78), (196, 140, 104), (150, 70, 52)]
         D["M"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
         D["KERN"] = C.flach((146, 140, 126) if v == "heil" else (120, 114, 102), "ls_moertel3_" + v, 0.95)
+        D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
+        D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75
     elif art == "holz":
         D["SCHNITT"] = D["M"][2]; D["INNEN"] = D["M"][4]; D["HINTER"] = D["KERN"]; D["ROSTNAGEL"] = C.flach((96, 56, 34), "ls_nagelrost", 0.9)
     else:
-        D["SCHNITT"] = C.flach((150, 154, 158) if v == "heil" else (122, 118, 112), "ls_abdeckblech_" + v, 0.4, 0.7); D["INNEN"] = C.flach((150, 154, 158), "ls_innenblech", 0.5, 1.0); D["HINTER"] = D["KERN"]; D["PF"] = C.flach((120, 124, 128), "ls_pfette", 0.55, 1.0)
+        D["SCHNITT"] = P.wb_mat(v, 1, dach=True); D["INNEN"] = C.flach((150, 154, 158), "ls_innenblech", 0.5, 1.0); D["HINTER"] = D["KERN"]; D["PF"] = C.flach((120, 124, 128), "ls_pfette", 0.55, 1.0)
         D["KERN"] = C.flach((44, 46, 50), "ls_unterkonstr2", 0.7, 0.6)
     WIN_ON[0] = (form == "fenster")
-    sock = form == "sockel"; y0 = 0.25 if sock else 0.0; y1 = 0.94 if form == "ende" else 1.0
+    REG[0] = REGIONEN.get(form, (-0.5, 0.5, 0.0, 1.0))
+    sock = form == "sockel"; y0 = max(0.25 if sock else 0.0, REG[0][2]); y1 = min(0.94 if form == "ende" else 1.0, REG[0][3])
+    if form.startswith("bruch_"):
+        pr = form.split("_"); bn = np.random.default_rng(zlib.crc32(form.encode()) & 0xFFFFFFF)
+        if pr[1] == "o":       # Oberkante: linear von Randhoehe a (links) nach b (rechts) mit Zacken; Randhoehen exakt an den Blockgrenzen
+            a_, b_ = int(pr[2]) / 100.0, int(pr[3]) / 100.0; nodes = [(-0.5 + 0.2 * k, 0) for k in range(6)]
+            jag = [0.0] + [(bn.random() - 0.5) * 0.26 for _ in range(4)] + [0.0]
+            prof = lambda x, a_=a_, b_=b_, jag=jag: float(np.interp(x, [-0.5 + 0.2 * k for k in range(6)], [a_ + (b_ - a_) * (k / 5.0) + jag[k] for k in range(6)]))
+            SHAPE[0] = lambda x, y, prof=prof: y > prof(x) + 1e-6
+        else:                  # Seitenkante: massiv auf der einen Seite, ausgebrochene Kante nach aussen
+            a_, b_ = int(pr[3]) / 100.0, int(pr[4]) / 100.0; jag = [0.0] + [(bn.random() - 0.5) * 0.24 for _ in range(4)] + [0.0]
+            prof = lambda y, a_=a_, b_=b_, jag=jag: float(np.interp(y, [0.2 * k for k in range(6)], [a_ + (b_ - a_) * (k / 5.0) + jag[k] for k in range(6)]))
+            if pr[2] == "l": SHAPE[0] = lambda x, y, prof=prof: x < -0.5 + prof(y) - 1e-6
+            else: SHAPE[0] = lambda x, y, prof=prof: x > 0.5 - prof(y) + 1e-6
+    else:
+        SHAPE[0] = {"giebel_rechts": lambda x, y: y > (x + 0.5) + 1e-6, "giebel_links": lambda x, y: y > (0.5 - x) + 1e-6, "giebel_spitze": lambda x, y: y > (0.5 - abs(x)) + 1e-6}.get(form)
     blobs = []; thr = []
     if zust == "beschaedigt":
         for _ in range(3):
@@ -351,8 +427,8 @@ def block(art, form, zust):
         else:
             bb = Blob(0.0, 0.42, 0.34, 0.27, rng); blobs.append(bb); thr = [Blob(bb.c[0], bb.c[1], bb.r[0], bb.r[1], rng, 0.62)]; thr[0].ph = bb.ph
         blobs.append(Blob(-0.36, 0.82, 0.08, 0.07, rng)); blobs.append(Blob(0.38, 0.2, 0.07, 0.06, rng))
-    remF = lambda x, y: any_in(blobs, x, y) or in_win(x, y)
-    remT = lambda x, y: in_win(x, y) or any_in(thr, x, y)
+    remF = lambda x, y: any_in(blobs, x, y) or in_win(x, y) or outside(x, y)
+    remT = lambda x, y: in_win(x, y) or any_in(thr, x, y) or outside(x, y)
     # --- Kern (Optik + Kollision) ---
     if art == "klinker":
         kern(m, D, art, y1, remF, remT, True, form)
@@ -364,7 +440,7 @@ def block(art, form, zust):
         holz_relief(m, D, rng, remF, remT, y0, y1, zust, blobs)
     else:
         kern_h(m, D, art, y1, remF, remT, form)
-        wb_relief(m, D, rng, blobs, y0, y1, zust, horiz=HORIZ)
+        wb_relief(m, D, rng, blobs, y0, y1, zust, horiz=HORIZ, extra=[Outside()] if SHAPE[0] else [])
     # --- Sockel, Abschluss, Fenster ---
     if sock:
         m.box(D["KERN"] if art != "klinker" else D["SOCKELM"], -0.5, 0.5, 0.0, 0.25, ZC - 0.002, 0.502, ch=0.0, col=False) if False else m.box(C.mat("Concrete034", 2.0, v, (140, 136, 128), name="ls_sockel_" + v, strength=0.6), -0.5, 0.5, 0.0, 0.25, ZC - 0.002, 0.502, ch=0.002, col=False)
@@ -401,8 +477,12 @@ def kern_h(m, D, art, y1, remF, remT, form):
 def main():
     arten = [a for a in sys.argv[1:] if a in ("klinker", "holz", "wellblech")] or ["klinker", "holz", "wellblech"]
     for art in arten:
-        for form in P.FORMEN:
+        for form in FORMEN:
             for z in P.ZUST: block(art, form, z)
+        for form in TEILE:
+            for z in P.ZUST: block(art, form, z)
+        for form in BRUCH + SCHUTT:
+            for z in ("verwittert", "beschaedigt", "zerstoert"): block(art, form, z)
     print(len(P.LOG), "Bloecke")
 
 
