@@ -53,6 +53,16 @@ Kannst du eine Live-Quelle nicht erreichen, prüfst du gegen die beste verfügba
 - **FREIGEGEBEN ist eine Fachprüfung.** Die **Endfreigabe gibt die Ober-QS**; Merge erst danach (Master S8). Bilder gehen erst nach Endfreigabe an Lords Discord; Fremdspiel-Referenzbilder nie.
 - **Verweise:** Tankstellen-/Qualitätsregeln stehen im Master unter **S23** (nicht S21; S21 = POI-Prefab-Format, S22 = Endgrafik). `LS_POI_SCHNITT` = Meter über EG-Fußboden. Wiederholbare Gebäude: mindestens 3 Variationen; Doppelbett 2×2; Lore-Name nur am Lore-Ort.
 
+### 0.6 Ergänzungen v1.3b – 7-Days-Qualität (Bauer §0.7, Q1–Q14) – gilt vor widersprechendem Text
+- **Stufenprüfung (Q1):** Bei Stufe 1 (Blockout) prüft der Prüfer nur Bereich B (Plan), C11/C13/C18 (Silhouette, Gliederung, Maßstab), den Schattenriss-Test und den Lageplan. Ausbau und Dressing werden erst danach geprüft.
+- **Silhouette (Q2, C11/C13):** Schattenriss-Bild (30 m, Augenhöhe, heller Himmel) Pflicht; nur eine Traufhöhe, kein Versprung oder Kastenumriss = **Wichtig**.
+- **Fassade (Q4/Q5, D/C13):** Fassade ohne Alterung oder Alterung ohne Ursache (z. B. Moos auf der Südseite, Rost auf Holz) = Wichtig; weniger als 3 Spuren je Fassade = Wichtig. Fenster ohne Rahmen/Bank, Eingang ohne Lampe, Briefkasten, Hausnummer = Wichtig.
+- **Grundstück (Q6, F1):** Grundstück ohne Zonen, kleiner als die doppelte bebaute Fläche (Wohnhaus) oder Haus „frei auf Rasen“ = Wichtig.
+- **Innen (Q7, Q14):** leerer Wohnraum = Wichtig; leere Auflagefläche = Hinweis.
+- **Story (Q8, neuer F-Punkt):** Hauptgeschichte nicht in 5 Sekunden erkennbar = Wichtig; Szene ohne Lore-Bezug oder gleich wie im Nachbarhaus = Feinschliff.
+- **Varianten (Q11, B5):** Variantenvergleich als Tafel K2 aller Varianten; weniger als 3 von 6 Achsen verschieden = Wichtig.
+- **Bild-Pflicht (Q3):** Feste Kameras K1–K8 (Bauer §0.7); K1, K2, K5 neben 7-Days-Referenz und Zielbild (nur intern).
+
 ### 0.4 Prüfablauf (Reihenfolge verbindlich)
 1. **Eingang:** Prefab `<name>.lspoi.json` + Bau-Bericht (Bauer §8.2) vorhanden? Fehlender Bau-Bericht = **Wichtig** (Ausnahme: Lord verlangt ihn nicht).
 2. **Live-Kataloge laden** (§0.3) und Stand-Zeit der Quellen im Bericht notieren.
@@ -201,6 +211,18 @@ Werkzeug (📸 verifiziert in `PoiVorschau*.cs`): `LS_POI_DATEI=<pfad>.lspoi.jso
 Lege zu jeder Sichtprüfung die Bildpfade im Prüfbericht ab (Zustand, Ansicht, Schnitt-Höhe).
 
 ---
+
+### H. 7-Days-Vergleich – Bewertungsbogen (neu in v1.3b, Bauer §0.7 Q3)
+Je Kriterium 1–5 Punkte; **Freigabe erst ab ≥ 4 in jedem Kriterium**. Die Begründung je Note nennt, was im Vergleich zur Referenz fehlt.
+| Kriterium | 5 = 7-Days-Niveau |
+|---|---|
+| H1 Silhouette | Gebäudeart am Umriss erkennbar, Dachlandschaft gegliedert |
+| H2 Fassade | Rahmen, Gesims, Sockel, Flicken, Alterung, nichts glatt |
+| H3 Umfeld | Grundstück lesbar, Zaun, Weg, Nebenteile, Bewuchs bis an die Wand |
+| H4 Innen | jeder Raum sofort erkennbar, voll eingerichtet, Unordnung mit Ursache |
+| H5 Story | eine Hauptgeschichte in 5 Sekunden lesbar, Nebenszenen |
+| H6 Licht/Stimmung | Lichtinseln, Tageslicht-Kegel, Stimmung wie Zielbild |
+| H7 Spielfluss | Weg, Engstelle, Finale, Ausstieg ohne Erklärung erkennbar |
 
 ## 2. Verbindliches Ausgabeformat des Prüfer-Bots
 
