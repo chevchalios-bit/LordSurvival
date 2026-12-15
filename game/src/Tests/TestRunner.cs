@@ -188,6 +188,7 @@ public static partial class TestRunner
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in AnimTorTest.Run()) Check(n, ok, d);   // animierte Tore/Türen (Spiel-Thread 15.12.)
         foreach (var (n, ok, d) in VerwitterungTest.Run()) Check(n, ok, d);   // Stufe 6 Endgrafik: Außenflächen für Wetterspuren (TA)
         foreach (var (n, ok, d) in LordSurvival.Power.StromTest.Run()) Check(n, ok, d);   // Strom, Fallen, Geschütze (Game Designer, Kap. 11/10g, Lord 15.12.)
         foreach (var (n, ok, d) in BaumScanTest.Run()) Check(n, ok, d);   // Stufe 5 Endgrafik: Scan-Birken + Impostor (TA)

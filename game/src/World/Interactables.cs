@@ -28,6 +28,9 @@ public sealed class Interactable
     public InstBatch Batch; public int Inst;
     /// <summary>Kollision des Körpers (zwischengespeichert: Umschalten ohne Belegung).</summary>
     public CollisionShape3D Shape;
+    /// <summary>Animierter Block (Tor/Tür als GLB mit Clips open/close, Block-Bauer-Regel: Rahmen „…-col“, Blatt „blatt“ mit „blatt-col“): Spieler des Clips, Maße des Modells im Modellraum.</summary>
+    public AnimationPlayer Anim;
+    public Vector3 AnimCenter, AnimSize;
 }
 
 /// <summary>Gemeinsames Bild gleicher beweglicher Kästen (Türblätter eines POIs): eine MultiMesh unter dem Eltern-Knoten der Drehpunkte.
@@ -95,6 +98,55 @@ public sealed class InteractWorld
     }
 
     private static readonly StringName DisabledName = "disabled";
+    private static readonly StringName OpenClip = "open", CloseClip = "close";
+    /// <summary>Beim Laden: Zustände ohne Bewegung setzen (Clip springt ans Ende), sonst läuft der Clip.</summary>
+    public bool Snap;
+
+    /// <summary>Animiertes Modell (POI-Deko „dm:&lt;id&gt;“ mit Clip „open“, Ruhelage = geschlossen) als bedienbares Objekt: E schaltet, Clip läuft,
+    /// Kollision im Blatt bewegt sich mit dem Clip, Zustand wird wie bei jeder Tür gespeichert. null, wenn das Modell keinen Clip „open“ hat.
+    /// Master v19 Kap. 01b (Dauerhaftigkeit), Kap. 05 (Türen/Tore); Tor ohne Handkurbel/Strom öffnet von Hand (Strom folgt in eigenem Schritt).</summary>
+    public Interactable CreateAnimated(Node3D model, string text = "Tor", IKind kind = IKind.Door)
+    {
+        AnimationPlayer ap = null;
+        foreach (var n in model.FindChildren("*", "AnimationPlayer", true, false)) if (n is AnimationPlayer a && a.HasAnimation(OpenClip)) { ap = a; break; }
+        if (ap == null) return null;
+        var it = new Interactable { Id = All.Count, Kind = kind, Text = text, BasePos = model.Position, BaseYaw = model.Rotation.Y, Pivot = model, Anim = ap };
+        // Maße aus den Netzen (Modellraum, ohne Szenenbaum nötig)
+        Aabb box = default; bool first = true;
+        foreach (var n in model.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)n; if (mi.Mesh == null) continue;
+            var t = Transform3D.Identity; Node c = mi; while (c != null && c != model) { if (c is Node3D n3) t = n3.Transform * t; c = c.GetParent(); }
+            var b = t * mi.Mesh.GetAabb(); box = first ? b : box.Merge(b); first = false;
+        }
+        it.AnimCenter = first ? Vector3.Zero : box.GetCenter(); it.AnimSize = first ? Vector3.One : box.Size;
+        bool any = false;
+        foreach (var n in model.FindChildren("*", "StaticBody3D", true, false)) { n.SetMeta("interact", it.Id); it.Body ??= (StaticBody3D)n; any = true; }
+        if (!any)   // Modell ohne eigene Kollision: Kasten um das geschlossene Modell
+        {
+            it.Body = new StaticBody3D { Position = it.AnimCenter }; it.Body.SetMeta("interact", it.Id);
+            it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = it.AnimSize } });
+            model.AddChild(it.Body);
+        }
+        All.Add(it);
+        ApplyAnim(it, true);
+        return it;
+    }
+
+    /// <summary>Clip zum Zustand: 1 = offen (Clip open), 0 = zu (Clip close, sonst open rückwärts); snap setzt nur die Endpose.</summary>
+    private void ApplyAnim(Interactable it, bool snap)
+    {
+        var ap = it.Anim; bool open = it.State == 1;
+        if (snap)
+        {
+            ap.Play(OpenClip); ap.Seek(open ? ap.GetAnimation(OpenClip).Length : 0.0, true); ap.Pause();
+            if (!open && ap.HasAnimation(CloseClip)) { ap.Play(CloseClip); ap.Seek(ap.GetAnimation(CloseClip).Length, true); ap.Pause(); }
+            return;
+        }
+        if (open) ap.Play(OpenClip);
+        else if (ap.HasAnimation(CloseClip)) ap.Play(CloseClip);
+        else ap.PlayBackwards(OpenClip);
+    }
 
     public void SetState(Interactable it, int state)
     {
@@ -104,6 +156,7 @@ public sealed class InteractWorld
 
     public void Apply(Interactable it)
     {
+        if (it.Anim != null) { ApplyAnim(it, Snap); return; }
         bool gone = it.State == Interactable.Destroyed || (it.State == 1 && it.HideWhenOpen);
         it.Pivot.Visible = !gone;
         if (it.Shape != null && it.Body.GetChildCount() == 1) it.Shape.SetDeferred(DisabledName, gone);   // nur die eigene Kollision: ohne Knotenliste, ohne Belegung

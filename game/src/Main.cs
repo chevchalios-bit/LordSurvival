@@ -3126,7 +3126,9 @@ public partial class Main : Node3D
             var it = _iw.All[id];
             it.Hp = SaveSystem.LegacyInteractHp(hp, it.Kind, it.Kind == IKind.Door && it.Bunker >= 0 && it.MaxHp == BunkerFactory.BunkerDoorHp, it.MaxHp, d.HpLegacy);   // Format ≤ 3: anteilig
         }
+        _iw.Snap = true;   // animierte Tore springen in die gespeicherte Stellung, ohne den Clip zu spielen
         foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
+        _iw.Snap = false;
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
         SyncLocks();
@@ -3319,6 +3321,7 @@ public partial class Main : Node3D
     private string Prompt(Interactable it)
     {
         if (it.State == Interactable.Destroyed) return null;
+        if (it.Anim != null) return it.Anim.IsPlaying() ? null : it.State == 0 ? $"E: {it.Text} öffnen" : $"E: {it.Text} schließen";
         bool power = it.Bunker >= 0 && _iw.Powered.Contains(it.Bunker);
         return it.Kind switch
         {
@@ -3345,6 +3348,7 @@ public partial class Main : Node3D
     private void Interact(Interactable it)
     {
         if (it == null || it.State == Interactable.Destroyed) return;
+        if (it.Anim != null && it.Anim.IsPlaying()) return;   // Tor läuft noch
         switch (it.Kind)
         {
             case IKind.Door or IKind.Hatch:
@@ -3437,6 +3441,11 @@ public partial class Main : Node3D
     private bool Blocking(Interactable it)
     {
         var p = _player.GlobalPosition;
+        if (it.Anim != null)   // Tor/Tür als Modell: steht der Spieler im Torbereich (Maße des Modells + 0,5 m), schließt es nicht
+        {
+            var loc = it.Pivot.ToLocal(p) - it.AnimCenter; var h = it.AnimSize * 0.5f;
+            return MathF.Abs(loc.X) < h.X + 0.5f && MathF.Abs(loc.Z) < h.Z + 0.5f && loc.Y > -h.Y - 0.2f && loc.Y < h.Y + 0.2f;
+        }
         var closed = it.BasePos + (it.Kind == IKind.Door ? new Basis(Vector3.Up, it.BaseYaw) * it.Body.Position : Vector3.Zero);
         var d = new Vector2(p.X - closed.X, p.Z - closed.Z).Length();
         return d < (it.Kind == IKind.Hatch ? 0.95f : 0.9f) && p.Y < closed.Y + 1.0f && p.Y > closed.Y - 2.4f;

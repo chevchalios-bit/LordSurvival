@@ -99,6 +99,9 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 pos, Vector2 outDir, string set)> Deko = new();
     }
 
+    /// <summary>Anzeigename für die Eingabeaufforderung eines animierten Blocks aus der Teile-ID.</summary>
+    internal static string AnimText(string id) => id.Contains("rolltor") ? "Rolltor" : id.Contains("tor") ? "Tor" : id.Contains("tuer") ? "Tür" : id.Contains("klappe") || id.Contains("luke") ? "Klappe" : "Tor";
+
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
     /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
     /// <summary>Wandecke mittig (Katalog wv_em_4, Schenkel nach +x und +z, Drehung wie Blocks.Rotate).</summary>
@@ -1306,7 +1309,8 @@ public static partial class PoiBlocks
             {
                 // Bestimmtes Deko-Teil aus dem Deko-Satz (PR #63) mit fester Blickrichtung (Inneneinrichter 9.12.: Varianten je Raum gezielt wählen,
                 // Bilder an Innenwänden richtig herum). Fußpunkt = pos, Vorderseite +Z zeigt nach dir. Fehlt der Satz, entfällt das Teil.
-                DekoModelle.PlaceId(st.Root, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
+                var dmNode = DekoModelle.PlaceId(st.Root, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
+                if (dmNode != null) iw?.CreateAnimated(dmNode, AnimText(set[3..]));   // Tor/Tür mit Clip open/close: bedienbar (Spiel-Thread 15.12.)
                 continue;
             }
             if (set.StartsWith("raumspiegel:"))
