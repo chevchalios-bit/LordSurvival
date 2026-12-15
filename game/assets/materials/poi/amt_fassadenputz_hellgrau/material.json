@@ -1,0 +1,22 @@
+{
+    "name":  "amt_fassadenputz_hellgrau",
+    "familie":  "Amtsgericht \u0026 Kreishaus",
+    "verwendung":  "Aussenwand / Innenwand oben",
+    "quelle":  "white_stucco_02 (4K) https://polyhaven.com/a/white_stucco_02",
+    "lizenz":  "CC0 1.0",
+    "flaeche_m":  [
+                      1.5,
+                      1.5
+                  ],
+    "uv_skala_je_meter":  [
+                              0.6667,
+                              0.6667
+                          ],
+    "aufloesung":  [
+                       2048,
+                       2048
+                   ],
+    "orm":  "R=AO, G=Rauheit, B=Metall (glTF)",
+    "normal":  "OpenGL (Y+)",
+    "herkunft":  "_neue_bloecke/gebaeude_texturen_pbr (V2), konvertiert 13.12.2026: albedo/normal 2048 JPG q90, orm 1024 JPG q90"
+}

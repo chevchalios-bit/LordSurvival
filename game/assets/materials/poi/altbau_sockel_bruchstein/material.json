@@ -1,0 +1,22 @@
+{
+    "name":  "altbau_sockel_bruchstein",
+    "familie":  "Altbau, Laden \u0026 Wohnhaus (Kaltenbach/Lindenau)",
+    "verwendung":  "Sockel (auch Kirche/Amt)",
+    "quelle":  "stone_wall (4K) https://polyhaven.com/a/stone_wall; Megascans Mossy Forest Floor vfylbge 4K (lokale Fab-Bibliothek) /workspace/fab_boden/mossy_forest_floor_vfylbge_4k",
+    "lizenz":  "CC0 1.0 + Fab Standard License",
+    "flaeche_m":  [
+                      2.0,
+                      2.0
+                  ],
+    "uv_skala_je_meter":  [
+                              0.5,
+                              0.5
+                          ],
+    "aufloesung":  [
+                       2048,
+                       2048
+                   ],
+    "orm":  "R=AO, G=Rauheit, B=Metall (glTF)",
+    "normal":  "OpenGL (Y+)",
+    "herkunft":  "_neue_bloecke/gebaeude_texturen_pbr (V2), konvertiert 13.12.2026: albedo/normal 2048 JPG q90, orm 1024 JPG q90"
+}
