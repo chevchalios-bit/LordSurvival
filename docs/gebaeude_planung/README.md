@@ -33,3 +33,5 @@ Jedes Gebäude bekommt alle Blöcke, die es glaubwürdig und detailreich machen,
 ## Entscheidungen Lord 15.12. 08:07 („Alles ja“)
 1. **Vollblock auch für Scheunen und Nutzbauten** (Scheune, Stall, Schuppen, Hofladen); Wohnhäuser und Hütten bleiben Musterhaus-Bauweise.
 2. **Gasthof (Plan 13) und Bank (Plan 25) bekommen eigene Gebäudearten** (`BuildingKind`-Vergabe nur durch den POI-Designer, nur anhängen): Auftrag an POI-Designer.
+
+Stand 15.12. 08:10: BuildingKind.Inn und BuildingKind.BankBranch angelegt (POI-Designer, g9tovz a2d9e86c); Vollblock für Nutzbauten steht in BAUANLEITUNG §14.

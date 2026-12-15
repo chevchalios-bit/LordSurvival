@@ -1,6 +1,6 @@
 # Bau-Blatt 13 – Landgasthof „Zum Goldenen Hirsch“
 
-Plan: `docs/poi_plaene/13_landgasthof_goldener_hirsch.md` · BuildingKind [Offen: Shop als Gastro-Variante oder neue Art, nur POI-Designer] · **einmalig** · 3 Ausprägungen · Gewerbe (Vollblock), Gästezimmer-/Wohnteile nach Musterhaus-Regeln · Regeln: Lampe je Raum, eigene Blöcke, Schilder, großzügig.
+Plan: `docs/poi_plaene/13_landgasthof_goldener_hirsch.md` · BuildingKind `Inn` (neu, POI-Designer 15.12., Branch g9tovz a2d9e86c) · **einmalig** · 3 Ausprägungen · Gewerbe (Vollblock), Gästezimmer-/Wohnteile nach Musterhaus-Regeln · Regeln: Lampe je Raum, eigene Blöcke, Schilder, großzügig.
 
 ## 1. Lore
 **[Lore 2.6, bb_14]** Landgasthof Zum Goldenen Hirsch, Dorfplatz 1, Lindenau, 05341-3131; gutbürgerliche Küche, Biergarten, Gästezimmer; „Küche aus der Rabenmark“; Gerüst v_doppelt/holz. Kaltenbacher Pils = Leitmarke (bb_03, Brauerei Plan 34): **Pils-Werbung/Zapfhahn ist lore-konform**. Name nur Lindenau Dorfplatz 1. Hirsch-Emblem aus dem Namen abgeleitet [Plan].

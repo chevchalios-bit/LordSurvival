@@ -1,6 +1,6 @@
 # Bau-Blatt 25 – Bankfiliale (Typ; Volksbank Rabenmark eG, Kreissparkasse Kaltenbach)
 
-Plan: `docs/poi_plaene/25_banken.md` (V1–V5 dort; Kreisbank Rabenmark = Plan 60) · `Shop` (Bürovariante) [Offen: eigene Art Bank beim POI-Designer] · wiederholbar · Vollblock (Gewerbe) · Regeln: Lampe je Raum, eigene Blöcke, Schild/Billboard, großzügig.
+Plan: `docs/poi_plaene/25_banken.md` (V1–V5 dort; Kreisbank Rabenmark = Plan 60) · `BuildingKind.BankBranch` (neu, POI-Designer 15.12., Branch g9tovz a2d9e86c) · wiederholbar · Vollblock (Gewerbe) · Regeln: Lampe je Raum, eigene Blöcke, Schild/Billboard, großzügig.
 
 ## 1. Lore
 **[Lore 2.4, 5.6, bb_34]** Volksbank Rabenmark eG, Filialen Kaltenbach & Lindenau, 05341-2000; Kreissparkasse Kaltenbach am Marktplatz „Ihr Geld bleibt hier.“; „Geldautomaten in der ganzen Rabenmark“. **bb_34** Volksbank (Gerüst laut Lore-Tabelle prüfen [Offen]). Namen nur an den Lore-Orten, sonst generisch („Raiffeisenbank“ nicht, wegen realer Marke; „Bank für Handwerk & Landwirtschaft“ [Plan]).
