@@ -54,3 +54,8 @@ Nur am Enum-Ende anhängen, vergibt der POI-Designer. Bis zur Anlage gilt die Er
 ## C. Bau-Blatt-Rahmen für Typ-Blätter (B), je 1 Blatt später
 Jedes Typ-Blatt: Raumprogramm, Maße (ganzzahlig), Lampen je Raum, Schilder (generischer Name, Lore-neutral), eigene Blöcke (Familien aus FEHLLISTE_FAMILIEN), Fehlliste mit Zuständen/Varianten. Spezialfamilien neu: Turbine/Generator/Trafo (EV-*), Kühlturm, Windrad-Segment (Mast 40 m, Rotor 3 Blätter, Zustände stehend/gebrochen), Solarfeld-Reihe (HW-02), Kai/Poller/Hafenkran, Staumauer-Segment, Wehr-Schütz, Lokschuppen-Rundhaus mit Drehscheibe (BF-05), Fabrikhallen-Shed-Dach, Hochregal, Kühlzellentür, Friedhofsmauer/Kapelle/Grabsteine (5 Formen, Zustände).
 **Stromsystem-Hinweis:** Blöcke mit [Strom] erhalten Anschluss-Metadaten (Verbraucher/Erzeuger/Leitung) erst nach Spezifikation des Game Designers; Planer liefert nur die Blockform.
+
+## D. Reihenfolge (Lord 15.12. 11:32)
+1. **Früh:** Lagerhallen und Ähnliches: Factory, LogisticsHub (Lager/Logistik), Industriehalle, Kühlhaus, Silo, FuelDepot, Depot, Sawmill; danach Station, Amt, Kraftwerk/Umspannwerk/Wasserwerk [Strom], Hotel, Kino.
+2. **Mitte:** Rest aus Teil A und B (Friedhof, Lokschuppen, Wind-/Solarpark, Heizwerk, Staudamm usw.).
+3. **Ganz am Ende:** Harbor/Pier (Hafen), eventuell unnötig; erst anlegen, wenn Lord es will.
