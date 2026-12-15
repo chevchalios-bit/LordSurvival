@@ -27,6 +27,8 @@ public static class EndgrafikTest
         Try("Endgrafik: Farb-LUT gedeckt, Grau neutral, Grün zu Gelbgrün (Z2/Z4)", Lut);
         Try("Endgrafik: Menü-Stufen Farbabstimmung/Wolken/Schwaden gespeichert", Menue);
         Try("Endgrafik: Schwadendichte nach Wetter, Stufe aus = 0", Schwaden);
+        Try("Endgrafik: Abendhimmel oben grau statt mauve (Z3), Gegenprobe alter Zenit mauve", AbendHimmel);
+        Try("Endgrafik: Himmels-Hash ganzzahlig (keine Facettenkanten in Schleierwolken, Fund 15.12.)", HimmelHash);
         Try("Endgrafik: EnvController mit Farbabstimmung 0 = ACES, Sättigung 0,92, keine LUT; 1 = AgX + LUT", Umgebung);
         return res;
     }
@@ -115,5 +117,47 @@ public static class EndgrafikTest
             return (aus && an && zurueck, $"aus {aus}, an {an}, zurück {zurueck}");
         }
         finally { GameSettings.SetzeFuerTest(alt); env.Free(); }
+    }
+
+    /// <summary>Spiegelt den Himmelsverlauf aus sky.gdshader (Verlauf pow(up,0.45) + Abendhof) bei tiefer Sonne und prüft
+    /// über Höhe und Sonnenwinkel, dass kein Mauve entsteht (Rot und Blau beide über Grün). Gegenprobe: der alte blaue Zenit muss es zeigen.</summary>
+    private static (bool, string) AbendHimmel()
+    {
+        const float elev = 0.225f;   // Spielbild „abend“ (18:54 Uhr)
+        var sun = Endgrafik.SonnenFarbe(elev);
+        var warmAlt = new Color(sun.R, sun.G * 0.64f, sun.B * 0.34f);
+        var warm = new Color(sun.R, sun.G * 0.74f, sun.B * 0.42f);   // wie sky.gdshader
+        var tagTop = new Color(0.20f, 0.36f, 0.62f);
+        float low = 1f - elev / 0.35f, day = Math.Clamp((elev + 0.08f) / 0.35f, 0f, 1f);
+        var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(new Color(0.98f, 0.62f, 0.28f), Endgrafik.AbendHorizont(elev, day, 0f));
+        int Mauve(Color top, Color warm)
+        {
+            int n = 0;
+            for (float up = 0.05f; up <= 1f; up += 0.05f)
+                for (float cs = -1f; cs <= 1f; cs += 0.1f)
+                {
+                    var c = hor.Lerp(top, MathF.Pow(up, 0.45f));
+                    float g = MathF.Pow(MathF.Max(cs, 0f), 3f) * 0.9f + MathF.Pow(MathF.Max(cs, 0f), 24f) * 0.8f;
+                    c += warm * (g * low * day * (1f - up * 0.7f) * 0.85f);
+                    if (c.R > c.G + 0.02f && c.B > c.G + 0.02f) n++;   // sichtbarer Purpurstich (Rot und Blau über Grün)
+                }
+            return n;
+        }
+        var neu = Endgrafik.AbendZenit(tagTop, elev, day, 0f);
+        var mittag = Endgrafik.AbendZenit(tagTop, 0.9f, 1f, 0f);
+        int nNeu = Mauve(neu, warm), nAlt = Mauve(tagTop, warmAlt);
+        float hw = Endgrafik.AbendHorizont(elev, day, 0f);
+        bool ok = nNeu == 0 && nAlt > 0 && hw > 0.45f && hw <= 0.55f && Endgrafik.AbendHorizont(0.9f, 1f, 0f) == 0f && mittag.IsEqualApprox(tagTop) && MathF.Abs(neu.B - neu.R) < 0.15f;
+        return (ok, $"Horizont-Orange 18:54 {hw:0.00} (alt {Math.Clamp(low * day * 1.25f, 0f, 1f):0.00}), Mauve-Punkte neu {nNeu}, alt {nAlt} (muss > 0), Zenit abends ({neu.R:0.00}, {neu.G:0.00}, {neu.B:0.00}), mittags unverändert {mittag.IsEqualApprox(tagTop)}");
+    }
+
+    /// <summary>Wächter: sky.gdshader nutzt den Ganzzahl-Gitter-Hash. Der alte fract(p * 123.34)-Hash ist für ganzzahlige
+    /// Gitterpunkte linear (i · 0,34 mod 1) und zeichnete gerade Facettenkanten mit Kreuzungen in die Schleierwolken.</summary>
+    private static (bool, string) HimmelHash()
+    {
+        string sh = Godot.FileAccess.GetFileAsString("res://shaders/sky.gdshader");
+        bool alt = sh.Contains("fract(p * vec2(123.34, 456.21))");
+        bool neu = sh.Contains("uvec2 v = uvec2(ivec2(floor(p))");
+        return (!alt && neu, $"alter Hash {(alt ? "noch drin" : "weg")}, Ganzzahl-Hash {(neu ? "da" : "fehlt")}");
     }
 }
