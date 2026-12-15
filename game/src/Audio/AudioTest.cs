@@ -269,9 +269,10 @@ public static class AudioTest
         bool flaeche = AudioHub.CasingSurface("gras") == "erde" && AudioHub.CasingSurface("laub") == "erde" && AudioHub.CasingSurface("kies") == "kies"
                     && AudioHub.CasingSurface("holz") == "holz" && AudioHub.CasingSurface("metall") == "metall" && AudioHub.CasingSurface("fliese") == "beton" && AudioHub.CasingSurface(null) == "beton";
         bool art = AudioHub.CasingArt("pistole", "makarov_pm") == "pistole" && AudioHub.CasingArt("gewehr", "kar98k") == "gewehr" && AudioHub.CasingArt("gewehr", "m1897") == "schrot";
+        bool lautHuelse = AudioHub.HuelsenPegel("pistole", "erde") > AudioHub.HuelsenPegel("pistole", "beton") && AudioHub.HuelsenPegel("pistole", "beton") >= 8f;
         bool key = AudioHub.CasingKey("pistole", "beton") == "huelse_pistole_beton" && ReferenceEquals(AudioHub.CasingKey("pistole", "beton"), AudioHub.CasingKey("pistole", "beton"));
         float laufzeit = 343f / 343f; bool lz = AudioHub.LaufzeitAb > 20f && AudioHub.LaufzeitAb < 60f && MathF.Abs(laufzeit - 1f) < 1e-4f;
-        return (hall && busse && pegel && flaeche && art && key && lz, $"Raumbus je Umgebung {hall}, 6 Hallbusse angelegt {busse}, Pegel Keller>Raum>draußen {pegel}, Hülsenfläche {flaeche}, -art {art}, Schlüssel {key}");
+        return (hall && busse && pegel && flaeche && art && key && lz && lautHuelse, $"Raumbus je Umgebung {hall}, 6 Hallbusse angelegt {busse}, Pegel Keller>Raum>draußen {pegel}, Hülsenfläche {flaeche}, -art {art}, Schlüssel {key}");
     }
 
     static (bool, string) FahrzeugDateien()

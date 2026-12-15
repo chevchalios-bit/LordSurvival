@@ -198,8 +198,12 @@ public partial class AudioHub : Node
         var key = CasingKey(art, CasingSurface(surface));
         if (!Bank.Has(key)) key = CasingKey(art, "beton");
         var s = Bank.Pick(key); if (s == null) return;
-        Verzoegern(s, pos, verzoegerung, 25f, 2f, null, 0f, 2);
+        Verzoegern(s, pos, verzoegerung, 25f, 2f, null, HuelsenPegel(art, CasingSurface(surface)), 2);
     }
+
+    /// <summary>Hülsen sind in den Dateien leise (−35 bis −41 LUFS, Ober-QS-Messung 15.12.): im Spiel +8 dB, auf weichem Boden (Erde) und bei Schrot +4 dB mehr,
+    /// damit sie in der Hordennacht neben Schüssen (−15 LUFS) noch hörbar bleiben. Der Hüllenradius bleibt 25 m.</summary>
+    public static float HuelsenPegel(string art, string flaeche) => 8f + (flaeche == "erde" ? 4f : 0f) + (art == "schrot" ? 2f : 0f);
 
     /// <summary>Schrittuntergrund → Hülsenfläche: weiche Böden (erde, gras, laub, schlamm, schnee, sand, teppich) = erde; kies; holz; metall; sonst Beton.</summary>
     public static string CasingSurface(string surface) => surface switch
@@ -233,7 +237,7 @@ public partial class AudioHub : Node
             {
                 case 0: Abspielen(_shot, ref _shotNext, e.S, e.Pos, e.Max, e.Unit, null, 0f); break;
                 case 1: Abspielen(_shotWet, ref _wetNext, e.S, e.Pos, e.Max, e.Unit, e.Bus, e.Db); break;
-                default: Abspielen(_casing, ref _casNext, e.S, e.Pos, e.Max, e.Unit, null, 0f); break;
+                default: Abspielen(_casing, ref _casNext, e.S, e.Pos, e.Max, e.Unit, null, e.Db); break;
             }
             _later[i] = _later[--_laterN]; _later[_laterN] = default;
         }
