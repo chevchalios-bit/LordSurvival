@@ -45,3 +45,12 @@ Nach dem Pull: `game/.godot/imported` löschen und neu importieren (`godot --hea
 - Zeile Schrift/Logos: Texturen unverändert in Quellgröße (nur Kompression), Albedo BC7; Kantenenergie nachher ≥ vorher (11,7/12,8/12,8 gegen 11,5/12,4/12,4).
   Aufdrucke aus dem Quellsatz bleiben so lesbar wie vorher; nicht jeder der 109 Sätze einzeln geprüft (Stichprobe Palette, Fass, Tonne, Klotz).
 - Zeile M (Maßstab): Geometrie und Knoten unverändert, POSITION-Min/Max aller 109 glb vor/nach identisch (nur Bildpuffer entfernt), keine Skalierung berührt.
+
+## Nachtrag 15.12. (Bild-QS: weitere Materialgruppen)
+- Eine Gruppe je Materialart, jeweils gleiche Instanz, gleiche Drehung (200°), gleiche Kamera, Sonne 16 Uhr, vorher = Original-glb mit entpackten Texturen:
+  Holz (europalette, brennholz-ähnlich), Papier (zeitungsstapel, zeitung_offen mit Spaltentext), Glas (einmachglas), Plastik (muellsack mit Aufdruck),
+  Stoff (teppich_klein), Email/Metall (topf_emailliert, zuvor fass_stahl_alt, muelltonne_rost), Pappe/Verpackung (karton mit Pfeilaufdruck), Rahmen (bilderrahmen_gefallen).
+- Spitzlicht (Kameras a/b/c, von der Sonnenseite) mittlere Abweichung 0,59–0,64 Tonstufen, 0,7–0,9 % der Pixel > 16; Gegenlicht (Weitbild) 0,75;
+  Papier/Karton-Nahaufnahmen (p/q) 0,41/0,50. Echte 4×-Zooms (200×120 → 800×480, Nearest): Teppichmuster, Müllsack-Aufdruck, Zeitungsstapel, Einmachglas,
+  Zeitungsspalten mit Text, Kartonpfeil – vorher/nachher gleich, kein Banding in Rauheit (BC1), keine Blockartefakte, Normal an Falten/Rundungen ohne Streifen.
+- Nicht gezeigt: Dosen (Datei heißt dose_heil_vNN, nicht aufgenommen), Schilder (keine im Deko-Satz). Tafeln: bilder/TA-lp20b-deko/gruppen_6_materialien.tar.
