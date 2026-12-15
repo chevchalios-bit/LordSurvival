@@ -250,7 +250,7 @@ public partial class Main
         FpLine($"Sitz: Figur {seat * 100f:0.0} cm vom Sattelpunkt {(seat < 0.10f ? "ok" : "FEHLER")}");
         // 10) Arme am Lenker
         float gripErr = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
-        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff ({_riderArms.Info}) {(gripErr < 0.03f && _riderArms.LetztesHandgelenk < 45f ? "ok" : "FEHLER")}");
+        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff ({_riderArms.Info}) {(gripErr < 0.015f && _riderArms.LetzteFaustL < 0.015f && _riderArms.LetztesHandgelenk < 45f ? "ok" : "FEHLER")}");
         // Blick frei (nach unten links): Hände bleiben am Lenker
         _player.SetLook(v.Sim.Yaw + 1.0f, -0.6f); await FpFrames(2);
         float gripLook = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
@@ -262,7 +262,7 @@ public partial class Main
         // Hände folgen dem Lenkeinschlag (Lord 15.12. 13:46: „richtig am Lenkrad sitzen und sich realistisch mitbewegen“, für alle Fahrzeuge)
         float gripLenk = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
         string lenkInfo = _riderArms?.Info ?? "";
-        FpLine(float.IsNaN(gripLenk) ? "Arme bei Lenkeinschlag: nicht geladen" : $"Arme bei Lenkeinschlag {Mathf.RadToDeg(v.Sim.Steer):0}°{(v.HatLenkrad ? $" (Lenkrad {Mathf.RadToDeg(v.Sim.Steer * v.Def.LenkradFaktor):0}°, Hände bis {v.Def.HandMitdrehen:0}°)" : "")}: {gripLenk * 100f:0.0} cm ({lenkInfo}) {(gripLenk < 0.03f && _riderArms.LetztesHandgelenk < (v.HatLenkrad ? 45f : 65f) ? "ok" : "FEHLER")}");
+        FpLine(float.IsNaN(gripLenk) ? "Arme bei Lenkeinschlag: nicht geladen" : $"Arme bei Lenkeinschlag {Mathf.RadToDeg(v.Sim.Steer):0}°{(v.HatLenkrad ? $" (Lenkrad {Mathf.RadToDeg(v.Sim.Steer * v.Def.LenkradFaktor):0}°, Hände bis {v.Def.HandMitdrehen:0}°)" : "")}: {gripLenk * 100f:0.0} cm ({lenkInfo}) {(gripLenk < 0.015f && _riderArms.LetzteFaustL < 0.015f && _riderArms.LetztesHandgelenk < (v.HatLenkrad ? 45f : 65f) ? "ok" : "FEHLER")}");
         await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"NACH07 v={v.Sim.Speed:0.0} z={v.Zustand:0}");
 
