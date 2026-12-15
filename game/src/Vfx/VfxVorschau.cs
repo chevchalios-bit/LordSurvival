@@ -63,7 +63,7 @@ public partial class VfxVorschau : Node3D
 
         _steps = new Action[]
         {
-            () => { if (OS.GetEnvironment("NUR_PHYSIK") != "") _step = 9; if (OS.GetEnvironment("NUR_GORE") != "") _step = 13; },
+            () => { if (OS.GetEnvironment("NUR_PHYSIK") != "") _step = 9; if (OS.GetEnvironment("NUR_GORE") != "") _step = 13; if (OS.GetEnvironment("NUR_WAND") != "") _step = _wandStart - 1; },
             () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.8f); _wait = 9; Shot("01_treffer_blut_flug"); },
             () => { _wait = 30; Shot("01b_nachtropfen"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
@@ -91,7 +91,22 @@ public partial class VfxVorschau : Node3D
             () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
             () => GetTree().Quit(),
         };
+        _wandStart = _steps.Length;
+        var wand = new List<Action>();
+        void W(string name, Vector3 at, Surface sf, bool bew, float e, World.EinschlagArt art, bool durch, int warte, float x)
+        {
+            wand.Add(() => { _zombie.Visible = false; Look(new Vector3(x + 0.6f, 1.7f, 2.2f), new Vector3(x, 1.3f, -3f)); _vfx.WandBruch(at, Vector3.Back, Vector3.Forward, sf, bew, e, art, durch, art == World.EinschlagArt.Explosion ? 1.2f : 0.2f, new Vector3(at.X, 0.05f, at.Z + 0.5f)); _wait = warte; Shot(name); });
+        }
+        W("12a_wand_ziegel_dynamit_0_1s", new Vector3(-3f, 1.4f, -2.875f), Surface.Brick, false, 40f, World.EinschlagArt.Explosion, true, 6, -3f);
+        wand.Add(() => { _wait = 40; Shot("12b_wand_ziegel_dynamit_0_7s"); });
+        W("13_wand_beton_zombieschlag", new Vector3(1.5f, 1.3f, -2.875f), Surface.Concrete, false, 1f, World.EinschlagArt.Schlag, false, 6, 1.5f);
+        W("14a_wand_stahlbeton_hammer", new Vector3(4f, 1.3f, -2.875f), Surface.Concrete, true, 3f, World.EinschlagArt.Schlag, false, 6, 4f);
+        W("14b_wand_holz_schlag", new Vector3(6f, 1.3f, -2.875f), Surface.Wood, false, 3f, World.EinschlagArt.Schlag, false, 6, 6f);
+        W("14c_wand_blech_schuss", new Vector3(7.5f, 1.3f, -2.875f), Surface.Metal, false, 3f, World.EinschlagArt.Projektil, false, 6, 7.5f);
+        wand.Add(() => GetTree().Quit());
+        var all = new List<Action>(_steps); all.AddRange(wand); _steps = all.ToArray();
     }
+    private int _wandStart;
 
     private void Hit(Vector3 at, float s)
     {

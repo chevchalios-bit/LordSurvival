@@ -56,7 +56,7 @@ public partial class VfxSystem
     /// durch = Loch geht durch (nur dann Rückseite), schuttVolumen in m³ (mehr Schutt = mehr Brocken, höchstens ein Zusatzausstoß).
     /// Kleine Treffer werden in der Hordennacht gedrosselt (höchstens 4 je halbe Sekunde), große nie.
     /// </summary>
-    public void WandBruch(Vector3 at, Vector3 normal, Vector3 dir, Surface s, bool bewehrt, float energie, EinschlagArt art, bool durch, float schuttVolumen = 0f)
+    public void WandBruch(Vector3 at, Vector3 normal, Vector3 dir, Surface s, bool bewehrt, float energie, EinschlagArt art, bool durch, float schuttVolumen = 0f, Vector3? schuttFuss = null)
     {
         float k = VfxWandBruchSpec.Skala(energie);
         if (k < 0.4f)
@@ -78,6 +78,30 @@ public partial class VfxSystem
             Fire(at + d * (0.25f + 0.4f * k), d, VfxWandBruchSpec.Hinten(vorn));
         }
         if (art == EinschlagArt.Explosion) Flash(at + n * 0.5f, k);
+        // Nachrieseln am Lochrand (1 Sekunde später, feiner Staub fällt) und Staub, wo der Schutt aufschlägt (0,45 s später)
+        var rieseln = new BurstSpec { Puff = 0.22f + 0.3f * k, Chunks = 0.1f * k, PuffColor = vorn.PuffColor, ChunkColor = vorn.ChunkColor, Speed = 0.7f, Size = vorn.Size * 0.5f, Spread = 25f, Sound = "" };
+        Spaeter(at + n * 0.12f + Vector3.Up * (0.25f * k), Vector3.Down, rieseln, 0.9f);
+        if (schuttFuss is Vector3 f && schuttVolumen > 0.05f)
+        {
+            var aufschlag = new BurstSpec { Puff = Mathf.Min(1f, 0.3f + schuttVolumen), Chunks = 0.2f, PuffColor = vorn.PuffColor, ChunkColor = vorn.ChunkColor, Speed = 1.4f, Size = vorn.Size * 0.8f, Spread = 80f, Sound = "" };
+            Spaeter(f + Vector3.Up * 0.05f, Vector3.Up, aufschlag, 0.45f);
+        }
+    }
+
+    // feste Warteschlange verzögerter Ausstöße (keine Zuteilung zur Laufzeit)
+    private readonly double[] _wbT = new double[8];
+    private readonly Vector3[] _wbAt = new Vector3[8], _wbDir = new Vector3[8];
+    private readonly BurstSpec[] _wbSpec = new BurstSpec[8];
+    private int _wbNext;
+    private void Spaeter(Vector3 at, Vector3 dir, in BurstSpec spec, double nach)
+    {
+        int i = _wbNext; _wbNext = (_wbNext + 1) % 8;
+        _wbT[i] = _now + nach; _wbAt[i] = at; _wbDir[i] = dir; _wbSpec[i] = spec;
+    }
+    private void SpaeterStep()
+    {
+        for (int i = 0; i < 8; i++)
+            if (_wbT[i] > 0 && _now >= _wbT[i]) { _wbT[i] = 0; Fire(_wbAt[i], _wbDir[i], _wbSpec[i]); }
     }
 
     private void Flash(Vector3 p, float k)
@@ -93,6 +117,7 @@ public partial class VfxSystem
 
     private void FlashStep(float dt)
     {
+        SpaeterStep();
         if (_wbFlash == null || _wbFlashT <= 0f) return;
         _wbFlashT -= dt;
         _wbFlash.LightEnergy = _wbFlashT <= 0f ? 0f : _wbFlash.LightEnergy * 0.75f;
