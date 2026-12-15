@@ -77,3 +77,7 @@ Fahrzeug-Code so gebaut, dass das Motorrad (Enduro aus der Fab-Bibliothek) dense
 
 **8/10** – Fahrmodell, Teile-Animation (Räder, Kurbel, Pedale, Lenker, Ständer), Hände 0,0 cm am Griff, Rezepte und Speichern stehen. Fehlt für 9: Bildprüfung im Release-Spiel auf Lords PC (Nachtlauf 16.12.), dynamischer Schmutz nur als Werte (Shader mit TA offen), Untergrund wirkt bei Zweirädern noch nicht auf die Haftung.
 Abgabe gilt deshalb als Zwischenstand, nicht als 9–10-Abgabe.
+
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+Weg: Test `FahrzeugVerdrahtung` (seit Stand Spielnachweis) startet das echte Spiel mit `-- --fahrradprobe` und verlangt Gürtel-Aufstellen, Blick, Aufsteigen per E über die Eingabe, Sitz, Kurve, Bremsen, Arme am Griff, Absteigen, Speichern/Laden, Aufheben. Gegenprobe: dieselbe Probe am PC im Release-Build mit Fenster (Ego-Bilder 02/05/07, Leistungsprüfer, Nachtlauf b84fda3). Hände gelten erst mit diesem PC-Bild als nachgewiesen.

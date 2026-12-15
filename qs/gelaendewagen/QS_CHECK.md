@@ -35,3 +35,7 @@ Türen öffnen, Beifahrer, Scheinwerfer (Strom), Schlamm/Spurrillen (Plan Schrit
 
 **7/10** – Fährt mit Allrad, Federung, Bremsen und Lenkrad, Marke vollständig entfernt, Probe bestanden. Fehlt für 9: Türen öffnen, Scheinwerfer (Strom), Schaden, Klang, Bildprüfung auf Lords PC; Hände 2,9 cm am Lenkrad (Ziel ≤ 1 cm); Innenraum unverändert aus dem Modell (Lord: erstmal egal).
 Abgabe gilt deshalb als Zwischenstand, nicht als 9–10-Abgabe.
+
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+Weg: Test `FahrzeugVerdrahtung` startet das echte Spiel mit `-- --gelaendewagenprobe` (u. a. Federung, Kurve, Bremsen, Hände am Lenkrad, Schlamm, Eingraben). Gegenprobe: PC-Release-Lauf mit Fenster, Ego-Bilder (Nachtlauf b84fda3).

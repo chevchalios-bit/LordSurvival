@@ -43,3 +43,7 @@ Handlage aus 7 Days, Lenkerrohr dreht mit (Modellfehler behoben), Ärmel, Oberk�
 
 ## Ehrliche Note
 **7/10** bis die Ego-Bilder vom PC geprüft sind – Messwerte gut, aber Optik (Daumenlage, Ärmel am Rand, Ellbogen) nur im Bild beurteilbar. Inneres Handgelenk bei Volleinschlag im Stand am Motorrad 52° (sichtbar geknickt) – Rest-Risiko.
+
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+Weg: alle vier Proben im echten Spiel über `FahrzeugVerdrahtung` (Pflichtzeile „Arme: rechte Hand … ok“ = beide Fäuste < 1,5 cm, Handgelenk < 45°/65°). Gegenprobe: Ego-Bilder aus dem PC-Release-Lauf (Nachtlauf b84fda3), selbst angesehen; Messwert allein zählt nicht (Lord 14:19).

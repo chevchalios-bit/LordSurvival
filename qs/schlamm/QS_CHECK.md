@@ -36,3 +36,7 @@ Spurkarte: 64 KB je 32-m-Kachel, nur befahrene Kacheln; je Rad und Takt 1 Lesezu
 ## V – Offen / ehrlich
 - Bildprüfung im Release-Spiel auf Lords PC fehlt noch (Cloud-Fensterlauf zu langsam). Note: 8/10 bis PC-Bilder vorliegen.
 - Spurkarte wird noch nicht gespeichert; Zweiräder sinken noch nicht ein.
+
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+Weg: Physik im Spiel über `FahrzeugVerdrahtung` (Quad- und Geländewagenprobe im echten Spiel, Pflichtzeilen „Schlamm:“ und „Eingraben:“); Sichtbarkeit: SpurBild füllt die globale Shader-Textur `spur_tex`, Geländeshader zeichnet die Rillen (QuadTest prüft Fenster = Karte). Gegenprobe: Bild 05b_schlamm_ego aus dem PC-Release-Lauf (Nachtlauf b84fda3) – erst damit ist die Spur im Terrain-Shader nachgewiesen.
