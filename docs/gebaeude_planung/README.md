@@ -46,3 +46,6 @@ Stand 15.12. 09:35: BuildingKind für die Doppelungen angelegt (POI-Designer, g9
 
 ## Lord 15.12. 09:25 – Varianten und Zustände
 „Nicht an Blöcken geizen, gerne mehrere Varianten von einem Block in verschiedenen Zuständen.“ Umgesetzt als Zustands-Matrix (heil, verwittert, beschädigt, zerstört, je Art umgekippt/verbrannt/überwuchert) mit mind. 3 Geometrie-Varianten je häufiger Familie, siehe `FEHLLISTE_MASTER.md` Abschnitt 7. Gilt für alle Fehllisten.
+
+## Lord 15.12. 09:30 – Immer Vollblock, Möbel bevorzugt Fab
+Alle Gebäude immer Vollblock (auch Kirche, Krankenhaus, Wohnhäuser). Möbel am liebsten Fab (Modelle, nur lokal). Siehe `FEHLLISTE_MASTER.md` Abschnitt 8.
