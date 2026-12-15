@@ -49,3 +49,6 @@ Stand 15.12. 09:35: BuildingKind für die Doppelungen angelegt (POI-Designer, g9
 
 ## Lord 15.12. 09:30 – Immer Vollblock, Möbel bevorzugt Fab
 Alle Gebäude immer Vollblock (auch Kirche, Krankenhaus, Wohnhäuser). Möbel am liebsten Fab (Modelle, nur lokal). Siehe `FEHLLISTE_MASTER.md` Abschnitt 8.
+
+## Stand 15.12. ~11:30 (Vollgas)
+Neue Blätter: 11 Waffen Falk, 14 Mobilheimpark, 15 Baumarkt, 16 Army Surplus, 17 Schröder Baustoffe, 18 Bahnhof, 49b Haustypen-Tafel (26 Typen, Variationsachsen). Offen: BuildingKind `Station` (POI-Designer), Gleis-Familie (Lords Entscheid).
