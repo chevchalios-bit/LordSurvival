@@ -31,7 +31,8 @@ public sealed class TargetSet
 /// Ein Objekt pro Spielwelt, keine Lambdas im Takt.</summary>
 public interface IDefenseSink
 {
-    void Hit(int targetId, float damage, bool head);
+    /// <summary>Treffer: from = Lage der Anlage (Zombie wendet sich ihr zu), wound = Wundart für Trefferreaktion/Gore.</summary>
+    void Hit(int targetId, float damage, bool head, float fromX, float fromZ, LordSurvival.Vfx.WoundType wound);
     void Stun(int targetId, float seconds);
     void Burn(int targetId, float seconds);
     void BlockDamage(float x, float y, float z, float radius, float damage);
@@ -260,7 +261,7 @@ public sealed class TurretSystem
             bool head = err < bodyDeg * 0.3f;
             float dmg = d.EntityDamage * (head ? d.HeadBonus : 1f);
             ts.Hp[k] -= dmg;
-            sink?.Hit(ts.Id[k], dmg, head);
+            sink?.Hit(ts.Id[k], dmg, head, X[t], Z[t], d.Pellets > 1 ? LordSurvival.Vfx.WoundType.Buckshot : LordSurvival.Vfx.WoundType.Bullet);
         }
     }
 
@@ -381,7 +382,7 @@ public sealed class TrapSystem
             if (ts.Hp[k] <= 0) continue;   // Fallen treffen alles, auch Spieler (7 Days)
             float dx = ts.X[k] - X[t], dz = ts.Z[k] - Z[t], dy = ts.Y[k] - Y[t];
             if (dx * dx + dz * dz > r * r || dy < -0.5f || dy > hy + 1.2f) continue;
-            ts.Hp[k] -= d.Damage; sink?.Hit(ts.Id[k], d.Damage, false); Wear(t, d.WearPerHit); HitsDealt++; any = true;
+            ts.Hp[k] -= d.Damage; sink?.Hit(ts.Id[k], d.Damage, false, X[t], Z[t], LordSurvival.Vfx.WoundType.Blade); Wear(t, d.WearPerHit); HitsDealt++; any = true;
         }
         if (any) { Cd[t] = d.Interval; Active[t] = true; }
     }
@@ -403,7 +404,7 @@ public sealed class TrapSystem
             if (_time < _shockUntil[id] || _time < _immuneUntil[id]) continue;
             _shockUntil[id] = _time + d.ShockSec; _immuneUntil[id] = _time + d.ShockSec + d.ImmuneSec;
             float dmg = d.Damage * d.ShockSec;   // 7 Days: 6 Schaden je s über 4 s; hier als Summe beim Schlag
-            ts.Hp[k] -= dmg; sink?.Hit(id, dmg, false); sink?.Stun(id, d.ShockSec);
+            ts.Hp[k] -= dmg; sink?.Hit(id, dmg, false, X[t], Z[t], LordSurvival.Vfx.WoundType.Blunt); sink?.Stun(id, d.ShockSec);
             Wear(t, d.WearPerHit); HitsDealt++; Active[t] = true;
         }
     }
@@ -419,7 +420,7 @@ public sealed class TrapSystem
             if (ts.Hp[k] <= 0) continue;
             float dx = ts.X[k] - X[t], dz = ts.Z[k] - Z[t], dist = MathF.Sqrt(dx * dx + dz * dz);
             if (dist > range || dist < 1e-3f || (dx * fx + dz * fz) / dist < cosMax) continue;
-            if (flame) { ts.Hp[k] -= d.Damage; sink?.Hit(ts.Id[k], d.Damage, false); sink?.Burn(ts.Id[k], d.BurnSec); HitsDealt++; best = k; }
+            if (flame) { ts.Hp[k] -= d.Damage; sink?.Hit(ts.Id[k], d.Damage, false, X[t], Z[t], LordSurvival.Vfx.WoundType.Blunt); sink?.Burn(ts.Id[k], d.BurnSec); HitsDealt++; best = k; }
             else if (dist < bestD) { best = k; bestD = dist; }
         }
         if (best < 0) return;
@@ -431,7 +432,7 @@ public sealed class TrapSystem
         else
         {
             if (!Ammo[t].TakeOne()) return;
-            ts.Hp[best] -= d.Damage; sink?.Hit(ts.Id[best], d.Damage, false); Wear(t, d.WearPerHit); HitsDealt++;
+            ts.Hp[best] -= d.Damage; sink?.Hit(ts.Id[best], d.Damage, false, X[t], Z[t], LordSurvival.Vfx.WoundType.Bullet); Wear(t, d.WearPerHit); HitsDealt++;
         }
         Cd[t] = d.Interval; Active[t] = true;
     }
@@ -445,7 +446,7 @@ public sealed class TrapSystem
             float dx = ts.X[k] - X[t], dz = ts.Z[k] - Z[t], dist = MathF.Sqrt(dx * dx + dz * dz);
             if (dist > d.Radius || ts.Hp[k] <= 0) continue;
             float dmg = d.Damage * (1f - dist / d.Radius * 0.7f);
-            ts.Hp[k] -= dmg; sink?.Hit(ts.Id[k], dmg, false); HitsDealt++;
+            ts.Hp[k] -= dmg; sink?.Hit(ts.Id[k], dmg, false, X[t], Z[t], LordSurvival.Vfx.WoundType.Explosion); HitsDealt++;
         }
         sink?.BlockDamage(X[t], Y[t], Z[t], d.Radius, d.BlockDamage);
         Wear(t, Hp(t)); Removed[t] = true; Active[t] = true;

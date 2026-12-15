@@ -81,7 +81,7 @@ public sealed class BaseBuilder
     public static float MaxHp(BShape s, BMat m) => MatHp(m);
     /// <summary>Höchst-HP eines Teils: Fallen/Geschütze haben wie im Vorbild ihre eigene Block-Haltbarkeit (MaxDamage je Block, wie Türen),
     /// alle anderen die ihres Baustoffs. Der Schaden läuft für alle gleich über <see cref="Structure.Damage"/>.</summary>
-    public static float RecMaxHp(BuildRec r) => r.Device != null ? LordSurvival.Power.PowerData.DeviceHp(r.Device) : MaxHp(r.Shape, r.Mat);
+    public static float RecMaxHp(BuildRec r) => r.Device != null && LordSurvival.Power.PowerData.DeviceHp(r.Device) is float dh && dh > 0 ? dh : MaxHp(r.Shape, r.Mat);
     /// <summary>Werte bis Spielstand-Format 3 (nur für die Umrechnung alter Stände).</summary>
     public static float OldMaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * ((int)s >= Blocks.Count ? 300f : s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * ((int)s < Blocks.Count && Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
     public static Mat PieceMat(BMat m) => m switch { BMat.Holz or BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz or BMat.Tapete => Mat.Plaster, _ => Mat.Concrete };
@@ -126,6 +126,8 @@ public sealed class BaseBuilder
     public bool Occupied((int, int, int) c) => _cell.ContainsKey(c);
     /// <summary>Zelle wird von einem Tor gebraucht, das vor die Wand ragt (Flügel offen, Schiebetor).</summary>
     public bool Swing((int, int, int) c) => _swing.ContainsKey(c);
+    /// <summary>Lebendes Bauteil in der Zelle oder -1.</summary>
+    public int RecAt((int, int, int) c) => _cell.TryGetValue(c, out int r) && Recs[r].Alive ? r : -1;
     public int RecOfPiece(int pieceId) => _rec.TryGetValue(pieceId, out int r) ? r : -1;
     public int PieceOfRec(int rec) => _piece.TryGetValue(rec, out int p) ? p : -1;
     private readonly Dictionary<int, int> _boxRec = new();    // Hindernis → Rec
@@ -520,7 +522,8 @@ public sealed class BaseBuilder
             St.Kill(_piece[idx], false);
             return whole;
         }
-        if (whole && r.Kit) inv.Add(KitOf(r.Mat), KitUnits(r.Shape));
+        if (r.Device != null) inv.Add(whole ? r.Device : RepairItem(r.Mat), 1);   // Falle/Geschütz/Erzeuger: Gerät zurück (ab halbem Zustand)
+        else if (whole && r.Kit) inv.Add(KitOf(r.Mat), KitUnits(r.Shape));
         else if (whole) inv.Add(ItemOf(r.Shape, r.Mat), (int)r.Shape < Blocks.LegacyCount ? 1 : KitUnits(r.Shape));
         else inv.Add(RepairItem(r.Mat), 1);
         St.Kill(_piece[idx], false);

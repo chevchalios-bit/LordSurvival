@@ -26,6 +26,8 @@ public partial class Main : Node3D
     private GrassField _grass;
     private EnvController _env;
     private ZombieSim _sim;
+    /// <summary>Strom, Fallen, Geschütze (Master v19 S22, 10g).</summary>
+    private LordSurvival.Power.PowerGame _power;
     private HordeDirector _hordes;
     private Population _pop;
     private ZombieRenderer _zr;
@@ -2021,6 +2023,7 @@ public partial class Main : Node3D
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
         _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
+        _power = new LordSurvival.Power.PowerGame(_w, _sim, _build) { PlayerHit = PowerHitPlayer };
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
         // Zombiemodelle mit Animation (assets/zombies), sonst die eigene Gliederfigur als Ersatz
@@ -2362,6 +2365,7 @@ public partial class Main : Node3D
             if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
             { _bloodMsg = _now + 8; _hud.Message(res.Destroyed ? "Ein Bauteil bricht unter den Schlägen!" : "Sie schlagen auf deine Bauten ein.", _now, 3); }
         }
+        _power.Tick(dt, p, !_player.Surv.Dead, _env.Daylight, _env.Cloud, Wind.Storm, (float)_clock.HourOfDay);
         _tBlood -= dt;
         if (_tBlood <= 0) { _tBlood = 0.5f; UpdateBloodMoon(p); }
         foreach (var a in _sim.Attacks)
@@ -2799,7 +2803,7 @@ public partial class Main : Node3D
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(), Rounds = new Dictionary<string, int>(_player.Rounds),
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
-            Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
+            Kills = _kills, Xp = _xp, BloodMoon = _bm, Power = _power.Save(), SpawnX = _spawn.X, SpawnZ = _spawn.Y,
             Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
@@ -2852,6 +2856,14 @@ public partial class Main : Node3D
         return d;
     }
 
+    /// <summary>Fallen treffen auch den Spieler (7 Days), Geschütze nur bei Zielwahl „Selbst“.</summary>
+    private void PowerHitPlayer(float dmg)
+    {
+        if (_player.Surv.Dead) return;
+        _player.Surv.Damage(dmg);
+        _hud.Hurt(0.2f);
+    }
+
     private void ApplySave(SaveData d)
     {
         _clock.GameMinutes = d.GameMinutes;
@@ -2889,6 +2901,7 @@ public partial class Main : Node3D
         foreach (var m in _maps.Where(m => !m.Found)) AddMapMark(m);
         _hand = d.Hand ?? new StationState { Kind = StationKind.Hand };
         if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
+        _power.Load(d.Power);   // nach den Bauteilen: Geräte binden sich an ihren Block
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
         _player.Equipped = d.Equipped != null && Inventory.Defs.ContainsKey(d.Equipped) ? d.Equipped : null;
         if (d.Quick is { Length: > 0 }) _player.Quick = Enumerable.Range(0, Player.QuickSlots).Select(k => k < d.Quick.Length && d.Quick[k] != null && Inventory.Defs.ContainsKey(d.Quick[k]) ? d.Quick[k] : null).ToArray();   // alte Stände mit 6 Plätzen auffüllen
@@ -3930,6 +3943,10 @@ public partial class Main : Node3D
         buttons.Add(("Schnellleiste belegen …", () => OpenQuickbar()));
         foreach (var kit in Craft.Kits.Keys)
             if (inv.Count(kit) > 0) { string kc = kit; buttons.Add(($"Aufstellen: {Inventory.Defs[kit].Name}", () => PlaceStation(kc))); }
+        foreach (var (iid, _) in inv.Items)
+            if (LordSurvival.Power.PowerData.DeviceName(iid) != null && Inventory.Defs.ContainsKey(iid) && !LordSurvival.Power.PowerData.D.Consumers.Any(c => c.Id == iid))
+            { string dc = iid; buttons.Add(($"Aufstellen: {Inventory.Defs[iid].Name}", () => PlacePowerDevice(dc))); }
+        buttons.Add(("Strom und Verteidigung in der Nähe …", () => OpenPower()));
         if (inv.Count("forschungsakte") > 0 && Craft.Knowledge.Keys.Any(k => k != "schmieden" && !_known.Contains(k)))
             buttons.Add(("Lesen: Forschungsunterlagen (Wissen)", () =>
             {
@@ -3989,6 +4006,68 @@ public partial class Main : Node3D
         CloseDialog();
         if (st.Kind == StationKind.Schlafplatz) { _bed = _stations.Count - 1; _hud.Message("Schlafsack ausgelegt. Hier steigst du nach dem Tod wieder ein.", _now, 5); return; }
         _hud.Message(fpNote ?? $"{Craft.StationName(st.Kind)} aufgestellt. E zum Benutzen.", _now, fpNote != null ? 6 : 4);
+    }
+
+    /// <summary>Falle, Geschütz, Erzeuger oder Batterie als Block vor dem Spieler aufstellen (Master v19 S22, 10g; Feldraster wie Stationen).</summary>
+    private void PlacePowerDevice(string id)
+    {
+        var f = -_player.Cam.GlobalTransform.Basis.Z; f.Y = 0; f = f.Normalized();
+        var p = _player.GlobalPosition + f * 1.8f;
+        float y = _indoors ? _player.GlobalPosition.Y : _w.Height(p.X, p.Z);
+        var cell = BaseBuilder.CellOf(new Vector3(p.X, y + 0.05f, p.Z));
+        if (_w.Obstacles.Inside(p.X, p.Z, 0.1f) && !_indoors) { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
+        float yaw = MathF.Atan2(f.X, f.Z) * 57.29578f;
+        if (!_player.Inv.Take(id, 1)) return;
+        string why = _power.PlaceAny(cell, id, yaw, !_indoors);
+        if (why != null) { _player.Inv.Add(id, 1); OpenInventory($"Aufstellen nicht möglich: {why}."); return; }
+        CloseDialog();
+        _hud.Message($"{Inventory.Defs[id].Name} aufgestellt. Im Rucksack: „Strom und Verteidigung in der Nähe“.", _now, 5);
+    }
+
+    /// <summary>Bedienfenster für Anlagen im Umkreis von 6 m: Zustand, Munition einlegen/sperren, Benzin, Ein/Aus, Leitung, Abbauen.
+    /// Vorläufig im Dialogstil, bis das UL-Fenster des UI-Threads kommt (docs/STROM_FALLEN_GESCHUETZE.md Abschnitt 11).</summary>
+    private void OpenPower(string note = null)
+    {
+        var w = _power.World; var g = w.Grid; var inv = _player.Inv;
+        var sb = new System.Text.StringBuilder();
+        if (note != null) sb.Append(note).Append("\n\n");
+        var buttons = new List<(string, Action)> { ("◂ Zurück zum Rucksack", () => OpenInventory()) };
+        var near = _power.Near(_player.GlobalPosition, 6f);
+        if (near.Count == 0) sb.Append("Keine Anlage im Umkreis von 6 m.");
+        foreach (var (art, idx, dist) in near.Take(6))
+        {
+            int i = idx;
+            if (art == 0)
+            {
+                string name = LordSurvival.Power.PowerData.DeviceName(g.DefId[i]) ?? g.DefId[i];
+                string fuel = g.Kind[i] == LordSurvival.Power.PKind.Generator ? $", Benzin {g.Fuel[i]:0.0}/{g.FuelMax[i]:0}" : g.Kind[i] == LordSurvival.Power.PKind.Battery ? $", Ladung {(g.ChargeMax[i] > 0 ? g.Charge[i] / g.ChargeMax[i] * 100 : 0):0} %" : "";
+                sb.Append($"{name} ({dist:0.0} m): {(g.On[i] ? "an" : "aus")}{fuel}\n");
+                buttons.Add(($"{name}: {(g.On[i] ? "ausschalten" : "einschalten")}", () => { g.On[i] = !g.On[i]; OpenPower(); }));
+                if (g.Kind[i] == LordSurvival.Power.PKind.Generator && inv.Count("benzin") > 0)
+                    buttons.Add(($"{name}: Benzin nachfüllen", () => { int n = Math.Min(inv.Count("benzin"), (int)Math.Ceiling(g.FuelMax[i] - g.Fuel[i])); if (n > 0) { inv.Take("benzin", n); g.AddFuel(i, n); } OpenPower(); }));
+                buttons.Add(($"{name}: abbauen", () => { _power.Dismantle(0, i, inv); OpenPower("Abgebaut."); }));
+            }
+            else if (art == 1)
+            {
+                var t = w.Turrets; var d = t.Def[i];
+                sb.Append($"{d.Name} ({dist:0.0} m): {(g.Powered[t.Node[i]] ? "Strom" : "kein Strom")}, Munition {t.Ammo[i].Total}{(t.Locked[i] ? " eingerastet" : " nicht eingerastet")}, Haltbarkeit {t.Hp(i):0}\n");
+                buttons.Add(($"{d.Name}: Munition einlegen", () => { foreach (var m in d.Ammo) { int have = inv.Count(m); if (have <= 0) continue; int rest = t.Ammo[i].Add(m, have, d.Ammo); inv.Take(m, have - rest); } OpenPower(); }));
+                buttons.Add(($"{d.Name}: Munition {(t.Locked[i] ? "entsperren" : "einrasten")}", () => { t.Locked[i] = !t.Locked[i]; OpenPower(); }));
+                buttons.Add(($"{d.Name}: an nächste Stromquelle anschließen", () => OpenPower(_power.ConnectNearest(t.Node[i]) ?? "Angeschlossen.")));
+                buttons.Add(($"{d.Name}: abbauen", () => { _power.Dismantle(1, i, inv); OpenPower("Abgebaut."); }));
+            }
+            else
+            {
+                var t = w.Traps; var d = t.Def[i];
+                bool ammo = d.Ammo != null && d.Ammo.Count > 0;
+                sb.Append($"{d.Name} ({dist:0.0} m): {(d.Watt <= 0 ? "ohne Strom" : g.Powered[t.Node[i]] ? "Strom" : "kein Strom")}{(ammo ? $", Munition {t.Ammo[i].Total}" : "")}, Haltbarkeit {t.Hp(i):0}\n");
+                if (ammo) buttons.Add(($"{d.Name}: Munition einlegen", () => { foreach (var m in d.Ammo) { int have = inv.Count(m); if (have <= 0) continue; int rest = t.Ammo[i].Add(m, have, d.Ammo); inv.Take(m, have - rest); } OpenPower(); }));
+                if (d.Watt > 0) buttons.Add(($"{d.Name}: an nächste Stromquelle anschließen", () => OpenPower(_power.ConnectNearest(t.Node[i]) ?? "Angeschlossen.")));
+                buttons.Add(($"{d.Name}: abbauen", () => { _power.Dismantle(2, i, inv); OpenPower("Abgebaut."); }));
+            }
+        }
+        _hud.ShowDialog("Strom und Verteidigung", sb.ToString().TrimEnd(), buttons);
+        _dialogOpen = true; _player.Frozen = true; Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
     private void RemoveStation(int idx)

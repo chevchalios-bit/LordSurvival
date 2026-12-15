@@ -1369,4 +1369,35 @@ public sealed class StaticGrid
         }
         return false;
     }
+
+    /// <summary>Sichtlinie (Geschütze, Kapitel 10g): schneidet die Strecke a→b einen aktiven Kasten? Kästen, die a oder b enthalten
+    /// (eigener Block, Ziel im Durchgang), zählen nicht. Ohne Zuteilung (Strahl-Kasten-Test je Kasten der berührten Zellen).</summary>
+    public bool SegmentBlocked(float ax, float ay, float az, float bx, float by, float bz)
+    {
+        int x0 = (int)MathF.Floor(MathF.Min(ax, bx) / _cell), x1 = (int)MathF.Floor(MathF.Max(ax, bx) / _cell);
+        int z0 = (int)MathF.Floor(MathF.Min(az, bz) / _cell), z1 = (int)MathF.Floor(MathF.Max(az, bz) / _cell);
+        float dx = bx - ax, dy = by - ay, dz = bz - az;
+        for (int gx = x0; gx <= x1; gx++)
+            for (int gz = z0; gz <= z1; gz++)
+            {
+                if (!_cells.TryGetValue(Key(gx, gz), out var l)) continue;
+                for (int k = 0; k < l.Count; k++)
+                {
+                    var b = Boxes[l[k]];
+                    if (!b.On || In(b, ax, ay, az) || In(b, bx, by, bz)) continue;
+                    float t0 = 0f, t1 = 1f;
+                    if (Slab(ax, dx, b.X0, b.X1, ref t0, ref t1) && Slab(ay, dy, b.Y0, b.Y1, ref t0, ref t1) && Slab(az, dz, b.Z0, b.Z1, ref t0, ref t1)) return true;
+                }
+            }
+        return false;
+    }
+    private static bool In(in Box b, float x, float y, float z) => x >= b.X0 && x <= b.X1 && z >= b.Z0 && z <= b.Z1 && y >= b.Y0 && y <= b.Y1;
+    private static bool Slab(float o, float d, float lo, float hi, ref float t0, ref float t1)
+    {
+        if (MathF.Abs(d) < 1e-6f) return o >= lo && o <= hi;
+        float a = (lo - o) / d, c = (hi - o) / d;
+        if (a > c) (a, c) = (c, a);
+        if (a > t0) t0 = a; if (c < t1) t1 = c;
+        return t0 <= t1;
+    }
 }

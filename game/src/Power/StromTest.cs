@@ -15,7 +15,7 @@ public static class StromTest
     private sealed class Sink : IDefenseSink
     {
         public int Hits, Stuns, Burns, Blocks; public bool Wall;
-        public void Hit(int id, float d, bool head) => Hits++;
+        public void Hit(int id, float d, bool head, float fx, float fz, LordSurvival.Vfx.WoundType w) => Hits++;
         public void Stun(int id, float s) => Stuns++;
         public void Burn(int id, float s) => Burns++;
         public void BlockDamage(float x, float y, float z, float r, float d) => Blocks++;
@@ -46,6 +46,7 @@ public static class StromTest
         Try("Geschütz R-P10: Munitionsinventar 3 Fächer, nur passende Munition, Rest zurück", AmmoInv);
         Try("Falle R-P11: Klingenfalle, Elektrozaun (Schock, Immunität, Aus unter 50 HP), Pfeilfalle, Mine, Abnutzung; Haltbarkeit = Block-HP", TrapRules);
         Try("Falle R-P13: Fallen und Türme sind Blöcke im Bausystem – Zombie-Schläge und Abnutzung senken dieselbe HP wie bei jedem Block (Master 10g, Lord 15.12.)", TrapsAreBlocks);
+        Try("Strom R-P14: Einbau im Spiel – Generator, Geschütz, Falle als Blöcke; echte Zombies werden beschossen/getroffen, Speichern/Laden bindet Geräte an ihre Blöcke, 0 B je Bild", GameIntegration);
         Try("Strom R-P12: Speichern und Laden ergeben denselben Zustand und dasselbe Verhalten", SaveLoad);
         Try("Leistung L8-Posten Fallen/Geschütze: 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten – Zeit je Bild und 0 B Belegung", Perf);
         return res;
@@ -129,6 +130,68 @@ public static class StromTest
 
         bool ok = same && attacked && gone && saved;
         return (ok, $"gleicher Treffer 37: Stahlblock −{ds}, Klingenfalle −{dt}, Turm −{du} {same}; Zombie-KI: {hits} Schläge auf Fallenblöcke, Schaden {dealt:0.##} = HP-Verlust {lost:0.##} {attacked}; HP 0 → Teil weg, Hindernis aus, Falle aus {gone}; Speichern {saved}");
+    }
+
+    private static (bool, string) GameIntegration()
+    {
+        var wg = new LordSurvival.World.WorldGen(new LordSurvival.World.WorldConfig { Seed = "LORD-16" });
+        var bb = new LordSurvival.World.BaseBuilder(wg, 979);
+        var hd = new LordSurvival.Actors.HordeDirector(wg, wg.SeedHash, 8);
+        var sim = new LordSurvival.Actors.ZombieSim(wg, hd);
+        Godot.Vector2 at = default; bool found = false;
+        for (int k = 0; k < 4000 && !found; k++)
+        {
+            float x = -1200 + (k % 60) * 40f, z = -1200 + (k / 60) * 40f;
+            if (wg.Obstacles.Find(x, z, 20f) >= 0 || wg.SettlementAt(x, z, 30f) != null || wg.Slope(x, z) > 0.08f || wg.RoadMask(x, z) > 0.01f) continue;
+            at = new Godot.Vector2(x, z); found = true;
+        }
+        int px = (int)MathF.Floor(at.X), pz = (int)MathF.Floor(at.Y);
+        (int x, int y, int z) Cell(int dx, int dz) { float cx = px + dx + 0.5f, cz = pz + dz + 0.5f; return LordSurvival.World.BaseBuilder.CellOf(new Godot.Vector3(cx, wg.Height(cx, cz) + 0.05f, cz)); }
+        var pg = new PowerGame(wg, sim, bb);
+        float playerHits = 0; pg.PlayerHit = d => playerHits += d;
+        bool items = LordSurvival.Actors.Inventory.Defs.ContainsKey("geschuetz_smg") && LordSurvival.Actors.Inventory.Defs.ContainsKey("generator_benzin_2") && LordSurvival.Actors.Inventory.Defs.ContainsKey("munition_pfeil_eisen");
+        string e1 = pg.PlaceAny(Cell(0, -3), "generator_benzin_2", 0, true);
+        string e2 = pg.PlaceAny(Cell(0, 0), "geschuetz_smg", 0, true);
+        string e3 = pg.PlaceAny(Cell(3, 6), "klingenfalle_1", 0, true);
+        string eDup = pg.PlaceAny(Cell(0, 0), "klingenfalle_1", 0, true);
+        var w = pg.World; int gen = 0, tur = 0, trap = 0;
+        w.Grid.AddFuel(gen, 25); w.Grid.On[gen] = true;
+        string c1 = pg.ConnectNearest(w.Turrets.Node[tur]), c2 = pg.ConnectNearest(w.Traps.Node[trap]);
+        w.Turrets.Ammo[tur].Add("munition_9x18", 300, w.Turrets.Def[tur].Ammo); w.Turrets.Locked[tur] = true;
+        // Zombies vor dem Turm (Reichweite 30 m) und einer an der Klinge
+        var rnd = new Random(5);
+        int z1 = sim.Spawn(px + 0.5f, pz + 12.5f, rnd, LordSurvival.Actors.ZState.Idle), z2 = sim.Spawn(px + 3.5f, pz + 6.5f, rnd, LordSurvival.Actors.ZState.Idle);
+        float hp1 = sim.Hp[z1], hp2 = sim.Hp[z2];
+        var player = new Godot.Vector3(px - 4.5f, wg.Height(px - 4.5f, pz + 0.5f), pz + 0.5f);
+        for (int f = 0; f < 600; f++) pg.Tick(1f / 60f, player, true, 1, 0, 0.15f, 12);
+        bool shot = (sim.State[z1] == LordSurvival.Actors.ZState.Free || sim.Hp[z1] < hp1) && w.Turrets.Ammo[tur].Total < 300;
+        bool bladed = sim.State[z2] == LordSurvival.Actors.ZState.Free || sim.Hp[z2] < hp2;
+        // Speichern/Laden: Bauteile wie Main (nur lebende), danach neue Welt aus dem Stand
+        var recs = JsonSerializer.Deserialize<List<LordSurvival.World.BuildRec>>(JsonSerializer.Serialize(bb.Export(), new JsonSerializerOptions { IncludeFields = true }), new JsonSerializerOptions { IncludeFields = true });   // wie der Spielstand (eigene Objekte)
+        string saved = JsonSerializer.Serialize(pg.Save(), new JsonSerializerOptions { IncludeFields = true });
+        var bb2 = new LordSurvival.World.BaseBuilder(wg, 978);
+        foreach (var r in recs) bb2.Add(r);
+        var pg2 = new PowerGame(wg, sim, bb2);
+        pg2.Load(JsonSerializer.Deserialize<PowerWorld.State>(saved, new JsonSerializerOptions { IncludeFields = true }));
+        string again = JsonSerializer.Serialize(pg2.Save(), new JsonSerializerOptions { IncludeFields = true });
+        bool rebound = pg2.World.Turrets.Hp(tur) == pg.World.Turrets.Hp(tur) && pg2.World.Traps.Hp(trap) == pg.World.Traps.Hp(trap) && pg2.World.Turrets.Hp(tur) > 0
+                       && bb2.Recs[pg2.World.Turrets.Block[tur]].Device == "geschuetz_smg";
+        // Generator-Block zerstört → vom Netz
+        int genRec = bb2.RecAt(Cell(0, -3));
+        bb2.St.Damage(bb2.PieceOfRec(genRec), 1e9f);
+        for (int f = 0; f < 12; f++) pg2.Tick(1f / 60f, player, true, 1, 0, 0.15f, 12);
+        bool genGone = pg2.World.Grid.Removed[gen] && !pg2.World.Grid.Powered[pg2.World.Turrets.Node[tur]];
+        // 0 B je Bild im Einbau-Takt (Ziele füllen + Netz + Anlagen)
+        for (int k = 0; k < 6; k++) sim.Spawn(px + 0.5f + k, pz + 20.5f, rnd, LordSurvival.Actors.ZState.Idle);   // Ziele während der Messung (Schüsse, Treffer, Reaktion)
+        int shots0 = w.Turrets.Ammo[tur].Total;
+        for (int f = 0; f < 60; f++) pg.Tick(1f / 60f, player, true, 1, 0, 0.15f, 12);
+        long b0 = GC.GetAllocatedBytesForCurrentThread();
+        for (int f = 0; f < 600; f++) pg.Tick(1f / 60f, player, true, 1, 0, 0.15f, 12);
+        long bytes = GC.GetAllocatedBytesForCurrentThread() - b0;
+        bool placed = e1 == null && e2 == null && e3 == null && eDup != null && c1 == null && c2 == null;
+        int shotsMeasured = shots0 - w.Turrets.Ammo[tur].Total;
+        bool ok = found && items && placed && shot && bladed && saved == again && rebound && genGone && bytes == 0 && shotsMeasured > 0;
+        return (ok, $"Gegenstände {items}; aufstellen/doppelt/anschließen {placed} ({e1 ?? "ok"}/{e2 ?? "ok"}/{e3 ?? "ok"}/{eDup}/{c1 ?? "ok"}/{c2 ?? "ok"}); Turm schießt auf Zombie {shot} (HP {hp1:0}→{sim.Hp[z1]:0}, Munition {w.Turrets.Ammo[tur].Total}); Klinge trifft {bladed} (HP {hp2:0}→{sim.Hp[z2]:0}); Speichern=Laden {saved == again}, an Blöcke gebunden {rebound}; Generatorblock zerstört → Netz aus {genGone}; Belegung {bytes} B in 600 Bildern bei {shotsMeasured} Schuss; Spielertreffer {playerHits:0}");
     }
 
     private static (bool, string) DataValid()

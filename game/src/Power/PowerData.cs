@@ -153,8 +153,36 @@ public static class PowerData
     {
         foreach (var t in D.Traps) if (t.Id == id) return t.Hp;
         foreach (var t in D.Turrets) if (t.Id == id) return t.Hp;
-        throw new System.ArgumentException($"Strom: unbekanntes Gerät „{id}“");
+        return 0f;   // Erzeuger, Speicher, Verbraucher: Haltbarkeit des Baustoffs (BaseBuilder.MatHp)
     }
+
+    /// <summary>Name eines Geräts aus strom.json (Falle, Geschütz, Erzeuger, Batterie, Verbraucher) oder null.</summary>
+    public static string DeviceName(string id)
+    {
+        foreach (var t in D.Traps) if (t.Id == id) return t.Name;
+        foreach (var t in D.Turrets) if (t.Id == id) return t.Name;
+        foreach (var t in D.Sources) if (t.Id == id) return t.Name;
+        foreach (var t in D.Batteries) if (t.Id == id) return t.Name;
+        foreach (var t in D.Consumers) if (t.Id == id) return t.Name;
+        return null;
+    }
+
+    /// <summary>Geräte und ihre Munition als Gegenstände anmelden (Aufstellen aus dem Rucksack). Gewichte vorläufig, bis die
+    /// UL-Gegenstände/Rezepte kommen (eigener PR, docs/STROM_FALLEN_GESCHUETZE.md Abschnitt 11). Vorhandene Einträge bleiben.</summary>
+    public static void RegisterItems(System.Collections.Generic.Dictionary<string, LordSurvival.Actors.ItemDef> defs)
+    {
+        void Add(string id, string name, float kg, string use) { if (!defs.ContainsKey(id)) defs[id] = new LordSurvival.Actors.ItemDef(id, name, kg, use); }
+        foreach (var t in D.Turrets) { Add(t.Id, t.Name, 18f, "Geschützturm: im Rucksack aufstellen, Munition einlegen, Strom anschließen"); foreach (var m in t.Ammo) Add(m, AmmoName(m), 0.02f, "Munition"); }
+        foreach (var t in D.Traps) { Add(t.Id, t.Name, 12f, "Falle: im Rucksack aufstellen" + (t.Art == "mine" ? "" : ", Strom anschließen")); if (t.Ammo != null) foreach (var m in t.Ammo) Add(m, AmmoName(m), 0.05f, "Munition/Brennstoff"); }
+        foreach (var t in D.Sources) Add(t.Id, t.Name, t.Art == "generator" ? 40f : 15f, "Stromerzeuger: im Rucksack aufstellen");
+        foreach (var t in D.Batteries) Add(t.Id, t.Name, 20f, "Stromspeicher: im Rucksack aufstellen");
+    }
+    private static string AmmoName(string id) => id switch
+    {
+        "benzin" => "Benzin", "munition_pfeil_eisen" => "Eisenbolzen (Pfeilfalle)", "munition_9x19" => "Patronen 9×19 mm", "munition_9x19_ap" => "Patronen 9×19 mm panzerbrechend",
+        "munition_schrot" => "Schrotpatronen", "munition_schrot_flintenlaufgeschoss" => "Flintenlaufgeschosse", "munition_556" => "Patronen 5,56 mm", "munition_556_ap" => "Patronen 5,56 mm panzerbrechend",
+        _ => id,
+    };
     public static int PriorityOf(string art) => art != null && D.Priority.TryGetValue(art, out int p) ? p : 3;
 
     /// <summary>Anteil der Nennleistung eines Windrads (Lords Mod zz_UL_WindStrom): Kurve über Windstärke, Sturmabschaltung
