@@ -94,6 +94,8 @@ public sealed class Structure
     public bool CastShadow = true;
     public bool PlayerBuilt;        // eigene Bauten (gespeichert über BaseBuilder, nicht über PieceHp)
     public Action<int> OnKilled;    // je entferntem Teil
+    /// <summary>Für alle gebauten Strukturen: Teil zerbrochen (Brocken im Körperpool, Physics.CorpsePhysics, Kap. 04d). null = aus.</summary>
+    public static Action<Structure, Piece> Broken;
     public float VisibilityEnd;     // 0 = unbegrenzt
     public readonly List<Piece> Pieces = new();
     private Dictionary<int, List<int>> _dependents;
@@ -589,6 +591,7 @@ public sealed class Structure
             if (q.ShapeOwner != Piece.NoShape) { Body?.RemoveShapeOwner(q.ShapeOwner); _ownerPiece.Remove(q.ShapeOwner); q.ShapeOwner = Piece.NoShape; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
+            if (_built) Broken?.Invoke(this, q);
             if (!_dependents.TryGetValue(q.Id, out var deps)) continue;
             foreach (int d in deps)
             {

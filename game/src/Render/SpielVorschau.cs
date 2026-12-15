@@ -37,6 +37,10 @@ public partial class SpielVorschau : Node3D
     private string A(string k, string d) => _a.TryGetValue(k, out var v) && v.Count > 0 ? v[^1] : d;
     private float F(string k, float d) => float.TryParse(A(k, ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : d;
 
+    /// <summary>Inhalt, der selbst eine Bildfolge aufnimmt (z. B. LeichenVorschau), hält das Beenden auf, solange dies true liefert.</summary>
+    public static Func<bool> Halten;
+    private bool _halt, _ende;
+
     public override void _Ready()
     {
         // Argumente nach "--": --schluessel wert (mehrfach erlaubt bei --inhalt)
@@ -450,6 +454,7 @@ public partial class SpielVorschau : Node3D
     {
         var camPos = _cam.GlobalPosition;
         _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
+        if (_halt) { if (!_ende && !Halten()) { _ende = true; Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); } return; }
         if (--_wait > 0) return;
         if (_shot >= 0)
         {
@@ -459,6 +464,7 @@ public partial class SpielVorschau : Node3D
         }
         else Kameras();
         _shot++;
+        if (_shot >= _shots.Count && Halten != null && Halten()) { _halt = true; return; }   // Bildfolge eines Inhalts läuft noch
         if (_shot >= _shots.Count) { Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); return; }
         var s = _shots[_shot];
         _cam.LookAtFromPosition(s.pos, s.ziel, Vector3.Up);

@@ -29,6 +29,7 @@ public partial class Main : Node3D
     private HordeDirector _hordes;
     private Population _pop;
     private ZombieRenderer _zr;
+    private LordSurvival.Physics.CorpsePhysics _corpsePhys;
     private Player _player;
     private SaveSystem _saves;
     private readonly WorldClock _clock = new();
@@ -2036,6 +2037,18 @@ public partial class Main : Node3D
         _vehicles.Clear(); _riderArms = null; _vehHold = null; _starterBike = load?.Data == null;   // Fahrzeuge hingen an der alten Welt
         _player.OnPlace = PlaceVehicle;
         _player.OnSticker = ApplySticker;
+        // Leichen- und Trümmerphysik (Master v19 Kap. 10f/04d): feste Pools, Größe nach Einstellung, gilt ab Laden der Welt
+        {
+            var gs = LordSurvival.UI.Menu.GameSettings.Current;
+            int kp = Math.Clamp(gs.Koerperphysik, 0, LordSurvival.UI.Menu.GameSettings.KoerperLeichen.Length - 1);
+            int nl = LordSurvival.UI.Menu.GameSettings.KoerperLeichen[kp], nt = LordSurvival.UI.Menu.GameSettings.KoerperTruemmer[kp];
+            if (nl > 0 || nt > 0)
+            {
+                _corpsePhys = LordSurvival.Physics.CorpsePhysics.Create(_sim, nl, nt);
+                _corpsePhys.Player = _player;
+                _worldRoot.AddChild(_corpsePhys);
+            }
+        }
         // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
         // Neue Welt nach Laden/Neustart: das Effektsystem der alten Welt ist erst am Bildende frei (QueueFree) → nicht wiederverwenden (sonst ohne Effekte)
         if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I) || !_worldRoot.IsAncestorOf(LordSurvival.Vfx.VfxSystem.I))

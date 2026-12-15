@@ -6,6 +6,7 @@ using Godot;
 using LordSurvival.Actors;
 using LordSurvival.Core;
 using LordSurvival.Env;
+using LordSurvival.Vfx;
 using LordSurvival.World;
 
 namespace LordSurvival;
@@ -27,6 +28,12 @@ public partial class Main
     /// <summary>LS_MESSBILD=vergleich (Bild-QS, TA 8.12.): Figur steht still, Horde steht ruhig 12–40 m vor der Kamera, nimmt den Spieler nicht wahr, keine FPS-Anzeige.</summary>
     internal bool MessVergleich;   // einmal beim Start gesetzt, keine Abfrage je Bild
     private double _messNaechsteWelle;
+    /// <summary>LS_MESS_KAMPF=1 (Gegner-KI 15.12., L8 mit Zerstörung): im Blutmond-Lauf alle 0,3 s den nächsten Jäger im Umkreis von 20 m
+    /// erschlagen (Treffer mit Wucht, Leiche in den Körperpool), alle 0,5 s ein Bauteil nahe der Strecke zerbrechen (Brocken), Gefallene am Rand ersetzen.</summary>
+    private bool _messKampf;
+    private double _messKampfNext, _messBruchNext, _messKampfLog;
+    private int _messKampfTote, _messKampfBrueche, _messBruchIdx;
+    private readonly List<(Structure st, int id)> _messBruch = new();
 
     private void MessstreckeStart(string[] args)
     {
@@ -34,6 +41,7 @@ public partial class Main
         string szene = i >= 0 && i + 1 < args.Length ? args[i + 1].ToLowerInvariant() : "";
         if (Array.IndexOf(MessSzenen, szene) < 0) { GD.PushError($"--messlauf: unbekannte Szene \"{szene}\" (erlaubt: {string.Join(", ", MessSzenen)})"); GetTree().Quit(2); return; }
         _messSzene = szene;
+        _messKampf = szene == "blutmond" && OS.GetEnvironment("LS_MESS_KAMPF") == "1";
         MessVergleich = szene == "blutmond" && string.Equals(OS.GetEnvironment("LS_MESSBILD"), "vergleich", StringComparison.OrdinalIgnoreCase);
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
@@ -100,6 +108,17 @@ public partial class Main
                 n++;
             }
         }
+        if (_messKampf)
+        {
+            // zerbrechliche Bauteile im Umkreis von 30 m um die Strecke, nach Weglänge sortiert (einmal vorab, nicht je Bild)
+            var schon = new HashSet<(Structure, int)>();
+            for (int wi = 0; wi < weg.Count; wi += 4)
+                foreach (var st in _structs)
+                    foreach (var pc in st.Pieces)
+                        if (pc.Alive && !pc.Indestructible && !pc.Detail && pc.Kind != PieceKind.Rubble && new Vector2(pc.C.X, pc.C.Z).DistanceSquaredTo(weg[wi]) < 900f && schon.Add((st, pc.Id)))
+                            _messBruch.Add((st, pc.Id));
+            GD.Print($"KAMPF Messung: an, {_messBruch.Count} zerbrechliche Bauteile an der Strecke");
+        }
         // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
         _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
 
@@ -125,6 +144,51 @@ public partial class Main
         _player.SetLook(MathF.Atan2(-dir.X, -dir.Y), -0.05f);
         _player.Surv.Health = _player.Surv.HealthMax;
         if (MessVergleich) _player.Surv.Effects.Clear();   // kein Blutungshinweis/Rotfilter im Vergleichsbild
+        if (_messKampf) MessKampfTick(p);
+    }
+
+    private void MessKampfTick(Vector2 p)
+    {
+        if (_now >= _messKampfNext)
+        {
+            _messKampfNext = _now + 0.3;
+            int best = -1; float bd = 400f;
+            for (int i = 0; i < ZombieSim.Capacity; i++)
+            {
+                if (_sim.State[i] != ZState.Chase || _sim.BloodMark[i] == 0) continue;
+                float dx = _sim.X[i] - p.X, dz = _sim.Z[i] - p.Y, d2 = dx * dx + dz * dz;
+                if (d2 < bd) { bd = d2; best = i; }
+            }
+            if (best >= 0)
+            {
+                var dir = new Vector3(_sim.X[best] - p.X, 0, _sim.Z[best] - p.Y);
+                _sim.Hit(best, HitZone.Chest, WoundType.Blunt, 70f, dir, _rnd);
+                _sim.Damage(best, 1e6f, new Vector3(p.X, 0, p.Y));
+                _messKampfTote++;
+                // Ersatz am Rand (gleich viele Jäger wie zu Beginn)
+                float a = (float)_rnd.NextDouble() * MathF.Tau;
+                int zi = _sim.Spawn(p.X + MathF.Cos(a) * 55f, p.Y + MathF.Sin(a) * 55f, _rnd, ZState.Chase);
+                if (zi >= 0) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = p.X; _sim.TZ[zi] = p.Y; _sim.Timer[zi] = 10f; }
+            }
+        }
+        if (_now >= _messBruchNext && _messBruch.Count > 0)
+        {
+            _messBruchNext = _now + 0.5;
+            for (int k = 0; k < 64; k++)
+            {
+                var (st, id) = _messBruch[_messBruchIdx]; _messBruchIdx = (_messBruchIdx + 1) % _messBruch.Count;
+                var pc = st.Pieces[id];
+                if (!pc.Alive || new Vector2(pc.C.X, pc.C.Z).DistanceSquaredTo(p) > 1600f) continue;
+                st.Kill(id); _messKampfBrueche++;
+                break;
+            }
+        }
+        if (_now >= _messKampfLog)
+        {
+            _messKampfLog = _now + 10;
+            var cp = _corpsePhys;
+            GD.Print($"KAMPF Messung: getötet {_messKampfTote}, Bauteile zerbrochen {_messKampfBrueche}, Leichenkörper aktiv {cp?.Bodies.Active ?? 0} (gestartet {cp?.Bodies.Spawned ?? 0}, abgelehnt {cp?.Bodies.Denied ?? 0}, geschlafen {cp?.Bodies.Slept ?? 0}), Brocken aktiv {cp?.Debris.Active ?? 0} (gestartet {cp?.DebrisSpawned ?? 0}), Flussfeld gelenkt {_sim.FlowSteered}, Neuaufbauten {_sim.Flow.Rebuilds}");
+        }
     }
 
     /// <summary>
