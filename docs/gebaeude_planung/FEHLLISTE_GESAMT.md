@@ -53,3 +53,8 @@ Fremdmodelle, die in den Bau-Blättern als Übergang genannt sind, sollen durch 
 | Fahrzeuge (Fab roh: Fire_Truck, ZIS, PAZ, Semi) | bleiben Modelle (keine Blöcke), Lizenz/Qualität durch Verteiler | – |
 Mega-Prompt v1.3: Bauer und Prüfer prüfen „eigener Block verwendet, wo vorhanden?“; Fremdmodell nur mit Begründung im QS_CHECK.
 Präzisierung Lord 15.12.: Fab/Fremd nur, wo ein eigener Block in AAA-Qualität und Detail nicht machbar ist (Begründung im QS_CHECK).
+
+## Batch 5 (15.12.)
+12 Autohaus Böhmer `12_autohaus_boehmer_bau.md` (AB, P20) · 05 Kirche `05_kirche_bau.md` (KI, P21) · 07 Krankenhaus `07_krankenhaus_bau.md` (KH, P22) · 08 Bundeswehr-Depot `08_bundeswehr_depot_bau.md` (DP, P23).
+Neue Familien: Pylon (SM-01/AB-01), Pfosten-Riegel-Glasfassade, Wegweiser-/Warn-/Sperrschilder (Textur-Familie), Krankenbett/Infusion (Eigenbau-Wunsch statt Sketchfab), Mil-Kisten/Container (Eigenbau statt Fab), Grabstein-Set, Kirchenbau-Set (Spitzbogen, Dach Schiefer, Turm), Wachturm.
+Entschieden (Lord 15.12. 09:32 „Jeweils verschieden“): zwei Kirchen (St. Jakob Kirchplatz 1; St.-Jakobus & Stadtfriedhof Kirchgasse 2) und zwei Krankenhäuser (Kreiskrankenhaus; Rabenmark-Klinikum), je einmalig, nie nahe beieinander. Folge: je ein zusätzliches Schilderset (KI-01–05, KH-01–04 doppelt mit eigenem Namen/Emblem) und eigene Bauformen. Vollblock für Kirche/Krankenhaus: Planer-Annahme nein (nur Gewerbe/Nutzbauten), offen bis Lord widerspricht.

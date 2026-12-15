@@ -17415,6 +17415,12 @@
         "tiefe": 1.003
       },
       {
+        "id": "ls_block_aushangkasten_1x1",
+        "breite": 1,
+        "hoehe": 1.84,
+        "tiefe": 0.16
+      },
+      {
         "id": "ls_block_automat_getraenke_1x1",
         "breite": 0.508,
         "hoehe": 0.918,
@@ -17491,6 +17497,24 @@
         "breite": 0.854,
         "hoehe": 1.004,
         "tiefe": 0.495
+      },
+      {
+        "id": "ls_block_betonzaun_sockel_ecke_2x1",
+        "breite": 2.02,
+        "hoehe": 2.506,
+        "tiefe": 1.15
+      },
+      {
+        "id": "ls_block_betonzaun_sockel_ende_2x1",
+        "breite": 2.02,
+        "hoehe": 2.506,
+        "tiefe": 0.3
+      },
+      {
+        "id": "ls_block_betonzaun_sockel_gerade_2x1",
+        "breite": 2.02,
+        "hoehe": 2.506,
+        "tiefe": 0.3
       },
       {
         "id": "ls_block_bewehrungsschere_1x1",
@@ -18219,6 +18243,24 @@
         "tiefe": 1.04
       },
       {
+        "id": "ls_block_glasfassade_showroom_gerade_3x4",
+        "breite": 3.08,
+        "hoehe": 4,
+        "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_glasfassade_showroom_gerade_3x4_zerbrochen",
+        "breite": 3.08,
+        "hoehe": 4,
+        "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_glasfassade_showroom_tuer_3x4",
+        "breite": 3.08,
+        "hoehe": 4,
+        "tiefe": 0.22
+      },
+      {
         "id": "ls_block_gleis_andreaskreuz_1x3",
         "breite": 1,
         "hoehe": 3,
@@ -18331,6 +18373,36 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 1.228
+      },
+      {
+        "id": "ls_block_grabstein_kindergrab_1x1",
+        "breite": 1,
+        "hoehe": 0.72,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_kreuz_1x1",
+        "breite": 1,
+        "hoehe": 1.5,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_liegestein_1x1",
+        "breite": 1,
+        "hoehe": 0.4,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_1x1",
+        "breite": 1,
+        "hoehe": 1.32,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_urnenwand_2x1",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 0.5
       },
       {
         "id": "ls_block_hallenleuchte_haengend_1x1",
@@ -18639,6 +18711,12 @@
         "tiefe": 2
       },
       {
+        "id": "ls_block_kirche_strebepfeiler_1x4",
+        "breite": 0.8,
+        "hoehe": 4,
+        "tiefe": 1.04
+      },
+      {
         "id": "ls_block_kirche_strebepfeiler_fiale_1x3",
         "breite": 1,
         "hoehe": 3,
@@ -18649,6 +18727,12 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 0.7
+      },
+      {
+        "id": "ls_block_kirchenbank_3x1",
+        "breite": 3.02,
+        "hoehe": 0.98,
+        "tiefe": 0.94
       },
       {
         "id": "ls_block_kiste_holz_klein_1x1",
@@ -19171,6 +19255,12 @@
         "breite": 0.289,
         "hoehe": 0.459,
         "tiefe": 0.289
+      },
+      {
+        "id": "ls_block_pylon_autohaus_1x10",
+        "breite": 1.2,
+        "hoehe": 10.05,
+        "tiefe": 1.2
       },
       {
         "id": "ls_block_pylon_supermarkt_1x8",
@@ -20449,6 +20539,12 @@
         "breite": 3,
         "hoehe": 0.23,
         "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_wachturm_holz_3x3x9",
+        "breite": 2.9,
+        "hoehe": 8.503,
+        "tiefe": 3.041
       },
       {
         "id": "ls_block_wand_vollblock_beton_ecke_1x1",

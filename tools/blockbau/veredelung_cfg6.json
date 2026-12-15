@@ -1,0 +1,219 @@
+[
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Props\\SM_Booth_a.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_diner_sitznische_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Props\\SM_WasteBin.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_muelleimer_diner_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Props\\SM_ExitSign.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_notausgang_schild_leucht_1x1",
+  "tris": 2000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Props\\SM_Sign_Route66.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_schild_route66_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Props\\SM_PendantLamp_a.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_haengeleuchte_diner_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Props\\SM_CeilingLamp_Round.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_deckenleuchte_rund_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Modules\\SM_Railing_a.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_gelaender_diner_a_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner\\Geometry\\Modules\\SM_RoofNeon_3m_a.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AmericanDiner",
+  "id": "ls_block_dachschild_neon_3m_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Fences\\SM_Hedge_200.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_hecke_200_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Flowers\\SM_FlowerBox_Wood_080_Red.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_blumenkasten_rot_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Furniture\\SM_Bench_Wall_180.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_wandbank_180_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Shrines\\SM_WaysideShrine_Pillar.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_bildstock_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Water\\SM_Trough_Log_200.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_trog_holz_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Woodpiles\\SM_Woodpile_33_100.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_holzstapel_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Yard\\SM_HayBale_Round.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_heuballen_rund_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit\\Meshes\\VillageProps\\Yard3\\SM_MilkCan_20.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/AlpineVillageKit",
+  "id": "ls_block_milchkanne_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample\\freerestaurantkitchensample_fbx\\FreeRestaurantKitchenSample-fbx\\fbx\\SM_RK_Prep_WorkTable1200_clean.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample",
+  "id": "ls_block_teigtisch_edelstahl_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample\\freerestaurantkitchensample_fbx\\FreeRestaurantKitchenSample-fbx\\fbx\\SM_RK_Produce_CrateTomatoes_clean.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample",
+  "id": "ls_block_kiste_tomaten_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample\\freerestaurantkitchensample_fbx\\FreeRestaurantKitchenSample-fbx\\fbx\\SM_RK_Cookware_StockPot50L_dirty.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample",
+  "id": "ls_block_kochtopf_gross_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample\\freerestaurantkitchensample_fbx\\FreeRestaurantKitchenSample-fbx\\fbx\\SM_RK_Utensils_CuttingBoardGreen_clean.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Restaurant_Kitchen_Sample",
+  "id": "ls_block_schneidebrett_1x1",
+  "tris": 1500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Big_Old_Rusted_Oven\\big_old_rusted_oven.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Big_Old_Rusted_Oven",
+  "id": "ls_block_backofen_gross_rostig_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Retro_Kitchen_Appliance_Pack\\retrokitchenappliances\\RetroKitchenAppliances\\4K_RetroAppliances\\RetroCoffeeMachine_4k\\RetroCoffeeMachine.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Retro_Kitchen_Appliance_Pack",
+  "id": "ls_block_kaffeemaschine_retro_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Retro_Kitchen_Appliance_Pack\\retrokitchenappliances\\RetroKitchenAppliances\\4K_RetroAppliances\\RetroKettle_4k\\RetroKettle.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Retro_Kitchen_Appliance_Pack",
+  "id": "ls_block_wasserkessel_retro_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Hazard_Light\\hazard_light_vgledic_mid\\Hazard_Light_vgledic_Mid.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Hazard_Light",
+  "id": "ls_block_warnleuchte_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Rusty_Bulkhead_Light\\rusty_bulkhead_light_vgyidfpaw_mid\\Rusty_Bulkhead_Light_vgyidfpaw_Mid.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Rusty_Bulkhead_Light",
+  "id": "ls_block_schottleuchte_rostig_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Old_Stove\\old_stove_udmheheqx_mid\\Old_Stove_udmheheqx_Mid.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Old_Stove",
+  "id": "ls_block_herd_alt_a_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Old_Stove\\old_stove_ueppbilga_mid\\Old_Stove_ueppbilga_Mid.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Old_Stove",
+  "id": "ls_block_herd_alt_b_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Emergency_Radio\\emergency_radio.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Emergency_Radio",
+  "id": "ls_block_notfunk_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Basic_PC_Monitors\\basic_pc_monitors.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Basic_PC_Monitors",
+  "id": "ls_block_pc_monitore_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Camera_Portable_Baggage_Scanner\\camera_portable_baggage_scanner.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Camera_Portable_Baggage_Scanner",
+  "id": "ls_block_gepaeckscanner_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/CRT_TV\\crt_tv_fbx\\CRT_TV.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/CRT_TV",
+  "id": "ls_block_roehrenfernseher_scan_1x1",
+  "tris": 6000,
+  "tex": 1024
+ }
+]

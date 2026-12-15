@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3224 Einträge:** 2357 Formen im Code, 782 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 643; geplant (Fehllisten, noch nicht gebaut): 88.
+**3240 Einträge:** 2357 Formen im Code, 798 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 659; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -18,19 +18,20 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Büro | 140 | 0 |
 | Gastronomie | 134 | 0 |
 | Bauernhof | 128 | 0 |
-| Feuerwehr | 63 | 0 |
+| Feuerwehr | 64 | 0 |
 | Werbetafel | 44 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
+| Kirche | 30 | 0 |
 | Schule | 29 | 0 |
 | Bahnhof | 26 | 0 |
 | Landgasthof | 25 | 0 |
 | Straße | 24 | 0 |
-| Kirche | 22 | 0 |
 | Militär | 21 | 0 |
 | Bunker | 20 | 0 |
 | Supermarkt | 19 | 0 |
 | Baustelle | 18 | 0 |
+| Friedhof | 15 | 0 |
 | Laden | 14 | 0 |
 | Gleis | 14 | 0 |
 | Industrie-Anschlussgleis | 13 | 0 |
@@ -45,17 +46,18 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Industrie | 9 | 0 |
 | Kraftwerk | 8 | 0 |
 | Garten | 8 | 0 |
-| Friedhof | 8 | 0 |
 | Verteidigung | 8 | 0 |
 | Allgemein | 8 | 0 |
 | Bahnübergang | 8 | 0 |
 | unzugeordnet | 8 | 0 |
+| Bundeswehr-Depot | 8 | 0 |
 | Wasserwerk | 7 | 0 |
 | Firma | 7 | 0 |
 | Gasthof | 6 | 0 |
 | Lager | 6 | 0 |
 | Depot | 6 | 0 |
 | Post | 6 | 0 |
+| Autohaus | 6 | 0 |
 | Bäckerei | 5 | 0 |
 | Sportplatz | 5 | 0 |
 | Amtsgericht | 5 | 0 |
@@ -67,11 +69,11 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Rathaus/Bürgeramt | 4 | 0 |
 | Funkturm | 4 | 0 |
 | Stadthalle | 4 | 0 |
-| Bundeswehr-Depot | 4 | 0 |
 | Wasserturm | 3 | 0 |
 | Brücke | 3 | 0 |
 | Parkplatz | 3 | 0 |
 | Keller | 3 | 0 |
+| Krankenhaus | 3 | 0 |
 | Garage | 2 | 0 |
 | Mehrfamilienhaus | 2 | 0 |
 | Schutzraum | 2 | 0 |
@@ -86,13 +88,11 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Silo | 2 | 0 |
 | Landhandel | 2 | 0 |
 | Klärwerk | 2 | 0 |
-| Autohaus | 2 | 0 |
 | Druckerei | 2 | 0 |
 | Zeitung | 2 | 0 |
 | Brauerei | 2 | 0 |
 | Forst | 2 | 0 |
 | Schule/Büro | 2 | 0 |
-| Krankenhaus | 2 | 0 |
 | Stadt | 1 | 0 |
 | Ruine | 1 | 0 |
 | Fachwerkhaus | 1 | 0 |
@@ -160,6 +160,15 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 ### Autohaus
 
 Bau-Blätter: `docs/poi_plaene/12_autohaus_boehmer.md`, `docs/poi_plaene/21_autohaus_seidel.md`, `docs/poi_plaene/78_autohaus_rabenmark_kfz_pruefstelle.md`
+
+**Bauteil/Ausstattung (Eigenbau)** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_glasfassade_showroom_gerade_3x4 | Glasfassade Showroom Gerade 3X4 | 3.08 x 4.0 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_glasfassade_showroom_gerade_3x4_zerbrochen | Glasfassade Showroom Gerade 3X4 Zerbrochen | 3.08 x 4.0 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_glasfassade_showroom_tuer_3x4 | Glasfassade Showroom Tuer 3X4 | 3.08 x 4.0 x 0.22 m (B x H x T) | im Spiel |  |
+| ls_block_pylon_autohaus_1x10 | Pylon Autohaus 1X10 | 1.2 x 10.05 x 1.2 m (B x H x T) | im Spiel |  |
 
 **Innenausstattung** (1)
 
@@ -562,6 +571,15 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 ### Bundeswehr-Depot
 
 Bau-Blätter: `docs/poi_plaene/08_bundeswehr_depot_kraehenau.md`, `docs/poi_plaene/73_standortdepot_rabenforst.md`
+
+**Bauteil/Ausstattung (Eigenbau)** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_betonzaun_sockel_ecke_2x1 | Betonzaun Sockel Ecke 2X1 | 2.02 x 2.506 x 1.15 m (B x H x T) | im Spiel |  |
+| ls_block_betonzaun_sockel_ende_2x1 | Betonzaun Sockel Ende 2X1 | 2.02 x 2.506 x 0.3 m (B x H x T) | im Spiel |  |
+| ls_block_betonzaun_sockel_gerade_2x1 | Betonzaun Sockel Gerade 2X1 | 2.02 x 2.506 x 0.3 m (B x H x T) | im Spiel |  |
+| ls_block_wachturm_holz_3x3x9 | Wachturm Holz 3X3X9 | 2.9 x 8.503 x 3.041 m (B x H x T) | im Spiel |  |
 
 **Prop (Fab, nur lokal)** (4)
 
@@ -980,6 +998,12 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 | ls_block_vordach_glasstahl_gerade_3x1 | Vordach Glasstahl Gerade 3X1 | 3.0 x 0.809 x 1.4 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glasstahl_gerade_3x1_zerbrochen | Vordach Glasstahl Gerade 3X1 Zerbrochen | 3.0 x 0.809 x 1.4 m (B x H x T) | im Spiel |  |
 
+**Bauteil/Ausstattung (Eigenbau)** (1)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_aushangkasten_1x1 | Aushangkasten 1X1 | 1.0 x 1.84 x 0.16 m (B x H x T) | im Spiel |  |
+
 **Boden/Entwässerung** (3)
 
 | ID | Name | Maße | Status | anim. |
@@ -1111,6 +1135,18 @@ Bau-Blätter: `docs/poi_plaene/75_verkehrslandeplatz_rabenmark.md`
 | bb_64_freizeitbad_lindenau_emblem | Emblem: Rabenmark-Therme & Freizeitpark Lindenau | Textur 512×512 px (PNG, transparent), kein 3D-Block | auf PC |  |
 
 ### Friedhof
+
+**Bauteil/Ausstattung (Eigenbau)** (7)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_grabstein_kindergrab_1x1 | Grabstein Kindergrab 1X1 | 1.0 x 0.72 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_1x1 | Grabstein Kreuz 1X1 | 1.0 x 1.5 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_1x1 | Grabstein Liegestein 1X1 | 1.0 x 0.4 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_1x1 | Grabstein Stele 1X1 | 1.0 x 1.32 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_strebepfeiler_1x4 | Kirche Strebepfeiler 1X4 | 0.8 x 4.0 x 1.04 m (B x H x T) | im Spiel |  |
+| ls_block_kirchenbank_3x1 | Kirchenbank 3X1 | 3.02 x 0.98 x 0.94 m (B x H x T) | im Spiel |  |
 
 **Schild/Billboard** (1)
 
@@ -1988,6 +2024,19 @@ Bau-Blätter: `docs/poi_plaene/31_marktplatz_kaltenbach.md`
 
 Bau-Blätter: `docs/poi_plaene/05_kirche_st_jakob.md`
 
+**Bauteil/Ausstattung (Eigenbau)** (8)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_aushangkasten_1x1 | Aushangkasten 1X1 | 1.0 x 1.84 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_1x1 | Grabstein Kindergrab 1X1 | 1.0 x 0.72 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_1x1 | Grabstein Kreuz 1X1 | 1.0 x 1.5 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_1x1 | Grabstein Liegestein 1X1 | 1.0 x 0.4 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_1x1 | Grabstein Stele 1X1 | 1.0 x 1.32 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_strebepfeiler_1x4 | Kirche Strebepfeiler 1X4 | 0.8 x 4.0 x 1.04 m (B x H x T) | im Spiel |  |
+| ls_block_kirchenbank_3x1 | Kirchenbank 3X1 | 3.02 x 0.98 x 0.94 m (B x H x T) | im Spiel |  |
+
 **Dach/Entwässerung** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -2142,6 +2191,12 @@ Bau-Blätter: `docs/poi_plaene/07_kreiskrankenhaus_kaltenbach.md`, `docs/poi_pla
 | ls_block_trafo_schaltanlage_1x2 | Trafo-/Schaltanlage 1×2 | Raster 1×2; 0.96 × 1.978 × 0.875 m (B × H × T) | im Spiel |  |
 
 ### Krankenhaus
+
+**Bauteil/Ausstattung (Eigenbau)** (1)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_aushangkasten_1x1 | Aushangkasten 1X1 | 1.0 x 1.84 x 0.16 m (B x H x T) | im Spiel |  |
 
 **Prop (Fab, nur lokal)** (2)
 
@@ -4704,6 +4759,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Außenanlage/Deko | 16 | 0 | 16 |
 | Bau/Ausstattung | 210 | 208 | 2 |
 | Bauteil (Eigenbau) | 6 | 0 | 6 |
+| Bauteil/Ausstattung (Eigenbau) | 16 | 0 | 16 |
 | Boden/Entwässerung | 4 | 0 | 4 |
 | Dach/Entwässerung | 436 | 334 | 102 |
 | Dach/Rampe | 399 | 399 | 0 |
