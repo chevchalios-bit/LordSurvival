@@ -46,8 +46,11 @@ tests/results/
 /UEBERGABE.md
 /CLAUDE_alt_*.md
 
-# Block-Bauer: GLBs (ca. 5,8 GB) liegen nur unter _neue_bloecke, nicht im Spielprojekt; Index neue_bloecke.json wird eingecheckt
-game/assets/neue_bloecke/*.glb
-game/assets/neue_bloecke/*.glb.import
+# Block-Bauer: nur die fuer Gebaeude gebrauchte Teilmenge der neuen Bloecke liegt im Spielprojekt (< 1 GB, Liste im Index neue_bloecke.json);
+# der Rest (ca. 6,7 GB) bleibt unter _neue_bloecke. Godot entpackt eingebettete Texturen beim Import:
 game/assets/neue_bloecke/*.png
 game/assets/neue_bloecke/*.webp
+game/assets/neue_bloecke/*.jpg
+game/assets/neue_bloecke/*.jpg.import
+game/assets/neue_bloecke/*.png.import
+game/assets/neue_bloecke/*.webp.import

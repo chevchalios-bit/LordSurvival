@@ -65,6 +65,29 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (errs.Count == 0, errs.Count == 0 ? "ok" : string.Join(" | ", errs));
         });
+        Try("Neue Blöcke (Teilmenge im Projekt): Modell lädt, hat Netz und -col-Kollision, Maße stimmen mit dem Index (±0,15 m), Ursprung unten (y ≥ −0,05)", () =>
+        {
+            var errs = new List<string>(); int n = 0;
+            var host = new Godot.Node3D();
+            try
+            {
+                foreach (var id in DekoModelle.NeueBloeckeIds().Where(DekoModelle.IstVorhanden).OrderBy(x => x, StringComparer.Ordinal))
+                {
+                    var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); n++;
+                    if (node == null) { errs.Add("null " + id); continue; }
+                    var gis = node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>().ToList();
+                    if (gis.Count == 0) { errs.Add("kein Netz " + id); continue; }
+                    if (node.FindChildren("*", "StaticBody3D", true, false).Count == 0) errs.Add("keine Kollision " + id);
+                    Godot.Aabb box = default; bool first = true;
+                    foreach (var mi in gis) { var a = mi.GlobalTransform * mi.GetAabb(); box = first ? a : box.Merge(a); first = false; }
+                    var size = DekoModelle.Teile().First(t => t.id == id).size;
+                    if (box.Position.Y < -0.05f) errs.Add($"{id}: Ursprung y {box.Position.Y:0.00}");
+                    if (Math.Abs(box.Size.X - size.X) > 0.15f || Math.Abs(box.Size.Y - size.Y) > 0.15f || Math.Abs(box.Size.Z - size.Z) > 0.15f) errs.Add($"{id}: Maß {box.Size} statt {size}");
+                }
+            }
+            finally { host.Free(); }
+            return (errs.Count == 0, errs.Count == 0 ? $"{n} Modelle geprüft" : string.Join(" | ", errs.Take(6)) + $" ({errs.Count} Befunde)");
+        });
         Try("Neue Blöcke: „dm:<id>“ steht im POI-Katalog (mit Maßen), der Prüfer nimmt es als Deko an", () =>
         {
             var errs = new List<string>();

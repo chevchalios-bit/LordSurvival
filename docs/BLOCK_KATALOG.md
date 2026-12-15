@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**2781 Einträge:** 2357 Formen im Code, 339 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 303; geplant (Fehllisten, noch nicht gebaut): 128.
+**2824 Einträge:** 2357 Formen im Code, 382 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 346; geplant (Fehllisten, noch nicht gebaut): 126.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -10,28 +10,28 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 
 | Gebäudetyp | GLB-Blöcke | geplant (Fehlliste) |
 |---|---|---|
-| Industrie/Fabrik | 116 | 0 |
-| Wohnhaus | 85 | 0 |
-| Laden/Supermarkt | 47 | 0 |
+| Industrie/Fabrik | 137 | 0 |
+| Wohnhaus | 89 | 0 |
+| Laden/Supermarkt | 84 | 0 |
+| Werkstatt | 72 | 69 |
+| Tankstelle | 57 | 57 |
 | Werbetafel | 44 | 0 |
 | Bauernhof | 40 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
-| Werkstatt | 29 | 70 |
+| Gastronomie | 30 | 0 |
 | Bahnhof | 26 | 0 |
+| Büro | 25 | 0 |
 | Schule | 22 | 0 |
 | Militär | 21 | 0 |
-| Büro | 21 | 0 |
 | Bunker | 20 | 0 |
 | Kirche | 19 | 0 |
-| Tankstelle | 18 | 58 |
 | Straße | 17 | 0 |
 | Laden | 14 | 0 |
 | Gleis | 14 | 0 |
 | Industrie-Anschlussgleis | 13 | 0 |
 | Supermarkt | 12 | 0 |
 | JVA | 12 | 0 |
-| Gastronomie | 12 | 0 |
 | Feuerwehr | 10 | 0 |
 | Polizei | 10 | 0 |
 | Klinik | 9 | 0 |
@@ -528,12 +528,16 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 |---|---|---|---|---|
 | ls_block_klima_aussengeraet_1x1 | Klima-Außengerät 1×1 | Raster 1×1; 1.032 × 0.875 × 0.545 m (B × H × T) | im Spiel |  |
 
-**Zierleiste/Fassade** (2)
+**Zierleiste/Fassade** (6)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abschlussprofil_fassade_1x1 | Abschlussprofil Fassade 1X1 | 1.04 x 1.065 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_eckpfeiler_ziegel_1x1 | Eckpfeiler Ziegel 1X1 | 0.76 x 1.086 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3 | Fassade Abschlussprofil Blech 1X3 | 0.12 x 3.0 x 0.12 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
 
 ### Campingplatz
 
@@ -781,7 +785,7 @@ Bau-Blätter: `docs/poi_plaene/75_verkehrslandeplatz_rabenmark.md`
 
 Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_landgasthof_goldener_hirsch.md`, `docs/poi_plaene/31_marktplatz_kaltenbach.md`, `docs/poi_plaene/49_generische_gebaeude_wohnen_land.md`, `docs/poi_plaene/62_waldhotel_zur_alten_eiche.md`
 
-**Dach/Entwässerung** (11)
+**Dach/Entwässerung** (29)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -795,7 +799,25 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 | ls_block_vordach_stahl_ende_1x1_links | Vordach Stahl Ende 1X1 Links | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links_beschaedigt | Vordach Wellblech Ende 1X1 Links Beschaedigt | 1.0 x 0.27 x 1.071 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts | Vordach Wellblech Ende 1X1 Rechts | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt | Vordach Wellblech Ende 1X1 Rechts Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1 | Vordach Wellblech Gerade 1X1 | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_beschaedigt | Vordach Wellblech Gerade 1X1 Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_truemmer | Vordach Wellblech Gerade 1X1 Truemmer | 1.713 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_2x1 | Vordach Wellblech Gerade 2X1 | 2.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_gerade_3x1 | Vordach Wellblech Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_beschaedigt | Vordach Wellblech Gerade 3X1 Beschaedigt | 3.0 x 0.276 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_truemmer | Vordach Wellblech Gerade 3X1 Truemmer | 2.624 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_4x1 | Vordach Wellblech Gerade 4X1 | 4.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gruen_gerade_3x1 | Vordach Wellblech Gruen Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_rost_gerade_3x1 | Vordach Wellblech Rost Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (1)
 
@@ -945,7 +967,7 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_ablaufrinne_t | Ablaufrinne T-Abzweig | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_kanaldeckel_rahmen | Asphaltplatte mit Guss-Kanaldeckel | 1.0 × 1.003 × 1.0 m (B × H × T) | im Spiel |  |
 
-**Dach/Entwässerung** (52)
+**Dach/Entwässerung** (58)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -1001,6 +1023,12 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_fallrohr_revision_vollwand_1x1 | Fallrohr Revision Vollwand 1X1 | 0.432 x 1.095 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_kaefigleiter_ausstieg | Käfigleiter-Ausstieg mit Haltebügeln | 0.768 × 0.81 × 0.945 m (B × H × T) | im Spiel |  |
 | ls_block_laufsteg_durchstieg | Gitterrost-Laufsteg mit Durchstiegsöffnung & Geländer | 1.0 × 0.992 × 1.0 m (B × H × T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_1x1 | Vordach Stahl Blende 1X1 | 1.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_2x1 | Vordach Stahl Blende 2X1 | 2.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_3x1 | Vordach Stahl Blende 3X1 | 3.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_3x1_beschaedigt | Vordach Stahl Blende 3X1 Beschaedigt | 3.0 x 0.754 x 0.821 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_ecke_1x1_links | Vordach Stahl Blende Ecke 1X1 Links | 1.0 x 0.39 x 0.917 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_ecke_1x1_rechts | Vordach Stahl Blende Ecke 1X1 Rechts | 1.0 x 0.39 x 0.917 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (6)
 
@@ -1042,6 +1070,26 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | bb_block_tafel_stahl_rand_o | Tafelfeld 1 x 1 m (stahl) Rueckwand + Rueckfachwerk, Rahmen: rand_o; Werbeflaeche bei z_lokal 0,945 | Raster 1×1; 1 × 1 × 1 m (B × H × T) | im Spiel |  |
 | bb_block_tafel_stahl_rand_r | Tafelfeld 1 x 1 m (stahl) Rueckwand + Rueckfachwerk, Rahmen: rand_r; Werbeflaeche bei z_lokal 0,945 | Raster 1×1; 1 × 1 × 1 m (B × H × T) | im Spiel |  |
 | bb_block_tafel_stahl_rand_u | Tafelfeld 1 x 1 m (stahl) Rueckwand + Rueckfachwerk, Rahmen: rand_u; Werbeflaeche bei z_lokal 0,945 | Raster 1×1; 1 × 1 × 1 m (B × H × T) | im Spiel |  |
+
+**Stütze/Träger** (15)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_abgeknickt | Stahlstuetze Rohr 1X3 Abgeknickt | 0.28 x 1.619 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_rost | Stahlstuetze Rohr 1X3 Rost | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
 
 **Technik/Rohre** (14)
 
@@ -1382,7 +1430,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_nah_birkenheim.md`
 
-**Dach/Entwässerung** (44)
+**Dach/Entwässerung** (62)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -1429,7 +1477,25 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_vordach_stahl_ende_1x1_links | Vordach Stahl Ende 1X1 Links | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links_beschaedigt | Vordach Wellblech Ende 1X1 Links Beschaedigt | 1.0 x 0.27 x 1.071 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts | Vordach Wellblech Ende 1X1 Rechts | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt | Vordach Wellblech Ende 1X1 Rechts Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1 | Vordach Wellblech Gerade 1X1 | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_beschaedigt | Vordach Wellblech Gerade 1X1 Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_truemmer | Vordach Wellblech Gerade 1X1 Truemmer | 1.713 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_2x1 | Vordach Wellblech Gerade 2X1 | 2.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_gerade_3x1 | Vordach Wellblech Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_beschaedigt | Vordach Wellblech Gerade 3X1 Beschaedigt | 3.0 x 0.276 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_truemmer | Vordach Wellblech Gerade 3X1 Truemmer | 2.624 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_4x1 | Vordach Wellblech Gerade 4X1 | 4.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gruen_gerade_3x1 | Vordach Wellblech Gruen Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_rost_gerade_3x1 | Vordach Wellblech Rost Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (1)
 
@@ -1437,12 +1503,36 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 |---|---|---|---|---|
 | ls_block_schaufenster_ecke_1x2 | Schaufenster Ecke 1X2 | 0.72 x 1.906 x 0.58 m (B x H x T) | im Spiel |  |
 
-**Zierleiste/Fassade** (2)
+**Stütze/Träger** (15)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_abgeknickt | Stahlstuetze Rohr 1X3 Abgeknickt | 0.28 x 1.619 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_rost | Stahlstuetze Rohr 1X3 Rost | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+
+**Zierleiste/Fassade** (6)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abschlussprofil_fassade_1x1 | Abschlussprofil Fassade 1X1 | 1.04 x 1.065 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_eckpfeiler_ziegel_1x1 | Eckpfeiler Ziegel 1X1 | 0.76 x 1.086 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3 | Fassade Abschlussprofil Blech 1X3 | 0.12 x 3.0 x 0.12 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
 
 ### Lager
 
@@ -2165,7 +2255,7 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_ablaufrinne_gerade | Beton-Bodenplatte mit Entwässerungsrinne (gerade) | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_ablaufrinne_t | Ablaufrinne T-Abzweig | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 
-**Dach/Entwässerung** (11)
+**Dach/Entwässerung** (35)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2174,12 +2264,36 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_1x1 | Vordach Stahl Blende 1X1 | 1.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_2x1 | Vordach Stahl Blende 2X1 | 2.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_3x1 | Vordach Stahl Blende 3X1 | 3.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_3x1_beschaedigt | Vordach Stahl Blende 3X1 Beschaedigt | 3.0 x 0.754 x 0.821 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_ecke_1x1_links | Vordach Stahl Blende Ecke 1X1 Links | 1.0 x 0.39 x 0.917 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_ecke_1x1_rechts | Vordach Stahl Blende Ecke 1X1 Rechts | 1.0 x 0.39 x 0.917 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ecke_1x1 | Vordach Stahl Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1 | Vordach Stahl Ende 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1_links | Vordach Stahl Ende 1X1 Links | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links_beschaedigt | Vordach Wellblech Ende 1X1 Links Beschaedigt | 1.0 x 0.27 x 1.071 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts | Vordach Wellblech Ende 1X1 Rechts | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt | Vordach Wellblech Ende 1X1 Rechts Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1 | Vordach Wellblech Gerade 1X1 | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_beschaedigt | Vordach Wellblech Gerade 1X1 Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_truemmer | Vordach Wellblech Gerade 1X1 Truemmer | 1.713 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_2x1 | Vordach Wellblech Gerade 2X1 | 2.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_gerade_3x1 | Vordach Wellblech Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_beschaedigt | Vordach Wellblech Gerade 3X1 Beschaedigt | 3.0 x 0.276 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_truemmer | Vordach Wellblech Gerade 3X1 Truemmer | 2.624 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_4x1 | Vordach Wellblech Gerade 4X1 | 4.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gruen_gerade_3x1 | Vordach Wellblech Gruen Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_rost_gerade_3x1 | Vordach Wellblech Rost Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 
 **Innenausstattung** (2)
 
@@ -2188,13 +2302,33 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | Raster 2×2; 2.0 × 2.0 × 0.822 m (B × H × T) | im Spiel | ja |
 | ls_block_werkstatt_hebebuehne_3x2 | Werkstatt-Hebebühne 3×2 | Raster 3×2; 2.996 × 2.0 × 1.83 m (B × H × T) | im Spiel | ja |
 
+**Stütze/Träger** (15)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_abgeknickt | Stahlstuetze Rohr 1X3 Abgeknickt | 0.28 x 1.619 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_rost | Stahlstuetze Rohr 1X3 Rost | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+
 **Zierleiste/Fassade** (1)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_geldautomat_wand_1x2 | Wand-Geldautomat 1×2 | Raster 1×2; 1.0 × 2.0 × 0.65 m (B × H × T) | im Spiel |  |
 
-**Geplant, noch nicht gebaut** (58)
+**Geplant, noch nicht gebaut** (57)
 
 | ID (Vorschlag) | Nr | Prio |
 |---|---|---|
@@ -2208,7 +2342,6 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_prellbock_zapfinsel_2x1 | TK-06 | B |
 | ls_block_domschacht_deckel_1x1 | TK-07 | C |
 | ls_block_luftdruck_saeule_1x1 | TK-08 | C |
-| ls_block_fassade_abschlussprofil_blech_1x3 | TK-09 | B (gleich WS |
 | ls_block_stahltuer_lager_1x2 | TK-10 | prüfen |
 | ls_block_schild_tankstelle_dach_3x1 | TK-16 | A |
 | ls_block_schild_hinweis_1x1 | TK-17 | B |
@@ -2415,7 +2548,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_ablaufrinne_gerade | Beton-Bodenplatte mit Entwässerungsrinne (gerade) | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_ablaufrinne_t | Ablaufrinne T-Abzweig | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 
-**Dach/Entwässerung** (11)
+**Dach/Entwässerung** (35)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2424,12 +2557,36 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_1x1 | Vordach Stahl Blende 1X1 | 1.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_2x1 | Vordach Stahl Blende 2X1 | 2.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_3x1 | Vordach Stahl Blende 3X1 | 3.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_3x1_beschaedigt | Vordach Stahl Blende 3X1 Beschaedigt | 3.0 x 0.754 x 0.821 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_ecke_1x1_links | Vordach Stahl Blende Ecke 1X1 Links | 1.0 x 0.39 x 0.917 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_stahl_blende_ecke_1x1_rechts | Vordach Stahl Blende Ecke 1X1 Rechts | 1.0 x 0.39 x 0.917 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ecke_1x1 | Vordach Stahl Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1 | Vordach Stahl Ende 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1_links | Vordach Stahl Ende 1X1 Links | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_links_beschaedigt | Vordach Wellblech Ende 1X1 Links Beschaedigt | 1.0 x 0.27 x 1.071 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts | Vordach Wellblech Ende 1X1 Rechts | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt | Vordach Wellblech Ende 1X1 Rechts Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1 | Vordach Wellblech Gerade 1X1 | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_beschaedigt | Vordach Wellblech Gerade 1X1 Beschaedigt | 1.0 x 0.271 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_1x1_truemmer | Vordach Wellblech Gerade 1X1 Truemmer | 1.713 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_2x1 | Vordach Wellblech Gerade 2X1 | 2.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_gerade_3x1 | Vordach Wellblech Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_beschaedigt | Vordach Wellblech Gerade 3X1 Beschaedigt | 3.0 x 0.276 x 1.07 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_3x1_truemmer | Vordach Wellblech Gerade 3X1 Truemmer | 2.624 x 0.692 x 1.051 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gerade_4x1 | Vordach Wellblech Gerade 4X1 | 4.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_gruen_gerade_3x1 | Vordach Wellblech Gruen Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_rost_gerade_3x1 | Vordach Wellblech Rost Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (6)
 
@@ -2454,6 +2611,26 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 |---|---|---|---|---|
 | bb_85_autohaus_kfz_pruefstelle_emblem | Emblem: Autohaus Rabenmark & KFZ-Prüfstelle | Textur 512×512 px (PNG, transparent), kein 3D-Block | nur Box |  |
 
+**Stütze/Träger** (15)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_abgeknickt | Stahlstuetze Rohr 1X3 Abgeknickt | 0.28 x 1.619 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_rost | Stahlstuetze Rohr 1X3 Rost | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+
 **Zaun/Sperre** (4)
 
 | ID | Name | Maße | Status | anim. |
@@ -2463,14 +2640,18 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_zaun_hof_metall_ende_1x2 | Hof-Metallzaun 2 m Ende | Raster 1×2; 1 × 1.9 × 0.19 m (B × H × T) | im Spiel |  |
 | ls_block_zaun_hof_metall_gerade_1x2 | Hof-Metallzaun 2 m gerade | Raster 1×2; 1 × 1.9 × 0.19 m (B × H × T) | im Spiel |  |
 
-**Zierleiste/Fassade** (2)
+**Zierleiste/Fassade** (6)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abschlussprofil_fassade_1x1 | Abschlussprofil Fassade 1X1 | 1.04 x 1.065 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_eckpfeiler_ziegel_1x1 | Eckpfeiler Ziegel 1X1 | 0.76 x 1.086 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3 | Fassade Abschlussprofil Blech 1X3 | 0.12 x 3.0 x 0.12 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
 
-**Geplant, noch nicht gebaut** (70)
+**Geplant, noch nicht gebaut** (69)
 
 | ID (Vorschlag) | Nr | Prio |
 |---|---|---|
@@ -2479,7 +2660,6 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_rolltor_kasten_3x1 | WS-04 | B |
 | ls_block_zaun_wellblech_gerade_2x2 | WS-05 | A |
 | ls_block_oberlicht_lichtband_2x1 | WS-06 | B |
-| ls_block_fassade_abschlussprofil_blech_1x3 | WS-07 | B |
 | ls_block_werkzeugwand_2x2 | WS-08 | B (`Tool_Sto |
 | ls_block_schweisstisch_2x1 | WS-09 | B |
 | ls_block_hallenleuchte_haengend_1x1 | WS-10 | A (Lord 15.1 |
@@ -2659,7 +2839,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_zauntor_metall_1x1 | Zauntor Metall 1×1 | Raster 1×1; 1.06 × 1 × 0.16 m (B × H × T) | im Spiel | ja |
 | ls_block_zauntor_metall_2x1 | Zauntor Metall 2×1 | Raster 2×1; 2.06 × 1 × 0.16 m (B × H × T) | im Spiel | ja |
 
-**Zierleiste/Fassade** (5)
+**Zierleiste/Fassade** (9)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2667,6 +2847,10 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | Raster 2×2; 2.08 × 2.003 × 0.84 m (B × H × T) | im Spiel |  |
 | ls_block_briefkasten_anlage_1x1 | Briefkastenanlage 1×1 | Raster 1×1; 0.9 × 0.98 × 0.39 m (B × H × T) | im Spiel | ja |
 | ls_block_eckpfeiler_ziegel_1x1 | Eckpfeiler Ziegel 1X1 | 0.76 x 1.086 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3 | Fassade Abschlussprofil Blech 1X3 | 0.12 x 3.0 x 0.12 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
 | ls_block_notleiter_rueckenschutz_1x2 | Notleiter mit Rückenschutz 1×2 | Raster 1×2; 0.741 × 2.0 × 0.943 m (B × H × T) | im Spiel |  |
 
 ### Zeitung
@@ -2738,7 +2922,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Außenanlage/Deko | 16 | 0 | 16 |
 | Bau/Ausstattung | 210 | 208 | 2 |
 | Boden/Entwässerung | 4 | 0 | 4 |
-| Dach/Entwässerung | 403 | 334 | 69 |
+| Dach/Entwässerung | 427 | 334 | 93 |
 | Dach/Rampe | 399 | 399 | 0 |
 | Fenster/Tür | 154 | 154 | 0 |
 | Fenster/Tür/Tor | 44 | 0 | 44 |
@@ -2746,12 +2930,12 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Ruine | 83 | 83 | 0 |
 | Schild/Billboard | 139 | 0 | 139 |
 | Straße/Gleis | 28 | 0 | 28 |
-| Stütze/Träger | 122 | 122 | 0 |
+| Stütze/Träger | 137 | 122 | 15 |
 | Technik/Rohre | 241 | 222 | 19 |
 | Treppe/Steg | 97 | 97 | 0 |
 | Wand/Voll | 477 | 477 | 0 |
 | Zaun/Sperre | 131 | 83 | 48 |
-| Zierleiste/Fassade | 201 | 178 | 23 |
+| Zierleiste/Fassade | 205 | 178 | 27 |
 
 - **Bau/Ausstattung**: Formen im Code: Bau 208 (Schlüssel in `docs/poi_katalog.json`).
 - **Dach/Entwässerung**: Formen im Code: Dach 334 (Schlüssel in `docs/poi_katalog.json`).
@@ -2871,7 +3055,6 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_prellbock_zapfinsel_2x1 | TK-06 | 0,2×1 Poller, Beton-Prellbock | B | FEHLLISTE_01_landtank |
 | ls_block_domschacht_deckel_1x1 | TK-07 | 1×0,02×1 | C | FEHLLISTE_01_landtank |
 | ls_block_luftdruck_saeule_1x1 | TK-08 | 1×1,6×1 | C | FEHLLISTE_01_landtank |
-| ls_block_fassade_abschlussprofil_blech_1x3 | TK-09 | 1×3 | B (gleich WS | FEHLLISTE_01_landtank |
 | ls_block_stahltuer_lager_1x2 | TK-10 | 1×2 | prüfen | FEHLLISTE_01_landtank |
 | ls_block_schild_tankstelle_dach_3x1 | TK-16 | 3×0,8×0,2 | A | FEHLLISTE_01_landtank |
 | ls_block_schild_hinweis_1x1 | TK-17 | 0,5×0,7 | B | FEHLLISTE_01_landtank |
@@ -2924,7 +3107,6 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_rolltor_kasten_3x1 | WS-04 | Breite wie Tor | B | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_zaun_wellblech_gerade_2x2 | WS-05 | 2 m, H 2 | A | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_oberlicht_lichtband_2x1 | WS-06 | 2×0,3×1 liegend, aneinanderreihbar | B | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_fassade_abschlussprofil_blech_1x3 | WS-07 | 1×3 | B | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_werkzeugwand_2x2 | WS-08 | 2×2×0,1 (an Wand) | B (`Tool_Sto | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_schweisstisch_2x1 | WS-09 | 2×1×0,9 | B | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_hallenleuchte_haengend_1x1 | WS-10 | Länge 1,2 an Kette, Käfig/Wanne | A (Lord 15.1 | FEHLLISTE_06_rudis_werkstatt |

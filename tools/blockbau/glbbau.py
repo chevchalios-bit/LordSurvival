@@ -1,0 +1,253 @@
+"""Block-Bauer-Bibliothek (reines Python + numpy + PIL, ohne Blender): Geometrie -> GLB mit eingebetteten PBR-Texturen und -col-Kollision.
+Regeln (Master v19 S19/S21/S23): 1 Einheit = 1 m, Ursprung unten Mitte (y=0), Front/aussen = +Z, Wand bei z=0, keine Emission, IDs ls_block_*.
+Texturen: PBR-Sets aus _neue_bloecke (CC0-Quellen), 1K, Albedo/Normal als JPEG, ORM als JPEG (R=AO, G=Rauheit, B=Metall)."""
+import json, struct, io, os, math
+import numpy as np
+from PIL import Image
+
+TEX_QUELLEN = [r"I:\LordSurvival\_neue_bloecke\welle14_fassade_vordach_markise\texturen", r"I:\LordSurvival\_neue_bloecke\gebaeude_texturen_pbr"]
+TEX_CACHE = r"I:\LordSurvival\_neue_bloecke\welle15_p1_vordach_stuetzen\texturen_1k"
+_img_cache = {}
+
+def _find_set(name):
+    for q in TEX_QUELLEN:
+        d = os.path.join(q, name)
+        if os.path.isdir(d): return d
+    raise FileNotFoundError(name)
+
+def _jpeg(im, q=88):
+    b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=q, optimize=True); return b.getvalue()
+
+def material_set(setname, tint=None, size=1024, tag=""):
+    """Gibt (albedo_jpg, normal_jpg, orm_jpg) als Bytes zurueck; tint = (r,g,b) Multiplikator fuer Farbvarianten."""
+    key = (setname, tint, size, tag)
+    if key in _img_cache: return _img_cache[key]
+    d = _find_set(setname)
+    def ld(k):
+        p = os.path.join(d, f"{setname}_{k}.png")
+        return Image.open(p).convert("RGB").resize((size, size), Image.LANCZOS)
+    a = ld("albedo")
+    if tint:
+        arr = np.asarray(a, np.float32) / 255.0
+        lum = arr.mean(axis=2, keepdims=True)
+        t = np.array(tint, np.float32)
+        arr = np.clip(arr * 0.35 + (lum * t) * 0.65 + (arr * t) * 0.0, 0, 1) if tag == "farbe" else np.clip(arr * t, 0, 1)
+        a = Image.fromarray((arr * 255).astype(np.uint8))
+    n = ld("normal")
+    ao = np.asarray(ld("ao").convert("L")); ro = np.asarray(ld("roughness").convert("L")); me = np.asarray(ld("metallic").convert("L"))
+    orm = Image.fromarray(np.dstack([ao, ro, me]))
+    r = (_jpeg(a), _jpeg(n, 92), _jpeg(orm, 90))
+    _img_cache[key] = r
+    return r
+
+class Mat:
+    def __init__(self, name, setname, tint=None, tag="", metal=1.0, rough=1.0, alpha=None, uv=1.0, double=False):
+        self.name, self.setname, self.tint, self.tag, self.metal, self.rough, self.alpha, self.uv, self.double = name, setname, tint, tag, metal, rough, alpha, uv, double
+
+class Mesh:
+    def __init__(self): self.prims = {}; self.cols = []   # prims: Mat -> dict
+    def _p(self, mat):
+        return self.prims.setdefault(mat, dict(P=[], N=[], T=[], I=[]))
+    def tri(self, mat, a, b, c, hint=None, uvs=None):
+        a, b, c = map(np.asarray, (a, b, c)); n = np.cross(b - a, c - a); l = np.linalg.norm(n)
+        if l < 1e-12: return
+        n = n / l
+        if hint is not None and np.dot(n, hint) < 0: b, c = c, b; n = -n; uvs = None if uvs is None else [uvs[0], uvs[2], uvs[1]]
+        self._add(mat, [a, b, c], [n] * 3, uvs or [self._uv(mat, p, n) for p in (a, b, c)])
+    def _uv(self, mat, p, n):
+        ax = int(np.argmax(np.abs(n))); u, v = [(p[1], p[2]), (p[0], p[2]), (p[0], p[1])][ax]
+        return (float(u) * mat.uv, float(-v) * mat.uv)
+    def _add(self, mat, ps, ns, uvs):
+        d = self._p(mat); i = len(d["P"])
+        d["P"].extend([tuple(map(float, p)) for p in ps]); d["N"].extend([tuple(map(float, n)) for n in ns]); d["T"].extend(uvs)
+        for k in range(1, len(ps) - 1): d["I"].extend([i, i + k, i + k + 1])
+    def poly(self, mat, pts, hint=None):
+        pts = [np.asarray(p, float) for p in pts]
+        for k in range(1, len(pts) - 1): self.tri(mat, pts[0], pts[k], pts[k + 1], hint)
+    def quad(self, mat, a, b, c, d, hint=None):
+        a, b, c, d = map(np.asarray, (a, b, c, d)); n = np.cross(b - a, c - a); l = np.linalg.norm(n)
+        if l < 1e-12: n = np.cross(c - a, d - a); l = np.linalg.norm(n)
+        if l < 1e-12: return
+        n = n / l
+        if hint is not None and np.dot(n, hint) < 0: a, b, c, d = d, c, b, a; n = -n
+        self._add(mat, [a, b, c, d], [n] * 4, [self._uv(mat, p, n) for p in (a, b, c, d)])
+    def box(self, mat, x0, x1, y0, y1, z0, z1, ch=0.006, col=True):
+        """Quader mit Fase ch (m)."""
+        lo = np.array([x0, y0, z0], float); hi = np.array([x1, y1, z1], float); bnd = [lo, hi]
+        c = min(ch, (hi - lo).min() / 2.5)
+        def face_pts(a, s):   # inset-Rechteck der Flaeche (Achse a, Seite s)
+            o = [k for k in range(3) if k != a]; pts = []
+            for (iu, iv) in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                p = np.zeros(3); p[a] = bnd[s][a]
+                p[o[0]] = bnd[iu][o[0]] + (c if iu == 0 else -c); p[o[1]] = bnd[iv][o[1]] + (c if iv == 0 else -c); pts.append(p)
+            return pts
+        for a in range(3):
+            for s in (0, 1):
+                h = np.zeros(3); h[a] = 1 if s else -1
+                self.quad(mat, *face_pts(a, s), hint=h) if c > 0 else None
+        if c <= 0:
+            for a in range(3):
+                for s in (0, 1):
+                    o = [k for k in range(3) if k != a]; pts = []
+                    for (iu, iv) in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                        p = np.zeros(3); p[a] = bnd[s][a]; p[o[0]] = bnd[iu][o[0]]; p[o[1]] = bnd[iv][o[1]]; pts.append(p)
+                    h = np.zeros(3); h[a] = 1 if s else -1; self.quad(mat, *pts, hint=h)
+        else:
+            sg = lambda s: 1 if s else -1
+            for a in range(3):
+                for b in range(a + 1, 3):
+                    cc = 3 - a - b
+                    for sa in (0, 1):
+                        for sb in (0, 1):
+                            ends = []
+                            for e in (0, 1):
+                                pa = np.zeros(3); pa[a] = bnd[sa][a]; pa[b] = bnd[sb][b] - sg(sb) * c; pa[cc] = bnd[e][cc] + (c if e == 0 else -c)
+                                pb = np.zeros(3); pb[b] = bnd[sb][b]; pb[a] = bnd[sa][a] - sg(sa) * c; pb[cc] = pa[cc]
+                                ends.append((pa, pb))
+                            h = np.zeros(3); h[a] = sg(sa); h[b] = sg(sb)
+                            self.quad(mat, ends[0][0], ends[1][0], ends[1][1], ends[0][1], hint=h)
+            for sa in (0, 1):
+                for sb in (0, 1):
+                    for sc in (0, 1):
+                        pts = []
+                        for k in range(3):
+                            p = np.zeros(3)
+                            for m in range(3):
+                                s_m = (sa, sb, sc)[m]
+                                p[m] = bnd[s_m][m] if m == k else bnd[s_m][m] - sg(s_m) * c
+                            pts.append(p)
+                        self.tri(mat, *pts, hint=np.array([sg(sa), sg(sb), sg(sc)], float))
+        if col: self.cols.append(("box", (x0, x1, y0, y1, z0, z1)))
+    def prism_y(self, mat, pts_xz, y0, y1, ch=0.0, col=True):
+        """Extrusion eines konvexen Polygons in der XZ-Ebene (z. B. Winkel, Schrägen) von y0 bis y1."""
+        pts = [np.array([x, 0, z]) for x, z in pts_xz]
+        top = [p + np.array([0, y1, 0]) for p in pts]; bot = [p + np.array([0, y0, 0]) for p in pts]
+        self.poly(mat, top, hint=np.array([0, 1, 0.])); self.poly(mat, bot, hint=np.array([0, -1, 0.]))
+        n = len(pts); cen = sum(pts) / n
+        for i in range(n):
+            j = (i + 1) % n; mid = (pts[i] + pts[j]) / 2 - cen
+            self.quad(mat, bot[i], bot[j], top[j], top[i], hint=np.array([mid[0], 0, mid[2]]))
+        if col:
+            xs = [p[0] for p in pts]; zs = [p[2] for p in pts]; self.cols.append(("box", (min(xs), max(xs), y0, y1, min(zs), max(zs))))
+    def tube(self, mat, p0, p1, r, segs=12, caps=True, col=True, r1=None):
+        p0 = np.asarray(p0, float); p1 = np.asarray(p1, float); d = p1 - p0; L = np.linalg.norm(d); d = d / L
+        t = np.array([0, 1, 0.]) if abs(d[1]) < 0.9 else np.array([1, 0, 0.]); u = np.cross(d, t); u /= np.linalg.norm(u); v = np.cross(d, u)
+        r1 = r if r1 is None else r1
+        ring0 = [p0 + r * (math.cos(2 * math.pi * k / segs) * u + math.sin(2 * math.pi * k / segs) * v) for k in range(segs + 1)]
+        ring1 = [p1 + r1 * (math.cos(2 * math.pi * k / segs) * u + math.sin(2 * math.pi * k / segs) * v) for k in range(segs + 1)]
+        for k in range(segs):
+            ns = [(ring0[q] - p0) / r for q in (k, k + 1)]
+            self._add(mat, [ring0[k], ring0[k + 1], ring1[k + 1], ring1[k]], [ns[0], ns[1], ns[1], ns[0]],
+                      [(k / segs * 2 * math.pi * r * mat.uv, 0), ((k + 1) / segs * 2 * math.pi * r * mat.uv, 0), ((k + 1) / segs * 2 * math.pi * r * mat.uv, L * mat.uv), (k / segs * 2 * math.pi * r * mat.uv, L * mat.uv)])
+        if caps:
+            for pc, ring, dd in ((p0, ring0, -d), (p1, ring1, d)):
+                for k in range(segs): self.tri(mat, pc, ring[k], ring[k + 1], hint=dd)
+        if col:
+            lo = np.minimum(p0, p1) - r; hi = np.maximum(p0, p1) + r; self.cols.append(("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])))
+    def mark(self):
+        return ({m: len(d["P"]) for m, d in self.prims.items()}, len(self.cols))
+    def xform(self, mk, R=None, t=(0, 0, 0)):
+        """Wendet Rotation R (3x3) und Verschiebung t auf alles an, was nach mark() entstand (inkl. Kollisionsquader als Huellquader)."""
+        R = np.eye(3) if R is None else np.asarray(R, float); t = np.asarray(t, float)
+        for m, d in self.prims.items():
+            i0 = mk[0].get(m, 0)
+            if i0 >= len(d["P"]): continue
+            P = np.array(d["P"][i0:]); N = np.array(d["N"][i0:])
+            d["P"][i0:] = [tuple(x) for x in (P @ R.T + t)]; d["N"][i0:] = [tuple(x) for x in (N @ R.T)]
+        for k in range(mk[1], len(self.cols)):
+            _, (x0, x1, y0, y1, z0, z1) = self.cols[k]
+            cs = np.array([(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]) @ R.T + t
+            lo, hi = cs.min(0), cs.max(0); self.cols[k] = ("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]))
+    def auf_boden(self):
+        """Verschiebt alles so, dass die tiefste Stelle bei y = 0 liegt (Ursprung unten)."""
+        ys = [p[1] for d in self.prims.values() for p in d["P"]]
+        if not ys: return
+        dy = -min(ys); mk = ({m: 0 for m in self.prims}, 0)
+        self.xform(mk, None, (0, dy, 0))
+    def sheet(self, mat, x0, x1, yz0, yz1, pitch=0.076, amp=0.0095, nx_per=8, nl=3, thick=0.0012, dmg=None):
+        """Wellblech-Tafel: Sinus-Sicken quer zur Laenge; yz0/yz1 = (y,z)-Punkte der Kante an Wand und vorne. dmg(x,t)->(dy,dz) Verformung."""
+        nxs = max(2, int(round((x1 - x0) / pitch * nx_per)))
+        xs = np.linspace(x0, x1, nxs + 1); ts = np.linspace(0, 1, nl + 1)
+        a = np.array(yz0, float); b = np.array(yz1, float); d = b - a; L = np.linalg.norm(d); d /= L
+        up = np.array([d[1], -d[0]])   # senkrecht zur Neigung, y-Anteil positiv
+        if up[0] < 0: up = -up
+        def vert(x, t, off):
+            h = amp * math.sin(2 * math.pi * x / pitch)
+            base = a + d * (t * L) + up * (h + off)
+            dy = dz = 0.0
+            if dmg: dy, dz = dmg(x, t)
+            return np.array([x, base[0] + dy, base[1] + dz])
+        def norm_at(x, t, sgn):
+            dh = amp * 2 * math.pi / pitch * math.cos(2 * math.pi * x / pitch)
+            tx = np.array([1, dh * up[0], dh * up[1]]); tl = np.array([0, d[0], d[1]]); n = np.cross(tx, tl)
+            n /= np.linalg.norm(n)
+            if n[1] < 0: n = -n
+            return n * sgn
+        for off, sgn in ((0.0, 1), (-thick, -1)):
+            for i in range(nxs):
+                for j in range(nl):
+                    ps = [vert(xs[i], ts[j], off), vert(xs[i + 1], ts[j], off), vert(xs[i + 1], ts[j + 1], off), vert(xs[i], ts[j + 1], off)]
+                    ns = [norm_at(xs[i], ts[j], sgn), norm_at(xs[i + 1], ts[j], sgn), norm_at(xs[i + 1], ts[j + 1], sgn), norm_at(xs[i], ts[j + 1], sgn)]
+                    uvs = [(xs[i] * mat.uv, ts[j] * L * mat.uv), (xs[i + 1] * mat.uv, ts[j] * L * mat.uv), (xs[i + 1] * mat.uv, ts[j + 1] * L * mat.uv), (xs[i] * mat.uv, ts[j + 1] * L * mat.uv)]
+                    gn = np.cross(ps[1] - ps[0], ps[2] - ps[0])
+                    if np.dot(gn, ns[0]) < 0: ps, ns, uvs = ps[::-1], ns[::-1], uvs[::-1]
+                    self._add(mat, ps, ns, uvs)
+        ylo = min(a[0], b[0]) - amp - thick; yhi = max(a[0], b[0]) + amp; zlo = min(a[1], b[1]); zhi = max(a[1], b[1])
+        self.cols.append(("box", (x0, x1, ylo, yhi, zlo, zhi)))
+
+def _pad(b, f=b"\0"):
+    while len(b) % 4: b += f
+    return b
+
+def write_glb(path, name, mesh, extra_col=None):
+    """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
+    buf = bytearray(); views = []; accs = []; images = []; textures = []; materials = []; prims = []
+    def add_view(data, target=None):
+        while len(buf) % 4: buf.append(0)
+        off = len(buf); buf.extend(data); v = dict(buffer=0, byteOffset=off, byteLength=len(data))
+        if target: v["target"] = target
+        views.append(v); return len(views) - 1
+    def add_acc(arr, typ, comp, minmax=True):
+        arr = np.asarray(arr)
+        v = add_view(arr.tobytes(), 34963 if typ == "SCALAR" else 34962)
+        a = dict(bufferView=v, componentType=comp, count=int(arr.shape[0]) if typ == "SCALAR" else int(arr.shape[0]), type=typ)
+        if minmax and typ != "SCALAR": a["min"] = [float(x) for x in arr.min(axis=0)]; a["max"] = [float(x) for x in arr.max(axis=0)]
+        accs.append(a); return len(accs) - 1
+    img_idx = {}
+    def add_tex(data, key):
+        if key in img_idx: return img_idx[key]
+        v = add_view(data); images.append(dict(bufferView=v, mimeType="image/jpeg", name=key)); textures.append(dict(source=len(images) - 1, sampler=0))
+        img_idx[key] = len(textures) - 1; return img_idx[key]
+    for mat, d in mesh.prims.items():
+        P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)
+        a, n, o = material_set(mat.setname, mat.tint, tag=mat.tag)
+        tid = f"{mat.setname}_{mat.tint}_{mat.tag}"
+        mi = dict(name=mat.name, doubleSided=True if mat.double else False, pbrMetallicRoughness=dict(baseColorTexture=dict(index=add_tex(a, tid + "_albedo")), metallicFactor=mat.metal, roughnessFactor=mat.rough,
+                  metallicRoughnessTexture=dict(index=add_tex(o, tid + "_orm"))), normalTexture=dict(index=add_tex(n, tid + "_normal")), occlusionTexture=dict(index=add_tex(o, tid + "_orm")))
+        materials.append(mi)
+        prims.append(dict(attributes=dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False)),
+                          indices=add_acc(I, "SCALAR", 5125), material=len(materials) - 1, mode=4))
+    meshes = [dict(name=name + "_mesh", primitives=prims)]
+    # Kollision: Quader als Dreiecke (nur Aussenflaechen), ein Mesh
+    cP, cI = [], []
+    for kind, (x0, x1, y0, y1, z0, z1) in mesh.cols + (extra_col or []):
+        base = len(cP)
+        cs = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        cP.extend(cs)
+        for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+            cI.extend([base + f[0], base + f[1], base + f[2], base + f[0], base + f[2], base + f[3]])
+    nodes = [dict(name=name, children=[1, 2]), dict(name=name + "_mesh", mesh=0)]
+    if cP:
+        cPa = np.array(cP, np.float32); cIa = np.array(cI, np.uint32)
+        meshes.append(dict(name=name + "-col", primitives=[dict(attributes=dict(POSITION=add_acc(cPa, "VEC3", 5126)), indices=add_acc(cIa, "SCALAR", 5125), mode=4)]))
+        nodes.append(dict(name=name + "-col", mesh=1))
+    else: nodes[0]["children"] = [1]
+    g = dict(asset=dict(version="2.0", generator="LordSurvival Block-Bauer (glbbau.py)"), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, meshes=meshes, materials=materials,
+             textures=textures, images=images, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(buf))])
+    js = _pad(json.dumps(g, separators=(",", ":")).encode(), b" "); bn = _pad(bytes(buf))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bn))); f.write(struct.pack("<II", len(js), 0x4E4F534A)); f.write(js)
+        f.write(struct.pack("<II", len(bn), 0x004E4942)); f.write(bn)
+    tris = sum(len(d["I"]) // 3 for d in mesh.prims.values())
+    return dict(name=name, dreiecke=tris, bytes=os.path.getsize(path))

@@ -17307,6 +17307,12 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_abschlussprofil_fassade_1x1",
+        "breite": 1.04,
+        "hoehe": 1.065,
+        "tiefe": 0.2
+      },
+      {
         "id": "ls_block_ampel_mast_1x3",
         "breite": 1,
         "hoehe": 3,
@@ -17323,6 +17329,42 @@
         "breite": 2,
         "hoehe": 2,
         "tiefe": 2
+      },
+      {
+        "id": "ls_block_attika_aussenecke_1x1",
+        "breite": 0.738,
+        "hoehe": 0.587,
+        "tiefe": 0.694
+      },
+      {
+        "id": "ls_block_attika_ende_links_1x1",
+        "breite": 0.69,
+        "hoehe": 0.635,
+        "tiefe": 0.388
+      },
+      {
+        "id": "ls_block_attika_ende_rechts_1x1",
+        "breite": 0.69,
+        "hoehe": 0.635,
+        "tiefe": 0.388
+      },
+      {
+        "id": "ls_block_attika_gerade_1x1",
+        "breite": 1,
+        "hoehe": 0.587,
+        "tiefe": 0.388
+      },
+      {
+        "id": "ls_block_attika_gerade_b_1x1",
+        "breite": 1,
+        "hoehe": 0.587,
+        "tiefe": 0.388
+      },
+      {
+        "id": "ls_block_attika_innenecke_1x1",
+        "breite": 0.738,
+        "hoehe": 0.587,
+        "tiefe": 0.694
       },
       {
         "id": "ls_block_bahnuebergang_schranke_2m_1x1",
@@ -17457,6 +17499,96 @@
         "tiefe": 2.04
       },
       {
+        "id": "ls_block_dachrinne_halbrund_aussenecke_1x1",
+        "breite": 0.687,
+        "hoehe": 0.524,
+        "tiefe": 0.687
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_bestand_ablauf_1x1",
+        "breite": 1,
+        "hoehe": 0.524,
+        "tiefe": 0.195
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1",
+        "breite": 0.52,
+        "hoehe": 0.524,
+        "tiefe": 0.195
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1",
+        "breite": 1,
+        "hoehe": 0.524,
+        "tiefe": 0.195
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1",
+        "breite": 0.5,
+        "hoehe": 0.524,
+        "tiefe": 0.195
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1",
+        "breite": 0.52,
+        "hoehe": 0.524,
+        "tiefe": 0.195
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1",
+        "breite": 1,
+        "hoehe": 0.524,
+        "tiefe": 0.195
+      },
+      {
+        "id": "ls_block_dachrinne_halbrund_innenecke_1x1",
+        "breite": 0.52,
+        "hoehe": 0.524,
+        "tiefe": 0.507
+      },
+      {
+        "id": "ls_block_dachrinne_kasten_bestand_ecke_1x1",
+        "breite": 1,
+        "hoehe": 0.125,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_dachrinne_kasten_bestand_ende_1x1",
+        "breite": 1,
+        "hoehe": 0.125,
+        "tiefe": 0.15
+      },
+      {
+        "id": "ls_block_dachrinne_kasten_bestand_gerade_1x1",
+        "breite": 1,
+        "hoehe": 0.125,
+        "tiefe": 0.15
+      },
+      {
+        "id": "ls_block_dachrinne_kasten_bestand_traufe_1_1x1",
+        "breite": 1,
+        "hoehe": 0.145,
+        "tiefe": 0.15
+      },
+      {
+        "id": "ls_block_dachrinne_kasten_bestand_traufe_2_1x1",
+        "breite": 1,
+        "hoehe": 0.145,
+        "tiefe": 0.15
+      },
+      {
+        "id": "ls_block_dachrinne_rund_bestand_gross_1x1",
+        "breite": 1,
+        "hoehe": 0.502,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_dachrinne_rund_bestand_klein_1x1",
+        "breite": 1,
+        "hoehe": 0.252,
+        "tiefe": 0.5
+      },
+      {
         "id": "ls_block_doppeltuer_laden_2x2",
         "breite": 2,
         "hoehe": 2,
@@ -17469,10 +17601,112 @@
         "tiefe": 2.96
       },
       {
+        "id": "ls_block_eckpfeiler_ziegel_1x1",
+        "breite": 0.76,
+        "hoehe": 1.086,
+        "tiefe": 0.76
+      },
+      {
         "id": "ls_block_elektrozaun_pfosten_1x2",
         "breite": 1,
         "hoehe": 2,
         "tiefe": 1
+      },
+      {
+        "id": "ls_block_fallrohr_auslauf_duennwand_1x1",
+        "breite": 0.42,
+        "hoehe": 1.029,
+        "tiefe": 0.356
+      },
+      {
+        "id": "ls_block_fallrohr_auslauf_vollwand_1x1",
+        "breite": 0.42,
+        "hoehe": 1.029,
+        "tiefe": 0.495
+      },
+      {
+        "id": "ls_block_fallrohr_bodeneinlauf_dn110_1x1",
+        "breite": 0.122,
+        "hoehe": 1,
+        "tiefe": 0.122
+      },
+      {
+        "id": "ls_block_fallrohr_frei_dn100_1x1",
+        "breite": 0.106,
+        "hoehe": 1,
+        "tiefe": 0.106
+      },
+      {
+        "id": "ls_block_fallrohr_gerade_duennwand_1x1",
+        "breite": 0.42,
+        "hoehe": 1.029,
+        "tiefe": 0.235
+      },
+      {
+        "id": "ls_block_fallrohr_gerade_vollwand_1x1",
+        "breite": 0.42,
+        "hoehe": 1.029,
+        "tiefe": 0.495
+      },
+      {
+        "id": "ls_block_fallrohr_kastenrinne_ablauf_1x1",
+        "breite": 1,
+        "hoehe": 0.996,
+        "tiefe": 0.149
+      },
+      {
+        "id": "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1",
+        "breite": 0.098,
+        "hoehe": 0.698,
+        "tiefe": 0.654
+      },
+      {
+        "id": "ls_block_fallrohr_knie_duennwand_wandzelle_1x1",
+        "breite": 0.09,
+        "hoehe": 0.436,
+        "tiefe": 0.365
+      },
+      {
+        "id": "ls_block_fallrohr_knie_kastenrinne_1x1",
+        "breite": 0.098,
+        "hoehe": 1.015,
+        "tiefe": 0.959
+      },
+      {
+        "id": "ls_block_fallrohr_knie_vollwand_1x1",
+        "breite": 0.098,
+        "hoehe": 1.015,
+        "tiefe": 0.639
+      },
+      {
+        "id": "ls_block_fallrohr_revision_vollwand_1x1",
+        "breite": 0.432,
+        "hoehe": 1.095,
+        "tiefe": 0.498
+      },
+      {
+        "id": "ls_block_fassade_abschlussprofil_blech_1x3",
+        "breite": 0.12,
+        "hoehe": 3,
+        "tiefe": 0.12
+      },
+      {
+        "id": "ls_block_fassade_abschlussprofil_blech_1x3_abgeloest",
+        "breite": 1.146,
+        "hoehe": 3,
+        "tiefe": 0.855
+      },
+      {
+        "id": "ls_block_fassade_abschlussprofil_blech_3x1",
+        "breite": 3,
+        "hoehe": 0.18,
+        "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_fassade_abschlussprofil_blech_3x1_abgerissen",
+        "breite": 3,
+        "hoehe": 0.442,
+        "tiefe": 0.345
       },
       {
         "id": "ls_block_fenster_dach_1x1",
@@ -18099,6 +18333,24 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_markise_ecke_1x1",
+        "breite": 1,
+        "hoehe": 1.004,
+        "tiefe": 0.644
+      },
+      {
+        "id": "ls_block_markise_ende_1x1",
+        "breite": 1.04,
+        "hoehe": 0.944,
+        "tiefe": 0.684
+      },
+      {
+        "id": "ls_block_markise_gerade_2x1",
+        "breite": 2.04,
+        "hoehe": 1.035,
+        "tiefe": 0.674
+      },
+      {
         "id": "ls_block_markise_laden",
         "breite": 1,
         "hoehe": 0.51,
@@ -18255,6 +18507,12 @@
         "tiefe": 2
       },
       {
+        "id": "ls_block_schaufenster_ecke_1x2",
+        "breite": 0.72,
+        "hoehe": 1.906,
+        "tiefe": 0.58
+      },
+      {
         "id": "ls_block_scherengitter",
         "breite": 1,
         "hoehe": 2,
@@ -18363,6 +18621,96 @@
         "tiefe": 1.02
       },
       {
+        "id": "ls_block_stahlstuetze_ipe_1x3",
+        "breite": 0.28,
+        "hoehe": 3,
+        "tiefe": 0.28
+      },
+      {
+        "id": "ls_block_stahlstuetze_ipe_1x3_abgeknickt",
+        "breite": 0.28,
+        "hoehe": 1.611,
+        "tiefe": 1.365
+      },
+      {
+        "id": "ls_block_stahlstuetze_ipe_1x3_schief",
+        "breite": 0.28,
+        "hoehe": 3.02,
+        "tiefe": 0.605
+      },
+      {
+        "id": "ls_block_stahlstuetze_kopf_gabel_1x1",
+        "breite": 0.244,
+        "hoehe": 0.18,
+        "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_stahlstuetze_kopf_konsole_1x1",
+        "breite": 0.2,
+        "hoehe": 0.08,
+        "tiefe": 0.72
+      },
+      {
+        "id": "ls_block_stahlstuetze_kopf_platte_1x1",
+        "breite": 0.2,
+        "hoehe": 0.07,
+        "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_stahlstuetze_rohr_1x3",
+        "breite": 0.28,
+        "hoehe": 3,
+        "tiefe": 0.28
+      },
+      {
+        "id": "ls_block_stahlstuetze_rohr_1x3_abgeknickt",
+        "breite": 0.28,
+        "hoehe": 1.619,
+        "tiefe": 1.365
+      },
+      {
+        "id": "ls_block_stahlstuetze_rohr_1x3_rost",
+        "breite": 0.28,
+        "hoehe": 3,
+        "tiefe": 0.28
+      },
+      {
+        "id": "ls_block_stahlstuetze_rohr_1x3_schief",
+        "breite": 0.28,
+        "hoehe": 3.02,
+        "tiefe": 0.605
+      },
+      {
+        "id": "ls_block_stahlstuetze_rohr_gabel_1x3",
+        "breite": 0.28,
+        "hoehe": 3.128,
+        "tiefe": 0.28
+      },
+      {
+        "id": "ls_block_stahlstuetze_rohr_konsole_1x3",
+        "breite": 0.28,
+        "hoehe": 3.048,
+        "tiefe": 0.76
+      },
+      {
+        "id": "ls_block_stahlstuetze_rund_1x3",
+        "breite": 0.28,
+        "hoehe": 3.086,
+        "tiefe": 0.28
+      },
+      {
+        "id": "ls_block_stahlstuetze_rund_1x3_abgeknickt",
+        "breite": 0.28,
+        "hoehe": 1.69,
+        "tiefe": 1.377
+      },
+      {
+        "id": "ls_block_stahlstuetze_rund_1x3_schief",
+        "breite": 0.28,
+        "hoehe": 3.077,
+        "tiefe": 0.605
+      },
+      {
         "id": "ls_block_stahltreppe_industrie_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -18427,6 +18775,198 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_vordach_glas_ecke_1x1",
+        "breite": 1.1,
+        "hoehe": 1.076,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_vordach_glas_gerade_3x1",
+        "breite": 3,
+        "hoehe": 1.076,
+        "tiefe": 0.804
+      },
+      {
+        "id": "ls_block_vordach_stahl_blende_1x1",
+        "breite": 1,
+        "hoehe": 0.39,
+        "tiefe": 0.062
+      },
+      {
+        "id": "ls_block_vordach_stahl_blende_2x1",
+        "breite": 2,
+        "hoehe": 0.39,
+        "tiefe": 0.062
+      },
+      {
+        "id": "ls_block_vordach_stahl_blende_3x1",
+        "breite": 3,
+        "hoehe": 0.39,
+        "tiefe": 0.062
+      },
+      {
+        "id": "ls_block_vordach_stahl_blende_3x1_beschaedigt",
+        "breite": 3,
+        "hoehe": 0.754,
+        "tiefe": 0.821
+      },
+      {
+        "id": "ls_block_vordach_stahl_blende_ecke_1x1_links",
+        "breite": 1,
+        "hoehe": 0.39,
+        "tiefe": 0.917
+      },
+      {
+        "id": "ls_block_vordach_stahl_blende_ecke_1x1_rechts",
+        "breite": 1,
+        "hoehe": 0.39,
+        "tiefe": 0.917
+      },
+      {
+        "id": "ls_block_vordach_stahl_ecke_1x1",
+        "breite": 1.1,
+        "hoehe": 1.076,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_vordach_stahl_ende_1x1",
+        "breite": 1.1,
+        "hoehe": 1.076,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_vordach_stahl_ende_1x1_links",
+        "breite": 1,
+        "hoehe": 1.076,
+        "tiefe": 0.804
+      },
+      {
+        "id": "ls_block_vordach_stahl_ende_1x1_rechts",
+        "breite": 1,
+        "hoehe": 1.076,
+        "tiefe": 0.804
+      },
+      {
+        "id": "ls_block_vordach_stahl_gerade_3x1",
+        "breite": 3,
+        "hoehe": 1.076,
+        "tiefe": 0.804
+      },
+      {
+        "id": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+        "breite": 3,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+        "breite": 1,
+        "hoehe": 0.92,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+        "breite": 1,
+        "hoehe": 0.92,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+        "breite": 1,
+        "hoehe": 0.235,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+        "breite": 1,
+        "hoehe": 0.235,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ende_1x1_links",
+        "breite": 1,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ende_1x1_links_beschaedigt",
+        "breite": 1,
+        "hoehe": 0.27,
+        "tiefe": 1.071
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ende_1x1_rechts",
+        "breite": 1,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt",
+        "breite": 1,
+        "hoehe": 0.271,
+        "tiefe": 1.07
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_1x1",
+        "breite": 1,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_1x1_beschaedigt",
+        "breite": 1,
+        "hoehe": 0.271,
+        "tiefe": 1.07
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_1x1_truemmer",
+        "breite": 1.713,
+        "hoehe": 0.692,
+        "tiefe": 1.051
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_2x1",
+        "breite": 2,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_3x1",
+        "breite": 3,
+        "hoehe": 1.076,
+        "tiefe": 0.804
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_3x1_beschaedigt",
+        "breite": 3,
+        "hoehe": 0.276,
+        "tiefe": 1.07
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_3x1_truemmer",
+        "breite": 2.624,
+        "hoehe": 0.692,
+        "tiefe": 1.051
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gerade_4x1",
+        "breite": 4,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+        "breite": 3,
+        "hoehe": 0.23,
+        "tiefe": 1.001
+      },
+      {
+        "id": "ls_block_vordach_wellblech_rost_gerade_3x1",
+        "breite": 3,
+        "hoehe": 0.23,
+        "tiefe": 1.001
       },
       {
         "id": "ls_block_wartungsklappe_wand_1x1",

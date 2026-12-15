@@ -25,10 +25,12 @@ def bbox(g):
     return mn, mx
 
 def klassifiere(i):
-    if "vordach" in i or "markise" in i: return ("Dach/Aufbau", ["Tankstelle", "Werkstatt", "Laden/Supermarkt", "Gastronomie"], "Vordach/Markise")
+    if "vordach" in i and "blende" not in i or "markise" in i: return ("Dach/Aufbau", ["Tankstelle", "Werkstatt", "Laden/Supermarkt", "Gastronomie"], "Vordach/Markise")
     if "schaufenster" in i: return ("Fenster", ["Laden/Supermarkt", "Gastronomie", "Büro"], "Schaufenster")
     if "dachrinne" in i or "fallrohr" in i: return ("Dach/Aufbau", ["Wohnhaus", "Bauernhof", "Laden/Supermarkt", "Industrie/Fabrik"], "Entwässerung")
     if "attika" in i: return ("Dach/Aufbau", ["Laden/Supermarkt", "Industrie/Fabrik", "Büro", "Wohnhaus"], "Dachabschluss")
+    if "stuetze" in i: return ("Stütze/Träger", ["Tankstelle", "Werkstatt", "Industrie/Fabrik", "Laden/Supermarkt"], "Stahlstütze")
+    if "blende" in i: return ("Dach/Aufbau", ["Tankstelle", "Werkstatt", "Industrie/Fabrik"], "Vordach-Blende")
     if "eckpfeiler" in i or "abschlussprofil" in i or "fassade" in i: return ("Fassade", ["Wohnhaus", "Laden/Supermarkt", "Büro", "Werkstatt"], "Fassade")
     return ("Allgemein", ["unzugeordnet"], "Sonstiges")
 
@@ -37,10 +39,20 @@ def paket_von(pfad):
     return top
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--pc-root", default="I:/LordSurvival"); ap.add_argument("--trocken", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--pc-root", default="I:/LordSurvival"); ap.add_argument("--trocken", action="store_true"); ap.add_argument("--aktualisiere", default="", help="Paket-Vorsilbe (z. B. welle15): Maße/Bounding-Box bereits eingetragener Blöcke neu aus der GLB lesen")
     a = ap.parse_args()
     nb = os.path.join(a.pc_root, "_neue_bloecke"); kat = os.path.join(nb, "LORDSURVIVAL_BLOCK_MASTERKATALOG.json")
     j = json.load(open(kat, encoding="utf-8"))
+    if a.aktualisiere:
+        n = 0
+        for e in j["eintraege"]:
+            if not e["paket"].startswith(a.aktualisiere): continue
+            pth = e["zielpfad_pc"].replace("I:\\LordSurvival", a.pc_root).replace("\\", "/")
+            g = glb_json(pth)
+            if not g: continue
+            mn, mx = bbox(g); sz = [round(mx[i] - mn[i], 3) for i in range(3)]
+            e.update(masse_m=f"{sz[0]} x {sz[1]} x {sz[2]} m (B x H x T)", groesse_m={"breite": sz[0], "hoehe": sz[1], "tiefe": sz[2]}, bbox_min=[round(v, 4) for v in mn], bbox_max=[round(v, 4) for v in mx]); n += 1
+        json.dump(j, open(kat, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1); print(n, "Einträge aktualisiert"); return
     have = {e["datei"] for e in j["eintraege"]}
     best = {}
     for p in glob.glob(os.path.join(nb, "**", "*.glb"), recursive=True):
