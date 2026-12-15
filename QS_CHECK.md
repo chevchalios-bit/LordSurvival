@@ -6,5 +6,5 @@
 - **G:** Ursache: MathF.Sin/Cos/Pow/Exp (Water.cs ab ls-gen-2.0, Landscape.cs/LandWater.cs ab 2.5) liefern unter Windows (ucrt) andere letzte Bits als unter Linux (glibc). Beleg: Code von f4c1708 gibt auf diesem PC DE448B79…; Messung 200.000 Werte: Sin 275, Cos 269, Tan 45, Exp 22, Pow 15 Abweichungen vom korrekt gerundeten Wert.
 - **M:** –
 - **P:** keine Laufzeitänderung (nur Testkonstanten).
-- **V:** Testlauf PoiBlocksTest + LandscapeOldWorldTest auf dem PC: siehe Nachtrag unten.
+- **V:** PC (Windows, i5-13600KF, Debug-Build neu gebaut) LS_TEST=LandscapeOldWorldTest,PoiBlocksTest: 23 bestanden, 0 fehlgeschlagen. Beide zuvor roten Tests grün (Windows 2.0 DE448B79…, 1.9 7C970C7C…, 2.5 und 3.0 in PoiBlocksTest). Volle Suite auf Branch nicht gelaufen.
 - **Master-Abgleich:** Regel „alte Seeds bit-gleich“ bleibt je Plattform geprüft. Plattformübergreifende Gleichheit ist damit nicht belegt (Weg A bleibt offen).
