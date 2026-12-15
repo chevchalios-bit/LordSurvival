@@ -29,6 +29,7 @@ public static class EndgrafikTest
         Try("Endgrafik: Schwadendichte nach Wetter, Stufe aus = 0", Schwaden);
         Try("Endgrafik: Abendhimmel oben grau statt mauve (Z3), Gegenprobe alter Zenit mauve", AbendHimmel);
         Try("Endgrafik: Himmels-Hash ganzzahlig (keine Facettenkanten in Schleierwolken, Fund 15.12.)", HimmelHash);
+        Try("Endgrafik: Lichtschächte nur bei tiefer klarer Sonne, mittags/bedeckt/nachts neutral, verdrahtet", Lichtschacht);
         Try("Endgrafik: EnvController mit Farbabstimmung 0 = ACES, Sättigung 0,92, keine LUT; 1 = AgX + LUT", Umgebung);
         return res;
     }
@@ -159,5 +160,23 @@ public static class EndgrafikTest
         bool alt = sh.Contains("fract(p * vec2(123.34, 456.21))");
         bool neu = sh.Contains("uvec2 v = uvec2(ivec2(floor(p))");
         return (!alt && neu, $"alter Hash {(alt ? "noch drin" : "weg")}, Ganzzahl-Hash {(neu ? "da" : "fehlt")}");
+    }
+
+    private static (bool, string) Lichtschacht()
+    {
+        var mittag = Endgrafik.Lichtschacht(0f, 1f, 0f);
+        var bedeckt = Endgrafik.Lichtschacht(1f, 1f, 1f);
+        var nacht = Endgrafik.Lichtschacht(1f, 0f, 0f);
+        var tief = Endgrafik.Lichtschacht(1f, 1f, 0f);
+        var halb = Endgrafik.Lichtschacht(0.5f, 1f, 0.3f);
+        bool neutral = mittag == (1f, 0f) && bedeckt == (1f, 0f) && nacht == (1f, 0f);
+        bool stark = tief.energie > 3f && tief.dichte > 0.005f;
+        bool monoton = halb.energie > 1f && halb.energie < tief.energie && halb.dichte < tief.dichte;
+        // Verdrahtung: EnvController setzt Volumenenergie der Sonne und Zusatzdichte, mit LS_AUS=lichtschaechte abschaltbar.
+        var src = System.IO.File.ReadAllText(ProjectSettings.GlobalizePath("res://src/Env/EnvController.cs"));
+        bool draht = System.Text.RegularExpressions.Regex.IsMatch(src,
+            @"if\s*\(!Aus\(""lichtschaechte""\)\)\s*\{[^}]*Endgrafik\.Lichtschacht\([^}]*Sun\.LightVolumetricFogEnergy\s*=[^}]*VolumetricFogDensity\s*\+=");
+        return (neutral && stark && monoton && draht,
+            $"mittag {mittag.energie:0.00}/{mittag.dichte:0.0000}, bedeckt {bedeckt.energie:0.00}, nacht {nacht.energie:0.00}, tief {tief.energie:0.00}/{tief.dichte:0.0000}, halb {halb.energie:0.00}, verdrahtet {draht}");
     }
 }

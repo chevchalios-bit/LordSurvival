@@ -397,6 +397,12 @@ public partial class EnvController : Node3D
         Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt + 0.0016f * Mist;
         Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt + 0.025f * Mist;
         Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
+        if (!Aus("lichtschaechte"))
+        {
+            var (ls, ld) = Endgrafik.Lichtschacht(moon ? 0f : low, day, Cloud);
+            Sun.LightVolumetricFogEnergy = ls;
+            Env.VolumetricFogDensity += ld;
+        }
         EndgrafikAnwenden();
         if (_schwaden != null && _schwaden.Visible)
         {

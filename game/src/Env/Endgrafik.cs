@@ -135,6 +135,16 @@ public static class Endgrafik
         return d * (stufe >= 2 ? 1.15f : 1f);
     }
 
+    /// <summary>Lichtschächte (Godrays, Kap. 04a/04b): Bei tief stehender Sonne und wenig Wolken streut die Sonne stärker in den
+    /// Volumennebel, die Baum- und Hausschatten schneiden darin sichtbare Strahlen aus. Rückgabe: (Volumenenergie der Sonne,
+    /// Zusatzdichte des Volumennebels). Mittags und bei Bedeckung neutral (1, 0), damit die Fernsicht klar bleibt.</summary>
+    public static (float energie, float dichte) Lichtschacht(float sunLow, float day, float cloud)
+    {
+        float k = Math.Clamp(sunLow, 0f, 1f) * Math.Clamp(day, 0f, 1f) * (1f - Math.Clamp(cloud, 0f, 1f));
+        k = k * k * (3f - 2f * k);
+        return (1f + 3f * k, 0.006f * k);
+    }
+
     /// <summary>Halbe Kantenlänge der Schwadenbox: so weit reicht der Volumennebel (VolumetricFogLength 120 m).</summary>
     public const float SchwadenRadius = 120f;
 
