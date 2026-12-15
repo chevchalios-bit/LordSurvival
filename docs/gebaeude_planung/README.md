@@ -35,3 +35,6 @@ Jedes Gebäude bekommt alle Blöcke, die es glaubwürdig und detailreich machen,
 2. **Gasthof (Plan 13) und Bank (Plan 25) bekommen eigene Gebäudearten** (`BuildingKind`-Vergabe nur durch den POI-Designer, nur anhängen): Auftrag an POI-Designer.
 
 Stand 15.12. 08:10: BuildingKind.Inn und BuildingKind.BankBranch angelegt (POI-Designer, g9tovz a2d9e86c); Vollblock für Nutzbauten steht in BAUANLEITUNG §14.
+
+## Regel „Eigene Blöcke vor Fab-Assets“ (Lord 15.12. 08:41)
+Beim Planen und Bauen von Gebäuden werden **bevorzugt unsere eigenen Blöcke** (`ls_block_*`, Basisblöcke, Billboard-Gestellblöcke) verwendet, nicht Fab-/Fremd-Assets. Reihenfolge: 1. Basis-/Katalogblock, 2. neuer eigener Block (Fehlliste), 3. nur wenn beides nicht glaubwürdig geht: freigegebenes Fremdmodell (Lizenz in `LIZENZEN.md`). In den Bau-Blättern gelten die als „Roh Fab/Sketchfab/Poly Haven“ genannten Modelle daher nur als **Übergangslösung** und stehen zusätzlich in `FEHLLISTE_GESAMT.md` Abschnitt „Fab-Ersatz“ als Eigenbau-Wunsch.
