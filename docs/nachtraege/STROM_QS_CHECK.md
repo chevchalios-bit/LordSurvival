@@ -1,0 +1,50 @@
+# QS_CHECK – Strom, Fallen, Geschütztürme (Game Designer, 15.12.2026)
+
+Branch `claude/project-thread-c37n3u`, Stand siehe Abgabe-Nachricht. Design: `docs/STROM_FALLEN_GESCHUETZE.md`. Nachtrag-Entwurf: `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md`.
+
+## A – Auftrag
+Lord 15.12. 10:04–10:07 (Koordinator-Weitergabe): Stromsystem wie UL (Generatoren, Batterien, Solar, Leitungen, Schalter, Verbraucher) für alles; Lampen nur mit Strom; Stahl-/Schwertüren und -tore nur mit Strom (Kurbel als Notbetrieb); elektrische Fallen und Geschütztürme mit allen 7-Days-Eigenschaften (Munitionsinventar, Strom, Einstellungen, Kamera-Vorschau). Erst Design, Nachtrag-Entwurf, dann Code mit Tests. **Dieser Schritt = Regelkern, Daten, Speichern, Tests.** Noch nicht: Einbau in Welt/Blöcke, Fenster (UI), Rezepte/Gegenstände, Modelle (Design Abschnitt 11).
+
+## G – Code und Tests
+- Neu: `game/src/Power/` (PowerData, PowerGrid, Defense = TurretSystem/TrapSystem/AmmoSlots/TargetSet/IDefenseSink, DoorPower, TurretCameraPreview, PowerWorld, StromTest), `game/data/strom.json` (eingebettet über `data/*.json`).
+- Geändert: `SaveData.Power` (ein Feld, alte Stände laden leer), TestRunner bindet `StromTest` ein.
+- `LS_TEST=StromTest`: 15/15 bestanden (R-P1 … R-P12 + Leistung). Gegenprobe Belegung: 16-B-Ballast in `PowerWorld.Update` → Test rot (144.000 B / 3600 Bilder).
+- Volle Suite: siehe Abschnitt „Suite“ unten.
+- Hash/Seeds: keine Änderung an WorldGen; bitgleich (SeedDeterminism in der Suite).
+- Kein `.uid`, kein `tests/results` eingecheckt.
+
+## M – Maßstab
+Leitungslänge 14 m (Blockraster 1 m), Klingenrotor 1,4 m Radius (Welle-11-Modell 2,8 m Durchmesser), Turmhöhe Mündung 0,8 m (Welle 11 Pitch-Pivot 0,82 m), Zaunbreite 0,5 m. Keine Modelländerung.
+
+## P – Leistung (vorher/nachher)
+| | vorher | nachher |
+|---|---|---|
+| Posten „Fallen und Geschütze“ (docs/LEISTUNG.md 0,40 ms) | nicht vorhanden („noch ohne Stoppuhr“) | Mittel **0,047 ms** je Bild, längstes 1,3 ms (Cloud, Debug, Ausreißer), 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten, 60 s |
+| Belegung je Bild | – | **0 B** in 3600 Bildern |
+| Kamera-Vorschau | – | 0 Kosten bei geschlossenem Fenster (SubViewport existiert nur offen) |
+Release-Messung L8 auf Lords PC steht aus (Leistungsprüfer), da noch kein Einbau in die Spielszene.
+
+## V – Vorbild (UL / 7 Days)
+Werte aus UL 2.7 Config (gelesen 15.12. auf Lords PC, nur lesen): Generatoren 1–7 (PowerOutput/FuelMax/FuelRate), Solar 5, Wind 4, Batterien 3 (Output/Capacity/ChargeRate), Gatling (alle Kampfwerte), Klingenfalle 2/3, Elektrozaun 2/3, Stachelplatte, Flammenfalle, Lichter 5 W, Stromtüren 5 W, Rezepte (Werkbank/Ballistik). 7-Days-Werte (Wiki): MP-Turm 30 m/22 Schaden/3×300, Schrot-Turm 15 m/9 Schaden/3×150, Zielwahl Selbst/Verbündete/Fremde/Gegner, Kamera-Vorschau, Zaun 6/s × 4 s, 1,5 s Immunität, aus unter 50 HP, 14 m. Windkurve aus Lords Mod (Lord > UL). Annahmen offen gelistet (Design Abschnitt 10).
+
+## Master-Abgleich (Liste Z, wörtliche Zitate Master v19)
+| Funktion | Kapitel | Zitat |
+|---|---|---|
+| PowerGrid (Netz, Schalter, Relais, Zeit, Sensor, Batterie, Solar) | 11 „Netz“ | „Erzeuger, Solarversorgung, Batterien, Verbraucher, Leitungen, Schalter, Relais, Zeitsteuerung, Signale, Beleuchtung, Türen und elektrische Basisobjekte als verbundenes Netz speichern. Leistung, Ladezustand und Schaltzustand getrennt anzeigen.“ |
+| Speichern/Laden mit laufender Zeitschaltung (R-P12) | 11 „Probe“ | „Stromversorgung bei laufender Zeitschaltung unterbrechen. … den Host neu starten. Sitz, Inventar und Energie vergleichen.“ |
+| TrapSystem, TurretSystem | 10g | „Holz- und Eisenstacheln, Stacheldraht, Klingenfalle, Elektrozaun, Pfeilfalle, Flammenfalle, Selbstschussanlagen (Schrot, Automatik) und Minen. Sie nutzen sich ab, brauchen Strom bzw. Munition, und Gegner können sie angreifen.“ |
+| Leistungstest | 10g „Leistungsziel“ | „CPU-Budget dort mit eigenen Posten für Zerstörung (0,5 ms) und Fallen/Geschütze (0,4 ms).“ |
+| Elektrische Stationen als Verbraucher | 08 | „Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten.“ |
+| UL-Werte | Nachtrag K | Undead Legacy als allgemeines Vorbild der Spielmechanik |
+| DoorPower | (neu, Nachtrag-Entwurf c) | Lord 15.12.: „Bestimmte Türen/Tore nur mit Strom – alle aus Stahl oder sehr dick/schwer“ |
+| Lampen | (neu, Nachtrag-Entwurf b) | Lord 15.12.: „Lampen brauchen Strom, sonst aus.“ |
+
+## Bilder
+Keine: dieser Schritt hat keine sichtbare Änderung im Spiel (Regelkern ohne Einbau). Vorher/Nachher-Spielbilder und 7-Days-Vergleich kommen mit dem Einbau-PR (Turmfenster, Kamera-Vorschau, Fallen in der Basis).
+
+## Suite
+Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 12:07–12:27 UTC: **290 bestanden, 0 fehlgeschlagen** (vorher 259/275 je nach Stand, neu +15 StromTest).
+
+- Seed: `| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 72883BF3E4901A59, 33 Orte, Erzeugung 4564 ms |`
+- Leistung im Suitenlauf: `| bestanden | Leistung L8-Posten Fallen/Geschütze: 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten – Zeit je Bild und 0 B Belegung | Mittel 0.045 ms, längstes 0.666 ms je Bild (inkl. Zielbefüllung), Belegung 0 B in 3600 Bildern (0 Bilder mit Belegung, erstes -1); 5118 Schuss, 467 Fallentreffer, 300 Knoten |`
+- Rauchtest (`--smoke`) nicht nötig: keine Welt-/POI-Änderung.
