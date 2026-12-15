@@ -95,3 +95,18 @@ Lord 15.12.: „sehr viele Privathäuser in sehr vielen Variationen, gleiche Typ
 6. Spezialgruppen der ungeplanten Typen (Abschnitt 4), beginnend mit Bahnhof, Schule, Industrie, Wasser/Energie.
 7. Möbel-Eigenbau statt Fab nach Entscheid in Abschnitt 2.
 Hausbau ruht, bis 1–5 fertig und im Spielkatalog angemeldet sind (Lord 15.12.).
+
+## 7. Varianten- und Zustandsregel (Lord 15.12. 09:25: „nicht an Blöcken geizen, gerne mehrere Varianten von einem Block in verschiedenen Zuständen“)
+Gilt für **jeden** Block und jedes Asset in allen Fehllisten (P1–P23, Abschnitte 2–6), auch wenn die Zeile nur einen Namen nennt.
+**Zustands-Matrix je Blockfamilie (Minimum):**
+| Zustand | Suffix | Inhalt |
+|---|---|---|
+| heil / intakt | `_heil` (Basis, ohne Suffix) | sauber, leichte Gebrauchsspuren |
+| verwittert | `_verwittert` | Farbe blättert, Rost, Moos, Schmutz nach Ursache (Regen unter Rinne, Rost an Schraube) |
+| beschädigt | `_beschaedigt` | Löcher, Risse, verbogen, Scheibe gesprungen, Teile fehlen |
+| zerstört | `_zerstoert` | Trümmer-/Ruinenform, bleibt Block mit Kollision nach Form |
+| je nach Art zusätzlich | `_umgekippt`, `_verbrannt`, `_ueberwuchert`, `_zerbrochen` | Möbel/Schilder/Lampen/Zäune/Tore |
+**Mehrere Geometrie-Varianten je Zustand:** mind. 3 Varianten (a/b/c) für häufige Blöcke (Wand, Dach, Zaun, Tür, Fenster, Schild, Lampe, Möbel, Deko), mind. 2 für seltene Spezialblöcke. Varianten unterscheiden sich in Form/Detail, nicht nur in der Farbe (Farbvarianten über TA/Material).
+**Benennung:** `ls_block_<familie>_<name>_<zustand>_<a|b|c>`; Animationsblöcke (Türen, Tore, Rolltore, Klappen) behalten Clips `open`/`close` in jedem Zustand, in `_zerstoert` fest offen oder ohne Clip.
+**Reihenfolge:** erst `heil` + `beschaedigt` + `zerstoert` je Familie (Mindestsatz, damit Gebäude-Zustände heil/zerstört/völlig zerstört bauen können, Master S23 c), dann `verwittert`/Sonderzustände. Jeder Block mit QS_CHECK, PBR, gleiche Qualität wie `_neue_bloecke`.
+**Zählung:** Die Zahlen in den Fehllisten sind Familien; Block-Bauer meldet die Ist-Zahl der Zustände × Varianten zurück, Planer rechnet den Abgleich neu.

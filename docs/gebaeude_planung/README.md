@@ -43,3 +43,6 @@ Beim Planen und Bauen von Gebäuden werden **bevorzugt unsere eigenen Blöcke** 
 Entscheid 15.12. 09:32 (Lord „Jeweils verschieden“): zwei Kirchen und zwei Krankenhäuser, je einmalig (siehe 05_kirche_bau.md, 07_krankenhaus_bau.md). Plan-Dateien 05/07 müssen entsprechend getrennt werden (Auftrag an POI-Designer/Plan-Pflege).
 
 Stand 15.12. 09:35: BuildingKind für die Doppelungen angelegt (POI-Designer, g9tovz 164d7f5f): Church = St. Jakob (Kirchplatz 1), ChurchYard = St.-Jakobus & Stadtfriedhof (Kirchgasse 2), Hospital = Kreiskrankenhaus, Clinic = Rabenmark-Klinikum. Plan 05/05b, 07/07b.
+
+## Lord 15.12. 09:25 – Varianten und Zustände
+„Nicht an Blöcken geizen, gerne mehrere Varianten von einem Block in verschiedenen Zuständen.“ Umgesetzt als Zustands-Matrix (heil, verwittert, beschädigt, zerstört, je Art umgekippt/verbrannt/überwuchert) mit mind. 3 Geometrie-Varianten je häufiger Familie, siehe `FEHLLISTE_MASTER.md` Abschnitt 7. Gilt für alle Fehllisten.
