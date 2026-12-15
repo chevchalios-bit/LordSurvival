@@ -8,15 +8,16 @@ Quellen (alle nur lesend):
   game/assets/neue_bloecke/neue_bloecke.json            Anmeldung im Spielkatalog (dm:<id>), optional
 Aufruf:  python tools/block_katalog.py [Projektwurzel]   -> docs/BLOCK_KATALOG.md und docs/BLOCK_KATALOG.html
 Nur Standardbibliothek."""
-import json, re, sys, html, collections
+import json, re, sys, html, collections, os
 from pathlib import Path
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else '.').resolve()
+pc = Path(os.environ.get('LS_PC_ROOT', str(root))).resolve()   # PC-Hauptordner mit _neue_bloecke und docs/poi_plaene (ungetrackt), falls root ein Worktree ist
 def rd(p):
     p = root / p
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
 
-master = rd('_neue_bloecke/LORDSURVIVAL_BLOCK_MASTERKATALOG.json') or {'eintraege': [], 'lore_pois': {}}
+master = (json.loads((pc / '_neue_bloecke/LORDSURVIVAL_BLOCK_MASTERKATALOG.json').read_text(encoding='utf-8')) if (pc / '_neue_bloecke/LORDSURVIVAL_BLOCK_MASTERKATALOG.json').exists() else None) or {'eintraege': [], 'lore_pois': {}}
 poi = rd('docs/poi_katalog.json') or {'formen': []}
 reg = rd('game/assets/neue_bloecke/neue_bloecke.json')
 angemeldet = set((reg or {}).get('teile', {}).keys())
@@ -24,7 +25,7 @@ lore = master.get('lore_pois', {})
 
 # --- Pläne
 plaene = {}
-pd = root / 'docs/poi_plaene'
+pd = pc / 'docs/poi_plaene'
 if pd.exists():
     for f in sorted(pd.glob('*.md')):
         if f.name.lower() == 'readme.md': continue
@@ -58,7 +59,7 @@ for e in master['eintraege']:
     art = ROLLE.get(gb.get('einbau_rolle'), gb.get('einbau_rolle') or e['typ'])
     if e['typ'] == 'schiene': art = 'Straße/Gleis'
     items.append(dict(id=e['id'], name=e['name'], quelle='GLB ' + e['paket'], art=art, sub=e['typ'], gebaeude=gb.get('gebaeude_typen') or ['unzugeordnet'],
-                      lore=e.get('lore_poi_keys') or [], masse=e.get('masse_m', ''), status='im Spiel' if e['id'] in angemeldet else ('auf PC' if (root / e['zielpfad_pc'].replace('I:\\LordSurvival\\', '').replace('\\', '/')).exists() else 'nur Box'),
+                      lore=e.get('lore_poi_keys') or [], masse=e.get('masse_m', ''), status='im Spiel' if e['id'] in angemeldet else ('auf PC' if (pc / e['zielpfad_pc'].replace('I:\\LordSurvival\\', '').replace('\\', '/')).exists() else 'nur Box'),
                       animiert=bool(e.get('animiert')), remaster=bool(e.get('remaster'))))
 
 # --- Fehllisten (geplant)

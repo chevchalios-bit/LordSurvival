@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Pflegt GLB-Bloecke, die auf dem PC liegen, aber noch nicht im Masterkatalog stehen, in LORDSURVIVAL_BLOCK_MASTERKATALOG.json nach
+(Welle 14 Vordaecher/Markisen/Schaufenster, Dachrinnen/Fallrohre K1, Attika K1, spaeter neue Pakete des Block-Bauers).
+Aufruf: python tools/katalog_nachpflegen.py [--pc-root I:/LordSurvival] [--trocken]
+Bei mehreren Kopien gleichen Namens gewinnt die neueste Datei (Remaster). Vorher wird der Katalog nach _neue_bloecke/_backup_katalog_vor_nachpflege_<datum>/ gesichert.
+Masse kommen aus der Bounding-Box der GLB (POSITION-Accessor), Animationen aus dem GLB-JSON. Nur Standardbibliothek."""
+import argparse, glob, json, os, shutil, struct, datetime
+
+SKIP = ("_backup", "pruefung", "preview", "szenen", "werk/", "_arbeit", "vorschau")
+
+def glb_json(p):
+    with open(p, "rb") as f:
+        h = f.read(12)
+        if h[:4] != b"glTF": return None
+        n, t = struct.unpack("<II", f.read(8))
+        return json.loads(f.read(n).decode("utf-8"))
+
+def bbox(g):
+    mn = [1e9] * 3; mx = [-1e9] * 3
+    for m in g.get("meshes", []):
+        for pr in m.get("primitives", []):
+            a = g["accessors"][pr["attributes"]["POSITION"]]
+            for i in range(3):
+                mn[i] = min(mn[i], a["min"][i]); mx[i] = max(mx[i], a["max"][i])
+    return mn, mx
+
+def klassifiere(i):
+    if "vordach" in i or "markise" in i: return ("Dach/Aufbau", ["Tankstelle", "Werkstatt", "Laden/Supermarkt", "Gastronomie"], "Vordach/Markise")
+    if "schaufenster" in i: return ("Fenster", ["Laden/Supermarkt", "Gastronomie", "Büro"], "Schaufenster")
+    if "dachrinne" in i or "fallrohr" in i: return ("Dach/Aufbau", ["Wohnhaus", "Bauernhof", "Laden/Supermarkt", "Industrie/Fabrik"], "Entwässerung")
+    if "attika" in i: return ("Dach/Aufbau", ["Laden/Supermarkt", "Industrie/Fabrik", "Büro", "Wohnhaus"], "Dachabschluss")
+    if "eckpfeiler" in i or "abschlussprofil" in i or "fassade" in i: return ("Fassade", ["Wohnhaus", "Laden/Supermarkt", "Büro", "Werkstatt"], "Fassade")
+    return ("Allgemein", ["unzugeordnet"], "Sonstiges")
+
+def paket_von(pfad):
+    top = pfad.replace("\\", "/").split("/")[0]
+    return top
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--pc-root", default="I:/LordSurvival"); ap.add_argument("--trocken", action="store_true")
+    a = ap.parse_args()
+    nb = os.path.join(a.pc_root, "_neue_bloecke"); kat = os.path.join(nb, "LORDSURVIVAL_BLOCK_MASTERKATALOG.json")
+    j = json.load(open(kat, encoding="utf-8"))
+    have = {e["datei"] for e in j["eintraege"]}
+    best = {}
+    for p in glob.glob(os.path.join(nb, "**", "*.glb"), recursive=True):
+        rel = os.path.relpath(p, nb).replace("\\", "/")
+        if any(s in rel.lower() for s in SKIP) or "/glb/" not in "/" + rel and "/" in rel and False: continue
+        b = os.path.basename(p)
+        if b in have or not b.startswith(("ls_block_", "bb_block_")): continue
+        if b not in best or os.path.getmtime(p) > os.path.getmtime(best[b]): best[b] = p
+    neu = []
+    for b, p in sorted(best.items()):
+        g = glb_json(p)
+        if not g: continue
+        mn, mx = bbox(g); sz = [round(mx[i] - mn[i], 3) for i in range(3)]
+        id_ = b[:-4]; rel = os.path.relpath(p, nb).replace("\\", "/"); art, gt, rolle = klassifiere(id_)
+        clips = [x.get("name") for x in g.get("animations", [])]
+        neu.append({"id": id_, "datei": b, "paket": paket_von(rel), "zielpfad_pc": "I:\\LordSurvival\\_neue_bloecke\\" + rel.replace("/", "\\"), "typ": "baublock",
+                    "name": id_.replace("ls_block_", "").replace("_", " ").title(), "masse_m": f"{sz[0]} x {sz[1]} x {sz[2]} m (B x H x T)", "raster": None,
+                    "groesse_m": {"breite": sz[0], "hoehe": sz[1], "tiefe": sz[2]}, "bbox_min": [round(v, 4) for v in mn], "bbox_max": [round(v, 4) for v in mx],
+                    "animiert": bool(clips), "clips": clips, "interaktion": "Taste E" if clips else "statisch", "collider": "ConcavePolygonShape3D (-col)",
+                    "gebaeude_bauer": {"gebaeude_typen": gt, "lore_pois": [], "einbau_rolle": art, "anschluss_hinweis": rolle + " (nachgepflegt 15.12.2026)"},
+                    "remaster": "remaster" in rel.lower() or None})
+    print(f"{len(neu)} Blöcke nachzupflegen")
+    for e in neu: print("  ", e["id"], e["masse_m"], e["paket"])
+    if a.trocken or not neu: return
+    bk = os.path.join(nb, "_backup_katalog_vor_nachpflege_" + datetime.date.today().strftime("%Y%m%d")); os.makedirs(bk, exist_ok=True)
+    if not os.path.exists(os.path.join(bk, os.path.basename(kat))): shutil.copy2(kat, bk)
+    j["eintraege"].extend(neu)
+    j["statistik"]["eintraege_gesamt"] = len(j["eintraege"])
+    json.dump(j, open(kat, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+    print("Katalog geschrieben, Sicherung:", bk)
+if __name__ == "__main__": main()
