@@ -43,7 +43,7 @@ Werte aus UL 2.7 Config (gelesen 15.12. auf Lords PC, nur lesen): Generatoren 1�
 Keine: dieser Schritt hat keine sichtbare Änderung im Spiel (Regelkern ohne Einbau). Vorher/Nachher-Spielbilder und 7-Days-Vergleich kommen mit dem Einbau-PR (Turmfenster, Kamera-Vorschau, Fallen in der Basis).
 
 ## Suite
-Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 12:07–12:27 UTC: **290 bestanden, 0 fehlgeschlagen** (vorher 259/275 je nach Stand, neu +15 StromTest).
+Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 12:07–12:27 UTC: **290 bestanden, 0 fehlgeschlagen** (davon 15 neu aus StromTest).
 
 - Seed: `| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 72883BF3E4901A59, 33 Orte, Erzeugung 4564 ms |`
 - Leistung im Suitenlauf: `| bestanden | Leistung L8-Posten Fallen/Geschütze: 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten – Zeit je Bild und 0 B Belegung | Mittel 0.045 ms, längstes 0.666 ms je Bild (inkl. Zielbefüllung), Belegung 0 B in 3600 Bildern (0 Bilder mit Belegung, erstes -1); 5118 Schuss, 467 Fallentreffer, 300 Knoten |`
