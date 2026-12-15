@@ -322,3 +322,16 @@ Ersatz: Fässer, Kanister, Reifen zuerst Poly Haven/Fab/CC0 (die Veredelung-Best
 
 ## Nachtrag 15.12. 10:45: 71 Blöcke zurückgezogen
 Auf Anweisung (Koordinator, Lord-Linie AAA/8 von 10) aus dem Spielindex genommen (`zurueckgezogen_nicht_aaa`, PC-Originale bleiben, reversibel): Theken inkl. Diner-Theken/-Sitznischen/-Hocker (alle Stile), Schweißtisch, Stahlregal, Werkzeugwand, Wellblechzaun, Tankstellen-Ausstattung (Poller, Preismast/-stele, Gasflaschenkäfig, Radstopper, Rammschutz). Nachbau in dieser Reihenfolge: Theken, Werkstatt-Ausstattung, Tankstelle, Wellblechzaun; Möbel (Sitznische, Hocker) bevorzugt Fab. Nachgebaute Blöcke bekommen dieselben IDs, sonst Verweis `ersetzt_durch` im Katalog. Offen: Wand-/Bodenwürfel und ihre Texturen bewerten (Wolkenrauschen = Fehler).
+
+## Neubewertung nach Qualitätstor 9 (Lord 15.12. 12:09: Mindestnote 9–10 für alles)
+Ehrliche Noten Block-Bauer (Nahbild, nicht Kontaktbogen):
+
+| Familie | Note | Was zur 9 fehlt | Status |
+|---|---:|---|---|
+| Theken P16/P17 (522 Blöcke, CC0-Texturen) | 8 | Rahmenleisten wirken grob gebürstet (Metal009 bei 1 m Kachel), Schiebetür/offene Fächer flach, Schubladen ohne sichtbare Laufschienen/Fugenfasen, Griffe nur Bügel, Weathering nur Textur ohne Kantenabrieb, Ecke innen: Schenkelfront sehr schmal | Nacharbeit, nicht weiter melden bis 9; GLBs bleiben lokal (nicht gepusht) |
+| Friedhof P14 | 8 | Moos/Verwitterung nur Textur | Nacharbeit |
+| Leuchten P12/P13 | 8 | Schirm-Verschmutzung nur Textur, Fassungen einfach | Nacharbeit |
+| Handkurbel P15 | 8 | Animation ok, Material einfach | Nacharbeit |
+| Alle zurückgezogenen (Wellblechzaun, Werkstatt-Ausstattung, Tankstelle, Vordach, Vollblock-Wand/Boden …) | unter 8 | siehe Abschnitte oben | bleiben zurückgezogen |
+
+Regel ab jetzt: registriert und gepusht wird nur bei ehrlicher 9 oder 10, Zahl steht in der QS_CHECK.
