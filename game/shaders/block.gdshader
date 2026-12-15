@@ -418,7 +418,7 @@ void fragment() {
 		float rostig = smoothstep(0.2, 0.6, metall);
 		// zusätzlich breite Schmutzfahne unter der Abtropfkante (0–1,4 m, wolkig), damit es auch zwischen den Läufern alt wirkt
 		float fahne = kante_d < 25.0 ? (1.0 - smoothstep(0.0, 0.6 + 0.8 * vnoise(vec2(along * 0.8, 5.0)), kante_d)) * (0.5 + 0.5 * vnoise(vec2(along * 3.1, wpos.y * 2.0))) : 0.0;
-		float st = clamp(max(schmutz, 0.5) * aw * (streak * 1.6 + fahne * 1.4), 0.0, 0.9);
+		float st = clamp(max(schmutz, 0.5) * aw * (streak * 1.6 * (1.0 + 0.6 * rostig) + fahne * 1.4 * (1.0 - 0.65 * rostig)), 0.0, 0.9);
 		float lum = dot(col, vec3(0.3, 0.59, 0.11));
 		// Schmutz ist grau-braun: entsättigt und dunkel, so hebt er sich auch von rotem Ziegel ab
 		vec3 grau = mix(vec3(lum), col, 0.35) * 0.38 + vec3(0.02, 0.018, 0.014);

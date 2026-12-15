@@ -65,3 +65,8 @@ bilder/TA-endgrafik/stufe6/r2b/: st6_r2b_tafel.jpg (je Zeile links vorher LS_AUS
 
 ## P – Leistung
 + 3 vnoise, 2 mix je Wandpixel außen, keine Texturabfrage. Liste P am PC (A/B LS_AUS=verwitterung) bleibt angemeldet.
+
+# Runde 2c (Bild-QS R2b: Gegenprobe Putz, zweite Stahlwand, P2 Stahl-Band)
+- block.gdshader: an Stahl/Blech Läufer ×1,6 stärker und Schmutzfahne ×0,35 schwächer → Rost liest sich als einzelne Läufer, nicht als Verlaufsband. Andere Baustoffe unverändert gegenüber R2b.
+- Bilder bilder/TA-endgrafik/stufe6/r2c/st6_r2c_tafel.jpg (1×-Ausschnitt, links vorher LS_AUS=verwitterung): Putz über Ziegelsockel mit Keller 1 (Kamera aussen:-8,2,-9:0,1.4,1), Stahl gleiche Kamera, Stahl Gegenseite mit Fenstern/Tür (aussen:8,2,10:0,1.4,0) für den Rhythmus. Shaderfehler 0.
+- Kopf enthält main-Merge 25017c9 (TestRunner beide Zeilen); Verwitterung/BaumScan/Endgrafik-Tests grün.
