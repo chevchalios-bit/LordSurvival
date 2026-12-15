@@ -132,7 +132,7 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
             fbox(m, dict(a=sch, zm=innen, zp=zp_base, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, -0.5, RZ, col=False)
         if front_solid:
             for (x0, x1) in runs(cellsF, xe):
-                fbox(m, dict(a=sch, zm=None, zp=zp_front, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, RZ, zf, col=False)
+                fbox(m, dict(a=sch, zm=(sch if ZELLEN else None), zp=zp_front, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, RZ, zf, col=False)
     # Kollision: ganzes Wandstueck, bei Durchbruch/Fenster zeilenweise
     for (a, b, xe) in grid_rows(art, y1):
         ym = (a + b) / 2

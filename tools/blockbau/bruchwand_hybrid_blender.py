@@ -53,7 +53,8 @@ import mathutils
 from mathutils.bvhtree import BVHTree
 cuts = []
 for n_, (dx, dz, R, sx, sz) in enumerate(((0, 0, 0.95, 1.1, 1.0), (random.uniform(0.5, 0.9) * random.choice((-1, 1)), random.uniform(-0.6, 0.7), 0.6, 1.0, 0.9), (random.uniform(-0.8, 0.8), random.choice((-1, 1)) * random.uniform(0.6, 0.9), 0.5, 1.2, 0.8))):
-    cuts.append(schneide_koerper(cx + dx, cz + dz, R + 0.15 * random.random(), sx, sz, n_))
+    G_ = 1.55 if satz >= 4 else 1.0   # Satz 4+: grosses Loch (Lord: darf auch groesser sein)
+    cuts.append(schneide_koerper(cx + dx * G_, cz + dz * G_, (R + 0.15 * random.random()) * G_, sx, sz, n_))
 dg = bpy.context.evaluated_depsgraph_get()
 trees = [BVHTree.FromObject(c, dg) for c in cuts]
 def inside(p, scale=1.0):
@@ -119,7 +120,23 @@ for comp, cfaces in comps:
         ang = rng.uniform(-0.09, 0.09); R_ = Matrix.Rotation(ang, 3, "Z"); sh = Vector((0, -rng.uniform(0.005, 0.03), 0))
         for v in comp: v.co = cc + R_ @ (v.co - cc) + sh
         jit += 1
-bmesh.ops.delete(bm, geom=[v for v in set(rem_v) if v.is_valid], context="VERTS")
+# Moertel ohne Halt: Frontschicht-Kernzellen (Moertelflaeche) entfernen, wenn kein Ziegel mehr davor steht -> Hintermauerwerk liegt frei
+rem_set = set(rem_v); brick_xz = []
+for comp, cfaces in comps:
+    comp = [v for v in comp if v.is_valid]; cfaces = [f for f in cfaces if f.is_valid]
+    if not comp or not cfaces or comp[0] in rem_set: continue
+    if matname(cfaces[0]).startswith("ls_klinker"):
+        cc = sum((v.co for v in comp), Vector()) / len(comp); brick_xz.append((cc.x, cc.z))
+import bisect
+brick_xz.sort(); xs_ = [b[0] for b in brick_xz]; mor = 0
+for comp, cfaces in comps:
+    comp = [v for v in comp if v.is_valid]; cfaces = [f for f in cfaces if f.is_valid]
+    if not comp or comp[0] in rem_set or not cfaces or not any(matname(f).startswith("ls_moertel") for f in cfaces): continue
+    cc = sum((v.co for v in comp), Vector()) / len(comp)
+    lo = bisect.bisect_left(xs_, cc.x - 0.16); hi = bisect.bisect_right(xs_, cc.x + 0.16)
+    if not any(abs(bz - cc.z) < 0.05 for bx, bz in brick_xz[lo:hi]): rem_set.update(comp); mor += 1
+print("Moertelzellen ohne Ziegel entfernt", mor, flush=True)
+bmesh.ops.delete(bm, geom=[v for v in rem_set if v.is_valid], context="VERTS")
 bm.to_mesh(me); bm.free()
 for c in cuts: bpy.data.objects.remove(c)
 print("entfernt", len(rem_v), "Randbrueche", cutn, "verschoben", jit, "Flaechen", len(me.polygons), flush=True)
