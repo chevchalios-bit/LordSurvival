@@ -141,27 +141,7 @@ internal static class Bauernhaus
             p.Props.Add((L(r.Range(5.0f, 5.5f), fl + 0.005f, r.Range(6.0f, 9.6f)), f.Groesse(new Vector3(0.21f, 0.01f, 0.3f)), "Papier", Mat.Plaster));
     }
 
-    /// <summary>Nach ApplyState: Statik-Probe (Settle auf einer Kopie); Requisiten, Deko, Türblätter, Kisten und Schläfer, deren Tragzelle
-    /// entfällt, kommen weg (nichts schwebt). Tragzelle = Zelle unter dem Fußpunkt.</summary>
-    static void OhneHalt(PoiBlocks.Plan p)
-    {
-        var q = new PoiBlocks.Plan { State = p.State };
-        foreach (var kv in p.Cells) q.Cells[kv.Key] = kv.Value;
-        foreach (var g in p.Ground) q.Ground.Add(g);
-        Settle(q);
-        bool Haelt(Vector3 foot)
-        {
-            int y = (int)MathF.Floor(foot.Y - 0.05f);
-            if (y < p.Yg - 1) return true;
-            return q.Cells.ContainsKey(((int)MathF.Floor(foot.X), y, (int)MathF.Floor(foot.Z)));
-        }
-        p.Props.RemoveAll(t => !Haelt(t.c - new Vector3(0, t.s.Y / 2, 0)));
-        p.Litter.RemoveAll(t => !Haelt(t.c - new Vector3(0, t.s.Y / 2, 0)));
-        p.Deko.RemoveAll(t => !Haelt(t.pos));
-        p.Leaves.RemoveAll(t => !Haelt(new Vector3(t.pos.X, t.y, t.pos.Y)));
-        p.ExtraCrates.RemoveAll(t => !Haelt(t.pos));
-        p.Sleepers.RemoveAll(t => !Haelt(t.pos));
-    }
+    static void OhneHalt(PoiBlocks.Plan p) => PoiBlocks.EntferneOhneHalt(p);
 
     static readonly Regex VarEnde = new(@"_v\d+$");
     static readonly (string a, string b)[] Modelltausch = { ("stuhl_holz_alt", "stuhl_holz_weiss") };

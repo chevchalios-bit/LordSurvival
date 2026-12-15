@@ -41,6 +41,7 @@ public partial class PoiVorschau
         var rng = new Rng(Rng.Mix(w.SeedHash, 0x9F1E5EEDUL));
         if (state != PoiState.Intakt && !p.OwnState) PoiBlocks.ApplyState(b, p, rng);
         PoiBlocks.Settle(p);
+        PoiBlocks.EntferneOhneHalt(p);   // Deko, Requisiten, Kisten, Schläfer ohne Tragzelle entfallen (Live-Test 13.12. Fund 1)
 
         PoiBlocks.PreviewPlinth = Sockel;
         if (float.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_SCHNITT"), System.Globalization.CultureInfo.InvariantCulture, out float schnitt))

@@ -361,6 +361,21 @@ public static class PoiPrefabTest
             s.SetCell((1, 0, 1)); if (!s.Dirty) errs.Add("Setzen nicht Dirty");
             return (errs.Count == 0, errs.Count == 0 ? $"Hauptmenü-Szene {haupt}, Editor-Szene vorhanden, Menüeintrag Editoren → POI-Editor, Hauptmenü-Knopf + Esc, Rückkehr sperrt Neustart per --poi-editor" : string.Join(" | ", errs));
         });
+        Try("POI-Prefab: Ruine/Zerstört – Deko, Requisiten, Kisten und Schläfer ohne Tragzelle schweben nicht (Live-Test 13.12. Fund 1)", () =>
+        {
+            var q = new PoiBlocks.Plan { Yg = 0 };
+            for (int y = 0; y <= 5; y++) if (y != 2) q.Cells[(0, y, 0)] = new PoiBlocks.Cell(BShape.Block, BMat.Beton, 0, PoiBlocks.Part.Wand);
+            q.Ground.Add((0, 0, 0));
+            PoiBlocks.Settle(q);   // y 3..5 haben keinen Halt mehr (Lücke bei y 2)
+            q.Deko.Add((new Vector3(0.5f, 1.0f, 0.5f), Vector2.Zero, "unten"));    // steht auf Zelle y 0: bleibt
+            q.Deko.Add((new Vector3(0.5f, 6.0f, 0.5f), Vector2.Zero, "oben"));     // steht auf Zelle y 5 (entfallen): weg
+            q.Sleepers.Add((new Vector3(0.5f, 6.0f, 0.5f), "x"));
+            q.ExtraCrates.Add((new Vector3(0.5f, 6.0f, 0.5f), "k"));
+            q.Props.Add((new Vector3(0.5f, 6.5f, 0.5f), new Vector3(0.5f, 1f, 0.5f), "p", Mat.Plaster));
+            PoiBlocks.EntferneOhneHalt(q);
+            bool ok = q.Cells.Count == 2 && q.Deko.Count == 1 && q.Deko[0].set == "unten" && q.Sleepers.Count == 0 && q.ExtraCrates.Count == 0 && q.Props.Count == 0;
+            return (ok, $"Zellen {q.Cells.Count}, Deko {q.Deko.Count}, Schläfer {q.Sleepers.Count}, Kisten {q.ExtraCrates.Count}, Requisiten {q.Props.Count}");
+        });
         return res;
     }
 

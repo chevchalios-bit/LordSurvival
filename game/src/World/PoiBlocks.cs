@@ -1102,6 +1102,28 @@ public static partial class PoiBlocks
         foreach (var k in p.Cells.Keys.Where(k => !p.Dist.ContainsKey(k)).OrderBy(k => k).ToList()) { p.DroppedCells.Add((k, p.Cells[k].Part)); p.Cells.Remove(k); p.Dropped++; }
     }
 
+    /// <summary>Nach ApplyState: Statik-Probe (Settle auf einer Kopie); Requisiten, Deko, Türblätter, Kisten und Schläfer, deren Tragzelle
+    /// entfällt, kommen weg (nichts schwebt; gilt auch für Ruine/Zerstört bei Prefab-POIs mit Obergeschoss-Deko). Tragzelle = Zelle unter dem Fußpunkt.</summary>
+    public static void EntferneOhneHalt(Plan p)
+    {
+        var q = new Plan { State = p.State };
+        foreach (var kv in p.Cells) q.Cells[kv.Key] = kv.Value;
+        foreach (var g in p.Ground) q.Ground.Add(g);
+        Settle(q);
+        bool Haelt(Vector3 foot)
+        {
+            int y = (int)MathF.Floor(foot.Y - 0.05f);
+            if (y < p.Yg - 1) return true;
+            return q.Cells.ContainsKey(((int)MathF.Floor(foot.X), y, (int)MathF.Floor(foot.Z)));
+        }
+        p.Props.RemoveAll(t => !Haelt(t.c - new Vector3(0, t.s.Y / 2, 0)));
+        p.Litter.RemoveAll(t => !Haelt(t.c - new Vector3(0, t.s.Y / 2, 0)));
+        p.Deko.RemoveAll(t => !Haelt(t.pos));
+        p.Leaves.RemoveAll(t => !Haelt(new Vector3(t.pos.X, t.y, t.pos.Y)));
+        p.ExtraCrates.RemoveAll(t => !Haelt(t.pos));
+        p.Sleepers.RemoveAll(t => !Haelt(t.pos));
+    }
+
     /// <summary>Träger einer Zelle: darunter (gleiche oder kleinere Spannweite), seitlich mit kleinerer Spannweite, bei Schräge/First auch schräg darunter. Kreisfrei.</summary>
     public static List<(int x, int y, int z)> SupportsOf(Plan p, (int x, int y, int z) c)
     {
