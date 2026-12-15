@@ -478,7 +478,7 @@ public static class WandBruch
                     if (!bricht)
                     {
                         // vordere Lage: Randstein gelockert (Mörtel gerissen), in Schlagrichtung eingedrückt und leicht verdreht
-                        if (k == 0 && Hash(j, (int)MathF.Round(s * 100f), k + 23, e.Seed) < 0.25f)
+                        if (k == 0 && Hash(j, (int)MathF.Round(s * 100f), k + 23, e.Seed) < 0.28f)   // material_defs/ziegel.json bruch.rand_verdreht
                         {
                             float hz = Hash(j, (int)MathF.Round(s * 100f), k + 29, e.Seed), hd = Hash(j, (int)MathF.Round(s * 100f), k + 37, e.Seed);
                             var g = new Vector3(en - s - 0.006f, rh - 0.008f, MathF.Min(0.115f, z1 - z0));
@@ -488,7 +488,7 @@ public static class WandBruch
                             float nah = 1f - Math.Clamp(dn / MathF.Max(0.01f, rz * faktorN * 1.3f), 0f, 1f);
                             var verschub = -r.N * (0.005f + 0.025f * nah * (0.5f + hz)) + (r.U * tc.X + r.V * tc.Y) * 0.008f * hd;
                             var achse = (r.U * -tc.Y + r.V * tc.X).Normalized();
-                            var rot = new Basis(achse, (0.03f + 0.11f * nah) * (hd < 0.5f ? 1 : -1)) * new Basis(r.N, (hz - 0.5f) * 0.08f);
+                            var rot = new Basis(achse, (0.02f + 0.07f * nah) * (hd < 0.5f ? 1 : -1)) * new Basis(r.N, (hz - 0.5f) * 0.06f);   // bruch.verdrehung ≤ 0,09 rad
                             // Steinachsen: U entlang, V hoch, N Tiefe → Basis aus dem Rahmen
                             var b0s = new Basis(r.U, r.V, r.N);
                             l.Add(Kasten(W(r, s - 0.003f, j * rh - 0.003f, zz0), W(r, en + 0.003f, (j + 1) * rh + 0.003f, z0 + g.Z + 0.004f)));

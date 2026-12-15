@@ -2681,7 +2681,7 @@ public static partial class TestRunner
     {
         // Lord 8.12.: Haltbarkeit/Trefferpunkte vom Vorbild ableiten (materials.xml, blocks.xml). Werte, jede Form voll, Türen, Welt, Objekte, Umrechnung v3 → v4.
         var problems = new List<string>();
-        var want = new Dictionary<BMat, float> { [BMat.Holz] = 500, [BMat.Blech] = 1000, [BMat.Ziegel] = 1200, [BMat.Putz] = 500, [BMat.Beton] = 5000, [BMat.Stahlbeton] = 5000, [BMat.Stahl] = 10000 };
+        var want = new Dictionary<BMat, float> { [BMat.Holz] = 500, [BMat.Blech] = 1000, [BMat.Ziegel] = 1200, [BMat.Putz] = 500, [BMat.Beton] = 5000, [BMat.Stahlbeton] = BaseBuilder.StahlbetonHp, [BMat.Stahl] = 10000 };   // Stahlbeton eigener Wert (Lord 15.12. 22:30 „Beton und Stahlbeton unterschiedlich … auch für Zombies“)
         foreach (var (m, hp) in want)
             for (int s = 0; s < Blocks.Count; s++)
                 if (BaseBuilder.MaxHp((BShape)s, m) != hp) { problems.Add($"{m} Form {s}: {BaseBuilder.MaxHp((BShape)s, m)} statt {hp}"); break; }

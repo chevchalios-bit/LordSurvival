@@ -1,0 +1,51 @@
+# QS_CHECK Wandbruch: dynamische Löcher, Sprengen, Schutt (Stand 16.12. nachts, Zwischenstand)
+
+Branch `claude/project-thread-bsgyaw`. Thread „Wände dynamisch zerstörbar machen“. Ehrliche Selbstnote: **7 von 10**. Das ist noch keine Abgabe zur Freigabe (Ziel 9).
+
+## A – Aufgabe (Lord 15.12. 21:54–22:30)
+- Löcher entstehen dynamisch in jeder Größe, für Holz, Ziegel, Blech, Beton und Stahlbeton. Laufzeit-API `Structure.Einschlag(Einschlag)` mit Punkt, Richtung, Energie, Art (Schlag, Projektil, Explosion) und Seed. Gerechnet wird im Hintergrund-Task, übernommen auf dem Hauptfaden.
+- Ziegel brechen Stein für Stein entlang der Fugenkarte der Spieltextur (`stein_id.png`, 12 Reihen/m). Die Randsteine sind teils schräg gebrochen, teils gelockert (eingedrückt bis 3 cm, verdreht bis 0,09 rad, Werte aus `material_defs/ziegel.json` des Block-Bauers).
+- Beton bricht als Trichter aus Schollen, Stahlbeton zusätzlich mit freiliegender Bewehrung. Holz bricht Brett für Brett mit Splittern, Blech mit Delle und Riss.
+- Härte: Widerstand = MatHp/1200 nach 7DtD materials.xml. Holz 0,42, Blech 0,83, Ziegel 1, Beton 4,17, Stahlbeton 6,25 (StahlbetonHp 7500 gilt global, auch für Zombies und Spitzhacke: Test R-Z1/R-Z2).
+- Kollision folgt der Lochform: Jedes getroffene Teil bekommt eine eigene ConcavePolygonShape. Strahlen gehen durch Löcher, auch über Blockgrenzen (Test).
+- Schutt: Stücke fallen mit Jolt (höchstens 64 aktiv), werden danach eingefroren (MultiMesh) und gespeichert. Am Wandfuß entsteht ein Haufen (Kern plus Brocken, Schüttwinkel ~35°). Mehrere Einschläge an derselben Stelle lassen ihn wachsen. Er hat Kollision und wird gespeichert. Die Seitenregel gilt: Ohne Durchbruch fällt Schutt nur auf die Schlagseite (Test, Bild wb9). Nach einer Explosion liegt der Schutt auf der Abseite verstreut.
+- VFX (Staub, Splitter) kommt vom VFX-Thread und ist über `Structure.Eingeschlagen` angeschlossen.
+
+## G – Grundregeln
+- Nur eigene Geometrie und Texturen des Projekts, keine Fremdassets. Deutsch.
+- Alte Spielstände bleiben ladbar: Die neuen Felder `Einschlaege`, `Schutt` und `Haufen` sind optional, es gibt keinen Formatsprung.
+- Der alte Schadensstufen-Pfad ist unverändert. Alle Änderungen in Fracture.cs gelten nur mit `Field.EigeneFugen` (Wandbruch).
+- SeedDeterminism bleibt grün (72883BF3E4901A59 / DA19DCD1F680387A).
+
+## M – Master v19 (wörtlich)
+- Zeile 29, 04d: „Mindestens so viele Blockvarianten wie im Vorbild, formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.“ → Die Kollision folgt der Lochform.
+- Zeile 299: „Das Voxelraster dient der Zerstörbarkeit. … Bruchflächen zeigen das Innenmaterial.“ → Bruchflächen haben UV2 = Bruch, Ziegel-, Beton- und Holz-Innenmaterial.
+- Nachtrag C, Zeile 1703: „Trefferpunkte aller Baustoffe … aus materials.xml/blocks.xml des Vorbilds; Werkzeug-, Waffen-, Zombie- und Sprengstoff-Blockschaden aus items.xml/entityclasses.xml.“ → Die Härte ist umgesetzt. **Offen:** Dynamit 40 und Rakete 70 Zombieschläge sind geschätzt. Der Abgleich mit Lords items.xml braucht einen PC-Lauf über den Block-Bauer.
+
+## Quellenprüfung
+Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dupliziert), die Fugenkarte der Ziegeltextur, der Prototyp des Block-Bauers 58d0c7ba (nicht übernommen, weil sein Steinmaß nicht zur Textur passt; nur Ideen), 7DtD materials.xml (Haltbarkeit) und der VFX-Thread (eingemischt).
+
+## P – Leistung (Cloud, Software-Render, keine PC-Messung)
+- Berechne (Hintergrund): Dynamit 55–150 ms je Einschlag, Zombieschlag 1–5 ms. Lochnetz je Block ~90 ms (Hintergrund).
+- Hauptfaden: Übernahme, ConcavePolygon-Kollision je getroffenem Teil, Schutt-Starrkörper (≤ 64), Haufennetz (≤ 29×15 Punkte, ≤ 600 Brocken-Instanzen). **Nicht gemessen:** Bildzeit und B/Bild in der Hordennacht. Braucht den Leistungsprüfer (PC).
+
+## V – Vorher/Nachher und Bilder
+`/mnt/project-files/block_katalog/wandbruch/bilder/`:
+- wb_ziegel_dynamit_* (vorher, Note 6)
+- wb4/wb5 (Haufen, Note 7)
+- wb5_alle_dynamit_vorn (alle Materialien)
+- wb8_beton (ohne Rillen)
+- wb9_hammer_innen_* (Seitenregel)
+- wb10_rakete_* (Stahlbeton, Holz)
+
+Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
+
+## Tests
+- `WandBruchTest` 8/8: Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung.
+- `GameDesignTest` R-Z1/R-Z2 (Stahlbeton).
+- Volle Suite (16.12. nachts): 335/336, einziger Fehler VorbildHpTest erwartete Stahlbeton 5000 (Vorbild) – auf Lords eigenen Wert 7500 angepasst, danach grün. Rauchtest: siehe Übergabe.
+
+## Offen bis 9/10
+Blech (die Blöcke sind massive Würfel, der Bruch sieht falsch aus), Krater zu dunkel, Fugenrisse 2–5 mm, `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
+
+Anschlüsse (ruhende Threads, nicht geweckt): Spiel-Thread (Raketenwerfer, Dynamit, Schuss → `Structure.Einschlag`), Gegner-KI (Zombieschläge), Leistungsprüfer (Hordennacht-Budget), Feuer-Plan.
