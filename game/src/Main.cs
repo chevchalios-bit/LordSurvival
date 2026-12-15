@@ -1801,6 +1801,39 @@ public partial class Main : Node3D
                     _build.Settle();
                 }
             }
+            // h9) Strom, Fallen, Geschütze (Master v19 S22/10g, Prüfliste W Spielnachweis): echter Spielweg Rucksack „Aufstellen“ →
+            //     Fenster „Strom und Verteidigung“ (Benzin, Einschalten, Munition, Einrasten, Anschließen) → Turm dreht und schießt auf Zombie
+            {
+                var inv = _player.Inv;
+                var spot = SmokeFreeSpot();
+                await Teleport(spot);
+                string gen = "generator_benzin_2", tur = "geschuetz_smg";
+                inv.Add(gen, 1); inv.Add(tur, 1); inv.Add("munition_9x18", 120); inv.Add("benzin", 25);
+                OpenInventory(); bool pg = _hud.Press($"Aufstellen: {Inventory.Defs[gen].Name}");
+                await Teleport(spot + new Vector3(2.4f, 0, 0));
+                OpenInventory(); bool pt = _hud.Press($"Aufstellen: {Inventory.Defs[tur].Name}");
+                var pw = _power.World; int ti = pw.Turrets.Count - 1;
+                string gn = LordSurvival.Power.PowerData.DeviceName(gen), tn = pw.Turrets.Def[Math.Max(ti, 0)]?.Name ?? "?";
+                OpenPower();
+                bool pb1 = _hud.Press($"{gn}: Benzin nachfüllen"), pb2 = _hud.Press($"{gn}: einschalten"), pb3 = _hud.Press($"{tn}: Munition einlegen"),
+                     pb4 = (ti >= 0 && pw.Turrets.Locked[ti]) || _hud.Press($"{tn}: Munition einrasten"), pb5 = _hud.Press($"{tn}: an nächste Stromquelle anschließen");
+                CloseDialog();
+                int ammo0 = ti >= 0 ? pw.Turrets.Ammo[ti].Total : 0;
+                // Zombie 10 m vor dem Turm (Blickrichtung beim Aufstellen = Turmrichtung)
+                var sf = -_player.Cam.GlobalTransform.Basis.Z; sf.Y = 0; sf = sf.Normalized();
+                var tp = ti >= 0 ? new Vector3(pw.Turrets.X[ti], pw.Turrets.Y[ti], pw.Turrets.Z[ti]) : _player.GlobalPosition;
+                int zi = _sim.Spawn(tp.X + sf.X * 10f, tp.Z + sf.Z * 10f, _rnd, ZState.Idle);
+                float hp0 = zi >= 0 ? _sim.Hp[zi] : 0; int kills0 = _power.Kills;
+                for (int k = 0; k < 600 && zi >= 0 && _sim.State[zi] != ZState.Free && _sim.Hp[zi] >= hp0; k++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                bool hit = zi >= 0 && (_sim.State[zi] == ZState.Free || _sim.Hp[zi] < hp0);
+                int ammo1 = ti >= 0 ? pw.Turrets.Ammo[ti].Total : 0;
+                bool powered = ti >= 0 && pw.Grid.Powered[pw.Turrets.Node[ti]];
+                bool ok = pg && pt && ti >= 0 && pb1 && pb2 && pb3 && pb4 && pb5 && powered && hit && ammo1 < ammo0;
+                SmokeLine($"RAUCHTEST Strom (W): Aufstellen Generator/Turm {pg}/{pt}, Fenster Benzin/Ein/Munition/Einrasten/Anschließen {pb1}/{pb2}/{pb3}/{pb4}/{pb5}, Strom {powered}, Turm schießt {ammo0}→{ammo1}, Zombie getroffen {hit} (HP {hp0:0}→{(zi >= 0 && _sim.State[zi] != ZState.Free ? _sim.Hp[zi] : 0):0}, Tote {_power.Kills - kills0}){(ok ? "" : " FEHLER")}");
+                if (zi >= 0 && _sim.State[zi] != ZState.Free) _sim.Remove(zi);
+                OpenPower(); while (_hud.Press($"{tn}: abbauen") || _hud.Press($"{gn}: abbauen")) { }
+                CloseDialog();
+            }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
             AbandonQuest(q2);

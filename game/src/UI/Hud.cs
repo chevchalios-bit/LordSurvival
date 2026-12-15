@@ -148,6 +148,14 @@ public partial class Hud : CanvasLayer
         Dialog = panel;
     }
 
+    /// <summary>Rauchtest/Spielnachweis (Prüfliste W): Knopf des offenen Dialogs drücken, dessen Text so beginnt. false, wenn keiner da ist.</summary>
+    public bool Press(string labelStart)
+    {
+        foreach (var c in _dlgButtons.GetChildren())
+            if (c is Button b && !b.IsQueuedForDeletion() && b.Text.StartsWith(labelStart, StringComparison.Ordinal)) { b.EmitSignal(BaseButton.SignalName.Pressed); return true; }
+        return false;
+    }
+
     public void ShowDialog(string title, string body, IList<(string label, Action act)> buttons)
     {
         _dlgTitle.Text = title; _dlgBody.Text = body;
