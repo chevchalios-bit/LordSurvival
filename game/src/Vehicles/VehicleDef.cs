@@ -36,6 +36,10 @@ public sealed record VehicleDef
     public float SitzX;
     /// <summary>Lenker/Lenkrad dreht sich um Radeinschlag × Faktor (Quad 1,4; Pkw-Lenkrad mehr, aber begrenzt, damit die Hände am Kranz bleiben).</summary>
     public float LenkradFaktor = 1.4f;
+    /// <summary>Schultern relativ zum Auge (m, Kamera-Raum): Zweirad nach vorn gebeugt, Auto aufrecht an der Lehne.</summary>
+    public Godot.Vector3 Oberkoerper = new(0f, 0.06f, -0.16f);
+    /// <summary>Lenkrad: bis zu diesem Winkel (Grad) drehen die Hände mit, darüber gleitet der Kranz durch die Hände (Schiebe-Ziehe-Lenken).</summary>
+    public float HandMitdrehen = 90f;
     /// <summary>Ausdauer je Sekunde beim Sprinttreten (zusätzlich zum Sprintverbrauch von Survival).</summary>
     public float SprintAusdauer;
     public float Laerm, LaermSprint;
@@ -60,6 +64,8 @@ public sealed record VehicleDef
     /// Motorleistung (kW) und größte Zugkraft (N), Allrad, Luftwiderstand c_w·A (m²), Stabilisator (Anteil der Federrate).</summary>
     public float Spur, Federweg = 0.1f, Daempfung = 0.35f, Haftung = 1.0f, LeistungKW, Zugkraft, CwA = 0.8f, Stabi = 0.5f;
     public bool Allrad;
+    /// <summary>Vierrad: Reifenbreite (m) für Spurbreite und Flächendruck; Bodenfreiheit (m) – tiefere Spuren lassen das Fahrzeug aufsitzen.</summary>
+    public float ReifenBreite = 0.2f, Bodenfreiheit = 0.22f;
     /// <summary>Vierrad: Fahrgestell-Quader (Breite, Höhe, Länge, Unterkante über dem Boden).</summary>
     public float KastenLaenge, KastenUnten = 0.32f;
     /// <summary>Pflichtteile (11i): ohne sie fährt das Fahrzeug nicht.</summary>
@@ -122,7 +128,7 @@ public sealed record VehicleDef
         Tempo = 12f, TempoSprint = 18f, TempoRueck = 3f,
         Beschleunigung = 4f, Bremsen = 7.5f, Rollen = 0.4f,
         LenkMax = 32f, LenkRate = 110f, NeigungMax = 0f,
-        Federweg = 0.10f, Daempfung = 0.38f, Haftung = 1.05f, LeistungKW = 15f, Zugkraft = 3600f, CwA = 0.9f, Stabi = 0.6f, Allrad = false,
+        ReifenBreite = 0.25f, Bodenfreiheit = 0.25f, Federweg = 0.10f, Daempfung = 0.38f, Haftung = 1.05f, LeistungKW = 15f, Zugkraft = 3600f, CwA = 0.9f, Stabi = 0.6f, Allrad = false,
         BoxBreite = 1.0f, BoxHoehe = 0.75f, KastenLaenge = 2.05f, KastenUnten = 0.34f,
         SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f,
         SprintAusdauer = 0f, Laerm = 30f, LaermSprint = 45f,
@@ -143,9 +149,10 @@ public sealed record VehicleDef
         Tempo = 15f, TempoSprint = 25f, TempoRueck = 4f,
         Beschleunigung = 3f, Bremsen = 8f, Rollen = 0.5f,
         LenkMax = 35f, LenkRate = 90f, NeigungMax = 0f, LenkradFaktor = 4f,
-        Federweg = 0.12f, Daempfung = 0.4f, Haftung = 1.0f, LeistungKW = 59f, Zugkraft = 9000f, CwA = 1.15f, Stabi = 0.6f, Allrad = true,
+        ReifenBreite = 0.185f, Bodenfreiheit = 0.22f, Federweg = 0.12f, Daempfung = 0.4f, Haftung = 1.0f, LeistungKW = 59f, Zugkraft = 9000f, CwA = 1.15f, Stabi = 0.6f, Allrad = true,
         BoxBreite = 1.66f, BoxHoehe = 1.15f, KastenLaenge = 3.55f, KastenUnten = 0.40f,
-        SitzX = -0.386f, SitzZ = 0.30f, SitzY = 0f, Auge = 1.40f,   // Augen über der Hüfte an der Lehne, ~0,55 m hinter dem Lenkrad
+        SitzX = -0.386f, SitzZ = 0.12f, SitzY = 0f, Auge = 1.40f,   // Augen ~0,35 m hinter dem Lenkrad (Fahrersitz vorn wie im Niva)
+        Oberkoerper = new(0f, 0f, 0f),   // aufrecht: Schultern 10 cm hinter und 17 cm unter dem Auge, Schulter–Kranz ~0,5 m bei 0,59 m Armlänge (Ellbogen leicht gebeugt)
         SprintAusdauer = 0f, Laerm = 35f, LaermSprint = 55f,
         Stauraum = 40, Haltbarkeit = 4000f, Treibstoff = true, TankLiter = 42f, Verbrauch = 10f,
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },

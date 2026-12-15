@@ -122,3 +122,27 @@ public static partial class TestRunner
             $"Werte {werte}, Gegenstände {items}, Rezept {rezept}, Modell {modell} ({info})");
     }
 }
+
+public static partial class TestRunner
+{
+    // Lord 15.12. PFLICHT: Gelände verformt sich beim Durchfahren, Festfahren möglich (Plan Schritt 5, Master v19 Kap. 11b)
+    private static void SpurrillenUndFestfahren()
+    {
+        var k = new SpurKarte(); int neu = 0; k.Neu = _ => neu++;
+        // fester Boden: keine Spur; weich trocken flach; weich nass tief; Schlupf gräbt
+        float fest = SpurKarte.Einsinken(3000f, 0.185f, 0.05f, 1f, 0f), trocken = SpurKarte.Einsinken(3000f, 0.185f, 1f, 0f, 0f), nass = SpurKarte.Einsinken(3000f, 0.185f, 1f, 1f, 0f);
+        float graben = SpurKarte.Einsinken(3000f, 0.185f, 1f, 1f, 1f);
+        bool einsinken = fest == 0f && trocken > 0f && trocken < 0.03f && nass > 0.08f && graben > nass && graben <= SpurKarte.MaxTiefe;
+        // Karte: Rille mit Profil, nur vertiefen, über Kachelgrenzen (auch negativ)
+        k.Druecken(-0.05f, 10f, 0.4f, 0.10f);   // breite Spur (Traktorreifen) über die Kachelgrenze x = 0
+        float mitte = k.Tiefe(-0.05f, 10f), rand = k.Tiefe(-0.05f + 0.07f, 10f), daneben = k.Tiefe(1f, 10f);
+        k.Druecken(-0.05f, 10f, 0.4f, 0.03f);
+        bool karte = mitte > 0.08f && rand < mitte && rand > 0f && daneben == 0f && MathF.Abs(k.Tiefe(-0.05f, 10f) - mitte) < 1e-4f && k.Anzahl == 2 && neu == 2;
+        // Wirkung: tiefe nasse Spur bremst stark und rutscht; Festfahren: Rollwiderstand übersteigt die übertragbare Zugkraft
+        var (r0, h0) = SpurKarte.Wirkung(0f, 1f); var (r1, h1) = SpurKarte.Wirkung(0.2f, 1f);
+        float haftung = VierradPhysik.Untergrund(1f, 1f, 1f) * h1;
+        bool fest2 = r0 == 0f && h0 == 1f && r1 > haftung;   // auf allen vier Rädern: Widerstand > Antrieb → steckt fest (ohne Hilfe)
+        Check("Spurrillen und Festfahren: Einsinken nach Boden/Nässe/Schlupf, Rillenprofil, Kacheln, Widerstand > Haftung", einsinken && karte && fest2,
+            $"Einsinken fest {fest * 100f:0.0} / trocken {trocken * 100f:0.0} / nass {nass * 100f:0.0} / graben {graben * 100f:0.0} cm; Rille Mitte {mitte * 100f:0.0} Rand {rand * 100f:0.0} cm, Kacheln {k.Anzahl}; 20 cm nass: Widerstand {r1:0.00}·Fz, Haftung {haftung:0.00}·Fz");
+    }
+}

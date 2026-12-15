@@ -71,6 +71,15 @@ public partial class Main
         _player.Cam.MakeCurrent();
     }
 
+    /// <summary>Vierrad zurück auf den freien Startplatz (gleiche Richtung, ruhend).</summary>
+    private async Task FpFreierPlatz(Vehicle v)
+    {
+        var sp = SmokeFreeSpot(); var fg = v.Fahrgestell;
+        fg.GlobalTransform = new Transform3D(new Basis(Vector3.Up, v.Sim.Yaw), new Vector3(sp.X, _w.Height(sp.X, sp.Z) + 0.6f, sp.Z));
+        fg.LinearVelocity = Vector3.Zero; fg.AngularVelocity = Vector3.Zero;
+        await FpTicks(180);
+    }
+
     private async void RunFahrradprobe(string id = "fahrrad")
     {
         _fpId = id;
@@ -169,7 +178,8 @@ public partial class Main
         FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && (v.Vierrad ? v.RaederAmBoden >= 3 && leanMax < 0.35f : leanMax > 0.05f) ? "ok" : "FEHLER")}");
         await FpOutside(v, "06_kurve_aussen", 4.0f, -1f, 1.4f);
         inp.Lenken = 0f;
-        // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts
+        // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts – Vierrad vom freien Platz aus (sonst hängt das Ergebnis am Baum hinter der Kurve)
+        if (v.Vierrad) { float g = inp.Gas; await FpFreierPlatz(v); inp.Gas = g; await FpTicks(120 * 3); }
         float look = v.Sim.Yaw - Mathf.DegToRad(60f); inp.BlickYaw = look;
         await FpTicks(120 * 3);
         float err = MathF.Abs(Mathf.RadToDeg(Mathf.Wrap(look - v.Sim.Yaw, -Mathf.Pi, Mathf.Pi)));
@@ -198,14 +208,45 @@ public partial class Main
             v.Benzin = rest;
         }
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"GES v={v.Sim.Speed:0.0} z={v.Zustand:0} lin={v.Velocity}");
+        if (v.Vierrad && Vehicle.Spuren != null)
+        {
+            // Schlamm (Lord-PFLICHT 15.12.): nasse weiche Erde → Spurrillen, Einsinken, langsamer; Vollgas im Stand gräbt sich ein
+            var alt = v.Untergrund; var altN = v.BodenNass;
+            // Vergleich an derselben Stelle: erst 4 s trocken auf festem Boden, zurück, dann Schlamm
+            await FpFreierPlatz(v);   // nach den Bremsproben kann das Fahrzeug vor einem Baum stehen
+            var pTrocken = v.GlobalPosition;
+            v.Untergrund = _ => 0f; v.BodenNass = () => 0f;
+            inp.Gas = 1f; float vTrocken = 0f;
+            for (int i = 0; i < 120 * 4; i++) { await FpTicks(1); vTrocken = MathF.Max(vTrocken, v.Sim.Speed); }
+            inp.Gas = 0f; await FpTicks(120);
+            FpLine($"Schlamm-Vergleich trocken: {vTrocken * 3.6f:0} km/h nach 4 s, Weg {pTrocken.DistanceTo(v.GlobalPosition):0} m");
+            v.Untergrund = _ => 1f; v.BodenNass = () => 1f;
+            inp.Gas = 1f; float vMax = 0f;
+            for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); vMax = MathF.Max(vMax, v.Sim.Speed); if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 60 == 0) GD.Print($"SCHLAMM i={i} v={v.Sim.Speed:0.00} kraft={v.AntriebKraft:0} tiefe={v.SpurTiefe:0.000} boden={v.RaederAmBoden} gas={inp.Gas} benzin={v.Benzin:0.0} lin={v.Velocity}"); if (i == 120 * 4) await FpShot("05b_schlamm_ego"); }
+            float tiefeFahrt = v.SpurTiefe, spur = Vehicle.Spuren.Tiefe(v.GlobalPosition.X - v.GlobalTransform.Basis.Z.X * -2.5f, v.GlobalPosition.Z - v.GlobalTransform.Basis.Z.Z * -2.5f);
+            FpLine($"Schlamm: Höchsttempo {vMax * 3.6f:0} km/h in 5 s (trocken {vTrocken * 3.6f:0} in 4 s), Spur unter den Rädern {tiefeFahrt * 100f:0.0} cm, Kacheln {Vehicle.Spuren.Anzahl} {(vTrocken > 5f && vMax > 1f && vMax < vTrocken * 0.85f && tiefeFahrt > 0.02f && Vehicle.Spuren.Anzahl > 0 ? "ok" : "FEHLER")}");
+            await FpOutside(v, "05c_spuren_aussen", 5.0f, 1f, 2.2f);
+            // Festfahren: anhalten, dann Vollgas auf der Stelle mit angezogener Handbremse vorn nicht möglich → Gas gegen eine Mulde: Räder drehen durch und graben
+            inp.Gas = -1f; await FpTicks(240); inp.Gas = 0f; await FpTicks(60);
+            float t0 = v.SpurTiefe; inp.Gas = 1f; inp.Sprint = true;
+            var pa = v.GlobalPosition; float tMax = 0f;
+            for (int i = 0; i < 120 * 6; i++) { await FpTicks(1); tMax = MathF.Max(tMax, v.SpurTiefe); }
+            inp.Gas = 0f; inp.Sprint = false;
+            FpLine($"Eingraben: Spurtiefe {t0 * 100f:0.0} → {tMax * 100f:0.0} cm in 6 s Vollgas, Weg {pa.DistanceTo(v.GlobalPosition):0} m, aufgesessen {v.Aufgesessen} {(tMax > t0 ? "ok" : "FEHLER")}");
+            v.Untergrund = alt; v.BodenNass = altN;
+            await FpTicks(120);
+        }
         FpLine($"Gesamtweg {start.DistanceTo(v.GlobalPosition):0} m, Zustand {v.Zustand:0}/{v.Def.Haltbarkeit:0}, Geräusch {v.NoiseRadius:0} m");
 
+        // zur Ruhe kommen lassen (Sitz- und Handprüfung im Stand; bei Fahrt läuft die Figur einen Physiktakt nach)
+        for (int i = 0; i < 600 && MathF.Abs(v.Sim.Speed) > 0.2f; i++) await FpTicks(1);
+        await FpTicks(30);
         // Fahrer sitzt dort, wo das Fahrzeug ihn hinsetzt (Player.RideStep über Player.Riding)
         float seat = _player.GlobalPosition.DistanceTo(v.SeatFoot);
         FpLine($"Sitz: Figur {seat * 100f:0.0} cm vom Sattelpunkt {(seat < 0.10f ? "ok" : "FEHLER")}");
         // 10) Arme am Lenker
         float gripErr = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
-        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff ({_riderArms.Info}) {(gripErr < 0.03f ? "ok" : "FEHLER")}");
+        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff ({_riderArms.Info}) {(gripErr < 0.03f && _riderArms.LetztesHandgelenk < 45f ? "ok" : "FEHLER")}");
         // Blick frei (nach unten links): Hände bleiben am Lenker
         _player.SetLook(v.Sim.Yaw + 1.0f, -0.6f); await FpFrames(2);
         float gripLook = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
@@ -213,7 +254,12 @@ public partial class Main
         _player.SetLook(v.Sim.Yaw, -0.2f);
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"ARME v={v.Sim.Speed:0.0} z={v.Zustand:0}");
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"VOR07 v={v.Sim.Speed:0.0} z={v.Zustand:0} riding={_player.Riding != null}");
-        inp.Lenken = 1f; await FpTicks(30); await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
+        inp.Lenken = 1f; await FpTicks(30);
+        // Hände folgen dem Lenkeinschlag (Lord 15.12. 13:46: „richtig am Lenkrad sitzen und sich realistisch mitbewegen“, für alle Fahrzeuge)
+        float gripLenk = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
+        string lenkInfo = _riderArms?.Info ?? "";
+        FpLine(float.IsNaN(gripLenk) ? "Arme bei Lenkeinschlag: nicht geladen" : $"Arme bei Lenkeinschlag {Mathf.RadToDeg(v.Sim.Steer):0}°{(v.HatLenkrad ? $" (Lenkrad {Mathf.RadToDeg(v.Sim.Steer * v.Def.LenkradFaktor):0}°, Hände bis {v.Def.HandMitdrehen:0}°)" : "")}: {gripLenk * 100f:0.0} cm ({lenkInfo}) {(gripLenk < 0.03f && _riderArms.LetztesHandgelenk < (v.HatLenkrad ? 45f : 65f) ? "ok" : "FEHLER")}");
+        await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"NACH07 v={v.Sim.Speed:0.0} z={v.Zustand:0}");
 
         // 11) Absteigen, Aufheben, Speichern/Laden

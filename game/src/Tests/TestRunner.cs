@@ -114,6 +114,7 @@ public static partial class TestRunner
         Run(VierradPhysikKern);
         Run(QuadWerteUndModell);
         Run(GelaendewagenWerteUndModell);
+        Run(SpurrillenUndFestfahren);
         Run(FahrzeugVerdrahtung);
         Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);

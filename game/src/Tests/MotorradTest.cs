@@ -136,7 +136,7 @@ public static partial class TestRunner
         var lines = text.Split('\n').Where(l => l.Contains("FAHRRADPROBE ")).Select(l => l[(l.IndexOf("FAHRRADPROBE ") + 13)..].Trim()).ToList();
         var fehler = lines.Where(l => l.Contains("FEHLER")).ToList();
         var pflicht = new System.Collections.Generic.List<string> { "Aufstellen: ok", "Blick auf Fahrzeug: ok", "Aufsteigen (E über Eingabe): ok", "Sitz:", "Absteigen: ok", "Speichern/Laden:", "Aufheben: ok", "ERGEBNIS: alles bestanden" };
-        if (id != "motorrad") pflicht.AddRange(new[] { "Federung in Ruhe:", "Kurve links:", "Bremsen:", "Arme: rechte Hand" });
+        if (id != "motorrad") pflicht.AddRange(new[] { "Federung in Ruhe:", "Kurve links:", "Bremsen:", "Arme: rechte Hand", "Schlamm:", "Eingraben:" });
         var fehlt = pflicht.Where(p => !lines.Any(l => l.StartsWith(p))).ToList();
         Check($"Fahrzeuge: Verdrahtung im echten Spiel – {VehicleDef.All[id].Name} (Gürtel, E auf/ab/halten, Fahren, Sitz, Arme, Speichern, Aufheben)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
             $"{probe} Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler.Take(3)).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));

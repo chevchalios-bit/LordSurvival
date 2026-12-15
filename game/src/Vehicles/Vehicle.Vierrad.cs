@@ -13,6 +13,13 @@ namespace LordSurvival.Vehicles;
 public partial class Vehicle
 {
     public bool Vierrad => Def.Raeder == 4;
+    /// <summary>Schlamm-Zähigkeit: Widerstand je m/s als Anteil der Radlast bei weich = nass = 1.</summary>
+    public const float SchlammZaehigkeit = 0.04f;
+    /// <summary>Spurrillen/Schlamm der Welt (von Main gesetzt, sonst keine Spuren).</summary>
+    public static SpurKarte Spuren;
+    /// <summary>Mittlere Spurtiefe unter den Rädern (m) und ob das Fahrzeug aufsitzt (Proben/Hinweis).</summary>
+    public float SpurTiefe { get; private set; }
+    public bool Aufgesessen { get; private set; }
     /// <summary>Fahrgestell (nur Vierrad), sonst null.</summary>
     public RigidBody3D Fahrgestell { get; private set; }
 
@@ -140,12 +147,13 @@ public partial class Vehicle
                       : gas < 0f && inp.Kraft ? -MathF.Min(d.Zugkraft * 0.5f, d.Zugkraft * Math.Clamp((d.TempoRueck + vLaengs) / 1f, 0f, 1f)) * -gas : 0f;
         int nAntrieb = d.Allrad ? 4 : 2;
         float weich = Untergrund?.Invoke(GlobalPosition) ?? 0.3f;
-        Haftung = VierradPhysik.Untergrund(d.Haftung, weich, Naesse);
+        float nass = BodenNass?.Invoke() ?? Naesse;
+        Haftung = VierradPhysik.Untergrund(d.Haftung, weich, nass);
         float k = VierradPhysik.Federrate(d, masse);
         // Stabilisator: Unterschied der Einfederung je Achse
         float stabV = (_raeder[0].Einfederung - _raeder[1].Einfederung) * k * d.Stabi, stabH = (_raeder[2].Einfederung - _raeder[3].Einfederung) * k * d.Stabi;
 
-        int amBoden = 0; float summe = 0f;
+        int amBoden = 0; float summe = 0f, tiefeSumme = 0f;
         foreach (var r in _raeder)
         {
             r.Strahl.ForceRaycastUpdate();
@@ -154,7 +162,12 @@ public partial class Vehicle
             var anker = t * r.Anker;
             if (!r.Kontakt) { r.Einfederung = MathF.Max(0f, r.Einfederung - dt * 1.2f); r.Last = 0f; r.Schlupf = false; continue; }
             var p = r.Strahl.GetCollisionPoint(); var n = r.Strahl.GetCollisionNormal();
-            float dist = anker.DistanceTo(p);
+            // Spur/Schlamm: Rad sitzt um die Spurtiefe tiefer, weicher nasser Boden gibt nach
+            float weichHier = Untergrund?.Invoke(p) ?? 0.3f;
+            float tiefe = Spuren?.Tiefe(p.X, p.Z) ?? 0f;
+            tiefeSumme += tiefe;
+            var (rollSpur, haftSpur) = SpurKarte.Wirkung(tiefe, nass);
+            float dist = anker.DistanceTo(p) + tiefe;
             float weg = 2f * d.Federweg - (dist - d.Radradius);     // Einfederung ab voll ausgefedert
             if (weg < 0f) { r.Kontakt = false; r.Einfederung = 0f; r.Last = 0f; continue; }
             r.Einfederung = MathF.Min(weg, 2f * d.Federweg);
@@ -172,23 +185,36 @@ public partial class Vehicle
             float mRad = masse / 4f;
             float fl = 0f;
             if (r.Antrieb && antrieb != 0f) fl += antrieb / nAntrieb;
+            // Normales Gas dosiert wie ein vorsichtiger Fahrer (Antrieb bis knapp unter die Haftgrenze, kein Durchdrehen);
+            // Vollgas (Umschalt) lässt die Räder durchdrehen und graben sich im Schlamm ein (SnowRunner-Prinzip)
+            if (!vollgas && fl != 0f) fl = MathF.Sign(fl) * MathF.Min(MathF.Abs(fl), 0.95f * Haftung * haftSpur * last);
             float brems = 0f;
             if (bremse > 0f) brems = bremse * d.Bremsen * masse * (r.Vorn ? 0.6f : 0.4f) / 2f;
             bool hand = inp.Handbremse && !r.Vorn;
-            if (hand) brems = MathF.Max(brems, Haftung * last * 0.9f);
-            if (parkt) brems = MathF.Max(brems, Haftung * last);
+            float haft = Haftung * haftSpur;
+            if (hand) brems = MathF.Max(brems, haft * last * 0.9f);
+            if (parkt) brems = MathF.Max(brems, haft * last);
             // Ohne Gas und Bremse: Motorbremse an den Antriebsrädern (~0,8 m/s²), im Schritttempo hält die Feststellautomatik
             // (wie im Vorbild bleiben Fahrzeuge ohne Eingabe stehen, statt den Hang hinunterzurollen)
             if (gas == 0f && bremse == 0f)
             {
                 if (r.Antrieb && Motor) brems = MathF.Max(brems, 0.8f * masse / nAntrieb);
-                if (MathF.Abs(vLaengs) < 1.5f) brems = MathF.Max(brems, Haftung * last);
+                if (MathF.Abs(vLaengs) < 1.5f) brems = MathF.Max(brems, haft * last);
             }
-            brems += VierradPhysik.RollBeiwert * last + d.Rollen * 20f;
+            brems += (VierradPhysik.RollBeiwert + rollSpur) * last + d.Rollen * 20f;
+            // Schlamm walkt und spritzt: tempoabhängiger Widerstand auf weichem nassem Boden (begrenzt das Tempo, auch bei leichten Fahrzeugen)
+            brems += weichHier * nass * SchlammZaehigkeit * MathF.Abs(vl) * last;
             fl -= MathF.Sign(vl) * MathF.Min(brems, MathF.Abs(vl) * mRad / dt);
-            float fq = VierradPhysik.Seitenkraft(vl, vq, last, Haftung * (hand ? 0.55f : 1f), mRad, dt);
+            float fq = VierradPhysik.Seitenkraft(vl, vq, last, haft * (hand ? 0.55f : 1f), mRad, dt);
             float vor = fl;
-            r.Schlupf = VierradPhysik.Reibungskreis(ref fl, ref fq, last, Haftung) < 0.98f && MathF.Abs(vor) > MathF.Abs(fl) + 1f;
+            r.Schlupf = VierradPhysik.Reibungskreis(ref fl, ref fq, last, haft) < 0.98f && MathF.Abs(vor) > MathF.Abs(fl) + 1f;
+            // Spur eindrücken: Gleichgewichtstiefe je Überfahrt, durchdrehende Räder graben weiter (SnowRunner-Prinzip)
+            if (Spuren != null && weichHier >= 0.15f && (MathF.Abs(vl) > 0.2f || r.Schlupf))
+            {
+                float soll = SpurKarte.Einsinken(last, d.ReifenBreite, weichHier, nass, 0f);
+                if (r.Schlupf && r.Antrieb) soll = MathF.Max(soll, tiefe + dt * 0.10f * weichHier * (0.3f + nass));
+                Spuren.Druecken(p.X, p.Z, d.ReifenBreite, soll);
+            }
             // Reifenkräfte etwas über dem Aufstandspunkt angreifen lassen (30 % zur Schwerpunkthöhe): mildert das Aufschaukeln
             // der Federung beim Lastwechsel, wie in Spiel-Fahrwerken üblich; die Federkraft greift am Rad an
             fg.ApplyForce(n * last, p - t.Origin);
@@ -197,6 +223,16 @@ public partial class Vehicle
             r.Drehung = Mathf.Wrap(r.Drehung + (vl + (r.Schlupf && r.Antrieb ? MathF.Sign(antrieb) * 4f : 0f)) / d.Radradius * dt, -MathF.PI, MathF.PI);
         }
         RadlastSumme = summe; RaederAmBoden = amBoden; AntriebKraft = antrieb;
+        // Aufsitzen: Spuren tiefer als die Bodenfreiheit → Unterboden schleift im Schlamm (Bremskraft bis zum Gewicht × 0,6, wächst mit der Tiefe)
+        SpurTiefe = amBoden > 0 ? tiefeSumme / amBoden : 0f;
+        float ueber = SpurTiefe - d.Bodenfreiheit * 0.85f;
+        Aufgesessen = ueber > 0f;
+        if (Aufgesessen)
+        {
+            var hv = new Vector3(lin.X, 0, lin.Z);
+            float fMax = masse * TwoWheelSim.G * MathF.Min(0.6f, ueber * 8f);
+            if (hv.LengthSquared() > 1e-4f) fg.ApplyCentralForce(-hv.Normalized() * MathF.Min(fMax, hv.Length() * masse / dt));
+        }
         // Luftwiderstand
         fg.ApplyCentralForce(-lin * lin.Length() * 0.5f * 1.2f * d.CwA);
         if (Motor && gas > 0.05f && Benzin > 0f)
@@ -233,6 +269,7 @@ public partial class Vehicle
             r.Knoten.Transform = new Transform3D(r.Knoten0.Basis * new Basis(Vector3.Up, r.Einschlag) * new Basis(Vector3.Right, -r.Drehung), r.Knoten0.Origin + Vector3.Down * dy);
         }
         if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, Sim.Steer * d.LenkradFaktor), Vector3.Zero);
+        LenkradHaendeSync(Sim.Steer * d.LenkradFaktor);
         Sim.WheelAngle = _raeder[2].Drehung;
         _bump = MathF.Max(0f, _bump - dt * 3f);
     }
