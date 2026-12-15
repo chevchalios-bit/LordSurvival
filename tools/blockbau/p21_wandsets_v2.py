@@ -713,6 +713,7 @@ def kern_h(m, D, art, y1, remF, remT, form):
 
 
 def main():
+    glbbau.ATLAS["var"] = any(a in ("beton", "stahlbeton") for a in sys.argv[1:])
     if os.environ.get("LS_ATLAS", "1") == "1":
         glbbau.ATLAS["modus"] = "sammeln"; _main_lauf(); P.LOG.clear(); _RECENT.clear(); glbbau.ATLAS["modus"] = "nutzen"
     _main_lauf()

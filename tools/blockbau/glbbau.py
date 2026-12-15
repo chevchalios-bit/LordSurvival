@@ -219,7 +219,7 @@ def _pad(b, f=b"\0"):
 
 # ---------------------------------------------------------------- Texturatlas (Leistung: je Block <= 7 Surfaces, Koordinator 16.12.)
 # modus None = alte Einzelmaterialien; "sammeln" = nur Materialien erfassen; "nutzen" = je Zustand EIN Atlas, alle Seiten-Slots teilen ihn.
-ATLAS = {"modus": None, "reg": {}, "fertig": {}}
+ATLAS = {"modus": None, "reg": {}, "fertig": {}, "var": False}      # var: Kachelzellen je Variante (_v2.._v4) verschoben/gespiegelt, damit gleiche Blöcke nebeneinander nicht kopiert wirken
 _SP, _TP = 4, 8      # Polster (Pixel) um Steinzellen / Kachelzellen gegen Mip-Bluten
 def _akey(name): return "verw" if name.endswith(("_verwittert", "_beschaedigt", "_zerstoert")) else "heil"
 
@@ -228,7 +228,8 @@ def _atlas_bauen(key):
     mats = sorted(ATLAS["reg"][key].values(), key=lambda m: (not getattr(m, "brick", False), m.name))
     W = 2048; st = [m for m in mats if getattr(m, "brick", False)]; tl = [m for m in mats if not getattr(m, "brick", False)]
     cs = (256 + 2 * _SP, 80 + 2 * _SP); ct = (256 + 2 * _TP, 256 + 2 * _TP)
-    ns = W // cs[0]; nt = W // ct[0]; rs = -(-len(st) // ns); rt = -(-len(tl) // nt)
+    NV = 4 if ATLAS["var"] else 1
+    ns = W // cs[0]; nt = W // ct[0]; rs = -(-len(st) // ns); rt = -(-len(tl) * NV // nt)
     H = (rs * cs[1] + rt * ct[1] + 3) // 4 * 4
     A = np.full((H, W, 3), 128, np.uint8); Nn = np.zeros((H, W, 3), np.uint8); Nn[..., 0] = 128; Nn[..., 1] = 128; Nn[..., 2] = 255
     O = np.zeros((H, W, 3), np.uint8); O[..., 0] = 255; O[..., 1] = 200
@@ -244,23 +245,29 @@ def _atlas_bauen(key):
         paste([im.resize((256, 80), Image.LANCZOS) for im in tex(m)], x, y, 256, 80, _SP, "edge")
     y0 = rs * cs[1]
     for i, m in enumerate(tl):
-        x = (i % nt) * ct[0]; y = y0 + (i // nt) * ct[1]; rects[m.name] = ("tile", x, y)
-        k = (1.0 / m.uv) if getattr(m, "uv", 0) else 1.0; arrs = []
+        k = (1.0 / m.uv) if getattr(m, "uv", 0) else 1.0; base = []
         for im in tex(m):
             w_, h_ = im.size
             if k < 0.999:
                 n_ = max(1, int(round(1.0 / k))); t = im.resize((256 // n_, 256 // n_), Image.LANCZOS); full = Image.new("RGB", (256, 256))
                 for a_ in range(n_):
                     for b_ in range(n_): full.paste(t, (a_ * (256 // n_), b_ * (256 // n_)))
-                arrs.append(full)
-            else: arrs.append(im.crop((0, 0, int(w_ / k), int(h_ / k))).resize((256, 256), Image.LANCZOS))
-        paste(arrs, x, y, 256, 256, _TP, "wrap")
+                base.append(full)
+            else: base.append(im.crop((0, 0, int(w_ / k), int(h_ / k))).resize((256, 256), Image.LANCZOS))
+        for v in range(NV):
+            idx = i * NV + v; x = (idx % nt) * ct[0]; y = y0 + (idx // nt) * ct[1]; rects[(m.name, v) if NV > 1 else m.name] = ("tile", x, y)
+            arrs = []
+            for im in base:      # Variante: zyklische Verschiebung (bleibt kachelbar) und Spiegelung
+                a = np.roll(np.asarray(im), (v * 83 % 256, v * 151 % 256), axis=(0, 1))
+                if v == 2: a = a[:, ::-1]
+                arrs.append(Image.fromarray(np.ascontiguousarray(a)))
+            paste(arrs, x, y, 256, 256, _TP, "wrap")
     am = Mat("ls_wandset_atlas_" + key, "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)
     r = dict(mat=am, rects=rects, W=W, H=H); ATLAS["fertig"][key] = r
     print("Atlas", key, W, H, len(st), "Steine", len(tl), "Kachelzellen", flush=True); return r
 
-def _atlas_uv(atl, mat, Pa, Na, Ta):
-    r = atl["rects"].get(mat.name)
+def _atlas_uv(atl, mat, Pa, Na, Ta, var=0):
+    r = atl["rects"].get((mat.name, var if ATLAS["var"] else 0) if ATLAS["var"] else mat.name)
     if r is None: return Ta, False
     W, H = atl["W"], atl["H"]; kind, x0, y0 = r
     if kind == "brick":
@@ -309,7 +316,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 Pa = np.array(d["P"], np.float32); Na = np.array(d["N"], np.float32); Ta = np.array(d["T"], np.float32); Ia = np.array(d["I"], np.uint32).reshape(-1, 3)
                 at_mat = None
                 if ATL is not None:
-                    Ta, ok_ = _atlas_uv(ATL, mat, Pa, Na, Ta)
+                    Ta, ok_ = _atlas_uv(ATL, mat, Pa, Na, Ta, 1 if "_v2" in name else 2 if "_v3" in name else 3 if "_v4" in name else 0)
                     if ok_: at_mat = ATL["mat"]
                 ax_ = np.argmax(np.abs(Na[Ia[:, 0]]), axis=1); sg = Na[Ia[:, 0], ax_] > 0
                 for k, tri in enumerate(Ia):
