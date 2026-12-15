@@ -198,6 +198,69 @@ public static class TreeModels
     /// <summary>Jungbirken (Unterholz, Waldrand, Ruinenbewuchs).</summary>
     public static readonly string[] JungbirkenNamen = { "birke_jung_01", "birke_jung_02", "birke_jung_03" };
     private const string BirkenPfad = "res://assets/baeume/birke/";
+    /// <summary>Waldboden-Streugut aus Poly Haven (CC0): Farne (fern_02) und trockene Äste (dry_branches_medium_01),
+    /// umgewandelt mit tools/baeume/waldboden_umwandeln.py nach assets/baeume/boden/.</summary>
+    public static readonly string[] FarnNamen = { "farn_01", "farn_02", "farn_03", "farn_04" };
+    public static readonly string[] TotastNamen = { "aeste_01", "aeste_02", "aeste_03" };
+    private const string BodenPfad = "res://assets/baeume/boden/";
+    private static readonly Dictionary<string, Mesh> _boden = new();
+
+    /// <summary>Netz eines Waldboden-Stücks (Material aus dem glb), null wenn es fehlt.</summary>
+    public static Mesh Bodenstueck(string name)
+    {
+        if (_boden.TryGetValue(name, out var m)) return m;
+        KaltLadungen++;
+        string pfad = BodenPfad + name + ".glb";
+        var scene = ResourceLoader.Exists(pfad) ? GD.Load<PackedScene>(pfad) : null;
+        if (scene != null) { var root = scene.Instantiate(); m = FindMesh(root); root.Free(); }
+        _boden[name] = m;
+        return m;
+    }
+
+    /// <summary>Je Baum 0–4 Farne (0,8–3,2 m vom Stamm, Maß 1,3–2,3) und mit 35 % ein Totast; feste Saat je Abschnitt.</summary>
+    private static void WaldbodenStreuen(Node3D holder, List<(Transform3D t, Color c)>[] groups, Vector3 center, float nahM)
+    {
+        var r = new Rng((ulong)(Math.Abs(center.X * 17f + center.Z * 5f)) + 4242);
+        var farn = new List<Transform3D>[FarnNamen.Length]; var ast = new List<Transform3D>[TotastNamen.Length];
+        for (int i = 0; i < farn.Length; i++) farn[i] = new();
+        for (int i = 0; i < ast.Length; i++) ast[i] = new();
+        foreach (var gr in groups)
+            foreach (var (t, _) in gr)
+            {
+                int anz = r.Chance(0.25) ? 0 : 1 + (int)(r.Range(0f, 3.99f));
+                for (int q = 0; q < anz; q++)
+                {
+                    float a = r.Range(0, MathF.Tau), d = r.Range(0.8f, 3.2f), sk = r.Range(1.3f, 2.3f);
+                    var o = t.Origin + new Vector3(MathF.Cos(a) * d, -0.08f, MathF.Sin(a) * d);
+                    farn[(int)r.Range(0f, FarnNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk * r.Range(0.85f, 1.15f), sk)), o));
+                }
+                if (r.Chance(0.35))
+                {
+                    float a = r.Range(0, MathF.Tau), d = r.Range(0.6f, 2.8f), sk = r.Range(0.8f, 1.3f);
+                    var o = t.Origin + new Vector3(MathF.Cos(a) * d, -0.03f, MathF.Sin(a) * d);
+                    ast[(int)r.Range(0f, TotastNamen.Length - 0.001f)].Add(new Transform3D(new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(sk, sk, sk)), o));
+                }
+            }
+        void Setzen(string[] namen, List<Transform3D>[] listen, float weite, string art)
+        {
+            for (int i = 0; i < namen.Length; i++)
+            {
+                var m = Bodenstueck(namen[i]);
+                if (m == null || listen[i].Count == 0) continue;
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = m, InstanceCount = listen[i].Count };
+                for (int k = 0; k < listen[i].Count; k++) mm.SetInstanceTransform(k, listen[i][k]);
+                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = weite, Name = art + "_" + i });
+            }
+        }
+        Setzen(FarnNamen, farn, nahM * 0.4f, "Farn");
+        Setzen(TotastNamen, ast, nahM * 0.25f, "Totast");
+    }
+
+    /// <summary>In Arbeit (nicht aktiv): Fichten aus dem Poly-Haven-Scan fir_tree_01 (CC0), Krone als Astkarten
+    /// (tools/baeume/nadel_karten.py, Backen NadelKartenBacken); wirkt noch fleckig/dünn. Texturen fichte_laub_* / fichte_rinde_*.</summary>
+    public static readonly string[] FichtenNamen = { "fichte_01", "fichte_02", "fichte_03" };
+    private const string NadelPfad = "res://assets/baeume/nadel/";
+    private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
     private static ShaderMaterial _laub;
     private static readonly ShaderMaterial[] _rinde = new ShaderMaterial[3];
@@ -355,6 +418,9 @@ public static class TreeModels
                 holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = nahM * 0.5f, Name = "Unterholz_" + g });
             }
         }
+        // Waldboden (Stufe 5b): Farne und Totäste um jeden Baum, nur nah, ohne Schatten (LS_AUS=waldboden)
+        if (lod == 0 && list.Count > 0 && !LordSurvival.Env.EnvController.Aus("waldboden"))
+            WaldbodenStreuen(holder, groups, center, nahM);
         int n = list.Count;
         if (n > 0)
         {
@@ -391,6 +457,7 @@ public static class TreeModels
         var sw = System.Diagnostics.Stopwatch.StartNew();
         foreach (var n in BirkenNamen) Birke(n);
         foreach (var n in JungbirkenNamen) Birke(n);
+        foreach (var n in FarnNamen.Concat(TotastNamen)) Bodenstueck(n);   // Waldboden (Stufe 5b) ebenfalls im Ladebild
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -398,7 +465,7 @@ public static class TreeModels
     /// <summary>Nur für Tests: Zwischenspeicher leeren (Gegenprobe kalt).</summary>
     internal static void CacheLeerenFuerTest()
     {
-        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null;
+        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null; _boden.Clear();
         for (int i = 0; i < _rinde.Length; i++) _rinde[i] = null;
     }
 

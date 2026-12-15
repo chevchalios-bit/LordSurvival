@@ -82,6 +82,10 @@ Gemälde in den Bilderrahmen (bilderrahmen_*_v12–v27): Motiv Public Domain + R
 
 `game/assets/materials/ground/boden_albedo.webp`, `boden_normal.webp`: acht Bodenflächen von Poly Haven (polyhaven.com), Lizenz CC0 (gemeinfrei, keine Namensnennung nötig): leafy_grass, forest_leaves_02, forest_ground_04, brown_mud_leaves_01, grass_path_2, gravel_floor, brown_mud_02, brown_mud_rocks_01. Auf 1024² verkleinert und zu Texturstapeln gepackt (`boden_lagen.json`).
 
+## Waldboden (Endgrafik Stufe 5b, TA 15.12.)
+
+`game/assets/baeume/boden/`: Farne `farn_01–04` aus „fern_02“ und Totäste `aeste_01–03` aus „dry_branches_medium_01“ von Poly Haven (polyhaven.com), Lizenz CC0 (gemeinfrei, keine Namensnennung nötig). Je Netz eine glb, Texturen 2k als webp (Albedo mit Alpha, Normal, ORM), umgewandelt mit `tools/baeume/waldboden_umwandeln.py`.
+
 ## Musterhaus-Möbel (game/assets/moebel_muster/, Runde 4, Inneneinrichter 9.12.)
 
 Privatprojekt, Namensnennung nach CC BY 4.0:
