@@ -1,0 +1,85 @@
+{
+  "material": "ziegel",
+  "hinweis": "Eine gemeinsame Definition fuer Wandsets (p21_wandsets_v2.py), Halb/Viertel/Bruchbloecke, dynamisches Loch (WandBruch.cs) und Fracture (Lord 15.12. 21:55). Masse in Metern.",
+  "stein": {
+    "laenge": 0.24,
+    "hoehe": 0.065,
+    "tiefe": 0.115
+  },
+  "fuge": 0.01,
+  "fugentiefe": 0.01,
+  "verband": "laeufer",
+  "versatz": 0.125,
+  "wand_dicke": 0.24,
+  "kernfuge": 0.01,
+  "farben": {
+    "stein": [
+      [
+        118,
+        52,
+        40
+      ],
+      [
+        132,
+        60,
+        44
+      ],
+      [
+        104,
+        48,
+        38
+      ],
+      [
+        146,
+        72,
+        52
+      ],
+      [
+        90,
+        44,
+        38
+      ],
+      [
+        124,
+        66,
+        50
+      ]
+    ],
+    "moertel": [
+      168,
+      160,
+      146
+    ],
+    "bruch_innen": [
+      150,
+      82,
+      52
+    ],
+    "schutt_staub": [
+      112,
+      100,
+      92
+    ]
+  },
+  "bruch": {
+    "randband": 0.16,
+    "rand_gebrochen": 0.32,
+    "rand_verdreht": 0.28,
+    "verdrehung": 0.09,
+    "versatz_min": 0.005,
+    "versatz_max": 0.03,
+    "rueckseite_skala": 0.78,
+    "riss_fuge_min": 0.002,
+    "riss_fuge_max": 0.005,
+    "schutt_anteil": 0.6
+  },
+  "durchschuss": {
+    "hinweis": "Penetration je Material, Werte spaeter vom Waffen-Thread",
+    "durchschiessbar": false,
+    "durchdringung_m": 0.0
+  },
+  "kollision": {
+    "aufloesung_m": 0.05,
+    "loch_min_durchmesser_m": 0.05
+  }
+}
