@@ -16,6 +16,7 @@ LOG = []
 FORMEN = ["voll", "sockel", "ende", "ecke", "fenster"]
 ZUST = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 ZC = 0.49      # Kernflaeche (Fugen/Mauergrund), Reliefschicht liegt davor bis 0.5
+WBZ0, WBDEP = 0.462, 0.036    # Wellblech: Tal-Lage und Profiltiefe (Berg bei 0,498 m)
 FENSTER = (-0.28, 0.28, 0.22, 0.78)     # Oeffnung x0,x1,y0,y1
 
 
@@ -26,6 +27,55 @@ def fertig(name, m):
 
 def rect_in(x, y, r): return r[0] <= x <= r[2] and r[1] <= y <= r[3]
 def hit(b, rects): return any(not (b[2] <= r[0] or b[0] >= r[2] or b[3] <= r[1] or b[1] >= r[3]) for r in rects)
+
+
+
+def _fbm(rng, n, octs=(4, 8, 16, 32, 64), w=(1.0, 0.7, 0.5, 0.3, 0.2)):
+    from PIL import Image
+    a = np.zeros((n, n), np.float32)
+    for o, ww in zip(octs, w):
+        r = rng.random((o, o)).astype(np.float32)
+        a += ww * np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255.0
+    a -= a.min(); return a / max(a.max(), 1e-6)
+
+
+_WB = {}
+def wb_mat(zust, k):
+    """Wellblech-Material: verzinkt mit Walzstreifen; verwittert/beschaedigt: scharf begrenzte Rostflecken, Laufspuren von den Schrauben, Weissrost (kein Marmor)."""
+    key = (zust, k)
+    if key in _WB: return _WB[key]
+    from PIL import Image
+    n = 512; rng = np.random.default_rng(777 + k * 13 + len(zust)); yy = np.linspace(0, 1, n)[:, None]; xx = np.linspace(0, 1, n)[None, :]
+    base = np.array([[168, 174, 178], [156, 162, 168], [178, 182, 184]][k % 3], np.float32)
+    streak = (_fbm(rng, n, (2, 3, 6), (1, .5, .3)) - 0.5)
+    stre2 = np.asarray(Image.fromarray((rng.random((1, n)) * 255).astype(np.uint8)).resize((n, n)), np.float32)[:, :n] / 255.0
+    spangle = _fbm(rng, n, (24, 48, 96), (1, .6, .4))
+    a = base[None, None, :] * (0.88 + 0.16 * spangle[..., None] + 0.08 * stre2[..., None] * 0.5)
+    rough = np.full((n, n), 0.34, np.float32) + 0.1 * spangle; metal = np.full((n, n), 0.95, np.float32)
+    rust = np.zeros((n, n), np.float32)
+    if zust != "heil":
+        st = {"verwittert": 0.5, "beschaedigt": 0.62, "zerstoert": 0.7}[zust]
+        blob = _fbm(rng, n, (3, 6, 12, 24, 48), (1, .8, .6, .5, .4))
+        edge = np.clip((blob - (1 - st)) * 7.0, 0, 1)                                  # scharf begrenzte Flecken
+        run = np.asarray(Image.fromarray((_fbm(rng, n, (3, 40), (1, .8)) * 255).astype(np.uint8)).resize((n, n)), np.float32) / 255.0
+        lauf = np.clip((run - 0.62) * 5, 0, 1) * np.clip(1.2 - yy, 0, 1)
+        lauf = np.maximum.accumulate(lauf[::-1], 0)[::-1] * 0.0 + lauf                     # senkrechte Streifen
+        rust = np.clip(edge + 0.55 * lauf + 0.35 * np.clip((_fbm(rng, n, (80,), (1,)) - 0.55) * 4, 0, 1) * (blob > 0.35), 0, 1)
+        col = np.array([[128, 64, 30], [150, 78, 36], [102, 52, 28]][k % 3], np.float32)
+        tone = (0.7 + 0.5 * _fbm(rng, n, (16, 64), (1, .6)))[..., None]
+        weiss = np.clip((_fbm(rng, n, (6, 20), (1, .7)) - 0.55) * 3, 0, 1)[..., None] * 0.35        # Weissrost
+        a = a * (1 - 0.18 * weiss) + np.array([214, 214, 208], np.float32) * weiss * 0.35
+        a = a * (1 - rust[..., None]) + col * tone * rust[..., None]
+        rough = rough * (1 - rust) + (0.88 + 0.1 * spangle) * rust; metal = metal * (1 - rust) + 0.12 * rust
+        a *= 1 - 0.25 * np.clip(1 - yy, 0, 1)[..., None] * 0.3
+    # Normal aus Rost-Hoehe + Walzstruktur
+    h = 0.5 * spangle + 0.9 * rust * _fbm(rng, n, (16, 48), (1, .6))
+    gx = np.gradient(h, axis=1) * 6; gy = np.gradient(h, axis=0) * 6
+    nrm = np.stack([128 - gx * 128, 128 + gy * 128, np.full((n, n), 255.0)], -1)
+    orm = np.stack([np.full((n, n), 255.0) * (1 - 0.35 * rust), rough * 255, metal * 255], -1)
+    f = lambda arr, q=90: C._jpg(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), q)
+    m = C.Mat("ls_wb_%s_%d" % (zust, k), "ls_wb", custom=(f(a), f(nrm, 85), f(orm)), metal=1.0, rough=1.0, uv=1.0)
+    _WB[key] = m; return m
 
 
 # ---------------- Oberflaechen (lokale Koordinaten: Flaeche +Z bei z=0.5, x -0.5..0.5, y 0..1) ----------------
@@ -91,7 +141,7 @@ def defs(art, zust):
         D["P"] = C.mat("Concrete034", 2.0, v, (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)
     elif art == "holz":
         segs = C.plank_crops("Planks040", n=5)
-        tints = [(176, 138, 98), (190, 150, 108), (160, 124, 90), (182, 140, 100), (150, 118, 84)] if v == "heil" else [(120, 108, 96), (108, 96, 86), (132, 118, 104), (100, 90, 80), (124, 112, 98)]
+        tints = [(176, 138, 98), (190, 150, 108), (160, 124, 90), (182, 140, 100), (150, 118, 84)] if v == "heil" else [(146, 128, 104), (118, 102, 82), (160, 142, 116), (100, 86, 68), (136, 120, 96)]
         D["M"] = [C.plank_mat("Planks040", sg, "ls_brett_%d_%s" % (k, v), tints[k % 5], v) for k, sg in enumerate(segs)]
         D["KERN"] = C.flach((54, 44, 36) if v == "heil" else (44, 38, 32), "ls_holzgrund_" + v, 0.9)
         D["NAGEL"] = C.flach((44, 44, 48), "ls_nagel", 0.5, 1.0)
@@ -100,11 +150,8 @@ def defs(art, zust):
         D["M"] = [C.flach(t, "ls_fliese_%d_%s" % (k, v), rough=0.12 if v == "heil" else 0.45) for k, t in enumerate(tints)]
         D["FUGE"] = C.flach((120, 116, 108), "ls_fuge", 0.9)
     elif art == "wellblech":
-        if v == "heil":
-            D["PL"] = [C.flach(c, "ls_zink_%d" % k, 0.32, 1.0) for k, c in enumerate([(172, 178, 182), (160, 166, 170), (182, 186, 188)])]
-        else:
-            D["PL"] = [C.mat("Metal064", 0.9, v, t, name="ls_wb_rost_%d" % k, seed=k) for k, t in enumerate([(170, 150, 140), (140, 120, 110), (190, 170, 155)])]
-        D["KERN"] = C.flach((60, 62, 64), "ls_unterkonstr", 0.6, 1.0); D["SCHR"] = C.flach((70, 72, 76), "ls_schraube", 0.4, 1.0)
+        D["PL"] = [wb_mat(zust, k) for k in range(3)]
+        D["KERN"] = C.flach((60, 62, 64), "ls_unterkonstr", 0.6, 1.0); D["SCHR"] = C.flach((148, 150, 154), "ls_schraube", 0.35, 1.0)
     return D
 
 
@@ -138,6 +185,13 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
                 mk = m.mark(); mt = D["M"][int(rng.integers(len(D["M"])))]
                 m.box(mt, a, b_, 0.0, min(0.1325, 1.0 - yb), 0.0, 0.018, ch=0.0025, col=False)
                 m.xform(mk, p2.rot_x(0.05 + (0.03 * rng.random() if zust != "heil" else 0)), (0.0, yb, ZC - 0.002 + (amp * rng.random() if zust != "heil" else 0)))
+                if rng.random() < (0.35 if zust == "heil" else 0.6):       # Astloch / Riss im Brett
+                    kx = a + 0.06 + (b_ - a - 0.12) * rng.random(); ky = yb + 0.025 + 0.08 * rng.random()
+                    if not hit((kx - .02, ky - .02, kx + .02, ky + .02), excl):
+                        m.tube(D["NAGEL"], (kx, ky, ZC + 0.0185), (kx, ky, ZC + 0.0195), 0.011 + 0.006 * rng.random(), segs=10, col=False)
+                    if zust != "heil" and rng.random() < 0.5:
+                        cx_ = a + 0.05 + (b_ - a - 0.1) * rng.random()
+                        m.box(D["NAGEL"], cx_, cx_ + 0.004, yb + 0.012, yb + 0.12, ZC + 0.018, ZC + 0.0195, ch=0.0, col=False)
                 for nx in (-0.42, -0.14, 0.14, 0.42):
                     if a + 0.02 < nx < b_ - 0.02 and not hit((nx - .01, yb + .05, nx + .01, yb + .09), excl):
                         m.tube(D["NAGEL"], (nx, yb + 0.066, ZC + 0.014), (nx, yb + 0.066, ZC + 0.0205), 0.0045, segs=8, col=False)
@@ -150,17 +204,15 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
                 mt = D["M"][int(rng.integers(len(D["M"])))]
                 m.box(mt, b[0], b[2], b[1], b[3], ZC - 0.003, 0.5 - 0.0015 - (rng.random() * 0.002 if zust != "heil" else 0), ch=0.0015, col=False)
     elif art == "wellblech":
-        wave = 1.0 / 12; zb = ZC + 0.004; dep = 0.019; nseg = 4
-        for pn in range(2):                      # zwei Tafeln je 0,5 m, leichter Versatz in der Hoehe
+        wave = 1.0 / 12; zb = WBZ0; dep = WBDEP; nseg = 6
+        for pn in range(2):                      # zwei Tafeln je 0,5 m; zweite Tafel ueberlappt mit Falz
             mt = D["PL"][int(rng.integers(len(D["PL"])))]
-            xa, xb = -0.5 + pn * 0.5, pn * 0.5 + (0.0 if pn else 0.0)
             xa, xb = (-0.5, 0.0) if pn == 0 else (0.0, 0.5)
-            lift = 0.002 if pn else 0.0
-            pts = [xa + (xb - xa) * k / (6 * nseg) for k in range(6 * nseg + 1)]
+            lift = 0.0015 if pn else 0.0
+            zf = lambda x: zb + lift + dep * 0.5 * (1 - math.cos(2 * math.pi * (x - xa) / wave))
+            pts = [xa + (xb - xa) * k / (12 * nseg) for k in range(12 * nseg + 1)]
             for k in range(len(pts) - 1):
                 a0, a1 = pts[k], pts[k + 1]
-                za = zb + lift + dep * 0.5 * (1 - math.cos(2 * math.pi * (a0 - xa) / wave)) * 0.5
-                zc = zb + lift + dep * 0.5 * (1 - math.cos(2 * math.pi * (a1 - xa) / wave)) * 0.5
                 if a1 <= x0 or a0 >= x1: continue
                 blk = sorted([(r[1], r[3]) for r in excl if not (a1 <= r[0] or a0 >= r[2])])
                 segs = []; cur = y0
@@ -170,15 +222,26 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
                 if cur < y1: segs.append((cur, y1))
                 for (ya, yb_) in segs:
                     if yb_ - ya < 0.01: continue
-                    m.quad(mt, (a0, ya, za), (a1, ya, zc), (a1, yb_, zc), (a0, yb_, za), hint=np.array([0, 0, 1.0]))
-            for yy in (0.2, 0.8):                # Schrauben mit Dichtscheibe auf den Wellenbergen
+                    dz = lambda x: dep * 0.5 * math.sin(2 * math.pi * (x - xa) / wave) * 2 * math.pi / wave
+                    nn = lambda x: (lambda v: v / np.linalg.norm(v))(np.array([-dz(x), 0.0, 1.0]))
+                    P4 = [np.array(q, float) for q in ((a0, ya, zf(a0)), (a1, ya, zf(a1)), (a1, yb_, zf(a1)), (a0, yb_, zf(a0)))]
+                    m._add(mt, P4, [nn(a0), nn(a1), nn(a1), nn(a0)], [m._uv(mt, q, np.array([0, 0, 1.0])) for q in P4])
+            for yy in (0.18, 0.5, 0.82):         # Schrauben mit Dichtscheibe auf den Wellenbergen
                 for k in range(6):
-                    sx = xa + (k + 0.5) * wave * 0.5 * 2 / 2 * 1.0 + wave * 0.5 * 0
                     sx = xa + k * wave + wave * 0.5
-                    if x0 < sx < x1 and y0 < yy < y1 and not hit((sx - .01, yy - .01, sx + .01, yy + .01), excl):
-                        m.tube(D["SCHR"], (sx, yy, zb + lift + dep * 0.5 - 0.001), (sx, yy, zb + lift + dep * 0.5 + 0.007), 0.007, segs=8, col=False)
-        # Ueberlappung/Randprofil
-        m.box(D["PL"][0], -0.5, 0.5, 0.0, 0.012, ZC, ZC + 0.03, ch=0.002, col=False) if y0 <= 0.0 else None
+                    if x0 < sx < x1 and y0 < yy < y1 and not hit((sx - .02, yy - .02, sx + .02, yy + .02), excl):
+                        zt = zf(sx)
+                        m.tube(D["SCHR"], (sx, yy, zt - 0.001), (sx, yy, zt + 0.003), 0.0105, segs=12, col=False)      # Dichtscheibe
+                        m.tube(D["SCHR"], (sx, yy, zt + 0.003), (sx, yy, zt + 0.0075), 0.0055, segs=6, col=False)      # Sechskantkopf
+        # Randprofile: Fusswinkel, Falzkante oben, Rippenabschluss
+        if y0 <= 0.0: m.box(D["PL"][0], -0.5, 0.5, 0.0, 0.016, zb - 0.002, zb + dep + 0.004, ch=0.002, col=False)
+        if y1 >= 1.0: m.box(D["PL"][1], -0.5, 0.5, 0.984, 1.0, zb - 0.002, zb + dep + 0.004, ch=0.002, col=False)
+        if zust in ("beschaedigt", "zerstoert"):  # aufgebogene Blechlappen an den Fehlstellen
+            for r in excl[:3]:
+                w = r[2] - r[0]
+                if w < 0.06 or r[3] > y1 - 0.05: continue
+                zt = zb + dep
+                m.quad(D["PL"][2], (r[0], r[3], zt), (r[2], r[3], zt), (r[2] - 0.01, r[3] + 0.05, zt + 0.045), (r[0] + 0.02, r[3] + 0.04, zt + 0.04), hint=np.array([0, 0.3, 1.0]))
 
 
 # ---------------- Bloecke ----------------
@@ -204,7 +267,7 @@ def block(art, form, zust):
             cx, cy = -0.4 + 0.5 * rng.random(), 0.1 + 0.8 * rng.random(); excl.append((cx - 0.05, cy - 0.05, cx + 0.05, cy + 0.05))
     holes = [r for r in excl]
     # --- Kern mit Kollision (Luecken fuer Fenster/Durchbruch) ---
-    kz0, kz1 = -0.5, ZC
+    kz0, kz1 = -0.5, (WBZ0 - 0.004 if art == "wellblech" else ZC)
     cutouts = []
     if form == "fenster": cutouts.append(FENSTER)
     if breach: cutouts.append(breach)
