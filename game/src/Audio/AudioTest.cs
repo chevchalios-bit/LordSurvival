@@ -32,6 +32,7 @@ public static class AudioTest
         Try("Klang Fahrzeug/Hülsen: Dateien je ≥8 Varianten, Schleifen", FahrzeugDateien);
         Try("Klang Verdrahtung: Schuss löst Trocken, Hall und Hülse aus (echter Hub)", SchussVerdrahtung);
         Try("Klang Verdrahtung: Motorrad und Quad geben Gas → Motorschicht, Fahrzeug trägt Klangknoten", FahrzeugVerdrahtung);
+        Try("Klang Verdrahtung: Wetter (Regen, Wind, Innen, Blitz) vom EnvController in den AudioHub", WetterVerdrahtung);
         return res;
     }
 
@@ -318,6 +319,23 @@ public static class AudioTest
             return (ok, $"vorher trocken {vor.trocken}/Hall {vor.hall}/wartend {wartVor}; nach dem Schuss trocken {nach.trocken}, Hall {nach.hall}, Hülse wartet {wart}");
         }
         finally { host.RemoveChild(pl); pl.Free(); host.RemoveChild(hub); hub.Free(); }
+    }
+
+    static (bool, string) WetterVerdrahtung()
+    {
+        var host = TestHost(); if (host == null) return (false, "kein Szenenbaum");
+        AudioBuses.Ensure();
+        var hub = new AudioHub { Name = "TestAudioHub3" }; host.AddChild(hub);
+        try
+        {
+            float klar = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Klar, 0f, 0f), regen = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Regen, 0.8f, 0.8f), sturm = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Gewitter, 1f, 1f);
+            hub.Precip(0.7f, 0f); hub.SetWind(regen); hub.Indoor(1f);
+            bool wind = klar < regen && regen < sturm && sturm <= 1f;
+            bool hubOk = MathF.Abs(hub.Weather.Rain - 0.7f) < 1e-4f && MathF.Abs(hub.Weather.Wind - regen) < 1e-4f && MathF.Abs(hub.Weather.Indoor - 1f) < 1e-4f;
+            float hell = AudioHub.Strike(0.8f); bool blitz = hell >= 0.25f && hell <= 1f;
+            return (wind && hubOk && blitz, $"Wind klar {klar:0.00} < Regen {regen:0.00} < Gewitter {sturm:0.00}; Hub Regen {hub.Weather.Rain:0.00}, Wind {hub.Weather.Wind:0.00}, innen {hub.Weather.Indoor:0.0}; Blitzhelligkeit {hell:0.00}");
+        }
+        finally { host.RemoveChild(hub); hub.Free(); }
     }
 
     static (bool, string) FahrzeugVerdrahtung()

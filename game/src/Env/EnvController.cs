@@ -439,12 +439,24 @@ public partial class EnvController : Node3D
         Rain.AmountRatio = Math.Clamp(RainAmt * (1 - IndoorFactor), 0.01f, 1f);
         Rain.GlobalPosition = camPos + new Vector3(0, 14, 0);
 
+        // Klang (Sound-Thread-API, Master v19 Kap. 03/12): Regen, Wind, Innenraum je Bild; ohne AudioHub (Tests, --ohne-klang) nichts
+        var hub = LordSurvival.Audio.AudioHub.Instance;
+        if (hub != null)
+        {
+            hub.Precip(RainAmt, 0f);
+            hub.SetWind(WindFuer(Weather, Cloud, RainAmt));
+            hub.Indoor(IndoorFactor);
+        }
+
         // Blitze
-        if (Weather == WeatherKind.Gewitter && _rng.Chance(dt * 0.08)) _flash = 1f;
+        if (Weather == WeatherKind.Gewitter && _rng.Chance(dt * 0.08)) _flash = LordSurvival.Audio.AudioHub.Strike(0.8f);   // Blitzhelligkeit nach Entfernung, Donner nach d/343 s (Sound, Kap. 03)
         if (_flash > 0)
         {
             _flash -= dt * 4f;
             Env.AmbientLightEnergy += MathF.Max(0, _flash) * 3f;
         }
     }
+
+    /// <summary>Windstärke 0..1 für den Klang aus Wetterlage, Bewölkung und Regen (Gewitter 0,8; sonst 0,12 + 0,3 Wolken + 0,35 Regen).</summary>
+    public static float WindFuer(WeatherKind w, float cloud, float rain) => w == WeatherKind.Gewitter ? 0.8f : Math.Clamp(0.12f + 0.3f * cloud + 0.35f * rain, 0f, 1f);
 }

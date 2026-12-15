@@ -318,6 +318,12 @@ public partial class Player : CharacterBody3D
         // Kopfbewegung dezent
         float hv = new Vector2(Velocity.X, Velocity.Z).Length();
         _bob += hv * dt * 1.6f;
+        // Schritte (Sound, KLANGREGELN 3): ein Schritt je ~1,9 m Bodenweg, nicht in der Luft, geduckt/Schleichen leiser über speed
+        if (nowFloor && hv > 0.4f && !_sliding())
+        {
+            _stepDist += hv * dt;
+            if (_stepDist >= 1.9f) { _stepDist = 0f; Audio.AudioHub.Instance?.Footstep(GlobalPosition, GroundSurfaceNow(), hv); }
+        }
         float camH = _slideT > 0 ? 0.72f : _crouch ? 0.80f : 1.66f;   // Maßstab M-01: Auge geduckt ~0,80 m
         _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
@@ -558,6 +564,8 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Untergrund unter dem Spieler für Klänge (Hülsen, später Schritte); Main kann eine genauere Quelle setzen.</summary>
+    private float _stepDist;
+    private bool _sliding() => _slideT > 0;
     public Func<string> GroundSurface;
     private string GroundSurfaceNow()
     {
