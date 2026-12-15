@@ -98,12 +98,18 @@ public static class Craft
         new("schmiede", "Schmiede (Bausatz)", StationKind.Werkbank, new[] { ("stein", 8), ("schrott", 4), ("brett", 2) }, ("schmiede", 1), 60, null, "Stationen"),
         new("kamin", "Kamin (Bausatz)", StationKind.Werkbank, new[] { ("stein", 10), ("ziegel", 8), ("blech", 1), ("brett", 2) }, ("kamin", 1), 90, null, "Stationen"),
         new("chemiestation", "Chemiestation (Bausatz)", StationKind.Werkbank, new[] { ("brett", 4), ("blech", 2), ("laborbesteck", 1) }, ("chemiestation", 1), 60, null, "Stationen"),
+        // Fahrrad (Master v19 Kap. 11h/11i; Vorbild 7 Days: 2 Räder, Rahmen, Lenker, Kleinteile, 30 s an der Werkbank)
+        new("fahrrad", "Fahrrad", StationKind.Werkbank, new[] { ("fahrradrahmen", 1), ("fahrradlenker", 1), ("fahrradrad", 2), ("fahrradkette", 1), ("schrott", 2) }, ("fahrrad", 1), 30, null, "Fahrzeuge"),
         new("betonmischer", "Betonmischer (Bausatz)", StationKind.Werkbank, new[] { ("blech", 4), ("rohr", 2), ("brett", 2) }, ("betonmischer", 1), 90, null, "Stationen"),
         new("zerlegen_rohr", "Zerlegen: Stahlrohr", StationKind.Werkbank, new[] { ("rohr", 1) }, ("schrott", 2), 6, null, "Wiederverwertung"),
         new("zerlegen_machete", "Zerlegen: Machete", StationKind.Werkbank, new[] { ("machete", 1) }, ("blech", 1), 6, null, "Wiederverwertung"),
         new("zerlegen_hammer", "Zerlegen: Vorschlaghammer", StationKind.Werkbank, new[] { ("vorschlaghammer", 1) }, ("schrott", 4), 10, null, "Wiederverwertung"),
         new("zerlegen_keule", "Zerlegen: Holzkeule", StationKind.Werkbank, new[] { ("keule", 1) }, ("holz", 1), 3, null, "Wiederverwertung"),
         // Schmiede: Schrott und Holzkohle aus dem internen Bestand, alles andere aus dem Rucksack
+        new("fahrradrahmen", "Fahrradrahmen", StationKind.Schmiede, new[] { ("rohr", 3), ("schrott", 2), ("holzkohle", 1) }, ("fahrradrahmen", 1), 45, null, "Fahrzeuge"),
+        new("fahrradlenker", "Fahrradlenker", StationKind.Schmiede, new[] { ("rohr", 1), ("schrott", 1), ("stoff", 1) }, ("fahrradlenker", 1), 20, null, "Fahrzeuge"),
+        new("fahrradrad", "Fahrradrad", StationKind.Schmiede, new[] { ("blech", 1), ("schrott", 2), ("stoff", 1) }, ("fahrradrad", 1), 25, null, "Fahrzeuge"),
+        new("fahrradkette", "Fahrradkette", StationKind.Schmiede, new[] { ("schrott", 2), ("holzkohle", 1) }, ("fahrradkette", 1), 20, null, "Fahrzeuge"),
         new("kochtopf", "Kochtopf", StationKind.Schmiede, new[] { ("blech", 1), ("schrott", 1) }, ("kochtopf", 1), 20, null, "Zubehör"),
         new("naegel", "Nägel (10)", StationKind.Schmiede, new[] { ("schrott", 1) }, ("naegel", 10), 8, null, "Werkstoffe"),
         new("blech", "Blechplatte", StationKind.Schmiede, new[] { ("schrott", 3), ("holzkohle", 1) }, ("blech", 1), 25, null, "Werkstoffe"),

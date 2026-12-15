@@ -1,0 +1,274 @@
+using System;
+using Godot;
+using LordSurvival.Actors;
+
+namespace LordSurvival.Vehicles;
+
+/// <summary>
+/// Fahrbares Fahrzeug in der Welt (Master v19 Kap. 11 „Fahrrad … mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand,
+/// Stauraum, Markern und Besitz“, 11a Fahrwerte, 11h Klassen). Ein CharacterBody3D mit Quader-Kollision fährt über Gelände und Blöcke,
+/// das Fahrmodell <see cref="TwoWheelSim"/> rechnet Tempo, Lenkung und Neigung. Das Modell bewegt seine Teile über feste Knotennamen,
+/// damit jedes Zweirad (Fahrrad, später Motorrad) mit demselben Code fährt:
+/// Vorderrad, Hinterrad (drehen um lokales X), Lenkung (dreht um lokales Y = Lenkachse, trägt Vorderrad und Griffe),
+/// Kurbel (um X) mit Pedal_L/Pedal_R (bleiben waagerecht), Staender (klappt beim Fahren hoch), Griff_L/Griff_R (Handmarker).
+/// Kosten: 1 Körper, 1 Quader, 7 Knoten-Transformationen je Physiktakt, keine Zuteilung im Takt.
+/// </summary>
+public partial class Vehicle : CharacterBody3D
+{
+    public VehicleDef Def { get; private set; }
+    public TwoWheelSim Sim { get; private set; }
+    /// <summary>Zustand (Haltbarkeit) wie im Vorbild: Stöße und Stürze nutzen ab, bei 0 fährt es nicht mehr.</summary>
+    public float Zustand;
+    /// <summary>Eingebaute Pflichtteile (11i); fehlt eins, fährt das Fahrzeug nicht.</summary>
+    public readonly System.Collections.Generic.HashSet<string> Teile = new();
+    public Player Rider { get; private set; }
+    /// <summary>Bewegungsgeräusch für Zombies (Radius in m).</summary>
+    public float NoiseRadius => Rider == null || MathF.Abs(Sim.Speed) < 0.5f ? 0f : Sim.Sprinting ? Def.LaermSprint : Def.Laerm;
+    public bool Sprinting => Rider != null && Sim.Sprinting;
+    public bool Fahrbereit => Zustand > 0f && FehlendeTeile() == null;
+    public Action<string> Message;
+    /// <summary>Für Tests ohne Tastatur: ersetzt die Eingabe des Fahrers.</summary>
+    public Func<DriveInput> InputOverride;
+
+    private Node3D _model, _lean, _wheelF, _wheelR, _steer, _crank, _pedL, _pedR, _stand;
+    private Transform3D _wheelF0, _wheelR0, _steer0, _crank0, _pedL0, _pedR0, _stand0;
+    public Node3D GripL { get; private set; }
+    public Node3D GripR { get; private set; }
+    private float _pitch, _standT = 1f, _air, _bump;
+    private float _parkLean;
+
+    public const string Meta = "fahrzeug";
+    /// <summary>Neigung beim Abstellen auf dem Seitenständer (Ständer links, wie üblich).</summary>
+    public const float StandLeanDeg = -7f;
+
+    public static Vehicle Create(VehicleDef def, Vector3 pos, float yaw)
+    {
+        var v = new Vehicle();
+        v.Init(def);
+        v.Position = pos;
+        v.Sim.Yaw = yaw;
+        v.Rotation = new Vector3(0, yaw, 0);
+        return v;
+    }
+
+    public void Init(VehicleDef def)
+    {
+        Def = def;
+        Sim = new TwoWheelSim(def);
+        Zustand = def.Haltbarkeit;
+        foreach (var t in def.Pflichtteile) Teile.Add(t);
+    }
+
+    public string FehlendeTeile()
+    {
+        foreach (var t in Def.Pflichtteile) if (!Teile.Contains(t)) return t;
+        return null;
+    }
+
+    public override void _Ready()
+    {
+        if (Def == null) Init(VehicleDef.Fahrrad);
+        SetMeta(Meta, true);
+        CollisionLayer = 1; CollisionMask = 1;
+        FloorMaxAngle = Mathf.DegToRad(42f);
+        FloorSnapLength = 0.45f;
+        FloorStopOnSlope = true;
+        SafeMargin = 0.02f;
+        // Kollision nach Form (Lord-Regel): schmaler Quader um Rahmen und Räder, Unterkante über dem Boden (Stufen bis ~0,3 m)
+        float len = Def.Radstand + Def.Radradius * 2f;
+        AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.32f, 0.85f, len - 0.06f) }, Position = new Vector3(0, 0.30f + 0.425f, 0) });
+        _lean = new Node3D { Name = "Neigung" };
+        AddChild(_lean);
+        _model = LoadModel(Def.Modell);
+        _lean.AddChild(_model);
+        _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung"); _crank = Find("Kurbel");
+        _pedL = Find("Pedal_L"); _pedR = Find("Pedal_R"); _stand = Find("Staender");
+        GripL = Find("Griff_L"); GripR = Find("Griff_R");
+        if (_wheelF != null) _wheelF0 = _wheelF.Transform; if (_wheelR != null) _wheelR0 = _wheelR.Transform;
+        if (_steer != null) _steer0 = _steer.Transform; if (_crank != null) _crank0 = _crank.Transform;
+        if (_pedL != null) _pedL0 = _pedL.Transform; if (_pedR != null) _pedR0 = _pedR.Transform;
+        if (_stand != null) _stand0 = _stand.Transform;
+        // Leistung: ab 120 m ausblenden (Fahrrad ist klein), Godot-LODs der glb übernehmen die Zwischenstufen
+        foreach (var n in _model.FindChildren("*", "GeometryInstance3D", true, false))
+            if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = 120f; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled; }
+        _parkLean = Mathf.DegToRad(StandLeanDeg);
+        Pose(0f);
+    }
+
+    private Node3D Find(string name) => _model.FindChild(name, true, false) as Node3D;
+
+    private static Node3D LoadModel(string path)
+    {
+        if (!string.IsNullOrEmpty(path) && ResourceLoader.Exists(path) && GD.Load<PackedScene>(path) is PackedScene ps) return ps.Instantiate<Node3D>();
+        GD.PushWarning($"FAHRZEUG: Modell fehlt ({path}), Ersatzform");
+        return Ersatzmodell();
+    }
+
+    // ------------------------------------------------------------------ Fahrer
+
+    public bool CanMount(Player p, out string why)
+    {
+        why = null;
+        if (Rider != null) { why = "Fahrrad ist besetzt."; return false; }
+        if (p.Swimming) { why = "Nicht im Wasser."; return false; }
+        if (Zustand <= 0f) { why = $"{Def.Name} ist kaputt."; return false; }
+        if (FehlendeTeile() is string t) { why = $"{Def.Name}: es fehlt {Teil(t)}."; return false; }
+        return true;
+    }
+
+    public static string Teil(string id) => id switch { "rahmen" => "der Rahmen", "kette" => "die Kette", "reifen" => "ein Reifen", "bremsen" => "die Bremse", "lenker" => "der Lenker", _ => id };
+
+    public void Mount(Player p)
+    {
+        Rider = p;
+        p.AddCollisionExceptionWith(this);
+        AddCollisionExceptionWith(p);
+        Sim.Yaw = Rotation.Y;
+    }
+
+    /// <summary>Absteigen: Fußpunkt links neben dem Rad, sonst rechts, sonst dahinter (frei geprüft). Gibt den Fußpunkt zurück.</summary>
+    public Vector3 Dismount()
+    {
+        var p = Rider;
+        Rider = null;
+        if (p == null) return GlobalPosition;
+        var b = GlobalTransform.Basis;
+        Vector3 best = GlobalPosition + b.X * -0.75f;
+        foreach (var off in new[] { b.X * -0.75f, b.X * 0.75f, b.Z * 1.3f, b.Z * -1.3f })
+        {
+            var t = new Transform3D(p.GlobalTransform.Basis, GlobalPosition + off + Vector3.Up * 0.05f);
+            if (!p.TestMove(t, Vector3.Up * 0.01f)) { best = t.Origin; break; }
+        }
+        p.RemoveCollisionExceptionWith(this);
+        RemoveCollisionExceptionWith(p);
+        return best;
+    }
+
+    /// <summary>Fußpunkt der Figur auf dem Sattel (Welt).</summary>
+    public Vector3 SeatFoot => GlobalTransform * new Vector3(0, Def.SitzY, Def.SitzZ);
+
+    // ------------------------------------------------------------------ Takt
+
+    private DriveInput ReadInput()
+    {
+        if (InputOverride != null) return InputOverride();
+        if (Rider == null || Rider.Frozen || Rider.Surv.Dead) return new DriveInput { BlickYaw = float.NaN, Handbremse = Rider == null };
+        float gas = Input.GetActionStrength(Core.SN.S("vor")) - Input.GetActionStrength(Core.SN.S("zurueck"));
+        float steer = Input.GetActionStrength(Core.SN.S("rechts")) - Input.GetActionStrength(Core.SN.S("links"));
+        return new DriveInput
+        {
+            Gas = gas, Lenken = steer, BlickYaw = Rider.Yaw,
+            Sprint = Input.IsActionPressed(Core.SN.S("sprinten")),
+            Handbremse = Input.IsActionPressed(Core.SN.S("springen")),
+            Kraft = Rider.Surv.Stamina > 1f,
+        };
+    }
+
+    public override void _PhysicsProcess(double delta) => Tick((float)delta);
+
+    public void Tick(float dt)
+    {
+        var inp = ReadInput();
+        if (!Fahrbereit) { inp.Gas = 0; inp.Handbremse = true; }
+        var fwd = -GlobalTransform.Basis.Z;
+        bool floor = IsOnFloor();
+        if (floor)
+        {
+            var n = GetFloorNormal();
+            var along = (fwd - n * fwd.Dot(n)).Normalized();
+            inp.Steigung = along.Y;
+        }
+        float before = Sim.Speed;
+        Sim.Step(inp, dt);
+        if (Rider != null && Sim.Sprinting) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * dt);
+        Rotation = new Vector3(0, Sim.Yaw, 0);
+        fwd = -GlobalTransform.Basis.Z;
+        var v = fwd * Sim.Speed;
+        float vy = Velocity.Y;
+        if (floor) { vy = MathF.Min(vy, 0f); _air = 0f; }
+        else { vy -= TwoWheelSim.G * dt; _air += dt; }
+        Velocity = new Vector3(v.X, vy, v.Z);
+        float fallSpeed = -vy;
+        MoveAndSlide();
+        // Aufprall: Wand/Block frontal → Tempo weg, Zustand sinkt, ab 6 m/s stürzt der Fahrer (Schaden)
+        for (int i = 0; i < GetSlideCollisionCount(); i++)
+        {
+            var c = GetSlideCollision(i);
+            var cn = c.GetNormal();
+            if (cn.Y > 0.6f) continue;
+            float hit = -cn.Dot(fwd) * MathF.Abs(before);
+            if (hit > 2.5f)
+            {
+                Zustand = MathF.Max(0f, Zustand - hit * 6f);
+                if (Rider != null && hit > 6f) { Rider.Surv.Damage((hit - 6f) * 6f); Message?.Invoke("Sturz mit dem Fahrrad!"); }
+                Sim.Speed *= 0.1f;
+                _bump = 1f;
+            }
+        }
+        // tatsächliches Tempo zurückführen (an Wänden entlang, an Hängen gestoppt)
+        var real = GetRealVelocity();
+        if (MathF.Abs(Sim.Speed) > 0.2f) Sim.Speed = MathF.Sign(Sim.Speed) * MathF.Min(MathF.Abs(Sim.Speed), MathF.Abs(real.Dot(fwd)) + 0.6f);
+        if (IsOnFloor() && _air > 0.25f && fallSpeed > 7f)
+        {
+            Zustand = MathF.Max(0f, Zustand - (fallSpeed - 7f) * 20f);
+            if (Rider != null) Rider.Surv.Damage((fallSpeed - 7f) * 4f);
+            _bump = 1f;
+        }
+        if (Zustand <= 0f && Rider != null && before > 0.5f) Message?.Invoke($"{Def.Name} ist kaputt.");
+        // Nickwinkel zum Boden (Modell folgt dem Gelände, Körper bleibt aufrecht)
+        float pitchWant = 0f;
+        if (IsOnFloor()) { var n = GetFloorNormal(); pitchWant = MathF.Asin(Math.Clamp(-n.Dot(fwd), -0.7f, 0.7f)); }
+        _pitch += (pitchWant - _pitch) * MathF.Min(1f, dt * 10f);
+        _bump = MathF.Max(0f, _bump - dt * 3f);
+        Pose(dt);
+    }
+
+    /// <summary>Teile bewegen: Räder, Lenker, Kurbel, Pedale, Ständer, Neigung.</summary>
+    private void Pose(float dt)
+    {
+        bool parked = Rider == null && MathF.Abs(Sim.Speed) < 0.05f;
+        _standT = Math.Clamp(_standT + (parked ? dt : -dt) * 4f, 0f, 1f);
+        if (dt == 0f) _standT = parked ? 1f : 0f;
+        float lean = parked ? Mathf.Lerp(Sim.Lean, _parkLean, _standT) : Sim.Lean;
+        _lean.Transform = new Transform3D(new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, -lean), Vector3.Zero);
+        if (_wheelF != null) _wheelF.Transform = _wheelF0 * new Transform3D(new Basis(Vector3.Right, -Sim.WheelAngle), Vector3.Zero);
+        if (_wheelR != null) _wheelR.Transform = _wheelR0 * new Transform3D(new Basis(Vector3.Right, -Sim.WheelAngle), Vector3.Zero);
+        if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, Sim.Steer), Vector3.Zero);
+        if (_crank != null) _crank.Transform = _crank0 * new Transform3D(new Basis(Vector3.Right, -Sim.CrankAngle), Vector3.Zero);
+        if (_pedL != null) _pedL.Transform = _pedL0 * new Transform3D(new Basis(Vector3.Right, Sim.CrankAngle), Vector3.Zero);
+        if (_pedR != null) _pedR.Transform = _pedR0 * new Transform3D(new Basis(Vector3.Right, Sim.CrankAngle), Vector3.Zero);
+        if (_stand != null) _stand.Transform = _stand0 * new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(-100f) * (1f - _standT)), Vector3.Zero);
+    }
+
+    /// <summary>Kurbelwinkel, Lenkwinkel usw. für die Fahrer-Arme und Prüfungen.</summary>
+    public float Bump => _bump;
+
+    // ------------------------------------------------------------------ Ersatzform ohne Modell
+
+    /// <summary>Einfache Form mit denselben Knotennamen, falls die glb fehlt (Tests, frischer Checkout ohne Import).</summary>
+    public static Node3D Ersatzmodell()
+    {
+        var root = new Node3D { Name = "Fahrrad" };
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.2f, 0.25f, 0.22f), Roughness = 0.6f, Metallic = 0.3f };
+        Node3D Rad(string n, float z)
+        {
+            var w = new Node3D { Name = n, Position = new Vector3(0, 0.35f, z) };
+            w.AddChild(new MeshInstance3D { Mesh = new TorusMesh { InnerRadius = 0.31f, OuterRadius = 0.35f }, Rotation = new Vector3(0, 0, Mathf.Pi / 2), MaterialOverride = mat });
+            return w;
+        }
+        root.AddChild(Rad("Hinterrad", 0.55f));
+        var steer = new Node3D { Name = "Lenkung", Position = new Vector3(0, 0.35f, -0.55f) };
+        root.AddChild(steer);
+        var vr = Rad("Vorderrad", 0f); vr.Position = Vector3.Zero; steer.AddChild(vr);
+        steer.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.03f, 0.03f) }, Position = new Vector3(0, 0.68f, 0.12f), MaterialOverride = mat });
+        steer.AddChild(new Node3D { Name = "Griff_L", Position = new Vector3(-0.28f, 0.68f, 0.12f) });
+        steer.AddChild(new Node3D { Name = "Griff_R", Position = new Vector3(0.28f, 0.68f, 0.12f) });
+        root.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.05f, 0.05f, 1.0f) }, Position = new Vector3(0, 0.75f, 0), MaterialOverride = mat });
+        var crank = new Node3D { Name = "Kurbel", Position = new Vector3(0, 0.29f, 0.12f) };
+        root.AddChild(crank);
+        crank.AddChild(new Node3D { Name = "Pedal_L", Position = new Vector3(-0.14f, -0.17f, 0) });
+        crank.AddChild(new Node3D { Name = "Pedal_R", Position = new Vector3(0.14f, 0.17f, 0) });
+        root.AddChild(new Node3D { Name = "Staender", Position = new Vector3(-0.06f, 0.29f, 0.2f) });
+        return root;
+    }
+}

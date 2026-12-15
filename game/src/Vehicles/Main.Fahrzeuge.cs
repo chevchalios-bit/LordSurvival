@@ -1,0 +1,199 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.Vehicles;
+
+namespace LordSurvival;
+
+/// <summary>Gespeicherter Zustand eines Fahrzeugs (Master v19 Kap. 11: „Begleiter und tragbare Fahrzeuge separat persistieren“).</summary>
+public sealed class VehicleState
+{
+    public string Def = "fahrrad";
+    public float X, Y, Z, Yaw;
+    public float Zustand = -1f;
+    public List<string> Teile;
+}
+
+/// <summary>
+/// Fahrzeuge im Spiel (Master v19 Kap. 11, 11a, 11h): Aufsteigen/Absteigen mit E, Aufheben durch Halten von E (wie im Vorbild),
+/// Aufstellen aus dem Gürtel, Speichern/Laden, Fundrad am Startort. Fahrlogik in <see cref="Vehicle"/>, Arme in <see cref="RiderArms"/>.
+/// </summary>
+public partial class Main
+{
+    private readonly List<Vehicle> _vehicles = new();
+    private RiderArms _riderArms;
+    private Vehicle _vehHold; private float _vehHoldT;
+    /// <summary>Neue Welt: Fundrad aufstellen, sobald die Figur am Start auf festem Boden steht (Gelände-Kollision geladen).</summary>
+    private bool _starterBike;
+    /// <summary>Halten von E so lange (s) hebt das Fahrrad auf, kürzer steigt man auf.</summary>
+    public const float VehiclePickupHold = 0.6f;
+
+    internal IReadOnlyList<Vehicle> Vehicles => _vehicles;
+
+    internal Vehicle SpawnVehicle(VehicleDef def, Vector3 pos, float yaw)
+    {
+        var v = Vehicle.Create(def, pos, yaw);
+        v.Message = m => _hud?.Message(m, _now);
+        _worldRoot.AddChild(v);
+        _vehicles.Add(v);
+        return v;
+    }
+
+    private void ClearVehicles()
+    {
+        if (_player?.Riding != null) DismountVehicle();
+        foreach (var v in _vehicles) if (GodotObject.IsInstanceValid(v)) v.QueueFree();
+        _vehicles.Clear();
+    }
+
+    /// <summary>Fahrzeug im Blick (bis 2,6 m), sonst null.</summary>
+    private Vehicle LookVehicle()
+    {
+        if (_player?.Cam == null) return null;
+        var from = _player.Cam.GlobalPosition;
+        var r = Ray(from, from - _player.Cam.GlobalTransform.Basis.Z * 2.6f);
+        return r.Count > 0 && r["collider"].AsGodotObject() is Vehicle v ? v : null;
+    }
+
+    /// <summary>E gedrückt (BeginSearch): absteigen, oder Halten beginnen (kurz = aufsteigen, lang = aufheben). true = verbraucht.</summary>
+    private bool VehicleBegin()
+    {
+        if (_player.Riding != null) { DismountVehicle(); return true; }
+        var v = LookVehicle();
+        if (v == null) return false;
+        _vehHold = v; _vehHoldT = 0f;
+        return true;
+    }
+
+    /// <summary>Jedes Bild: Halten von E auswerten, Arme auf den Lenker legen.</summary>
+    private void VehicleFrame(float dt)
+    {
+        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; SpawnStarterBike(_player.GlobalPosition); }
+        if (_vehHold != null)
+        {
+            if (!GodotObject.IsInstanceValid(_vehHold) || _player.Riding != null) _vehHold = null;
+            else if (Input.IsActionPressed(Core.SN.S("interagieren")))
+            {
+                _vehHoldT += dt;
+                if (_vehHoldT >= VehiclePickupHold) { PickupVehicle(_vehHold); _vehHold = null; }
+            }
+            else { MountVehicle(_vehHold); _vehHold = null; }
+        }
+        if (_player?.Riding is Vehicle r && _riderArms != null) _riderArms.Grip(r.GripL, r.GripR);
+    }
+
+    private void MountVehicle(Vehicle v)
+    {
+        if (!v.CanMount(_player, out var why)) { _hud.Message(why, _now); return; }
+        if (_seats.Seated) return;
+        v.Mount(_player);
+        _player.Riding = v;
+        RayExclude.Add(v.GetRid());
+        _player.Rig.Visible = false;
+        _riderArms ??= new RiderArms { Name = "FahrerArme" };
+        if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
+        _riderArms.Visible = true;
+        _hud.Message($"{v.Def.Name}: W treten, S bremsen, Maus/A/D lenken, Umschalt schneller, Leertaste Handbremse, E absteigen.", _now, 6);
+    }
+
+    private void DismountVehicle()
+    {
+        var v = _player.Riding;
+        if (v == null) return;
+        var foot = v.Dismount();
+        _player.Riding = null;
+        RayExclude.Remove(v.GetRid());
+        _player.GlobalPosition = foot;
+        _player.Velocity = Vector3.Zero;
+        _player.Rig.Visible = true;
+        if (_riderArms != null) _riderArms.Visible = false;
+    }
+
+    private void PickupVehicle(Vehicle v)
+    {
+        if (v.Rider != null) return;
+        if (v.Zustand < v.Def.Haltbarkeit * 0.999f || v.FehlendeTeile() != null)
+        {
+            // Zustand geht beim Aufheben nicht verloren: nur heile, vollständige Räder als Gegenstand (Zustand je Stück folgt mit 11i)
+            _hud.Message($"{v.Def.Name} ist beschädigt und lässt sich nicht einpacken.", _now);
+            return;
+        }
+        _player.Inv.Add(v.Def.Id, 1);
+        _vehicles.Remove(v);
+        v.QueueFree();
+        _hud.Message($"{v.Def.Name} aufgehoben.", _now);
+    }
+
+    /// <summary>Gürtel/Rucksack: Fahrrad 2 m vor der Figur aufstellen (frei und auf Boden), Blickrichtung quer.</summary>
+    private bool PlaceVehicle(string id)
+    {
+        if (!VehicleDef.All.TryGetValue(id, out var def)) return false;
+        if (_player.Riding != null) return false;
+        var cam = _player.Cam;
+        var fwd = -cam.GlobalTransform.Basis.Z; fwd.Y = 0;
+        if (fwd.LengthSquared() < 1e-4f) fwd = Vector3.Forward;
+        fwd = fwd.Normalized();
+        var at = _player.GlobalPosition + fwd * 2f;
+        var hit = Ray(at + Vector3.Up * 2f, at + Vector3.Down * 4f);
+        if (hit.Count == 0) { _hud.Message("Kein Boden zum Abstellen.", _now); return false; }
+        var p = (Vector3)hit["position"] + Vector3.Up * 0.05f;
+        // quer zum Blick abstellen (wie man ein Rad hinstellt)
+        float yaw = MathF.Atan2(-fwd.X, -fwd.Z) + MathF.PI / 2f;
+        var v = SpawnVehicle(def, p, yaw);
+        if (v.TestMove(v.GlobalTransform, Vector3.Up * 0.01f)) { _vehicles.Remove(v); v.QueueFree(); _hud.Message("Kein Platz zum Abstellen.", _now); return false; }
+        _hud.Message($"{def.Name} abgestellt. E aufsteigen, E halten aufheben.", _now);
+        return true;
+    }
+
+    /// <summary>Hinweiszeile beim Blick auf ein Fahrzeug bzw. beim Fahren.</summary>
+    private string VehiclePrompt()
+    {
+        if (_player.Riding is Vehicle r) return $"E: Absteigen · {MathF.Abs(r.Sim.Speed) * 3.6f:0} km/h · Zustand {r.Zustand / r.Def.Haltbarkeit * 100f:0} %";
+        var v = LookVehicle();
+        if (v == null) return null;
+        if (_vehHold == v && _vehHoldT > 0.1f) return $"{v.Def.Name} aufheben … {MathF.Min(1f, _vehHoldT / VehiclePickupHold) * 100f:0} %";
+        return v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben" : $"{v.Def.Name}: nicht fahrbereit";
+    }
+
+    private List<VehicleState> ExportVehicles()
+    {
+        var l = new List<VehicleState>();
+        foreach (var v in _vehicles)
+        {
+            if (!GodotObject.IsInstanceValid(v)) continue;
+            var p = v.GlobalPosition;
+            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Teile = new List<string>(v.Teile) });
+        }
+        return l;
+    }
+
+    private void RestoreVehicles(List<VehicleState> list)
+    {
+        ClearVehicles();
+        if (list == null) return;
+        foreach (var s in list)
+        {
+            if (!VehicleDef.All.TryGetValue(s.Def ?? "", out var def)) continue;
+            var v = SpawnVehicle(def, new Vector3(s.X, s.Y + 0.05f, s.Z), s.Yaw);
+            if (s.Zustand >= 0) v.Zustand = s.Zustand;
+            if (s.Teile != null) { v.Teile.Clear(); foreach (var t in s.Teile) v.Teile.Add(t); }
+        }
+    }
+
+    /// <summary>Neue Welt: ein fahrbereites Fundrad am Startort (Master v19 Kap. 11h: „Fahrzeuge stehen in der Welt als Wrack, als unvollständiger
+    /// Fund oder selten fahrbereit“). Lage fest aus dem Startpunkt, kein Einfluss auf die Weltgenerierung.</summary>
+    private void SpawnStarterBike(Vector3 start)
+    {
+        foreach (var off in new[] { new Vector3(3.0f, 0, -2.0f), new Vector3(-3.0f, 0, -2.0f), new Vector3(2.5f, 0, 3.0f), new Vector3(-2.5f, 0, 3.0f) })
+        {
+            var p = start + off;
+            var hit = Ray(p + Vector3.Up * 3f, p + Vector3.Down * 8f);
+            if (hit.Count == 0) continue;
+            p = (Vector3)hit["position"] + Vector3.Up * 0.05f;
+            var v = SpawnVehicle(VehicleDef.Fahrrad, p, 0.6f);
+            if (!v.TestMove(v.GlobalTransform, Vector3.Up * 0.01f)) return;
+            _vehicles.Remove(v); v.QueueFree();
+        }
+    }
+}

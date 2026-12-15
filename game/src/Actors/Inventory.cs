@@ -74,6 +74,12 @@ public sealed class Inventory
         ["bau_beton_boden"] = new("bau_beton_boden", "Betonboden", 4.0f, "Bauteil, setzen mit B"),
         ["bau_beton_wand"] = new("bau_beton_wand", "Betonwand", 4.0f, "Bauteil, setzen mit B"),
         ["ziegel"] = new("ziegel", "Ziegel", 0.8f, "Werkstoff: gebrannter Lehm, für Ziegelbauteile"),
+        // Fahrrad (Master v19 Kap. 11h/11i, Lord 15.12.): Teile wie im Vorbild (Rahmen, Lenker, 2 Räder) plus Kette als Pflichtteil
+        ["fahrrad"] = new("fahrrad", "Fahrrad", 17.0f, "aufstellen; E aufsteigen, E halten aufheben"),
+        ["fahrradrahmen"] = new("fahrradrahmen", "Fahrradrahmen", 3.2f, "Fahrzeugteil (Passform Fahrrad)"),
+        ["fahrradlenker"] = new("fahrradlenker", "Fahrradlenker", 1.0f, "Fahrzeugteil (Passform Fahrrad), mit Bremsen"),
+        ["fahrradrad"] = new("fahrradrad", "Fahrradrad", 2.0f, "Fahrzeugteil (Passform Fahrrad), Rad mit Reifen"),
+        ["fahrradkette"] = new("fahrradkette", "Fahrradkette", 0.4f, "Fahrzeugteil (Passform Fahrrad)"),
     };
 
     public readonly Dictionary<string, int> Items = new();

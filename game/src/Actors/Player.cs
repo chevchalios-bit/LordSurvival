@@ -50,7 +50,11 @@ public partial class Player : CharacterBody3D
     private bool _climbing; private float _climbT, _climbDur; private Vector3 _climbFrom, _climbTo;
 
     public bool Crouching => _crouch;
-    public bool Sprinting => _sprinting;
+    public bool Sprinting => _sprinting || (Riding?.Sprinting ?? false);
+    /// <summary>Fahrzeug, auf dem die Figur sitzt (Master v19 Kap. 11, Vehicles/Vehicle.cs); null = zu Fuß.</summary>
+    public Vehicles.Vehicle Riding;
+    /// <summary>Gegenstand aus dem Gürtel aufstellen (Fahrrad), von Main gesetzt. true = aufgestellt.</summary>
+    public Func<string, bool> OnPlace;
     public bool Climbing => _climbing;
     public float Yaw => Rotation.Y;
     public float Pitch => _pitch;
@@ -107,13 +111,27 @@ public partial class Player : CharacterBody3D
             SetLook(Rotation.Y - mm.Relative.X * MouseSensitivity, _pitch - mm.Relative.Y * MouseSensitivity * (InvertY ? -1f : 1f));
     }
 
+    /// <summary>Fahren (Master v19 Kap. 11): Fußpunkt setzt das Fahrzeug, hier nur Augenhöhe, leichtes Mitneigen und Trittwippen.</summary>
+    private void RideStep(float dt)
+    {
+        var v = Riding;
+        GlobalPosition = v.SeatFoot;
+        Velocity = v.Velocity;
+        _wasOnFloor = true; _prevVy = 0; _sprinting = false; _climbing = false;
+        if (_crouch) SetCrouch(false);
+        float bob = v.Sim.Pedaling ? MathF.Sin(v.Sim.CrankAngle * 2f) * 0.012f : 0f;
+        _eyeY = Mathf.Lerp(_eyeY, v.Def.Auge + bob - v.Bump * 0.05f, Math.Clamp(dt * 10f, 0, 1));
+        _camRoll = Mathf.Lerp(_camRoll, -v.Sim.Lean * 0.35f, Math.Clamp(dt * 8f, 0, 1));
+    }
+
     public float NoiseRadius
     {
         get
         {
             float n = 0;
             var hv = new Vector2(Velocity.X, Velocity.Z).Length();
-            if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
+            if (Riding != null) n = Riding.NoiseRadius;   // Fahrrad: leise (Master v19 Kap. 11h)
+            else if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
             if (_noiseBoostT > 0) n = MathF.Max(n, _noiseBoost);
             return n;
         }
@@ -146,6 +164,7 @@ public partial class Player : CharacterBody3D
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
+        if (Riding != null) { RideStep(dt); return; }
         if (SeatFoot is Vector3 seat) { GlobalPosition = seat; Velocity = Vector3.Zero; _eyeY = Mathf.Lerp(_eyeY, SeatEye, Math.Clamp(dt * 6f, 0, 1)); return; }
 
         if (_climbing) { ClimbStep(dt); return; }
@@ -731,7 +750,7 @@ public partial class Player : CharacterBody3D
             }
     }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -751,6 +770,9 @@ public partial class Player : CharacterBody3D
     {
         switch (id)
         {
+            case "fahrrad":
+                if (Inv.Count(id) > 0 && OnPlace != null && OnPlace(id)) Inv.Take(id);
+                break;
             case "eintopf":
                 if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + Survival.Nutrition["eintopf"].food); Surv.Water = MathF.Min(100, Surv.Water + Survival.Nutrition["eintopf"].water); Surv.Add(EffectType.WellFed, Survival.WellFedSeconds, "Eintopf", 1); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15, satt."); }
                 else Message?.Invoke("Kein Eintopf dabei.");

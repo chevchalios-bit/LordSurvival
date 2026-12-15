@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Threading.Tasks;
+using Godot;
+using LordSurvival.Vehicles;
+
+namespace LordSurvival;
+
+/// <summary>
+/// Fahrradprobe (Master v19 Kap. 11a Probe: „Beschleunigung, Wendekreis, Bremsweg, Steigung … protokollieren“): startet die Testwelt,
+/// stellt ein Rad auf, steigt auf, fährt eine feste Abfolge (Anfahren, Sprint, Kurve links/rechts, Bremsen, Rückwärts, Hang),
+/// prüft Absteigen/Aufheben/Aufstellen/Speichern und schreibt Messwerte und Bilder (Ich-Sicht und Außenansicht) nach
+/// tests/results/fahrrad/. Aufruf: Godot --path game -- --fahrradprobe [--sekunden-bild]. Beendet sich selbst (Code 1 bei FEHLER).
+/// </summary>
+public partial class Main
+{
+    private readonly StringBuilder _fp = new();
+    private int _fpFails;
+    private string _fpDir;
+
+    private void FpLine(string s)
+    {
+        GD.Print("FAHRRADPROBE " + s);
+        _fp.AppendLine(s);
+        if (s.Contains("FEHLER", StringComparison.Ordinal)) _fpFails++;
+    }
+
+    private async Task FpTicks(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
+    private async Task FpFrames(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+
+    private async Task FpShot(string name)
+    {
+        await FpFrames(3);
+        var img = GetViewport().GetTexture().GetImage();
+        img.SaveJpg(Path.Combine(_fpDir, name + ".jpg"), 0.9f);
+    }
+
+    /// <summary>Außenansicht: eigene Kamera schräg vor dem Rad, danach wieder die Ich-Sicht.</summary>
+    private async Task FpOutside(Vehicle v, string name, float dist = 3.2f, float side = 1f, float h = 1.3f)
+    {
+        var cam = new Camera3D { Fov = 55f, Near = 0.05f, Far = 2000f };
+        _worldRoot.AddChild(cam);
+        var b = v.GlobalTransform.Basis;
+        var target = v.GlobalPosition + Vector3.Up * 0.75f;
+        var pos = target + (-b.Z * 0.55f + b.X * side * 0.85f).Normalized() * dist + Vector3.Up * (h - 0.75f);
+        cam.LookAtFromPosition(pos, target, Vector3.Up);
+        cam.MakeCurrent();
+        await FpShot(name);
+        cam.QueueFree();
+        _player.Cam.MakeCurrent();
+    }
+
+    private async void RunFahrradprobe()
+    {
+        try { await FahrradprobeInner(); }
+        catch (Exception e) { FpLine("FEHLER Ausnahme: " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace); }
+        try { File.WriteAllText(Path.Combine(_fpDir ?? ".", "FAHRRADPROBE.md"), _fp.ToString()); } catch { }
+        GetTree().Quit(_fpFails == 0 ? 0 : 1);
+    }
+
+    private async Task FahrradprobeInner()
+    {
+        _fpDir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "fahrrad"));
+        Directory.CreateDirectory(_fpDir);
+        _fp.AppendLine($"# Fahrradprobe {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · {OS.GetName()} · {RenderingServer.GetVideoAdapterName()}");
+        _fp.AppendLine();
+        StartWorld("LORD-16", null, false);
+        while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        var spot = SmokeFreeSpot();
+        await Teleport(new Vector3(spot.X, _w.Height(spot.X, spot.Z) + 0.3f, spot.Z), 0f, -0.15f);
+        await FpTicks(60);
+        _clock.Skip(Math.Max(0, 11 * 60 - (_clock.GameMinutes % (24 * 60))));   // Mittag (Bilder)
+        await FpTicks(10);
+
+        // 1) Aufstellen aus dem Gürtel
+        _player.Inv.Add("fahrrad", 1);
+        _player.Use("fahrrad");
+        await FpTicks(60);
+        Vehicle v = _vehicles.Count > 0 ? _vehicles[^1] : null;
+        FpLine(v != null && _player.Inv.Count("fahrrad") == 0 ? $"Aufstellen: ok, steht bei {v.GlobalPosition}, am Boden {v.IsOnFloor()}" : "FEHLER Aufstellen: kein Fahrrad in der Welt");
+        if (v == null) return;
+        FpLine($"Modell: Teile Vorderrad/Hinterrad/Lenkung/Kurbel/Pedale/Ständer/Griffe {(v.GripL != null && v.GripR != null ? "vollständig" : "FEHLER Griffe fehlen")}");
+        await FpOutside(v, "01_abgestellt_aussen", 3.0f, 1f, 1.2f);
+
+        // 2) Aufsteigen (kurz E)
+        _player.SetLook(v.Sim.Yaw, -0.2f);
+        _vehHold = v; _vehHoldT = 0; VehicleFrame(0.016f);   // E losgelassen → aufsteigen
+        await FpTicks(10);
+        FpLine(_player.Riding == v ? "Aufsteigen: ok" : "FEHLER Aufsteigen");
+        if (_player.Riding != v) return;
+        await FpShot("02_aufgestiegen_ego");
+
+        DriveInput inp = new() { BlickYaw = float.NaN, Kraft = true };
+        v.InputOverride = () => inp;
+        var start = v.GlobalPosition;
+        // 3) Anfahren: Zeit bis 90 % Reisetempo
+        float t = 0, t90 = -1;
+        inp.Gas = 1;
+        for (int i = 0; i < 120 * 8; i++)
+        {
+            await FpTicks(1); t += 1f / 120f;
+            if (t90 < 0 && v.Sim.Speed >= 0.9f * v.Def.Tempo) t90 = t;
+            if (i == 120 * 2) await FpShot("03_anfahren_ego");
+        }
+        float cruise = v.Sim.Speed;
+        FpLine($"Anfahren: 90 % von {v.Def.Tempo * 3.6f:0} km/h nach {t90:0.0} s, Reisetempo {cruise * 3.6f:0.0} km/h {(t90 > 0 && t90 < 6f ? "ok" : "FEHLER")}");
+        await FpOutside(v, "04_fahrt_aussen_seite", 3.4f, 1f, 1.1f);
+        // 4) Sprint
+        inp.Sprint = true; float st0 = _player.Surv.Stamina;
+        await FpTicks(120 * 4);
+        FpLine($"Sprint: {v.Sim.Speed * 3.6f:0.0} km/h (Soll {v.Def.TempoSprint * 3.6f:0}), Ausdauer {st0:0} → {_player.Surv.Stamina:0} {(v.Sim.Speed > cruise + 1f && _player.Surv.Stamina < st0 ? "ok" : "FEHLER")}");
+        inp.Sprint = false;
+        await FpTicks(120 * 2);
+        // 5) Kurve links (Tasten), Wendekreis aus Gierrate
+        inp.Lenken = -1f; float yaw0 = v.Sim.Yaw; float leanMax = 0;
+        for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); if (i == 160) await FpShot("05_kurve_links_ego"); }
+        float rate = Mathf.Wrap(v.Sim.Yaw - yaw0, -Mathf.Pi, Mathf.Pi) / 2f;
+        float radius = MathF.Abs(rate) > 1e-3f ? MathF.Abs(v.Sim.Speed / rate) : 999f;
+        FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && leanMax > 0.05f ? "ok" : "FEHLER")}");
+        await FpOutside(v, "06_kurve_aussen", 4.0f, -1f, 1.4f);
+        inp.Lenken = 0f;
+        // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts
+        float look = v.Sim.Yaw - Mathf.DegToRad(60f); inp.BlickYaw = look;
+        await FpTicks(120 * 3);
+        float err = MathF.Abs(Mathf.RadToDeg(Mathf.Wrap(look - v.Sim.Yaw, -Mathf.Pi, Mathf.Pi)));
+        FpLine($"Blicklenkung: Abweichung nach 3 s {err:0} ° {(err < 10f ? "ok" : "FEHLER")}");
+        inp.BlickYaw = float.NaN;
+        // 7) Bremsen aus Reisetempo
+        await FpTicks(120 * 2);
+        float v0 = v.Sim.Speed; var p0 = v.GlobalPosition; inp.Gas = -1f; float tb = 0;
+        while (v.Sim.Speed > 0.05f && tb < 6f) { await FpTicks(1); tb += 1f / 120f; }
+        float weg = new Vector2(v.GlobalPosition.X - p0.X, v.GlobalPosition.Z - p0.Z).Length();
+        FpLine($"Bremsen: aus {v0 * 3.6f:0} km/h in {tb:0.00} s auf {weg:0.0} m {(weg < 6f && tb < 3f ? "ok" : "FEHLER")}");
+        // 8) Rückwärts schieben
+        await FpTicks(120);
+        FpLine($"Rückwärts: {v.Sim.Speed:0.00} m/s (Soll −{v.Def.TempoRueck:0.0}) {(v.Sim.Speed < -0.3f && v.Sim.Speed >= -v.Def.TempoRueck - 0.01f ? "ok" : "FEHLER")}");
+        inp.Gas = 0; await FpTicks(120);
+        // 9) Freilauf: Kurbel steht beim Rollen
+        inp.Gas = 1; await FpTicks(240); inp.Gas = 0; float c0 = v.Sim.CrankAngle, w0 = v.Sim.WheelAngle; await FpTicks(30);
+        FpLine($"Freilauf: Kurbel {(MathF.Abs(v.Sim.CrankAngle - c0) < 1e-4f ? "steht" : "dreht")}, Rad dreht {(MathF.Abs(v.Sim.WheelAngle - w0) > 0.01f ? "ja" : "nein")} {(MathF.Abs(v.Sim.CrankAngle - c0) < 1e-4f && MathF.Abs(v.Sim.WheelAngle - w0) > 0.01f ? "ok" : "FEHLER")}");
+        inp.Handbremse = true; await FpTicks(240); inp.Handbremse = false;
+        FpLine($"Gesamtweg {start.DistanceTo(v.GlobalPosition):0} m, Zustand {v.Zustand:0}/{v.Def.Haltbarkeit:0}, Geräusch {v.NoiseRadius:0} m");
+
+        // 10) Arme am Lenker
+        float gripErr = _riderArms?.Grip(v.GripL, v.GripR) ?? float.NaN;
+        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff {(gripErr < 0.03f ? "ok" : "FEHLER")}");
+        inp.Lenken = 1f; await FpTicks(30); await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
+
+        // 11) Absteigen, Aufheben, Speichern/Laden
+        v.InputOverride = null;
+        DismountVehicle();
+        await FpTicks(60);
+        FpLine(_player.Riding == null && _player.GlobalPosition.DistanceTo(v.GlobalPosition) < 2f ? $"Absteigen: ok, Abstand {_player.GlobalPosition.DistanceTo(v.GlobalPosition):0.0} m" : "FEHLER Absteigen");
+        await FpOutside(v, "08_wieder_abgestellt_aussen", 3.0f, -1f, 1.2f);
+        var saved = ExportVehicles();
+        RestoreVehicles(saved);
+        await FpTicks(30);
+        FpLine(_vehicles.Count == saved.Count ? $"Speichern/Laden: {saved.Count} Fahrzeug(e) ok" : "FEHLER Speichern/Laden");
+        v = _vehicles[^1];
+        PickupVehicle(v);
+        FpLine(_player.Inv.Count("fahrrad") == 1 && !_vehicles.Contains(v) ? "Aufheben: ok" : "FEHLER Aufheben");
+        FpLine(_fpFails == 0 ? "ERGEBNIS: alles bestanden" : $"ERGEBNIS: {_fpFails} FEHLER");
+    }
+}

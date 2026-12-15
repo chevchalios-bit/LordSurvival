@@ -105,6 +105,9 @@ public static partial class TestRunner
         Run(HausKennungTest);
         Run(VorbildHpTest);
         Run(SeatingTest);
+        Run(FahrradFahrmodell);
+        Run(FahrradTeileUndRezept);
+        Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);

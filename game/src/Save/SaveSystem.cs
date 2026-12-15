@@ -95,6 +95,8 @@ public sealed class SaveData
     public StationState Hand;
     public List<BuildRec> Builds = new();
     public List<StationState> Stations = new();
+    /// <summary>Fahrzeuge in der Welt (Master v19 Kap. 11, ab Fahrrad 15.12.); fehlt in alten Ständen = keine.</summary>
+    public List<VehicleState> Vehicles = new();
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;

@@ -34,6 +34,7 @@ public static class UiItems
             "konserve" or "eintopf" or "wasser" or "brunnenwasser" or "teichwasser" => "Nahrung",
             "holz" or "stoff" or "schrott" or "stein" or "lehm" or "brett" or "blech" or "naegel" or "zement" or "betonmischung" or "moertel" or "ziegel" or "holzkohle" or "laborbesteck" => "Rohstoff",
             "kochtopf" => "Zubehör",
+            "fahrrad" or "fahrradrahmen" or "fahrradlenker" or "fahrradrad" or "fahrradkette" => "Fahrzeug",
             _ => "Sonstiges",
         };
     }
