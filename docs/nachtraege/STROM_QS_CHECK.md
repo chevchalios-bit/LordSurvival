@@ -54,3 +54,12 @@ Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 
 - Master 10g: „Zombies beschädigen Blöcke … nach Material“, Wegsuche nach Haltbarkeit, „Gegner meiden bekannte Fallen nicht vollständig“.
 - Umsetzung: `IBlockHp` in Defense.cs; Fallen/Türme halten nur einen Block-Index, keine eigenen HP; `TrapSystem.Damage()` entfernt; Abnutzung geht auf Block-HP; `PowerWorld.Blocks` gemeinsam für Fallen und Türme, `LocalBlockHp` im Spielstand (`State.LocalHp`).
 - Neuer Test: „Block-HP 0 → Falle und Turm aus, gemeinsame IBlockHp“. `LS_TEST=StromTest`: 15/15 bestanden, Leistung Mittel 0,046 ms, 0 B. Nur Power-Dateien geändert, übrige Suite unberührt (letzter Volllauf 290/290 auf 0a27b3fb).
+
+## Nachtrag 2 (Ober-QS-Auflage zu 8b2d09d8): Adapter auf den echten Blockschaden
+- `BaseBuilder.AddDevice` (Falle/Turm = Bauteil mit Zelle, Hindernis, Structure-Teil; `BuildRec.Device`, nur geschrieben wenn gesetzt → alte Stände unverändert), `BaseBuilder.RecMaxHp`, `PowerData.DeviceHp`.
+- `Power/BuildBlockHp.cs`: IBlockHp über BaseBuilder; Get = Hp des Bauteils, Damage = `Structure.Damage` (Weg aus Main/BuildHits). Keine Faktoren, keine Sonderlogik.
+- Test R-P13 „Fallen und Türme sind Blöcke im Bausystem“: gleicher Treffer 37 → Stahlblock −37, Klingenfalle −37, Turm −37; echte ZombieSim (Blutmond) vor Ring aus 16 Fallenblöcken: 91 Schläge, Schaden 728 = HP-Verlust 728, Falle liest dieselbe HP; HP 0 → Bauteil weg, Hindernis aus, Falle aus; Speichern.
+- Gegenproben: (a) Faktor 0,5 im Adapter → R-P13 FEHLER; (b) Geräteblock unzerstörbar (Sonderpfad) → R-P13 FEHLER (HP-Verlust 0 statt 728). Beide zurückgenommen.
+- Nebenbei behoben: in R-P11 stand die Weiterlauf-Schleife nach dem Blockschaden im Kommentar (toter Code), jetzt eigene Zeile.
+- `LS_TEST=StromTest`: 16/16 bestanden, Leistung Mittel 0,074 ms (Cloud), 0 B.
+- Volle Suite 15.12. 13:26–13:47 UTC: Tests: 291 bestanden, 0 fehlgeschlagen. Bericht: /home/user/lordsurvival/tests/results, SeedDeterminism 72883BF3E4901A59 unverändert.

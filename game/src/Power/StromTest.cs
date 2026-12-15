@@ -45,9 +45,90 @@ public static class StromTest
         Try("Geschütz R-P10: Zielwahl (Gegner/Selbst/Verbündete/Fremde/Tiere), Sichtlinie, Munitionsverbrauch, Kamera-Ausrichtung", TurretTargets);
         Try("Geschütz R-P10: Munitionsinventar 3 Fächer, nur passende Munition, Rest zurück", AmmoInv);
         Try("Falle R-P11: Klingenfalle, Elektrozaun (Schock, Immunität, Aus unter 50 HP), Pfeilfalle, Mine, Abnutzung; Haltbarkeit = Block-HP", TrapRules);
+        Try("Falle R-P13: Fallen und Türme sind Blöcke im Bausystem – Zombie-Schläge und Abnutzung senken dieselbe HP wie bei jedem Block (Master 10g, Lord 15.12.)", TrapsAreBlocks);
         Try("Strom R-P12: Speichern und Laden ergeben denselben Zustand und dasselbe Verhalten", SaveLoad);
         Try("Leistung L8-Posten Fallen/Geschütze: 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten – Zeit je Bild und 0 B Belegung", Perf);
         return res;
+    }
+
+    /// <summary>
+    /// Lord 15.12. 13:47 „Fallen sollten genauso angegriffen werden wie Blöcke, keine extra Behandlung“, Master 10g.
+    /// 1) Gleicher Treffer über den Weg aus Main (Structure.Damage des Bauteils) senkt Falle, Turm und gewöhnlichen Stahlblock gleich.
+    /// 2) Echte Zombie-KI (Blutmond, ZombieSim.BuildHits) vor einem Ring aus Fallenblöcken: Schläge treffen die Fallen, der Schaden
+    ///    landet 1:1 auf deren Block-HP, die Falle liest dieselbe HP. 3) HP 0 → Bauteil weg, Hindernis aus, Falle aus.
+    /// </summary>
+    private static (bool, string) TrapsAreBlocks()
+    {
+        var wg = new LordSurvival.World.WorldGen(new LordSurvival.World.WorldConfig { Seed = "LORD-16" });
+        var bb = new LordSurvival.World.BaseBuilder(wg, 980);
+        Godot.Vector2 at = default; bool found = false;
+        for (int k = 0; k < 4000 && !found; k++)
+        {
+            float x = -1200 + (k % 60) * 40f, z = -1200 + (k / 60) * 40f;
+            if (wg.Obstacles.Find(x, z, 14f) >= 0 || wg.SettlementAt(x, z, 30f) != null || wg.Slope(x, z) > 0.08f || wg.RoadMask(x, z) > 0.01f) continue;
+            at = new Godot.Vector2(x, z); found = true;
+        }
+        int px = (int)MathF.Floor(at.X), pz = (int)MathF.Floor(at.Y);
+        (int x, int y, int z) Cell(int dx, int dz) { float cx = px + dx + 0.5f, cz = pz + dz + 0.5f; return LordSurvival.World.BaseBuilder.CellOf(new Godot.Vector3(cx, wg.Height(cx, cz) + 0.3f, cz)); }
+        var w = new PowerWorld { Blocks = new BuildBlockHp(bb) };
+
+        // 1) gleicher Treffer, gleiche Abnahme
+        var steel = bb.Add(new LordSurvival.World.BuildRec { X = Cell(-8, 0).x, Y = Cell(-8, 0).y, Z = Cell(-8, 0).z, Shape = LordSurvival.World.BShape.Block, Mat = LordSurvival.World.BMat.Stahl, Grounded = true, Hp = LordSurvival.World.BaseBuilder.MaxHp(LordSurvival.World.BShape.Block, LordSurvival.World.BMat.Stahl) });
+        int recTrap = bb.AddDevice(Cell(-8, 3), "klingenfalle_3", LordSurvival.World.BMat.Stahl, true);
+        int recTur = bb.AddDevice(Cell(-8, 6), "geschuetz_smg", LordSurvival.World.BMat.Stahl, true);
+        int trap = w.Traps.Add("klingenfalle_3", w.Grid, px - 8, 0, pz + 3, 0, recTrap);
+        int tur = w.Turrets.Add("geschuetz_smg", w.Grid, px - 8, 0, pz + 6, 0, 0, recTur);
+        float Hp(int rec) => bb.PieceOfRec(rec) is int pi && pi >= 0 && bb.St.Pieces[pi].Alive ? bb.St.Pieces[pi].Hp : 0f;
+        float s0 = Hp(steel), t0 = Hp(recTrap), u0 = Hp(recTur);
+        foreach (int rec in new[] { steel, recTrap, recTur }) bb.St.Damage(bb.PieceOfRec(rec), 37f);   // genau der Weg aus Main (BuildHits)
+        float ds = s0 - Hp(steel), dt = t0 - Hp(recTrap), du = u0 - Hp(recTur);
+        w.Traps.Blocks.Damage(w.Traps.Block[trap], 13f);   // Abnutzung je Treffer: derselbe Block
+        bool same = ds == 37f && dt == 37f && du == 37f && t0 == PowerData.TrapDef("klingenfalle_3").Hp && w.Traps.Hp(trap) == Hp(recTrap) && Hp(recTrap) == t0 - 50f
+                    && w.Turrets.Hp(tur) == Hp(recTur) && ReferenceEquals(w.Traps.Blocks, w.Turrets.Blocks);
+
+        // 2) echte Zombie-KI vor einem Ring aus Fallenblöcken (ohne Strom: Fallen schlagen nicht zurück)
+        var hd = new LordSurvival.Actors.HordeDirector(wg, wg.SeedHash, 8);
+        var sim = new LordSurvival.Actors.ZombieSim(wg, hd);
+        sim.IsBuildBox = b => bb.RecOfBox(b) >= 0;
+        var ring = new List<int>();
+        for (int dx = -2; dx <= 2; dx++)
+            for (int dz = -2; dz <= 2; dz++)
+            {
+                if (Math.Abs(dx) != 2 && Math.Abs(dz) != 2) continue;
+                int rec = bb.AddDevice(Cell(dx, dz), "klingenfalle_1", LordSurvival.World.BMat.Holz, true);
+                ring.Add(rec); w.Traps.Add("klingenfalle_1", w.Grid, px + dx + 0.5f, 0, pz + dz + 0.5f, 0, rec);
+            }
+        var p = new Godot.Vector3(px + 0.5f, wg.Height(px + 0.5f, pz + 0.5f), pz + 0.5f);
+        var rnd = new Random(3);
+        int zi = sim.Spawn(p.X + 12f, p.Z + 0.3f, rnd, LordSurvival.Actors.ZState.Chase);
+        sim.BloodMark[zi] = 1;
+        var sense = new LordSurvival.Actors.ZombieSim.PlayerSense { Pos = p, Valid = true, NoiseRadius = 40f, SightRadius = 40f, Bunker = -1, House = -1 };
+        int hits = 0; double dealt = 0;
+        for (int step = 0; step < 2400; step++)
+        {
+            sim.Update(0.05f, sense, rnd);
+            foreach (var (box, z, dmg) in sim.BuildHits)
+            {
+                int rec = bb.RecOfBox(box);
+                if (rec < 0) continue;
+                if (ring.Contains(rec)) { hits++; dealt += dmg; }
+                bb.St.Damage(bb.PieceOfRec(rec), dmg);
+            }
+            bb.Settle();
+        }
+        float max1 = PowerData.TrapDef("klingenfalle_1").Hp; double lost = 0; bool readSame = true;
+        for (int i = 0; i < ring.Count; i++) { lost += max1 - Hp(ring[i]); readSame &= w.Traps.Hp(trap + 1 + i) == Hp(ring[i]); }
+        bool attacked = found && ring.Count == 16 && hits > 5 && Math.Abs(lost - dealt) < 0.01 && readSame;
+
+        // 3) HP 0 wie jeder Block: Bauteil weg, Hindernis aus, Falle aus
+        int victim = ring[0];
+        int vBox = -1; for (int b = 0; b < wg.Obstacles.Boxes.Count && vBox < 0; b++) if (bb.RecOfBox(b) == victim) vBox = b;
+        bb.St.Damage(bb.PieceOfRec(victim), Hp(victim) + 1f);
+        bool gone = vBox >= 0 && !bb.Recs[victim].Alive && w.Traps.Hp(trap + 1) == 0 && !w.Traps.Working(trap + 1, w.Grid) && !wg.Obstacles.Boxes[vBox].On && bb.RecOfBox(vBox) < 0;
+        bool saved = bb.Recs[recTrap].Device == "klingenfalle_3" && System.Text.Json.JsonSerializer.Serialize(bb.Recs[steel], new JsonSerializerOptions { IncludeFields = true }).IndexOf("Device", StringComparison.Ordinal) < 0;
+
+        bool ok = same && attacked && gone && saved;
+        return (ok, $"gleicher Treffer 37: Stahlblock −{ds}, Klingenfalle −{dt}, Turm −{du} {same}; Zombie-KI: {hits} Schläge auf Fallenblöcke, Schaden {dealt:0.##} = HP-Verlust {lost:0.##} {attacked}; HP 0 → Teil weg, Hindernis aus, Falle aus {gone}; Speichern {saved}");
     }
 
     private static (bool, string) DataValid()
@@ -298,7 +379,8 @@ public static class StromTest
         w.Targets.Add(4, 0.2f, 0, -10, 500, TargetMask.Gegner);
         w.Update(1f / 60f, 1, 0, 0, 22);
         bool boom = w.Traps.Removed[mine] && w.Targets.Hp[3] < 500 && s.Blocks >= 1;
-        w.Traps.Blocks.Damage(w.Traps.Block[f1], 160);   // Zombie-Schläge kommen als normaler Blockschaden for (int f = 0; f < 600; f++) w.Update(1f / 60f, 1, 0, 0, 22);
+        w.Traps.Blocks.Damage(w.Traps.Block[f1], 160);   // Zombie-Schläge kommen als normaler Blockschaden
+        for (int f = 0; f < 600; f++) w.Update(1f / 60f, 1, 0, 0, 22);
         bool fenceOff = !w.Traps.Working(f1, w.Grid) && w.Traps.Hp(f1) < 50;
         w.Grid.On[gen] = false; for (int f = 0; f < 12; f++) w.Update(1f / 60f, 1, 0, 0, 22);
         bool noPower = !w.Traps.Working(blade, w.Grid) && w.Traps.Working(mine, w.Grid) == false;

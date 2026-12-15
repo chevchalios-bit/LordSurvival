@@ -29,6 +29,10 @@ public sealed class BuildRec
     public bool Open;
     /// <summary>Stalltür: offene Hälften als Bitmaske (Bit 0 Unterteil, Bit 1 Oberteil); Open = Halves != 0.</summary>
     public int Halves;
+    /// <summary>Falle oder Geschützturm (strom.json-Kennung) in dieser Zelle, sonst null. Der Block trägt die Haltbarkeit des Geräts
+    /// (Lord 15.12. 13:47: Fallen wie Blöcke, keine extra Behandlung; Master 10g): Zombies greifen ihn über den normalen Blockschaden an.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string Device;
 }
 
 /// <summary>
@@ -75,6 +79,9 @@ public sealed class BaseBuilder
     /// Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
     public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz or BMat.Tapete => 500f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
     public static float MaxHp(BShape s, BMat m) => MatHp(m);
+    /// <summary>Höchst-HP eines Teils: Fallen/Geschütze haben wie im Vorbild ihre eigene Block-Haltbarkeit (MaxDamage je Block, wie Türen),
+    /// alle anderen die ihres Baustoffs. Der Schaden läuft für alle gleich über <see cref="Structure.Damage"/>.</summary>
+    public static float RecMaxHp(BuildRec r) => r.Device != null ? LordSurvival.Power.PowerData.DeviceHp(r.Device) : MaxHp(r.Shape, r.Mat);
     /// <summary>Werte bis Spielstand-Format 3 (nur für die Umrechnung alter Stände).</summary>
     public static float OldMaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * ((int)s >= Blocks.Count ? 300f : s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * ((int)s < Blocks.Count && Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
     public static Mat PieceMat(BMat m) => m switch { BMat.Holz or BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz or BMat.Tapete => Mat.Plaster, _ => Mat.Concrete };
@@ -234,6 +241,17 @@ public sealed class BaseBuilder
         return null;
     }
 
+    /// <summary>Falle oder Geschützturm als Block setzen (Kapitel 04/10g): belegt eine Zelle, ist Hindernis und Ziel für Zombies wie jeder Block.
+    /// Gibt den Bauteil-Index zurück (= Block-Id für <see cref="LordSurvival.Power.BuildBlockHp"/>), -1 wenn die Zelle belegt ist.</summary>
+    public int AddDevice((int x, int y, int z) c, string device, BMat m, bool grounded)
+    {
+        if (_cell.ContainsKey(c)) return -1;
+        var r = new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = BShape.Block, Mat = m, Grounded = grounded, Device = device, Key = Blocks.Keys[(int)BShape.Block] };
+        r.Hp = RecMaxHp(r);
+        _dirty = true;
+        return Add(r);
+    }
+
     /// <summary>Teil anlegen (auch beim Laden).</summary>
     public int Add(BuildRec r)
     {
@@ -252,10 +270,10 @@ public sealed class BaseBuilder
         if (!r.Alive) return idx;
         var (c, s) = Geometry(r);
         var piece = IsShaped(r.Shape, r.Rot)
-            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)r.Shape, Rot4 = (byte)(r.Rot & 63), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
-            : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) };
+            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)r.Shape, Rot4 = (byte)(r.Rot & 63), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = RecMaxHp(r) }
+            : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = c, S = s, FloorY = r.Y * Cell, MaxHp = RecMaxHp(r) };
         int pid = St.AddLive(piece);
-        St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, MaxHp(r.Shape, r.Mat));
+        St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, RecMaxHp(r));
         _piece[idx] = pid; _rec[pid] = idx;
         _cell[(r.X, r.Y, r.Z)] = idx;
         if (r.Shape != BShape.Platte || true)

@@ -148,6 +148,13 @@ public static class PowerData
     public static Consumer ConsumerDef(string id) => D.Consumers.First(x => x.Id == id);
     public static Trap TrapDef(string id) => D.Traps.First(x => x.Id == id);
     public static Turret TurretDef(string id) => D.Turrets.First(x => x.Id == id);
+    /// <summary>Block-Haltbarkeit einer Falle oder eines Geschützes (für BaseBuilder-Teile).</summary>
+    public static float DeviceHp(string id)
+    {
+        foreach (var t in D.Traps) if (t.Id == id) return t.Hp;
+        foreach (var t in D.Turrets) if (t.Id == id) return t.Hp;
+        throw new System.ArgumentException($"Strom: unbekanntes Gerät „{id}“");
+    }
     public static int PriorityOf(string art) => art != null && D.Priority.TryGetValue(art, out int p) ? p : 3;
 
     /// <summary>Anteil der Nennleistung eines Windrads (Lords Mod zz_UL_WindStrom): Kurve über Windstärke, Sturmabschaltung
