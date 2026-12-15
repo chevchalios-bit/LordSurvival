@@ -870,6 +870,23 @@ public partial class Main : Node3D
             await Shot("wald", edge.Value, 1.7f, edge.Value + new Vector2(90, 0), 0.1f);
             await Shot("wald_nah", edge.Value + new Vector2(70, 0), 1.7f, edge.Value + new Vector2(100, 8), 0.3f);
         }
+        // Endgrafik Lichtschächte/Waldboden (Master v19 04a R2/R6): mitten im dichten Wald, eben, frei von Stämmen
+        Vector2? innen = null;
+        for (int k = 0; k < 4000 && innen == null; k++)
+        {
+            float x = -1200 + (k % 63) * 38f, z = -1200 + (k / 63) * 38f;
+            bool dicht = true;
+            for (int q = 0; q < 8 && dicht; q++) { float a = q * MathF.Tau / 8; dicht = _w.Forest(x + MathF.Cos(a) * 40f, z + MathF.Sin(a) * 40f) > 0.6f; }
+            if (dicht && _w.Forest(x, z) > 0.7f && _w.Slope(x, z) < 0.2f && _w.SettlementAt(x, z, 60f) == null && _w.RoadMask(x, z) < 0.01f && _w.Obstacles.Find(x, z, 1.5f) < 0) innen = new Vector2(x, z);
+        }
+        if (innen != null)
+        {
+            var w0 = innen.Value;
+            Vector2 SonneBlick(double hour, float vor) { _clock.GameMinutes = hour * 60; float az = _clock.SunAzimuth; return w0 + new Vector2(MathF.Cos(az), 0.35f).Normalized() * (vor * 60f); }
+            await Shot("wald_innen_morgen", w0, 1.7f, SonneBlick(7.5, 1f), 0.12f, hour: 7.5, wxo: WeatherKind.Klar);
+            await Shot("wald_innen_morgen_weg", w0, 1.7f, SonneBlick(7.5, -1f), 0.05f, hour: 7.5, wxo: WeatherKind.Klar);
+            await Shot("wald_boden_mittag", w0, 1.7f, w0 + new Vector2(30, 12), -0.18f, hour: 12.5, wxo: WeatherKind.Klar);
+        }
         // Handelsposten (M5): Stand mit Theke, Schild und Händler
         if (_w.Traders.Count > 0)
         {
