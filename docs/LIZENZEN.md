@@ -115,3 +115,6 @@ Quelle: `_realistische_props` (Welle 1/2) und `_quellen/texturen/polyhaven_cc0`;
 ## Eigenerzeugnisse Block-Bauer (15.12.2026)
 - `tools/blockbau/pbr_tex.py` und die damit erzeugten Texturen (Fliesen, Klinker, Holz, Beton, Edelstahl, Terrazzo, Lackblech) sind prozedural vom Projekt selbst erzeugt (numpy/Pillow), keine Fremdquellen, frei verwendbar im Privatprojekt. Lizenz: eigen, grün.
 - Sculta (GPL-3, Rust) ist nur als optionales Formwerkzeug geprüft und nicht eingebaut; bei Nutzung hier vermerken.
+
+## Theken (P16): Foto-PBR-Materialien (15.12.2026)
+Quelle jeweils Quixel Megascans über Fab (Lords Bibliothek `_projektablage\assets\texturen\materialien_1k`, Lizenz Fab Standard License: Nutzung in Spielen erlaubt, Rohdateien nicht weitergeben, daher Theken-GLBs nur lokal, nicht im Git): fliesen_ceramic_tiles_ui5ibbxg, fliesen_arabescato_marble_tiles_uismeddl, fliesen_marble_tiles_tjemebuew, fliesen_grey_tiles_ub5ocfvfw, ziegel_brick_wall_worn_sexkaitb, holz_wooden_planks_ueynbafew, holz_wood_planks_throbglfw, beton_precast_concrete_wall_vdqhbg0, metall_metal_sheet_tlbmdexn, metall_forged_metal_tgtldcqaw. Ampel: gelb (Fab, nur lokal). Für Weitergabe/Push CC0-Ersatz (Poly Haven/ambientCG) nötig, Download nur mit Lords Okay.

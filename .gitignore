@@ -168,3 +168,7 @@ game/assets/neue_bloecke/ls_block_werkstueckpalette_1x1.glb*
 game/assets/neue_bloecke/ls_block_werkzeugkasten_alt_1x1.glb*
 game/assets/neue_bloecke/ls_block_zellenhocker_1x1.glb*
 game/assets/neue_bloecke/ls_block_zellentuer_stahl_1x1.glb*
+
+# Theken: Texturen aus Megascans (Fab Standard License), nur lokal
+game/assets/neue_bloecke/ls_block_theke_*.glb
+game/assets/neue_bloecke/ls_block_theke_*.glb.import

@@ -176,11 +176,13 @@ def holz(rgb, n=512, seed=4, planken=6, abrieb=0.5, lack=True):
     for p in range(planken):
         x0 = p * pw; w = pw
         ph = rng.uniform(0, 100); wob = _noise(rng, n, 6)[:, x0:x0 + w] * 18
-        d = (xx[:, x0:x0 + w] - x0) * 1.0 / 5.0 + wob + _noise(rng, n, 40)[:, x0:x0 + w] * 2
-        rings = 0.5 + 0.5 * np.sin(d * 0.9 + ph + _noise(rng, n, 24)[:, x0:x0 + w] * 5)
-        fine = _noise(rng, n, 160)[:, x0:x0 + w]
-        t = (0.86 + 0.14 * rings * rng.uniform(0.7, 1) + 0.22 * (fine - 0.5) * (0.5 + _noise(rng, n, 4)[:, x0:x0 + w]))
-        col[:, x0:x0 + w] = base * t[..., None] * rng.uniform(0.85, 1.1); h[:, x0:x0 + w] = 0.5 + 0.1 * rings
+        def streak(hh, ww):   # gerade Maserung: in y stark gestreckt, kein Sinus (kein Moire)
+            g = rng.random((hh, ww)).astype(np.float32)
+            return np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((w, n), Image.BICUBIC), np.float32) / 255.0
+        rings = 0.6 * streak(3, 14) + 0.4 * streak(5, 40)
+        fine = streak(6, 110)
+        t = 0.78 + 0.30 * (rings - 0.5) + 0.16 * (fine - 0.5)
+        col[:, x0:x0 + w] = base * t[..., None] * rng.uniform(0.9, 1.1) * 1.18; h[:, x0:x0 + w] = 0.5 + 0.08 * rings + 0.04 * fine
         fm[:, x0:x0 + 3] = 1
     # Aeste
     for _ in range(5):
@@ -189,7 +191,7 @@ def holz(rgb, n=512, seed=4, planken=6, abrieb=0.5, lack=True):
         col *= (1 - m[..., None] * 0.45); h -= m * 0.2
     fm = _blur(fm, 1.0); col *= (1 - fm[..., None] * 0.65); h -= fm * 0.4
     sc = _scratches(rng, n, int(120 * abrieb) + 20, horiz=0.15, length=(0.04, 0.2)); col = col * (1 - sc[..., None] * 0.25) + np.array([190, 160, 120], np.float32) * (sc * 0.25)[..., None]
-    wear = _blur((_noise(rng, n, 80)[:, :1] * np.ones((1, n), np.float32) > 0.78).astype(np.float32) * (_noise(rng, n, 10) > 0.6), 0.8) * abrieb * 0.8; col = col * (1 - wear[..., None] * 0.35) + np.array([175, 140, 100], np.float32) * (wear * 0.35)[..., None]
+    wear = _blur((_noise(rng, n, 80)[:, :1] * np.ones((1, n), np.float32) > 0.78).astype(np.float32) * (_noise(rng, n, 10) > 0.6), 0.8) * abrieb * 0.12; col = col * (1 - wear[..., None] * 0.35) + np.array([175, 140, 100], np.float32) * (wear * 0.35)[..., None]
     dirt = np.clip(fm * 0.9 + _gradient_bottom(n, 3) * 0.4 + _runs(rng, n, 10) * 0.3, 0, 1) * 0.5; col *= (1 - dirt[..., None] * 0.5)
     rough = (0.45 if lack else 0.75) + 0.2 * dirt - wear * 0.1
     return _jpg(col), _jpg(_normal(h, 1.5)), _jpg(_orm(h, rough, 0.0))

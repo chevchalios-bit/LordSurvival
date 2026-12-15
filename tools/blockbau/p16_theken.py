@@ -8,22 +8,35 @@ import p7_familien as p7
 import pbr_tex as T
 OUT = next((a for a in sys.argv[1:] if os.sep in a or "/" in a), r"I:\LordSurvival\_neue_bloecke\welle32_theken\glb")
 p7.OUT = OUT; os.makedirs(OUT, exist_ok=True)
-def mat(name, tex, tint=None, **kw): return Mat(name, name, custom=tex, metal=kw.get("metal", 1.0), rough=1.0, double=kw.get("double", False))
+BASIS = "I:/LordSurvival/_projektablage/assets/texturen/materialien_1k/"
+import json, io
+from PIL import Image
+_cache = {}
+def foto(name, zust, tag):
+    """Echte Foto-PBR (Megascans/Fab, Lords Bibliothek, metrisch skaliert ueber uv_skala_je_meter). Verwittert = Foto + prozeduraler Overlay (Schmutzlaeufer, Bodendreck, Abdunklung)."""
+    key = (name, zust)
+    if key in _cache: return _cache[key]
+    d = BASIS + name + "/"; j = json.load(open(d + "material.json", encoding="utf-8"))
+    al = Image.open(d + "albedo.jpg").convert("RGB"); nm = open(d + "normal_gl.jpg", "rb").read(); orm = Image.open(d + "orm.jpg").convert("RGB")
+    if zust == "verwittert":
+        n = al.size[0]; rng = np.random.default_rng(abs(hash(name)) % 1000); a = np.asarray(al, np.float32)
+        dirt = np.clip(T._runs(rng, n, 30) * 0.7 + T._gradient_bottom(n, 2.5) * 0.45, 0, 1)
+        rust = np.clip(T._runs(rng, n, 26) * 1.0, 0, 1) * (T._gradient_bottom(n, 1.2) + 0.2)
+        a = a * (1 - dirt[..., None] * 0.7) * 0.8
+        a = a * (1 - rust[..., None] * 0.5) + np.array([110, 62, 32], np.float32) * (rust * 0.5)[..., None]
+        al = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        o = np.asarray(orm, np.float32); o[..., 1] = np.clip(o[..., 1] + dirt * 60, 0, 255); orm = Image.fromarray(o.astype(np.uint8))
+    def jpg(im): b = io.BytesIO(); im.save(b, "JPEG", quality=90); return b.getvalue()
+    m = Mat("ls_" + name + ("_v" if zust == "verwittert" else ""), name, custom=(jpg(al), nm, jpg(orm)), metal=1.0, rough=1.0, uv=float(j["uv_skala_je_meter"][0]))
+    _cache[key] = m; return m
 def satz(zust):
-    v = zust == "verwittert"; s = 40 if v else 0
+    f = lambda n: foto(n, zust, n)
     return dict(
-        fliese_beige=mat("ls_fliese_beige_" + zust, T.fliesen((196, 182, 144) if v else (222, 214, 190), seed=11 + s, schmutz=0.9 if v else 0.35, risse=0.9 if v else 0.2)),
-        fliese_weiss=mat("ls_fliese_weiss_" + zust, T.fliesen((196, 200, 188) if v else (232, 234, 232), seed=12 + s, fuge=(105, 110, 100), schmutz=0.95 if v else 0.3, risse=1.0 if v else 0.15)),
-        klinker=mat("ls_klinker_" + zust, T.klinker(seed=13 + s, schmutz=0.95 if v else 0.35)),
-        holz=mat("ls_holz_" + zust, T.holz((66, 40, 24) if v else (92, 56, 32), seed=14 + s, abrieb=0.95 if v else 0.35)),
-        rahmen_weiss=mat('ls_lack_creme_' + zust, T.lackblech((200, 196, 176) if not v else (168, 160, 128), seed=21 + s, wear=0.95 if v else 0.3, rost=0.8 if v else 0.1, metal=0.2)),
-        rahmen_stahl=mat('ls_stahl_dunkel_' + zust, T.lackblech((52, 56, 60), seed=22 + s, wear=0.95 if v else 0.4, rost=0.95 if v else 0.3)),
-        holz_hell=mat("ls_holz_hell_" + zust, T.holz((150, 108, 66), seed=15 + s, planken=4, abrieb=0.95 if v else 0.3)),
-        beton=mat("ls_beton_" + zust, T.beton((112, 108, 100) if v else (140, 138, 132), seed=16 + s, rost=0.9 if v else 0.35)),
-        blech=mat("ls_blech_grau_" + zust, T.lackblech((84, 96, 108), seed=17 + s, wear=0.95 if v else 0.35, rost=0.95 if v else 0.25)),
-        edel=mat("ls_edelstahl_" + zust, T.edelstahl(seed=18 + s, schmutz=0.9 if v else 0.3)),
-        terrazzo=mat("ls_terrazzo_" + zust, T.terrazzo(seed=19 + s)),
-        marmor=mat("ls_marmor_" + zust, T.terrazzo((205, 202, 196), seed=20 + s)))
+        fliese_beige=f("fliesen_ceramic_tiles_ui5ibbxg"), fliese_weiss=f("fliesen_ceramic_tiles_ui5ibbxg"),
+        klinker=f("ziegel_brick_wall_worn_sexkaitb"), holz=f("holz_wooden_planks_ueynbafew"), holz_hell=f("holz_wood_planks_throbglfw"),
+        beton=f("beton_precast_concrete_wall_vdqhbg0"), blech=f("fliesen_grey_tiles_ub5ocfvfw"),
+        edel=f("metall_metal_sheet_tlbmdexn"), terrazzo=f("fliesen_arabescato_marble_tiles_uismeddl"), marmor=f("fliesen_marble_tiles_tjemebuew"),
+        rahmen_weiss=f("holz_wood_planks_throbglfw"), rahmen_stahl=f("metall_metal_sheet_tlbmdexn"))
 def stile(z):
     s = satz(z)
     return {"baeckerei_glas": dict(korpus=s["fliese_beige"], platte=s["terrazzo"], aufsatz="glas", hoehe=1.1),
@@ -32,7 +45,7 @@ def stile(z):
             "metzger_vitrine": dict(korpus=s["fliese_weiss"], platte=s["edel"], aufsatz="glas", hoehe=1.05),
             "kasse": dict(korpus=s["klinker"], platte=s["holz"], aufsatz="keiner", hoehe=1.0),
             "annahme": dict(korpus=s["beton"], platte=s["edel"], aufsatz="keiner", hoehe=1.1)}
-SCHR = Mat("ls_schraube_blank", "stahl", custom=T.edelstahl(seed=77, schmutz=0.6), metal=1.0, rough=1.0)
+SCHR = foto("metall_forged_metal_tgtldcqaw", "heil", "")
 
 import p2_ausstattung as p2
 PREIS = Mat("ls_preisschild", "preis", custom=p2.flach_textur((236, 230, 196), ("1,20",), (30, 30, 30), (60, 60, 60), W=256, H=128, verwittert=True, seed=3), metal=0.0, rough=1.0)
