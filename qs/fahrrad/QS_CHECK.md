@@ -60,3 +60,14 @@ Fahrzeug-Code so gebaut, dass das Motorrad (Enduro aus der Fab-Bibliothek) dense
   Abnutzung kommt mit dem Schmutz-Shader (TA), bis dahin P2.
 - Fahrradprobe mit neuem Modell: alles bestanden (Hände 0,0 cm, Handgelenk 3°, Aufheben beschädigt abgelehnt, repariert aufgehoben). Log `qs/fahrrad/fahrradprobe_cloud.md`.
 - Dreiecke 4× eigenes Modell: Godot-LODs + Ausblenden ab 120 m; Release-Messung im PC-Lauf.
+
+## Nachtrag 15.12. 11:55 – Code-QS-Sperre (b7d6a34) behoben
+- P1 Hinweiszeile: `VehiclePrompt` baut den Text nur neu, wenn sich eine angezeigte ganze Zahl ändert (km/h, Zustand %, Tank 0,1 L, Halten %); sonst gleiche Zeichenkette → 0 B je Bild.
+- P1 Verdrahtungstest: neuer Suite-Test `FahrzeugVerdrahtung` startet die Motorradprobe als eigenen headless-Lauf (62 s) über den echten Pfad:
+  Gürtel → `Player.Use` → `OnPlace`, E über Eingabeereignis → `BeginSearch` → `VehicleBegin`, Halten über `VehicleFrame` im `_Process`,
+  `Player.Riding` → `RideStep` (Sitz 0,0 cm vom Sattelpunkt), Arme, Absteigen per E, Speichern/Laden, Aufheben durch E-Halten.
+  Gegenprobe: `if (VehicleBegin()) return;` auskommentiert → Test ROT („FEHLER Aufsteigen über E“), wiederhergestellt → grün.
+- Fund dabei (P1, behoben): mit Blick nach unten lagen die Hände 20 cm neben den Griffen (Arme hingen an der Kamera-Neigung).
+  Jetzt folgen Schultern dem Fahrzeug, der Kopf schaut frei: Hände 0,0 cm auch bei Blick 57° seitlich / 34° unten (neue Probenzeile).
+- P2 NaN: Tempo-Abgleich mit `GetRealVelocity` nur bei endlichen Werten.
+- P2 GetSlideCollision je Bild: Messung im PC-Release-Lauf (angemeldet).

@@ -47,9 +47,17 @@ public partial class RiderArms : Node3D
     }
 
     /// <summary>Hände auf die Griffe legen (Weltlage der Marker). Gibt den Restabstand der rechten Hand zurück (Prüfwert).</summary>
-    public float Grip(Node3D gripL, Node3D gripR)
+    public float Grip(Node3D gripL, Node3D gripR, Node3D body = null)
     {
         if (_ik == null || gripL == null || gripR == null) return float.NaN;
+        // Oberkörper folgt dem Fahrzeug, nicht dem Blick: Kopf (Kamera) schaut frei umher, Schultern bleiben zum Lenker
+        // (Probe 15.12.: mit Blick nach unten lagen die Hände sonst 20 cm neben den Griffen)
+        if (body != null && GetParent() is Node3D cam)
+        {
+            var yb = body.GlobalTransform.Basis.Orthonormalized();
+            var fwd = new Vector3(-yb.Z.X, 0f, -yb.Z.Z);
+            if (fwd.LengthSquared() > 1e-6f) GlobalTransform = new Transform3D(new Basis(Vector3.Up, MathF.Atan2(-fwd.X, -fwd.Z)), cam.GlobalPosition);
+        }
         var inv = _sk.GlobalTransform.AffineInverse();
         var aR = _ik.Solve(_ik.R, inv * GripFrame(gripR, true), Curl);
         _ik.Solve(_ik.L, inv * GripFrame(gripL, false), Curl);

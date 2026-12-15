@@ -83,7 +83,7 @@ public partial class Main
             }
             else { MountVehicle(_vehHold); _vehHold = null; }
         }
-        if (_player?.Riding is Vehicle r && _riderArms != null) _riderArms.Grip(r.GripL, r.GripR);
+        if (_player?.Riding is Vehicle r && _riderArms != null) _riderArms.Grip(r.GripL, r.GripR, r);
     }
 
     private void MountVehicle(Vehicle v)
@@ -153,16 +153,34 @@ public partial class Main
         return true;
     }
 
-    /// <summary>Hinweiszeile beim Blick auf ein Fahrzeug bzw. beim Fahren.</summary>
+    /// <summary>Hinweiszeile beim Blick auf ein Fahrzeug bzw. beim Fahren. Text wird nur neu gebaut, wenn sich eine angezeigte
+    /// ganze Zahl ändert (Code-QS 15.12.: 0 B je Bild, LEISTUNG.md).</summary>
     private string VehiclePrompt()
     {
-        if (_player.Riding is Vehicle r) return $"E: Absteigen · {MathF.Abs(r.Sim.Speed) * 3.6f:0} km/h · Zustand {r.Zustand / r.Def.Haltbarkeit * 100f:0} %" + (r.Motor ? $" · Tank {r.Benzin:0.0}/{r.Def.TankLiter:0} L" : "");
+        if (_player.Riding is Vehicle r)
+        {
+            int kmh = (int)MathF.Round(MathF.Abs(r.Sim.Speed) * 3.6f), pct = (int)MathF.Round(r.Zustand / r.Def.Haltbarkeit * 100f), tank = (int)MathF.Round(r.Benzin * 10f);
+            int key = HashCode.Combine(1, r.GetInstanceId(), kmh, pct, tank);
+            if (key != _vpKey || _vpText == null)
+            {
+                _vpKey = key;
+                _vpText = $"E: Absteigen · {kmh} km/h · Zustand {pct} %" + (r.Motor ? $" · Tank {tank / 10f:0.0}/{r.Def.TankLiter:0} L" : "");
+            }
+            return _vpText;
+        }
         var v = LookVehicle();
         if (v == null) return null;
-        if (_vehHold == v && _vehHoldT > 0.1f) return $"{v.Def.Name} aufheben … {MathF.Min(1f, _vehHoldT / VehiclePickupHold) * 100f:0} %";
-        string tank = v.Motor ? $" · Tank {v.Benzin:0.0}/{v.Def.TankLiter:0} L" + (v.Benzin < v.Def.TankLiter - 1f && _player.Inv.Count("benzin") > 0 ? " (tankt beim Aufsteigen)" : "") : "";
-        return v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben{tank}" : $"{v.Def.Name}: nicht fahrbereit (es fehlt {Vehicle.Teil(v.FehlendeTeile() ?? "")}){tank}";
+        int hold = _vehHold == v && _vehHoldT > 0.1f ? (int)(MathF.Min(1f, _vehHoldT / VehiclePickupHold) * 100f) : -1;
+        int t10 = (int)MathF.Round(v.Benzin * 10f);
+        bool tankt = v.Motor && v.Benzin < v.Def.TankLiter - 1f && _player.Inv.Count("benzin") > 0;
+        int k2 = HashCode.Combine(2, v.GetInstanceId(), hold, v.Fahrbereit, t10, tankt, v.FehlendeTeile() is null);
+        if (k2 == _vpKey && _vpText != null) return _vpText;
+        _vpKey = k2;
+        if (hold >= 0) return _vpText = $"{v.Def.Name} aufheben … {hold} %";
+        string tank2 = v.Motor ? $" · Tank {t10 / 10f:0.0}/{v.Def.TankLiter:0} L" + (tankt ? " (tankt beim Aufsteigen)" : "") : "";
+        return _vpText = v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben{tank2}" : $"{v.Def.Name}: nicht fahrbereit (es fehlt {Vehicle.Teil(v.FehlendeTeile() ?? "")}){tank2}";
     }
+    private int _vpKey; private string _vpText;
 
     private List<VehicleState> ExportVehicles()
     {

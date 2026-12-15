@@ -242,7 +242,7 @@ public partial class Vehicle : CharacterBody3D
         }
         // tatsächliches Tempo zurückführen (an Wänden entlang, an Hängen gestoppt)
         var real = GetRealVelocity();
-        if (MathF.Abs(Sim.Speed) > 0.2f) Sim.Speed = MathF.Sign(Sim.Speed) * MathF.Min(MathF.Abs(Sim.Speed), MathF.Abs(real.Dot(fwd)) + 0.6f);
+        if (MathF.Abs(Sim.Speed) > 0.2f && float.IsFinite(real.X) && float.IsFinite(real.Z)) Sim.Speed = MathF.Sign(Sim.Speed) * MathF.Min(MathF.Abs(Sim.Speed), MathF.Abs(real.Dot(fwd)) + 0.6f);
         if (IsOnFloor() && _air > 0.25f && fallSpeed > 7f)
         {
             Zustand = MathF.Max(0f, Zustand - (fallSpeed - 7f) * 20f);

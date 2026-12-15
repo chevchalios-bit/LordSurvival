@@ -91,4 +91,28 @@ public static partial class TestRunner
         Check("Motorrad: Modellteile, Maße, Lenkachse", fehlt.Count == 0 && kette && mass && vorn,
             $"fehlende Knoten {(fehlt.Count == 0 ? "keine" : string.Join(",", fehlt))}, Lenkung trägt Vorderrad/Griffe {kette}, Radstand {rs:0.000} m, Radradius {rr:0.000} m, Lenkkopf {rake:0}°, vorn −Z {vorn}");
     }
+
+    // Code-QS 15.12. P1: Verdrahtung über den echten Spielpfad in der Suite (Gürtel → OnPlace, E über Eingabe → BeginSearch/VehicleBegin,
+    // VehicleFrame im _Process, Player.Riding/RideStep, Arme, Absteigen, Speichern/Laden, Aufheben durch Halten). Startet die Motorradprobe
+    // als eigenen Godot-Lauf (headless, Testwelt LORD-16, neuer Weltordner, kein bestehender Spielstand wird berührt) und wertet ihr Ergebnis aus.
+    // Rot, sobald eine Verdrahtung fehlt. Master v19 Kap. 11: „… mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand …“.
+    private static void FahrzeugVerdrahtung()
+    {
+        var exe = OS.GetExecutablePath();
+        var res = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
+        string oldXdg = OS.GetEnvironment("XDG_DATA_HOME");
+        string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ls_fahrzeugprobe");
+        if (OS.GetName() == "Linux") OS.SetEnvironment("XDG_DATA_HOME", tmp);
+        var outp = new Godot.Collections.Array();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        int code = OS.Execute(exe, new[] { "--headless", "--path", res, "--", "--motorradprobe" }, outp, true);
+        if (OS.GetName() == "Linux") { if (string.IsNullOrEmpty(oldXdg)) OS.UnsetEnvironment("XDG_DATA_HOME"); else OS.SetEnvironment("XDG_DATA_HOME", oldXdg); }
+        var text = string.Join("\n", outp.Select(x => x.AsString()));
+        var lines = text.Split('\n').Where(l => l.Contains("FAHRRADPROBE ")).Select(l => l[(l.IndexOf("FAHRRADPROBE ") + 13)..].Trim()).ToList();
+        var fehler = lines.Where(l => l.Contains("FEHLER")).ToList();
+        string[] pflicht = { "Aufstellen: ok", "Blick auf Fahrzeug: ok", "Aufsteigen (E über Eingabe): ok", "Sitz:", "Absteigen: ok", "Speichern/Laden:", "Aufheben: ok", "ERGEBNIS: alles bestanden" };
+        var fehlt = pflicht.Where(p => !lines.Any(l => l.StartsWith(p))).ToList();
+        Check("Fahrzeuge: Verdrahtung im echten Spiel (Gürtel, E auf/ab/halten, Fahren, Sitz, Arme, Speichern, Aufheben)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
+            $"Motorradprobe Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler.Take(3)).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));
+    }
 }

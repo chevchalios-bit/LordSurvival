@@ -28,6 +28,19 @@ public partial class Main
         if (s.Contains("FEHLER", StringComparison.Ordinal)) _fpFails++;
     }
 
+    /// <summary>E über den echten Eingabeweg (Ereignis → BeginSearch → VehicleBegin, Halten über VehicleFrame im _Process).</summary>
+    private async Task FpE(float halten)
+    {
+        var act = Core.SN.S("interagieren");
+        Input.ActionPress(act);
+        Input.ParseInputEvent(new InputEventAction { Action = act, Pressed = true });
+        await FpFrames(2);
+        if (halten > 0f) { ulong t0 = Time.GetTicksMsec(); while (Time.GetTicksMsec() - t0 < (ulong)(halten * 1000f)) await FpFrames(1); }
+        Input.ActionRelease(act);
+        Input.ParseInputEvent(new InputEventAction { Action = act, Pressed = false });
+        await FpFrames(3);
+    }
+
     private async Task FpTicks(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
     private async Task FpFrames(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
 
@@ -95,10 +108,14 @@ public partial class Main
         await FpOutside(v, "01_abgestellt_aussen", 3.0f, 1f, 1.2f);
 
         // 2) Aufsteigen (kurz E)
-        _player.SetLook(v.Sim.Yaw, -0.2f);
-        _vehHold = v; _vehHoldT = 0; VehicleFrame(0.016f);   // E losgelassen → aufsteigen
+        // Blick auf das Fahrzeug, dann E kurz (echter Eingabeweg)
+        var eye = _player.Cam.GlobalPosition; var to = v.GlobalPosition + Vector3.Up * 0.8f - eye;
+        _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
+        await FpFrames(2);
+        FpLine(LookVehicle() == v ? "Blick auf Fahrzeug: ok" : "FEHLER Blick trifft das Fahrzeug nicht");
+        await FpE(0f);
         await FpTicks(10);
-        FpLine(_player.Riding == v ? "Aufsteigen: ok" : "FEHLER Aufsteigen");
+        FpLine(_player.Riding == v ? "Aufsteigen (E über Eingabe): ok" : "FEHLER Aufsteigen über E");
         if (v.Motor) FpLine($"Tanken beim Aufsteigen: Tank {v.Benzin:0.0} L, Benzin im Gepäck {_player.Inv.Count("benzin")} {(v.Benzin >= 9.9f && _player.Inv.Count("benzin") == 0 ? "ok" : "FEHLER")}");
         if (_player.Riding != v) return;
         await FpShot("02_aufgestiegen_ego");
@@ -162,14 +179,22 @@ public partial class Main
         }
         FpLine($"Gesamtweg {start.DistanceTo(v.GlobalPosition):0} m, Zustand {v.Zustand:0}/{v.Def.Haltbarkeit:0}, Geräusch {v.NoiseRadius:0} m");
 
+        // Fahrer sitzt dort, wo das Fahrzeug ihn hinsetzt (Player.RideStep über Player.Riding)
+        float seat = _player.GlobalPosition.DistanceTo(v.SeatFoot);
+        FpLine($"Sitz: Figur {seat * 100f:0.0} cm vom Sattelpunkt {(seat < 0.10f ? "ok" : "FEHLER")}");
         // 10) Arme am Lenker
-        float gripErr = _riderArms?.Grip(v.GripL, v.GripR) ?? float.NaN;
+        float gripErr = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
         FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff ({_riderArms.Info}) {(gripErr < 0.03f ? "ok" : "FEHLER")}");
+        // Blick frei (nach unten links): Hände bleiben am Lenker
+        _player.SetLook(v.Sim.Yaw + 1.0f, -0.6f); await FpFrames(2);
+        float gripLook = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
+        FpLine(float.IsNaN(gripLook) ? "Arme bei freiem Blick: nicht geladen" : $"Arme bei Blick 57° seitlich/34° unten: {gripLook * 100f:0.0} cm {(gripLook < 0.03f ? "ok" : "FEHLER")}");
+        _player.SetLook(v.Sim.Yaw, -0.2f);
         inp.Lenken = 1f; await FpTicks(30); await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
 
         // 11) Absteigen, Aufheben, Speichern/Laden
         v.InputOverride = null;
-        DismountVehicle();
+        await FpE(0f);   // E beim Fahren = absteigen
         await FpTicks(60);
         FpLine(_player.Riding == null && _player.GlobalPosition.DistanceTo(v.GlobalPosition) < 2f ? $"Absteigen: ok, Abstand {_player.GlobalPosition.DistanceTo(v.GlobalPosition):0.0} m" : "FEHLER Absteigen");
         await FpOutside(v, "08_wieder_abgestellt_aussen", 3.0f, -1f, 1.2f);
@@ -185,7 +210,12 @@ public partial class Main
             FpLine(_vehicles.Contains(v) ? $"Aufheben beschädigt ({v.Zustand:0}/{v.Def.Haltbarkeit:0}) abgelehnt: ok" : "FEHLER beschädigtes Fahrzeug aufgehoben");
             v.Zustand = v.Def.Haltbarkeit;
         }
-        PickupVehicle(v);
+        // Aufheben: E halten (echter Weg über VehicleFrame im _Process)
+        eye = _player.Cam.GlobalPosition; to = v.GlobalPosition + Vector3.Up * 0.8f - eye;
+        if (to.Length() > 2.2f) { var p2 = v.GlobalPosition - new Vector3(to.X, 0, to.Z).Normalized() * 1.6f; await Teleport(new Vector3(p2.X, v.GlobalPosition.Y + 0.3f, p2.Z), 0f, 0f); await FpTicks(20); eye = _player.Cam.GlobalPosition; to = v.GlobalPosition + Vector3.Up * 0.8f - eye; }
+        _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
+        await FpFrames(2);
+        await FpE(VehiclePickupHold + 0.4f);
         FpLine(_player.Inv.Count(_fpId) == 1 && !_vehicles.Contains(v) ? $"Aufheben: ok{(v.Motor ? $", Benzin zurück ins Gepäck {_player.Inv.Count("benzin")} L" : "")}" : "FEHLER Aufheben");
         FpLine(_fpFails == 0 ? "ERGEBNIS: alles bestanden" : $"ERGEBNIS: {_fpFails} FEHLER");
     }
