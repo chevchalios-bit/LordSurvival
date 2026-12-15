@@ -16,7 +16,7 @@ public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 /// Ab Supermarket die Arten der POI-Bau-Threads (ls-gen-3.1), verbindlich festgelegt vom POI-Designer 8.12. (Stadtplaner-Reihenfolge, dann Bauer 1).</summary>
 public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
     Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop, Stable, Shelter,
-    Inn, BankBranch }   // Landgasthof und Bankfiliale (Lord 15.12. „Alles ja“, Bau-Blätter gebaeude_planung/13 und 25), hinten angehängt (Spielstände); Bauer registrieren in Poi/Arten.cs
+    Inn, BankBranch, ChurchYard, Clinic }   // Landgasthof und Bankfiliale (Lord 15.12. „Alles ja“, Bau-Blätter gebaeude_planung/13 und 25), hinten angehängt (Spielstände); Bauer registrieren in Poi/Arten.cs; ChurchYard = St.-Jakobus-Kirche mit Stadtfriedhof (Kirchgasse 2), Clinic = Rabenmark-Klinikum (Lord 15.12.: zwei getrennte Kirchen/Krankenhäuser; Church = St. Jakob am Kirchplatz 1, Hospital = Kreiskrankenhaus)
 
 public sealed class Building
 {
