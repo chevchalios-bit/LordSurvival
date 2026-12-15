@@ -77,6 +77,7 @@ public static class DekoModelle
         if (!_scenes.TryGetValue(part.path, out var sc)) { sc = ResourceLoader.Exists(part.path) ? GD.Load<PackedScene>(part.path) : null; _scenes[part.path] = sc; }
         if (sc == null) return null;
         var n = sc.Instantiate<Node3D>();
+        KollisionsnetzeAusblenden(n);
         n.Name = $"Deko_{id}";
         n.Position = foot;
         n.Rotation = new Vector3(0, yaw, 0);
@@ -91,11 +92,29 @@ public static class DekoModelle
         if (!_scenes.TryGetValue(part.path, out var sc)) { sc = ResourceLoader.Exists(part.path) ? GD.Load<PackedScene>(part.path) : null; _scenes[part.path] = sc; }
         if (sc == null) return null;
         var n = sc.Instantiate<Node3D>();
+        KollisionsnetzeAusblenden(n);
         n.Name = $"Deko_{id}"; n.Position = foot; n.Rotation = new Vector3(0, yaw, 0);
         foreach (var g in n.FindChildren("*", "GeometryInstance3D", true, false)) { var gi = (GeometryInstance3D)g; gi.VisibilityRangeEnd = 40f; if (part.size.Y < 0.5f) gi.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; }   // Innenleben ab 40 m aus, Kleinkram < 0,5 m ohne Schatten (Liste P)
         parent.AddChild(n);
         return n;
     }
+
+    /// <summary>Godot lässt bei GLB-Knoten „…-col“ das (materialose, weiße) Netz sichtbar und legt nur die Kollision an. Hier ausblenden; StaticBody und Kollision bleiben (Block-Bauer 16.12.).</summary>
+    public static void KollisionsnetzeAusblenden(Node root)
+    {
+        // Der Godot-Import entfernt das Suffix: aus „x-col“ wird ein MeshInstance3D „x“ mit StaticBody3D-Kind. Kollisionsnetz = solches Netz, das ein sichtbares Geschwister-Netz hat.
+        foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            bool hatKoerper = false;
+            foreach (var k in mi.GetChildren()) if (k is StaticBody3D) { hatKoerper = true; break; }
+            if (!hatKoerper) continue;
+            var par = mi.GetParent(); bool geschwister = false;
+            if (par != null) foreach (var g in par.GetChildren()) if (g is MeshInstance3D m2 && m2 != mi && !IstKollisionsnetz(m2)) { geschwister = true; break; }
+            if (geschwister) mi.Visible = false;
+        }
+    }
+    static bool IstKollisionsnetz(MeshInstance3D m) { foreach (var k in m.GetChildren()) if (k is StaticBody3D) return true; return false; }
 
     /// <summary>Gibt es das Teil im Deko-Satz?</summary>
     public static bool HasId(string id) => Load() && _parts.ContainsKey(id);

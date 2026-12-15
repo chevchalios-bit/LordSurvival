@@ -83,3 +83,11 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - Werte in game/assets/material_defs/ziegel.json (steinpool, moertel, rauheit_min_stein 0,62, fugentiefe 0,008).
 - uv_pruefung 251/251 ohne Problem (ende: Rasterschwelle 30 %). Löcher/Schutt: nicht mehr statisch (Wandbruch-Generator).
 - Bilder: klinker_400prozent.jpg.
+
+## Nachtrag v7 (16.12.2026): Klinker heil, CC0-Pool, Spielnachweis und Kollisionsnetz-Fund
+- Quellenprüfung: gesucht in ambientCG (20 Bricks*-Materialien geladen, CC0) und lokal Megascans; gefunden Bricks101/005/034 mit 34 handverlesenen Einzelsteinen (`steinpool_cc0.json`); Entscheidung: CC0-Pool ist die Repo-Fassung, Megascans bleibt lokales Overlay (`LS_POOL=lokal`), nie im Repo.
+- Spielnachweis: Weg = echtes Spiel-Vorschau (`spiel_vorschau.tscn`, Vulkan), Bilder `bilder_wandsets_v3/klinker_heil_spiel_{aussenecke,innenecke,giebel}.png` (3×3-Wand, Außen-/Innenecke, Giebel, Figur 1,80 m, Tageslicht). Gegenprobe: derselbe Aufbau vor dem Fix zeigte weiße Flächen (Kollisionsnetz sichtbar), nach dem Fix Klinker. Szenenfehler (Seitenwände verkehrt gedreht) gefunden und behoben.
+- Fund: Godot behält bei `-col` das Kollisionsnetz sichtbar (nach Import als MeshInstance3D ohne Suffix mit StaticBody3D-Kind). Bild `bilder_kollisionsnetz/vollblock_vorher.png` / `vollblock_nachher.png` mit `ls_block_wand_vollblock_klinker_voll_1x1`.
+- Fix: statische Blöcke neu mit `-colonly` (`glbbau.py`, Standard; animierte Blöcke `LS_COLNAME=-col`); für die 485 vorhandenen GLB blendet `DekoModelle.KollisionsnetzeAusblenden` (in Place/PlaceId und SpielVorschau) das Kollisionsnetz aus, StaticBody bleibt. Test in `NeueBloeckeTest` (kein sichtbares Kollisionsnetz bei 485 Modellen).
+- Tests: Filterlauf NeueBloeckeTest, MusterhausTest grün, 0 FEHLER. Volle Suite steht noch aus. Gegenprobe des Tests (rot ohne Fix) nicht gesondert gefahren; die Bilder belegen den Fehler vorher.
+- Master v19: Bauen nur aus Blöcken; „Block 1 m, Spieler 1,80 m“ (CLAUDE.md Maßstab), Figur im Bild 1,80 m.

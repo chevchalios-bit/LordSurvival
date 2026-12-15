@@ -114,7 +114,7 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     key = ("crop", mid, box, name, kante_m, tint, zust)
     if key in _cache: return _cache[key]
     if len(box) == 5:        # Quelle mit eigenem Namensschema (Megascans-Scan, Ordner + Praefix)
-        x, y, w, h, pre = box; d = pre; ext = {"Color.jpg": "BaseColor.jpg", "NormalGL.jpg": "Normal.jpg", "Roughness.jpg": "Roughness.jpg", "AmbientOcclusion.jpg": "AO.jpg"}
+        x, y, w, h, pre = box; d = pre; ext = {} if pre.endswith("_1K-JPG_") else {"Color.jpg": "BaseColor.jpg", "NormalGL.jpg": "Normal.jpg", "Roughness.jpg": "Roughness.jpg", "AmbientOcclusion.jpg": "AO.jpg"}
     else:
         d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box; ext = {}
     def _open(f): return Image.open(d + ext.get(f, f))

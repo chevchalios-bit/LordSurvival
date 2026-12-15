@@ -161,19 +161,29 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
 # ---------------------------------------------------------------- Klinker
 _POOL = []
 def _steinpool():
+    """Pool aus handgesichteten Einzelsteinen. Repo: CC0 (ambientCG) -> steinpool_cc0.json. Lokales Overlay (Megascans, nie ins Repo): LS_POOL=lokal."""
     if _POOL: return _POOL
-    import steinquellen as SQ, json
-    U = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "steinpool_uck.json"), encoding="utf-8"))
-    pre = SQ.steine.__globals__["glob"].glob(SQ.Q + "brick_wall_uckneatfw/*BaseColor.jpg")[0][:-len("BaseColor.jpg")]
-    for k, bx in enumerate(U["boxen_xywh_2k"]): _POOL.append(("uck%d" % k, tuple(bx) + (pre,)))
-    SQ.SPITZE = 60.0; bl, f = SQ.steine("dark_brick_wall_ucmlbhgg", "dunkel", n=8); pre = f[:-len("BaseColor.jpg")]
-    for k, bx in enumerate(bl): _POOL.append(("dark%d" % k, tuple(bx) + (pre,)))
-    print("Steinpool", len(_POOL)); return _POOL
+    import json, glob
+    H = os.path.dirname(os.path.abspath(__file__))
+    if os.environ.get("LS_POOL") == "lokal":
+        import steinquellen as SQ
+        U = json.load(open(os.path.join(H, "steinpool_uck.json"), encoding="utf-8"))
+        pre = glob.glob(SQ.Q + "brick_wall_uckneatfw/*BaseColor.jpg")[0][:-len("BaseColor.jpg")]
+        for k, bx in enumerate(U["boxen_xywh_2k"]): _POOL.append(("uck%d" % k, tuple(bx) + (pre,), None, "normal"))
+        SQ.SPITZE = 60.0; bl, f = SQ.steine("dark_brick_wall_ucmlbhgg", "dunkel", n=8); pre = f[:-len("BaseColor.jpg")]
+        for k, bx in enumerate(bl): _POOL.append(("dark%d" % k, tuple(bx) + (pre,), None, "dunkel"))
+    else:
+        U = json.load(open(os.path.join(H, "steinpool_cc0.json"), encoding="utf-8"))
+        for q in U["quellen"]:
+            pre = C.ROOT + q["mid"] + "/" + q["mid"] + "_1K-JPG_"
+            for k, bx in enumerate(q["boxen_xywh_1k"]):
+                t = q["tints"][k % len(q["tints"])]; _POOL.append(("%s_%d" % (q["mid"], k), tuple(bx) + (pre,), tuple(t), q["gruppe"]))
+    print("Steinpool", len(_POOL), os.environ.get("LS_POOL", "cc0")); return _POOL
 _RECENT = []
 def pickM(D, rng, i, xc):
     """Steinausschnitt waehlen: gleicher Ausschnitt nie innerhalb 2 Steinen (0,55 m) in derselben/Nachbarlage."""
     n = len(D["M"]); ok = [k for k in range(n) if not any(ki == k and abs(i - ci) <= 1 and abs(xc - xi) < 0.55 for ci, xi, ki in _RECENT[-60:])]
-    k = int(rng.choice(ok if ok else list(range(n)))); _RECENT.append((i, xc, k)); return D["M"][k]
+    ok = ok if ok else list(range(n)); w = np.array([0.35 if D["MG"][k] == "dunkel" else 1.0 for k in ok]); k = int(rng.choice(ok, p=w / w.sum())); _RECENT.append((i, xc, k)); return D["M"][k]
 
 
 def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
@@ -219,7 +229,7 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                         m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.004, ZC + 0.002 + rng.random() * 0.006, ch=0.0015, col=False)
                 mt = pickM(D, rng, i, xc)
                 if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
-                m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
+                m.box(mt, max(qx0, -0.4994), min(qx1, 0.4994), qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
 
 
 def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
@@ -557,9 +567,9 @@ def block(art, form, zust):
         D["SCHNITT"] = C.mat("Bricks097", 1.333, v, (150, 84, 62), name="ls_ziegelwand_" + v, strength=0.6); D["KRONE"] = C.mat("Concrete034", 1.0, v, (150, 146, 138), name="ls_mauerabdeckung_" + v, strength=0.6)
         D["INNEN"] = C.mat("Plaster001", 2.0, v, (214, 210, 200), name="ls_innenputz_" + v, strength=0.5)
         D["HINTER"] = D["SCHNITT"]                      # Recess-Boden = echtes Mauerwerk (Ziegel + Moertel) statt Platte
-        pool = _steinpool(); boxes = [bx for _, bx in pool][:6]
+        pool = _steinpool(); boxes = [e[1] for e in pool][:6]
         sel = [pool[k] for k in rng.permutation(len(pool))[:24]]        # je Block 24 aus >= 30 fleckenfreien Einzelsteinen (GLB-Groesse)
-        D["M"] = [C.crop_mat("Bricks097", bx, "ls_klinker2_%s_%s" % (nm_, v), 0.24, tint=None, zust=v) for nm_, bx in sel]
+        D["M"] = [C.crop_mat("Bricks097", bx, "ls_klinker2_%s_%s" % (nm_, v), 0.24, tint=tn, zust=v) for nm_, bx, tn, gr in sel]; D["MG"] = [gr for _, _, _, gr in sel]
         D["KERN"] = C.mat("Concrete034", 0.5, v, (168, 160, 140) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
         D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
         D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75

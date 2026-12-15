@@ -287,13 +287,14 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
     prims = build_prims(mesh)
     meshes = [dict(name=name + "_mesh", primitives=prims)]
     nodes = [dict(name=name, children=[1])]; nodes.append(dict(name=name + "_mesh", mesh=0))
-    cm = col_mesh(mesh, name + "-col", extra_col)
-    if cm: meshes.append(cm); nodes[0]["children"].append(len(nodes)); nodes.append(dict(name=name + "-col", mesh=len(meshes) - 1))
+    COLN = os.environ.get("LS_COLNAME", "-colonly")      # Godot: -col laesst das Kollisionsnetz sichtbar (weisse Quader im Spiel), -colonly entfernt das Netz
+    cm = col_mesh(mesh, name + COLN, extra_col)
+    if cm: meshes.append(cm); nodes[0]["children"].append(len(nodes)); nodes.append(dict(name=name + COLN, mesh=len(meshes) - 1))
     for pn, pm in (parts or {}).items():
         meshes.append(dict(name=pn + "_mesh", primitives=build_prims(pm))); pi = len(nodes)
         nodes[0]["children"].append(pi); nodes.append(dict(name=pn, children=[pi + 1], translation=list((part_t or {}).get(pn, [0, 0, 0])))); nodes.append(dict(name=pn + "_mesh", mesh=len(meshes) - 1))
-        pc = col_mesh(pm, pn + "-col")
-        if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + "-col", mesh=len(meshes) - 1))
+        pc = col_mesh(pm, pn + COLN)
+        if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + COLN, mesh=len(meshes) - 1))
     animations = []
     for an in (anims or []):
         ni = [i for i, n in enumerate(nodes) if n["name"] == an["node"]][0]

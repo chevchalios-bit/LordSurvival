@@ -139,3 +139,7 @@ Tank-Aufkleber (motorrad/aufkleber/) und Bauskripte tools/fahrzeuge/ sind eigene
 
 Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfahren (Strahlentest für verdeckte Flächen, Höhenschnitt-Vergleich) angelehnt an arthur-pedro/blender-object-bundle (MIT), Code neu geschrieben, nichts kopiert. Grün, keine Nennungspflicht.
 Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.
+
+## Klinker-Wandsets heil (16.12.2026, Block-Bauer)
+- Im Repo und in den GLB (`ls_block_wandset_klinker_*`): nur CC0. Steinpool aus ambientCG Bricks101, Bricks005 und Bricks034 (1K-JPG, CC0 1.0, Freigabe durch Lord), Auswahl `tools/blockbau/steinpool_cc0.json`, Mörtel ambientCG Concrete034.
+- Lokales Overlay (nie im Git): Megascans Brick_Wall_uckneatfw und Dark_Brick_Wall_ucmlbhgg (Fab Standard License, Lords Konto), nur mit `LS_POOL=lokal`; Koordinaten `steinpool_uck.json`. Bricks097 (CC0) ist nicht mehr im Pool.

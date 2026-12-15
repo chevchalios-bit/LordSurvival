@@ -86,6 +86,7 @@ public static class NeueBloeckeTest
                     var gis = node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>().ToList();
                     if (gis.Count == 0) { errs.Add("kein Netz " + id); continue; }
                     if (node.FindChildren("*", "StaticBody3D", true, false).Count == 0) errs.Add("keine Kollision " + id);
+                    foreach (var mi in gis) if (mi.GetChildren().Any(k => k is Godot.StaticBody3D) && gis.Any(o => o != mi && o.GetParent() == mi.GetParent() && !o.GetChildren().Any(k => k is Godot.StaticBody3D)) && mi.Visible) { errs.Add("sichtbares Kollisionsnetz " + id + "/" + mi.Name); break; }
                     Godot.Aabb box = default; bool first = true;
                     foreach (var mi in gis) { var a = ZuWurzel(mi, node) * mi.GetAabb(); box = first ? a : box.Merge(a); first = false; }
                     var size = DekoModelle.Teile().First(t => t.id == id).size;

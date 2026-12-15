@@ -111,6 +111,7 @@ public partial class SpielVorschau : Node3D
                 var ps = GD.Load<PackedScene>(p);
                 if (ps == null) { GD.PrintErr($"VORSCHAU: {p} nicht ladbar"); continue; }
                 var n = ps.Instantiate();
+                if (System.Environment.GetEnvironmentVariable("LS_KOL_SICHTBAR") != "1") World.DekoModelle.KollisionsnetzeAusblenden(n);   // wie im Spiel (Lader); LS_KOL_SICHTBAR=1 zeigt den alten Fehler
                 _inhalt.AddChild(n);
             }
         if (_a.TryGetValue("klasse", out var klassen))
