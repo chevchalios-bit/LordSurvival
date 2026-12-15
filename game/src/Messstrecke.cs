@@ -214,6 +214,43 @@ public partial class Main
                     while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 }
             }
+            // Leistungsprüfer 15.12. (Liste P, PR 94): LS_MESS_TREFFER=<waffe> misst den Nahkampftreffer: Schläge auf einen Zombie 1,3 m vor der Kamera,
+            // 300 Bilder, je Bild Zeit und Bytes des Hauptfadens → Zeile „TREFFER Messung“ und treffer_<waffe>_<stamp>.csv. Ohne Variable keine Änderung.
+            if (OS.GetEnvironment("LS_MESS_TREFFER") is { Length: > 0 } mt && _player?.Rig != null)
+            {
+                string id = mt.Trim().ToLowerInvariant();
+                if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) GD.PushError($"LS_MESS_TREFFER: unbekannte Waffe {id}");
+                else
+                {
+                    if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
+                    _player.Equip(id);
+                    double warm = _now + 2.0;
+                    while (_now < warm) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    var def = Weapons.WeaponDefs.Get(id);
+                    var fwd = -_player.Cam.GlobalTransform.Basis.Z; fwd.Y = 0; fwd = fwd.Normalized();
+                    var ziel = _player.GlobalPosition + fwd * 1.3f;
+                    var csv = new System.Text.StringBuilder("bild;bild_ms;bytes;ereignis\n");
+                    double maxMs = 0; long maxB = 0, summeB = 0; int ueber14 = 0, treffer = 0, zi = -1;
+                    var swT = System.Diagnostics.Stopwatch.StartNew(); double letzt = 0;
+                    for (int f = 1; f <= 300; f++)
+                    {
+                        long b0 = GC.GetAllocatedBytesForCurrentThread(); string ev = "";
+                        if (f % (int)(Math.Ceiling(def.Dauer * 60) + 12) == 1)
+                        {
+                            if (zi < 0 || _sim.State[zi] == ZState.Free) { zi = _sim.Spawn(ziel.X, ziel.Z, _rnd, ZState.Idle); }
+                            if (zi >= 0) { _sim.Hp[zi] = 1000f; _sim.X[zi] = ziel.X; _sim.Z[zi] = ziel.Z; _sim.Y[zi] = _player.GlobalPosition.Y; }
+                            _player.AttackForTest(); ev = "schlag"; treffer++;
+                        }
+                        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        double jetzt = swT.Elapsed.TotalMilliseconds, ms = jetzt - letzt; letzt = jetzt;
+                        long b = GC.GetAllocatedBytesForCurrentThread() - b0;
+                        maxMs = Math.Max(maxMs, ms); maxB = Math.Max(maxB, b); summeB += b; if (ms > 13.99) ueber14++;
+                        csv.Append(System.FormattableString.Invariant($"{f};{ms:0.00};{b};{ev}\n"));
+                    }
+                    System.IO.File.WriteAllText(System.IO.Path.Combine(res, $"treffer_{id}_{stamp}.csv"), csv.ToString());
+                    GD.Print(System.FormattableString.Invariant($"TREFFER Messung {id}: 300 Bilder, {treffer} Schläge, max {maxMs:0.0} ms, über 13,99 ms {ueber14}, Bytes je Bild Mittel {summeB / 300.0:0} max {maxB} (Hauptfaden, mit Treffer, Blut, Klang, Ruck)"));
+                }
+            }
         }
         catch (Exception e) { GD.PushError("Messbilder: " + e.Message); }
         GetTree().Quit(0);

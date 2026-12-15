@@ -25,3 +25,8 @@
 - **Haltemoment der Waffe:** kein Kapitel, 7-Days-Vorbild: kurzes Stocken des Schwungs beim Treffer. Eigener Wert 0,035–0,09 s, nicht nachgemessen (Messung im PC-Lauf angemeldet).
 - **Kamera-Ruck:** kein Kapitel, 7-Days-Vorbild: leichter Kamera-Stoß beim Nahkampftreffer. Eigener Wert, bis 0,05 rad, ca. 0,15 s, nicht nachgemessen.
 - Die 10f-Trefferreaktion des Zombies (Wanken, Fallen nach Wucht) bleibt unverändert aus `Sim.Hit`.
+
+## Nachtrag 15.12. (Ober-QS/Leistungsprüfer)
+- **Messschalter:** `LS_MESS_TREFFER=<waffe>` (z. B. `rohr`, `axt`) in der Messstrecke: 300 Bilder, Schläge auf einen Zombie 1,3 m vor der Kamera, je Bild Zeit und Bytes des Hauptfadens. Ausgabe: Zeile `TREFFER Messung …` und `treffer_<waffe>_<stamp>.csv`. Zum Gegenlauf mit viel Blut `--gore` auf Höchststufe.
+- **Haltemoment/Ruck gegen 7 Days:** im Original nicht messbar. Die Werte sind eigene Werte: Haltemoment 0,035–0,09 s (3–6 Bilder bei 60 fps sind die Schätzung aus dem Spielgefühl, kein Messwert), Ruck bis 0,05 rad, 0,15 s. Begründung: kurz genug, dass kein Schlag träge wirkt, lang genug, dass man den Treffer spürt. Einstellbarkeit: folgt in der Optionenrunde, falls Lord andere Werte will.
+- **Test „Nahkampf Leistung je Bild und Axt im Bild“:** Cloud (Godot 4.7.2 headless, voller Import): bestanden, Ausnahmeliste 7DtD 1:1 wie auf main. Der Test hat kein Player-Objekt und keinen Kamera-Ruck, er fährt nur `WeaponRig._Process`. Der Haltemoment greift dort nicht (`_stopT` nur nach `HitStop`). Der PC-Fehler (Machete/Axt/Hammer 0,75–0,85 aus dem Bild) kommt daher nicht aus diesem PR. Nötig vom PC: Log-Zeile des Tests und derselbe Test auf `main` ohne PR 94.
