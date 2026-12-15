@@ -63,3 +63,8 @@ Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 
 - Nebenbei behoben: in R-P11 stand die Weiterlauf-Schleife nach dem Blockschaden im Kommentar (toter Code), jetzt eigene Zeile.
 - `LS_TEST=StromTest`: 16/16 bestanden, Leistung Mittel 0,074 ms (Cloud), 0 B.
 - Volle Suite 15.12. 13:26–13:47 UTC: Tests: 291 bestanden, 0 fehlgeschlagen. Bericht: /home/user/lordsurvival/tests/results, SeedDeterminism 72883BF3E4901A59 unverändert.
+
+## Quellenprüfung (Dauerregel Lord 15.12. 18:16)
+- Regeln/Werte: Undead Legacy 2.7 Config (blocks.xml, items.xml, recipes.xml) und Lords Mods (Turret_Kit, Generator_Kit, WindStrom_Kit, Batterien_Kit) übernommen statt eigener Werte.
+- Modelle: vorhandene Blöcke Welle 11 (I:\LordSurvival\_neue_bloecke\welle11_verteidigung_fallen\glb: Klingenfalle, Elektrozaun-Pfosten, Pfeilfalle, Mine, SMG-/Schrot-Turm) und Welle 8 (Dach-Solarpanel) in strom.json „modell“ angebunden; keine eigenen Modelle gebaut. Fehlende (Gatling, Flammenfalle, Stachelplatte, Generatoren, Batterien, Solar/Wind, Schalter/Sensoren) an Block-Bauer, Lord erlaubt sehr gute Gratis-Assets (Fab lokal, BlenderKit).
+- Code: kein vorhandenes Stromsystem im Repo; Blockschaden nutzt vorhandenes BaseBuilder/Structure.Damage statt eigener Logik.
