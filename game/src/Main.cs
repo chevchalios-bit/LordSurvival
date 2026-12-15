@@ -2022,6 +2022,7 @@ public partial class Main : Node3D
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
         _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
+        _sim.UseFlow = !LordSurvival.Env.EnvController.Aus("flussfeld");   // Gegenprobe Spielnachweis (Prüfliste W): LS_AUS=flussfeld
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
         // Zombiemodelle mit Animation (assets/zombies), sonst die eigene Gliederfigur als Ersatz
@@ -2036,7 +2037,7 @@ public partial class Main : Node3D
             var gs = LordSurvival.UI.Menu.GameSettings.Current;
             int kp = Math.Clamp(gs.Koerperphysik, 0, LordSurvival.UI.Menu.GameSettings.KoerperLeichen.Length - 1);
             int nl = LordSurvival.UI.Menu.GameSettings.KoerperLeichen[kp], nt = LordSurvival.UI.Menu.GameSettings.KoerperTruemmer[kp];
-            if (nl > 0 || nt > 0)
+            if ((nl > 0 || nt > 0) && !LordSurvival.Env.EnvController.Aus("koerperphysik"))   // Gegenprobe: LS_AUS=koerperphysik
             {
                 _corpsePhys = LordSurvival.Physics.CorpsePhysics.Create(_sim, nl, nt);
                 _corpsePhys.Player = _player;

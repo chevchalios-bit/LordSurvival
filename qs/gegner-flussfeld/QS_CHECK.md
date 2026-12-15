@@ -52,3 +52,9 @@ Cloud (headless): Abgleich 2000× über 256 Leichen 0 B; Pool-Takt 600× 0 B. Vo
 - Körperpool: nutzt Jolt (in Godot eingebaut) direkt, kein Fremd-Addon nötig.
 - Leichen-/Brocken-Optik: nutzt vorhandene VAT-Zombies und Blockmaterialien, keine neuen Assets.
 - Für den Skelett-/Real-Limbs-Plan vor Schritt 1 zu prüfen: geriggte Zombie-Modelle in Lords Fab-Bibliothek/BlenderKit, Mixamo-Rig für die MakeHuman-Modelle, 7-Days-Ragdoll-Werte (Gelenkgrenzen) als Richtwerte.
+
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+- **Weg:** echtes Spiel (Main, Welt LORD-16) `LS_MESS_KAMPF=1 godot --headless --path game -- --messlauf blutmond --sekunden 40` (Cloud, Debug-Build, Standard „niedrig“ 8/8). Spieler läuft die Strecke, 120 Blutmond-Jäger, alle 0,3 s ein Treffer + Tod, alle 0,5 s ein Bauteil zerbrochen.
+- **Ergebnis (Logzeilen „KAMPF Messung“, nach ~50 s):** getötet 98, Bauteile zerbrochen 56, Leichenkörper gestartet 95 (abgelehnt 3, geschlafen 64, gleichzeitig aktiv höchstens 8 = Obergrenze), Brocken gestartet 99 (aktiv höchstens 8), Flussfeld lenkt 50–79 Zombies je Takt, 55 Neuaufbauten.
+- **Gegenprobe:** gleicher Lauf mit `LS_AUS=flussfeld,koerperphysik` (neu in Main, 9dbd…): Leichenkörper 0, Brocken 0, Flussfeld gelenkt 0, Neuaufbauten 0. Speicherbelegung je Bild Haupt-Thread 31,9 KB (an) gegen 33,3 KB (aus) → die Belegung kommt aus dem Messlauf selbst (Structure.Kill/Spawn), nicht von Flussfeld/Pool.
+- **Release-Beleg:** steht aus → Nachtlauf 16.12. auf Lords PC (Leistungsprüfer angemeldet: blutmond mit/ohne LS_MESS_KAMPF=1, dazu Release-Bild), danach Bild-QS.
