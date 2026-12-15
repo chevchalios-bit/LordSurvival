@@ -17,7 +17,7 @@ public sealed class WandBruch
 
     public sealed class Def
     {
-        public float L = 0.24f, Hh = 0.065f, Tiefe = 0.115f, Fuge = 0.01f, Versatz = 0.125f, Dicke = 0.24f, Kernfuge = 0.01f, Fugentiefe = 0.01f;
+        public float L = 0.24f, Hh = 0.071f, Tiefe = 0.115f, Fuge = 0.01f, Versatz = 0.125f, Dicke = 0.24f, Kernfuge = 0.01f, Fugentiefe = 0.01f, Lage = 1f / 12f;
         public Color[] Stein = { new(0.46f, 0.20f, 0.16f), new(0.52f, 0.24f, 0.17f), new(0.41f, 0.19f, 0.15f), new(0.57f, 0.28f, 0.20f), new(0.35f, 0.17f, 0.15f), new(0.49f, 0.26f, 0.20f) };
         public Color Moertel = new(0.66f, 0.63f, 0.57f), Innen = new(0.59f, 0.32f, 0.20f), Staub = new(0.44f, 0.39f, 0.36f);
         public float Randband = 0.16f, RandGebrochen = 0.32f, RandVerdreht = 0.28f, Verdrehung = 0.09f, VersatzMin = 0.005f, VersatzMax = 0.03f, RueckSkala = 0.78f, RissMin = 0.002f, RissMax = 0.005f, SchuttAnteil = 0.6f;
@@ -36,7 +36,7 @@ public sealed class WandBruch
                 float F(System.Text.Json.JsonElement e, string k, float dflt) => e.TryGetProperty(k, out var v) ? (float)v.GetDouble() : dflt;
                 Color C(System.Text.Json.JsonElement a) => new(a[0].GetInt32() / 255f, a[1].GetInt32() / 255f, a[2].GetInt32() / 255f);
                 if (r.TryGetProperty("stein", out var s)) { d.L = F(s, "laenge", d.L); d.Hh = F(s, "hoehe", d.Hh); d.Tiefe = F(s, "tiefe", d.Tiefe); }
-                d.Fuge = F(r, "fuge", d.Fuge); d.Fugentiefe = F(r, "fugentiefe", d.Fugentiefe); d.Versatz = F(r, "versatz", d.Versatz); d.Dicke = F(r, "wand_dicke", d.Dicke); d.Kernfuge = F(r, "kernfuge", d.Kernfuge);
+                d.Fuge = F(r, "fuge", d.Fuge); d.Lage = F(r, "lage", d.Lage); d.Fugentiefe = F(r, "fugentiefe", d.Fugentiefe); d.Versatz = F(r, "versatz", d.Versatz); d.Dicke = F(r, "wand_dicke", d.Dicke); d.Kernfuge = F(r, "kernfuge", d.Kernfuge);
                 if (r.TryGetProperty("farben", out var f))
                 {
                     if (f.TryGetProperty("stein", out var st)) { var l = new List<Color>(); foreach (var c in st.EnumerateArray()) l.Add(C(c)); if (l.Count > 0) d.Stein = l.ToArray(); }
@@ -120,7 +120,7 @@ public sealed class WandBruch
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var res = new Ergebnis();
         int rows = (int)MathF.Ceiling(H / (D.Hh + D.Fuge));
-        float pitchX = D.L + D.Fuge, pitchY = D.Hh + D.Fuge;
+        float pitchX = D.L + D.Fuge, pitchY = D.Lage;
         int cols = (int)MathF.Ceiling(W / pitchX) + 1;
         float zf0 = D.Kernfuge * 0.5f, zf1 = zf0 + D.Tiefe;                 // vorderer Läufer: z von zf0..zf1, hinterer gespiegelt
         var occupied = new List<(int row, int c0, int c1, float z0, float z1, float y0, float y1, float x0, float x1)>();

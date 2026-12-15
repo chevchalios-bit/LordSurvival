@@ -3,8 +3,9 @@
   "hinweis": "Eine gemeinsame Definition fuer Wandsets (p21_wandsets_v2.py), Halb/Viertel/Bruchbloecke, dynamisches Loch (WandBruch.cs) und Fracture (Lord 15.12. 21:55). Masse in Metern.",
   "stein": {
     "laenge": 0.24,
-    "hoehe": 0.065,
-    "tiefe": 0.115
+    "hoehe": 0.071,
+    "tiefe": 0.115,
+    "lage": 0.08333333333333333
   },
   "fuge": 0.01,
   "fugentiefe": 0.01,
@@ -81,5 +82,31 @@
   "kollision": {
     "aufloesung_m": 0.05,
     "loch_min_durchmesser_m": 0.05
-  }
+  },
+  "stein_l": 0.24,
+  "stein_h": 0.071,
+  "stein_t": 0.115,
+  "lage": 0.08333333333333333,
+  "pitch_laenge": 0.25,
+  "brett_b": 0.0,
+  "blech_d": 0.0,
+  "bewehrung_abstand": 0.0,
+  "bewehrung_ueberdeckung": 0.0,
+  "bewehrung_d": 0.0,
+  "widerstand": 1.0,
+  "durchschuss_cm": 0.0,
+  "splitter_anteil_rand": 0.32,
+  "versatz_anteil": 0.28,
+  "schutt_koernung": [
+    0.35,
+    0.45,
+    0.2
+  ],
+  "schutt_dichte": 1800,
+  "farbe_hinter": [
+    118,
+    66,
+    50
+  ],
+  "lagenmass_entscheidung": "Lagenmass 1/12 m (12 Lagen je Meter, Stein 71 mm + Fuge ~12 mm), Steinlaenge+Fuge 0.25 m: wie Textur Bricks097 und Art.cs (Brick 0.25 x 1.583/19 = 0.0833). Fracture.BrickRow 2/19 (0.105) ist der alte, noch ungestauchte Wert und muss auf diese Datei umgestellt werden (Spiel-Thread/Wandbruch-Thread)."
 }

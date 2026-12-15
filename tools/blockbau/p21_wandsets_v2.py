@@ -3,7 +3,7 @@
 Wellblech (Z-Pfetten, horizontale ODER vertikale Welle, Eckwinkel). Alle sichtbaren Flaechen haben Material: Oberseite/Seiten = Querschnitt, Rueckseite = Innenverkleidung.
 Schadstellen = organische Blobs (Rauschmaske), Bruchkanten stufig nach Ziegel-/Brettraster, Splitter, Blechlappen. Kollision getrennt von der Optik.
 Aufruf: python p21_wandsets_v2.py <ausgabeordner> [art ...] [--wellblech-h]   (Block 1x1x1, Aussenseite +Z, Ursprung unten Mitte)"""
-import sys, os, math, zlib
+import os, sys, os, math, zlib
 import numpy as np
 import p18_wandsets as P          # Materialien (defs, wb_mat), FENSTER, Formen, Zustaende, fertig()
 from glbbau import Mesh
@@ -31,7 +31,13 @@ def outside(x, y):
     return SHAPE[0] is not None and SHAPE[0](x, y)
 class Outside:      # Pseudo-Blob fuer Umriss
     def inside(self, x, y): return outside(x, y)
-BRICK_H = 1.0 / 12; BRICK_L = 0.24; FUGE = 0.01     # NF 240 x 71 mm, Fuge 10 mm (Zeile 83,3 mm)
+import json as _json
+_MD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "assets", "material_defs", "ziegel.json")
+try:
+    _Z = _json.load(open(_MD, encoding="utf-8"))
+except OSError:
+    _Z = {"lage": 1.0 / 12, "stein_l": 0.24, "fuge": 0.01}
+BRICK_H = _Z["lage"]; BRICK_L = _Z["stein_l"]; FUGE = _Z["fuge"]     # gemeinsame Materialdatei (NF 240 x 71 mm, Lage 83,3 mm, Laeufer 0,25 m); Lord 15.12. 21:55
 HORIZ = "--wellblech-h" in sys.argv
 
 
@@ -120,6 +126,9 @@ def schnitt_mats(D, art):
 def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
     """Kernkoerper in Zeilen/Zellen: Basis z -0.5..RZ ueberall (ausser Durchbruch), Frontschicht RZ..ZC nur falls front_solid. Jede Flaeche mit Material."""
     sch, innen, zp_base, zp_front = D["SCHNITT"], D["INNEN"], D["HINTER"], D["KERN"]
+    if ZELLEN:      # Hybrid-Bruch: Kernzellen = Hintermauerwerk-Ziegel, Ziegelinneres porös ohne Fugenzeichnung (Metallic 0, rau)
+        kf = [C.flach(c, "ls_ziegelkern_%d" % i, 0.92, 0.0) for i, c in enumerate(((112, 64, 52), (98, 58, 48), (124, 74, 58), (88, 54, 46), (132, 118, 104)))]
+        _kr = np.random.default_rng(7)
     kx1 = ZC if form == "ecke" else 0.5
     for (a, b, xe) in grid_rows(art, y1):
         ym = (a + b) / 2
@@ -129,10 +138,10 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
             if xm > kx1 + 1e-6: cellsT.append(False); cellsF.append(False); continue
             t = remT(xm, ym); cellsT.append(not t); cellsF.append(not remF(xm, ym))
         for (x0, x1) in runs(cellsT, xe):
-            fbox(m, dict(a=sch, zm=innen, zp=zp_base, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, -0.5, RZ, col=False)
+            fbox(m, dict(a=(kf[int(_kr.integers(5))] if ZELLEN else sch), zm=(kf[int(_kr.integers(5))] if ZELLEN else innen), zp=(kf[int(_kr.integers(5))] if ZELLEN else zp_base), yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else (kf[int(_kr.integers(5))] if ZELLEN else sch)), x0, min(x1, kx1), a, b, -0.5, RZ, col=False)
         if front_solid:
             for (x0, x1) in runs(cellsF, xe):
-                fbox(m, dict(a=sch, zm=(sch if ZELLEN else None), zp=zp_front, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, RZ, zf, col=False)
+                fbox(m, dict(a=(kf[int(_kr.integers(5))] if ZELLEN else sch), zm=(kf[int(_kr.integers(5))] if ZELLEN else None), zp=zp_front, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, RZ, zf, col=False)
     # Kollision: ganzes Wandstueck, bei Durchbruch/Fenster zeilenweise
     for (a, b, xe) in grid_rows(art, y1):
         ym = (a + b) / 2
@@ -406,9 +415,12 @@ def prism(m, mt, f, z0, z1):
         m.quad(mt, P_(i, z0), P_(j, z0), P_(j, z1), P_(i, z1), hint=np.array([dy, -dx, 0.0]))
 
 
+VAR = [""]      # Geometrie-Variante (Lord 15.12.: je Familie 4-5 Varianten): "", "_v2", "_v3", "_v4"
+
+
 def block(art, form, zust):
     if form.startswith("schutt_"): return schutt_block(art, form, zust)
-    name = f"ls_block_wandset_{art}_{form}_1x1" + ("" if zust == "heil" else "_" + zust)
+    name = f"ls_block_wandset_{art}_{form}{VAR[0]}_1x1" + ("" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
     D = P.defs(art, zust); m = Mesh(); v = "verwittert" if zust != "heil" else "heil"
     # Materialien fuer Querschnitt/Innen/Hintergrund
@@ -527,6 +539,12 @@ def main():
     for art in arten:
         for form in FORMEN:
             for z in P.ZUST: block(art, form, z)
+        if os.environ.get("LS_VARIANTEN", "1") == "1":
+            for v in ("_v2", "_v3", "_v4"):
+                VAR[0] = v
+                for form in FORMEN:
+                    for z in P.ZUST: block(art, form, z)
+            VAR[0] = ""
         for form in TEILE:
             for z in P.ZUST: block(art, form, z)
         for form in BRUCH + SCHUTT:

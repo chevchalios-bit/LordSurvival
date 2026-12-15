@@ -35,7 +35,10 @@ bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.join(); wand = b
 print("Wand Dreiecke", sum(len(p.vertices) - 2 for p in wand.data.polygons), flush=True)
 # Bruchmaterial (Schnittflaeche): vorhandenes Ziegelwand-Material (Bricks097, Planar-UV per Cube-Projektion)
 bm_ = next((m for m in bpy.data.materials if m.name.startswith("ls_ziegelwand")), list(bpy.data.materials)[0]); print("Bruchmaterial", bm_.name)
-mk_ = bm_.copy(); mk_.name = "ls_bruchflaeche_ziegel"; bidx = len(wand.data.materials)
+mk_ = bm_.copy(); mk_.name = "ls_bruchflaeche_ziegel"
+for nd in mk_.node_tree.nodes:
+    if nd.type == "BSDF_PRINCIPLED": nd.inputs["Metallic"].default_value = 0.0; nd.inputs["Roughness"].default_value = 0.92
+bidx = len(wand.data.materials)
 wand.data.materials.append(mk_)
 # Trichter-Schneidkoerper: 3 ueberlappende, verformte Ellipsoide (vorn breit, hinten schmaler) -> unregelmaessige, nicht runde Kontur
 def schneide_koerper(cx, cz, R, sx, sz, seed):
