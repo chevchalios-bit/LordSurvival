@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 767; geplant (Fehllisten, noch nicht gebaut): 88.
+**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 747; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -7461,10 +7461,10 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_wandset_beton_ende_1x1_beschaedigt | Wandset Beton Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_beton_ende_1x1_verwittert | Wandset Beton Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_beton_ende_1x1_zerstoert | Wandset Beton Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_beton_fenster_1x1 | Wandset Beton Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_beton_fenster_1x1_beschaedigt | Wandset Beton Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_beton_fenster_1x1_verwittert | Wandset Beton Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_beton_fenster_1x1_zerstoert | Wandset Beton Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_fenster_1x1 | Wandset Beton Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_beton_fenster_1x1_beschaedigt | Wandset Beton Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_beton_fenster_1x1_verwittert | Wandset Beton Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_beton_fenster_1x1_zerstoert | Wandset Beton Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
 | ls_block_wandset_beton_sockel_1x1 | Wandset Beton Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_beton_sockel_1x1_beschaedigt | Wandset Beton Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_beton_sockel_1x1_verwittert | Wandset Beton Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
@@ -7481,10 +7481,10 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_wandset_fliese_ende_1x1_beschaedigt | Wandset Fliese Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_fliese_ende_1x1_verwittert | Wandset Fliese Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_fliese_ende_1x1_zerstoert | Wandset Fliese Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_fliese_fenster_1x1 | Wandset Fliese Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_fliese_fenster_1x1_beschaedigt | Wandset Fliese Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_fliese_fenster_1x1_verwittert | Wandset Fliese Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_fliese_fenster_1x1_zerstoert | Wandset Fliese Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_fenster_1x1 | Wandset Fliese Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_fliese_fenster_1x1_beschaedigt | Wandset Fliese Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_fliese_fenster_1x1_verwittert | Wandset Fliese Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_fliese_fenster_1x1_zerstoert | Wandset Fliese Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
 | ls_block_wandset_fliese_sockel_1x1 | Wandset Fliese Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_fliese_sockel_1x1_beschaedigt | Wandset Fliese Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_fliese_sockel_1x1_verwittert | Wandset Fliese Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
@@ -7521,10 +7521,10 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_wandset_klinker_ende_1x1_beschaedigt | Wandset Klinker Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_klinker_ende_1x1_verwittert | Wandset Klinker Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_klinker_ende_1x1_zerstoert | Wandset Klinker Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_klinker_fenster_1x1 | Wandset Klinker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_klinker_fenster_1x1_beschaedigt | Wandset Klinker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_klinker_fenster_1x1_verwittert | Wandset Klinker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_klinker_fenster_1x1_zerstoert | Wandset Klinker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_fenster_1x1 | Wandset Klinker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_klinker_fenster_1x1_beschaedigt | Wandset Klinker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_klinker_fenster_1x1_verwittert | Wandset Klinker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_klinker_fenster_1x1_zerstoert | Wandset Klinker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
 | ls_block_wandset_klinker_sockel_1x1 | Wandset Klinker Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_klinker_sockel_1x1_beschaedigt | Wandset Klinker Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_klinker_sockel_1x1_verwittert | Wandset Klinker Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
@@ -7541,10 +7541,10 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_wandset_putz_grau_ende_1x1_beschaedigt | Wandset Putz Grau Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_grau_ende_1x1_verwittert | Wandset Putz Grau Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_grau_ende_1x1_zerstoert | Wandset Putz Grau Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_grau_fenster_1x1 | Wandset Putz Grau Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_grau_fenster_1x1_beschaedigt | Wandset Putz Grau Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_grau_fenster_1x1_verwittert | Wandset Putz Grau Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_grau_fenster_1x1_zerstoert | Wandset Putz Grau Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_fenster_1x1 | Wandset Putz Grau Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1_beschaedigt | Wandset Putz Grau Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1_verwittert | Wandset Putz Grau Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1_zerstoert | Wandset Putz Grau Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
 | ls_block_wandset_putz_grau_sockel_1x1 | Wandset Putz Grau Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_grau_sockel_1x1_beschaedigt | Wandset Putz Grau Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_grau_sockel_1x1_verwittert | Wandset Putz Grau Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
@@ -7561,10 +7561,10 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_wandset_putz_ocker_ende_1x1_beschaedigt | Wandset Putz Ocker Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_ocker_ende_1x1_verwittert | Wandset Putz Ocker Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_ocker_ende_1x1_zerstoert | Wandset Putz Ocker Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_ocker_fenster_1x1 | Wandset Putz Ocker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_ocker_fenster_1x1_beschaedigt | Wandset Putz Ocker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_ocker_fenster_1x1_verwittert | Wandset Putz Ocker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_ocker_fenster_1x1_zerstoert | Wandset Putz Ocker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_fenster_1x1 | Wandset Putz Ocker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_beschaedigt | Wandset Putz Ocker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_verwittert | Wandset Putz Ocker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_zerstoert | Wandset Putz Ocker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
 | ls_block_wandset_putz_ocker_sockel_1x1 | Wandset Putz Ocker Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt | Wandset Putz Ocker Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_putz_ocker_sockel_1x1_verwittert | Wandset Putz Ocker Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
