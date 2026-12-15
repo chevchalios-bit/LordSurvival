@@ -12,7 +12,7 @@ import cc0mat as C
 
 ZC = 0.49; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
-FORMEN = ["voll", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
+FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
 TEILE = ["halb_unten", "halb_oben", "halb_links", "halb_rechts", "viertel_ul", "viertel_ur", "viertel_ol", "viertel_or"]          # Halb-/Viertelbloecke (Lord 15.12. 21:07)
 BRUCH = ["bruch_o_100_050", "bruch_o_050_100", "bruch_o_075_025", "bruch_o_025_075", "bruch_o_100_025", "bruch_o_025_100", "bruch_o_050_050", "bruch_o_075_075",
          "bruch_s_l_025_050", "bruch_s_l_050_025", "bruch_s_r_025_050", "bruch_s_r_050_025"]      # Bruchbloecke: Randhoehen 0,25/0,5/0,75/1,0 an den Blockgrenzen, Nachbarn schliessen an
@@ -347,19 +347,30 @@ def schutt_block(art, form, zust):
     name = f"ls_block_wandset_{art}_{form}_1x1" + ("" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
     D = P.defs(art, zust); m = Mesh(); v = "verwittert" if zust != "heil" else "heil"
-    W, H, N = {"schutt_klein": (0.5, 0.22, 9), "schutt_mittel": (0.8, 0.42, 20), "schutt_gross": (1.0, 0.7, 36)}[form]
+    W, H, N = {"schutt_klein": (0.5, 0.22, 16), "schutt_mittel": (0.8, 0.42, 36), "schutt_gross": (1.0, 0.7, 70)}[form]
     if art == "klinker":
         boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (124, 74, 56), (88, 56, 50), (168, 104, 78)]
         mats = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
-        staub = C.flach((96, 92, 84), "ls_moertelstaub", 0.95)
+        staub = C.flach((128, 94, 78) if v != 'heil' else (140, 100, 82), "ls_ziegelstaub", 0.97)
     elif art == "holz":
         mats = [P.defs("holz", zust)["M"][k] for k in range(5)]; staub = C.flach((60, 48, 38), "ls_holzstaub", 0.9)
     else:
         mats = [P.wb_mat(v if v != "heil" else "verwittert", k, dach=True) for k in range(3)]; staub = C.flach((70, 66, 62), "ls_blechstaub", 0.9)
-    m.box(staub, -W / 2 * 0.95, W / 2 * 0.95, 0.0, 0.004, -W / 2 * 0.95, W / 2 * 0.95, ch=0.0, col=False)
+    Rr = W * 0.5; ph = rng.random(4) * 6.28
+    def hf(x, z):
+        r = math.hypot(x, z) / Rr
+        if r >= 1.0: return 0.0
+        return H * 0.55 * (1 - r) ** 1.6 * (0.85 + 0.15 * math.sin(3 * x / Rr + ph[0]) * math.cos(2.5 * z / Rr + ph[1]))
+    G = 14
+    for i in range(G):
+        for j in range(G):
+            xs = [(-1 + 2 * (i + di) / G) * Rr for di in (0, 1)]; zs = [(-1 + 2 * (j + dj) / G) * Rr for dj in (0, 1)]
+            if min(math.hypot(x, z) for x in xs for z in zs) > Rr: continue
+            q = [np.array([xs[a_], hf(xs[a_], zs[b_]), zs[b_]]) for a_, b_ in ((0, 0), (1, 0), (1, 1), (0, 1))]
+            m.quad(staub, *q, hint=np.array([0, 1.0, 0]))
     for k in range(N):
-        r = (rng.random() ** 0.6) * W * 0.42; th = rng.random() * 6.28; cx, cz = math.cos(th) * r, math.sin(th) * r
-        hh = H * max(0.0, 1.0 - r / (W * 0.5)) ** 0.8; y = hh * rng.random()
+        r = (rng.random() ** 0.9) * W * 0.46; th = rng.random() * 6.28; cx, cz = math.cos(th) * r, math.sin(th) * r
+        hh = hf(cx, cz); y = max(0.0, hh - 0.012)
         mt = mats[int(rng.integers(len(mats)))]; mk = m.mark()
         if art == "klinker":
             L = BRICK_L * (1.0 if rng.random() < 0.35 else 0.3 + 0.5 * rng.random()); w = 0.115 * (0.8 + 0.3 * rng.random()); hgt = 0.071
@@ -375,6 +386,15 @@ def schutt_block(art, form, zust):
         m.xform(mk, R, (cx, y, cz))
     m.cols.append(("box", (-W * 0.45, W * 0.45, 0.0, H * 0.8, -W * 0.45, W * 0.45)))
     P.fertig(name, m)
+
+
+def prism(m, mt, f, z0, z1):
+    """Prisma: Polygon f (4 Punkte, XY) extrudiert von z0 bis z1."""
+    P_ = lambda i, z: np.array([f[i][0], f[i][1], z])
+    m.quad(mt, P_(0, z1), P_(1, z1), P_(2, z1), P_(3, z1), hint=np.array([0, 0, 1.0])); m.quad(mt, P_(0, z0), P_(1, z0), P_(2, z0), P_(3, z0), hint=np.array([0, 0, -1.0]))
+    for i in range(4):
+        j = (i + 1) % 4; dx = f[j][0] - f[i][0]; dy = f[j][1] - f[i][1]
+        m.quad(mt, P_(i, z0), P_(j, z0), P_(j, z1), P_(i, z1), hint=np.array([dy, -dx, 0.0]))
 
 
 def block(art, form, zust):
@@ -413,7 +433,7 @@ def block(art, form, zust):
             if pr[2] == "l": SHAPE[0] = lambda x, y, prof=prof: x < -0.5 + prof(y) - 1e-6
             else: SHAPE[0] = lambda x, y, prof=prof: x > 0.5 - prof(y) + 1e-6
     else:
-        SHAPE[0] = {"giebel_rechts": lambda x, y: y > (x + 0.5) + 1e-6, "giebel_links": lambda x, y: y > (0.5 - x) + 1e-6, "giebel_spitze": lambda x, y: y > (0.5 - abs(x)) + 1e-6}.get(form)
+        SHAPE[0] = {"giebel_rechts": lambda x, y: y > (x + 0.5) - 0.055, "giebel_links": lambda x, y: y > (0.5 - x) - 0.055, "giebel_spitze": lambda x, y: y > (0.5 - abs(x)) - 0.055}.get(form)
     blobs = []; thr = []
     if zust == "beschaedigt":
         for _ in range(3):
@@ -464,7 +484,21 @@ def block(art, form, zust):
         else: wb_ecke_winkel(m, D, zust)
         if art != "wellblech": m.xform(mk, p2.rot_y(math.pi / 2), (0.0, 0.0, 0.0))
         elif False: pass
-    # Schmutz/Moos: Spritzwasser-Sockel (unten dunkler Streifen), Kalkausbluehung, Risse
+    # Ortgang: gerade schraege Abdeckung (45 Grad) ueber den Ziegelstufen
+    if form.startswith("giebel_"):
+        cm = D.get("KRONE") or D.get("ZINK") or D["SCHNITT"]
+        if form in ("giebel_rechts", "giebel_spitze"): prism(m, cm, [(-0.5, 0.0), (0.5, 1.0), (0.5, 0.93), (-0.43, 0.0)], -0.5, 0.512)
+        if form in ("giebel_links", "giebel_spitze"):
+            if form == "giebel_links": prism(m, cm, [(0.5, 0.0), (-0.5, 1.0), (-0.5, 0.93), (0.43, 0.0)], -0.5, 0.512)
+            else: prism(m, cm, [(0.5, 0.0), (0.0, 0.5), (0.0, 0.43), (0.43, 0.0)], -0.5, 0.512)
+        if form == "giebel_spitze":
+            pass
+    # Mauerkrone: Abdeckung mit Ueberstand/Tropfkante vorn (Klinker, flache Oberseite)
+    if art == "klinker" and (form == "krone" or form.startswith(("halb_", "viertel_"))) and not form.startswith("bruch"):
+        yt = REG[0][3]
+        if form == "ecke": pass
+        m.box(D["KRONE"], -0.5, 0.5, yt - 0.03, yt, -0.5, 0.514, ch=0.007, col=False)
+        m.box(D["KERN"], -0.5, 0.5, yt - 0.034, yt - 0.03, -0.5, 0.49, ch=0.0, col=False)
     P.fertig(name, m)
 
 
