@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3330 Einträge:** 2357 Formen im Code, 888 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 738; geplant (Fehllisten, noch nicht gebaut): 88.
+**3330 Einträge:** 2357 Formen im Code, 888 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 667; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -467,12 +467,12 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | auf PC |  |
 
 **Zaun/Sperre** (6)
 
@@ -785,45 +785,45 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
 
 **Prop (Fab, nur lokal)** (8)
 
@@ -1453,45 +1453,45 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
 
 **Schild/Werbung** (7)
 
@@ -1684,13 +1684,13 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
-| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | auf PC |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | auf PC |  |
 
 **Ausstattung innen** (25)
 
@@ -1702,25 +1702,25 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_kompressor_1x1_umgekippt | Kompressor 1X1 Umgekippt | 0.835 x 0.903 x 0.528 m (B x H x T) | auf PC |  |
 | ls_block_oberlicht_lichtband_2x1 | Oberlicht Lichtband 2X1 | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_oberlicht_lichtband_2x1_loch | Oberlicht Lichtband 2X1 Loch | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
-| ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.018 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.018 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | auf PC |  |
 | ls_block_spind_blech_1x1 | Spind Blech 1X1 | 2.179 x 2.047 x 0.527 m (B x H x T) | im Spiel |  |
 | ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2_aufgebrochen | Spind Reihe Gruen 3X2 Aufgebrochen | 1.2 x 1.8 x 0.87 m (B x H x T) | auf PC |  |
-| ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
-| ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
-| ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.14 x 1.324 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | auf PC |  |
+| ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | auf PC |  |
+| ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.14 x 1.324 x 0.6 m (B x H x T) | auf PC |  |
 | ls_block_werkbank_2x1 | Werkbank 2X1 | 2.0 x 1.5 x 0.75 m (B x H x T) | auf PC |  |
 | ls_block_werkbank_2x1_umgekippt | Werkbank 2X1 Umgekippt | 2.0 x 0.779 x 1.494 m (B x H x T) | auf PC |  |
 | ls_block_werkbank_2x1_verbrannt | Werkbank 2X1 Verbrannt | 2.0 x 1.5 x 0.75 m (B x H x T) | auf PC |  |
 | ls_block_werkzeugwagen_1x1 | Werkzeugwagen 1X1 | 0.74 x 0.88 x 0.485 m (B x H x T) | auf PC |  |
 | ls_block_werkzeugwagen_1x1_umgekippt | Werkzeugwagen 1X1 Umgekippt | 0.927 x 0.773 x 0.485 m (B x H x T) | auf PC |  |
-| ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
-| ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
-| ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.71 x 2.71 x 0.056 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | auf PC |  |
+| ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | auf PC |  |
+| ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.71 x 2.71 x 0.056 m (B x H x T) | auf PC |  |
 
 **Außenanlage/Deko** (3)
 
@@ -2077,12 +2077,12 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | auf PC |  |
 
 **Zaun/Sperre** (14)
 
@@ -2485,16 +2485,16 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_gasflaschenkaefig_3x2 | Gasflaschenkaefig 3X2 | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_gasflaschenkaefig_3x2_aufgebrochen | Gasflaschenkaefig 3X2 Aufgebrochen | 3.1 x 2.03 x 1.6 m (B x H x T) | im Spiel |  |
-| ls_block_gasflaschenkaefig_3x2_leer | Gasflaschenkaefig 3X2 Leer | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
-| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_gasflaschenkaefig_3x2 | Gasflaschenkaefig 3X2 | 3.1 x 2.03 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_gasflaschenkaefig_3x2_aufgebrochen | Gasflaschenkaefig 3X2 Aufgebrochen | 3.1 x 2.03 x 1.6 m (B x H x T) | auf PC |  |
+| ls_block_gasflaschenkaefig_3x2_leer | Gasflaschenkaefig 3X2 Leer | 3.1 x 2.03 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | auf PC |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | auf PC |  |
 
 **Dach/Entwässerung** (71)
 
@@ -2658,45 +2658,45 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
 
 **Prop (veredelt)** (4)
 
@@ -3708,19 +3708,19 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_feuerloescher_station_1x1_leer | Feuerloescher Station 1X1 Leer | 0.4 x 0.8 x 0.26 m (B x H x T) | auf PC |  |
 | ls_block_flutlicht_mast_1x6 | Flutlicht Mast 1X6 | 0.9 x 6.0 x 0.4 m (B x H x T) | auf PC |  |
 | ls_block_flutlicht_mast_1x6_geknickt | Flutlicht Mast 1X6 Geknickt | 0.9 x 3.958 x 4.853 m (B x H x T) | auf PC |  |
-| ls_block_gasflaschenkaefig_3x2 | Gasflaschenkaefig 3X2 | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_gasflaschenkaefig_3x2_aufgebrochen | Gasflaschenkaefig 3X2 Aufgebrochen | 3.1 x 2.03 x 1.6 m (B x H x T) | im Spiel |  |
-| ls_block_gasflaschenkaefig_3x2_leer | Gasflaschenkaefig 3X2 Leer | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_gasflaschenkaefig_3x2 | Gasflaschenkaefig 3X2 | 3.1 x 2.03 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_gasflaschenkaefig_3x2_aufgebrochen | Gasflaschenkaefig 3X2 Aufgebrochen | 3.1 x 2.03 x 1.6 m (B x H x T) | auf PC |  |
+| ls_block_gasflaschenkaefig_3x2_leer | Gasflaschenkaefig 3X2 Leer | 3.1 x 2.03 x 1.02 m (B x H x T) | auf PC |  |
 | ls_block_laterne_vordach_1x1 | Laterne Vordach 1X1 | 0.24 x 0.6 x 0.24 m (B x H x T) | auf PC |  |
 | ls_block_laterne_vordach_1x1_zerbrochen | Laterne Vordach 1X1 Zerbrochen | 0.24 x 0.6 x 0.24 m (B x H x T) | auf PC |  |
 | ls_block_notaus_saeule_1x1 | Notaus Saeule 1X1 | 0.3 x 1.5 x 0.3 m (B x H x T) | auf PC |  |
-| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
-| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | auf PC |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | auf PC |  |
 | ls_block_sandbox_streu_1x1 | Sandbox Streu 1X1 | 1.0 x 0.78 x 0.605 m (B x H x T) | auf PC |  |
 | ls_block_scheibenwaescher_eimer_1x1 | Scheibenwaescher Eimer 1X1 | 0.52 x 0.805 x 0.5 m (B x H x T) | auf PC |  |
 
@@ -3862,45 +3862,45 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
 
 **Prop (Fab, nur lokal)** (9)
 
@@ -3950,13 +3950,13 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_aufsteller_kreide_1x1 | Aufsteller Kreide 1X1 | 0.6 x 1.007 x 0.474 m (B x H x T) | im Spiel |  |
 | ls_block_aufsteller_kreide_1x1_leer | Aufsteller Kreide 1X1 Leer | 0.6 x 1.007 x 0.474 m (B x H x T) | im Spiel |  |
 | ls_block_aufsteller_kreide_1x1_umgefallen | Aufsteller Kreide 1X1 Umgefallen | 0.6 x 0.47 x 1.003 m (B x H x T) | im Spiel |  |
-| ls_block_preismast_blank_1x5 | Preismast Blank 1X5 | 1.3 x 5.0 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_preismast_landtank_1x5 | Preismast Landtank 1X5 | 1.3 x 5.0 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_preismast_landtank_1x5_schief | Preismast Landtank 1X5 Schief | 1.539 x 5.073 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_preismast_landtank_1x5_umgekippt | Preismast Landtank 1X5 Umgekippt | 1.3 x 0.742 x 5.014 m (B x H x T) | im Spiel |  |
-| ls_block_preisstele_blank_1x3 | Preisstele Blank 1X3 | 1.04 x 2.96 x 0.4 m (B x H x T) | im Spiel |  |
-| ls_block_preisstele_landtank_1x3 | Preisstele Landtank 1X3 | 1.04 x 2.96 x 0.4 m (B x H x T) | im Spiel |  |
-| ls_block_preisstele_landtank_1x3_beschaedigt | Preisstele Landtank 1X3 Beschaedigt | 1.26 x 3.051 x 0.437 m (B x H x T) | im Spiel |  |
+| ls_block_preismast_blank_1x5 | Preismast Blank 1X5 | 1.3 x 5.0 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_preismast_landtank_1x5 | Preismast Landtank 1X5 | 1.3 x 5.0 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_preismast_landtank_1x5_schief | Preismast Landtank 1X5 Schief | 1.539 x 5.073 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_preismast_landtank_1x5_umgekippt | Preismast Landtank 1X5 Umgekippt | 1.3 x 0.742 x 5.014 m (B x H x T) | auf PC |  |
+| ls_block_preisstele_blank_1x3 | Preisstele Blank 1X3 | 1.04 x 2.96 x 0.4 m (B x H x T) | auf PC |  |
+| ls_block_preisstele_landtank_1x3 | Preisstele Landtank 1X3 | 1.04 x 2.96 x 0.4 m (B x H x T) | auf PC |  |
+| ls_block_preisstele_landtank_1x3_beschaedigt | Preisstele Landtank 1X3 Beschaedigt | 1.26 x 3.051 x 0.437 m (B x H x T) | auf PC |  |
 | ls_block_schild_hinweis_24h_1x1 | Schild Hinweis 24H 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_ausfahrt_1x1 | Schild Hinweis Ausfahrt 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_einfahrt_1x1 | Schild Hinweis Einfahrt 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
@@ -4068,12 +4068,12 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | auf PC |  |
 
 **Zierleiste/Fassade** (1)
 
@@ -4270,13 +4270,13 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_laterne_vordach_1x1 | Laterne Vordach 1X1 | 0.24 x 0.6 x 0.24 m (B x H x T) | auf PC |  |
 | ls_block_laterne_vordach_1x1_zerbrochen | Laterne Vordach 1X1 Zerbrochen | 0.24 x 0.6 x 0.24 m (B x H x T) | auf PC |  |
 | ls_block_notaus_saeule_1x1 | Notaus Saeule 1X1 | 0.3 x 1.5 x 0.3 m (B x H x T) | auf PC |  |
-| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
-| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
-| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.443 x 0.929 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | auf PC |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | auf PC |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | auf PC |  |
 | ls_block_sandbox_streu_1x1 | Sandbox Streu 1X1 | 1.0 x 0.78 x 0.605 m (B x H x T) | auf PC |  |
 | ls_block_scheibenwaescher_eimer_1x1 | Scheibenwaescher Eimer 1X1 | 0.52 x 0.805 x 0.5 m (B x H x T) | auf PC |  |
 
@@ -4290,25 +4290,25 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_kompressor_1x1_umgekippt | Kompressor 1X1 Umgekippt | 0.835 x 0.903 x 0.528 m (B x H x T) | auf PC |  |
 | ls_block_oberlicht_lichtband_2x1 | Oberlicht Lichtband 2X1 | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_oberlicht_lichtband_2x1_loch | Oberlicht Lichtband 2X1 Loch | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
-| ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.018 x 1.02 m (B x H x T) | im Spiel |  |
-| ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.018 x 1.02 m (B x H x T) | auf PC |  |
+| ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | auf PC |  |
 | ls_block_spind_blech_1x1 | Spind Blech 1X1 | 2.179 x 2.047 x 0.527 m (B x H x T) | im Spiel |  |
 | ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | auf PC |  |
 | ls_block_spind_reihe_gruen_3x2_aufgebrochen | Spind Reihe Gruen 3X2 Aufgebrochen | 1.2 x 1.8 x 0.87 m (B x H x T) | auf PC |  |
-| ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
-| ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
-| ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.14 x 1.324 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | auf PC |  |
+| ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | auf PC |  |
+| ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.14 x 1.324 x 0.6 m (B x H x T) | auf PC |  |
 | ls_block_werkbank_2x1 | Werkbank 2X1 | 2.0 x 1.5 x 0.75 m (B x H x T) | auf PC |  |
 | ls_block_werkbank_2x1_umgekippt | Werkbank 2X1 Umgekippt | 2.0 x 0.779 x 1.494 m (B x H x T) | auf PC |  |
 | ls_block_werkbank_2x1_verbrannt | Werkbank 2X1 Verbrannt | 2.0 x 1.5 x 0.75 m (B x H x T) | auf PC |  |
 | ls_block_werkzeugwagen_1x1 | Werkzeugwagen 1X1 | 0.74 x 0.88 x 0.485 m (B x H x T) | auf PC |  |
 | ls_block_werkzeugwagen_1x1_umgekippt | Werkzeugwagen 1X1 Umgekippt | 0.927 x 0.773 x 0.485 m (B x H x T) | auf PC |  |
-| ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
-| ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
-| ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.71 x 2.71 x 0.056 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | auf PC |  |
+| ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | auf PC |  |
+| ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.71 x 2.71 x 0.056 m (B x H x T) | auf PC |  |
 
 **Außenanlage/Deko** (1)
 
@@ -4406,45 +4406,45 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
 
 **Prop (Fab, nur lokal)** (34)
 
@@ -4638,12 +4638,12 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | im Spiel |  |
-| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.1 x 2.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.1 x 1.04 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.1 x 0.115 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.1 x 0.095 m (B x H x T) | auf PC |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.331 x 2.094 m (B x H x T) | auf PC |  |
 
 **Zaun/Sperre** (4)
 
