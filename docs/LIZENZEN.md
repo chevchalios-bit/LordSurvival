@@ -121,3 +121,8 @@ Quelle jeweils Quixel Megascans über Fab (Lords Bibliothek `_projektablage\asse
 
 ## Theken (P16/P17): CC0-Materialien von ambientCG (15.12.2026, ersetzt die Megascans-Fassung)
 Quelle: https://ambientcg.com (Lizenz CC0 1.0, keine Namensnennung nötig, Weitergabe erlaubt). 1K-JPG, lokal unter `_quellen\texturen\ambientcg_cc0\` (nicht im Git; im GLB eingebettet auf 512 px). Verwendet: Wood089 (Furnier), WoodFloor064 (Holzplatte), Concrete034 (Kunststein), Granite002A (Granit, abgedunkelt), Metal009 (gebürstetes Metall: Edelstahl, Alu, Beschläge). Geladen außerdem für kommende Blöcke: Metal027, Planks037A, Plaster001, CorrugatedSteel009, RoofingTiles013A, Terrazzo013, Tiles141. Laminat und Lack sind eigene einfarbige Flächen. Ampel: grün. Die Theken-GLBs sind damit pushbar (die Megascans-Texturen sind entfernt).
+
+## Weitere CC0-Materialien von ambientCG (15.12.2026, Freigabe durch Lord)
+Quelle: https://ambientcg.com (je `https://ambientcg.com/get?file=<ID>_1K-JPG.zip`), Lizenz CC0 1.0, lokal in `_quellen\texturen\ambientcg_cc0\`.
+Bricks097, Bricks060, Bricks113A (Klinker/Ziegel), Asphalt033, Road012A (Strasse), Ground111, Ground110 (Boden), Rails001 (Gleis), Metal064, Metal063 (Metall), PavingStones150 (Pflaster), Carpet016, Wallpaper001A (Innenraum), Planks040 (Holz), Tiles139, Tiles142 (Fliesen), RoofingTiles014A (Dach).
+Nutzung: Wandsets, Gleise, Bahnsteig, Bodenbloecke, Daecher. Rote Lizenzen: keine.
