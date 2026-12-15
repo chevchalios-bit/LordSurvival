@@ -140,6 +140,12 @@ public partial class ItemStudio
 
     private static readonly Dictionary<string, Action<ItemStudio>> Better = new()
     {
+        // Schusswaffe: das echte Waffenmodell, in Seitenansicht gedreht (Lord 11.12.: kein weißer Platzhalter)
+        ["makarov_pm"] = s =>
+        {
+            var gm = GD.Load<PackedScene>("res://assets/waffen/makarov_pm/makarov_pm.glb")?.Instantiate<Node3D>();
+            if (gm != null) { (gm.FindChild("Magazin_Lang", true, false) as Node3D)?.Hide(); s._root.AddChild(gm); }   // langes Zusatzmagazin ausblenden; Seitenansicht kommt aus der Kamera (ItemStudio.Frame)
+        },
         ["konserve"] = s =>
         {
             var steel = Paint("c7ccd2", 0.28f, 1f);

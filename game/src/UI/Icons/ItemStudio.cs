@@ -94,7 +94,7 @@ public partial class ItemStudio : Node
     /// <summary>Kamera so setzen, dass der Gegenstand das Bild füllt (Dreiviertelansicht von vorn rechts oben, rechtwinklige Projektion).</summary>
     private void Frame(string id)
     {
-        var dir = new Vector3(0.95f, 0.75f, 1.25f).Normalized();
+        var dir = (id == "makarov_pm" ? new Vector3(1f, 0.06f, 0.0f) : new Vector3(0.95f, 0.75f, 1.25f)).Normalized();   // Schusswaffen: reine Seitenansicht wie die UL-/7DtD-Waffensymbole
         var basis = Basis.LookingAt(-dir, Vector3.Up);
         Vector3 right = basis.X, up = basis.Y;
         float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LordSurvival.Actors;
 using LordSurvival.Core;
+using LordSurvival.UI.Kit;
 using LordSurvival.World;
 
 namespace LordSurvival.Tests;
@@ -23,6 +24,7 @@ public static class GameDesignTest
             try { var (ok, d) = f(); res.Add((name, ok, d)); }
             catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/"))); }
         }
+        Try("UI: Schusswaffe Makarov zählt als Waffe und hat ein gerendertes Item-Bild", () => (UiItems.Group("makarov_pm") == "Waffe" && Godot.FileAccess.FileExists("res://assets/ui/items/makarov_pm.png"), $"Gruppe {UiItems.Group("makarov_pm")}"));
         Try("Regel R-H1: jeder handelbare Gegenstand hat einen Grundwert", AllTradable);
         Try("Regel R-H2/R-H3: Wert aus dem Rezept, Ankauf höchstens Herstellwert, kein Handelsgewinn", NoArbitrage);
         Try("Regel R-B1: Belohnungswahl gleichwertig, Wert steigt mit der Stufe", RewardBalance);
