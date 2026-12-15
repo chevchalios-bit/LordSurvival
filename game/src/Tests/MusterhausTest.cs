@@ -122,6 +122,12 @@ public static class MusterhausTest
             bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
             res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
         }
+        // Enum-Werte festgeschrieben (Spielstände speichern Zahlen; Code-QS P2 15.12.): neue Arten nur hinten anhängen
+        {
+            var soll = new (BuildingKind k, int v)[] { (BuildingKind.House, 0), (BuildingKind.Farmhouse, 1), (BuildingKind.Church, 4), (BuildingKind.Hospital, 16), (BuildingKind.Stable, 20), (BuildingKind.Shelter, 21), (BuildingKind.Inn, 22), (BuildingKind.BankBranch, 23), (BuildingKind.ChurchYard, 24), (BuildingKind.Clinic, 25) };
+            var falsch = soll.Where(t => (int)t.k != t.v).Select(t => $"{t.k}={(int)t.k} statt {t.v}").ToList();
+            res.Add(("BuildingKind-Werte festgeschrieben (neue Arten nur hinten angehängt)", falsch.Count == 0, falsch.Count == 0 ? "House 0 … Shelter 21, Inn 22, BankBranch 23, ChurchYard 24, Clinic 25" : string.Join(", ", falsch)));
+        }
         res.Add(PfadLaenge());
         return res;
     }

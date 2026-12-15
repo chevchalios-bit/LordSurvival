@@ -123,10 +123,6 @@ public static class PoiLaendlichTest
                                     if (x != p.X0 && x != p.X1 && z != p.Z0 && z != p.Z1) continue;
                                     if (p.Cells.ContainsKey((x, y, z))) continue;
                                     if (Near(b, x, z)) continue;
-                                    // Herdkamin (Musterhaus, S-Feuerstelle): Öffnung 1 × 1 auf Fußbodenhöhe zur freien Brennzelle im Schornsteinkasten
-                                    if (b.Kind == BuildingKind.Farmhouse && y == p.Yg && new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }.Any(d =>
-                                        (x + d.Item1 < p.X0 || x + d.Item1 > p.X1 || z + d.Item2 < p.Z0 || z + d.Item2 > p.Z1) && !p.Cells.ContainsKey((x + d.Item1, y, z + d.Item2))
-                                        && p.Cells.ContainsKey((x + d.Item1, y + 1, z + d.Item2)) && p.Cells.ContainsKey((x + d.Item1, y - 1, z + d.Item2)))) continue;
                                     gaps++;
                                 }
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
@@ -152,11 +148,14 @@ public static class PoiLaendlichTest
                             var back = b.DoorSide switch { 0 => new Vector2(0, 1), 1 => new Vector2(-1, 0), 2 => new Vector2(0, -1), _ => new Vector2(1, 0) };
                             var reach = b.Plot.Merge(new Rect2(b.Footprint.GetCenter() + back * (MathF.Abs(back.X) > 0 ? b.Size.X : b.Size.Y) / 2 + back * 1.5f - Vector2.One * 0.5f, Vector2.One));
                             foreach (var o2 in s.Buildings) if (o2 != b && o2.Plot.Grow(0.3f).Intersects(reach.Grow(-0.3f))) { problems.Add($"{id}: Bauernhaus überdeckt {o2.Kind}"); break; }
-                            var hearth = p.Cells.Keys.Where(k => k.y == p.Yg).Select(k => (k.x, k.z)).ToHashSet();
-                            bool fire = Enumerable.Range(p.X0 - 1, p.X1 - p.X0 + 3).Any(x => Enumerable.Range(p.Z0 - 1, p.Z1 - p.Z0 + 3).Any(z =>
-                                (x < p.X0 || x > p.X1 || z < p.Z0 || z > p.Z1) && !p.Cells.ContainsKey((x, p.Yg, z)) && p.Cells.ContainsKey((x, p.Yg - 1, z)) && p.Cells.ContainsKey((x, p.Yg + 1, z))
+                            // Feuerstelle INNEN (Lord 15.12., Kamin-Referenzen): Brennzelle 1 × 1 × 1 im Grundriss auf Fußbodenhöhe frei, Boden und Decke (Sturz) vorhanden,
+                            // beidseitig Wangen (Wand) auf Fußbodenhöhe, Rückwand (Wand) dahinter, kein Gegenstand darin; Außen keine Zelle vor der Rückwand frei nötig
+                            bool Wand(int x, int z) => p.Cells.TryGetValue((x, p.Yg, z), out var wc) && wc.Part == PoiBlocks.Part.Wand;
+                            bool fire = Enumerable.Range(p.X0, p.X1 - p.X0 + 1).Any(x => Enumerable.Range(p.Z0, p.Z1 - p.Z0 + 1).Any(z =>
+                                !p.Cells.ContainsKey((x, p.Yg, z)) && (p.Cells.ContainsKey((x, p.Yg - 1, z)) || (p.HasShaft && p.ShaftCells.HasPoint(new Vector2(x + 0.5f, z + 0.5f)))) && p.Cells.ContainsKey((x, p.Yg + 1, z))   // über dem Kellerschacht trägt die Schachtdecke den Boden
+                                && ((Wand(x - 1, z) && Wand(x + 1, z) && (Wand(x, z - 1) || Wand(x, z + 1))) || (Wand(x, z - 1) && Wand(x, z + 1) && (Wand(x - 1, z) || Wand(x + 1, z))))
                                 && !p.Props.Any(q => MathF.Abs(q.c.X - x - 0.5f) < 0.5f + q.s.X / 2 - 0.01f && MathF.Abs(q.c.Z - z - 0.5f) < 0.5f + q.s.Z / 2 - 0.01f && q.c.Y - q.s.Y / 2 < p.Yg + 1 && q.c.Y + q.s.Y / 2 > p.Yg)));
-                            if (!fire) problems.Add($"{id}: keine freie Brennzelle 1 × 1 × 1");
+                            if (!fire) problems.Add($"{id}: keine freie Brennzelle 1 × 1 × 1 (Feuerstelle innen: Wangen, Rückwand, Boden, Sturz)");
                             dekoSets.Add(string.Join(",", p.Deko.Where(d => d.set.StartsWith("dm:")).Select(d => d.set).OrderBy(x => x)));
                             farmhouses++;
                         }

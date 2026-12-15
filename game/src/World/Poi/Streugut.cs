@@ -163,7 +163,7 @@ internal static class Streugut
         var floor = new List<(int x, int z)>();
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++)
-                if (!p.Cells.ContainsKey((x, p.Yg, z)) && p.Cells.ContainsKey((x, p.Yg - 1, z))) floor.Add((x, z));
+                if (!p.Cells.ContainsKey((x, p.Yg, z)) && p.Cells.ContainsKey((x, p.Yg - 1, z)) && !p.Cells.ContainsKey((x, p.Yg + 1, z))) floor.Add((x, z));   // nie in die Brennzelle (Zelle mit Sturz darüber, Feuerstelle innen)
         int nIn = (int)MathF.Round(floor.Count * d * 0.12f);
         bool farm = b.Kind is BuildingKind.Barn or BuildingKind.Stable or BuildingKind.Shelter;
         for (int i = 0, tries = 0; i < nIn && tries < nIn * 6 && floor.Count > 0; tries++)
