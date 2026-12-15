@@ -50,7 +50,7 @@ public partial class Player : CharacterBody3D
     private bool _climbing; private float _climbT, _climbDur; private Vector3 _climbFrom, _climbTo;
 
     public bool Crouching => _crouch;
-    public bool Sprinting => _sprinting || (Riding?.Sprinting ?? false);
+    public bool Sprinting => _sprinting || (Riding is { Motor: false, Sprinting: true });   // Motorrad: Vollgas kostet Benzin, keine Ausdauer
     /// <summary>Fahrzeug, auf dem die Figur sitzt (Master v19 Kap. 11, Vehicles/Vehicle.cs); null = zu Fuß.</summary>
     public Vehicles.Vehicle Riding;
     /// <summary>Gegenstand aus dem Gürtel aufstellen (Fahrrad), von Main gesetzt. true = aufgestellt.</summary>
@@ -750,7 +750,7 @@ public partial class Player : CharacterBody3D
             }
     }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -771,6 +771,7 @@ public partial class Player : CharacterBody3D
         switch (id)
         {
             case "fahrrad":
+            case "motorrad":
                 if (Inv.Count(id) > 0 && OnPlace != null && OnPlace(id)) Inv.Take(id);
                 break;
             case "eintopf":

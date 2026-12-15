@@ -107,6 +107,9 @@ public static partial class TestRunner
         Run(SeatingTest);
         Run(FahrradFahrmodell);
         Run(FahrradTeileUndRezept);
+        Run(MotorradFahrwerte);
+        Run(MotorradBenzinUndTeile);
+        Run(MotorradModell);
         Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);
         Run(BlockLimitTest);

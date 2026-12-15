@@ -159,7 +159,8 @@ public partial class Main : Node3D
         GetTree().AutoAcceptQuit = false;
         TestwerkzeugeStart(args);   // Fehlerwache, Ladezeiten, Debug-Menü, --testwelt/--nachtlauf/--ladezeit (src/Testwerkzeuge/)
         if (args.Contains("--smoke")) RunSmoke();
-        if (args.Contains("--fahrradprobe")) RunFahrradprobe();   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
+        if (args.Contains("--fahrradprobe")) RunFahrradprobe();
+        else if (args.Contains("--motorradprobe")) RunFahrradprobe("motorrad");   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
         if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--messlauf")) MessstreckeStart(args);
         else if (args.Contains("--pflichttest"))

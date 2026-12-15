@@ -36,6 +36,9 @@ public partial class Vehicle : CharacterBody3D
     public Func<float> Regen;
     /// <summary>Für Tests ohne Tastatur: ersetzt die Eingabe des Fahrers.</summary>
     public Func<DriveInput> InputOverride;
+    /// <summary>Benzin im Tank (Liter, nur Fahrzeuge mit Treibstoff). Ohne Benzin kein Antrieb, nur Rollen und Schieben.</summary>
+    public float Benzin;
+    public bool Motor => Def.Treibstoff;
 
     private Node3D _model, _lean, _wheelF, _wheelR, _steer, _crank, _pedL, _pedR, _stand;
     private Transform3D _wheelF0, _wheelR0, _steer0, _crank0, _pedL0, _pedR0, _stand0;
@@ -63,6 +66,7 @@ public partial class Vehicle : CharacterBody3D
         Def = def;
         Sim = new TwoWheelSim(def);
         Zustand = def.Haltbarkeit;
+        Benzin = def.Treibstoff ? def.TankLiter * 0.5f : 0f;
         foreach (var t in def.Pflichtteile) Teile.Add(t);
     }
 
@@ -83,7 +87,7 @@ public partial class Vehicle : CharacterBody3D
         SafeMargin = 0.02f;
         // Kollision nach Form (Lord-Regel): schmaler Quader um Rahmen und Räder, Unterkante über dem Boden (Stufen bis ~0,3 m)
         float len = Def.Radstand + Def.Radradius * 2f;
-        AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.32f, 0.85f, len - 0.06f) }, Position = new Vector3(0, 0.30f + 0.425f, 0) });
+        AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(Def.BoxBreite, Def.BoxHoehe, len - 0.06f) }, Position = new Vector3(0, 0.30f + Def.BoxHoehe * 0.5f, 0) });
         _lean = new Node3D { Name = "Neigung" };
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
@@ -116,14 +120,26 @@ public partial class Vehicle : CharacterBody3D
     public bool CanMount(Player p, out string why)
     {
         why = null;
-        if (Rider != null) { why = "Fahrrad ist besetzt."; return false; }
+        if (Rider != null) { why = $"{Def.Name} ist besetzt."; return false; }
         if (p.Swimming) { why = "Nicht im Wasser."; return false; }
         if (Zustand <= 0f) { why = $"{Def.Name} ist kaputt."; return false; }
         if (FehlendeTeile() is string t) { why = $"{Def.Name}: es fehlt {Teil(t)}."; return false; }
         return true;
     }
 
-    public static string Teil(string id) => id switch { "rahmen" => "der Rahmen", "kette" => "die Kette", "reifen" => "ein Reifen", "bremsen" => "die Bremse", "lenker" => "der Lenker", _ => id };
+    public static string Teil(string id) => id switch { "rahmen" => "der Rahmen", "kette" => "die Kette", "reifen" => "ein Reifen", "bremsen" => "die Bremse", "lenker" => "der Lenker",
+        "motor" => "der Motor", "batterie" => "die Batterie", "tank" => "der Tank", _ => id };
+
+    /// <summary>Tanken aus dem Gepäck: Benzin (1 Stück = 1 Liter) bis der Tank voll ist. Gibt die getankten Liter zurück.</summary>
+    public int Tanken(Inventory inv)
+    {
+        if (!Motor || inv == null) return 0;
+        int n = Math.Min(inv.Count("benzin"), (int)MathF.Floor(Def.TankLiter - Benzin + 1e-3f));
+        int got = 0;
+        for (int i = 0; i < n && inv.Take("benzin"); i++) got++;
+        Benzin = MathF.Min(Def.TankLiter, Benzin + got);
+        return got;
+    }
 
     public void Mount(Player p)
     {
@@ -177,6 +193,12 @@ public partial class Vehicle : CharacterBody3D
     {
         var inp = ReadInput();
         if (!Fahrbereit) { inp.Gas = 0; inp.Handbremse = true; }
+        // Motor (Master v19 Kap. 11i „Tank mit Treibstoff“): Kraft kommt aus dem Tank, ohne Benzin nur rollen/schieben
+        if (Motor)
+        {
+            inp.Kraft = Benzin > 0f;
+            if (Benzin <= 0f && inp.Gas > 0f) inp.Gas = 0f;
+        }
         var fwd = -GlobalTransform.Basis.Z;
         bool floor = IsOnFloor();
         if (floor)
@@ -187,7 +209,13 @@ public partial class Vehicle : CharacterBody3D
         }
         float before = Sim.Speed;
         Sim.Step(inp, dt);
-        if (Rider != null && Sim.Sprinting) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * dt);
+        if (Rider != null && Sim.Sprinting && Def.SprintAusdauer > 0f) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * dt);
+        if (Motor && inp.Gas > 0.05f && Benzin > 0f)
+        {
+            float was = Benzin;
+            Benzin = MathF.Max(0f, Benzin - Verbrauch(MathF.Abs(Sim.Speed), inp.Gas, Sim.Sprinting) * dt);
+            if (was > 0f && Benzin <= 0f && Rider != null) Message?.Invoke($"{Def.Name}: Tank leer.");
+        }
         Rotation = new Vector3(0, Sim.Yaw, 0);
         fwd = -GlobalTransform.Basis.Z;
         var v = fwd * Sim.Speed;
@@ -207,7 +235,7 @@ public partial class Vehicle : CharacterBody3D
             if (hit > 2.5f)
             {
                 Zustand = MathF.Max(0f, Zustand - hit * 6f);
-                if (Rider != null && hit > 6f) { Rider.Surv.Damage((hit - 6f) * 6f); Message?.Invoke("Sturz mit dem Fahrrad!"); }
+                if (Rider != null && hit > 6f) { Rider.Surv.Damage((hit - 6f) * 6f); Message?.Invoke($"Sturz mit dem {Def.Name}!"); }
                 Sim.Speed *= 0.1f;
                 _bump = 1f;
             }
@@ -230,6 +258,10 @@ public partial class Vehicle : CharacterBody3D
         UpdateSchmutz(dt);
         Pose(dt);
     }
+
+    /// <summary>Benzinverbrauch in L/s: Def.Verbrauch (L/100 km) bei Reisefahrt, ×1,6 bei Vollgas/Sprint, Grundlast beim Anfahren.</summary>
+    public float Verbrauch(float speed, float gas, bool sprint)
+        => Def.Verbrauch / 100000f * MathF.Max(speed, 2f) * MathF.Abs(gas) * (sprint ? 1.6f : 1f);
 
     /// <summary>Schmutz und Nässe (Lord 15.12.): weicher, nasser Boden verschmiert schnell, trockener Boden staubt langsam,
     /// Regen macht nass und wäscht Schmutz langsam ab. Nur zwei Zahlen je Fahrzeug (Speicher, Leistung).</summary>
@@ -258,7 +290,7 @@ public partial class Vehicle : CharacterBody3D
         if (_crank != null) _crank.Transform = _crank0 * new Transform3D(new Basis(Vector3.Right, -Sim.CrankAngle), Vector3.Zero);
         if (_pedL != null) _pedL.Transform = _pedL0 * new Transform3D(new Basis(Vector3.Right, Sim.CrankAngle), Vector3.Zero);
         if (_pedR != null) _pedR.Transform = _pedR0 * new Transform3D(new Basis(Vector3.Right, Sim.CrankAngle), Vector3.Zero);
-        if (_stand != null) _stand.Transform = _stand0 * new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(-100f) * (1f - _standT)), Vector3.Zero);
+        if (_stand != null) _stand.Transform = _stand0 * new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(Def.StaenderKlapp) * (1f - _standT)), Vector3.Zero);
     }
 
     /// <summary>Kurbelwinkel, Lenkwinkel usw. für die Fahrer-Arme und Prüfungen.</summary>

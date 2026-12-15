@@ -19,6 +19,7 @@ public partial class Main
     private readonly StringBuilder _fp = new();
     private int _fpFails;
     private string _fpDir;
+    private string _fpId = "fahrrad";
 
     private void FpLine(string s)
     {
@@ -57,19 +58,20 @@ public partial class Main
         _player.Cam.MakeCurrent();
     }
 
-    private async void RunFahrradprobe()
+    private async void RunFahrradprobe(string id = "fahrrad")
     {
+        _fpId = id;
         try { await FahrradprobeInner(); }
         catch (Exception e) { FpLine("FEHLER Ausnahme: " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace); }
-        try { File.WriteAllText(Path.Combine(_fpDir ?? ".", "FAHRRADPROBE.md"), _fp.ToString()); } catch { }
+        try { File.WriteAllText(Path.Combine(_fpDir ?? ".", _fpId == "fahrrad" ? "FAHRRADPROBE.md" : $"{_fpId.ToUpperInvariant()}PROBE.md"), _fp.ToString()); } catch { }
         GetTree().Quit(_fpFails == 0 ? 0 : 1);
     }
 
     private async Task FahrradprobeInner()
     {
-        _fpDir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "fahrrad"));
+        _fpDir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", _fpId));
         Directory.CreateDirectory(_fpDir);
-        _fp.AppendLine($"# Fahrradprobe {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · {OS.GetName()} · {RenderingServer.GetVideoAdapterName()}");
+        _fp.AppendLine($"# Fahrzeugprobe {VehicleDef.All[_fpId].Name} {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · {OS.GetName()} · {RenderingServer.GetVideoAdapterName()}");
         _fp.AppendLine();
         Engine.MaxPhysicsStepsPerFrame = 40;   // Cloud: wenige Bilder je Sekunde, Physik soll trotzdem in Echtzeit laufen (Beta-Test-Lehre)
         StartWorld("LORD-16", null, false);
@@ -82,13 +84,14 @@ public partial class Main
         await FpTicks(10);
 
         // 1) Aufstellen aus dem Gürtel
-        _player.Inv.Add("fahrrad", 1);
-        _player.Use("fahrrad");
+        _player.Inv.Add(_fpId, 1);
+        _player.Use(_fpId);
         await FpTicks(60);
         Vehicle v = _vehicles.Count > 0 ? _vehicles[^1] : null;
-        FpLine(v != null && _player.Inv.Count("fahrrad") == 0 ? $"Aufstellen: ok, steht bei {v.GlobalPosition}, am Boden {v.IsOnFloor()}" : "FEHLER Aufstellen: kein Fahrrad in der Welt");
+        FpLine(v != null && _player.Inv.Count(_fpId) == 0 ? $"Aufstellen: ok, steht bei {v.GlobalPosition}, am Boden {v.IsOnFloor()}" : "FEHLER Aufstellen: kein Fahrzeug in der Welt");
         if (v == null) return;
-        FpLine($"Modell: Teile Vorderrad/Hinterrad/Lenkung/Kurbel/Pedale/Ständer/Griffe {(v.GripL != null && v.GripR != null ? "vollständig" : "FEHLER Griffe fehlen")}");
+        FpLine($"Modell: {v.Def.Modell}, Griffe {(v.GripL != null && v.GripR != null ? "vorhanden" : "FEHLER Griffe fehlen")}");
+        if (v.Motor) { _player.Inv.Add("benzin", 4); FpLine($"Tank beim Aufstellen {v.Benzin:0.0} L, 4 L Benzin im Gepäck"); }
         await FpOutside(v, "01_abgestellt_aussen", 3.0f, 1f, 1.2f);
 
         // 2) Aufsteigen (kurz E)
@@ -96,6 +99,7 @@ public partial class Main
         _vehHold = v; _vehHoldT = 0; VehicleFrame(0.016f);   // E losgelassen → aufsteigen
         await FpTicks(10);
         FpLine(_player.Riding == v ? "Aufsteigen: ok" : "FEHLER Aufsteigen");
+        if (v.Motor) FpLine($"Tanken beim Aufsteigen: Tank {v.Benzin:0.0} L, Benzin im Gepäck {_player.Inv.Count("benzin")} {(v.Benzin >= 9.9f && _player.Inv.Count("benzin") == 0 ? "ok" : "FEHLER")}");
         if (_player.Riding != v) return;
         await FpShot("02_aufgestiegen_ego");
 
@@ -115,9 +119,10 @@ public partial class Main
         FpLine($"Anfahren: 90 % von {v.Def.Tempo * 3.6f:0} km/h nach {t90:0.0} s, Reisetempo {cruise * 3.6f:0.0} km/h {(t90 > 0 && t90 < 6f ? "ok" : "FEHLER")}");
         await FpOutside(v, "04_fahrt_aussen_seite", 3.4f, 1f, 1.1f);
         // 4) Sprint
-        inp.Sprint = true; float st0 = _player.Surv.Stamina;
+        inp.Sprint = true; float st0 = _player.Surv.Stamina, b0 = v.Benzin;
         await FpTicks(120 * 4);
-        FpLine($"Sprint: {v.Sim.Speed * 3.6f:0.0} km/h (Soll {v.Def.TempoSprint * 3.6f:0}), Ausdauer {st0:0} → {_player.Surv.Stamina:0} {(v.Sim.Speed > cruise + 1f && _player.Surv.Stamina < st0 ? "ok" : "FEHLER")}");
+        if (v.Motor) FpLine($"Vollgas: {v.Sim.Speed * 3.6f:0.0} km/h (Soll {v.Def.TempoSprint * 3.6f:0}), Benzin {b0:0.000} → {v.Benzin:0.000} L, Ausdauer {st0:0} → {_player.Surv.Stamina:0} {(v.Sim.Speed > cruise + 1f && v.Benzin < b0 && _player.Surv.Stamina >= st0 - 0.01f ? "ok" : "FEHLER")}");
+        else FpLine($"Sprint: {v.Sim.Speed * 3.6f:0.0} km/h (Soll {v.Def.TempoSprint * 3.6f:0}), Ausdauer {st0:0} → {_player.Surv.Stamina:0} {(v.Sim.Speed > cruise + 1f && _player.Surv.Stamina < st0 ? "ok" : "FEHLER")}");
         inp.Sprint = false;
         await FpTicks(120 * 2);
         // 5) Kurve links (Tasten), Wendekreis aus Gierrate
@@ -139,15 +144,22 @@ public partial class Main
         float v0 = v.Sim.Speed; var p0 = v.GlobalPosition; inp.Gas = -1f; float tb = 0;
         while (v.Sim.Speed > 0.05f && tb < 6f) { await FpTicks(1); tb += 1f / 120f; }
         float weg = new Vector2(v.GlobalPosition.X - p0.X, v.GlobalPosition.Z - p0.Z).Length();
-        FpLine($"Bremsen: aus {v0 * 3.6f:0} km/h in {tb:0.00} s auf {weg:0.0} m {(weg < 6f && tb < 3f ? "ok" : "FEHLER")}");
+        float wegSoll = v0 * v0 / (2f * v.Def.Bremsen * 0.8f) + 1.5f, tSoll = v0 / (v.Def.Bremsen * 0.8f) + 0.5f;   // Fahrrad aus 22 km/h: 3,8 m / 1,7 s
+        FpLine($"Bremsen: aus {v0 * 3.6f:0} km/h in {tb:0.00} s auf {weg:0.0} m (Grenze {wegSoll:0.0} m/{tSoll:0.0} s) {(weg < wegSoll && tb < tSoll ? "ok" : "FEHLER")}");
         // 8) Rückwärts schieben
         await FpTicks(120);
         FpLine($"Rückwärts: {v.Sim.Speed:0.00} m/s (Soll −{v.Def.TempoRueck:0.0}) {(v.Sim.Speed < -0.3f && v.Sim.Speed >= -v.Def.TempoRueck - 0.01f ? "ok" : "FEHLER")}");
         inp.Gas = 0; await FpTicks(120);
         // 9) Freilauf: Kurbel steht beim Rollen
         inp.Gas = 1; await FpTicks(240); inp.Gas = 0; float c0 = v.Sim.CrankAngle, w0 = v.Sim.WheelAngle; await FpTicks(30);
-        FpLine($"Freilauf: Kurbel {(MathF.Abs(v.Sim.CrankAngle - c0) < 1e-4f ? "steht" : "dreht")}, Rad dreht {(MathF.Abs(v.Sim.WheelAngle - w0) > 0.01f ? "ja" : "nein")} {(MathF.Abs(v.Sim.CrankAngle - c0) < 1e-4f && MathF.Abs(v.Sim.WheelAngle - w0) > 0.01f ? "ok" : "FEHLER")}");
+        if (v.Def.Kurbel > 0) FpLine($"Freilauf: Kurbel {(MathF.Abs(v.Sim.CrankAngle - c0) < 1e-4f ? "steht" : "dreht")}, Rad dreht {(MathF.Abs(v.Sim.WheelAngle - w0) > 0.01f ? "ja" : "nein")} {(MathF.Abs(v.Sim.CrankAngle - c0) < 1e-4f && MathF.Abs(v.Sim.WheelAngle - w0) > 0.01f ? "ok" : "FEHLER")}");
         inp.Handbremse = true; await FpTicks(240); inp.Handbremse = false;
+        if (v.Motor)
+        {
+            float rest = v.Benzin; v.Benzin = 0f; inp.Gas = 1f; await FpTicks(240); float vLeer = v.Sim.Speed; inp.Gas = 0f;
+            FpLine($"Tank leer: Tempo mit Gas {vLeer * 3.6f:0.0} km/h {(vLeer < 0.3f ? "ok" : "FEHLER")}");
+            v.Benzin = rest;
+        }
         FpLine($"Gesamtweg {start.DistanceTo(v.GlobalPosition):0} m, Zustand {v.Zustand:0}/{v.Def.Haltbarkeit:0}, Geräusch {v.NoiseRadius:0} m");
 
         // 10) Arme am Lenker
@@ -166,8 +178,15 @@ public partial class Main
         await FpTicks(30);
         FpLine(_vehicles.Count == saved.Count ? $"Speichern/Laden: {saved.Count} Fahrzeug(e) ok" : "FEHLER Speichern/Laden");
         v = _vehicles[^1];
+        if (v.Zustand < v.Def.Haltbarkeit)
+        {
+            // beschädigt (Stöße auf der Strecke): Aufheben muss abgelehnt werden, danach repariert aufheben
+            PickupVehicle(v);
+            FpLine(_vehicles.Contains(v) ? $"Aufheben beschädigt ({v.Zustand:0}/{v.Def.Haltbarkeit:0}) abgelehnt: ok" : "FEHLER beschädigtes Fahrzeug aufgehoben");
+            v.Zustand = v.Def.Haltbarkeit;
+        }
         PickupVehicle(v);
-        FpLine(_player.Inv.Count("fahrrad") == 1 && !_vehicles.Contains(v) ? "Aufheben: ok" : "FEHLER Aufheben");
+        FpLine(_player.Inv.Count(_fpId) == 1 && !_vehicles.Contains(v) ? $"Aufheben: ok{(v.Motor ? $", Benzin zurück ins Gepäck {_player.Inv.Count("benzin")} L" : "")}" : "FEHLER Aufheben");
         FpLine(_fpFails == 0 ? "ERGEBNIS: alles bestanden" : $"ERGEBNIS: {_fpFails} FEHLER");
     }
 }

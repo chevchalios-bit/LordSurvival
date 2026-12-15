@@ -110,6 +110,15 @@ public static class Craft
         new("fahrradlenker", "Fahrradlenker", StationKind.Schmiede, new[] { ("rohr", 1), ("schrott", 1), ("stoff", 1) }, ("fahrradlenker", 1), 20, null, "Fahrzeuge"),
         new("fahrradrad", "Fahrradrad", StationKind.Schmiede, new[] { ("blech", 1), ("schrott", 2), ("stoff", 1) }, ("fahrradrad", 1), 25, null, "Fahrzeuge"),
         new("fahrradkette", "Fahrradkette", StationKind.Schmiede, new[] { ("schrott", 2), ("holzkohle", 1) }, ("fahrradkette", 1), 20, null, "Fahrzeuge"),
+        // Motorrad (Master v19 Kap. 11h/11i; Vorbild 7 Days: Rahmen, Lenker, 2 Räder, Motor, Batterie an der Werkbank)
+        new("motorrad", "Motorrad", StationKind.Werkbank, new[] { ("motorradrahmen", 1), ("motorradlenker", 1), ("motorradrad", 2), ("motorradmotor", 1), ("batterie", 1), ("schrott", 5) }, ("motorrad", 1), 60, null, "Fahrzeuge"),
+        new("motorradrahmen", "Motorradrahmen", StationKind.Schmiede, new[] { ("rohr", 6), ("blech", 3), ("schrott", 6), ("holzkohle", 2) }, ("motorradrahmen", 1), 90, null, "Fahrzeuge"),
+        new("motorradlenker", "Motorradlenker", StationKind.Schmiede, new[] { ("rohr", 2), ("schrott", 2), ("stoff", 1) }, ("motorradlenker", 1), 30, null, "Fahrzeuge"),
+        new("motorradrad", "Motorradrad", StationKind.Schmiede, new[] { ("blech", 2), ("schrott", 4), ("stoff", 2) }, ("motorradrad", 1), 40, null, "Fahrzeuge"),
+        new("motorradmotor", "Motorradmotor", StationKind.Werkbank, new[] { ("schrott", 15), ("rohr", 2), ("blech", 4), ("sicherung", 1) }, ("motorradmotor", 1), 120, null, "Fahrzeuge"),
+        new("batterie", "Batterie", StationKind.Werkbank, new[] { ("blech", 1), ("schrott", 3), ("sicherung", 1) }, ("batterie", 1), 30, null, "Fahrzeuge"),
+        // Benzin: Übergang bis Ölschiefer/Erdöl als Rohstoff kommt (Chemiestation, kleine Menge)
+        new("benzin", "Benzin", StationKind.Chemie, new[] { ("holzkohle", 3), ("wasser", 1) }, ("benzin", 2), 30, null, "Fahrzeuge"),
         new("kochtopf", "Kochtopf", StationKind.Schmiede, new[] { ("blech", 1), ("schrott", 1) }, ("kochtopf", 1), 20, null, "Zubehör"),
         new("naegel", "Nägel (10)", StationKind.Schmiede, new[] { ("schrott", 1) }, ("naegel", 10), 8, null, "Werkstoffe"),
         new("blech", "Blechplatte", StationKind.Schmiede, new[] { ("schrott", 3), ("holzkohle", 1) }, ("blech", 1), 25, null, "Werkstoffe"),

@@ -13,6 +13,8 @@ public sealed class VehicleState
     public float X, Y, Z, Yaw;
     public float Zustand = -1f;
     public float Schmutz;
+    /// <summary>Benzin im Tank (Liter); −1 = alter Stand ohne Wert (Standardfüllung).</summary>
+    public float Benzin = -1f;
     public List<string> Teile;
 }
 
@@ -88,6 +90,8 @@ public partial class Main
     {
         if (!v.CanMount(_player, out var why)) { _hud.Message(why, _now); return; }
         if (_seats.Seated) return;
+        if (v.Motor && v.Tanken(_player.Inv) is int l && l > 0) _hud.Message($"{l} L Benzin getankt ({v.Benzin:0}/{v.Def.TankLiter:0} L).", _now);
+        else if (v.Motor && v.Benzin <= 0f) _hud.Message($"{v.Def.Name}: Tank leer, kein Benzin dabei.", _now);
         v.Mount(_player);
         _player.Riding = v;
         RayExclude.Add(v.GetRid());
@@ -95,7 +99,7 @@ public partial class Main
         _riderArms ??= new RiderArms { Name = "FahrerArme" };
         if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
         _riderArms.Visible = true;
-        _hud.Message($"{v.Def.Name}: W treten, S bremsen, Maus/A/D lenken, Umschalt schneller, Leertaste Handbremse, E absteigen.", _now, 6);
+        if (!v.Motor || v.Benzin > 0f) _hud.Message($"{v.Def.Name}: {v.Def.Steuerung}", _now, 6);
     }
 
     private void DismountVehicle()
@@ -121,12 +125,14 @@ public partial class Main
             return;
         }
         _player.Inv.Add(v.Def.Id, 1);
+        // Benzin bleibt nicht im Gegenstand: volle Liter zurück ins Gepäck (wie Abzapfen)
+        if (v.Motor && (int)v.Benzin > 0) _player.Inv.Add("benzin", (int)v.Benzin);
         _vehicles.Remove(v);
         v.QueueFree();
         _hud.Message($"{v.Def.Name} aufgehoben.", _now);
     }
 
-    /// <summary>Gürtel/Rucksack: Fahrrad 2 m vor der Figur aufstellen (frei und auf Boden), Blickrichtung quer.</summary>
+    /// <summary>Gürtel/Rucksack: Fahrzeug 2 m vor der Figur aufstellen (frei und auf Boden), Blickrichtung quer.</summary>
     private bool PlaceVehicle(string id)
     {
         if (!VehicleDef.All.TryGetValue(id, out var def)) return false;
@@ -150,11 +156,12 @@ public partial class Main
     /// <summary>Hinweiszeile beim Blick auf ein Fahrzeug bzw. beim Fahren.</summary>
     private string VehiclePrompt()
     {
-        if (_player.Riding is Vehicle r) return $"E: Absteigen · {MathF.Abs(r.Sim.Speed) * 3.6f:0} km/h · Zustand {r.Zustand / r.Def.Haltbarkeit * 100f:0} %";
+        if (_player.Riding is Vehicle r) return $"E: Absteigen · {MathF.Abs(r.Sim.Speed) * 3.6f:0} km/h · Zustand {r.Zustand / r.Def.Haltbarkeit * 100f:0} %" + (r.Motor ? $" · Tank {r.Benzin:0.0}/{r.Def.TankLiter:0} L" : "");
         var v = LookVehicle();
         if (v == null) return null;
         if (_vehHold == v && _vehHoldT > 0.1f) return $"{v.Def.Name} aufheben … {MathF.Min(1f, _vehHoldT / VehiclePickupHold) * 100f:0} %";
-        return v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben" : $"{v.Def.Name}: nicht fahrbereit";
+        string tank = v.Motor ? $" · Tank {v.Benzin:0.0}/{v.Def.TankLiter:0} L" + (v.Benzin < v.Def.TankLiter - 1f && _player.Inv.Count("benzin") > 0 ? " (tankt beim Aufsteigen)" : "") : "";
+        return v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben{tank}" : $"{v.Def.Name}: nicht fahrbereit (es fehlt {Vehicle.Teil(v.FehlendeTeile() ?? "")}){tank}";
     }
 
     private List<VehicleState> ExportVehicles()
@@ -164,7 +171,7 @@ public partial class Main
         {
             if (!GodotObject.IsInstanceValid(v)) continue;
             var p = v.GlobalPosition;
-            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Teile = new List<string>(v.Teile) });
+            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Benzin = v.Benzin, Teile = new List<string>(v.Teile) });
         }
         return l;
     }
@@ -179,6 +186,7 @@ public partial class Main
             var v = SpawnVehicle(def, new Vector3(s.X, s.Y + 0.05f, s.Z), s.Yaw);
             if (s.Zustand >= 0) v.Zustand = s.Zustand;
             v.Schmutz = s.Schmutz;
+            if (s.Benzin >= 0f) v.Benzin = MathF.Min(s.Benzin, def.TankLiter);
             if (s.Teile != null) { v.Teile.Clear(); foreach (var t in s.Teile) v.Teile.Add(t); }
         }
     }

@@ -80,6 +80,15 @@ public sealed class Inventory
         ["fahrradlenker"] = new("fahrradlenker", "Fahrradlenker", 1.0f, "Fahrzeugteil (Passform Fahrrad), mit Bremsen"),
         ["fahrradrad"] = new("fahrradrad", "Fahrradrad", 2.0f, "Fahrzeugteil (Passform Fahrrad), Rad mit Reifen"),
         ["fahrradkette"] = new("fahrradkette", "Fahrradkette", 0.4f, "Fahrzeugteil (Passform Fahrrad)"),
+        // Motorrad (Master v19 Kap. 11h/11i, Lord 15.12.): Teile wie im Vorbild 7 Days (Rahmen, Lenker, 2 Räder, Motor, Batterie) plus Tank;
+        // Gewicht als Gegenstand wie im Vorbild tragbar gehalten (echt ~120 kg), Benzin 1 Stück = 1 Liter
+        ["motorrad"] = new("motorrad", "Motorrad", 40.0f, "aufstellen; E aufsteigen (tankt Benzin aus dem Gepäck), E halten aufheben"),
+        ["motorradrahmen"] = new("motorradrahmen", "Motorradrahmen", 12.0f, "Fahrzeugteil (Passform Motorrad), mit Tank"),
+        ["motorradlenker"] = new("motorradlenker", "Motorradlenker", 3.0f, "Fahrzeugteil (Passform Motorrad), mit Bremsen"),
+        ["motorradrad"] = new("motorradrad", "Motorradrad", 8.0f, "Fahrzeugteil (Passform Motorrad), Rad mit Stollenreifen"),
+        ["motorradmotor"] = new("motorradmotor", "Motorradmotor", 25.0f, "Fahrzeugteil (Passform Motorrad), Einzylinder mit Getriebe"),
+        ["batterie"] = new("batterie", "Batterie", 4.0f, "Fahrzeugteil (Motorrad, später Pkw)"),
+        ["benzin"] = new("benzin", "Benzin", 0.75f, "1 Liter; Motorrad tankt beim Aufsteigen"),
     };
 
     public readonly Dictionary<string, int> Items = new();

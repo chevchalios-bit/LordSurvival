@@ -50,3 +50,13 @@ Fahrzeug-Code so gebaut, dass das Motorrad (Enduro aus der Fab-Bibliothek) dense
 - Volle Suite headless (Cloud, frischer Stand 5b53692): **268/268 bestanden, 0 Fehler**, EXIT 0 (inkl. 3 neue Fahrrad-Tests, Hash-Tests alter Seeds unverändert).
 - Hände nach Griff-Korrektur: 0,0 cm Abstand, Handgelenk 2° (Fahrprobe).
 - Offen für Endfreigabe: Spielbilder/Video aus Release auf Lords PC (`-- --fahrradprobe` mit Fenster), PC-Lauf beim Leistungsprüfer angemeldet.
+
+## Nachtrag 15.12. 11:10 – Fab-Modell „Vintage Roadster Bicycle“
+- Lord bei Epic angemeldet; Rad (gratis, Fab Standard License, EmberAssets) in Lords Bibliothek, Quelle auf PC `_quellen\texturen\fab_gratis\Vintage_Roadster_Bicycle\`.
+- Umbau `tools/fahrzeuge/fahrrad_fab_bau.py` → `game/assets/fahrzeuge/fahrrad/fahrrad.glb` (91.156 Dreiecke, 2K, 4,4 MB; Formschlüssel nicht exportiert).
+  Teile waren schon getrennt (Lenkung, Räder, Kurbel, Pedale, Ständer); Lenkkopf 23,5°, Radstand 1,135 m, Rad Ø 0,71 m; Ständer in Ruhelage ausgeklappt
+  (Klappwinkel −63,8° als `VehicleDef.StaenderKlapp`). Eigenes Modell bleibt als Skript (`fahrrad_bau.py`) zum Zurückfallen.
+- Schrift: Rahmenaufkleber „Halbury“ = vom Autor erfundene Marke (laut Beschreibung), keine echte Marke → belassen. Rad ist neuwertig/sauber:
+  Abnutzung kommt mit dem Schmutz-Shader (TA), bis dahin P2.
+- Fahrradprobe mit neuem Modell: alles bestanden (Hände 0,0 cm, Handgelenk 3°, Aufheben beschädigt abgelehnt, repariert aufgehoben). Log `qs/fahrrad/fahrradprobe_cloud.md`.
+- Dreiecke 4× eigenes Modell: Godot-LODs + Ausblenden ab 120 m; Release-Messung im PC-Lauf.
