@@ -20259,6 +20259,474 @@
         "tiefe": 1.04
       },
       {
+        "id": "ls_block_theke_annahme_ecke_1x1",
+        "breite": 1.022,
+        "hoehe": 1.1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_annahme_ecke_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_annahme_ende_1x1",
+        "breite": 1.051,
+        "hoehe": 1.153,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_annahme_ende_1x1_verwittert",
+        "breite": 1.051,
+        "hoehe": 1.153,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_annahme_gerade_1x1",
+        "breite": 1.022,
+        "hoehe": 1.153,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_annahme_gerade_1x1_beschaedigt",
+        "breite": 1.301,
+        "hoehe": 1.153,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert",
+        "breite": 1.301,
+        "hoehe": 1.153,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_annahme_gerade_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.153,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_annahme_gerade_1x1_zerbrochen",
+        "breite": 1.022,
+        "hoehe": 1.153,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.153,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_annahme_klappe_1x1",
+        "breite": 1.02,
+        "hoehe": 1.825,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_annahme_klappe_1x1_offen",
+        "breite": 1.02,
+        "hoehe": 1.506,
+        "tiefe": 0.782
+      },
+      {
+        "id": "ls_block_theke_annahme_klappe_1x1_verwittert",
+        "breite": 1.02,
+        "hoehe": 1.825,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_ecke_1x1",
+        "breite": 1.022,
+        "hoehe": 1.32,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_ecke_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.32,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_ende_1x1",
+        "breite": 1.051,
+        "hoehe": 1.32,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_ende_1x1_verwittert",
+        "breite": 1.051,
+        "hoehe": 1.32,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_gerade_1x1",
+        "breite": 1.022,
+        "hoehe": 1.32,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt",
+        "breite": 1.301,
+        "hoehe": 1.32,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert",
+        "breite": 1.301,
+        "hoehe": 1.32,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_gerade_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.32,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen",
+        "breite": 1.022,
+        "hoehe": 1.42,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.42,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_klappe_1x1",
+        "breite": 1.02,
+        "hoehe": 1.725,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_klappe_1x1_offen",
+        "breite": 1.02,
+        "hoehe": 1.406,
+        "tiefe": 0.782
+      },
+      {
+        "id": "ls_block_theke_apotheke_hv_klappe_1x1_verwittert",
+        "breite": 1.02,
+        "hoehe": 1.725,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_ecke_1x1",
+        "breite": 1.022,
+        "hoehe": 1.54,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_ecke_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.54,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_ende_1x1",
+        "breite": 1.051,
+        "hoehe": 1.54,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_ende_1x1_verwittert",
+        "breite": 1.051,
+        "hoehe": 1.54,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_gerade_1x1",
+        "breite": 1.022,
+        "hoehe": 1.54,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt",
+        "breite": 1.022,
+        "hoehe": 1.54,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.54,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_gerade_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.54,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen",
+        "breite": 1.022,
+        "hoehe": 1.52,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.52,
+        "tiefe": 0.772
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_klappe_1x1",
+        "breite": 1.02,
+        "hoehe": 1.825,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_klappe_1x1_offen",
+        "breite": 1.02,
+        "hoehe": 1.506,
+        "tiefe": 0.782
+      },
+      {
+        "id": "ls_block_theke_baeckerei_glas_klappe_1x1_verwittert",
+        "breite": 1.02,
+        "hoehe": 1.825,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_ecke_1x1",
+        "breite": 1.022,
+        "hoehe": 1.62,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_ecke_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.62,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_ende_1x1",
+        "breite": 1.051,
+        "hoehe": 1.62,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_ende_1x1_verwittert",
+        "breite": 1.051,
+        "hoehe": 1.62,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_gerade_1x1",
+        "breite": 1.022,
+        "hoehe": 1.62,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt",
+        "breite": 1.301,
+        "hoehe": 1.62,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert",
+        "breite": 1.301,
+        "hoehe": 1.62,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_gerade_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.62,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen",
+        "breite": 1.022,
+        "hoehe": 1.47,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.47,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_klappe_1x1",
+        "breite": 1.02,
+        "hoehe": 1.775,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_klappe_1x1_offen",
+        "breite": 1.02,
+        "hoehe": 1.456,
+        "tiefe": 0.782
+      },
+      {
+        "id": "ls_block_theke_bank_panzerglas_klappe_1x1_verwittert",
+        "breite": 1.02,
+        "hoehe": 1.775,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_kasse_ecke_1x1",
+        "breite": 1.022,
+        "hoehe": 1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_kasse_ecke_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_kasse_ende_1x1",
+        "breite": 1.051,
+        "hoehe": 1.053,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_kasse_ende_1x1_verwittert",
+        "breite": 1.051,
+        "hoehe": 1.053,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_kasse_gerade_1x1",
+        "breite": 1.022,
+        "hoehe": 1.053,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_kasse_gerade_1x1_beschaedigt",
+        "breite": 1.301,
+        "hoehe": 1.053,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert",
+        "breite": 1.301,
+        "hoehe": 1.053,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_kasse_gerade_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.053,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_kasse_gerade_1x1_zerbrochen",
+        "breite": 1.022,
+        "hoehe": 1.053,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.053,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_kasse_klappe_1x1",
+        "breite": 1.02,
+        "hoehe": 1.725,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_kasse_klappe_1x1_offen",
+        "breite": 1.02,
+        "hoehe": 1.406,
+        "tiefe": 0.782
+      },
+      {
+        "id": "ls_block_theke_kasse_klappe_1x1_verwittert",
+        "breite": 1.02,
+        "hoehe": 1.725,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_ecke_1x1",
+        "breite": 1.022,
+        "hoehe": 1.49,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_ecke_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.49,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_ende_1x1",
+        "breite": 1.051,
+        "hoehe": 1.49,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_ende_1x1_verwittert",
+        "breite": 1.051,
+        "hoehe": 1.49,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_gerade_1x1",
+        "breite": 1.022,
+        "hoehe": 1.49,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt",
+        "breite": 1.301,
+        "hoehe": 1.49,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert",
+        "breite": 1.301,
+        "hoehe": 1.49,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_gerade_1x1_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.49,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen",
+        "breite": 1.022,
+        "hoehe": 1.47,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert",
+        "breite": 1.022,
+        "hoehe": 1.47,
+        "tiefe": 0.784
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_klappe_1x1",
+        "breite": 1.02,
+        "hoehe": 1.775,
+        "tiefe": 0.805
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_klappe_1x1_offen",
+        "breite": 1.02,
+        "hoehe": 1.456,
+        "tiefe": 0.782
+      },
+      {
+        "id": "ls_block_theke_metzger_vitrine_klappe_1x1_verwittert",
+        "breite": 1.02,
+        "hoehe": 1.775,
+        "tiefe": 0.805
+      },
+      {
         "id": "ls_block_tisch_schule_1x1",
         "breite": 0.712,
         "hoehe": 0.883,

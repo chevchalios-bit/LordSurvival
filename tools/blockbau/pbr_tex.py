@@ -69,7 +69,7 @@ def _speckles(rng, n, p, size=1):
     return _blur(m, size) * 3
 
 
-def lackblech(rgb, n=768, seed=1, wear=0.6, rost=0.4, fugen=0.5, metal=0.5):
+def lackblech(rgb, n=512, seed=1, wear=0.6, rost=0.4, fugen=0.5, metal=0.5):
     """Lackiertes Stahlblech: Paneele mit Fugen, Kantenabrieb entlang der Fugen, Kratzer, Rostlaeufer unten, Fliegenpunkte."""
     rng = np.random.default_rng(seed); base = np.array(rgb, np.float32)
     h = np.zeros((n, n), np.float32)
@@ -105,7 +105,7 @@ def lackblech(rgb, n=768, seed=1, wear=0.6, rost=0.4, fugen=0.5, metal=0.5):
     return _jpg(col), _jpg(_normal(h + _blur(fine * 0.05, 0.5), 1.6)), _jpg(_orm(h, rough, metal * (1 - rustm) * (1 - dirt * 0.5)))
 
 
-def fliesen(rgb, n=768, seed=2, kacheln=10, fuge=(120, 118, 105), schmutz=0.5, risse=0.4, rand_dunkler=True):
+def fliesen(rgb, n=512, seed=2, kacheln=10, fuge=(120, 118, 105), schmutz=0.5, risse=0.4, rand_dunkler=True):
     """Wandfliesen: Raster mit Fugen, jede Kachel leicht anders, Glasurrisse, abgeplatzte Ecken, Schmutz in Fugen und unten."""
     rng = np.random.default_rng(seed); k = kacheln; cs = n // k
     col = np.zeros((n, n, 3), np.float32); h = np.zeros((n, n), np.float32); base = np.array(rgb, np.float32)
@@ -135,7 +135,7 @@ def fliesen(rgb, n=768, seed=2, kacheln=10, fuge=(120, 118, 105), schmutz=0.5, r
     return _jpg(col), _jpg(_normal(h, 1.8)), _jpg(_orm(h, rough, 0.0))
 
 
-def klinker(n=768, seed=3, schmutz=0.5):
+def klinker(n=512, seed=3, schmutz=0.5):
     """Klinker im Laeuferverband: Steine mit eigener Farbe, Moertelfugen, Kantenabplatzer, Salzfahnen, Russ."""
     rng = np.random.default_rng(seed); rows = 16; bh = n // rows; bw = bh * 3
     col = np.zeros((n, n, 3), np.float32); h = np.zeros((n, n), np.float32)
@@ -167,7 +167,7 @@ def klinker(n=768, seed=3, schmutz=0.5):
     return _jpg(col), _jpg(_normal(h, 2.2)), _jpg(_orm(h, 0.8 + 0.1 * rng.random((n, n)) - mort * 0.1, 0.0))
 
 
-def holz(rgb, n=768, seed=4, planken=6, abrieb=0.5, lack=True):
+def holz(rgb, n=512, seed=4, planken=6, abrieb=0.5, lack=True):
     """Holz mit Planken: Maserung (gestreckte Ringe), Aeste, Fugen, Abrieb an Kanten und Griffzonen."""
     rng = np.random.default_rng(seed); base = np.array(rgb, np.float32)
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
@@ -177,9 +177,9 @@ def holz(rgb, n=768, seed=4, planken=6, abrieb=0.5, lack=True):
         x0 = p * pw; w = pw
         ph = rng.uniform(0, 100); wob = _noise(rng, n, 6)[:, x0:x0 + w] * 18
         d = (xx[:, x0:x0 + w] - x0) * 1.0 / 5.0 + wob + _noise(rng, n, 40)[:, x0:x0 + w] * 2
-        rings = 0.5 + 0.5 * np.sin(d * 1.9 + ph)
+        rings = 0.5 + 0.5 * np.sin(d * 0.9 + ph + _noise(rng, n, 24)[:, x0:x0 + w] * 5)
         fine = _noise(rng, n, 160)[:, x0:x0 + w]
-        t = (0.78 + 0.28 * rings * rng.uniform(0.7, 1) + 0.12 * (fine - 0.5))
+        t = (0.86 + 0.14 * rings * rng.uniform(0.7, 1) + 0.22 * (fine - 0.5) * (0.5 + _noise(rng, n, 4)[:, x0:x0 + w]))
         col[:, x0:x0 + w] = base * t[..., None] * rng.uniform(0.85, 1.1); h[:, x0:x0 + w] = 0.5 + 0.1 * rings
         fm[:, x0:x0 + 3] = 1
     # Aeste
@@ -195,7 +195,7 @@ def holz(rgb, n=768, seed=4, planken=6, abrieb=0.5, lack=True):
     return _jpg(col), _jpg(_normal(h, 1.5)), _jpg(_orm(h, rough, 0.0))
 
 
-def beton(rgb=(140, 138, 132), n=768, seed=5, schalung=True, rost=0.5):
+def beton(rgb=(140, 138, 132), n=512, seed=5, schalung=True, rost=0.5):
     """Sichtbeton: Schalungsbahnen mit Stoessen, Ankerloecher (Konen), Lunker, Rostfahnen, Absandungen. Keine Wolken."""
     rng = np.random.default_rng(seed); base = np.array(rgb, np.float32)
     col = np.ones((n, n, 3), np.float32) * base
@@ -220,7 +220,7 @@ def beton(rgb=(140, 138, 132), n=768, seed=5, schalung=True, rost=0.5):
     return _jpg(col), _jpg(_normal(h, 2.0)), _jpg(_orm(h, 0.85 - sh * 0.05, 0.0))
 
 
-def edelstahl(n=768, seed=6, schmutz=0.5):
+def edelstahl(n=512, seed=6, schmutz=0.5):
     """Gebuerstetes Edelstahl: horizontale Buerstenstriche, Kratzer, Wasserflecken, Fingerabdruecke, Schmutz an der Kante."""
     rng = np.random.default_rng(seed)
     streak = _noise(rng, n, n)[:, :1] * np.ones((1, n), np.float32)                       # Zeilenrauschen -> Buerstenstriche
@@ -233,7 +233,7 @@ def edelstahl(n=768, seed=6, schmutz=0.5):
     return _jpg(col), _jpg(_normal(h, 1.2)), _jpg(_orm(h, 0.32 + 0.25 * streak + dirt * 0.3, 1.0))
 
 
-def terrazzo(rgb=(190, 186, 176), n=768, seed=7):
+def terrazzo(rgb=(190, 186, 176), n=512, seed=7):
     """Terrazzo/Marmorplatte: Splitt in Bindemittel, polierte Flaeche mit Kratzern und Gebrauchsspuren."""
     rng = np.random.default_rng(seed); base = np.array(rgb, np.float32)
     col = np.ones((n, n, 3), np.float32) * base * (0.97 + 0.05 * _noise(rng, n, n // 3))[..., None]
