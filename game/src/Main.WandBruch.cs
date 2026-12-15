@@ -1,0 +1,55 @@
+using System.Collections.Generic;
+using Godot;
+using LordSurvival.Save;
+using LordSurvival.World;
+
+namespace LordSurvival;
+
+/// <summary>Dynamischer Wandbruch im Spiel (Lord 15.12., Master v19 04d): Schutt-Knoten, Spielstand (Einschläge + liegender Schutt).</summary>
+public partial class Main
+{
+    private WandSchutt _wandSchutt;
+
+    private void WandBruchEinrichten()
+    {
+        WandBruch.Steine.LadenAusSpiel();
+        _wandSchutt = new WandSchutt { Name = "WandSchutt" };
+        _worldRoot.AddChild(_wandSchutt);
+    }
+
+    private void WandBruchSpeichern(SaveData d)
+    {
+        d.Einschlaege = new List<float[]>();
+        d.Schutt = new List<float[]>();
+        foreach (var st in _structs)
+        {
+            foreach (var e in st.Einschlaege) { var a = e.Speichern(); var r = new float[a.Length + 1]; r[0] = st.Id; a.CopyTo(r, 1); d.Einschlaege.Add(r); }
+            foreach (var t in st.SchuttLiegt)
+            {
+                var q = t.Rot.GetRotationQuaternion();
+                d.Schutt.Add(new[] { st.Id, t.Pos.X, t.Pos.Y, t.Pos.Z, q.X, q.Y, q.Z, q.W, t.Groesse.X, t.Groesse.Y, t.Groesse.Z, (float)t.Art, t.Block, t.Vorn ? 1 : 0 });
+            }
+        }
+    }
+
+    /// <summary>Vor PieceHp: Löcher aus der Einschlagliste wiederholen (gleiches Bruchbild, kein zweiter Schaden).</summary>
+    private void WandBruchLaden(SaveData d, HashSet<Structure> touched)
+    {
+        if (d.Einschlaege != null)
+            foreach (var a in d.Einschlaege)
+            {
+                if (a.Length < 10 || a[0] < 0 || a[0] >= _structs.Count) continue;
+                var st = _structs[(int)a[0]];
+                st.EinschlagSofort(Einschlag.Laden(a[1..]), wiederholen: true);
+                touched.Add(st);
+            }
+        if (d.Schutt != null)
+            foreach (var a in d.Schutt)
+            {
+                if (a.Length < 14 || a[0] < 0 || a[0] >= _structs.Count) continue;
+                var st = _structs[(int)a[0]];
+                st.SchuttLiegt.Add(new SchuttTeil(new Vector3(a[1], a[2], a[3]), new Vector3(a[8], a[9], a[10]), Vector3.Zero, new Basis(new Quaternion(a[4], a[5], a[6], a[7]).Normalized()), (Fracture.Break)(int)a[11], (int)a[12], a[13] > 0.5f));
+            }
+        if (_wandSchutt != null) foreach (var st in _structs) if (st.SchuttLiegt.Count > 0) _wandSchutt.Laden(st);
+    }
+}

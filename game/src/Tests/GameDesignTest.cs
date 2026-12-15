@@ -97,7 +97,10 @@ public static class GameDesignTest
         foreach (var (t, m, v) in cases) { float s = BreakSec(t, m); if (MathF.Abs(s / v - 1f) > 0.2f) ok = false; parts.Add($"{t}/{m} {s:0.0} s (Vorbild {v:0.#})"); }
         // Werkzeugwahl: Axt für Holz schneller als Spitzhacke, Spitzhacke für Stein schneller als Axt
         bool tools = BreakSec("axt", BMat.Holz) < BreakSec("spitzhacke", BMat.Holz) && BreakSec("spitzhacke", BMat.Beton) < BreakSec("axt", BMat.Beton);
-        return (ok && tools, string.Join(", ", parts) + $"; passendes Werkzeug schneller: {tools}");
+        // Stahlbeton (Lord 15.12. 22:30): Spitzhacke braucht 1,5 × so lange wie für Beton (eigener Wert, nicht im Vorbild)
+        float stb = BreakSec("spitzhacke", BMat.Stahlbeton), bet = BreakSec("spitzhacke", BMat.Beton);
+        bool stbOk = MathF.Abs(stb / bet - 1.5f) < 0.01f;
+        return (ok && tools && stbOk, string.Join(", ", parts) + $"; passendes Werkzeug schneller: {tools}; spitzhacke/Stahlbeton {stb:0} s = {stb / bet:0.00} × Beton");
     }
 
     private static (bool, string) SiegeWindows()
@@ -105,8 +108,10 @@ public static class GameDesignTest
         // Blutmond: Gruppe von 4 Zombies an einem Block; Fenster nach Game-Designer-Abnahme PR #37
         float dps = 4f * ZombieSim.BlockDamage / ZombieSim.BlockHitSec;
         float holz = BaseBuilder.MatHp(BMat.Holz) / dps, beton = BaseBuilder.MatHp(BMat.Beton) / dps, stahl = BaseBuilder.MatHp(BMat.Stahl) / dps;
-        bool ok = holz is >= 15f and <= 30f && beton is >= 150f and <= 260f && stahl is >= 300f and <= 520f;
-        return (ok, $"4 Zombies ({dps:0.0} Schaden/s): Holz {holz:0} s, Beton {beton / 60f:0.0} min, Stahl {stahl / 60f:0.0} min");
+        float stb = BaseBuilder.MatHp(BMat.Stahlbeton) / dps;
+        // Stahlbeton härter als Beton, weicher als Stahl (Lord 15.12. 22:30 „auch für Zombies“): 1,4–1,6 × Beton
+        bool ok = holz is >= 15f and <= 30f && beton is >= 150f and <= 260f && stahl is >= 300f and <= 520f && stb >= beton * 1.4f && stb <= beton * 1.6f && stb < stahl;
+        return (ok, $"4 Zombies ({dps:0.0} Schaden/s): Holz {holz:0} s, Beton {beton / 60f:0.0} min, Stahlbeton {stb / 60f:0.0} min, Stahl {stahl / 60f:0.0} min");
     }
 
     private static (bool, string) HpCost()

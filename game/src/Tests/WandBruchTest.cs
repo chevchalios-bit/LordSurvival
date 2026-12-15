@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using Godot;
+using LordSurvival.World;
+
+namespace LordSurvival.Tests;
+
+/// <summary>
+/// Dynamischer Wandbruch (Lord 15.12. 21:54–22:00, Master v19 04d, Nachtrag C): Determinismus, Fugen der echten Ziegeltextur,
+/// kumulative Schläge, Durchbruch und Strahl durch das Loch (Kollision nach Lochform), Loch über Blockgrenzen, Schutt-Seite
+/// (Schlag von innen ohne Durchbruch: nichts nach außen), Rechenzeit im Hintergrund, Spielstand (Einschläge wiederholen = gleiches Netz).
+/// Einbindung: foreach (var (n, ok, d) in WandBruchTest.Run()) Check(n, ok, d);
+/// </summary>
+public static class WandBruchTest
+{
+    private static readonly BMat[] Mats = { BMat.Ziegel, BMat.Beton, BMat.Stahlbeton, BMat.Holz, BMat.Blech };
+
+    /// <summary>Wand aus Vollblöcken: b × h Zellen, eine Zelle dick, Fläche bei z = 0 (vorn = −z), x ab x0.</summary>
+    public static Structure Wand(BMat m, int b, int h, int dicke = 1, float x0 = -2f)
+    {
+        var st = new Structure(77, "Wandbruch", 5);
+        int cube = Blocks.Find("cube"); if (cube < 0) cube = 0;
+        for (int z = 0; z < dicke; z++)
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < b; x++)
+                    st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Rot4 = 0, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(x0 + x + 0.5f, y + 0.5f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+        return st;
+    }
+
+    private static float Strahl(Structure st, Vector3 o, Vector3 d, float max)
+    {
+        float best = max;
+        foreach (var p in st.Pieces)
+        {
+            if (!p.Alive) continue;
+            if (p.BruchKollision != null)
+            {
+                var t = p.BruchKollision;
+                for (int i = 0; i + 2 < t.Length; i += 3) { float h = Tri(o, d, t[i], t[i + 1], t[i + 2]); if (h >= 0 && h < best) best = h; }
+            }
+            else
+            {
+                var (mn, mx) = Structure.Bounds(p);
+                float h = BoxHit(o, d, mn, mx); if (h >= 0 && h < best) best = h;
+            }
+        }
+        return best;
+    }
+    private static float Tri(Vector3 o, Vector3 d, Vector3 a, Vector3 b, Vector3 c)
+    {
+        var e1 = b - a; var e2 = c - a; var pv = d.Cross(e2); float det = e1.Dot(pv);
+        if (MathF.Abs(det) < 1e-9f) return -1; float inv = 1 / det; var tv = o - a; float u = tv.Dot(pv) * inv; if (u < 0 || u > 1) return -1;
+        var qv = tv.Cross(e1); float v = d.Dot(qv) * inv; if (v < 0 || u + v > 1) return -1; float t = e2.Dot(qv) * inv; return t > 0 ? t : -1;
+    }
+    private static float BoxHit(Vector3 o, Vector3 d, Vector3 mn, Vector3 mx)
+    {
+        float t0 = 0, t1 = float.MaxValue;
+        for (int a = 0; a < 3; a++)
+        {
+            float inv = MathF.Abs(d[a]) < 1e-9f ? float.MaxValue : 1f / d[a];
+            float ta = (mn[a] - o[a]) * inv, tb = (mx[a] - o[a]) * inv;
+            if (MathF.Abs(d[a]) < 1e-9f) { if (o[a] < mn[a] || o[a] > mx[a]) return -1; continue; }
+            if (ta > tb) (ta, tb) = (tb, ta);
+            t0 = MathF.Max(t0, ta); t1 = MathF.Min(t1, tb); if (t0 > t1) return -1;
+        }
+        return t0;
+    }
+
+    private static ulong NetzHash(Structure st)
+    {
+        var res = Structure.BuildArrays(st.Pieces, null);
+        ulong h = 1469598103934665603UL;
+        foreach (var key in res.Keys.OrderBy(k => k.g).ThenBy(k => k.m))
+            foreach (var v in res[key].V) { h ^= (ulong)(int)MathF.Round(v.X * 1e4f) * 31 + (ulong)(int)MathF.Round(v.Y * 1e4f) * 131 + (ulong)(int)MathF.Round(v.Z * 1e4f) * 1031; h *= 1099511628211UL; }
+        return h;
+    }
+
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>();
+        var only = System.Environment.GetEnvironmentVariable("LS_TEST");
+        if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains("WandBruchTest")) return res;
+        void Try(string name, Func<(bool, string)> f)
+        {
+            try { var (ok, d) = f(); res.Add((name, ok, d)); }
+            catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/") + " " + e.StackTrace?.Split('\n').FirstOrDefault()?.Trim().Replace("|", "/"))); }
+        }
+        WandBruch.Steine.LadenAusSpiel();
+        var vorn = new Vector3(0, 0, 1);   // Flugrichtung +z: getroffen wird die Fläche z = 0
+
+        Try("Wandbruch: gleicher Seed → gleiches Netz (Bauplan/Spielstand), Wiederholen aus Einschlagliste", () =>
+        {
+            var a = Wand(BMat.Ziegel, 4, 3); var b = Wand(BMat.Ziegel, 4, 3);
+            foreach (var st in new[] { a, b })
+            {
+                st.EinschlagSofort(Einschlag.Dynamit(new Vector3(0.1f, 1.4f, 0), vorn, 11));
+                st.EinschlagSofort(Einschlag.Zombie(new Vector3(-1.2f, 0.6f, 0), vorn, 12));
+            }
+            ulong ha = NetzHash(a), hb = NetzHash(b);
+            // Spielstand: neue Wand, Einschläge aus der gespeicherten Liste (Speichern/Laden) wiederholen
+            var c = Wand(BMat.Ziegel, 4, 3);
+            foreach (var e in a.Einschlaege.Select(x => Einschlag.Laden(x.Speichern())).ToList()) c.EinschlagSofort(e, wiederholen: true);
+            ulong hc = NetzHash(c);
+            var d = Wand(BMat.Ziegel, 4, 3); d.EinschlagSofort(Einschlag.Dynamit(new Vector3(0.1f, 1.4f, 0), vorn, 99));
+            ulong hd = NetzHash(d);
+            return (ha == hb && ha == hc && hd != ha, $"Netz {ha:X16} / {hb:X16} / geladen {hc:X16}; anderer Seed {hd:X16}");
+        });
+
+        Try("Wandbruch Ziegel: herausgefallene Steine enden auf Fugen der Wandtextur (stein_id.png)", () =>
+        {
+            var e = Einschlag.Dynamit(new Vector3(0.3f, 1.3f, 0), vorn, 5);
+            var st = Wand(BMat.Ziegel, 4, 3);
+            var r = Structure.Berechne(e, Array.Empty<Einschlag>(), st.Pieces);
+            var l = r.Zuweisung.First().loch;
+            var steine = new List<(float s, float e)>();
+            int kaesten = 0, aufFuge = 0, vorderlage = 0;
+            float rh = WandBruch.Steine.ReiheH;
+            foreach (var k in l.Krater)
+            {
+                if (!k.IsBox) continue;
+                kaesten++;
+                float zmin = k.C.Z - k.H.Z;
+                if (zmin > 0.01f) continue;   // nur vorderste Lage (Ansichtsfläche)
+                vorderlage++;
+                int j = (int)MathF.Floor((k.C.Y) / rh);
+                float s = k.C.X - k.H.X + 0.003f, en = k.C.X + k.H.X - 0.003f;
+                WandBruch.Steine.InReihe(j, s - 0.5f, en + 0.5f, 0f, steine);
+                bool sOk = steine.Any(q => MathF.Abs(q.s - s) < 0.004f), eOk = steine.Any(q => MathF.Abs(q.e - en) < 0.004f);
+                if (sOk && eOk) aufFuge++;
+            }
+            return (WandBruch.Steine.AusKarte && vorderlage > 5 && aufFuge == vorderlage,
+                $"Fugenkarte geladen: {WandBruch.Steine.AusKarte}, Kästen {kaesten}, Ansichtslage {vorderlage}, beide Enden auf Fuge {aufFuge}; Krater gesamt {l.KraterAnzahl}");
+        });
+
+        Try("Wandbruch: Zombieschläge wirken kumulativ (1 → 10 → 30 Schläge, Loch wächst)", () =>
+        {
+            var st = Wand(BMat.Ziegel, 3, 3, 1, -1.5f);
+            var vol = new List<float>();
+            float sum = 0; int n = 0;
+            foreach (int ziel in new[] { 1, 10, 30 })
+            {
+                while (n < ziel) { var r = st.EinschlagSofort(Einschlag.Zombie(new Vector3(0.05f, 1.1f, 0), vorn, 100 + n)); sum += r.SchuttVolumen; n++; }
+                vol.Add(sum);
+            }
+            return (vol[0] > 0 && vol[1] > vol[0] * 1.5f && vol[2] > vol[1], $"herausgenommen nach 1/10/30 Schlägen: {string.Join(" / ", vol.Select(v => (v * 1000).ToString("0.0") + " l"))}");
+        });
+
+        Try("Wandbruch: härter = mehr Sprengstoff: Dynamit bricht 1 m Holz/Ziegel/Blech durch, Beton/Stahlbeton halten (Widerstand aus MatHp), zweites Dynamit bricht Beton; Strahl geht durch das Loch", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            foreach (var m in Mats)
+            {
+                var st = Wand(m, 4, 3);
+                var r = st.EinschlagSofort(Einschlag.Dynamit(new Vector3(0f, 1.5f, 0), vorn, 21));
+                Structure.BuildArrays(st.Pieces, null);
+                float hit = Strahl(st, new Vector3(0f, 1.5f, -1f), vorn, 5f);
+                bool durch = hit >= 4.99f;
+                bool soll = m != BMat.Stahlbeton && m != BMat.Beton;
+                if (r.Durch != soll || durch != soll) ok = false;
+                info.Add($"{m}: Durchbruch {(r.Durch ? "ja" : "nein")}, Strahl {(durch ? "frei" : $"trifft bei {hit - 1f:0.00} m")}, Teile {r.Zuweisung.Count}, weg {r.Weg.Count}");
+            }
+            var b2 = Wand(BMat.Beton, 4, 3);
+            b2.EinschlagSofort(Einschlag.Dynamit(new Vector3(0f, 1.5f, 0), vorn, 21));
+            var r2 = b2.EinschlagSofort(Einschlag.Dynamit(new Vector3(0.05f, 1.45f, 0), vorn, 22));
+            Structure.BuildArrays(b2.Pieces, null);
+            bool frei2 = Strahl(b2, new Vector3(0f, 1.5f, -1f), vorn, 5f) >= 4.99f;
+            if (!r2.Durch || !frei2) ok = false;
+            var s2 = Wand(BMat.Stahlbeton, 4, 3);
+            s2.EinschlagSofort(Einschlag.Dynamit(new Vector3(0f, 1.5f, 0), vorn, 21));
+            var rs2 = s2.EinschlagSofort(Einschlag.Dynamit(new Vector3(0.05f, 1.45f, 0), vorn, 22));
+            if (rs2.Durch) ok = false;   // Stahlbeton härter als Beton (Lord 22:19): 2× Dynamit reicht nicht
+            float wB = WandBruch.WerteFuer(Fracture.Break.Beton).Widerstand, wS = WandBruch.WerteFuer(Fracture.Break.Stahlbeton).Widerstand;
+            if (!(wS > wB)) ok = false;
+            info.Add($"Stahlbeton 2× Dynamit: Durchbruch {(rs2.Durch ? "ja" : "nein")}; Widerstand Beton {wB:0.00} / Stahlbeton {wS:0.00}");
+            info.Add($"Beton 2× Dynamit: Durchbruch {(r2.Durch ? "ja" : "nein")} (wirksam {r2.Wirksam:0}), Strahl {(frei2 ? "frei" : "zu")}");
+            return (ok, string.Join("; ", info));
+        });
+
+        Try("Wandbruch: Loch läuft über Blockgrenzen (Treffer auf Fuge zweier Blöcke, beide offen, Strahl frei)", () =>
+        {
+            var st = Wand(BMat.Ziegel, 4, 3);
+            var r = st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.0f, 0), vorn, 31));   // genau auf der Ecke von 4 Blöcken
+            Structure.BuildArrays(st.Pieces, null);
+            int frei = 0; var pts = new[] { new Vector3(-0.15f, 0.85f, -1), new Vector3(0.15f, 0.85f, -1), new Vector3(-0.15f, 1.15f, -1), new Vector3(0.15f, 1.15f, -1) };
+            foreach (var o in pts) if (Strahl(st, o, vorn, 5f) >= 4.99f) frei++;
+            return (r.Zuweisung.Count >= 4 && frei == 4, $"Teile mit Loch {r.Zuweisung.Count}, freie Strahlen in den 4 Nachbarblöcken {frei}/4, Rechenzeit {r.Millisekunden:0} ms");
+        });
+
+        Try("Wandbruch: Schlag von innen ohne Durchbruch → Schutt nur innen; Dynamit mit Durchbruch → auch außen", () =>
+        {
+            // innen = +z-Seite: Schlag in Richtung −z trifft die Fläche z = 1
+            var st = Wand(BMat.Ziegel, 3, 3, 1, -1.5f);
+            var rs = new List<BruchErgebnis>();
+            for (int i = 0; i < 6; i++) rs.Add(st.EinschlagSofort(Einschlag.Vorschlaghammer(new Vector3(0.1f, 1.2f, 1f), -vorn, 40 + i)));
+            int innen = rs.Sum(r => r.Schutt.Count(s => s.Pos.Z > 1f)), aussen = rs.Sum(r => r.Schutt.Count(s => s.Pos.Z < 0f));
+            bool durchInnen = rs.Any(r => r.Durch);
+            var st2 = Wand(BMat.Ziegel, 4, 3);
+            var rd = st2.EinschlagSofort(Einschlag.Dynamit(new Vector3(0f, 1.5f, 0), vorn, 50));
+            int v = rd.Schutt.Count(s => s.Pos.Z < 0f), h = rd.Schutt.Count(s => s.Pos.Z > 1f);
+            return (!durchInnen && innen > 0 && aussen == 0 && rd.Durch && h > 0 && v > 0 && rd.Schutt.Count <= Structure.SchuttMax,
+                $"Hammer innen: Durchbruch {durchInnen}, Schutt innen {innen}, außen {aussen}; Dynamit: vorn {v}, hinten {h} (Obergrenze {Structure.SchuttMax}), {rd.SchuttVolumen * 1000:0} l");
+        });
+
+        Try("Wandbruch: Rechenzeit je Einschlag im Hintergrund (Rakete ≤ 250 ms, Zombieschlag ≤ 20 ms; Netz je Block ≤ 120 ms)", () =>
+        {
+            var st = Wand(BMat.Ziegel, 4, 3);
+            var sw = Stopwatch.StartNew();
+            var r = Structure.Berechne(Einschlag.Rakete(new Vector3(0f, 1.5f, 0), vorn, 61), Array.Empty<Einschlag>(), st.Pieces);
+            double tR = sw.Elapsed.TotalMilliseconds;
+            sw.Restart();
+            var z = Structure.Berechne(Einschlag.Zombie(new Vector3(0f, 1.5f, 0), vorn, 62), Array.Empty<Einschlag>(), st.Pieces);
+            double tZ = sw.Elapsed.TotalMilliseconds;
+            st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, 0), vorn, 61));
+            int bl = st.Pieces.Count(p => p.Loecher != null);
+            sw.Restart();
+            var arr = Structure.BuildArrays(st.Pieces, null);
+            double tN = sw.Elapsed.TotalMilliseconds;
+            int tris = arr.Values.Sum(b => b.Count) / 3;
+            double jeBlock = tN / Math.Max(1, bl);
+            return (tR <= 250 && tZ <= 20 && jeBlock <= 120, $"Rakete {tR:0} ms ({r.Zuweisung.Count} Teile), Zombieschlag {tZ:0.0} ms, Netz {tN:0} ms für {bl} Blöcke mit Loch ({jeBlock:0} ms/Block), {tris} Dreiecke gesamt");
+        });
+
+        Try("Wandbruch: Durchschuss je Material (Gewehr durch Holz 25 cm ja, Ziegel 25 cm nein, Blech 2 mm ja)", () =>
+        {
+            float holz = WandBruch.Durchschlag(Fracture.Break.Holz, 0.25f, 4f), ziegel = WandBruch.Durchschlag(Fracture.Break.Ziegel, 0.25f, 4f), blech = WandBruch.Durchschlag(Fracture.Break.Metall, 0.002f, 4f);
+            return (holz > 0 && ziegel == 0 && blech > 0, $"Restenergie Holz {holz:0.00}, Ziegel {ziegel:0.00}, Blech {blech:0.00}");
+        });
+        return res;
+    }
+}

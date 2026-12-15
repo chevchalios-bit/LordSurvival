@@ -77,7 +77,10 @@ public sealed class BaseBuilder
     /// Blech 1.000 (Mmetal_shapes), Ziegel 1.200 (Mbrick_shapes), Putz 500 (Mstone_shapes), Beton 5.000 (Mconcrete_shapes),
     /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Musterhaus 8.12.: Tapete = Putz (Mstone), Vertäfelung/Stülpschalung/Schindel = Holz (Mwood).
     /// Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
-    public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz or BMat.Tapete => 500f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
+    public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz or BMat.Tapete => 500f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => StahlbetonHp, BMat.Stahl => 10000f, _ => 500f };
+    /// <summary>Stahlbeton härter als Beton (Lord 15.12. 22:19/22:30 „auch für Zombies“): Vorbild hat für beide 5.000 HP; die Bewehrung zählt ×1,5,
+    /// zwischen Beton 5.000 und Stahl 10.000. Gilt für Abbauen, Zombieschläge und Wandbruch (WandBruch.Widerstand = MatHp / 1.200).</summary>
+    public const float StahlbetonHp = 7500f;
     public static float MaxHp(BShape s, BMat m) => MatHp(m);
     /// <summary>Höchst-HP eines Teils: Fallen/Geschütze haben wie im Vorbild ihre eigene Block-Haltbarkeit (MaxDamage je Block, wie Türen),
     /// alle anderen die ihres Baustoffs. Der Schaden läuft für alle gleich über <see cref="Structure.Damage"/>.</summary>

@@ -1,0 +1,330 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Threading.Tasks;
+using Godot;
+
+namespace LordSurvival.World;
+
+/// <summary>Ein Schuttstück aus einem Einschlag: Startlage, Größe, Anfangsgeschwindigkeit, Baustoff, Seite (vorn = Schlagseite).</summary>
+public readonly struct SchuttTeil
+{
+    public readonly Vector3 Pos, Groesse, Geschw;
+    public readonly Basis Rot;
+    public readonly Fracture.Break Art;
+    public readonly int Block;   // BMat oder −1 (dann Mat)
+    public readonly bool Vorn;
+    public SchuttTeil(Vector3 p, Vector3 g, Vector3 v, Basis r, Fracture.Break a, int block, bool vorn) { Pos = p; Groesse = g; Geschw = v; Rot = r; Art = a; Block = block; Vorn = vorn; }
+}
+
+/// <summary>Ergebnis eines Einschlags (im Hintergrund berechnet, im Hauptfaden übernommen).</summary>
+public sealed class BruchErgebnis
+{
+    public Einschlag E;
+    public int Treffer = -1;
+    public Vector3 Normale;
+    public bool Durch;
+    public float Wirksam;
+    public readonly List<(int id, WandBruch.Loch loch)> Zuweisung = new();
+    /// <summary>Je Teil: neu herausgenommener Anteil und verbleibender Anteil des Volumens (0..1).</summary>
+    public readonly List<(int id, float neu, float rest)> Volumen = new();
+    public readonly List<int> Weg = new();
+    public readonly List<SchuttTeil> Schutt = new();
+    public float SchuttVolumen, Millisekunden;
+}
+
+public sealed partial class Structure
+{
+    /// <summary>Alle Einschläge in Reihenfolge (Spielstand: daraus entsteht dasselbe Bruchbild wieder).</summary>
+    public readonly List<Einschlag> Einschlaege = new();
+    /// <summary>Liegender Schutt (zur Ruhe gekommen), für Spielstand und Wiederaufbau.</summary>
+    public readonly List<SchuttTeil> SchuttLiegt = new();
+    /// <summary>Hauptfaden: nach jedem übernommenen Einschlag (Schutt fallen lassen, Staub/VFX, Klang). Anschluss VFX/Klang offen.</summary>
+    public static Action<Structure, BruchErgebnis> Eingeschlagen;
+    /// <summary>Obergrenze der Schuttstücke je Einschlag (Leistung, Hordennacht).</summary>
+    public const int SchuttMax = 48;
+    /// <summary>Teil mit weniger Restvolumen fällt ganz weg (Statik wie bei Kill).</summary>
+    public const float RestMin = 0.12f;
+
+    private readonly Queue<Einschlag> _einschlagWarte = new();
+    private Task<BruchErgebnis> _bruchTask;
+    public bool BruchBeschaeftigt => _bruchTask != null || _einschlagWarte.Count > 0;
+    public BruchErgebnis LetzterBruch { get; private set; }
+
+    /// <summary>Laufzeit-API (Lord 15.12. 21:56): Einschlag durch Rakete, Dynamit, Zombieschlag, Schuss. Rechnet im Hintergrund,
+    /// übernimmt im nächsten Poll; Netz und Kollision folgen über den normalen Neuaufbau.</summary>
+    public void Einschlag(in Einschlag e)
+    {
+        _einschlagWarte.Enqueue(e);
+        if (_bruchTask == null) StartBruch();
+    }
+
+    /// <summary>Sofort rechnen und übernehmen (Laden, Tests, Bauplan). wiederholen = Spielstand: nur Löcher, kein Schaden/Schutt (der steckt schon in PieceHp).</summary>
+    public BruchErgebnis EinschlagSofort(in Einschlag e, bool wiederholen = false)
+    {
+        _bruchTask?.Wait(); if (_bruchTask != null) PollBruch();
+        var r = Berechne(e, Einschlaege, Pieces);
+        Uebernehmen(r, wiederholen);
+        return r;
+    }
+
+    private void StartBruch()
+    {
+        var e = _einschlagWarte.Dequeue();
+        var frueher = Einschlaege.ToArray();
+        var snap = Pieces.ToArray();
+        _bruchTask = Task.Run(() => Berechne(e, frueher, snap));
+    }
+
+    private void PollBruch()
+    {
+        if (!_bruchTask.IsCompleted) return;
+        var r = _bruchTask.Result;
+        _bruchTask = null;
+        Uebernehmen(r, false);
+        if (_einschlagWarte.Count > 0) StartBruch();
+    }
+
+    private void Uebernehmen(BruchErgebnis r, bool wiederholen)
+    {
+        Einschlaege.Add(r.E);
+        LetzterBruch = r;
+        if (r.Treffer < 0) return;
+        foreach (var (id, loch) in r.Zuweisung)
+        {
+            var p = Pieces[id];
+            var neu = p.Loecher == null ? new List<WandBruch.Loch>() : new List<WandBruch.Loch>(p.Loecher);
+            neu.Add(loch);
+            p.Loecher = neu;   // neue Liste: der Netz-Task liest die alte ohne Sperre
+            Touch(id);
+        }
+        if (!wiederholen)
+        {
+            foreach (var (id, neuA, rest) in r.Volumen)
+            {
+                var p = Pieces[id];
+                if (!p.Alive || p.Indestructible) continue;
+                p.Hp = MathF.Min(p.Hp, p.MaxHp * rest);   // Zustand folgt dem Restvolumen
+            }
+            foreach (int id in r.Weg) if (Pieces[id].Alive) Kill(id, false);
+            if (_built) Eingeschlagen?.Invoke(this, r);
+        }
+    }
+
+    // ------------------------------------------------------------------ Netz und Kollision
+
+    /// <summary>Netz eines Teils mit Löchern (Netz-Task): Krater aller Einschläge ins Bruchfeld, Vernetzung wie die Schadensstufen.</summary>
+    private static void LochNetz(MeshBuilder b, int before, Piece p, Fracture.Field f, IReadOnlyList<Piece> pieces, Color col)
+    {
+        var loecher = p.Loecher;
+        f.Held = HeldSides(p, pieces);
+        f.EigeneFugen = true;
+        var kind = p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
+        foreach (var l in loecher) l.In(f);
+        // Gitter fein genug für einzelne Steine (Reihe 8,3 cm) bzw. Bretter
+        f.MinFeature = MathF.Min(f.MinFeature, kind == Fracture.Break.Ziegel ? 0.13f : 0.16f);
+        int end = Fracture.Carve(b, before, f, col, kind);
+        var kol = new Vector3[end - before];
+        b.V.CopyTo(before, kol, 0, kol.Length);
+        p.BruchKollision = kol;
+        p.KollisionNeu = true;
+    }
+
+    /// <summary>Hauptfaden nach Upload: Teile mit neuem Lochnetz bekommen eine eigene Kollision nach Lochform (Schüsse und Spieler gehen durch
+    /// das Loch, Master v19 04d „Kollision nach Form“) und verlassen den Sammel-Abschnitt.</summary>
+    private void LochKollision()
+    {
+        if (Body == null) return;
+        foreach (var p in Pieces)
+        {
+            if (!p.KollisionNeu) continue;
+            p.KollisionNeu = false;
+            if (!p.Alive || !p.Collide) continue;
+            var faces = p.BruchKollision;
+            if (p.Kind == PieceKind.Shaped && _chunks.TryGetValue(ChunkKey(p), out var ch) && ch.Pieces.Remove(p.Id)) _chunkDirty.Add(ChunkKey(p));
+            if (p.ShapeOwner == Piece.NoShape)
+            {
+                p.ShapeOwner = Body.CreateShapeOwner(Body);
+                _ownerPiece[p.ShapeOwner] = p.Id;
+            }
+            else Body.ShapeOwnerClearShapes(p.ShapeOwner);
+            Body.ShapeOwnerSetTransform(p.ShapeOwner, Transform3D.Identity);
+            if (faces != null && faces.Length >= 3)
+            {
+                var shape = new ConcavePolygonShape3D { BackfaceCollision = true };
+                shape.SetFaces(faces);
+                Body.ShapeOwnerAddShape(p.ShapeOwner, shape);
+            }
+        }
+        FlushChunks();
+    }
+
+    // ------------------------------------------------------------------ Berechnung (rein, Hintergrund)
+
+    private static Fracture.Break KindOf(Piece p) => p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
+
+    private static bool Zerstoerbar(Piece p) => p.Alive && !p.Indestructible && p.Kind != PieceKind.Rubble && p.Kind != PieceKind.Gable && p.Mat != Mat.Glass
+        && (p.Kind == PieceKind.Box || p.Kind == PieceKind.Shaped && Blocks.CraterOk(p.ShapeId));
+
+    private static Fracture.Field FeldVon(Piece p) => p.Kind == PieceKind.Shaped ? Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4) : Fracture.ForBox(p.C, p.S, p.Rot);
+
+    /// <summary>Getroffenes Teil: Hülle enthält den Punkt kurz hinter der Fläche (2 cm Toleranz); sonst der nächste Teil entlang der Richtung bis 0,3 m.</summary>
+    public static int TrefferTeil(in Einschlag e, IReadOnlyList<Piece> pieces)
+    {
+        int best = -1; float bestD = float.MaxValue;
+        for (float s = -0.02f; s <= 0.3f && best < 0; s += 0.02f)
+        {
+            var q = e.Punkt + e.Richtung * (s + 0.01f);
+            foreach (var p in pieces)
+            {
+                if (!Zerstoerbar(p)) continue;
+                var (mn, mx) = Bounds(p);
+                if (q.X < mn.X - 0.02f || q.Y < mn.Y - 0.02f || q.Z < mn.Z - 0.02f || q.X > mx.X + 0.02f || q.Y > mx.Y + 0.02f || q.Z > mx.Z + 0.02f) continue;
+                if (p.Kind == PieceKind.Shaped && FeldVon(p).ShapeSdf(q) > 0.03f) continue;
+                float d = (q - (mn + mx) * 0.5f).LengthSquared();
+                if (d < bestD) { bestD = d; best = p.Id; }
+            }
+        }
+        return best;
+    }
+
+    public static BruchErgebnis Berechne(in Einschlag e, IReadOnlyList<Einschlag> frueher, IReadOnlyList<Piece> pieces)
+    {
+        var sw = Stopwatch.StartNew();
+        var r = new BruchErgebnis { E = e };
+        int hit = TrefferTeil(e, pieces);
+        if (hit < 0) { r.Millisekunden = (float)sw.Elapsed.TotalMilliseconds; return r; }
+        r.Treffer = hit;
+        var hp = pieces[hit];
+        var (hmn, hmx) = Bounds(hp);
+        var rahmen = WandBruch.RahmenFuer(e, hmn, hmx);
+        r.Normale = rahmen.N;
+        var hitKind = KindOf(hp);
+        r.Wirksam = WandBruch.Wirksam(e, frueher, frueher.Count, hitKind);
+        // Löcher je Baustoff (gleicher Umriss/Seed): ein Loch über Ziegel- und Betonblöcke passt an der Blockgrenze zusammen
+        var loecher = new Dictionary<Fracture.Break, WandBruch.Loch>();
+        var ee = e;
+        WandBruch.Loch LochFuer(Fracture.Break k)
+        {
+            if (!loecher.TryGetValue(k, out var l)) loecher[k] = l = WandBruch.Erzeuge(ee, WandBruch.Wirksam(ee, frueher, frueher.Count, k), rahmen, k);
+            return l;
+        }
+        var main = LochFuer(hitKind);
+        r.Durch = main.Durch;
+        float reach = MathF.Max(main.RadiusVorn, main.RadiusHinten) * 1.6f + 0.3f;
+        var rng = new Core.Rng((ulong)(uint)e.Seed * 0x9E3779B97F4A7C15UL + 17);
+        var weg = new List<Vector3>();   // neu herausgenommene Stichproben (Schutt)
+        var wegVol = new List<float>();
+        var wegKind = new List<(Fracture.Break k, int block, Piece p)>();
+        foreach (var p in pieces)
+        {
+            if (!Zerstoerbar(p)) continue;
+            var (mn, mx) = Bounds(p);
+            // grob: Kugel um den Treffer, Tiefe bis zur Wandrückseite
+            var c = (mn + mx) * 0.5f;
+            if ((c - rahmen.Treffer).Length() > reach + (mx - mn).Length() * 0.5f + rahmen.Dicke) continue;
+            var k = KindOf(p);
+            var l = LochFuer(k);
+            if (!l.Beruehrt(mn, mx)) continue;
+            // Volumen: Stichproben nur im Bereich der Löcher (fein, ≥ 2 cm), Anteil bezogen auf das Formvolumen
+            var f = FeldVon(p);
+            f.Prepare();
+            var lmn = l.Min; var lmx = l.Max;
+            if (p.Loecher != null) foreach (var ol in p.Loecher) { lmn = lmn.Min(ol.Min); lmx = lmx.Max(ol.Max); }
+            var smn = mn.Max(lmn); var smx = mx.Min(lmx);
+            if (smn.X >= smx.X || smn.Y >= smx.Y || smn.Z >= smx.Z) { smn = mn; smx = mx; }
+            var size = smx - smn;
+            int nx = Math.Clamp((int)MathF.Ceiling(size.X / 0.025f), 2, 28), ny = Math.Clamp((int)MathF.Ceiling(size.Y / 0.025f), 2, 28), nz = Math.Clamp((int)MathF.Ceiling(size.Z / 0.025f), 2, 28);
+            float cell = size.X * size.Y * size.Z / (nx * ny * nz);
+            float formVol = p.Kind == PieceKind.Shaped ? Blocks.Volume(p.ShapeId) : p.S.X * p.S.Y * p.S.Z;
+            int gone = 0, goneNew = 0, inside = 0;
+            var newPts = new List<Vector3>();
+            for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++)
+            {
+                var q = smn + new Vector3((x + 0.5f) / nx * size.X, (y + 0.5f) / ny * size.Y, (z + 0.5f) / nz * size.Z);
+                if (f.ShapeSdf(q) >= 0) continue;
+                inside++;
+                bool vorher = false;
+                if (p.Loecher != null) foreach (var ol in p.Loecher) if (ol.Weg(q)) { vorher = true; break; }
+                bool jetzt = l.Weg(q);
+                if (vorher || jetzt) gone++;
+                if (jetzt && !vorher) { goneNew++; newPts.Add(q); }
+            }
+            if (inside == 0) continue;
+            if (l.KraterAnzahl > 0 && goneNew == 0 && l.Dellen.Count == 0)
+            {
+                // Krater berührt nur die Hülle, nimmt aber nichts weg (zu klein für das Stichprobenraster): trotzdem einsetzen, wenn ein Krater die Form schneidet
+                bool schneidet = false;
+                foreach (var kr in l.Krater) { var kc = (kr.BMin + kr.BMax) * 0.5f; if (f.ShapeSdf(kc) < 0) { schneidet = true; break; } }
+                if (!schneidet) continue;
+            }
+            r.Zuweisung.Add((p.Id, l));
+            float rest = Math.Clamp(1f - gone * cell / MathF.Max(1e-4f, formVol), 0f, 1f);
+            r.Volumen.Add((p.Id, goneNew * cell / MathF.Max(1e-4f, formVol), rest));
+            if (rest < RestMin) r.Weg.Add(p.Id);
+            foreach (var q in newPts) { weg.Add(q); wegVol.Add(cell); wegKind.Add((k, p.Block, p)); }
+        }
+        // ---- Schutt (Lord 21:59): Menge nach herausgenommenem Volumen, Seite nach Durchbruch-Regel
+        float vol = 0; foreach (var v in wegVol) vol += v;
+        r.SchuttVolumen = vol;
+        if (weg.Count > 0)
+        {
+            int teile = Math.Clamp((int)MathF.Round(vol / 0.0035f), 1, SchuttMax);
+            for (int i = 0; i < teile; i++)
+            {
+                int si = (int)(rng.NextU() % (ulong)weg.Count);
+                var q = weg[si];
+                var (k, block, p) = wegKind[si];
+                // durchgehend offen an dieser Stelle? (alle Löcher dieses Einschlags und früher, entlang N durch die ganze Wand)
+                bool offen = true;
+                for (float z = 0.04f; z < rahmen.Dicke - 0.02f && offen; z += 0.08f)
+                {
+                    var qq = q + rahmen.N * (rahmen.Flaeche - rahmen.N.Dot(q) - z);
+                    bool w = false;
+                    foreach (var l in loecher.Values) if (l.Weg(qq)) { w = true; break; }
+                    if (!w && p.Loecher != null) foreach (var ol in p.Loecher) if (ol.Weg(qq)) { w = true; break; }
+                    offen = w;
+                }
+                float u = (rng.NextU() & 0xFFFF) / 65535f;
+                bool hinten = offen && (e.Art switch { EinschlagArt.Explosion => u < 0.75f, EinschlagArt.Projektil => u < 0.7f, _ => u < 0.5f });
+                var side = hinten ? -rahmen.N : rahmen.N;
+                var g = Groesse(k, rng);
+                float tiefe = hinten ? rahmen.Dicke + 0.02f + g.Z * 0.5f : -0.02f - g.Z * 0.5f;
+                var pos = q + rahmen.N * (rahmen.Flaeche - rahmen.N.Dot(q) - tiefe);
+                float R() => (rng.NextU() & 0xFFFF) / 65535f;
+                var tang = (rahmen.U * (R() - 0.5f) + rahmen.V * (R() - 0.3f)) * 2f;
+                Vector3 v = e.Art switch
+                {
+                    EinschlagArt.Explosion => side * (2.5f + 5f * R()) * MathF.Sqrt(e.Energie / 40f) + tang * (1f + 2f * R()),
+                    EinschlagArt.Projektil => side * (0.8f + 2f * R()) + tang * 0.5f,
+                    _ => side * (0.3f + 0.9f * R()) + tang * 0.3f,
+                };
+                var rot = new Basis(new Vector3(R() - 0.5f, R() - 0.5f, R() - 0.5f).Normalized(), R() * MathF.Tau);
+                // Steine/Bretter liegen in Wandrichtung
+                r.Schutt.Add(new SchuttTeil(pos, g, v, rot, k, block, !hinten));
+            }
+        }
+        r.Millisekunden = (float)sw.Elapsed.TotalMilliseconds;
+        return r;
+    }
+
+    /// <summary>Größe eines Schuttstücks je Baustoff: Ziegel ganze/halbe Steine und Brocken, Beton kantige Brocken, Holz Brettstücke, Blech Fetzen.</summary>
+    private static Vector3 Groesse(Fracture.Break k, Core.Rng rng)
+    {
+        float R() => (rng.NextU() & 0xFFFF) / 65535f;
+        switch (k)
+        {
+            case Fracture.Break.Ziegel:
+            {
+                float t = R();
+                float h = WandBruch.Steine.ReiheH - 0.01f;
+                if (t < 0.4f) return new Vector3(0.24f, h, 0.115f);                       // ganzer Stein
+                if (t < 0.75f) return new Vector3(0.09f + 0.08f * R(), h, 0.115f);         // halber Stein
+                return new Vector3(0.04f + 0.05f * R(), 0.03f + 0.04f * R(), 0.04f + 0.05f * R());   // Brocken
+            }
+            case Fracture.Break.Holz: return new Vector3(Fracture.Board - 0.01f, 0.12f + 0.4f * R(), 0.025f + 0.02f * R());
+            case Fracture.Break.Metall: return new Vector3(0.06f + 0.12f * R(), 0.06f + 0.1f * R(), 0.004f);
+            default: return new Vector3(0.05f + 0.15f * R(), 0.04f + 0.1f * R(), 0.05f + 0.12f * R());
+        }
+    }
+}

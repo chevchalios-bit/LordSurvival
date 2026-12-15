@@ -77,6 +77,9 @@ public sealed class SaveData
     public string CreatedUtc;
     // M2: Zerstörung, Graben, Bunkerzustand
     public List<int[]> PieceHp = new();
+    /// <summary>Wandbruch (Lord 15.12.): Einschläge je Bau [Bau, Punkt xyz, Richtung xyz, Energie, Art, Seed] und liegender Schutt [Bau, Lage xyz, Drehung xyzw, Größe xyz, Baustoff, Block, vorn]. Fehlt in alten Ständen.</summary>
+    public List<float[]> Einschlaege;
+    public List<float[]> Schutt;
     /// <summary>Zustände (PieceHp, InteractHp) stammen aus Format ≤ 3 und werden beim Laden anteilig auf die neuen Höchstwerte umgerechnet.</summary>
     public bool HpLegacy;
     public Dictionary<int, int> InteractStates = new();

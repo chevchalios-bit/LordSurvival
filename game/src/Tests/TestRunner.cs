@@ -192,6 +192,7 @@ public static partial class TestRunner
         foreach (var (n, ok, d) in LordSurvival.Power.StromTest.Run()) Check(n, ok, d);   // Strom, Fallen, Geschütze (Game Designer, Kap. 11/10g, Lord 15.12.)
         foreach (var (n, ok, d) in BaumScanTest.Run()) Check(n, ok, d);   // Stufe 5 Endgrafik: Scan-Birken + Impostor (TA)
         foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in WandBruchTest.Run()) Check(n, ok, d);   // dynamischer Wandbruch (Lord 15.12., Master v19 04d)
         foreach (var (n, ok, d) in MusterhausTest.Run()) Check(n, ok, d);   // Musterhaus R1f: Zaun, Brennzelle, Straße (Lord 9.12.)
         foreach (var (n, ok, d) in GeneratorMatsTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in EndgrafikTest.Run()) Check(n, ok, d);   // Endgrafik Stufe 2/3 (Master v19 04a/04b, Nachtrag M)   // Musterhaus-Baustoffe nur für den Generator (Ober-QS 9.12.)   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)

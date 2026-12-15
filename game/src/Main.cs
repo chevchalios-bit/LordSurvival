@@ -1994,6 +1994,7 @@ public partial class Main : Node3D
         for (int bi = 0; bi < _w.Bridges.Count; bi++) { var st = BridgeFactory.Build(_w, _w.Bridges[bi], _structs.Count, bi); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         { var st = RoadPropFactory.Build(_w, _structs.Count); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); RoadPropFactory.AddSignFaces(_w, _worldRoot); }
         _build = new BaseBuilder(_w, _structs.Count) { GroundProbe = GroundedAt, Reserved = StationAt }; _structs.Add(_build.St); _worldRoot.AddChild(_build.St.Instantiate());
+        WandBruchEinrichten();   // dynamischer Wandbruch: Schutt (Main.WandBruch.cs)
         _buildMode = false; _ghost = null;
         GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
@@ -2857,6 +2858,7 @@ public partial class Main : Node3D
         foreach (var st in _structs)
             foreach (var pc in st.Pieces)
                 if (!st.PlayerBuilt && pc.Kind != PieceKind.Rubble && !pc.Indestructible && pc.Hp < pc.MaxHp) d.PieceHp.Add(new[] { st.Id, pc.Id, pc.Alive ? Math.Max(1, (int)(pc.Hp * 10)) : 0 });
+        WandBruchSpeichern(d);
         foreach (var it in _iw.All)
         {
             if (it.State != 0) d.InteractStates[it.Id] = it.State;
@@ -3108,6 +3110,7 @@ public partial class Main : Node3D
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();
+        WandBruchLaden(d, touched);
         foreach (var e in d.PieceHp.OrderBy(e => e[0]).ThenBy(e => e[1]))
         {
             if (e.Length < 3 || e[0] < 0 || e[0] >= _structs.Count) continue;

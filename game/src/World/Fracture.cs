@@ -70,6 +70,41 @@ public static class Fracture
         }
     }
 
+    /// <summary>Gitter der Krater (Wandbruch: einige hundert Steine je Block). Je Zelle die Krater, deren Hülle näher als Rand liegt.
+    /// Nur ab vielen Kratern benutzt; die alten Schadensstufen rechnen unverändert (gleiche Netze).</summary>
+    internal sealed class KraterGitter
+    {
+        public readonly Vector3 O; public readonly float H, Rand; public readonly int X, Y, Z;
+        public readonly int[][] Zellen;
+        private static readonly int[] Leer = Array.Empty<int>();
+        public KraterGitter(List<Solid> k, Vector3 mn, Vector3 mx, float rand, float h = 0.12f)
+        {
+            Rand = rand; H = h; O = mn - Vector3.One * (rand + h);
+            var sz = mx - mn + Vector3.One * 2 * (rand + h);
+            if (!(sz.X < 60f && sz.Y < 60f && sz.Z < 60f)) { h = MathF.Max(h, MathF.Max(sz.X, MathF.Max(sz.Y, sz.Z)) / 300f); H = h; }   // unbegrenzte Hülle: grob bleiben
+            X = Math.Clamp((int)MathF.Ceiling(sz.X / h), 1, 400); Y = Math.Clamp((int)MathF.Ceiling(sz.Y / h), 1, 400); Z = Math.Clamp((int)MathF.Ceiling(sz.Z / h), 1, 400);
+            var l = new List<int>[X * Y * Z];
+            for (int i = 0; i < k.Count; i++)
+            {
+                var a = k[i].BMin - Vector3.One * rand; var b = k[i].BMax + Vector3.One * rand;
+                int x0 = Math.Clamp((int)MathF.Floor((a.X - O.X) / h), 0, X - 1), x1 = Math.Clamp((int)MathF.Floor((b.X - O.X) / h), 0, X - 1);
+                int y0 = Math.Clamp((int)MathF.Floor((a.Y - O.Y) / h), 0, Y - 1), y1 = Math.Clamp((int)MathF.Floor((b.Y - O.Y) / h), 0, Y - 1);
+                int z0 = Math.Clamp((int)MathF.Floor((a.Z - O.Z) / h), 0, Z - 1), z1 = Math.Clamp((int)MathF.Floor((b.Z - O.Z) / h), 0, Z - 1);
+                if (b.X < O.X || b.Y < O.Y || b.Z < O.Z || a.X > O.X + X * h || a.Y > O.Y + Y * h || a.Z > O.Z + Z * h) continue;
+                for (int z = z0; z <= z1; z++) for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) (l[(z * Y + y) * X + x] ??= new List<int>()).Add(i);
+            }
+            Zellen = new int[l.Length][];
+            for (int i = 0; i < l.Length; i++) Zellen[i] = l[i]?.ToArray() ?? Leer;
+        }
+        /// <summary>Kandidaten am Punkt; null = außerhalb des Gitters (kein Krater näher als Rand).</summary>
+        public int[] An(Vector3 q)
+        {
+            int x = (int)MathF.Floor((q.X - O.X) / H), y = (int)MathF.Floor((q.Y - O.Y) / H), z = (int)MathF.Floor((q.Z - O.Z) / H);
+            if (x < 0 || y < 0 || z < 0 || x >= X || y >= Y || z >= Z) return null;
+            return Zellen[(z * Y + y) * X + x];
+        }
+    }
+
     public sealed class Field
     {
         internal readonly List<Solid> Parts = new();
@@ -82,6 +117,8 @@ public static class Fracture
         internal uint Seed;
         /// <summary>Baustoff des Bruchs (Replace setzt ihn): Ziegel rastet Abbruchflächen auf Steine und Fugen.</summary>
         public Break Kind = Break.Beton;
+        /// <summary>Krater folgen schon den echten Fugen (Wandbruch: Steine aus der Fugenkarte der Textur) – das alte feste Steinraster nicht anwenden.</summary>
+        public bool EigeneFugen;
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
         public float MinFeature = float.MaxValue;
@@ -97,9 +134,24 @@ public static class Fracture
             return s;
         }
         /// <summary>Abstand zum Inneren der herausgenommenen Körper (negativ = herausgenommen).</summary>
+        internal KraterGitter Gitter;
         public float CraterSdf(Vector3 q)
         {
             float best = float.MaxValue;
+            if (Gitter != null)
+            {
+                var ks = Gitter.An(q);
+                if (ks == null) return Gitter.Rand;
+                best = Gitter.Rand;
+                foreach (int i in ks)
+                {
+                    var c = Craters[i];
+                    if (c.BoxDist(q) >= best) continue;
+                    float v = c.Sdf(q);
+                    if (v < best) best = v;
+                }
+                return best;
+            }
             foreach (var c in Craters)
             {
                 float lb = c.BoxDist(q);   // Leistung: weit entfernte Krater ohne vollen Sdf (Ober-QS 7.12., Master v18 10e)
@@ -398,6 +450,7 @@ public static class Fracture
         float maxDim = MathF.Max(size.X, MathF.Max(size.Y, size.Z));
         float h = MathF.Max(1f / 12f, maxDim / 30f);
         if (f.MinFeature < 2.2f * h) h = MathF.Max(f.MinFeature / 2.2f, 0.035f);
+        f.Gitter = f.EigeneFugen && f.Craters.Count > 24 ? new KraterGitter(f.Craters, f.Min, f.Max, 3f * h) : null;
         var o = f.Min - new Vector3(h, h, h) * 1.5f;
         int nx = (int)MathF.Ceiling((size.X + 3 * h) / h) + 1, ny = (int)MathF.Ceiling((size.Y + 3 * h) / h) + 1, nz = (int)MathF.Ceiling((size.Z + 3 * h) / h) + 1;
         var s = new float[nx * ny * nz];
@@ -633,7 +686,7 @@ public static class Fracture
                     if (fallen[w]) (nb[w] ??= new List<int>()).Add(u);
                 }
             var tmp = verts.ToArray(); var pre = verts.ToArray();
-            if (f.Kind == Break.Ziegel)
+            if (f.Kind == Break.Ziegel && !f.EigeneFugen)
             {
                 // Ziegel (Bau/Welt R44 P1 „Lehmklumpen“): Abbruch entlang Lager- und Stoßfugen, Stufen aus ganzen und halben Steinen
                 for (int i = 0; i < verts.Count; i++)
@@ -715,8 +768,10 @@ public static class Fracture
             // Bruchflächen ebenso (B41-5 Bild-QS: Treppenrand/Facetten an Lochrändern und Ausbrüchen): Punkte auf die Ebenen
             // der Krater-Körper legen, an deren Kanten auf zwei Ebenen, an der Kante zur heilen Fläche zusätzlich auf die Hülle.
             var cplanes = new List<(Vector3 n, float d, int ci)>();
+            var planeStart = new int[f.Craters.Count + 1];
             for (int kc = 0; kc < f.Craters.Count; kc++)
             {
+                planeStart[kc] = cplanes.Count;
                 var cs = f.Craters[kc];
                 if (cs.IsBox)
                 {
@@ -730,17 +785,24 @@ public static class Fracture
                 }
                 else foreach (var (n, d) in cs.Planes) cplanes.Add((n, d, kc));
             }
+            planeStart[f.Craters.Count] = cplanes.Count;
             var bc = new List<(Vector3 n, float d, bool crater)>(8);
             void SnapBreak(int i)
             {
                 var q = verts[i];
                 if (f.Dents.Count > 0 && f.Dent(q) > 1e-4f) return;   // Blech: in Dellen ist die Fläche gekrümmt, dort nicht auf Ebenen legen
                 bc.Clear();
-                foreach (var (n, d, kc) in cplanes)
+                void Ebene(Vector3 n, float d, int kc)
                 {
                     float sd = -(n.Dot(q) - d);   // Abstand nach außen aus Sicht des Kraters (Material liegt außerhalb des Kraters)
                     if (MathF.Abs(sd) < h * 1.05f && f.Craters[kc].Sdf(q) > -h * 1.05f) bc.Add((n, d, true));
                 }
+                if (f.Gitter != null)
+                {
+                    var ks = f.Gitter.An(q);
+                    if (ks != null) foreach (int kc in ks) for (int pi2 = planeStart[kc]; pi2 < planeStart[kc + 1]; pi2++) { var (n, d, _) = cplanes[pi2]; Ebene(n, d, kc); }
+                }
+                else foreach (var (n, d, kc) in cplanes) Ebene(n, d, kc);
                 if (bc.Count == 0) return;
                 foreach (var (n, d, pi) in planes)
                     if (MathF.Abs(n.Dot(q) - d) < h * 0.6f && f.Parts[pi].Sdf(q) > -h * 0.6f) bc.Add((n, d, false));
@@ -792,7 +854,7 @@ public static class Fracture
             for (int i = 0; i < verts.Count; i++)
             {
                 var q = verts[i];
-                if (f.IsBreak(q)) { SnapBreak(i); if (f.Kind == Break.Ziegel) SnapJoint(i); continue; }
+                if (f.IsBreak(q)) { SnapBreak(i); if (f.Kind == Break.Ziegel && !f.EigeneFugen) SnapJoint(i); continue; }
                 cand.Clear();
                 foreach (var (n, d, pi) in planes)
                     if (MathF.Abs(n.Dot(q) - d) < h * 1.05f && f.Parts[pi].Sdf(q) > -h * 1.05f) cand.Add((n, d));
@@ -942,6 +1004,23 @@ public static class Fracture
         int meshEnd = b.V.Count;
         if (kind == Break.Stahlbeton && stage >= 2) Rebar(b, f);
         if (f.Splinters.Count > 0) Splinters(b, f, col, start, meshEnd);
+    }
+
+    /// <summary>Teil mit fertig gesetzten Kratern vernetzen (Wandbruch: Krater kommen aus WandBruch, nicht aus AddCraters).
+    /// Gibt das Ende des geschlossenen Bruchnetzes zurück (danach folgen Bewehrung und Splitter, die nicht in die Kollision gehören).</summary>
+    public static int Carve(MeshBuilder b, int start, Field f, Color col, Break kind)
+    {
+        b.V.RemoveRange(start, b.V.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
+        b.U2 ??= new List<Vector2>();
+        if (b.U2.Count > start) b.U2.RemoveRange(start, b.U2.Count - start);
+        while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
+        f.Kind = kind;
+        PushCoplanar(f);
+        Mesh(b, f, col);
+        int meshEnd = b.V.Count;
+        if (kind == Break.Stahlbeton) Rebar(b, f, 400);
+        if (f.Splinters.Count > 0) Splinters(b, f, col, start, meshEnd);
+        return meshEnd;
     }
 
     public static float TriDist(Vector3 p, Vector3 a, Vector3 b, Vector3 c)

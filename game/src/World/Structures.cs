@@ -46,6 +46,11 @@ public sealed class Piece
     /// <summary>Innenleben (Möbel, Kisten, Streugut im Gebäude): eigenes Netz mit Sichtweite DetailInnenEnd (Leistungsbudget 8.12.: ab 40 m aus).</summary>
     public bool Innen;
     public List<CollisionShape3D> Extra;
+    /// <summary>Löcher aus Einschlägen (WandBruch, Weltkoordinaten). Wird nur ersetzt, nie verändert (der Netz-Task liest ohne Sperre).</summary>
+    public List<WandBruch.Loch> Loecher;
+    /// <summary>Kollisionsdreiecke nach Lochform (aus dem Netz-Task), null = Form des heilen Blocks.</summary>
+    public Vector3[] BruchKollision;
+    internal volatile bool KollisionNeu;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
 
@@ -54,7 +59,7 @@ public sealed class Piece
 /// Kapitel 04 (Zerstörung) als Bauteil-Modell: Schaden je Teil, Einsturz ohne Träger, Trümmer bleiben liegen.
 /// Netz-Neuaufbau nach Schäden im Hintergrund, Hochladen auf dem Hauptthread.
 /// </summary>
-public sealed class Structure
+public sealed partial class Structure
 {
     public static Material[] Mats;
     public static StandardMaterial3D Steel, Carpet, GlassPane;
@@ -176,6 +181,7 @@ public sealed class Structure
         foreach (var p in Pieces) if (p.Alive && p.Collide) AttachShape(p);
         _batch = false; FlushChunks();
         Upload(netz.Result, null);
+        LochKollision();
         return Root;
     }
 
@@ -240,7 +246,7 @@ public sealed class Structure
             foreach (int id in ch.Pieces.OrderBy(i => i))
             {
                 var p = Pieces[id];
-                if (!p.Alive) continue;
+                if (!p.Alive || p.BruchKollision != null) continue;   // eigene Lochkollision (WandBruch)
                 int before = mb.Count;
                 Blocks.Mesh(mb, p.ShapeId, p.CellOrigin, p.Rot4, Colors.White);
                 for (int f = before / 3; f < mb.Count / 3; f++) faces.Add(id);
@@ -353,7 +359,8 @@ public sealed class Structure
                     continue;
                 }
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
+                if (p.Loecher != null && Blocks.CraterOk(p.ShapeId)) LochNetz(b, before, p, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), pieces, StageColor(stg));
+                else if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
             }
             else
             {
@@ -364,7 +371,8 @@ public sealed class Structure
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
                 // Glas (Fensterscheibe) bekommt kein Bruchnetz: kein Betonkrater, die Scheibe ist beim Zerstören weg (Code-QS P2)
-                if (stg > 0 && maxDim <= 3.2f && p.Mat != Mat.Glass)
+                if (p.Loecher != null && p.Kind == PieceKind.Box && p.Mat != Mat.Glass) LochNetz(b, before, p, Fracture.ForBox(p.C, p.S, p.Rot), pieces, col);
+                else if (stg > 0 && maxDim <= 3.2f && p.Mat != Mat.Glass)
                 {
                     var fb = Fracture.ForBox(p.C, p.S, p.Rot);
                     fb.Held = HeldSides(p, pieces);
@@ -456,16 +464,18 @@ public sealed class Structure
     /// <summary>Jedes Bild aufrufen: übernimmt einen fertigen Neuaufbau. true = es wurde hochgeladen.</summary>
     public bool Poll()
     {
+        if (_bruchTask != null) PollBruch();
         if (_task == null || !_task.IsCompleted) return false;
         var res = _task.Result;
         var groups = _building;
         _task = null; _building = null;
         Upload(res, groups);
+        LochKollision();
         if (_dirty.Count > 0) StartRebuild();
         return true;
     }
 
-    public bool Busy => _task != null || _dirty.Count > 0;
+    public bool Busy => _task != null || _dirty.Count > 0 || BruchBeschaeftigt;
 
     public void RequestRebuild(int group = -1)
     {
@@ -487,7 +497,7 @@ public sealed class Structure
     public void RebuildNow()
     {
         _task?.Wait(); _task = null; _building = null; _dirty.Clear();
-        if (_built) Upload(BuildArrays(Pieces, null), null);
+        if (_built) { Upload(BuildArrays(Pieces, null), null); LochKollision(); }
     }
 
     // ------------------------------------------------------------------ Schaden und Statik
