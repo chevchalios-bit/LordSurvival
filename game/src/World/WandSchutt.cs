@@ -229,9 +229,12 @@ public partial class WandSchutt : Node3D
     {
         uint h = (uint)((int)(p.X * 997f) * 73856093 ^ (int)(p.Y * 991f) * 19349663 ^ (int)(p.Z * 983f) * 83492791);
         h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
-        float t = 0.8f + 0.3f * ((h & 0xFFFF) / 65535f);
-        float r = 0.97f + 0.06f * (((h >> 16) & 0xFF) / 255f);
-        return new Color(t * r, t, t / r, 1f);
+        // Brennfarbe streut, dazu Staub (grau-beige) und Ruß je Stück: keine fabrikneuen Steine
+        float t = 0.62f + 0.4f * ((h & 0xFFFF) / 65535f);
+        float r = 0.96f + 0.08f * (((h >> 16) & 0xFF) / 255f);
+        float staub = 0.15f + 0.35f * (((h >> 24) & 0xFF) / 255f);
+        var c = new Color(t * r, t, t / r);
+        return c.Lerp(new Color(0.78f, 0.74f, 0.68f) * t, staub);
     }
 
     /// <summary>Höhe der Haufen eines Baus an p (für die Ablage ohne Physik, Vorschau); −1 = kein Haufen.</summary>
