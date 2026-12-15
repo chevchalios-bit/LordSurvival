@@ -274,6 +274,15 @@ public partial class Vehicle
         _bump = MathF.Max(0f, _bump - dt * 3f);
     }
 
+    /// <summary>Vierrad ruhend an eine neue Lage setzen (Probe, Bergung): ohne Aufprallwertung und ohne Bildsprung.</summary>
+    public void Versetzen(Transform3D ziel)
+    {
+        if (!Vierrad) { GlobalTransform = ziel; return; }
+        Fahrgestell.GlobalTransform = ziel; Fahrgestell.LinearVelocity = Vector3.Zero; Fahrgestell.AngularVelocity = Vector3.Zero;
+        _vAlt = Vector3.Zero; GlobalTransform = ziel;
+        Fahrgestell.ResetPhysicsInterpolation(); ResetPhysicsInterpolation();
+    }
+
     /// <summary>Liegt auf der Seite oder dem Dach (Hochachse weniger als 45° über der Waagerechten).</summary>
     public bool Umgekippt => Vierrad && Fahrgestell.GlobalTransform.Basis.Y.Y < 0.7f;
 

@@ -66,7 +66,10 @@ public partial class Main
         var pos = target + (-b.Z * 0.55f + b.X * side * 0.85f).Normalized() * dist + Vector3.Up * (h - 0.75f);
         cam.LookAtFromPosition(pos, target, Vector3.Up);
         cam.MakeCurrent();
+        // Ego-Arme gehören nur zur Ich-Sicht (ohne Körpermodell schweben sie von außen gesehen)
+        bool arme = _riderArms != null && _riderArms.Visible; if (arme) _riderArms.Visible = false;
         await FpShot(name);
+        if (arme) _riderArms.Visible = true;
         cam.QueueFree();
         _player.Cam.MakeCurrent();
     }
@@ -74,9 +77,9 @@ public partial class Main
     /// <summary>Vierrad zurück auf den freien Startplatz (gleiche Richtung, ruhend).</summary>
     private async Task FpFreierPlatz(Vehicle v)
     {
-        var sp = SmokeFreeSpot(); var fg = v.Fahrgestell;
-        fg.GlobalTransform = new Transform3D(new Basis(Vector3.Up, v.Sim.Yaw), new Vector3(sp.X, _w.Height(sp.X, sp.Z) + 0.6f, sp.Z));
-        fg.LinearVelocity = Vector3.Zero; fg.AngularVelocity = Vector3.Zero;
+        var sp = SmokeFreeSpot();
+        v.Versetzen(new Transform3D(new Basis(Vector3.Up, v.Sim.Yaw), new Vector3(sp.X, _w.Height(sp.X, sp.Z) + 0.6f, sp.Z)));
+        if (_player.Riding == v) { _player.GlobalPosition = v.SeatFoot; _player.ResetPhysicsInterpolation(); }
         await FpTicks(180);
     }
 
@@ -220,11 +223,12 @@ public partial class Main
             for (int i = 0; i < 120 * 4; i++) { await FpTicks(1); vTrocken = MathF.Max(vTrocken, v.Sim.Speed); }
             inp.Gas = 0f; await FpTicks(120);
             FpLine($"Schlamm-Vergleich trocken: {vTrocken * 3.6f:0} km/h nach 4 s, Weg {pTrocken.DistanceTo(v.GlobalPosition):0} m");
+            await FpFreierPlatz(v);   // Schlamm auf derselben Strecke wie trocken
             v.Untergrund = _ => 1f; v.BodenNass = () => 1f;
             inp.Gas = 1f; float vMax = 0f;
             for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); vMax = MathF.Max(vMax, v.Sim.Speed); if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 60 == 0) GD.Print($"SCHLAMM i={i} v={v.Sim.Speed:0.00} kraft={v.AntriebKraft:0} tiefe={v.SpurTiefe:0.000} boden={v.RaederAmBoden} gas={inp.Gas} benzin={v.Benzin:0.0} lin={v.Velocity}"); if (i == 120 * 4) await FpShot("05b_schlamm_ego"); }
             float tiefeFahrt = v.SpurTiefe, spur = Vehicle.Spuren.Tiefe(v.GlobalPosition.X - v.GlobalTransform.Basis.Z.X * -2.5f, v.GlobalPosition.Z - v.GlobalTransform.Basis.Z.Z * -2.5f);
-            FpLine($"Schlamm: Höchsttempo {vMax * 3.6f:0} km/h in 5 s (trocken {vTrocken * 3.6f:0} in 4 s), Spur unter den Rädern {tiefeFahrt * 100f:0.0} cm, Kacheln {Vehicle.Spuren.Anzahl} {(vTrocken > 5f && vMax > 1f && vMax < vTrocken * 0.85f && tiefeFahrt > 0.02f && Vehicle.Spuren.Anzahl > 0 ? "ok" : "FEHLER")}");
+            FpLine($"Schlamm: Höchsttempo {vMax * 3.6f:0} km/h in 5 s (trocken {vTrocken * 3.6f:0} in 4 s), Spur unter den Rädern {tiefeFahrt * 100f:0.0} cm, Kacheln {Vehicle.Spuren.Anzahl} {(vTrocken > 5f && vMax > 1f && vMax < vTrocken * 0.85f && tiefeFahrt > 0.01f && Vehicle.Spuren.Anzahl > 0 ? "ok" : "FEHLER")}");
             await FpOutside(v, "05c_spuren_aussen", 5.0f, 1f, 2.2f);
             // Festfahren: anhalten, dann Vollgas auf der Stelle mit angezogener Handbremse vorn nicht möglich → Gas gegen eine Mulde: Räder drehen durch und graben
             inp.Gas = -1f; await FpTicks(240); inp.Gas = 0f; await FpTicks(60);

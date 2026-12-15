@@ -142,7 +142,12 @@ public static partial class TestRunner
         var (r0, h0) = SpurKarte.Wirkung(0f, 1f); var (r1, h1) = SpurKarte.Wirkung(0.2f, 1f);
         float haftung = VierradPhysik.Untergrund(1f, 1f, 1f) * h1;
         bool fest2 = r0 == 0f && h0 == 1f && r1 > haftung;   // auf allen vier Rädern: Widerstand > Antrieb → steckt fest (ohne Hilfe)
-        Check("Spurrillen und Festfahren: Einsinken nach Boden/Nässe/Schlupf, Rillenprofil, Kacheln, Widerstand > Haftung", einsinken && karte && fest2,
-            $"Einsinken fest {fest * 100f:0.0} / trocken {trocken * 100f:0.0} / nass {nass * 100f:0.0} / graben {graben * 100f:0.0} cm; Rille Mitte {mitte * 100f:0.0} Rand {rand * 100f:0.0} cm, Kacheln {k.Anzahl}; 20 cm nass: Widerstand {r1:0.00}·Fz, Haftung {haftung:0.00}·Fz");
+        // Bild: 64-m-Fenster über die Kachelgrenze, Tiefe im Fenster = Karte (Shader liest spur_tex)
+        var bild = new SpurBild(); bild.Setze(k); bild.FensterUm(new Vector3(-0.05f, 0f, 10f)); bild.Fuelle();
+        float imBild = bild.TiefeImBild(-0.05f, 10f), karteZelle = k.Tiefe(-0.0625f, 10.0625f);
+        bool bildOk = MathF.Abs(imBild - karteZelle) < 0.0015f && imBild > 0.05f && bild.TiefeImBild(1f, 10f) == 0f && bild.Fuellungen == 1;
+        bild.Free();
+        Check("Spurrillen und Festfahren: Einsinken nach Boden/Nässe/Schlupf, Rillenprofil, Kacheln, Widerstand > Haftung, Shader-Fenster", einsinken && karte && fest2 && bildOk,
+            $"Einsinken fest {fest * 100f:0.0} / trocken {trocken * 100f:0.0} / nass {nass * 100f:0.0} / graben {graben * 100f:0.0} cm; Rille Mitte {mitte * 100f:0.0} Rand {rand * 100f:0.0} cm, Kacheln {k.Anzahl}; 20 cm nass: Widerstand {r1:0.00}·Fz, Haftung {haftung:0.00}·Fz; Fenster {imBild * 100f:0.0} cm (Karte {karteZelle * 100f:0.0})");
     }
 }

@@ -1,86 +1,94 @@
 using System;
-using System.Collections.Generic;
 using Godot;
 
 namespace LordSurvival.Vehicles;
 
 /// <summary>
-/// Sichtbare Spurrillen (Plan Schritt 5): je Spur-Kachel ein Abziehbild (Decal, 32 × 32 m), Basisfarbe = nasse, dunkle Erde mit Deckkraft aus
-/// der Tiefe, Normalen aus dem Tiefengefälle (Rillenkanten). Neu gezeichnet nur bei Änderung und höchstens 4× je Sekunde je Kachel
-/// (Puffer vorab angelegt, Leistung). Die Geländeform selbst ändert sich nicht (siehe <see cref="SpurKarte"/>).
+/// Sichtbare Spurrillen (Plan Schritt 5, Master v19 Kap. 11b): ein 64-m-Fenster der <see cref="SpurKarte"/> (12,5 cm je Pixel, 512²,
+/// ein Byte Tiefe in mm) um das gefahrene Fahrzeug als globale Shader-Textur <c>spur_tex</c> mit Rahmen <c>spur_rahmen</c>
+/// (x0, z0, Größe, an). Der Geländeshader zeichnet darin nasse, dunkle Erde mit Rillenkanten (Normale aus dem Gefälle) und
+/// Wasser in tiefen Rillen bei Regen; der Grasshader drückt die Halme in der Spur flach.
+/// Kein Decal: Godot übernimmt geänderte Decal-Texturen nicht (Atlas), PC-Bild 15.12. zeigte keine Spur.
+/// Leistung: Textur und Puffer einmal angelegt; neu gefüllt nur bei geänderter Karte, höchstens 8× je Sekunde, zeilenweise Kopie je Kachel.
 /// </summary>
-public partial class SpurBild : Node3D
+public partial class SpurBild : Node
 {
-    private sealed class Teil { public SpurKarte.Kachel K; public Decal D; public Image Farbe, Normal; public ImageTexture TF, TN; }
-    private readonly Dictionary<SpurKarte.Kachel, Teil> _teile = new();
-    private readonly List<SpurKarte.Kachel> _neu = new();
-    private byte[] _bf = new byte[SpurKarte.N * SpurKarte.N * 4], _bn = new byte[SpurKarte.N * SpurKarte.N * 4];
-    public Func<float, float, float> Hoehe;
+    public const int Px = 512;
+    public const float Groesse = Px * SpurKarte.Zelle;        // 64 m
+    private readonly byte[] _buf = new byte[Px * Px];
+    private Image _img;
+    private ImageTexture _tex;
     public SpurKarte Karte { get; private set; }
-    private float _zeit;
+    /// <summary>Mittelpunkt, um den das Fenster liegt (Fahrzeug); null = Fenster bleibt.</summary>
+    public Func<Vector3?> Mitte;
+    private int _ox = int.MinValue, _oz;                       // Fenster-Ursprung in Zellen
+    private int _version = -1;
+    private float _bis;
+    private double _zeit;
+    /// <summary>Wie oft das Fenster neu gefüllt wurde (Probe).</summary>
+    public int Fuellungen;
 
     public void Setze(SpurKarte k)
     {
-        foreach (var t in _teile.Values) t.D.QueueFree();
-        _teile.Clear(); _neu.Clear();
-        Karte = k;
-        if (k != null) k.Neu = kachel => _neu.Add(kachel);
+        Karte = k; _version = -1; _ox = int.MinValue;
+        if (_tex == null)
+        {
+            _img = Image.CreateFromData(Px, Px, false, Image.Format.R8, _buf);
+            _tex = ImageTexture.CreateFromImage(_img);
+        }
+        RenderingServer.GlobalShaderParameterSet("spur_tex", _tex);
+        RenderingServer.GlobalShaderParameterSet("spur_rahmen", new Vector4(0, 0, Groesse, 0));
     }
+
+    public override void _ExitTree() => RenderingServer.GlobalShaderParameterSet("spur_rahmen", new Vector4(0, 0, Groesse, 0));
 
     public override void _Process(double delta)
     {
-        _zeit += (float)delta;
-        if (Karte == null) return;
-        foreach (var k in _neu) Lege(k);
-        _neu.Clear();
-        int n = 0;
-        foreach (var t in _teile.Values)
-        {
-            if (!t.K.Geaendert || _zeit < t.K.Bis) continue;
-            Zeichne(t); t.K.Geaendert = false; t.K.Bis = _zeit + 0.25f;
-            if (++n >= 2) break;   // höchstens 2 Kacheln je Bild
-        }
+        _zeit += delta;
+        if (Karte == null || _tex == null || Karte.Anzahl == 0) return;
+        if (Mitte?.Invoke() is Vector3 m) FensterUm(m);
+        if (_ox == int.MinValue || (Karte.Version == _version) || _zeit < _bis) return;
+        Fuelle();
+        _version = Karte.Version; _bis = (float)_zeit + 0.125f;
     }
 
-    private void Lege(SpurKarte.Kachel k)
+    /// <summary>Fenster in 8-m-Schritten nachziehen, sobald die Mitte mehr als 16 m vom Fensterzentrum abweicht.</summary>
+    public void FensterUm(Vector3 m)
     {
-        float cx = (k.KX + 0.5f) * SpurKarte.KachelM, cz = (k.KZ + 0.5f) * SpurKarte.KachelM;
-        float y = Hoehe?.Invoke(cx, cz) ?? 0f;
-        var t = new Teil { K = k };
-        t.Farbe = Image.CreateEmpty(SpurKarte.N, SpurKarte.N, false, Image.Format.Rgba8);
-        t.Normal = Image.CreateEmpty(SpurKarte.N, SpurKarte.N, false, Image.Format.Rgba8);
-        t.TF = ImageTexture.CreateFromImage(t.Farbe); t.TN = ImageTexture.CreateFromImage(t.Normal);
-        t.D = new Decal
-        {
-            Name = $"Spur_{k.KX}_{k.KZ}", Size = new Vector3(SpurKarte.KachelM, 16f, SpurKarte.KachelM),
-            TextureAlbedo = t.TF, TextureNormal = t.TN, NormalFade = 0.5f, UpperFade = 0.1f, LowerFade = 0.1f,
-            Position = new Vector3(cx, y, cz), CullMask = 1,
-        };
-        AddChild(t.D);
-        _teile[k] = t;
-        Zeichne(t);
+        int cx = (int)MathF.Floor(m.X / SpurKarte.Zelle), cz = (int)MathF.Floor(m.Z / SpurKarte.Zelle);
+        if (_ox != int.MinValue && Math.Abs(cx - (_ox + Px / 2)) <= 128 && Math.Abs(cz - (_oz + Px / 2)) <= 128) return;
+        _ox = FloorDiv(cx - Px / 2, 64) * 64; _oz = FloorDiv(cz - Px / 2, 64) * 64; _version = -1;
     }
 
-    private void Zeichne(Teil t)
+    /// <summary>Fenster aus den Kacheln kopieren (zeilenweise je überlappender Kachel) und hochladen.</summary>
+    public void Fuelle()
     {
+        Array.Clear(_buf);
         const int N = SpurKarte.N;
-        var z = t.K.Tiefe;
-        for (int j = 0; j < N; j++)
-            for (int i = 0; i < N; i++)
+        int kx0 = FloorDiv(_ox, N), kx1 = FloorDiv(_ox + Px - 1, N), kz0 = FloorDiv(_oz, N), kz1 = FloorDiv(_oz + Px - 1, N);
+        for (int kz = kz0; kz <= kz1; kz++)
+            for (int kx = kx0; kx <= kx1; kx++)
             {
-                int idx = j * N + i, o = idx * 4;
-                float d = z[idx] * 0.001f;
-                // Farbe: nasse Erde, tiefer = dunkler; Deckkraft wächst mit der Tiefe (flache Spuren nur angedeutet)
-                float a = Math.Clamp(d / 0.04f, 0f, 1f);
-                float dunkel = 1f - Math.Clamp(d / 0.2f, 0f, 1f) * 0.35f;
-                _bf[o] = (byte)(74 * dunkel); _bf[o + 1] = (byte)(58 * dunkel); _bf[o + 2] = (byte)(42 * dunkel); _bf[o + 3] = (byte)(a * 235);
-                // Normale aus dem Gefälle (Tangentenraum des Abziehbilds: x = Bild-x, y = Bild-y)
-                float dx = (z[j * N + Math.Min(N - 1, i + 1)] - z[j * N + Math.Max(0, i - 1)]) * 0.001f / (2f * SpurKarte.Zelle);
-                float dz = (z[Math.Min(N - 1, j + 1) * N + i] - z[Math.Max(0, j - 1) * N + i]) * 0.001f / (2f * SpurKarte.Zelle);
-                var nrm = new Vector3(dx * 3f, -dz * 3f, 1f).Normalized();
-                _bn[o] = (byte)((nrm.X * 0.5f + 0.5f) * 255); _bn[o + 1] = (byte)((nrm.Y * 0.5f + 0.5f) * 255); _bn[o + 2] = (byte)((nrm.Z * 0.5f + 0.5f) * 255); _bn[o + 3] = 255;
+                var k = Karte.KachelBei(kx, kz);
+                if (k == null) continue;
+                int gx0 = Math.Max(_ox, kx * N), gx1 = Math.Min(_ox + Px, kx * N + N);
+                int gz0 = Math.Max(_oz, kz * N), gz1 = Math.Min(_oz + Px, kz * N + N);
+                int len = gx1 - gx0; if (len <= 0) continue;
+                for (int gz = gz0; gz < gz1; gz++)
+                    Buffer.BlockCopy(k.Tiefe, (gz - kz * N) * N + (gx0 - kx * N), _buf, (gz - _oz) * Px + (gx0 - _ox), len);
             }
-        t.Farbe.SetData(N, N, false, Image.Format.Rgba8, _bf); t.Normal.SetData(N, N, false, Image.Format.Rgba8, _bn);
-        t.TF.Update(t.Farbe); t.TN.Update(t.Normal);
+        _img.SetData(Px, Px, false, Image.Format.R8, _buf);
+        _tex.Update(_img);
+        RenderingServer.GlobalShaderParameterSet("spur_rahmen", new Vector4(_ox * SpurKarte.Zelle, _oz * SpurKarte.Zelle, Groesse, 1));
+        Fuellungen++;
     }
+
+    /// <summary>Tiefe (m) im Fenster an einer Weltstelle, wie der Shader sie liest (Probe/Test).</summary>
+    public float TiefeImBild(float x, float z)
+    {
+        int gx = (int)MathF.Floor(x / SpurKarte.Zelle) - _ox, gz = (int)MathF.Floor(z / SpurKarte.Zelle) - _oz;
+        return gx < 0 || gz < 0 || gx >= Px || gz >= Px ? 0f : _buf[gz * Px + gx] * 0.001f;
+    }
+
+    private static int FloorDiv(int a, int b) => a >= 0 ? a / b : (a + 1) / b - 1;
 }

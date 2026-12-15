@@ -168,8 +168,9 @@ public partial class Player : CharacterBody3D
         if (_attackCd > 0) _attackCd -= dt;
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
+        // Fahrer bleibt auch bei eingefrorener Steuerung (Fenster, Dialog, Pause) auf dem Sitz – sonst bleibt die Figur zurück, während das Fahrzeug weiterrollt
+        if (Riding != null && !Surv.Dead) { RideStep(dt); return; }
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
-        if (Riding != null) { RideStep(dt); return; }
         if (SeatFoot is Vector3 seat) { GlobalPosition = seat; Velocity = Vector3.Zero; _eyeY = Mathf.Lerp(_eyeY, SeatEye, Math.Clamp(dt * 6f, 0, 1)); return; }
 
         if (_climbing) { ClimbStep(dt); return; }

@@ -24,6 +24,7 @@ public partial class RiderArms : Node3D
     /// <summary>Handgelenkwinkel der letzten Lösung (Grad, Prüfwert).</summary>
     public float LetztesHandgelenk;
     public Vector3 SchulterR;
+    private Transform3D _korr = Transform3D.Identity;
 
     /// <summary>Oberkörper nach vorn geneigt: Schultern relativ zum Auge (m, Kamera-Raum).</summary>
     public static Vector3 Lean = new(0f, 0.06f, -0.16f);
@@ -56,9 +57,13 @@ public partial class RiderArms : Node3D
         if (_ik == null || gripL == null || gripR == null) return float.NaN;
         // Oberkörper folgt dem Fahrzeug, nicht dem Blick: Kopf (Kamera) schaut frei umher, Schultern bleiben zum Lenker
         // (Probe 15.12.: mit Blick nach unten lagen die Hände sonst 20 cm neben den Griffen)
+        _korr = Transform3D.Identity;
         if (body != null && GetParent() is Node3D cam)
         {
-            var yb = body.GlobalTransform.Basis.Orthonormalized();
+            // Bild-Interpolation (physics_interpolation): Fahrzeug und Kamera werden zwischen den Physiktakten gezeichnet,
+            // darum alle Fahrzeuglagen auf die gezeichnete Lage umrechnen (sonst eilen die Hände bei Fahrt dem Lenkrad voraus)
+            _korr = body.IsPhysicsInterpolatedAndEnabled() ? body.GetGlobalTransformInterpolated() * body.GlobalTransform.AffineInverse() : Transform3D.Identity;
+            var yb = (_korr.Basis * body.GlobalTransform.Basis).Orthonormalized();
             var fwd = new Vector3(-yb.Z.X, 0f, -yb.Z.Z);
             // Vierrad: Oberkörper sitzt angeschnallt im Fahrzeug und nickt/rollt mit dem Aufbau (sonst wandert das Lenkrad bei Schräglage weg)
             // Lenker: Schultern drehen ein Stück mit dem Einschlag (wie ein echter Fahrer), sonst knickt das innere Handgelenk ab
@@ -66,7 +71,7 @@ public partial class RiderArms : Node3D
             float mit = vv != null && !vv.HatLenkrad ? vv.Sim.Steer * SchulterMitLenker : 0f;
             // Schultern hängen am Sitz des Fahrzeugs, nicht an der (interpoliert nachlaufenden) Kamera: sonst rutschen die Hände bei Fahrt vom Griff
             var auge = cam.GlobalPosition;
-            if (vv != null) auge = vv.SeatFoot + (vv.Vierrad ? yb.Y : Vector3.Up) * vv.Def.Auge;
+            if (vv != null) auge = _korr * vv.SeatFoot + (vv.Vierrad ? yb.Y : Vector3.Up) * vv.Def.Auge;
             if (vv != null && vv.Vierrad) GlobalTransform = new Transform3D(yb * new Basis(Vector3.Up, mit), auge);
             else if (fwd.LengthSquared() > 1e-6f) GlobalTransform = new Transform3D(new Basis(Vector3.Up, MathF.Atan2(-fwd.X, -fwd.Z) + mit), auge);
         }
@@ -74,14 +79,14 @@ public partial class RiderArms : Node3D
         var vr2 = body as Vehicle; bool rad = vr2 != null && vr2.HatLenkrad;
         var inv = _sk.GlobalTransform.AffineInverse();
         // Hand rollt um den Griff (Stielachse), bis das Handgelenk am geradesten ist – wie eine echte Hand beim Lenkeinschlag
-        var aR = Rollen(_ik.R, inv * (rad ? RadFrame(gripR, true, vr2.LenkradSinn) : GripFrame(gripR, true)));
+        var aR = Rollen(_ik.R, inv * _korr * (rad ? RadFrame(gripR, true, vr2.LenkradSinn) : GripFrame(gripR, true)));
         float wR = _ik.LastWristDeg;
-        Rollen(_ik.L, inv * (rad ? RadFrame(gripL, false, vr2.LenkradSinn) : GripFrame(gripL, false)));
+        Rollen(_ik.L, inv * _korr * (rad ? RadFrame(gripL, false, vr2.LenkradSinn) : GripFrame(gripL, false)));
         _sk.ForceUpdateAllBoneTransforms();
         var sh = _sk.GlobalTransform * _ik.R.GUp.Origin; SchulterR = sh;
         LetztesHandgelenk = MathF.Max(wR, _ik.LastWristDeg);
-        Info = $"Schulter–Griff {sh.DistanceTo(gripR.GlobalPosition):0.00} m, Armlänge {(_ik.R.A + _ik.R.B) * _sk.GlobalTransform.Basis.Scale.X:0.00} m, Handgelenk re {wR:0}° li {_ik.LastWristDeg:0}°";
-        return ((_sk.GlobalTransform * aR).Origin - gripR.GlobalPosition).Length();
+        Info = $"Schulter–Griff {sh.DistanceTo(_korr * gripR.GlobalPosition):0.00} m, Armlänge {(_ik.R.A + _ik.R.B) * _sk.GlobalTransform.Basis.Scale.X:0.00} m, Handgelenk re {wR:0}° li {_ik.LastWristDeg:0}°";
+        return ((_sk.GlobalTransform * aR).Origin - _korr * gripR.GlobalPosition).Length();
     }
 
     private static readonly float[] RollWinkel = { 0f, -20f, 20f, -40f, 40f, -60f, 60f, -80f, 80f };

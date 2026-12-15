@@ -43,7 +43,7 @@ public partial class Main
     {
         Vehicle.Spuren = new SpurKarte();
         if (_spurBild == null || !GodotObject.IsInstanceValid(_spurBild)) { _spurBild = new SpurBild { Name = "Spurrillen" }; _worldRoot.AddChild(_spurBild); }
-        _spurBild.Hoehe = (x, z) => _w.Height(x, z);
+        _spurBild.Mitte = () => _player != null && GodotObject.IsInstanceValid(_player) ? _player.GlobalPosition : null;
         _spurBild.Setze(Vehicle.Spuren);
     }
 
@@ -126,7 +126,7 @@ public partial class Main
         v.Mount(_player);
         _player.Riding = v;
         RayExclude.Add(v.Koerper.GetRid());
-        _player.Rig.Visible = false;
+        _player.Rig.Versteckt = true; _player.Rig.Visible = false;
         _riderArms ??= new RiderArms { Name = "FahrerArme" };
         if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
         _riderArms.Visible = true;
@@ -142,7 +142,7 @@ public partial class Main
         RayExclude.Remove(v.Koerper.GetRid());
         _player.GlobalPosition = foot;
         _player.Velocity = Vector3.Zero;
-        _player.Rig.Visible = true;
+        _player.Rig.Versteckt = false; _player.Rig.Visible = true;
         if (_riderArms != null) _riderArms.Visible = false;
     }
 

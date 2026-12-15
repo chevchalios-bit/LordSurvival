@@ -31,6 +31,10 @@ public sealed class SpurKarte
     private readonly Dictionary<long, Kachel> _kacheln = new();
     public IEnumerable<Kachel> Kacheln => _kacheln.Values;
     public int Anzahl => _kacheln.Count;
+    /// <summary>Zählt jede Änderung (Bild liest nur neu, wenn sie sich ändert).</summary>
+    public int Version;
+    /// <summary>Kachel an Kachelkoordinaten oder null (ohne Anlegen).</summary>
+    public Kachel KachelBei(int kx, int kz) => Hole(kx, kz, false);
     /// <summary>Neue Kachel angelegt (für das Abziehbild).</summary>
     public Action<Kachel> Neu;
 
@@ -80,7 +84,7 @@ public sealed class SpurKarte
                 var t = Hole(kx, kz, true);
                 int i = iz * N + ix;
                 byte b = (byte)Math.Clamp((int)(soll * 1000f), 0, 255);
-                if (b > t.Tiefe[i]) { t.Tiefe[i] = b; t.Geaendert = true; }
+                if (b > t.Tiefe[i]) { t.Tiefe[i] = b; t.Geaendert = true; Version++; }
             }
     }
 
