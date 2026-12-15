@@ -1,0 +1,181 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace LordSurvival.World;
+
+/// <summary>
+/// Schutthaufen am Wandfuß (Lord 15.12. 21:59 „Schutt … bleibt liegen“): das herausgebrochene Material sammelt sich als Kegel im
+/// Schüttwinkel (~35°) vor der Wand auf der Seite, auf die es fallen kann (Durchbruch-Regel wie die Einzelstücke). Mehrere Einschläge
+/// an derselben Stelle wachsen zu einem Haufen zusammen. Der Haufen ist eine reine Beschreibung (Spielstand) und wird deterministisch
+/// aus dem Seed vernetzt: Oberfläche als Bruchfläche des Baustoffs (UV2.x = 1), darauf Brocken in Steingröße als Höcker.
+/// </summary>
+public readonly struct SchuttHaufen
+{
+    /// <summary>Mitte am Wandfuß (Wandfläche, Bodenhöhe).</summary>
+    public readonly Vector3 Fuss;
+    /// <summary>Waagerecht von der Wand weg (Seite, auf der der Haufen liegt).</summary>
+    public readonly Vector3 Aussen;
+    public readonly float Volumen;   // m³ locker geschüttet
+    public readonly float Flach;     // Höhe/Weite (Explosion weiter gestreut = flacher)
+    public readonly Fracture.Break Art;
+    public readonly int Block, Seed;
+    public readonly bool Vorn;
+
+    public SchuttHaufen(Vector3 fuss, Vector3 aussen, float volumen, float flach, Fracture.Break art, int block, int seed, bool vorn)
+    { Fuss = fuss; Aussen = aussen; Volumen = volumen; Flach = flach; Art = art; Block = block; Seed = seed; Vorn = vorn; }
+
+    public Vector3 Laengs => Vector3.Up.Cross(Aussen).Normalized();
+    /// <summary>Weite D (von der Wand weg), Länge 2,6·D entlang der Wand, Höhe Flach·D; Volumen eines Viertel-Ellipsoids π/6·L·D·H.</summary>
+    public float Weite => MathF.Cbrt(Volumen / (MathF.PI / 6f * 2.6f * Flach));
+    public float Laenge => 2.6f * Weite;
+    public float Hoehe => Flach * Weite;
+
+    /// <summary>Lauf-Rauschen der Oberfläche (Brocken): Höhe in m über dem Grundkegel an lokaler Stelle (s entlang, t weg).</summary>
+    private static float Brocken(float s, float t, int seed, float stein)
+    {
+        float h = 0;
+        // drei Lagen „Steine“ verschiedener Größe als Zellhöcker (abgerundete Würfel), Lage je Seed
+        for (int o = 0; o < 3; o++)
+        {
+            float g = stein * (1f - 0.3f * o);
+            float x = s / g + o * 0.37f + (seed & 0xFF) * 0.013f, y = t / g + o * 0.61f + ((seed >> 8) & 0xFF) * 0.017f;
+            int ix = (int)MathF.Floor(x), iy = (int)MathF.Floor(y);
+            float fx = x - ix, fy = y - iy;
+            uint hsh = (uint)(ix * 73856093 ^ iy * 19349663 ^ (o + 1) * 83492791 ^ seed);
+            hsh ^= hsh >> 13; hsh *= 0x5bd1e995; hsh ^= hsh >> 15;
+            float amp = ((hsh & 0xFF) / 255f) * 0.6f + 0.4f;
+            // Kissenform: in der Zellmitte hoch, zur Fuge abfallend (Fugen zwischen Brocken sichtbar)
+            float k = MathF.Min(MathF.Min(fx, 1 - fx), MathF.Min(fy, 1 - fy));
+            h += g * 0.35f * amp * MathF.Min(1f, k * 5f) / (o + 1);
+        }
+        return h;
+    }
+
+    /// <summary>Oberfläche über dem Boden an Weltstelle p (−1 außerhalb). Netz und Ablage der Einzelstücke benutzen dieselbe Funktion.</summary>
+    public float HoeheBei(Vector3 p)
+    {
+        var d = p - Fuss;
+        float D = Weite, L = Laenge * 0.5f;
+        float s = d.Dot(Laengs) / L, t = d.Dot(Aussen) / D;
+        if (t < -0.2f) return -1;
+        float tt = MathF.Max(t, 0);
+        float b = 1f - s * s - tt * tt;
+        if (b <= 0) return -1;
+        float stein = Art == Fracture.Break.Ziegel ? 0.12f : Art == Fracture.Break.Holz ? 0.18f : 0.1f;
+        stein = MathF.Min(stein, D * 0.5f);
+        // Sockel bis zur Wand: hinter t = 0 bleibt die Höhe (liegt an der Wand an, Wand verdeckt den Rest)
+        return Hoehe * MathF.Pow(b, 0.65f) + Brocken(d.Dot(Laengs), d.Dot(Aussen), Seed, stein) * MathF.Min(1f, b * 4f);
+    }
+
+    /// <summary>Netz (lokal zu Fuss): Gitter über Länge × Weite, Ränder 2 cm in den Boden, UV2 = Bruchfläche.</summary>
+    public ArrayMesh Netz(Material mat, out Vector3[] dreiecke)
+    {
+        const int NS = 28, NT = 14;
+        float D = Weite, L = Laenge * 0.5f;
+        var la = Laengs;
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        var pos = new Vector3[(NS + 1) * (NT + 1)];
+        for (int j = 0; j <= NT; j++)
+        for (int i = 0; i <= NS; i++)
+        {
+            float s = -1.08f + 2.16f * i / NS, t = -0.12f + 1.2f * j / NT;
+            var w = Fuss + la * (s * L) + Aussen * (t * D);
+            float h = HoeheBei(w);
+            pos[j * (NS + 1) + i] = la * (s * L) + Aussen * (t * D) + Vector3.Up * (h < 0 ? -0.02f : h);
+        }
+        var tris = new List<Vector3>();
+        for (int j = 0; j < NT; j++)
+        for (int i = 0; i < NS; i++)
+        {
+            int a = j * (NS + 1) + i, b = a + 1, c = a + NS + 1, d = c + 1;
+            // Godot: Vorderseite im Uhrzeigersinn (von oben gesehen Kreuzprodukt nach unten)
+            void Tri(Vector3 p0, Vector3 p1, Vector3 p2)
+            {
+                if ((p1 - p0).Cross(p2 - p0).Y > 0) (p1, p2) = (p2, p1);
+                tris.Add(p0); tris.Add(p1); tris.Add(p2);
+            }
+            Tri(pos[a], pos[b], pos[c]); Tri(pos[b], pos[d], pos[c]);
+        }
+        // ganz unter dem Boden liegende Dreiecke weglassen (Leistung)
+        var keep = new List<Vector3>(tris.Count);
+        for (int k = 0; k < tris.Count; k += 3)
+            if (tris[k].Y > -0.015f || tris[k + 1].Y > -0.015f || tris[k + 2].Y > -0.015f) { keep.Add(tris[k]); keep.Add(tris[k + 1]); keep.Add(tris[k + 2]); }
+        var ton = Art switch
+        {
+            Fracture.Break.Ziegel => new Color(0.78f, 0.5f, 0.4f), Fracture.Break.Holz => new Color(0.5f, 0.42f, 0.33f),
+            Fracture.Break.Metall => new Color(0.55f, 0.5f, 0.46f), _ => new Color(0.92f, 0.9f, 0.88f),
+        };
+        foreach (var v in keep)
+        {
+            // Tiefe im Bruch: oben frisch, unten staubig/dunkel (UV2.y)
+            st.SetUV(new Vector2(v.X, v.Z));
+            st.SetUV2(new Vector2(1f, Math.Clamp(0.25f + v.Y * 1.5f, 0f, 1f)));
+            st.SetColor(ton);
+            st.AddVertex(v);
+        }
+        st.GenerateNormals();
+        st.SetMaterial(mat);
+        dreiecke = keep.ToArray();
+        return st.Commit();
+    }
+
+    /// <summary>Brocken auf der Oberfläche (lokal zu Fuss): Anzahl nach Fläche und Stückgröße, halb eingesunken, Neigung folgt grob der
+    /// Böschung. Deterministisch aus dem Seed (Spielstand speichert nur den Haufen).</summary>
+    public Transform3D[] Brocken(out int anzahl)
+    {
+        float D = Weite, L = Laenge * 0.5f;
+        var la = Laengs;
+        float flaeche = MathF.PI * 0.5f * L * D;
+        float fuss = Art switch { Fracture.Break.Ziegel => 0.022f, Fracture.Break.Holz => 0.04f, Fracture.Break.Metall => 0.012f, _ => 0.012f };
+        anzahl = Math.Clamp((int)(flaeche / fuss * 2.4f), 6, 600);
+        var res = new Transform3D[anzahl];
+        var rng = new Core.Rng((ulong)(uint)Seed * 0x9E3779B97F4A7C15UL + 99);
+        float R() => (rng.NextU() & 0xFFFF) / 65535f;
+        for (int i = 0; i < anzahl; i++)
+        {
+            // gleichmäßig im halben Ellipsoid-Fußabdruck
+            float rr = MathF.Sqrt(R()) * 1.02f, th = R() * MathF.PI;
+            float s = MathF.Cos(th) * rr, t = MathF.Sin(th) * rr;
+            var lp = la * (s * L) + Aussen * (t * D);
+            var g = Structure.Groesse(Art, rng);
+            if (Art == Fracture.Break.Ziegel && R() < 0.3f) g = new Vector3(0.24f, WandBruch.Steine.ReiheH - 0.01f, 0.115f);
+            float h = HoeheBei(Fuss + lp);
+            if (h < 0) h = 0;
+            // Böschungsneigung: Gradient numerisch
+            float e = 0.05f;
+            float hx = HoeheBei(Fuss + lp + la * e), hz = HoeheBei(Fuss + lp + Aussen * e);
+            var nrm = new Vector3(0, 1, 0);
+            if (hx >= 0 && hz >= 0) nrm = (Vector3.Up - la * ((hx - h) / e) - Aussen * ((hz - h) / e)).Normalized();
+            // flach liegend (kleinste Ausdehnung nach oben), zufällig gedreht und gekippt
+            var b = g.Y > g.X || g.Y > g.Z ? new Basis(Vector3.Forward, MathF.PI / 2) : Basis.Identity;
+            b = new Basis(Vector3.Up, R() * MathF.Tau) * b;
+            var kipp = new Basis(new Vector3(R() - 0.5f, 0, R() - 0.5f).Normalized(), (R() - 0.5f) * 0.5f);
+            var auf = new Basis(new Quaternion(Vector3.Up, nrm));
+            var basis = auf * kipp * b;
+            float dick = MathF.Min(g.X, MathF.Min(g.Y, g.Z));
+            res[i] = new Transform3D(basis * Basis.FromScale(g), lp + Vector3.Up * (h + dick * (0.1f - 0.4f * R())));
+        }
+        return res;
+    }
+
+    public float[] Speichern() => new[] { Fuss.X, Fuss.Y, Fuss.Z, Aussen.X, Aussen.Y, Aussen.Z, Volumen, Flach, (float)Art, Block, Seed, Vorn ? 1 : 0 };
+    public static SchuttHaufen Laden(float[] a, int o = 0)
+        => new(new Vector3(a[o], a[o + 1], a[o + 2]), new Vector3(a[o + 3], a[o + 4], a[o + 5]), a[o + 6], a[o + 7], (Fracture.Break)(int)a[o + 8], (int)a[o + 9], (int)a[o + 10], a[o + 11] > 0.5f);
+
+    /// <summary>Gleiche Stelle (gleiche Wandseite, Abstand entlang der Wand kleiner als die halbe Haufenlänge)? Dann zusammenwachsen.</summary>
+    public bool Gleich(in SchuttHaufen o)
+    {
+        if (Aussen.Dot(o.Aussen) < 0.9f || Art != o.Art) return false;
+        var d = o.Fuss - Fuss;
+        return MathF.Abs(d.Dot(Aussen)) < 0.15f && MathF.Abs(d.Y) < 0.3f && MathF.Abs(d.Dot(Laengs)) < 0.5f * MathF.Max(Laenge, o.Laenge);
+    }
+
+    public SchuttHaufen Mit(in SchuttHaufen o)
+    {
+        float v = Volumen + o.Volumen;
+        var f = (Fuss * Volumen + o.Fuss * o.Volumen) / v;
+        return new SchuttHaufen(f, Aussen, v, (Flach * Volumen + o.Flach * o.Volumen) / v, Art, Block, Seed, Vorn);
+    }
+}

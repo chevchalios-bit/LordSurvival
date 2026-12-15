@@ -30,6 +30,8 @@ public sealed class BruchErgebnis
     public readonly List<(int id, float neu, float rest)> Volumen = new();
     public readonly List<int> Weg = new();
     public readonly List<SchuttTeil> Schutt = new();
+    /// <summary>Neue Haufen am Wandfuß (je Seite höchstens einer), werden in Structure.Haufen mit bestehenden zusammengelegt.</summary>
+    public readonly List<SchuttHaufen> Haufen = new();
     public float SchuttVolumen, Millisekunden;
 }
 
@@ -39,6 +41,8 @@ public sealed partial class Structure
     public readonly List<Einschlag> Einschlaege = new();
     /// <summary>Liegender Schutt (zur Ruhe gekommen), für Spielstand und Wiederaufbau.</summary>
     public readonly List<SchuttTeil> SchuttLiegt = new();
+    /// <summary>Schutthaufen am Wandfuß (Spielstand), zusammengewachsen über alle Einschläge.</summary>
+    public readonly List<SchuttHaufen> Haufen = new();
     /// <summary>Hauptfaden: nach jedem übernommenen Einschlag (Schutt fallen lassen, Staub/VFX, Klang). Anschluss VFX/Klang offen.</summary>
     public static Action<Structure, BruchErgebnis> Eingeschlagen;
     /// <summary>Obergrenze der Schuttstücke je Einschlag (Leistung, Hordennacht).</summary>
@@ -107,8 +111,17 @@ public sealed partial class Structure
                 p.Hp = MathF.Min(p.Hp, p.MaxHp * rest);   // Zustand folgt dem Restvolumen
             }
             foreach (int id in r.Weg) if (Pieces[id].Alive) Kill(id, false);
+            foreach (var h in r.Haufen) HaufenAdd(h);
             if (_built) Eingeschlagen?.Invoke(this, r);
         }
+    }
+
+    /// <summary>Haufen anlegen oder mit einem an derselben Stelle zusammenwachsen lassen.</summary>
+    public void HaufenAdd(in SchuttHaufen h)
+    {
+        for (int i = 0; i < Haufen.Count; i++)
+            if (Haufen[i].Gleich(h)) { Haufen[i] = Haufen[i].Mit(h); return; }
+        Haufen.Add(h);
     }
 
     // ------------------------------------------------------------------ Netz und Kollision
@@ -121,6 +134,13 @@ public sealed partial class Structure
         f.EigeneFugen = true;
         var kind = p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
         foreach (var l in loecher) l.In(f);
+        // Bruchtiefe ab der Wandfläche (vorn oder hinten), nicht ab der Blockgrenze: keine hellen Randlinien an inneren Blockgrenzen
+        f.BruchTiefe = q =>
+        {
+            float t = float.MaxValue;
+            foreach (var l in loecher) { float z = l.R.Tiefe(q); t = MathF.Min(t, MathF.Min(z, l.R.Dicke - z)); }
+            return MathF.Max(0f, MathF.Min(t, -f.ShapeSdf(q) + 0.5f));
+        };
         // Gitter fein genug für einzelne Steine (Reihe 8,3 cm) bzw. Bretter
         f.MinFeature = MathF.Min(f.MinFeature, kind == Fracture.Break.Ziegel ? 0.13f : 0.16f);
         int end = Fracture.Carve(b, before, f, col, kind);
@@ -128,6 +148,19 @@ public sealed partial class Structure
         b.V.CopyTo(before, kol, 0, kol.Length);
         p.BruchKollision = kol;
         p.KollisionNeu = true;
+        // gelockerte Randsteine (nur Sicht; Mitte in diesem Teil, sonst baut sie der Nachbar). Oberfläche = Wandtextur (UV2 0).
+        foreach (var l in loecher)
+            foreach (var (c, g, rot) in l.Lose)
+            {
+                if (c.X < f.Min.X || c.Y < f.Min.Y || c.Z < f.Min.Z || c.X >= f.Max.X || c.Y >= f.Max.Y || c.Z >= f.Max.Z) continue;
+                int v0 = b.V.Count;
+                b.Box(c, g, col, rot);
+                // als Bruchstück schattieren (UV2.x = 1, kaum Tiefe): Steinfarbe mit Lagerfuge, kein verschobenes Wandmuster
+                b.U2 ??= new List<Vector2>();
+                while (b.U2.Count < v0) b.U2.Add(Vector2.Zero);
+                for (int i = v0; i < b.V.Count; i++) b.U2.Add(new Vector2(1f, 0.02f));
+            }
+        if (b.U2 != null) while (b.U2.Count < b.V.Count) b.U2.Add(Vector2.Zero);
     }
 
     /// <summary>Hauptfaden nach Upload: Teile mit neuem Lochnetz bekommen eine eigene Kollision nach Lochform (Schüsse und Spieler gehen durch
@@ -304,12 +337,44 @@ public sealed partial class Structure
                 r.Schutt.Add(new SchuttTeil(pos, g, v, rot, k, block, !hinten));
             }
         }
+        // ---- Haufen am Wandfuß: Anteil je Seite wie die Stücke, Auflockerung 1,4, davon 50 % im Haufen (Rest = Einzelstücke)
+        if (vol > 0 && r.Schutt.Count > 0 && MathF.Abs(rahmen.N.Y) < 0.5f)
+        {
+            int vorn = 0; foreach (var t in r.Schutt) if (t.Vorn) vorn++;
+            var nh = new Vector3(rahmen.N.X, 0, rahmen.N.Z).Normalized();
+            var la = Vector3.Up.Cross(nh).Normalized();
+            float mitte = 0; foreach (var q in weg) mitte += q.Dot(la); mitte /= weg.Count;
+            var basis = rahmen.Treffer - la * rahmen.Treffer.Dot(la) + la * mitte;
+            for (int seite = 0; seite < 2; seite++)
+            {
+                float anteil = seite == 0 ? vorn / (float)r.Schutt.Count : 1f - vorn / (float)r.Schutt.Count;
+                float hv = vol * 1.4f * 0.5f * anteil;
+                if (hv < 0.0015f) continue;
+                var aussen = seite == 0 ? nh : -nh;
+                // Wandfläche: vorn N·x = Flaeche, hinten Flaeche − Dicke
+                float ebene = seite == 0 ? rahmen.Flaeche : rahmen.Flaeche - rahmen.Dicke;
+                var fuss = basis + rahmen.N * (ebene - rahmen.N.Dot(basis));
+                fuss.Y = hp.FloorY;
+                // Explosion wirft das Material auf der Abseite weit: flacher Haufen, etwas von der Wand weg
+                bool weit = e.Art == EinschlagArt.Explosion && seite == 1;
+                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, 0.45f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
+                // Abseite nach Explosion: Material fliegt weit → ein flacher Hauptkegel an der Wand und 2–3 verstreute Ausläufer
+                int n = 3 + (int)(rng.NextU() % 2);
+                for (int i = 0; i < n; i++)
+                {
+                    float R() => (rng.NextU() & 0xFFFF) / 65535f;
+                    float anteilI = i == 0 ? 0.45f : 0.55f / (n - 1);
+                    var f = fuss + aussen * (i == 0 ? 0.1f : 0.6f + 1.8f * R() * MathF.Sqrt(e.Energie / 40f)) + la * ((R() - 0.5f) * (i == 0 ? 0.2f : 1.6f));
+                    r.Haufen.Add(new SchuttHaufen(f, aussen, hv * anteilI, i == 0 ? 0.35f : 0.25f, hitKind, hp.Block, e.Seed * 31 + seite + i * 7, false));
+                }
+            }
+        }
         r.Millisekunden = (float)sw.Elapsed.TotalMilliseconds;
         return r;
     }
 
     /// <summary>Größe eines Schuttstücks je Baustoff: Ziegel ganze/halbe Steine und Brocken, Beton kantige Brocken, Holz Brettstücke, Blech Fetzen.</summary>
-    private static Vector3 Groesse(Fracture.Break k, Core.Rng rng)
+    internal static Vector3 Groesse(Fracture.Break k, Core.Rng rng)
     {
         float R() => (rng.NextU() & 0xFFFF) / 65535f;
         switch (k)

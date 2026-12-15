@@ -119,6 +119,9 @@ public static class Fracture
         public Break Kind = Break.Beton;
         /// <summary>Krater folgen schon den echten Fugen (Wandbruch: Steine aus der Fugenkarte der Textur) – das alte feste Steinraster nicht anwenden.</summary>
         public bool EigeneFugen;
+        /// <summary>Tiefe einer Bruchstelle unter der ursprünglichen Wandfläche (Wandbruch). Ohne: Abstand zur Blockhülle – an inneren Blockgrenzen
+        /// wäre das 0 und der Shader malte dort einen hellen Bruchrand mitten ins Loch.</summary>
+        public Func<Vector3, float> BruchTiefe;
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
         public float MinFeature = float.MaxValue;
@@ -947,7 +950,7 @@ public static class Fracture
             {
                 b.V.Add(verts[k]); b.N.Add(flat ? fn : nrm[k]); b.C.Add(brk[k] ? fresh : col);
                 // UV2: x = 1 Bruchfläche, y = Tiefe im Krater (0 Rand … 1 Grund, 25 cm)
-                b.U2.Add(new Vector2(brk[k] ? 1f : 0f, brk[k] ? Math.Clamp(-f.ShapeSdf(verts[k]) / 0.25f, 0f, 1f) : 0f));
+                b.U2.Add(new Vector2(brk[k] ? 1f : 0f, brk[k] ? Math.Clamp((f.BruchTiefe != null ? f.BruchTiefe(verts[k]) : -f.ShapeSdf(verts[k])) / 0.25f, 0f, 1f) : 0f));
             }
         }
         int tris = triList.Count;
