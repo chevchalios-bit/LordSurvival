@@ -45,3 +45,9 @@ tests/results/
 /AGENTS.md
 /UEBERGABE.md
 /CLAUDE_alt_*.md
+
+# Block-Bauer: GLBs (ca. 5,8 GB) liegen nur unter _neue_bloecke, nicht im Spielprojekt; Index neue_bloecke.json wird eingecheckt
+game/assets/neue_bloecke/*.glb
+game/assets/neue_bloecke/*.glb.import
+game/assets/neue_bloecke/*.png
+game/assets/neue_bloecke/*.webp

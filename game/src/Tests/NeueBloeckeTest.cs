@@ -1,0 +1,89 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using LordSurvival.Core;
+using LordSurvival.World;
+
+namespace LordSurvival.Tests;
+
+/// <summary>
+/// Block-Bauer (Master v19 S21): zweiter Deko-Index res://assets/neue_bloecke/neue_bloecke.json. Jede Zeile hat gültige Maße und einen Pfad;
+/// fehlt die GLB im Spielprojekt, bleibt Place/PlaceId still bei null. Die IDs stehen als „dm:&lt;id&gt;“ im POI-Katalog, der Prüfer nimmt sie an,
+/// keine Doppel-IDs (auch nicht gegen deko_musterhaus.json). Einbindung im TestRunner: NeueBloeckeTest.Run().
+/// </summary>
+public static class NeueBloeckeTest
+{
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>();
+        var only = System.Environment.GetEnvironmentVariable("LS_TEST");
+        if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains("NeueBloeckeTest")) return res;
+        void Try(string name, Func<(bool, string)> f)
+        {
+            try { var (ok, d) = f(); res.Add((name, ok, d)); }
+            catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/"))); }
+        }
+        Try("Neue Blöcke: Index gelesen, IDs eindeutig und nicht im Hauptindex, Maße 0,05 bis 12 m, Pfad unter assets/neue_bloecke", () =>
+        {
+            var errs = new List<string>();
+            if (!Godot.FileAccess.FileExists(DekoModelle.NeueBloeckeIndex)) return (true, "Index fehlt in diesem Stand (nichts zu prüfen)");
+            using var doc = System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString(DekoModelle.NeueBloeckeIndex));
+            if (doc.RootElement.TryGetProperty("poi_namen", out _)) errs.Add("poi_namen darf nicht im zweiten Index stehen");
+            var raw = doc.RootElement.GetProperty("teile").EnumerateObject().ToList();
+            var seen = new HashSet<string>();
+            using var hauptDoc = System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString("res://assets/deko/deko_musterhaus.json"));
+            var haupt = hauptDoc.RootElement.GetProperty("teile").EnumerateObject().Select(p => p.Name).ToHashSet();
+            foreach (var kv in raw)
+            {
+                if (!seen.Add(kv.Name)) errs.Add("doppelt " + kv.Name);   // JsonDocument behält Doppel-Schlüssel in der Aufzählung
+                if (haupt.Contains(kv.Name)) errs.Add("Konflikt mit Hauptindex: " + kv.Name);
+                var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
+                if (m.Length != 3 || m.Any(v => v < 0.05f || v > 12f)) errs.Add("Maße " + kv.Name);
+                if (!kv.Value.GetProperty("pfad").GetString().StartsWith("res://assets/neue_bloecke/") || !kv.Value.GetProperty("pfad").GetString().EndsWith(".glb")) errs.Add("Pfad " + kv.Name);
+            }
+            var ids = DekoModelle.NeueBloeckeIds();
+            if (ids.Count != raw.Count) errs.Add($"geladen {ids.Count} statt {raw.Count}");
+            foreach (var id in ids) if (!DekoModelle.HasId(id)) errs.Add("HasId " + id);
+            return (errs.Count == 0 && raw.Count >= 200, errs.Count == 0 ? $"{raw.Count} Teile, davon GLB im Projekt: {ids.Count(DekoModelle.IstVorhanden)}" : string.Join(" | ", errs.Take(5)));
+        });
+        Try("Neue Blöcke: fehlende GLB wird still ignoriert (PlaceId/IstVorhanden), vorhandene lassen sich platzieren", () =>
+        {
+            var ids = DekoModelle.NeueBloeckeIds();
+            if (ids.Count == 0) return (true, "keine neuen Teile");
+            var errs = new List<string>();
+            var host = new Godot.Node3D();
+            try
+            {
+                foreach (var id in ids.Take(3).Concat(ids.Where(DekoModelle.IstVorhanden).Take(2)))
+                {
+                    var n = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f);
+                    bool da = DekoModelle.IstVorhanden(id);
+                    if (da != (n != null)) errs.Add($"{id}: vorhanden={da}, platziert={n != null}");
+                }
+                if (DekoModelle.PlaceId(host, "gibt_es_nicht_xyz", Godot.Vector3.Zero, 0f) != null) errs.Add("unbekannte ID platziert");
+            }
+            finally { host.Free(); }
+            return (errs.Count == 0, errs.Count == 0 ? "ok" : string.Join(" | ", errs));
+        });
+        Try("Neue Blöcke: „dm:<id>“ steht im POI-Katalog (mit Maßen), der Prüfer nimmt es als Deko an", () =>
+        {
+            var errs = new List<string>();
+            var ids = DekoModelle.NeueBloeckeIds();
+            if (ids.Count == 0) return (true, "keine neuen Teile");
+            var j = PoiKatalog.Erzeugen();
+            var teile = j["deko"]["teile"].AsArray().ToDictionary(t => t["id"].GetValue<string>(), t => t);
+            foreach (var id in ids) if (!teile.ContainsKey(id)) { errs.Add("nicht im Katalog: " + id); break; }
+            if (teile.Count != DekoModelle.Teile().Count()) errs.Add("Katalog ≠ Teile()");
+            string probe = ids.OrderBy(s => s, StringComparer.Ordinal).First();
+            string json = @"{ ""format"": ""ls-poi"", ""version"": 1, ""name"": ""NB"", ""zustand"": ""Intakt"",
+  ""groesse"": { ""breite"": 3, ""tiefe"": 3, ""hoehe"": 2, ""unter"": 1 },
+  ""palette"": [ { ""z"": ""B"", ""form"": """ + Blocks.Keys[(int)BShape.Block] + @""", ""stoff"": ""Beton"", ""rot"": 0, ""teil"": ""Fundament"" } ],
+  ""ebenen"": [ { ""y"": -1, ""zeilen"": [ ""BBB"", ""BBB"", ""BBB"" ] } ],
+  ""deko"": [ { ""x"": 1.5, ""y"": 0, ""z"": 1.5, ""nx"": 0, ""nz"": 1, ""set"": ""dm:" + probe + @""" } ] }";
+            var rep = PoiPrefabValidator.PruefenJson(json);
+            if (!rep.Ok || rep.Warnungen.Any(w => w.Contains("keine bekannte Deko-Art"))) errs.Add("Prüfer: " + rep + " / " + string.Join("; ", rep.Warnungen));
+            return (errs.Count == 0, errs.Count == 0 ? $"{ids.Count} Teile im Katalog, Probe dm:{probe} gültig" : string.Join(" | ", errs));
+        });
+        return res;
+    }
+}

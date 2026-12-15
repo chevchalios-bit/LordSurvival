@@ -16623,6 +16623,216 @@
     ],
     "teile": [
       {
+        "id": "bb_block_beton_anker",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.98
+      },
+      {
+        "id": "bb_block_beton_warnstreifen",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.97
+      },
+      {
+        "id": "bb_block_holz_riegel",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_holz_strebe",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.22
+      },
+      {
+        "id": "bb_block_holz_stuetze",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.29
+      },
+      {
+        "id": "bb_block_kaefigleiter",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.77
+      },
+      {
+        "id": "bb_block_kaefigleiter_ausstieg",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_stahl_fachwerk",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_stahl_itraeger_h",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_stahl_itraeger_v",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.4
+      },
+      {
+        "id": "bb_block_stahl_monopol",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_stahl_monopol_kreuz",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_stahl_strebe",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_stahl_strebe_z",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.16
+      },
+      {
+        "id": "bb_block_steg_konsole",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_ecke_ol",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_ecke_or",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_ecke_ul",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_ecke_ur",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_mitte",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_rand_l",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_rand_o",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_rand_r",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_holz_rand_u",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_ecke_ol",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_ecke_or",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_ecke_ul",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_ecke_ur",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_mitte",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_rand_l",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_rand_o",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_rand_r",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_tafel_stahl_rand_u",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_wartungssteg",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "bb_block_wartungssteg_lampe",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
         "id": "bierflasche_liegend",
         "breite": 0.26,
         "hoehe": 0.072,
@@ -17077,6 +17287,1332 @@
         "breite": 0.601,
         "hoehe": 0.293,
         "tiefe": 0.403
+      },
+      {
+        "id": "ls_block_ablaufrinne_ecke",
+        "breite": 1,
+        "hoehe": 1.002,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_ablaufrinne_gerade",
+        "breite": 1,
+        "hoehe": 1.002,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_ablaufrinne_t",
+        "breite": 1,
+        "hoehe": 1.002,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_ampel_mast_1x3",
+        "breite": 1,
+        "hoehe": 3,
+        "tiefe": 0.54
+      },
+      {
+        "id": "ls_block_amt_aktenschrank_wand_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_amt_buergerschalter_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_bahnuebergang_schranke_2m_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.68
+      },
+      {
+        "id": "ls_block_bahnuebergang_schranke_3m_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.68
+      },
+      {
+        "id": "ls_block_bahnuebergang_schranke_4m_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.68
+      },
+      {
+        "id": "ls_block_balkontuer_doppel_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.04
+      },
+      {
+        "id": "ls_block_balkontuer_glas_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1.04
+      },
+      {
+        "id": "ls_block_baustellen_geruest_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.08
+      },
+      {
+        "id": "ls_block_baustellen_schuttrutsche_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.824
+      },
+      {
+        "id": "ls_block_baustrom_verteiler_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.69
+      },
+      {
+        "id": "ls_block_boden_falltuer_stahl_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_bodenluke_holz_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_brauerei_fasslager_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.04
+      },
+      {
+        "id": "ls_block_brauerei_sudkessel_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.06
+      },
+      {
+        "id": "ls_block_briefkasten_anlage_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.9
+      },
+      {
+        "id": "ls_block_briefkasten_paketstation_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.12
+      },
+      {
+        "id": "ls_block_bunker_luke_stahl_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_bunker_panzerschott_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_bunkertor_doppel_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_bunkertor_doppel_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_bunkertuer_doppel_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_bushaltestelle_rvb_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3.12
+      },
+      {
+        "id": "ls_block_dach_oberlicht_klappe_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.1
+      },
+      {
+        "id": "ls_block_dach_solarpanel_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.04
+      },
+      {
+        "id": "ls_block_doppeltuer_laden_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_druckerei_rollendruck_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 2.96
+      },
+      {
+        "id": "ls_block_elektrozaun_pfosten_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_fenster_dach_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_fenster_doppel_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_fenster_drehkipp_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_fenster_keller_kipp_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_fenster_schiebe_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_fenster_vernagelt",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.215
+      },
+      {
+        "id": "ls_block_fensterladen_holz",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.215
+      },
+      {
+        "id": "ls_block_feuerwehr_hallentor_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_flugplatz_hangar_schiebetor_4x3",
+        "breite": 4,
+        "hoehe": 3,
+        "tiefe": 4.24
+      },
+      {
+        "id": "ls_block_flugplatz_tower_fenster_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3.06
+      },
+      {
+        "id": "ls_block_flugplatz_windsack_mast_1x3",
+        "breite": 1,
+        "hoehe": 3,
+        "tiefe": 1.663
+      },
+      {
+        "id": "ls_block_foerderband_segment_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 1.68
+      },
+      {
+        "id": "ls_block_forst_hochsitz_kanzel_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.12
+      },
+      {
+        "id": "ls_block_friedhof_mauer_zaun_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_friedhof_tor_doppel_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3.06
+      },
+      {
+        "id": "ls_block_funkmast_antenne_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 1.283
+      },
+      {
+        "id": "ls_block_funkmast_segment_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.99
+      },
+      {
+        "id": "ls_block_garagentor_schwingtor_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_garagentor_sektional_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_gasthof_tresen_zapfanlage_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3.07
+      },
+      {
+        "id": "ls_block_gelaender_stahl_ecke_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_geldautomat_wand_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_gericht_richterbank_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3.04
+      },
+      {
+        "id": "ls_block_geschuetzturm_schrot_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.8
+      },
+      {
+        "id": "ls_block_geschuetzturm_smg_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.81
+      },
+      {
+        "id": "ls_block_giebelfeld_holz",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.165
+      },
+      {
+        "id": "ls_block_gitterrost_steg_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.04
+      },
+      {
+        "id": "ls_block_gleis_andreaskreuz_1x3",
+        "breite": 1,
+        "hoehe": 3,
+        "tiefe": 0.916
+      },
+      {
+        "id": "ls_block_gleis_bahnsteigkante_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_bahnuebergang_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_bahnuebergang_mitte_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_bahnuebergang_rand_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_beschaedigt_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_beton_bogen45_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.263
+      },
+      {
+        "id": "ls_block_gleis_beton_gerade_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_formsignal_1x4",
+        "breite": 1,
+        "hoehe": 4,
+        "tiefe": 1.67
+      },
+      {
+        "id": "ls_block_gleis_holz_bogen45_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.258
+      },
+      {
+        "id": "ls_block_gleis_holz_gerade_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_holz_kurve90_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3.001
+      },
+      {
+        "id": "ls_block_gleis_holz_lang_2x3",
+        "breite": 2,
+        "hoehe": 3,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_kreuzung_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.002
+      },
+      {
+        "id": "ls_block_gleis_prellbock_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.02
+      },
+      {
+        "id": "ls_block_gleis_rampe_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_gleis_weiche_links_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3.118
+      },
+      {
+        "id": "ls_block_gleis_weiche_rechts_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3.116
+      },
+      {
+        "id": "ls_block_gleis_weichenstellhebel_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.228
+      },
+      {
+        "id": "ls_block_haustuer_holz_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_hoftor_doppel_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3.12
+      },
+      {
+        "id": "ls_block_hydrant_oberflur_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.992
+      },
+      {
+        "id": "ls_block_innentuer_holz_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_jalousie_aussen_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_jva_gitterwand_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.02
+      },
+      {
+        "id": "ls_block_jva_sicherheitstuer_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_jva_wachturm_fenster_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.001
+      },
+      {
+        "id": "ls_block_kaefigleiter_ausstieg",
+        "breite": 0.768,
+        "hoehe": 0.81,
+        "tiefe": 0.945
+      },
+      {
+        "id": "ls_block_kanaldeckel_rahmen",
+        "breite": 1,
+        "hoehe": 1.003,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_kellertuer_doppel",
+        "breite": 2.009,
+        "hoehe": 0.979,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_kellertuer_holz_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_kfz_pruefgrube_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kfz_reifenregal_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.06
+      },
+      {
+        "id": "ls_block_kfz_werkbank_rollschrank_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kino_kassenhaeuschen_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.039
+      },
+      {
+        "id": "ls_block_kino_schaukasten_wand_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kino_sitzreihe_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.01
+      },
+      {
+        "id": "ls_block_kirche_altar_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 2.8
+      },
+      {
+        "id": "ls_block_kirche_beichtstuhl_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.06
+      },
+      {
+        "id": "ls_block_kirche_buntglas_chor_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_kirche_buntglas_lanzette_1x3",
+        "breite": 1,
+        "hoehe": 3,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_kirche_buntglas_rosette_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_kirche_buntglas_spitzbogen_2x3",
+        "breite": 2,
+        "hoehe": 3,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kirche_eckquader_pfeiler_1x3",
+        "breite": 1,
+        "hoehe": 3,
+        "tiefe": 0.94
+      },
+      {
+        "id": "ls_block_kirche_glockenstuhl_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.02
+      },
+      {
+        "id": "ls_block_kirche_kanzel_2x3",
+        "breite": 2,
+        "hoehe": 3,
+        "tiefe": 1.95
+      },
+      {
+        "id": "ls_block_kirche_kirchenbank_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.02
+      },
+      {
+        "id": "ls_block_kirche_ornament_fries_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.01
+      },
+      {
+        "id": "ls_block_kirche_portal_doppel_2x3",
+        "breite": 2,
+        "hoehe": 3,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kirche_radleuchter_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 1.84
+      },
+      {
+        "id": "ls_block_kirche_spitzbogen_fenster_2x3",
+        "breite": 2,
+        "hoehe": 3,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kirche_strebepfeiler_fiale_1x3",
+        "breite": 1,
+        "hoehe": 3,
+        "tiefe": 0.8
+      },
+      {
+        "id": "ls_block_kirche_wasserspeier_rabe_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.7
+      },
+      {
+        "id": "ls_block_klappladen_doppel_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 3.884
+      },
+      {
+        "id": "ls_block_klima_aussengeraet_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.032
+      },
+      {
+        "id": "ls_block_klingenfalle_3x1",
+        "breite": 3,
+        "hoehe": 1,
+        "tiefe": 2.15
+      },
+      {
+        "id": "ls_block_klinik_trennwand_glas_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_kontrollpunkt_schlagbaum_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 2.95
+      },
+      {
+        "id": "ls_block_kontrollpunkt_sperre_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 1.993
+      },
+      {
+        "id": "ls_block_kragarm_konsole",
+        "breite": 0.24,
+        "hoehe": 0.94,
+        "tiefe": 0.984
+      },
+      {
+        "id": "ls_block_laden_schaufenster_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_laderampe_ueberladebruecke_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.008
+      },
+      {
+        "id": "ls_block_laufsteg_durchstieg",
+        "breite": 1,
+        "hoehe": 0.992,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_leitplanke_bogen",
+        "breite": 0.585,
+        "hoehe": 0.755,
+        "tiefe": 0.585
+      },
+      {
+        "id": "ls_block_leitplanke_ende",
+        "breite": 1,
+        "hoehe": 0.755,
+        "tiefe": 0.358
+      },
+      {
+        "id": "ls_block_lorenschiene_gerade_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_lorenschiene_kreuzung_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_lorenschiene_kurve90_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.037
+      },
+      {
+        "id": "ls_block_lorenschiene_prellbock_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_lorenschiene_rampe_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_lorenschiene_weiche_links_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.007
+      },
+      {
+        "id": "ls_block_lorenschiene_weiche_rechts_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.007
+      },
+      {
+        "id": "ls_block_lueftung_bogen",
+        "breite": 0.83,
+        "hoehe": 0.51,
+        "tiefe": 0.83
+      },
+      {
+        "id": "ls_block_lueftung_ende",
+        "breite": 0.89,
+        "hoehe": 0.53,
+        "tiefe": 0.68
+      },
+      {
+        "id": "ls_block_lueftung_gerade",
+        "breite": 1,
+        "hoehe": 0.766,
+        "tiefe": 0.8
+      },
+      {
+        "id": "ls_block_lueftungskanal_tstueck_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_lueftungsklappe_wand_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_markise_laden",
+        "breite": 1,
+        "hoehe": 0.51,
+        "tiefe": 0.945
+      },
+      {
+        "id": "ls_block_markise_laden_3x1",
+        "breite": 3,
+        "hoehe": 1,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_muellcontainer_gross_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 1.422
+      },
+      {
+        "id": "ls_block_muelltonnenbox_doppel_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.01
+      },
+      {
+        "id": "ls_block_natodraht_rolle_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_notleiter_rueckenschutz_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.741
+      },
+      {
+        "id": "ls_block_panzer_schiessscharte_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_panzerglas_rahmen",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.167
+      },
+      {
+        "id": "ls_block_parkschein_automat_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.52
+      },
+      {
+        "id": "ls_block_pfeilfalle_wand_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_polizei_zellentuer_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_rohr_bogen",
+        "breite": 0.725,
+        "hoehe": 0.45,
+        "tiefe": 0.725
+      },
+      {
+        "id": "ls_block_rohr_flansch",
+        "breite": 1,
+        "hoehe": 0.5,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_rohr_industrie_tstueck_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_rohr_kappe",
+        "breite": 0.782,
+        "hoehe": 0.632,
+        "tiefe": 0.45
+      },
+      {
+        "id": "ls_block_rohr_t_stueck",
+        "breite": 1,
+        "hoehe": 0.725,
+        "tiefe": 0.45
+      },
+      {
+        "id": "ls_block_rollladen_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_rollladen_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_rollladen_sicherheit_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_rollladen_tuer_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_rolltor_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_rolltor_5x4",
+        "breite": 5,
+        "hoehe": 4,
+        "tiefe": 5
+      },
+      {
+        "id": "ls_block_saegewerk_gatter_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_saegewerk_holzstapel_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.16
+      },
+      {
+        "id": "ls_block_sandsack_barrikade_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 1.99
+      },
+      {
+        "id": "ls_block_schalter_panzerglas_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_scherengitter",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.12
+      },
+      {
+        "id": "ls_block_scheunentor_doppel_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3
+      },
+      {
+        "id": "ls_block_schiebetor_werkstatt_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 6.21
+      },
+      {
+        "id": "ls_block_schiebetuer_automatik_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 3.8
+      },
+      {
+        "id": "ls_block_schranke_komplett_4x1",
+        "breite": 4,
+        "hoehe": 1,
+        "tiefe": 3.95
+      },
+      {
+        "id": "ls_block_schranke_sockel",
+        "breite": 0.935,
+        "hoehe": 0.96,
+        "tiefe": 0.56
+      },
+      {
+        "id": "ls_block_schule_spindwand_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_schule_tafelwand_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 1.54
+      },
+      {
+        "id": "ls_block_sicherheitstuer_bunker_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_silo_trichter_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 1.806
+      },
+      {
+        "id": "ls_block_sirene_mast_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.64
+      },
+      {
+        "id": "ls_block_spikes_holz_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.02
+      },
+      {
+        "id": "ls_block_spikes_metall_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.974
+      },
+      {
+        "id": "ls_block_spikes_stahl_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.047
+      },
+      {
+        "id": "ls_block_sprengmine_boden_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.04
+      },
+      {
+        "id": "ls_block_stacheldraht_spanischer_reiter_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_stacheldrahtrolle",
+        "breite": 0.95,
+        "hoehe": 0.9,
+        "tiefe": 0.89
+      },
+      {
+        "id": "ls_block_stacheldrahtzaun_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.02
+      },
+      {
+        "id": "ls_block_stahltreppe_industrie_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.912
+      },
+      {
+        "id": "ls_block_stahltuer_industrie_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_strasse_bahnuebergang_rampe_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_strassenlaterne_peitsche_1x4",
+        "breite": 1,
+        "hoehe": 4,
+        "tiefe": 0.4
+      },
+      {
+        "id": "ls_block_studio_schallwand_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_supermarkt_kuehlregal_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_tankstelle_zapfsaeule_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1.195
+      },
+      {
+        "id": "ls_block_telefonzelle_rabenpost_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1.04
+      },
+      {
+        "id": "ls_block_trafo_schaltanlage_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_tresor_schliessfach_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_tresortuer",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_wartungsklappe_wand_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_wasserwerk_schieber_2x2",
+        "breite": 2,
+        "hoehe": 2,
+        "tiefe": 2.03
+      },
+      {
+        "id": "ls_block_werkstatt_hebebuehne_3x2",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 2.996
+      },
+      {
+        "id": "ls_block_zaun_hof_metall_ecke_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.59
+      },
+      {
+        "id": "ls_block_zaun_hof_metall_ende_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_hof_metall_gerade_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_holz_ecke_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.59
+      },
+      {
+        "id": "ls_block_zaun_holz_ende_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_zaun_holz_gerade_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_industrie_2m_ecke_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.732
+      },
+      {
+        "id": "ls_block_zaun_industrie_2m_ende_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1.019
+      },
+      {
+        "id": "ls_block_zaun_industrie_stacheldraht_ecke_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.82
+      },
+      {
+        "id": "ls_block_zaun_industrie_stacheldraht_gerade_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_maschendraht_ecke_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.58
+      },
+      {
+        "id": "ls_block_zaun_maschendraht_ende_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_maschendraht_gerade_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_metall_ecke_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 0.56
+      },
+      {
+        "id": "ls_block_zaun_metall_ende_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_metall_gerade_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_metall_hof_2m_ecke_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.7
+      },
+      {
+        "id": "ls_block_zaun_metall_hof_2m_ende_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zaun_uebergang_1m_2m_1x2",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zauntor_holz_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.004
+      },
+      {
+        "id": "ls_block_zauntor_holz_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.004
+      },
+      {
+        "id": "ls_block_zauntor_maschendraht_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.06
+      },
+      {
+        "id": "ls_block_zauntor_maschendraht_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.06
+      },
+      {
+        "id": "ls_block_zauntor_metall_1x1",
+        "breite": 1,
+        "hoehe": 1,
+        "tiefe": 1.06
+      },
+      {
+        "id": "ls_block_zauntor_metall_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 2.06
+      },
+      {
+        "id": "ls_block_zellentuer",
+        "breite": 1,
+        "hoehe": 2,
+        "tiefe": 0.209
+      },
+      {
+        "id": "ls_block_zugbruecke_base_3x3",
+        "breite": 3,
+        "hoehe": 3,
+        "tiefe": 3.11
+      },
+      {
+        "id": "ls_block_zugbruecke_rahmen",
+        "breite": 3,
+        "hoehe": 2,
+        "tiefe": 0.53
       },
       {
         "id": "muellsack",

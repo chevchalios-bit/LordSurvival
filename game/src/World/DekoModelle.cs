@@ -14,6 +14,9 @@ namespace LordSurvival.World;
 public static class DekoModelle
 {
     const string Index = "res://assets/deko/deko_musterhaus.json";
+    /// <summary>Zweiter Index (Block-Bauer, Master v19 S21): nur „teile“, gleiches Format, ändert keine Weltgenerierung. IDs, die schon im Hauptindex stehen, werden ignoriert.</summary>
+    public const string NeueBloeckeIndex = "res://assets/neue_bloecke/neue_bloecke.json";
+    static readonly HashSet<string> _neue = new();
     static Dictionary<string, List<(string id, int w)>> _names;
     static Dictionary<string, (string path, Vector3 size)> _parts;
     static readonly Dictionary<string, PackedScene> _scenes = new();
@@ -24,7 +27,7 @@ public static class DekoModelle
     static bool Load()
     {
         if (_names != null) return _names.Count > 0;
-        _names = new(); _parts = new();
+        _names = new(); _parts = new(); _neue.Clear();
         if (!Godot.FileAccess.FileExists(Index)) return false;
         using var f = Godot.FileAccess.Open(Index, Godot.FileAccess.ModeFlags.Read);
         using var doc = JsonDocument.Parse(f.GetAsText());
@@ -35,8 +38,30 @@ public static class DekoModelle
             var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
             _parts[kv.Name] = (kv.Value.GetProperty("pfad").GetString(), new Vector3(m[0], m[1], m[2]));
         }
+        if (Godot.FileAccess.FileExists(NeueBloeckeIndex))
+        {
+            try
+            {
+                using var f2 = Godot.FileAccess.Open(NeueBloeckeIndex, Godot.FileAccess.ModeFlags.Read);
+                using var doc2 = JsonDocument.Parse(f2.GetAsText());
+                foreach (var kv in doc2.RootElement.GetProperty("teile").EnumerateObject())
+                {
+                    if (_parts.ContainsKey(kv.Name)) continue;   // Doppel-IDs: der Hauptindex gewinnt
+                    var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
+                    if (m.Length < 3) continue;
+                    _parts[kv.Name] = (kv.Value.GetProperty("pfad").GetString(), new Vector3(m[0], m[1], m[2]));
+                    _neue.Add(kv.Name);
+                }
+            }
+            catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException) { GD.PushWarning("DekoModelle: neue_bloecke.json nicht lesbar: " + e.Message); }
+        }
         return _names.Count > 0;
     }
+
+    /// <summary>IDs aus dem zweiten Index (neue_bloecke.json), auch wenn die GLB (noch) nicht im Spielprojekt liegt.</summary>
+    public static IReadOnlyCollection<string> NeueBloeckeIds() { Load(); return _neue; }
+    /// <summary>Liegt die GLB zum Teil im Spielprojekt? Fehlt sie, bleibt PlaceId/Place still bei null (kein Absturz).</summary>
+    public static bool IstVorhanden(string id) => Load() && _parts.TryGetValue(id, out var p) && ResourceLoader.Exists(p.path);
 
     public static bool Has(string name) => Load() && _names.ContainsKey(name);
 
