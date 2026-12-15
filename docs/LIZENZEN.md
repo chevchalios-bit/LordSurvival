@@ -98,3 +98,4 @@ Privatprojekt, Namensnennung nach CC BY 4.0:
 Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch, k_* (Old Worn Furniture Pack); fernseher_roehre (CRT TV). Eigenes Modell: kuehlschrank_alt (Asset-Thread).
 
 Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.
+Motorrad-Leerlauf (Probe, `--echter-leerlauf`): `assets/sounds/fahrzeuge/motorrad_motor_echt_1400_loop.ogg` aus „Startup, Idle & Rev“ von dklon (OpenGameArt, https://opengameart.org/content/engines-startup-idle-rev), CC BY-SA 3.0, ausgeschnitten und zur Schleife überblendet. Namensnennung „dklon“ nötig, bei Weitergabe gleiche Lizenz (ROT/GELB, nur privat).

@@ -16,6 +16,9 @@ public partial class VehicleAudio : Node3D
     static readonly string[] RollKeys = { "fahrzeug_reifen_asphalt_loop", "fahrzeug_reifen_kies_loop", "fahrzeug_reifen_erde_loop", "fahrzeug_reifen_schlamm_loop" };
     static readonly string[] EreignisKeys = { null, "motorrad_anlassen", "motorrad_anlassen_leer", "motorrad_aus", "motorrad_stottern", "motorrad_schalten" };
     public const float MinDb = -60f;
+    /// <summary>Probe (Lord 15.12.): echter Leerlauf (OpenGameArt dklon, CC-BY-SA 3.0) statt der Synthese-Schicht 1400. Start mit <c>-- --echter-leerlauf</c>.</summary>
+    public static readonly bool EchterLeerlauf = System.Array.Exists(OS.GetCmdlineUserArgs(), a => a == "--echter-leerlauf");
+    const string EchtKey = "motorrad_motor_echt_1400_loop";
 
     public VehicleSoundModel Model { get; private set; }
     Vehicle _v;
@@ -71,7 +74,7 @@ public partial class VehicleAudio : Node3D
         if (_motor != null)
         {
             for (int i = 0; i < _motor.Length; i++)
-                Setze(_motor[i], MotorKeys[i], bank, m.MotorGain[i] * m.MotorLaut, m.MotorPitch, 0f);
+                Setze(_motor[i], i == 0 && EchterLeerlauf ? EchtKey : MotorKeys[i], bank, m.MotorGain[i] * m.MotorLaut, m.MotorPitch, 0f);
         }
         for (int i = 0; i < _roll.Length; i++) Setze(_roll[i], RollKeys[i], bank, m.RollGain[i], m.RollPitch, -2f);
         if (_kette != null) Setze(_kette, KetteKey, bank, m.KetteGain, m.FahrradPitch, 0f);
