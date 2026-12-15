@@ -62,8 +62,8 @@ class Mesh:
             u = (p[u_ax] - lo[u_ax]) / max(hi[u_ax] - lo[u_ax], 1e-6); v = 1 - (p[v_ax] - lo[v_ax]) / max(hi[v_ax] - lo[v_ax], 1e-6)
             if (ax == 0 and n[0] > 0) or (ax == 2 and n[2] < 0): u = 1 - u
             return (float(u), float(v))
-        ax = int(np.argmax(np.abs(n))); u, v = [(p[1], p[2]), (p[0], p[2]), (p[0], p[1])][ax]
-        return (float(u) * mat.uv, float(-v) * mat.uv)
+        ax = int(np.argmax(np.abs(n))); u, v = [(p[2], p[1]), (p[0], p[2]), (p[0], p[1])][ax]      # x-Flaechen: u entlang Tiefe, v Hoehe -> Lagen waagerecht (Bild-QS 15.12.)
+        return (float(u) * mat.uv * getattr(mat, "uxs", 1.0), float(-v) * mat.uv)
     def _add(self, mat, ps, ns, uvs):
         d = self._p(mat); i = len(d["P"])
         if not self._inbox: self._bid += 1

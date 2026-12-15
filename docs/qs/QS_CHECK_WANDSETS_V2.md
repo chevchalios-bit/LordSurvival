@@ -25,3 +25,29 @@ Vorher/nachher nicht gemessen (nur Modelle, keine Szenenänderung). Dreiecksbudg
 
 ## Ehrliche Note (Selbstnote streng)
 Klinker 8 · Holz 7,5 · Wellblech 7,5. Gründe unter 9: Mörtelbett an manchen Bruchstellen noch flach, Kante der Bruchstellen noch teils rasterförmig, Mauerkrone ohne Rollschicht, Moos/Kalk fehlen; Holz-Schüsselung nur angedeutet; Wellblech-Seiten ohne echte Beulen/Falze, Schadstellen am Kern gestuft. **Nichts davon ist unter „9“ freigegeben; die Klinker-Blöcke gleicher ID ersetzen die schwächeren v1-Blöcke im Index (Lord: „alles verbessern“), Holz/Wellblech bleiben zurückgezogen.**
+
+---
+# Nachtrag Wandsets v3 – Klinker (Block-Bauer 15.12.2026, Abend)
+
+**Master-Abgleich:** Master v19 Kap. 04d („mindestens so viele Blockvarianten wie im Vorbild, lieber mehr“; Wände nahtlos, Gebäude nicht steril) und Lords Regeln vom 15.12.: 20:06 „Nein, Fenster sind eigene Blöcke“ (Form „fenster“ aus dem Wandset entfernt, die 20 Blöcke sind reversibel zurückgezogen, Fensterfamilie folgt als eigene Familie), 21:21 jede Seite einzeln texturierbar und UVs nahtlos, 21:55 alles muss zusammenpassen (gemeinsame Materialdatei `game/assets/material_defs/ziegel.json`, Lagenmaß 1/12 m wie Textur und `Art.cs`).
+
+**Quellenprüfung:** gesucht in `_quellen\texturen\ambientcg_cc0`, Poly Haven, Fab-Bibliothek, BlenderKit top100, 7-Days-Daten und im Spiel (`BlockFamilies.cs` Ruinenformen, `Fracture.cs`). Gefunden: Oberflächentexturen und prozedurale Bruchformen ohne Einzelsteine; keine modularen Wandblöcke mit Halb/Viertel/Giebel/Bruch. Entscheidung: Eigenbau, CC0-Texturen.
+
+**Spielnachweis:** Weg: Paket `_neue_bloecke/welle45_wandsets_klinker` → `katalog_nachpflegen.py` → `neue_bloecke_index.py` (`dm:<id>`) → Import → `NeueBloeckeTest`; Spielbild über `spiel_vorschau.tscn`. Gegenprobe: Bild und Testlauf stehen im Abschnitt „Spielbild“ (leer = offen).
+
+**UV:** Texeldichte einheitlich 1 m = 1 Kachel (Wandfläche planar nach dominanter Achse, 1 m Wiederholung); `tools/blockbau/uv_pruefung.py` über alle 235 Klinker-GLBs: **0 mit Problemen**. Nahtprobe bestanden für Außenecke und Reihenstoß (Lagen laufen um die Ecke und über die Blockgrenzen, kein gespiegelter oder versetzter Verband): `docs/qs/bilder_wandsets_v3/nahtprobe_klinker.jpg`. Nicht geprüft / offen: Innenecke (eigene Form `ecke_innen` fehlt noch), Ziegelstirn an Wandenden.
+**Seiten-Slots:** 6 Seiten (`seite_px/nx/py/ny/pz/nz`) plus `seite_bruch` vorhanden (alle 235 Blöcke, 18–21 Slots je Block, Kantenflächen je Seite ein gemeinsamer Slot); Seitenzuordnung steht in den Knoten-Extras (`seiten`, `uv_dichte`).
+**Bruchblöcke:** Halb (4), Viertel (4), Bruch oben/seitlich/unten (20) und Schutt klein/mittel/groß je 3 Zustände sind vorhanden; Giebel links/rechts/Spitze mit gerader Ortgang-Abdeckung; Krone, Sockel, Ende, Außenecke. Fehlt: Dreiviertelblöcke, Zahnkanten, Innenecke.
+
+## V – Varianten und Verfallsstufen (Lord 15.12. 20:09/21:09)
+Je Form (voll, krone, sockel, ende, ecke, giebel_links/rechts/spitze) **4 Geometrie-Varianten** (Grundform, `_v2`, `_v3`, `_v4`; andere Ziegelfarb- und Schadensverteilung je Name-Seed) × **4 Zustände**: heil, verwittert (= leicht), beschaedigt (= mittel), zerstoert (= stark). Katalogspalte „Verfallsstufe leicht/mittel/stark abgedeckt“: **ja** für alle Klinker-Wandsetformen. Zusätzlich 8 Teile × 4 Zustände ohne Varianten.
+Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `docs/qs/bilder_wandsets_v3/beispielwand_loch.jpg`, Note etwa 7; der Laufzeit-Wandbruch ist an den Wandbruch-Thread übergeben (`docs/qs/WANDBRUCH_SCHNITTSTELLE.md`).
+
+## Ehrliche Note v3 Klinker (streng)
+**8.** Gründe unter 9: kein Spielbild/Tafelvergleich zum 7-Days-Vorbild, Innenecke und Ziegelstirn fehlen, „stark“ ohne Moos/Algen/Ruß, nur eine Geometrie je Variante für die Teile (Halb/Viertel/Bruch), Dateigröße 0,5–1,3 MB je Block (Ziel unter 300 KB nur für Bruchblöcke des Laufzeitwegs). **Nicht als 9 freigegeben**; Blöcke sind im Index (gleiche IDs wie die v2-Blöcke, `dm:`) angemeldet, weil sie die schwächeren Vorgänger ersetzen.
+
+### Nachtrag 15.12. spaet: Nahtprobe Klinker v3b + PBR
+- UV: x-Flaechen mit waagerechten Lagen (glbbau._uv), Bricks097 mit Seitenverhaeltnis 2:1 (mat.uxs), Lagenmass 12/m. uv_pruefung: 235 geprueft, 0 Probleme.
+- PBR vollstaendig ja: 235/235 (Albedo + Normal OpenGL + ORM je texturiertem Slot; Pruefung in uv_pruefung.py, Liste _pbr_fehlend.json nur bei Luecken). Streiflicht-Nahbild zeigt wirksame Normalmap.
+- Nahtprobe: Aussenecke, Innenecke (Fugen laufen durch), Stoss mit gestuetzten Halb-Steinen, Giebel mit geschlossener 34-cm-Abdeckung ohne Stufen/Luecken, Krone. Ecke: Stirnflaeche in Moertelfarbe.
+- Selbstnote ehrlich 8,5 (Ziegelstempel in Nahsicht nur gemindert: Normal 45 %, Crop-Auswahl; Kante Spitze-zu-Abdeckung simpel).

@@ -45,6 +45,7 @@ def mat(mid, kachel_m, zust="heil", tint=None, name=None, rough_add=0.0, strengt
     orm = Image.fromarray(np.stack([ao, ro, me], -1).astype(np.uint8))
     nm_ = name or ("ls_%s_%s%s%s" % (mid.lower(), int(kachel_m * 100), "_t%d" % (abs(hash(tint)) % 9999) if tint else "", "_v" if zust == "verwittert" else ""))
     m = Mat(nm_, mid, custom=(_jpg(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))), _jpg(nm, 85), _jpg(orm)), metal=1.0, rough=1.0, uv=1.0 / kachel_m)
+    m.uxs = al.size[1] / al.size[0]          # nicht quadratische Quelle (Bricks097 2:1): u entsprechend stauchen, Ziegel bleiben im richtigen Seitenverhaeltnis
     _cache[key] = m; return m
 
 
@@ -70,7 +71,7 @@ def ziegel_crops(mid, n=6, fenster=(88, 36), seed=0):
     for y in range(0, H - h, 6):
         for x in range(0, W - w, 6):
             s = sat[y:y + h, x:x + w]; l = lum[y:y + h, x:x + w]
-            cands.append((s.mean() - 1.6 * s.std() - 0.004 * l.std(), x, y))
+            cands.append((s.mean() - 1.6 * s.std() - 0.004 * l.std() - 0.0025 * float(np.percentile(np.abs(l - l.mean()), 99)), x, y))
     cands.sort(reverse=True); out = []
     for sc, x, y in cands:
         if all(abs(x - a) > w or abs(y - b) > h for a, b, _, _ in out): out.append((x, y, w, h))
@@ -92,7 +93,10 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     if tint is not None:
         lum = a.mean(2, keepdims=True) / 255.0; a = np.clip(lum * 1.15 * np.array(tint, np.float32) + (a - a.mean(2, keepdims=True)) * 0.25, 0, 255)
     if zust != "heil": a = a * 0.8
-    nm = cut("NormalGL.jpg", "RGB"); ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
+    nm = cut("NormalGL.jpg", "RGB")
+    if "ziegel" in name or "klinker" in name:       # Poren/Dellen der Quelle als runde Stempel sichtbar: Normalen zu 45 % abflachen (Bild-QS 15.12.)
+        na = np.asarray(nm, np.float32); nm = Image.fromarray((na * 0.45 + np.array([128, 128, 255], np.float32) * 0.55).astype(np.uint8))
+    ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
     ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
     orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
     m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / kante_m)
@@ -122,7 +126,10 @@ def plank_mat(mid, seg, name, tint=None, zust="heil", breite_m=1.0, hoehe_m=0.13
     if tint is not None:
         lum = a.mean(2, keepdims=True) / 255.0; a = np.clip(lum * 1.2 * np.array(tint, np.float32) + (a - a.mean(2, keepdims=True)) * 0.35, 0, 255)
     if zust != "heil": a = a * 0.85
-    nm = cut("NormalGL.jpg", "RGB"); ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
+    nm = cut("NormalGL.jpg", "RGB")
+    if "ziegel" in name or "klinker" in name:       # Poren/Dellen der Quelle als runde Stempel sichtbar: Normalen zu 45 % abflachen (Bild-QS 15.12.)
+        na = np.asarray(nm, np.float32); nm = Image.fromarray((na * 0.45 + np.array([128, 128, 255], np.float32) * 0.55).astype(np.uint8))
+    ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
     ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
     orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
     m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / breite_m)
