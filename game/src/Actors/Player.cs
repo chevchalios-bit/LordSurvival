@@ -599,7 +599,7 @@ public partial class Player : CharacterBody3D
         if (hit >= 0)
         {
             // Wundart und Wucht aus data/waffen.json: bestimmen Blutmenge (VfxSystem.BloodFactor) und Trefferreaktion 10f
-            var wt = System.Enum.TryParse<Vfx.WoundType>(def.Wunde, out var w) ? w : Vfx.WoundType.Blunt;
+            var wt = WoundOf(def.Wunde);
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg, wt, def.Wucht) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
             Sim.Hit(hit, zone, wt, dmg, fwd, Random.Shared, def.Wucht / 0.55f);   // Wucht-Faktor: Rohr = 1
         }
@@ -612,6 +612,14 @@ public partial class Player : CharacterBody3D
             Rig?.HitStop(HitStopDauer(wucht));
             OnMeleeHit?.Invoke(new Vector3(Sim.X[hit], Sim.Y[hit] + 1.2f, Sim.Z[hit]), fwd, wucht);
         }
+    }
+
+    // Wundart je Waffe einmal aus der Zeichenkette lesen, danach 0 B je Treffer (Ober-QS PR 94: Enum.TryParse allokiert ~480 B)
+    private static readonly System.Collections.Generic.Dictionary<string, Vfx.WoundType> _wundArt = new();
+    private static Vfx.WoundType WoundOf(string name)
+    {
+        if (!_wundArt.TryGetValue(name, out var w)) _wundArt[name] = w = System.Enum.TryParse<Vfx.WoundType>(name, out var p) ? p : Vfx.WoundType.Blunt;
+        return w;
     }
 
     /// <summary>Haltemoment der Waffe beim Treffer: 7 Days ≈ 3–6 Bilder; hier 0,04 s (leicht) bis 0,09 s (schwer).</summary>
