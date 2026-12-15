@@ -1293,6 +1293,12 @@ public static partial class PoiBlocks
                     });
                 continue;
             }
+            if (set.StartsWith(PoiGlb.Vorsilbe, StringComparison.Ordinal))
+            {
+                // Eigener GLB-Block aus dem ls-poi-Format (Lord 15.12., Q15–Q17): "glb:<name>[:<grad>[:<zustand>]]", Modell aus PoiGlb.Dirs
+                PoiGlb.Setzen(st.Root, set, pos, dir, p.State);
+                continue;
+            }
             if (set.StartsWith("dm:"))
             {
                 // Bestimmtes Deko-Teil aus dem Deko-Satz (PR #63) mit fester Blickrichtung (Inneneinrichter 9.12.: Varianten je Raum gezielt wählen,
