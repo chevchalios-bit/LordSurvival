@@ -26,7 +26,7 @@ for p in sorted(glob.glob(os.path.join(src, "*.glb"))):
     bpy.context.scene.world = w
     sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.0; so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); so.rotation_euler = (math.radians(50), 0, math.radians(35))
     if os.environ.get("LS_STREIF"):   # Streiflicht: flach von links, damit Relief/Welle lesbar wird; Himmel dunkler
-        sun.energy = 4.5; so.rotation_euler = (math.radians(72), 0, math.radians(-62)); w.node_tree.nodes["Background"].inputs[1].default_value = 0.45
+        sun.energy = 4.5; so.rotation_euler = (math.radians(72), 0, math.radians(-62)); w.node_tree.nodes["Background"].inputs[0].default_value = (0.80, 0.88, 0.97, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
     # Blender: glTF +Z (vorn) = Blender -Y; Kamera schraeg von vorn-rechts-oben
     cam = bpy.data.cameras.new("c"); cam.lens = 45; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co)
     d = Vector((0.9, -1.1, float(os.environ.get("LS_ELEV", "0.55")))).normalized(); co.location = c + d * r * 1.9

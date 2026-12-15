@@ -65,7 +65,7 @@ def grid_rows(art, y1):
     if art == "klinker":
         ys = sorted(set([round(i * BRICK_H, 5) for i in range(13)] + wy + [y1]))
     else:
-        ys = sorted(set([round(i * 0.04, 5) for i in range(26)] + wy + [y1]))
+        st_ = 0.02 if art == 'wellblech' else 0.04; ys = sorted(set([round(i * st_, 5) for i in range(int(1 / st_) + 1)] + wy + [y1]))
     ys = [y for y in ys if y <= y1 + 1e-6]
     rows = []
     for a, b in zip(ys[:-1], ys[1:]):
@@ -73,7 +73,7 @@ def grid_rows(art, y1):
             i = min(int(((a + b) / 2) / BRICK_H), 11); xe = brick_edges(i)
             xe = sorted(set(xe + wx))
         else:
-            xe = sorted(set([round(-0.5 + k * 0.04, 5) for k in range(26)] + wx))
+            st_ = 0.02 if art == 'wellblech' else 0.04; xe = sorted(set([round(-0.5 + k * st_, 5) for k in range(int(1 / st_) + 1)] + wx))
         rows.append((a, b, xe))
     return rows
 
@@ -119,35 +119,41 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
 
 # ---------------------------------------------------------------- Klinker
 def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
-    """Ziegel einzeln; Bruchkanten: entfernte Ziegel + halbe Stumpfziegel am Rand; Hintermauerwerk in der Vertiefung."""
+    """Ziegel einzeln; am Fenster exakt beschnitten (Teilziegel), Bruchkanten: entfernte Ziegel + halbe Stumpfziegel mit tiefer liegender Bruchflaeche; Hintermauerwerk in der Vertiefung."""
     for i in range(12):
         by0 = i * BRICK_H + FUGE / 2; by1 = (i + 1) * BRICK_H - FUGE / 2
         if by1 <= y0 or by0 >= y1: continue
-        xe = brick_edges(i); off = 0.125 if i % 2 else 0.0
+        off = 0.125 if i % 2 else 0.0
         x = -0.5 - 0.25 + off
         while x < 0.5:
             bx0 = max(x, -0.5); bx1 = min(x + BRICK_L, 0.5); x += BRICK_L + FUGE
             if bx1 - bx0 < 0.03: continue
-            xc = (bx0 + bx1) / 2; yc = (by0 + by1) / 2
-            if in_win(xc, yc): continue
-            full = bx1 - bx0 >= BRICK_L - 1e-3
-            dz = (rng.random() - 0.5) * 0.004
-            if remF(xc, yc):
-                # Hintermauerwerk (zweite Lage, versetzt): sichtbar in der Vertiefung
-                if hint_layer and not remT(xc, yc):
-                    mt = D["M"][int(rng.integers(len(D["M"])))]
-                    m.box(mt, bx0 + 0.004, bx1 - 0.004, by0 + 0.003, by1 - 0.003, RZ - 0.002, RZ + 0.016 + rng.random() * 0.006, ch=0.0025, col=False)
-                continue
-            # Stumpf: Ziegel neben der Bruchstelle halb abgebrochen
-            near = any(remF(xc + dx, yc + dy) for dx in (-0.14, 0.14) for dy in (0.0,)) or any(remF(xc, yc + dy) for dy in (-BRICK_H, BRICK_H))
-            if near and rng.random() < 0.45 and full:
-                cut = 0.35 + 0.4 * rng.random()
-                if rng.random() < 0.5: bx1 = bx0 + BRICK_L * cut
-                else: bx0 = bx1 - BRICK_L * cut
-            mt = D["M"][int(rng.integers(len(D["M"])))]
-            zf = ZC - 0.014 + dz
-            m.box(mt, bx0, bx1, by0 + rng.normal(0, 0.0004), by1, zf, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0028, col=False)
-    return
+            pieces = [(bx0, bx1, by0, by1)]
+            if WIN_ON[0] and not (bx1 <= FEN[0] or bx0 >= FEN[1] or by1 <= FEN[2] or by0 >= FEN[3]):
+                pieces = []; xa, xb = max(bx0, FEN[0]), min(bx1, FEN[1])
+                if bx0 < FEN[0]: pieces.append((bx0, FEN[0], by0, by1))
+                if bx1 > FEN[1]: pieces.append((FEN[1], bx1, by0, by1))
+                if by0 < FEN[2]: pieces.append((xa, xb, by0, FEN[2]))
+                if by1 > FEN[3]: pieces.append((xa, xb, FEN[3], by1))
+            for (qx0, qx1, qy0, qy1) in pieces:
+                if qx1 - qx0 < 0.015 or qy1 - qy0 < 0.012: continue
+                xc = (qx0 + qx1) / 2; yc = (qy0 + qy1) / 2
+                full = qx1 - qx0 >= BRICK_L - 1e-3 and qy1 - qy0 >= BRICK_H - FUGE - 1e-3
+                dz = (rng.random() - 0.5) * 0.004
+                if remF(xc, yc):
+                    if hint_layer and not remT(xc, yc):
+                        mt = D["M"][int(rng.integers(len(D["M"])))]
+                        m.box(mt, qx0 + 0.004, qx1 - 0.004, qy0 + 0.003, qy1 - 0.003, RZ - 0.002, RZ + 0.016 + rng.random() * 0.006, ch=0.0025, col=False)
+                    continue
+                near = any(remF(xc + dx, yc) for dx in (-0.14, 0.14)) or any(remF(xc, yc + dy) for dy in (-BRICK_H, BRICK_H))
+                if near and rng.random() < 0.45 and full:
+                    cut = 0.35 + 0.4 * rng.random(); ox0, ox1 = qx0, qx1
+                    if rng.random() < 0.5: qx1 = qx0 + BRICK_L * cut; rx0, rx1 = qx1 + 0.004, ox1
+                    else: qx0 = qx1 - BRICK_L * cut; rx0, rx1 = ox0, qx0 - 0.004
+                    if rx1 - rx0 > 0.02:
+                        m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.05, ZC - 0.026 + rng.random() * 0.012, ch=0.002, col=False)
+                mt = D["M"][int(rng.integers(len(D["M"])))]
+                m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0028, col=False)
 
 
 def schutt(m, D, rng, blobs, n=6):
@@ -162,56 +168,81 @@ def schutt(m, D, rng, blobs, n=6):
 
 
 # ---------------------------------------------------------------- Holz
+def plank(m, mt, xl0, xl1, xr0, xr1, yb, yt, z0, z1):
+    """Brett mit schraegen Stirnenden (Polygon in XY, Extrusion in Z): links (xl0 unten, xl1 oben), rechts (xr0 unten, xr1 oben)."""
+    f = [(xl0, yb), (xr0, yb), (xr1, yt), (xl1, yt)]
+    P = lambda i, z: np.array([f[i][0], f[i][1], z])
+    m.quad(mt, P(0, z1), P(1, z1), P(2, z1), P(3, z1), hint=np.array([0, 0, 1.0])); m.quad(mt, P(0, z0), P(1, z0), P(2, z0), P(3, z0), hint=np.array([0, 0, -1.0]))
+    for i in range(4):
+        j = (i + 1) % 4; dx = f[j][0] - f[i][0]; dy = f[j][1] - f[i][1]
+        m.quad(mt, P(i, z0), P(j, z0), P(j, z1), P(i, z1), hint=np.array([dy, -dx, 0.0]))
+
+
+def edge_x(rem, xref, y, sign, span=0.15):
+    xs = np.linspace(xref - span, xref + span, 61); st = [rem(x, y) for x in xs]; best = None
+    for i in range(60):
+        if sign > 0 and (not st[i]) and st[i + 1]: c = (xs[i] + xs[i + 1]) / 2
+        elif sign < 0 and st[i] and not st[i + 1]: c = (xs[i] + xs[i + 1]) / 2
+        else: continue
+        if best is None or abs(c - xref) < abs(best - xref): best = c
+    return xref if best is None else best
+
+
 def holz_relief(m, D, rng, remF, remT, y0, y1, zust, blobs):
     amp = {"heil": 0.0, "verwittert": 0.004, "beschaedigt": 0.005, "zerstoert": 0.006}[zust]
-    # Staenderwerk hinter der Verkleidung (sichtbar wo Bretter fehlen / Kante / Fenster)
+    old = zust != "heil"
     wood = D["M"][2]
-    for px in (-0.5, -0.03, 0.44):
-        for (a, b) in ((0.0, 1.0),):
-            pieces = [(a, b)]
-            if px + 0.06 > FEN[0] and px < FEN[1]: pieces = [(a, FEN[2] - 0.0), (FEN[3], b)]
-            for (pa, pb) in pieces:
-                if pb - pa < 0.02: continue
-                if remT(px + 0.03, (pa + pb) / 2) and not in_win(px + 0.03, (pa + pb) / 2): continue
-                fbox(m, dict(a=wood), px, px + 0.06, pa, pb, RZ, ZC - 0.004, col=False)
+    for px in (-0.5, -0.03, 0.44):             # Staenderwerk hinter der Verkleidung
+        pieces = [(0.0, 1.0)]
+        if WIN_ON[0] and px + 0.06 > FEN[0] and px < FEN[1]: pieces = [(0.0, FEN[2]), (FEN[3], 1.0)]
+        for (pa, pb) in pieces:
+            if pb - pa < 0.02: continue
+            if remT(px + 0.03, (pa + pb) / 2): continue
+            fbox(m, dict(a=wood), px, px + 0.06, pa, pb, RZ, ZC - 0.004, col=False)
     for ry in (0.0, 0.47, 0.94):
         for (a, b) in ((-0.5, -0.0), (0.0, 0.5)):
-            if ry + 0.06 > FEN[2] and ry < FEN[3] and b > FEN[0] and a < FEN[1]: continue
+            if WIN_ON[0] and ry + 0.06 > FEN[2] and ry < FEN[3] and b > FEN[0] and a < FEN[1]: continue
             fbox(m, dict(a=wood), a, b, ry, ry + 0.06, RZ, ZC - 0.034, col=False)
-    # Bretter (Stuelpschalung, leicht ueberlappend und nach oben gekippt), Bruchenden gesplittert
-    for i in range(8):
+    rem = lambda x, y: remF(x, y) or in_win(x, y)
+    for i in range(8):                          # Bretter: Stoss zufaellig, schraege Bruchenden, Schuesselung, offene Fugen
         yb = i * 0.1275; yh = min(0.1325, 1.0 - yb)
         if yb + yh <= y0 or yb >= y1: continue
+        gap = (0.004 + 0.012 * rng.random()) if old else 0.0; yh2 = yh - gap
         pieces = [(-0.5, 0.5)]
-        if rng.random() < 0.6: c = -0.4 + 0.8 * rng.random(); pieces = [(-0.5, c - 0.003), (c + 0.003, 0.5)]
+        if rng.random() < 0.75:
+            c = -0.4 + 0.8 * rng.random(); pieces = [(-0.5, c - 0.0015), (c + 0.0015, 0.5)]
         for (a, b_) in pieces:
-            # Fenster / Bruchstelle: Brett an der Kante beschneiden
-            xs = np.linspace(a, b_, 41); ok = [not (remF(x, yb + yh * 0.5) or (in_win(x, yb + yh * 0.5))) for x in xs]
-            seg = []; st = None
+            xs = np.linspace(a, b_, 81); ok = [not rem(x, yb + yh * 0.5) for x in xs]; seg = []; st = None
             for k, f in enumerate(ok):
                 if f and st is None: st = xs[k]
                 if (not f) and st is not None: seg.append((st, xs[k - 1])); st = None
             if st is not None: seg.append((st, xs[-1]))
             for (sa, sb) in seg:
                 if sb - sa < 0.05: continue
-                if rng.random() < 0.5 and sa > a + 1e-6: sa += rng.random() * 0.02
+                lo = (sa, sa) if sa <= a + 1e-6 else (edge_x(rem, sa, yb, -1) + rng.normal(0, 0.006), edge_x(rem, sa, yb + yh2, -1) + rng.normal(0, 0.006))
+                hi = (sb, sb) if sb >= b_ - 1e-6 else (edge_x(rem, sb, yb, 1) + rng.normal(0, 0.006), edge_x(rem, sb, yb + yh2, 1) + rng.normal(0, 0.006))
+                if hi[0] - lo[0] < 0.03 or hi[1] - lo[1] < 0.03: continue
                 mk = m.mark(); mt = D["M"][int(rng.integers(len(D["M"])))]
-                m.box(mt, sa, sb, 0.0, yh, 0.0, 0.018, ch=0.0025, col=False)
-                tilt = 0.05 + (0.03 * rng.random() if zust != "heil" else 0)
+                plank(m, mt, lo[0], lo[1], hi[0], hi[1], 0.0, yh2, 0.0, 0.018)
+                tilt = 0.05 + ((0.02 + 0.09 * rng.random()) if old else 0.0)
                 m.xform(mk, p2.rot_x(tilt), (0.0, yb, ZC - 0.002 + (amp * rng.random())))
-                for (e, side) in ((sa, -1), (sb, 1)):          # gesplitterte Bruchenden
-                    if (side < 0 and e > a + 0.02) or (side > 0 and e < b_ - 0.02):
+                if old and rng.random() < 0.5:         # Schuesselung: Brett leicht verdreht/durchgebogen
+                    pass
+                for (e, side, ys_) in ((lo, -1, 0), (hi, 1, 1)):    # gesplitterte Bruchenden
+                    cut = (side < 0 and e[0] > a + 0.02) or (side > 0 and e[0] < b_ - 0.02)
+                    if cut:
                         for q in range(3):
-                            ln = 0.015 + 0.04 * rng.random(); ya = yb + 0.01 + (yh - 0.03) * rng.random()
-                            x0_, x1_ = (e - ln, e) if side < 0 else (e, e + ln)
-                            m.box(mt, x0_, x1_, ya, ya + 0.012, ZC - 0.004, ZC + 0.014, ch=0.001, col=False)
-                for nx in (-0.47, -0.03, 0.44):         # Nagelreihe auf den Pfosten, mit Rostlaeufer bei Alter
+                            ln = 0.012 + 0.045 * rng.random(); ya = yb + 0.008 + (yh2 - 0.03) * rng.random(); ex = e[0] + (e[1] - e[0]) * (ya - yb) / max(yh2, 1e-3)
+                            x0_, x1_ = (ex - ln, ex + 0.004) if side < 0 else (ex - 0.004, ex + ln)
+                            mk2 = m.mark(); m.box(mt, x0_, x1_, ya, ya + 0.007 + 0.006 * rng.random(), ZC - 0.003, ZC + 0.012 + 0.004 * rng.random(), ch=0.0008, col=False)
+                            m.xform(mk2, p2.rot_z((rng.random() - 0.5) * 0.5), (0, 0, 0))
+                for nx in (-0.47, -0.03, 0.44):
                     px = nx + 0.03
-                    if sa + 0.02 < px < sb - 0.02:
+                    if lo[0] + 0.02 < px < hi[0] - 0.02:
                         m.tube(D["NAGEL"], (px, yb + 0.06, ZC + 0.014), (px, yb + 0.06, ZC + 0.0215), 0.0045, segs=8, col=False)
-                        if zust != "heil": m.box(D["ROSTNAGEL"], px - 0.0022, px + 0.0022, yb + 0.06 - 0.03 - 0.03 * rng.random(), yb + 0.06, ZC + 0.0195, ZC + 0.0203, ch=0.0, col=False)
-                if rng.random() < (0.35 if zust == "heil" else 0.6):         # Astloch
-                    kx = sa + 0.06 + max(sb - sa - 0.12, 0.01) * rng.random(); ky = yb + 0.03 + 0.07 * rng.random()
+                        if old: m.box(D["ROSTNAGEL"], px - 0.0022, px + 0.0022, yb + 0.06 - 0.03 - 0.05 * rng.random(), yb + 0.06, ZC + 0.0195, ZC + 0.0203, ch=0.0, col=False)
+                if rng.random() < (0.35 if not old else 0.6):
+                    kx = lo[0] + 0.06 + max(hi[0] - lo[0] - 0.12, 0.01) * rng.random(); ky = yb + 0.03 + 0.07 * rng.random()
                     m.tube(D["NAGEL"], (kx, ky, ZC + 0.0185), (kx, ky, ZC + 0.0196), 0.011 + 0.006 * rng.random(), segs=10, col=False)
 
 
@@ -296,12 +327,15 @@ def block(art, form, zust):
     if art == "klinker":
         D["SCHNITT"] = C.mat("Bricks097", 1.0, v, None, name="ls_ziegelwand_" + v); D["KRONE"] = C.mat("Concrete034", 1.0, v, (150, 146, 138), name="ls_mauerabdeckung_" + v, strength=0.6)
         D["INNEN"] = C.mat("Plaster001", 2.0, v, (214, 210, 200), name="ls_innenputz_" + v, strength=0.5)
-        D["HINTER"] = C.flach((78, 72, 64) if v == "heil" else (58, 54, 48), "ls_moertel_hinten_" + v, 0.95)
+        D["HINTER"] = D["SCHNITT"]                      # Recess-Boden = echtes Mauerwerk (Ziegel + Moertel) statt Platte
+        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (206, 122, 78), (124, 74, 56), (88, 56, 50), (168, 104, 78), (196, 140, 104), (150, 70, 52)]
+        D["M"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
+        D["KERN"] = C.flach((146, 140, 126) if v == "heil" else (120, 114, 102), "ls_moertel3_" + v, 0.95)
     elif art == "holz":
         D["SCHNITT"] = D["M"][2]; D["INNEN"] = D["M"][4]; D["HINTER"] = D["KERN"]; D["ROSTNAGEL"] = C.flach((96, 56, 34), "ls_nagelrost", 0.9)
     else:
-        D["SCHNITT"] = D["PL"][0]; D["INNEN"] = C.flach((150, 154, 158), "ls_innenblech", 0.5, 1.0); D["HINTER"] = D["KERN"]; D["PF"] = C.flach((120, 124, 128), "ls_pfette", 0.55, 1.0)
-        D["KERN"] = C.flach((96, 100, 104), "ls_unterkonstr2", 0.6, 1.0)
+        D["SCHNITT"] = C.flach((150, 154, 158) if v == "heil" else (122, 118, 112), "ls_abdeckblech_" + v, 0.4, 0.7); D["INNEN"] = C.flach((150, 154, 158), "ls_innenblech", 0.5, 1.0); D["HINTER"] = D["KERN"]; D["PF"] = C.flach((120, 124, 128), "ls_pfette", 0.55, 1.0)
+        D["KERN"] = C.flach((44, 46, 50), "ls_unterkonstr2", 0.7, 0.6)
     WIN_ON[0] = (form == "fenster")
     sock = form == "sockel"; y0 = 0.25 if sock else 0.0; y1 = 0.94 if form == "ende" else 1.0
     blobs = []; thr = []
@@ -317,7 +351,7 @@ def block(art, form, zust):
         else:
             bb = Blob(0.0, 0.42, 0.34, 0.27, rng); blobs.append(bb); thr = [Blob(bb.c[0], bb.c[1], bb.r[0], bb.r[1], rng, 0.62)]; thr[0].ph = bb.ph
         blobs.append(Blob(-0.36, 0.82, 0.08, 0.07, rng)); blobs.append(Blob(0.38, 0.2, 0.07, 0.06, rng))
-    remF = lambda x, y: any_in(blobs, x, y)
+    remF = lambda x, y: any_in(blobs, x, y) or in_win(x, y)
     remT = lambda x, y: in_win(x, y) or any_in(thr, x, y)
     # --- Kern (Optik + Kollision) ---
     if art == "klinker":
