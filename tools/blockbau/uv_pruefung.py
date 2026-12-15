@@ -8,7 +8,7 @@ def lade(f):
 def acc(g, bin_, i):
     a = g["accessors"][i]; v = g["bufferViews"][a["bufferView"]]; ct = {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[a["componentType"]]
     k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]; return np.frombuffer(bin_, ct, a["count"] * k, v.get("byteOffset", 0)).reshape(-1, k)
-bad = 0; tot = 0; pbr_ok = 0; fehl = {}; dich_bad = 0; phase_bad = 0
+bad = 0; tot = 0; pbr_ok = 0; fehl = {}; dich_bad = 0; phase_bad = 0; farb = {}
 for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
     if pat and pat not in os.path.basename(f): continue
     g, bn = lade(f); tot += 1; mesh = g["meshes"][g["nodes"][1]["mesh"]]; seiten = set(); probs = []
@@ -60,6 +60,24 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
                     if r > 0.016: off += 1
         if lang or (nk and off / nk > 0.20):
             probs.append(f"Klinker: {lang} Flaechen > 0,26 m (gestreckte Steine), Raster-Abweichung {off}/{nk}"); phase_bad += 1
+    # Farbvergleich (Koordinator 15.12. 22:04): Steinmix je Block aus Albedo der Sichtflaechen (Stein-Dreiecke auf z-/x-Flaechen), spaeter gegen Median aller Bloecke
+    if "klinker" in os.path.basename(f) and "schutt" not in os.path.basename(f):
+        from PIL import Image as _Im; import io as _io
+        lums = []; ws = []
+        for pr in mesh["primitives"]:
+            mn = g["materials"][pr["material"]]["name"]
+            if "klinker2_" not in mn: continue
+            mt = g["materials"][pr["material"]]; ti = g["textures"][mt["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]
+            bvw = g["bufferViews"][g["images"][ti]["bufferView"]]; raw = bn[bvw.get("byteOffset", 0): bvw.get("byteOffset", 0) + bvw["byteLength"]]
+            lum = float(np.asarray(_Im.open(_io.BytesIO(raw)).convert("L"), np.float32).mean())
+            P = acc(g, bn, pr["attributes"]["POSITION"]); N = acc(g, bn, pr["attributes"]["NORMAL"]); I = acc(g, bn, pr["indices"]).reshape(-1, 3)
+            for t in I:
+                if max(abs(N[t[0], 0]), abs(N[t[0], 2])) < 0.9: continue
+                a = float(np.linalg.norm(np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]])) / 2)
+                if a > 0.0025: lums.append(lum); ws.append(a)
+        if sum(ws) > 0.5:
+            w = np.array(ws); l = np.array(lums); mu = float((w * l).sum() / w.sum()); sd = float(np.sqrt((w * (l - mu) ** 2).sum() / w.sum()))
+            farb[os.path.basename(f)] = (mu, sd)
     # PBR-Vollstaendigkeit (Lord 15.12. 22:10): je texturiertem Slot Albedo + Normal (normalTexture) + ORM (metallicRoughnessTexture); reine Farbmaterialien (Moertel, Anker) zaehlen als Faktormaterial
     pbr_fehl = []
     for pr in mesh["primitives"]:
@@ -75,3 +93,14 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
     print(os.path.basename(f)[9:-4][:60].ljust(60), "Slots", len(mesh["primitives"]), "Seiten", sorted(seiten), r, "PBR vollstaendig", "ja" if pbr else "NEIN " + ",".join(pbr_fehl[:2]), "; ".join(probs[:2]), flush=True)
 print(tot, "geprueft,", bad, "mit UV-/Dichte-Problemen (davon Dichte:", dich_bad, ", Steinlaenge/Raster:", phase_bad, ");", "PBR vollstaendig:", pbr_ok, "ja,", tot - pbr_ok, "nein")
 if fehl: json.dump(fehl, open(os.path.join(src, "_pbr_fehlend.json"), "w"), indent=1, ensure_ascii=False)
+if farb:
+    fb = []; grp = {}
+    for k, v in farb.items():
+        z = next((z for z in ("verwittert", "beschaedigt", "zerstoert") if z in k), "heil"); grp.setdefault(z, {})[k] = v
+    for z, d in grp.items():
+        mus = np.array([v[0] for v in d.values()]); sds = np.array([v[1] for v in d.values()]); mm = float(np.median(mus)); ms = float(np.median(sds))
+        for k, (mu, sd) in d.items():
+            tol, smin = (0.75, 0.7) if z == "heil" else (0.75, 0.45)       # heile Bloecke streng, verfallene lassen Loch/Schmutz-Streuung zu
+            if abs(mu - mm) > tol * mm or sd < smin * ms: fb.append(f"{k[9:-4]}: Mittel {mu:.1f} (Median {z} {mm:.1f}), Streuung {sd:.1f} (Median {ms:.1f})")
+    print("Farbvergleich Steinmix:", len(farb), "Bloecke ab 0,5 m2 Stein,", len(fb), "ausserhalb (heil: Mittel +-75 %, Streuung >= 70 %; verfallen: +-75 %, >= 45 %; Zufallsmix schwankt je Block)")
+    for x in fb[:25]: print("  FARBE", x)

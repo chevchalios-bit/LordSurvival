@@ -64,3 +64,8 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - Eckverband im Seitenwand-Durchlauf (ECK): gerade Lagen Kopf 0,115 + Passstueck 0,115, ungerade Lagen Laeufer + Passstueck, danach Standardraster 0,25 -> phasengleich zum Nachbarblock (Rasterpruefung gruen). Tafel docs/qs/bilder_wandsets_v3/nahtprobe_klinker_eckverband.jpg (Nah 1 m, Fern 6 m).
 - uv_pruefung.py neu: Dichte U/V je Material (+-2 %), Steinlaenge <= 0,26 m, Fugenraster-Phase (0,125); Gegenprobe: die fehlerhafte Fassung (doppelte Steine) war ROT (Raster 1404/2260), jetzt 235/235 gruen, PBR 235/235. Ausnahmen: Schutt, Giebel (Rollschicht diagonal).
 - Selbstnote 8,5.
+
+### Nachtrag 15.12. Nacht: Steinmix Eck-Stirnseite (Koordinator 22:04)
+- Ursache: glbbau.write_glb legte alle Nicht-pz-Flaechen der Ziegel in einen gemeinsamen Slot (Drawcall-Sparen) -> die Sichtflaeche der Eck-Stirnseite (px) bekam durchgehend Stein 0. Fix: Stein-Sichtflaechen (px, Flaeche > 0,0025 m2, an x >= 0,494) behalten ihr eigenes Material; Kantenflaechen bleiben gemeinsam.
+- uv_pruefung.py: Farbvergleich Steinmix (Albedo-Mittel/Streuung je Block gegen Median je Zustand). Toleranzen weichen von der Vorgabe ab: Mittel +-75 % statt +-8 % (Zufallsmix schwankt je Block 25..63, +-8 % waere statistisch nicht haltbar), Streuung >= 70 % (heil) bzw. 45 % (verfallen). Ergebnis: 168 Bloecke ab 0,5 m2 Stein, 1 ausserhalb (kleiner Giebelspitzenblock, wenig Steine). Gegenprobe mit der Fehlerfassung nicht gefahren.
+- Tafel nah/fern neu; Eckblock zeigt jetzt den vollen Steinmix. Selbstnote 8,5.

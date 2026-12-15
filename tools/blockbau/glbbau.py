@@ -247,7 +247,8 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 for k, tri in enumerate(Ia):
                     sd = ("p" if sg[k] else "n") + "xyz"[ax_[k]]
                     if mat.name.startswith(_BRUCH_MATS): sd = "bruch"
-                    mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
+                    stone = sd == "px" and float(Pa[tri][:, 0].min()) >= 0.494 and float(np.linalg.norm(np.cross(Pa[tri[1]] - Pa[tri[0]], Pa[tri[2]] - Pa[tri[0]])) / 2) > 0.0025      # Sichtflaeche eines Steins an der Eck-Stirnseite behaelt den eigenen Steinmix (Bild-QS 15.12. 22:04)
+                    mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and not stone and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
                     D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[]))
                     o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3)
             items = [(mt, sd, d) for (mt, sd), d in acc.items()]
