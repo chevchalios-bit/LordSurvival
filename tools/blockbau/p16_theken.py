@@ -80,37 +80,6 @@ def _details(name, m, lo, hi, h):
         for y in (0.28, h - 0.2):
             m.tube(SCHR, (x, y - 0.035, zf + 0.004), (x, y + 0.035, zf + 0.004), 0.009, segs=8, col=False)
             m.box(SCHR, x - 0.006 * d, x + 0.02 * d, y - 0.022, y + 0.022, zf, zf + 0.003, ch=0.001, col=False)
-    # Kleindetails auf der Platte je Stil (alle <= 12 cm): Kartenhalter, Kartenleser, Klingel
-    def kartenhalter(x, mat, ry=0.0):
-        mk = m.mark()
-        m.box(SCHR, -0.045, 0.045, 0.0, 0.006, -0.012, 0.012, ch=0.001, col=False)              # Alu-Fuss
-        m.box(SCHR, -0.045, 0.045, 0.006, 0.026, 0.008, 0.012, ch=0.001, col=False)               # Halteleiste vorn
-        m.box(SCHR, -0.045, -0.041, 0.006, 0.06, -0.004, 0.0, ch=0.0005, col=False)               # Seitenstege
-        m.box(SCHR, 0.041, 0.045, 0.006, 0.06, -0.004, 0.0, ch=0.0005, col=False)
-        mc = m.mark(); m.box(mat, -0.039, 0.039, 0.0, 0.052, -0.004, -0.001, ch=0.0003, col=False); m.xform(mc, p2.rot_x(0.0), (0, 0.012, 0.0))
-        m.xform(mk, p2.rot_x(-0.32) @ p2.rot_y(ry), (x, h + 0.003, T0 + 0.1))
-    karten = {"baeckerei_glas": ("Roggenbrot", "3,40"), "metzger_vitrine": ("Hack 500 g", "4,90"), "apotheke_hv": ("Rezeptfrei", "Fragen Sie uns"), "bank_panzerglas": ("Schalter 2", "bitte warten")}
-    if sty in karten:
-        for i, x in enumerate((-0.3, 0.2)):
-            t1, t2 = karten[sty]
-            cm = p2.schild_mat("ls_theke_karte_%s_%d" % (sty, i), (236, 232, 212) if sty != "bank_panzerglas" else (210, 222, 236), (t1, t2), (40, 40, 44), (150, 40, 40) if sty == "metzger_vitrine" else None, seed=3 + i, W=256, H=160)
-            kartenhalter(x, cm, 0.1 * (1 if i == 0 else -1))
-    if sty == "kasse":   # Kartenleser mit Display und Tasten, Bon-Spiess
-        mk = m.mark()
-        m.box(SCHWARZ, -0.05, 0.05, 0.0, 0.022, -0.035, 0.035, ch=0.004, col=False)
-        m.box(SCHR, -0.04, 0.04, 0.022, 0.026, 0.004, 0.03, ch=0.001, col=False)
-        for kx in (-0.025, 0.0, 0.025):
-            for kz in (-0.02, -0.005): m.box(SCHR, kx - 0.007, kx + 0.007, 0.022, 0.026, kz - 0.006, kz + 0.006, ch=0.001, col=False)
-        m.xform(mk, p2.rot_x(-0.25), (-0.3, h + 0.004, T0 + 0.1))
-        m.box(SCHR, 0.2 - 0.03, 0.2 + 0.03, h, h + 0.008, T0 + 0.07, T0 + 0.13, ch=0.002, col=False)
-        m.tube(SCHR, (0.2, h + 0.008, T0 + 0.1), (0.2, h + 0.12, T0 + 0.1), 0.0025, segs=6, col=False)
-    if sty == "annahme":   # Tischklingel + Stifthalter
-        m.tube(SCHR, (-0.28, h, T0 + 0.1), (-0.28, h + 0.012, T0 + 0.1), 0.04, segs=16, col=False)
-        m.tube(SCHR, (-0.28, h + 0.012, T0 + 0.1), (-0.28, h + 0.03, T0 + 0.1), 0.03, segs=16, col=False, r1=0.012)
-        m.tube(SCHR, (-0.28, h + 0.03, T0 + 0.1), (-0.28, h + 0.042, T0 + 0.1), 0.007, segs=8, col=False)
-        m.tube(SCHWARZ, (0.2, h, T0 + 0.1), (0.2, h + 0.09, T0 + 0.1), 0.03, segs=14, col=False)
-        for k, (dx, dz) in enumerate(((-0.012, 0.0), (0.012, 0.008), (0.0, -0.012))):
-            m.tube(SCHR if k else PREIS, (0.2 + dx, h + 0.05, T0 + 0.1 + dz), (0.2 + dx * 1.6, h + 0.13, T0 + 0.1 + dz * 1.6), 0.004, segs=6, col=False)
     if sty == "kasse":   # Kassenschublade oben (herausgezogen ein Stueck) mit Griff
         m.box(SCHR, -0.4, 0.4, h - 0.27, h - 0.215, T0 + 0.02, T0 + 0.04, ch=0.003, col=False)
         m.tube(SCHR, (-0.1, h - 0.243, T0 + 0.06), (0.1, h - 0.243, T0 + 0.06), 0.008, segs=8, col=False)
