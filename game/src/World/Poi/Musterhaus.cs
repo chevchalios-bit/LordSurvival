@@ -272,7 +272,8 @@ internal static class Musterhaus
         foreach (int lz in new[] { -1, 0 })
         {
             var (x, z) = L(4, lz);
-            for (int y = Y - 1; y <= ridge + 1; y++) Put(p, x, y, z, y > ridge - 1 && lz == -1 ? BShape.Schornstein : BShape.Block, PlinthMat, 0, Part.Wand);
+            // Wandzelle L(4,0): nur bis Oberkante Feuerstelle Ziegel (Rückwand), darüber bleibt die normale Außenwand – innen kein Pfeiler über dem Kamin
+            for (int y = Y - 1; y <= ridge + 1; y++) { if (lz == 0 && y > Y + 1) continue; Put(p, x, y, z, y > ridge - 1 && lz == -1 ? BShape.Schornstein : BShape.Block, PlinthMat, 0, Part.Wand); }
             if (lz == -1) p.Ground.Add((x, Y - 1, z));
         }
         {
