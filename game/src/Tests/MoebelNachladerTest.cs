@@ -29,6 +29,24 @@ public static class MoebelNachladerTest
         MoebelNachlader.Vergessen(haus); haus.Free();
         bool ok = vorher == 0 && fern == 0 && nah == 2 && cacheNah == 1 && sicht == 40f && spanne == 1 && cacheFern == 0 && geladenFern == 0;
         res.Add(("MoebelNachladen", ok, $"angemeldet {vorher}, fern {fern}, nah {nah} (Cache {cacheNah}, Sicht {sicht} m), 68 m geladen {spanne}, 88 m Cache {cacheFern}"));
+        // Abbruch mitten im Laden: Cache-Eintrag ohne Nutzer darf nach Verlassen der Reichweite nicht stehen bleiben
+        var h2 = new Node3D { Position = new Vector3(400, 0, 0) };
+        MoebelNachlader.Anmelden(h2, datei, new Transform3D(Basis.Identity, Vector3.Zero));
+        MoebelNachlader.TestCacheFuellen(datei, GD.Load<PackedScene>($"res://assets/moebel_muster/{datei}.glb"));
+        MoebelNachlader.TestWartet(h2, true);
+        int cacheVor = MoebelNachlader.SzenenImCache;
+        MoebelNachlader.Takt(new Vector3(400, 2, 200), true);   // 198 m: weit weg
+        int cacheNach = MoebelNachlader.SzenenImCache;
+        MoebelNachlader.Vergessen(h2); h2.Free();
+        res.Add(("MoebelNachladen Abbruch räumt Cache", cacheVor == 1 && cacheNach == 0, $"Cache vorher {cacheVor}, nachher {cacheNach}"));
+        // Verdrahtung: PoiBlocks muss Möbel über den Nachlader anlegen (zurück auf Instantiate → rot)
+        string src = ProjectSettings.GlobalizePath("res://src/World/PoiBlocks.cs");
+        if (System.IO.File.Exists(src))
+        {
+            string t = System.IO.File.ReadAllText(src);
+            bool drin = t.Contains("MoebelNachlader.Anmelden(") && !t.Contains("moebel_muster/{file}.glb\").Instantiate");
+            res.Add(("MoebelNachladen Verdrahtung PoiBlocks", drin, drin ? "PoiBlocks → MoebelNachlader.Anmelden, kein direktes Instantiate" : "PoiBlocks lädt Möbel wieder direkt"));
+        }
         return res;
     }
 }

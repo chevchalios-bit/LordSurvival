@@ -15,3 +15,7 @@ Dateien: src/Render/MoebelNachlader.cs, src/Tests/MoebelNachladerTest.cs, TestRu
 - Test MoebelNachladen grün (angemeldet 0, fern 0, nah 2, 68 m geladen 1, 88 m Cache 0); LS_TEST-Lauf 22/22.
 - Build 0 Fehler. Stadt-Messlauf Cloud läuft mit und ohne Schalter (Welt spielbar 19,6 s / 20,0 s, headless, keine VRAM-Aussage).
 - NICHT belegt (nur PC): VRAM Stadt R1, Ladezeit, Nachladeruckler (Regel R: kein Hauptfadenstoß >13,99 ms), Pop-in durch Fenster bei 50–60 m. Bild-QS: Fensterbild 50–60 m vor/nach fehlt noch.
+
+## Nachtrag Code-QS P2 (15.12.)
+- Cache-Eintrag nach Abbruch: Verwerfe() nimmt Szenen ohne Nutzer aus dem Cache, wenn ein noch ladendes Haus die Reichweite (>75 m) verlässt. Test „Abbruch räumt Cache“: vorher 1, nachher 0.
+- Verdrahtungstest „PoiBlocks“ prüft Anmelden-Aufruf und kein direktes Instantiate. Gegenprobe: PoiBlocks auf Instantiate zurück → FEHLER (23/1), wieder zurück → 24/0.

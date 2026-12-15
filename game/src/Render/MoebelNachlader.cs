@@ -94,6 +94,7 @@ public partial class MoebelNachlader : Node
             float d = (m - kamera).Length();
             if (!h.Geladen && d < LadenAb) Lade(h, blockierend);
             else if (h.Geladen && d > EntladenAb) Entlade(h);
+            else if (!h.Geladen && h.Wartet && d > EntladenAb) Verwerfe(h);   // Abbruch mitten im Laden: Cache-Einträge ohne Nutzer nicht stehen lassen
         }
         if (weg != null) foreach (var w in weg) { var h = _haeuser[w]; h.Knoten.Clear(); Entlade(h); _haeuser.Remove(w); }
     }
@@ -123,6 +124,16 @@ public partial class MoebelNachlader : Node
         h.Geladen = true; h.Wartet = false;
     }
 
+    /// Haus verlässt die Reichweite, bevor es fertig geladen war: Szenen, die kein geladenes Haus nutzt, aus dem Cache nehmen.
+    static void Verwerfe(Haus h)
+    {
+        foreach (var (datei, _) in h.Teile)
+        {
+            if (_zahl.GetValueOrDefault(datei) <= 0) { _cache.Remove(datei); _angefragt.Remove(datei); }
+        }
+        h.Wartet = false;
+    }
+
     static void Entlade(Haus h)
     {
         if (!h.Geladen) return;
@@ -138,4 +149,6 @@ public partial class MoebelNachlader : Node
     public static void Vergessen(Node3D wurzel) => Abmelden(wurzel);
     public static int HaeuserGeladen { get { int n = 0; foreach (var h in _haeuser.Values) if (h.Geladen) n++; return n; } }
     public static int SzenenImCache => _cache.Count;
+    public static void TestCacheFuellen(string datei, PackedScene ps) => _cache[datei] = ps;
+    public static void TestWartet(Node3D wurzel, bool w) { if (_haeuser.TryGetValue(wurzel, out var h)) h.Wartet = w; }
 }
