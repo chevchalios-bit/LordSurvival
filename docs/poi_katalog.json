@@ -17289,6 +17289,12 @@
         "tiefe": 0.403
       },
       {
+        "id": "ls_block_abbruchhammer_1x1",
+        "breite": 0.631,
+        "hoehe": 1.094,
+        "tiefe": 0.165
+      },
+      {
         "id": "ls_block_ablaufrinne_ecke",
         "breite": 1,
         "hoehe": 1.002,
@@ -17311,6 +17317,18 @@
         "breite": 1.04,
         "hoehe": 1.065,
         "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_aktenschrank_gruen_1x1",
+        "breite": 0.925,
+        "hoehe": 1.849,
+        "tiefe": 0.522
+      },
+      {
+        "id": "ls_block_ampel_einfach_1x1",
+        "breite": 0.887,
+        "hoehe": 5.102,
+        "tiefe": 0.797
       },
       {
         "id": "ls_block_ampel_mast_1x3",
@@ -17439,6 +17457,12 @@
         "tiefe": 0.517
       },
       {
+        "id": "ls_block_barhocker_set_1x1",
+        "breite": 2.359,
+        "hoehe": 0.753,
+        "tiefe": 0.377
+      },
+      {
         "id": "ls_block_baustellen_geruest_2x2",
         "breite": 2,
         "hoehe": 2,
@@ -17461,6 +17485,12 @@
         "breite": 0.854,
         "hoehe": 1.004,
         "tiefe": 0.495
+      },
+      {
+        "id": "ls_block_bewehrungsschere_1x1",
+        "breite": 0.539,
+        "hoehe": 0.2,
+        "tiefe": 0.346
       },
       {
         "id": "ls_block_boden_falltuer_stahl_2x2",
@@ -17499,6 +17529,12 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_bohrmaschine_1x1",
+        "breite": 0.271,
+        "hoehe": 0.251,
+        "tiefe": 0.091
+      },
+      {
         "id": "ls_block_boombox_1x1",
         "breite": 0.723,
         "hoehe": 0.47,
@@ -17527,6 +17563,12 @@
         "breite": 2,
         "hoehe": 2,
         "tiefe": 2.12
+      },
+      {
+        "id": "ls_block_brotdose_1x1",
+        "breite": 0.159,
+        "hoehe": 0.279,
+        "tiefe": 0.356
       },
       {
         "id": "ls_block_bunker_luke_stahl_1x1",
@@ -17787,6 +17829,12 @@
         "tiefe": 0.815
       },
       {
+        "id": "ls_block_etagenbett_1x1",
+        "breite": 2,
+        "hoehe": 1.67,
+        "tiefe": 1.494
+      },
+      {
         "id": "ls_block_fahnenmast_1x6",
         "breite": 0.7,
         "hoehe": 6.22,
@@ -17863,6 +17911,12 @@
         "breite": 0.432,
         "hoehe": 1.095,
         "tiefe": 0.498
+      },
+      {
+        "id": "ls_block_farbeimer_1x1",
+        "breite": 0.407,
+        "hoehe": 0.364,
+        "tiefe": 0.442
       },
       {
         "id": "ls_block_fass_explosiv_1x1",
@@ -18067,6 +18121,12 @@
         "breite": 0.35,
         "hoehe": 1.054,
         "tiefe": 0.353
+      },
+      {
+        "id": "ls_block_gasflasche_hoch_1x1",
+        "breite": 0.446,
+        "hoehe": 1.524,
+        "tiefe": 0.446
       },
       {
         "id": "ls_block_gasflaschenkaefig_3x2",
@@ -18339,6 +18399,12 @@
         "tiefe": 0.097
       },
       {
+        "id": "ls_block_hubwagen_1x1",
+        "breite": 1.407,
+        "hoehe": 1.132,
+        "tiefe": 0.474
+      },
+      {
         "id": "ls_block_hydrant_doppel_1x1",
         "breite": 0.874,
         "hoehe": 0.8,
@@ -18349,6 +18415,12 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 0.992
+      },
+      {
+        "id": "ls_block_infusionsstaender_1x1",
+        "breite": 0.425,
+        "hoehe": 1.001,
+        "tiefe": 0.403
       },
       {
         "id": "ls_block_innentuer_holz_1x2",
@@ -18591,6 +18663,12 @@
         "tiefe": 3.884
       },
       {
+        "id": "ls_block_klappsitz_theater_1x1",
+        "breite": 0.708,
+        "hoehe": 0.82,
+        "tiefe": 0.489
+      },
+      {
         "id": "ls_block_klima_aussengeraet_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -18703,6 +18781,12 @@
         "breite": 1,
         "hoehe": 0.992,
         "tiefe": 1
+      },
+      {
+        "id": "ls_block_leiter_alu_1x1",
+        "breite": 0.621,
+        "hoehe": 1.898,
+        "tiefe": 0.172
       },
       {
         "id": "ls_block_leiter_holz_1x1",
@@ -18855,10 +18939,22 @@
         "tiefe": 3
       },
       {
+        "id": "ls_block_messstativ_1x1",
+        "breite": 0.193,
+        "hoehe": 1.244,
+        "tiefe": 0.179
+      },
+      {
         "id": "ls_block_mikrowelle_alt_1x1",
         "breite": 1.074,
         "hoehe": 0.526,
         "tiefe": 0.746
+      },
+      {
+        "id": "ls_block_mischer_bau_1x1",
+        "breite": 1.835,
+        "hoehe": 1.363,
+        "tiefe": 0.96
       },
       {
         "id": "ls_block_muellcontainer_gross_2x1",
@@ -18957,6 +19053,12 @@
         "tiefe": 0.24
       },
       {
+        "id": "ls_block_poller_pbr_1x1",
+        "breite": 0.227,
+        "hoehe": 1.159,
+        "tiefe": 0.227
+      },
+      {
         "id": "ls_block_poller_rotweiss_1x1",
         "breite": 0.24,
         "hoehe": 0.91,
@@ -19029,6 +19131,12 @@
         "tiefe": 0.337
       },
       {
+        "id": "ls_block_propantank_bau_1x1",
+        "breite": 0.289,
+        "hoehe": 0.459,
+        "tiefe": 0.289
+      },
+      {
         "id": "ls_block_pylon_supermarkt_1x8",
         "breite": 1,
         "hoehe": 8.04,
@@ -19045,6 +19153,12 @@
         "breite": 1.2,
         "hoehe": 0.79,
         "tiefe": 0.2
+      },
+      {
+        "id": "ls_block_regal_holz_schlicht_1x1",
+        "breite": 0.833,
+        "hoehe": 1.849,
+        "tiefe": 0.417
       },
       {
         "id": "ls_block_regal_stahlrahmen_a_1x2",
@@ -19443,6 +19557,12 @@
         "tiefe": 0.947
       },
       {
+        "id": "ls_block_schubkarre_bau_1x1",
+        "breite": 1.847,
+        "hoehe": 0.844,
+        "tiefe": 0.758
+      },
+      {
         "id": "ls_block_schubkarre_industrie_1x1",
         "breite": 0.747,
         "hoehe": 0.839,
@@ -19459,6 +19579,12 @@
         "breite": 3,
         "hoehe": 2,
         "tiefe": 1.54
+      },
+      {
+        "id": "ls_block_schutzhelm_1x1",
+        "breite": 0.224,
+        "hoehe": 0.176,
+        "tiefe": 0.287
       },
       {
         "id": "ls_block_schweisstisch_2x1",
@@ -19525,6 +19651,18 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 1.047
+      },
+      {
+        "id": "ls_block_spind_rostig_schluessel_1x1",
+        "breite": 0.736,
+        "hoehe": 1.794,
+        "tiefe": 0.666
+      },
+      {
+        "id": "ls_block_spind_schmutzig_1x1",
+        "breite": 0.5,
+        "hoehe": 2,
+        "tiefe": 0.522
       },
       {
         "id": "ls_block_sprengmine_boden_1x1",
@@ -19971,16 +20109,34 @@
         "tiefe": 0.546
       },
       {
+        "id": "ls_block_tisch_sperrholz_1x1",
+        "breite": 1.607,
+        "hoehe": 0.996,
+        "tiefe": 0.799
+      },
+      {
         "id": "ls_block_tisch_stuehle_aussen_2x2",
         "breite": 0.742,
         "hoehe": 0.858,
         "tiefe": 1.717
       },
       {
+        "id": "ls_block_toilette_1x1",
+        "breite": 0.37,
+        "hoehe": 0.702,
+        "tiefe": 0.642
+      },
+      {
         "id": "ls_block_trafo_schaltanlage_1x2",
         "breite": 1,
         "hoehe": 2,
         "tiefe": 0.96
+      },
+      {
+        "id": "ls_block_trennschleifer_1x1",
+        "breite": 0.906,
+        "hoehe": 0.475,
+        "tiefe": 0.318
       },
       {
         "id": "ls_block_tresor_schliessfach_1x2",

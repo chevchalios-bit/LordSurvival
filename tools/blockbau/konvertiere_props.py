@@ -1,15 +1,15 @@
 """Block-Bauer 15.12.2026, Veredelungsrunde: wandelt fertige PBR-Props (Poly Haven CC0, Fab-Bibliothek) in Spielbloecke um.
 Aufruf: blender -b -P konvertiere_props.py -- <konfig.json> <ausgabeordner>
 Konfig: Liste {src, id, tris, tex} - Decimate auf Zieldreiecke, Fusspunkt unten Mitte, Texturen auf tex px, Kollision als <id>-convcolonly (Konvex-Huelle <= 120 Flaechen)."""
-import bpy, bmesh, sys, os, json, math
+import bpy, bmesh, sys, os, json, math, hashlib
 from mathutils import Vector
 
 a = sys.argv[sys.argv.index("--") + 1:]
 cfg = json.load(open(a[0], encoding="utf-8")); out = a[1]; os.makedirs(out, exist_ok=True)
 res = []
-for c in cfg:
+def run(c):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=c["src"])
+    (bpy.ops.import_scene.fbx(filepath=c["src"]) if c["src"].lower().endswith(".fbx") else bpy.ops.import_scene.gltf(filepath=c["src"]))
     sc = bpy.context.scene
     objs = [o for o in sc.objects if o.type == "MESH"]
     for o in list(objs):
@@ -74,9 +74,14 @@ for c in cfg:
     for o in objs + [col]: o.parent = root
     for i, o in enumerate(objs): o.name = c["id"] + "_mesh" + (str(i) if i else "")
     for o in sc.objects: o.select_set(True)
+    for im in bpy.data.images:
+        if im.name not in ("Render Result", "Viewer Node"): im.name = "t" + hashlib.md5((c["id"] + im.name).encode()).hexdigest()[:8]
     p = os.path.join(out, c["id"] + ".glb")
     bpy.ops.export_scene.gltf(filepath=p, export_format="GLB", export_image_format="JPEG", export_jpeg_quality=88, export_apply=True, export_yup=True, use_selection=False)
     dims = [round(hi[i] - lo[i], 3) for i in range(3)]
     res.append(dict(id=c["id"], src=c["src"], tris_vorher=tri0, tris_nachher=tri1, dims_blender_xyz=dims, mb=round(os.path.getsize(p) / 1e6, 2)))
     print("OK", c["id"], tri0, "->", tri1, dims, round(os.path.getsize(p) / 1e6, 2), "MB", flush=True)
+for c in cfg:
+    try: run(c)
+    except Exception as e: print('FAIL', c['id'], str(e)[:100], flush=True)
 json.dump(res, open(os.path.join(out, "..", "konvertierung.json"), "w", encoding="utf-8"), indent=1)

@@ -1,0 +1,7 @@
+# QS_CHECK Welle 23/24 (Fab-Props als Bloecke, Block-Bauer 15.12.2026)
+Master v19 S19/S21/S23. Regel Lord 15.12.: AAA oder Fab/Poly Haven. **Nur lokal** (Fab Standard License): die GLBs sind per `.gitignore` nicht im Repo; Katalog, Index (`dm:`), Block-Katalog, LIZENZEN.md sind nachgefuehrt.
+- **Welle 23 (15 Bloecke, Construction_VOL2):** 0,5–9 k Dreiecke, Texturen 1K. Test gruen (NeueBloeckeTest 5/5, MusterhausTest).
+- **Welle 24 (11 Bloecke):** Spind (2), Aktenschrank, Etagenbett, Infusionsstaender, Regal holz schlicht, Barhocker-Set, Klappsitz Theater, Ampel, Poller, Toilette. 0,4–6 k Dreiecke.
+- **Verworfen nach Sichtung (Texturen fehlen: FBX-Texturen liegen in Nachbarordnern, Konverter findet sie nicht; Modell weiss/grau):** Krankenbett alt, Klinikwagen, Laborregal, Laborwagen, Leuchtstofflampe, Regal verwittert, Metallschrank rostig, Schulbank, Getraenkeautomat, Spind Blech; Infinity-Kuehlgeraete (Texturen separat); `waschtisch_schrank` (Fehldreieck). **Folgeschritt:** Texturen aus den Nachbarordnern binden (Krankenbett fuer Krankenhaus, Kuehlgeraete/Automaten fuer Supermarkt/Tankstelle).
+- **Nicht uebernommen (Massstab/Set statt Einzelteil):** Zaun industrie modul, Laermschutzwand, Bahnschranke, Verkehrsschilder-Set, Paletten, Rolltisch/Werkzeugwagen (je mehrere Wagen in einer Datei), Kuehlautomat-Set.
+- **Spinde (2):** geschlossene Kuben mit Textur, noch ohne Tuerdetail; fuer FW/Depot nutzbar, Ober-QS bitte beurteilen. **M:** Maße aus Props (Spind 0,5×0,52×2,0; Etagenbett 2,0×1,5×1,7). **P:** 0,4–9 k Dreiecke, 0,08–1,6 MB, keine Emission.

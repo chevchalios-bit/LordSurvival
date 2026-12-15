@@ -1,0 +1,206 @@
+[
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Locker_Dirty_Low_Poly_FREE/locker_dirty_low_poly_free.glb",
+  "id": "ls_block_spind_schmutzig_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Rusty_School_Locker_with_Key/rusty_school_locker_with_key.glb",
+  "id": "ls_block_spind_rostig_schluessel_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Medical_IV_Stand_Free_Hospital_Horror_Prop/medical_iv_stand_3d_model.glb",
+  "id": "ls_block_infusionsstaender_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/FREE_Wooden_Shelf_4K_PBR_Game_Ready/free_wooden_shelf_4k_pbr_game_ready.glb",
+  "id": "ls_block_regal_holz_4k_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wooden_Shelf/wooden_shelf.glb",
+  "id": "ls_block_regal_holz_schlicht_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Bar_Stools_Free_Pack/bar_stools_free_pack.glb",
+  "id": "ls_block_barhocker_set_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Military_Supply_Crate/military_supply_crate.glb",
+  "id": "ls_block_militaerkiste_nachschub_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Modular_Fence_Industrial_Prop/fence_gameready.glb",
+  "id": "ls_block_zaun_industrie_modul_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Modular_Noise_Barrier_low_poly_FREE/noisebarrier.glb",
+  "id": "ls_block_laermschutzwand_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Pallet_Plywood_Free_3D_model/palletplywoodnew.glb",
+  "id": "ls_block_palette_sperrholz_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Railway_Barrier_Industrial_Rigged_Prop/railwaybarrier.glb",
+  "id": "ls_block_schranke_bahn_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Bathroom_Sink_Cabinet/bathroom_sink_cabinet/scene.gltf",
+  "id": "ls_block_waschtisch_schrank_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Bunk_Bed/bunk_bed/scene.gltf",
+  "id": "ls_block_etagenbett_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Simple_Traffic_Light_Low_Poly___Free/simple/Simple/Traffic Light - Simple.glb",
+  "id": "ls_block_ampel_einfach_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Road_Sign_Pack_Free/road_sign_pack_free.glb",
+  "id": "ls_block_verkehrsschilder_set_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Bollard_Low_poly_PBR_Free_low_poly/bollard.glb",
+  "id": "ls_block_poller_pbr_1x1",
+  "tris": 2500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Theater_Chair_Red_Plaid/theater_chair_red_plaid.glb",
+  "id": "ls_block_klappsitz_theater_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Drink_vending_machine/drink-vending-machine/source/vendingmachine1.fbx",
+  "id": "ls_block_automat_getraenke_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Vending_Fridge_Pack_LOWPOLY/vending_fridge_pack_lowpoly/source/VendingSketchfab.fbx",
+  "id": "ls_block_kuehlautomat_set_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Locker/locker/source/locker_fin.fbx",
+  "id": "ls_block_spind_blech_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Old_hospital_bed_PBR_GR/old-hospital-bed-pbrgr/source/bed.fbx",
+  "id": "ls_block_krankenbett_alt_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Hospital_Trolley/entpackt/Trolley.fbx",
+  "id": "ls_block_klinikwagen_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Rusty_Metal_Cabinet/rusty_metal_cabinet_vjhledeaw_mid/Rusty_Metal_Cabinet_vjhledeaw_Mid.fbx",
+  "id": "ls_block_schrank_metall_rostig_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Filing_cabinet_green/filing-cabinet-green/source/SM_filing_cabinet_2_embedded.fbx",
+  "id": "ls_block_aktenschrank_gruen_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Tool_trolley_Rolltisch/tool-trolleys/source/SM_Tool_trolley_embedded.fbx",
+  "id": "ls_block_rolltisch_werkzeug_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Tool_trolley_Werkzeugwagen/tool-trolleys/source/SM_Tool_trolley_packed.fbx",
+  "id": "ls_block_werkzeugwagen_gepackt_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Old_Gas_Stove_and_Oven/old-gas-stove-and-oven/source/Stove2.fbx",
+  "id": "ls_block_gasherd_alt_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Lab_Shelf_Utility_Cart_Rolling_cart/lab_shelf_utility_cart/Lab_shelf/SM_lab_shelf_01.fbx",
+  "id": "ls_block_laborregal_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Lab_Shelf_Utility_Cart_Rolling_cart/lab_shelf_utility_cart/Utility_cart/SM_Utility_cart.fbx",
+  "id": "ls_block_laborwagen_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Fluorescent_Ceiling_Lamp/fluorescent_ceiling_lamp_vidrear_mid/Fluorescent_Ceiling_Lamp_vidrear_Mid.fbx",
+  "id": "ls_block_leuchtstofflampe_decke_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Residential_European_Rural_Furniture_Shelf_Wood_Worn_01/residential_europeanrural_furniture_shelf_wood_worn_01_xiwoeen_mid/Residential_EuropeanRural_Furniture_Shelf_Wood_Worn_01_xiwoeen_Mid.fbx",
+  "id": "ls_block_regal_holz_verwittert_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Vintage_Classroom_Desk/table.fbx",
+  "id": "ls_block_schulbank_alt_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wooden_Pallet_Free/woodenpallet_free/WoodenPallet_FREE/sm_WoodenPallet_Free.fbx",
+  "id": "ls_block_palette_holz_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Toilet/toilet/Toilet/Toilet_lowpoly.fbx",
+  "id": "ls_block_toilette_1x1",
+  "tris": 3500,
+  "tex": 1024
+ }
+]
