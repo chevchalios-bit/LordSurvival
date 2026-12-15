@@ -77,6 +77,8 @@ public static partial class TestRunner
         Run(ObstaclePushOutCells);
         Run(FlowFieldTest);
         Run(BodyPoolPolicyTest);
+        Run(CorpseBodyLink);
+        Run(BodyPoolLive);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);

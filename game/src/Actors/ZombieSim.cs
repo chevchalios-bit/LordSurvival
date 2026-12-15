@@ -164,17 +164,33 @@ public sealed partial class ZombieSim
     }
 
     /// <summary>Gefallene Figur: liegt nach dem Tod noch eine Weile (Darstellung), Umfallen in den ersten 0,9 s.</summary>
-    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; }
+    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; /// <summary>Platz im Körperpool + 1 (Physics.CorpsePhysics); 0 = liegt fest (auch bei geladenen Leichen).</summary>
+        public short Body; }
     public const int CorpseCap = 256;
     public const float CorpseLife = 150f;
     public readonly Corpse[] Corpses = new Corpse[CorpseCap];
     public int CorpseCount { get; private set; }
     private int _corpseNext;
 
+    /// <summary>Körperpool für die nächsten Leichen (Master v19 Kap. 10f, gesetzt von Physics.CorpsePhysics); null = Leichen liegen fest.</summary>
+    public LordSurvival.Physics.ICorpseBodies CorpseBodies;
+
+    /// <summary>Stoß der Leiche aus dem letzten Treffer (Richtung × Wucht, Impulse ≈ 1 bei kräftigem Schlag); ohne Treffer vom Angreifer weg.</summary>
+    public Vector2 KickOf(int i)
+    {
+        var k = new Vector2(_kickX[i], _kickZ[i]);
+        if (k.LengthSquared() > 1e-6f) return k;
+        var d = new Vector2(X[i] - TX[i], Z[i] - TZ[i]);
+        return d.LengthSquared() > 1e-4f ? d.Normalized() * 0.5f : Vector2.Zero;
+    }
+
     public void Kill(int i)
     {
         if (State[i] == ZState.Free) return;
+        ref var old = ref Corpses[_corpseNext];
+        if (CorpseCount == CorpseCap && old.Body > 0) CorpseBodies?.Free(old.Body - 1, _corpseNext);   // Ring überschreibt eine Leiche mit Körper
         Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0, Gore = LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f };   // Leiche behält Blut und Wunden
+        if (CorpseBodies != null) Corpses[_corpseNext].Body = (short)(CorpseBodies.Take(_corpseNext, X[i], Y[i], Z[i], Heading[i], KickOf(i)) + 1);
         _corpseNext = (_corpseNext + 1) % CorpseCap; CorpseCount = Math.Min(CorpseCount + 1, CorpseCap);
         OnDied?.Invoke(i);
         if (HordeId[i] >= 0) _hordes.ReportLoss(HordeId[i]);
@@ -192,6 +208,7 @@ public sealed partial class ZombieSim
     public void Clear()
     {
         for (int i = 0; i < Capacity; i++) if (State[i] != ZState.Free) { State[i] = ZState.Free; }
+        for (int c = 0; c < CorpseCount; c++) if (Corpses[c].Body > 0) { CorpseBodies?.Free(Corpses[c].Body - 1, c); Corpses[c].Body = 0; }
         CorpseCount = 0; _corpseNext = 0;
         _free.Clear();
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
