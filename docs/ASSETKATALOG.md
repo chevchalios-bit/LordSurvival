@@ -8,6 +8,8 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 
 **Qualitätsgrenze (Lord 15.12. 12:09): Mindestqualität 9–10 von 10 für ALLES.** Jede Abgabe vorher ehrlich bewerten, Zahl in den QS_CHECK, nur bei 9–10 abgeben (vorher 8).
 
+**Quellenprüfung (Lord 15.12. 18:16, Dauerregel):** Vor jedem Eigenbau prüfen, ob vorhandene Quellen es lösen (7-Days-Daten/Animationen in I:\7 Days Mods, Lords Assets, Fab, BlenderKit) und aktiv vorschlagen; QS_CHECK-Zeile „Quellenprüfung".
+
 **Ablage**
 - Roh (unverändert) auf Lords PC: `I:\LordSurvival\_quellen\<art>\…`. Fab-Gratispakete: `_quellen\texturen\fab_gratis\<paket>\`.
 - Umgewandelt (Godot-fertig, mit Vorschaubildern): Projektdateien `lordsurvival/assets/<bereich>/…`.
