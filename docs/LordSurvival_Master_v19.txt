@@ -1840,3 +1840,11 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Jedes Gebäude steht samt Grundstück auf einer ebenen, flachen Fläche; das Gelände passt sich mit einer weichen, natürlichen Böschung an (Höhenunterschied mit Rauschen, keine geraden Stufen, Stützmauer erst ab ca. 1,5 m). Ersetzt Nachtrag H „keine ganzen Lots einebnen“ und das Prüfbild FreeSlabEdges.
 - Prüfung (Bau/Welt + Bild-QS): Grundstück eben (≤2 cm), Böschung ohne Kante/Treppenstufen/Klippe, Seitenbild am Hang; harte Kante oder schief stehendes Grundstück = P1. Umsetzung Welt-Designer nach dem Grundgerüst (nächste Generatorversion).
 - Lord 10.12. 08:21: gilt für alle Gebäude, Straßen usw.: Fahrbahnen quer eben und sauber geglättet, Gelände daneben natürlich angeböscht, keine Felswände/Stufen an Einschnitten = P1.
+
+## S20 Werkzeug- und Technikentscheidungen (Lord 15.12. 08:52 „Ja, aber alles andere was für uns etwas wäre auch“)
+- Physik: Jolt bleibt (in Godot 4.7 eingebaut). Ragdolls nur für die nächsten Zombies mit Obergrenze; Trümmer mit Schlafmodus; die Horde läuft ohne Physikkörper.
+- Wegfindung: Horden-Wegfindung als gemeinsames Flussfeld auf dem Blockraster statt Navmesh (Kap. KI/Weg bleibt, Umsetzung Gegner-KI).
+- Asset-Pipeline: gltfpack/meshoptimizer (MIT) für Möbel- und POI-GLBs (TA, nach Stufe 6 R2, mit Vorher/Nachher Dreiecke/VRAM/Bild, Eintrag LIZENZEN.md); Impostor für Bäume (seit Stufe 5, Erweiterung Fichten/Rotbuche, Schalter in GRAFIKOPTIONEN); Material Maker als Texturwerkzeug (Block-Bauer).
+- VFX: Effekseer nur als Editor; Effekte als Bildfolgen für unser VFX-System, kein Laufzeit-Plugin. Animation: Mixamo-Retarget/IK nur mit Godot-Bordmitteln (Lizenz je Clip in LIZENZEN.md prüfen).
+- Abgelehnt: Terrain3D, Voxel Tools (für W7 Höhlen später GDExtension-Probe), Roh-Recast, Motion Matching, eigene Engine. Alles Genannte gratis (MIT/zlib).
+- Prüfung: Ober-QS prüft jede Umsetzung nach Liste P (Ragdoll-Obergrenze, Schlafmodus, Flussfeld ≤ Budget, Horde 100+ ohne Physikkörper) und Liste Z (Kapitel+Zitat).

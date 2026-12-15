@@ -158,3 +158,11 @@ Für diese Clips fallen die Liste-D-Grenzen für das Handgelenk weg (Ruhe 25°, 
 Lizenz: Die 7DtD-Clips und ein 7DtD-Armnetz als Zwischenschritt sind ROT. Sie gehören in LIZENZEN.md und sind nur privat erlaubt. PR #92 ist damit verworfen.
 Lord 10.12. 15:34 (Karte): Wo das 7DtD-Original selbst vom Zielbild abweicht, bleibt es wie in 7 Days. Das betrifft die Machete in Ruhe mit offener linker Hand, den Hammer in Ruhe ohne Hand im Bild und den Axt-Schlag mit der Hand am Rand. Die Tests führen diese Fälle als benannte Ausnahme (Clip 1:1 belegt), nie als stilles Grün.
 Lord 10.12. 17:12 (Karte): Ausnahme davon: Beim Machetenschlag bleibt die rechte Faust geschlossen um den Griff (nur Fingerkurven übersteuert, Arm/Bahn 1:1). Linke Faust bei Axt/Hammer am Stiel über den 7DtD-Waffenknochen RightWeapon7 (Lord-Reklamation 16:50). Lord 17:35 (Karte): Machete-Schlag 0,35–0,42 Handrolle/Griffsitz leicht nachstellen erlaubt, damit der Griff in der Handfläche liegt (Abweichung in cm/Grad nennen, Arm/Bahn sonst 1:1).
+
+## S20 Werkzeug- und Technikentscheidungen (Lord 15.12. 08:52 „Ja, aber alles andere was für uns etwas wäre auch“)
+- Physik: Jolt bleibt (in Godot 4.7 eingebaut). Ragdolls nur für die nächsten Zombies mit Obergrenze; Trümmer mit Schlafmodus; die Horde läuft ohne Physikkörper.
+- Wegfindung: Horden-Wegfindung als gemeinsames Flussfeld auf dem Blockraster statt Navmesh (Kap. KI/Weg bleibt, Umsetzung Gegner-KI).
+- Asset-Pipeline: gltfpack/meshoptimizer (MIT) für Möbel- und POI-GLBs (TA, nach Stufe 6 R2, mit Vorher/Nachher Dreiecke/VRAM/Bild, Eintrag LIZENZEN.md); Impostor für Bäume (seit Stufe 5, Erweiterung Fichten/Rotbuche, Schalter in GRAFIKOPTIONEN); Material Maker als Texturwerkzeug (Block-Bauer).
+- VFX: Effekseer nur als Editor; Effekte als Bildfolgen für unser VFX-System, kein Laufzeit-Plugin. Animation: Mixamo-Retarget/IK nur mit Godot-Bordmitteln (Lizenz je Clip in LIZENZEN.md prüfen).
+- Abgelehnt: Terrain3D, Voxel Tools (für W7 Höhlen später GDExtension-Probe), Roh-Recast, Motion Matching, eigene Engine. Alles Genannte gratis (MIT/zlib).
+- Prüfung: Ober-QS prüft jede Umsetzung nach Liste P (Ragdoll-Obergrenze, Schlafmodus, Flussfeld ≤ Budget, Horde 100+ ohne Physikkörper) und Liste Z (Kapitel+Zitat).
