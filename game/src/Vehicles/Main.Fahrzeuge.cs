@@ -12,6 +12,7 @@ public sealed class VehicleState
     public string Def = "fahrrad";
     public float X, Y, Z, Yaw;
     public float Zustand = -1f;
+    public float Schmutz;
     public List<string> Teile;
 }
 
@@ -163,7 +164,7 @@ public partial class Main
         {
             if (!GodotObject.IsInstanceValid(v)) continue;
             var p = v.GlobalPosition;
-            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Teile = new List<string>(v.Teile) });
+            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Teile = new List<string>(v.Teile) });
         }
         return l;
     }
@@ -177,6 +178,7 @@ public partial class Main
             if (!VehicleDef.All.TryGetValue(s.Def ?? "", out var def)) continue;
             var v = SpawnVehicle(def, new Vector3(s.X, s.Y + 0.05f, s.Z), s.Yaw);
             if (s.Zustand >= 0) v.Zustand = s.Zustand;
+            v.Schmutz = s.Schmutz;
             if (s.Teile != null) { v.Teile.Clear(); foreach (var t in s.Teile) v.Teile.Add(t); }
         }
     }

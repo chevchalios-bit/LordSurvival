@@ -30,8 +30,12 @@ public partial class Main
     private async Task FpTicks(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
     private async Task FpFrames(int n) { for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
 
+    /// <summary>Ohne Fenster (--headless) keine Bilder: nur Messwerte (schnell in der Cloud).</summary>
+    private static bool FpOhneBild => DisplayServer.GetName() == "headless";
+
     private async Task FpShot(string name)
     {
+        if (FpOhneBild) return;
         await FpFrames(3);
         var img = GetViewport().GetTexture().GetImage();
         img.SaveJpg(Path.Combine(_fpDir, name + ".jpg"), 0.9f);
@@ -40,6 +44,7 @@ public partial class Main
     /// <summary>Außenansicht: eigene Kamera schräg vor dem Rad, danach wieder die Ich-Sicht.</summary>
     private async Task FpOutside(Vehicle v, string name, float dist = 3.2f, float side = 1f, float h = 1.3f)
     {
+        if (FpOhneBild) return;
         var cam = new Camera3D { Fov = 55f, Near = 0.05f, Far = 2000f };
         _worldRoot.AddChild(cam);
         var b = v.GlobalTransform.Basis;
@@ -66,9 +71,11 @@ public partial class Main
         Directory.CreateDirectory(_fpDir);
         _fp.AppendLine($"# Fahrradprobe {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · {OS.GetName()} · {RenderingServer.GetVideoAdapterName()}");
         _fp.AppendLine();
+        Engine.MaxPhysicsStepsPerFrame = 40;   // Cloud: wenige Bilder je Sekunde, Physik soll trotzdem in Echtzeit laufen (Beta-Test-Lehre)
         StartWorld("LORD-16", null, false);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         var spot = SmokeFreeSpot();
+        FpLine($"Welt bereit, Teleport nach {spot}");
         await Teleport(new Vector3(spot.X, _w.Height(spot.X, spot.Z) + 0.3f, spot.Z), 0f, -0.15f);
         await FpTicks(60);
         _clock.Skip(Math.Max(0, 11 * 60 - (_clock.GameMinutes % (24 * 60))));   // Mittag (Bilder)
@@ -145,7 +152,7 @@ public partial class Main
 
         // 10) Arme am Lenker
         float gripErr = _riderArms?.Grip(v.GripL, v.GripR) ?? float.NaN;
-        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff {(gripErr < 0.03f ? "ok" : "FEHLER")}");
+        FpLine(float.IsNaN(gripErr) ? "Arme: nicht geladen (Cloud ohne Import?)" : $"Arme: rechte Hand {gripErr * 100f:0.0} cm vom Griff ({_riderArms.Info}) {(gripErr < 0.03f ? "ok" : "FEHLER")}");
         inp.Lenken = 1f; await FpTicks(30); await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
 
         // 11) Absteigen, Aufheben, Speichern/Laden

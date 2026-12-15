@@ -8,7 +8,7 @@ namespace LordSurvival.Vehicles;
 /// Arme der Spielerfigur in der Ich-Sicht beim Fahren (Master v19 Kap. 11 „Sitzen, Steuerung, Kamera“): dieselben Spielerarme wie
 /// beim Waffenhalten (WeaponRig.ArmsScene), beide Hände per Zwei-Knochen-IK (<see cref="ArmRig"/>) auf den Griffmarkern Griff_L/Griff_R
 /// des Lenkers. Die Griffe drehen mit der Lenkung, darum folgen die Hände jedem Lenkeinschlag.
-/// Griffmarker-Konvention wie bei Waffen: Y = Stielachse zur Zeigefingerseite (zur Lenkermitte), Z = von der Handfläche zum Griff.
+/// Griffmarker-Konvention wie bei Waffen: Y = Stielachse zur Zeigefingerseite (zur Lenkermitte).
 /// Kosten: 1 Skelett (~60 Knochen), nur sichtbar, solange gefahren wird.
 /// </summary>
 public partial class RiderArms : Node3D
@@ -19,6 +19,10 @@ public partial class RiderArms : Node3D
     /// <summary>Fingerkrümmung um den Lenkergriff (Grad je Glied).</summary>
     public float Curl = 68f;
     public bool Ready => _ik != null;
+    /// <summary>Prüfwerte der letzten Lösung (Fahrradprobe).</summary>
+    public string Info = "";
+    /// <summary>Oberkörper nach vorn geneigt: Schultern relativ zum Auge (m, Kamera-Raum).</summary>
+    public static Vector3 Lean = new(0f, 0.06f, -0.16f);
 
     public override void _Ready()
     {
@@ -28,7 +32,7 @@ public partial class RiderArms : Node3D
         AddChild(_arms);
         // gleiche Lage wie WeaponRig: Modell blickt nach +Z, Augenpunkt auf der Kamera
         _arms.Basis = new Basis(Vector3.Up, Mathf.Pi);
-        _arms.Position = new Vector3(0f, -1.66f, 0.10f);
+        _arms.Position = new Vector3(0f, -1.66f, 0.10f) + Lean;
         _sk = Find(_arms);
         if (_sk != null) _ik = new ArmRig(_sk);
         foreach (var n in _arms.FindChildren("*", "MeshInstance3D", true, false))
@@ -50,6 +54,8 @@ public partial class RiderArms : Node3D
         var aR = _ik.Solve(_ik.R, inv * GripFrame(gripR, true), Curl);
         _ik.Solve(_ik.L, inv * GripFrame(gripL, false), Curl);
         _sk.ForceUpdateAllBoneTransforms();
+        var sh = _sk.GlobalTransform * _ik.R.GUp.Origin;
+        Info = $"Schulter–Griff {sh.DistanceTo(gripR.GlobalPosition):0.00} m, Armlänge {(_ik.R.A + _ik.R.B) * _sk.GlobalTransform.Basis.Scale.X:0.00} m, Handgelenk {_ik.LastWristDeg:0}°";
         return ((_sk.GlobalTransform * aR).Origin - gripR.GlobalPosition).Length();
     }
 
@@ -58,7 +64,8 @@ public partial class RiderArms : Node3D
     {
         var b = g.GlobalTransform.Basis.Orthonormalized();
         var y = right ? -b.X : b.X;                       // zur Lenkermitte = Zeigefingerseite
-        var z = (b.Y * -0.55f + b.Z * -0.85f).Normalized(); // von der Handfläche (oben/hinten) zum Griff (unten/vorn)
+        // Handflächenrahmen: aus vier Varianten gemessen (Fahrradprobe 15.12.): nur diese erreicht den Griff (0,0 cm, Handgelenk 2°)
+        var z = (b.Y * -0.55f + b.Z * 0.85f).Normalized();
         z = (z - y * z.Dot(y)).Normalized();
         return new Transform3D(new Basis(y.Cross(z), y, z), g.GlobalPosition);
     }

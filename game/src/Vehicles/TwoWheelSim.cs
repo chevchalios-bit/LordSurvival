@@ -89,7 +89,7 @@ public sealed class TwoWheelSim
 
         // Lenkung: Tasten direkt, sonst zur Blickrichtung (wie im Vorbild); bei Tempo weniger Einschlag (stabil)
         float max = d.LenkMax * MathF.PI / 180f;
-        float speedLimit = max / (1f + 0.12f * MathF.Abs(Speed) * MathF.Abs(Speed) / 4f);
+        float speedLimit = max / (1f + 0.35f * Speed * Speed / 4f);   // bei Tempo kleiner Einschlag: 24 km/h → Radius ≈ 10 m
         float want;
         if (MathF.Abs(inp.Lenken) > 0.05f) want = -inp.Lenken * speedLimit;
         else if (!float.IsNaN(inp.BlickYaw) && MathF.Abs(Speed) > 0.1f)

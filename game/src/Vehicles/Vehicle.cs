@@ -27,6 +27,13 @@ public partial class Vehicle : CharacterBody3D
     public bool Sprinting => Rider != null && Sim.Sprinting;
     public bool Fahrbereit => Zustand > 0f && FehlendeTeile() == null;
     public Action<string> Message;
+    /// <summary>Dynamischer Schmutz (Lord 15.12.): 0 sauber … 1 voll verschmiert; baut sich beim Fahren auf weichem Boden auf, Regen wäscht ab.
+    /// Wird später als Maske im Fahrzeug-Shader gezeigt (gleicher Wetterwert wie die Nässe der Endgrafik, TA-Abstimmung offen).</summary>
+    public float Schmutz, Naesse;
+    /// <summary>Weichheit des Untergrunds am Punkt (0 Asphalt/Beton … 1 Erde/Schlamm), von Main gesetzt; null = 0,5.</summary>
+    public Func<Vector3, float> Untergrund;
+    /// <summary>Regenstärke 0–1, von Main gesetzt.</summary>
+    public Func<float> Regen;
     /// <summary>Für Tests ohne Tastatur: ersetzt die Eingabe des Fahrers.</summary>
     public Func<DriveInput> InputOverride;
 
@@ -220,7 +227,21 @@ public partial class Vehicle : CharacterBody3D
         if (IsOnFloor()) { var n = GetFloorNormal(); pitchWant = MathF.Asin(Math.Clamp(-n.Dot(fwd), -0.7f, 0.7f)); }
         _pitch += (pitchWant - _pitch) * MathF.Min(1f, dt * 10f);
         _bump = MathF.Max(0f, _bump - dt * 3f);
+        UpdateSchmutz(dt);
         Pose(dt);
+    }
+
+    /// <summary>Schmutz und Nässe (Lord 15.12.): weicher, nasser Boden verschmiert schnell, trockener Boden staubt langsam,
+    /// Regen macht nass und wäscht Schmutz langsam ab. Nur zwei Zahlen je Fahrzeug (Speicher, Leistung).</summary>
+    public void UpdateSchmutz(float dt)
+    {
+        float regen = Regen?.Invoke() ?? 0f;
+        float weich = Untergrund?.Invoke(GlobalPosition) ?? 0.5f;
+        float v = MathF.Abs(Sim.Speed);
+        Naesse = Math.Clamp(Naesse + (regen * 0.2f - (1f - regen) * 0.01f) * dt, 0f, 1f);
+        if (IsOnFloor() && v > 0.5f) Schmutz += v * dt * (0.0008f + weich * (0.002f + Naesse * 0.006f));
+        Schmutz -= regen * 0.0015f * dt;
+        Schmutz = Math.Clamp(Schmutz, 0f, 1f);
     }
 
     /// <summary>Teile bewegen: Räder, Lenker, Kurbel, Pedale, Ständer, Neigung.</summary>

@@ -1,0 +1,47 @@
+# Fahrrad (fahrbar, animiert) – QS_CHECK
+
+Branch `claude/fahrrad` (Basis main eb7183a). Auftrag Lord 15.12. 08:44: Fahrrad wie in 7 Days (nicht Minibike), animiert und voll funktionsfähig.
+Fahrzeug-Code so gebaut, dass das Motorrad (Enduro aus der Fab-Bibliothek) denselben Code nutzt.
+
+## Was
+- `game/src/Vehicles/`: `VehicleDef` (Werte je Klasse), `TwoWheelSim` (Zweirad-Fahrmodell), `Vehicle` (CharacterBody3D, bewegt Modellknoten nach Namen),
+  `RiderArms` (Spielerarme per ArmRig an den Lenkergriffen), `Main.Fahrzeuge.cs` (E auf/ab, E halten = aufheben, aus Gürtel aufstellen, Speichern,
+  Fundrad am Start), `Main.Fahrradprobe.cs` (`-- --fahrradprobe`).
+- Gegenstände/Rezepte: Fahrrad (Werkbank: Rahmen, Lenker, 2 Räder, Kette, 2 Schrott, 30 s), Teile an der Schmiede. Beute absichtlich nicht geändert (Seeds bit-gleich).
+- Modell: eigenes Stadtrad als Übergang (`tools/fahrzeuge/fahrrad_bau.py` → `game/assets/fahrzeuge/fahrrad/fahrrad.glb`, 22.500 Dreiecke, Godot-LODs,
+  ab 120 m ausgeblendet, Abnutzung als Eckfarbe). Fab-Rad „Vintage Roadster Bicycle“ folgt nach Lords Epic-Anmeldung (gleiche Knotennamen).
+- Dynamischer Schmutz/Nässe (Lord 15.12. 10:00): Werte im Fahrzeug, aufbauend nach Untergrund/Tempo, Regen wäscht ab, gespeichert. Anzeige im Shader
+  ist noch offen (Abstimmung mit TA-Nässe Endgrafik Stufe 6).
+
+## Master v19 je Funktion
+| Funktion | Kapitel | Zitat |
+|---|---|---|
+| Fahrrad mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Zustand, Speichern | 11 | „Fahrrad, motorisierte Bodenfahrzeuge und Flugverkehr mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand, Stauraum, Markern und Besitz abbilden. Begleiter und tragbare Fahrzeuge separat persistieren.“ |
+| Fahrwerte je Fahrzeug (Masse, Radstand, Lenkeinschlag, Bremsen) | 11a | „Jedes Fahrzeug erhält eigene Masse, Schwerpunktlage, Radstand, Antrieb, Lenkeinschlag und Bremsleistung.“ |
+| Probe Beschleunigung/Wendekreis/Bremsweg, fester Zeitschritt | 11a Probe | „Beschleunigung, Wendekreis, Bremsweg, Steigung und Slalom … protokollieren … Physik mit festem Zeitschritt bei unterschiedlichen Bildraten prüfen.“ |
+| Klasse Fahrrad: leise, ohne Treibstoff | 11h | „Fahrrad: leise, ohne Treibstoff, wenig Stauraum.“ |
+| Pflichtteile Rahmen, Kette, Reifen, Bremsen, Lenker | 11i | „Beim Fahrrad entfallen die Motorteile. Dort zählen Rahmen, Kette, Reifen, Bremsen und Lenker.“ |
+| Fundfahrzeug am Start | 11h | „Fahrzeuge stehen in der Welt als Wrack, als unvollständiger Fund oder selten fahrbereit.“ |
+| Abweichung | Vorspann/13f | „Fahrzeuge erst danach“ – Lord hat das Fahrrad am 15.12. ausdrücklich jetzt beauftragt (Lord > Master); Ober-QS bitte im Master nachtragen. |
+
+## Prüfungen (Cloud)
+- Neue Tests grün: FahrradFahrmodell (Anfahren 90 % nach 4,3 s, Reise 21 km/h, Sprint 30 km/h nur mit Ausdauer, Bremsweg 2,8 m, Freilauf, Rad rollt ohne Schlupf,
+  Kurve Radius 8 m bei Reisetempo mit 24° Neigung, Blicklenkung, Hang 10 % → 16 km/h, rückwärts 1,2 m/s, **0 B je Takt**), FahrradTeileUndRezept, FahrradSpeichernUndModell.
+- Fahrradprobe im echten Spiel (headless, Welt LORD-16): alles bestanden – Aufstellen, Aufsteigen, Anfahren, Sprint (Ausdauer 100→32), Kurve 27° Neigung,
+  Blicklenkung 1° Rest, Bremsen 28 km/h in 1,4 s / 5,6 m, Rückwärts, Freilauf, Hände 0,0 cm am Griff (Handgelenk 2°), Absteigen, Speichern/Laden, Aufheben.
+- Volle Suite: siehe Nachtrag unten.
+
+## A / G / M / P / V
+- A (Abnahme): Lords Abnahme fehlt; „erledigt“ erst mit Bild/Video aus dem Release-Spiel auf Lords PC (Fahrradprobe mit Fenster schreibt Bilder nach tests/results/fahrrad/).
+- G (Grafik): eigenes Übergangsmodell; Vorher/Nachher entfällt (neu). 7-Days-Vergleich: Vorbild Fahrrad (Tempo 6/8,5, 10 Plätze, ohne Benzin, E auf/ab, E halten aufheben).
+- M (Maßstab): 28-Zoll-Rad (Ø 0,70 m), Radstand 1,10 m, Sattel 0,99 m, Lenker 1,02 m, Spieler 1,80 m, Augen auf dem Rad 1,64 m.
+- P (Leistung): Fahrmodell 0 B je Takt; 1 CharacterBody3D, 1 Quader, 7 Knoten je Takt; Arme nur beim Fahren (1 Skelett). Messung im Release-PC-Lauf offen (beim Leistungsprüfer anzumelden).
+- V (Vorbild): Rangfolge Lord > UL > 7 Days. UL-Rezept des Fahrrads nicht gefunden → 7-Days-Aufbau (Räder, Rahmen, Lenker, Kleinteile) übernommen, eigene Zahlen.
+
+## Offen
+- Fab-Fahrrad nach Lords Anmeldung, in die gleichen Knoten zerlegen.
+- Stauraum 10 Plätze (Kap. 11h „wenig Stauraum“) noch nicht angebunden.
+- Ganzer Fahrerkörper/Beine in Außenansicht: es gibt noch keinen sichtbaren Spielerkörper (A3); in der Ich-Sicht sieht man Arme am Lenker.
+- Schmutz-/Nässe-Anzeige im Shader (TA, gleicher Wetterwert wie Endgrafik Stufe 6). Untergrund/Regen in Main noch nicht verbunden (Standard 0,5/0).
+- Zombie-Zusammenstoß mit dem Rad, Beute für Fahrradteile (braucht neue Generator-/Beuteversion).
+- Motorrad: Enduro (fab_gratis, SK_RSG_Bike.fbx) hat getrennte Räder/Lenker/Schwinge → nächster Schritt auf demselben Code.

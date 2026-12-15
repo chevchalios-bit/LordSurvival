@@ -51,7 +51,7 @@ public sealed record VehicleDef
         Beschleunigung = 3.2f, Bremsen = 6.5f, Rollen = 0.35f,
         LenkMax = 32f, LenkRate = 140f, NeigungMax = 28f,
         Kurbel = 0.45f,
-        SitzZ = 0.30f, SitzY = 0.0f, Auge = 1.72f,
+        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.64f,   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
         SprintAusdauer = 4f,
         Laerm = 4f, LaermSprint = 9f,
         Stauraum = 10, Haltbarkeit = 700f, Treibstoff = false,
