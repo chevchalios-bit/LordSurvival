@@ -8,6 +8,7 @@ namespace LordSurvival.World;
 /// <summary>
 /// Kommandozeile der POI-Werkzeuge (nach "--", wie --test): 
 ///   --poi-katalog [out.json]                         schreibt den Katalog (Standard ../docs/poi_katalog.json, siehe PoiKatalog)
+///   --poi-export <Art> <seed> <out.lspoi.json>       exportiert das erste intakte Generator-POI dieser Art (z. B. House = Musterhaus) der Welt seed (ls-gen-3.1) als Prefab
 ///   --poi-pruefen &lt;datei&gt; [--bericht out.json] [--json]  prüft ein Prefab; Ausgabe kurz, Bericht als JSON-Datei oder mit --json auf der Konsole
 /// Rückgabe: null = kein POI-Schalter, sonst der Exit-Code (0 gut, 1 Fehler im Prefab, 2 Aufruf/Dateifehler).
 /// </summary>
@@ -19,7 +20,29 @@ public static class PoiCli
         if (k >= 0) return Katalog(args, k);
         k = Array.IndexOf(args, "--poi-pruefen");
         if (k >= 0) return Pruefen(args, k);
+        k = Array.IndexOf(args, "--poi-export");
+        if (k >= 0) return Export(args, k);
         return null;
+    }
+
+
+    /// <summary>Exportiert das erste intakte Generator-POI der Art (House = Musterhaus) aus ls-gen-3.1 als ls-poi (Vorher-Fassung für Vergleiche).</summary>
+    public static int Export(string[] args, int k)
+    {
+        string art = Next(args, k), seed = k + 2 < args.Length ? args[k + 2] : null, aus = k + 3 < args.Length ? args[k + 3] : null;
+        if (art == null || seed == null || aus == null || seed.StartsWith("--") || aus.StartsWith("--")) { GD.PrintErr("poi-export: --poi-export <Art> <seed> <out.lspoi.json>"); return 2; }
+        if (!Enum.TryParse<BuildingKind>(art, out var kind)) { GD.PrintErr("poi-export: Art unbekannt: " + art); return 2; }
+        try
+        {
+            var st = new LordSurvival.Tools.PoiEditor.PoiEditorState();
+            if (!st.ExportFromGamePoi(kind, seed)) { GD.PrintErr($"poi-export: kein intaktes {art} in Welt {seed}"); return 2; }
+            var pf = st.ToPrefab();
+            pf.SaveToFile(aus);
+            var rep = PoiPrefabValidator.PruefenDatei(aus);
+            GD.Print($"poi-export: {aus} — {(rep.Ok ? "OK" : "FEHLER")}, {rep.Fehler.Count} Fehler, {rep.Warnungen.Count} Warnungen");
+            return rep.Ok ? 0 : 1;
+        }
+        catch (Exception e) { GD.PrintErr("poi-export: " + e.Message); return 2; }
     }
 
     static string Next(string[] args, int k) => k + 1 < args.Length && !args[k + 1].StartsWith("--") ? args[k + 1] : null;
