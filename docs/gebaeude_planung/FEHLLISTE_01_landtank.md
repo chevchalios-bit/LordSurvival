@@ -22,3 +22,9 @@ Qualität und Konventionen wie `FEHLLISTE_06_rudis_werkstatt.md`. Vollblock (S23
 
 ## Kurzurteil
 Start des Bauers blockiert durch TK-01, TK-02, TK-03, TK-05, TK-11 (Modell-Freigaben), TK-12. Rest B/C. Überschneidung mit Werkstatt: WS-01 (Wellblech-Vordach), WS-07 = TK-09, WS-10/TK-12 (Hallenleuchte) – einmal bauen, doppelt nutzen.
+
+## Nachtrag Schilder (Lord 15.12.)
+| Nr | ID-Vorschlag | Maß | Beschreibung | Zustände | Prio |
+|---|---|---|---|---|---|
+| TK-16 | `ls_block_schild_tankstelle_dach_3x1` (Vordachblende mit Schriftzug, Textur austauschbar) | 3×0,8×0,2 | Blechblende, Name + „24 h“, Rost/Verblassung | intakt, Buchstaben fehlen, abgerissen | **A** |
+| TK-17 | `ls_block_schild_hinweis_1x1` (Rauchen verboten, Motor aus, Ein-/Ausfahrt, Hausnummer; 6 Texturvarianten) | 0,5×0,7 | Stahl/Emaille am Pfosten | intakt, verbogen | B |

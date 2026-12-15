@@ -64,3 +64,13 @@ Siehe `FEHLLISTE_01_landtank.md`. Vorhanden (S23 g): Rolltor 3×3, Werkstatt-Sch
 | Leitplanke/Straßenlaterne Peitsche, Parkschein-/Bus-Möbel nicht (kein Lore-Bezug) | Straßenrand | 1–2 Laternen |
 | Gerüst v_doppelt + Tafelteile bb_26 | an der Straße (L312) | 1 |
 | Kanaldeckel, Gitterrost | Vorplatz | je 1–2 |
+
+## 10. Schilder und Billboards (Lord 15.12.)
+| Schild | Ort | Motiv/Text | Block |
+|---|---|---|---|
+| Billboard bb_26 „Freie Tankstelle der Rabenmark“ auf Gerüst v_doppelt | an L312/Straße vor dem Lot, sichtbar aus Fahrtrichtung | Motiv bb_26 [Lore]; generische Exemplare: Tafel „Freie Tankstelle · 24 h“ mit eigenem Namen aus Lore 2.7 [Plan] | `geruest_v_doppelt` + Tafelteile ✓ |
+| Preismast/-stele | Einfahrt | 3 Lore-Preise (Lore-Ort) | TK-01 |
+| Tankstellen-Dachschild/Frontschild | Vordach-Blende, Shop-Fassade | Name, „24 h“ | TK-16 (fehlt) |
+| Shop-Fensterschilder („FRESH EVERY DAY“, Angebote) | Schaufenster innen | Plakat-Decals | TK-13 |
+| Hinweisschilder (Rauchen verboten, Motor aus, Hausnummer) | Insel, Außenwand | generisch | TK-17 (fehlt) |
+| Zufahrts-/Wegweiserschild | Einfahrt | „Ausfahrt/Einfahrt“ | TK-17 |

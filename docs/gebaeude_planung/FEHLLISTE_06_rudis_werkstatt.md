@@ -52,3 +52,9 @@ Status laut `assets/KATALOG.md` und `_realistische_props`: **Roh** = vorhanden, 
 
 ## Kurzurteil
 Prio A, die den Start des Bauers blockieren: WS-01, WS-02, WS-03, WS-05, WS-10, WS-12 (Umwandlung), WD-01, WD-03; Modelle WM-01/02/05/09/10/11 Freigabe prüfen. Rest B/C dürfen als „später nachgerüstet“ im Bau-Blatt vermerkt bleiben (keine Platzhalter bauen).
+
+## Nachtrag Schilder (Lord 15.12.: jedes Nicht-Privatgebäude braucht ein Schild)
+| Nr | ID-Vorschlag | Maß | Beschreibung | Zustände | Prio |
+|---|---|---|---|---|---|
+| WS-15 | `ls_block_schild_fassade_ausleger_2x1` und `_wand_3x1` (Textur austauschbar je Gebäude) | 2×0,6 / 3×0,8 | Blech/Holz-Firmenschild, Rahmen mit Schrauben, Rost, matt (S19 a) | intakt, schief (eine Kette), abgerissen | **A** |
+| WS-16 | `ls_block_schild_hof_1x1` (Hofschild/Öffnungszeiten/Verbot/Parken, 6 Varianten per Textur) | 0,6×0,8 am Pfosten | Stahlpfosten + Emailleschild verblasst | intakt, verbogen, umgekippt | B |

@@ -23,3 +23,6 @@ Der Planer liefert je Gebäude ein **Bau-Blatt** und eine **Fehlliste** (Blöcke
 
 ## Regel „Eigene Blöcke aktiv nutzen“ (Lord 15.12. 06:26)
 Unsere eigenen Blöcke, die 7 Days nicht hat (Regenrinnen, Fallrohre, animierte GLB-Tore/-Fenster, Billboards/Gerüstblöcke, Schilder, Zäune, Vordächer, Lüftung, Klima, Solar, Ablaufrinnen usw.), werden in **jedem** Bau-Blatt aktiv eingeplant, wo sie passen. Jedes Bau-Blatt führt dazu den Abschnitt „Eigene Blöcke (Pflicht-Einsatz)“ mit Stückzahl-Richtwert je Variante. Der Bauer darf sie nicht weglassen, ohne Begründung im QS_CHECK.
+
+## Regel „Schild/Billboard auf jedem Nicht-Privatgebäude“ (Lord 15.12. 06:28)
+Jedes **nicht private** Gebäude (Gewerbe, Tankstelle, Werkstatt, Amt, Klinik, Hof mit Verkauf usw.) bekommt auf seinem Grundstück ein passendes Schild oder Billboard nach der Lore (Tafel bb_xx, falls die Lore eine nennt; sonst generisches Schild im Lore-Stil, Name nach Master S19 c). Jedes Bau-Blatt führt dazu den Abschnitt „Schilder und Billboards“ (Art, Ort auf dem Grundstück, Motiv, Gerüst). Fehlende Schildblöcke stehen in der Fehlliste (Paket P6). Wohnhäuser bleiben ohne Schild (nur Hausnummer).

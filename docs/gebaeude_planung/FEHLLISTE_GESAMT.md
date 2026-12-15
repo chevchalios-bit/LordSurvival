@@ -9,6 +9,7 @@ Reihenfolge: A zuerst. Paketzuschnitt vorgeschlagen, damit jedes Paket in einem 
 | P3 Leuchten | Hallenleuchte hängend, Wandleuchte außen, Vordach-Einbauleuchte | A | WS-10/11, TK-03, TK-12 |
 | P4 Tankstellen-Ausstattung | Preismast, Preisstele, Gasflaschenkäfig, Poller, Prellbock, Domschacht, Luftsäule, Waschportal | A/B | TK-01/04–08 |
 | P5 Werkstatt-Ausstattung | Werkzeugwand, Schweißtisch, Stahlregal, Schrott-/Wellblechzaun, Lichtband, Bürocontainer, Seecontainer | A–C | WS-05/06/08/09/12–14 |
+| P6 Schilder | Fassaden-/Auslegerschild, Hofschild, Tankstellen-Dachschild, Hinweisschilder (Texturen je Gebäude austauschbar) | A/B | WS-15/16, TK-16/17 |
 | Modelle (Asset-Verteiler) | siehe WM-xx, TK-11, TK-15 | A–C | – |
 | Decals/Texturen (TA) | Ölflecken, Werkstattboden rau, Innenputz glatter | A/B | WD-01–04 |
 

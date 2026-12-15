@@ -75,3 +75,13 @@ Gilt zusätzlich zu den Basisblöcken (Dachrinne Basis-Code, siehe Block-Designe
 | Gerüst + Tafelteile (bb_45 Holz) | Straße vor dem Lot | 1 |
 | Kanaldeckel, Müllcontainer, Wartungsklappe, Gitterrost-Steg (Grubenabdeckung) | Hof/Halle | je 1–2 |
 | Fliese Wand/Boden (WC) | WC | 1 Raum |
+
+## 10. Schilder und Billboards (Lord 15.12.)
+| Schild | Ort | Motiv/Text | Block |
+|---|---|---|---|
+| Billboard bb_45 „Schrauberstube der Rabenmark“ auf Holz-Gerüst | an der Straße, ≥2 m vor Hofzaun, Blick zur Fahrbahn | Motiv bb_45 [Lore]; generische Exemplare: Tafel ohne „Rudi“, Stil „Reparatur · Schweißen · TÜV“ [Plan] | `bb_block_holz_*` + `bb_block_tafel_holz_*` ✓ |
+| Fassadenschild (Wand-/Auslegerschild) | über Büro-Tür oder am Giebel, nicht vor Fenstern (S14) | Name + Telefon 05341-7145 nur am Lore-Ort; Motto „Wenn’s klappert, komm zu Rudi!“ [Lore] | WS-15 (fehlt) |
+| Hofschild/Öffnungszeiten an Tor oder Zaun | am Hoftor | „Geöffnet/Geschlossen“, Preise nicht erfinden | WS-16 (fehlt) |
+| Hausnummer | Büro-Wand | „5“ (Am Sportplatz 5) am Lore-Ort | Deko `Hausnummer` (Fab roh) |
+| Verbotsschild, Parkplatz-Schild (Kunden) | Hof | generisch | WS-16 |
+Alle Schilder verwittert, verblasst (S19 a, nichts leuchtet), in Zerstört schief/abgerissen, Völlig zerstört nur Pfosten.
