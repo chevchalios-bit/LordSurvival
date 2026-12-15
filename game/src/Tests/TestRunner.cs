@@ -111,6 +111,8 @@ public static partial class TestRunner
         Run(MotorradBenzinUndTeile);
         Run(MotorradModell);
         Run(MotorradAufkleber);
+        Run(VierradPhysikKern);
+        Run(QuadWerteUndModell);
         Run(FahrzeugVerdrahtung);
         Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);

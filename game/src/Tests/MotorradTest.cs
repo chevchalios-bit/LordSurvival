@@ -119,7 +119,9 @@ public static partial class TestRunner
     // VehicleFrame im _Process, Player.Riding/RideStep, Arme, Absteigen, Speichern/Laden, Aufheben durch Halten). Startet die Motorradprobe
     // als eigenen Godot-Lauf (headless, Testwelt LORD-16, neuer Weltordner, kein bestehender Spielstand wird berührt) und wertet ihr Ergebnis aus.
     // Rot, sobald eine Verdrahtung fehlt. Master v19 Kap. 11: „… mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand …“.
-    private static void FahrzeugVerdrahtung()
+    private static void FahrzeugVerdrahtung() { FahrzeugVerdrahtung("motorrad", "Motorradprobe"); FahrzeugVerdrahtung("quad", "Quadprobe"); }
+
+    private static void FahrzeugVerdrahtung(string id, string probe)
     {
         var exe = OS.GetExecutablePath();
         var res = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
@@ -128,14 +130,15 @@ public static partial class TestRunner
         if (OS.GetName() == "Linux") OS.SetEnvironment("XDG_DATA_HOME", tmp);
         var outp = new Godot.Collections.Array();
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        int code = OS.Execute(exe, new[] { "--headless", "--path", res, "--", "--motorradprobe" }, outp, true);
+        int code = OS.Execute(exe, new[] { "--headless", "--path", res, "--", $"--{id}probe" }, outp, true);
         if (OS.GetName() == "Linux") { if (string.IsNullOrEmpty(oldXdg)) OS.UnsetEnvironment("XDG_DATA_HOME"); else OS.SetEnvironment("XDG_DATA_HOME", oldXdg); }
         var text = string.Join("\n", outp.Select(x => x.AsString()));
         var lines = text.Split('\n').Where(l => l.Contains("FAHRRADPROBE ")).Select(l => l[(l.IndexOf("FAHRRADPROBE ") + 13)..].Trim()).ToList();
         var fehler = lines.Where(l => l.Contains("FEHLER")).ToList();
-        string[] pflicht = { "Aufstellen: ok", "Blick auf Fahrzeug: ok", "Aufsteigen (E über Eingabe): ok", "Sitz:", "Absteigen: ok", "Speichern/Laden:", "Aufheben: ok", "ERGEBNIS: alles bestanden" };
+        var pflicht = new System.Collections.Generic.List<string> { "Aufstellen: ok", "Blick auf Fahrzeug: ok", "Aufsteigen (E über Eingabe): ok", "Sitz:", "Absteigen: ok", "Speichern/Laden:", "Aufheben: ok", "ERGEBNIS: alles bestanden" };
+        if (id == "quad") pflicht.AddRange(new[] { "Federung in Ruhe:", "Kurve links:", "Bremsen:", "Arme: rechte Hand" });
         var fehlt = pflicht.Where(p => !lines.Any(l => l.StartsWith(p))).ToList();
-        Check("Fahrzeuge: Verdrahtung im echten Spiel (Gürtel, E auf/ab/halten, Fahren, Sitz, Arme, Speichern, Aufheben)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
-            $"Motorradprobe Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler.Take(3)).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));
+        Check($"Fahrzeuge: Verdrahtung im echten Spiel – {VehicleDef.All[id].Name} (Gürtel, E auf/ab/halten, Fahren, Sitz, Arme, Speichern, Aufheben)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
+            $"{probe} Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler.Take(3)).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));
     }
 }

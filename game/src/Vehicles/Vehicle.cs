@@ -91,7 +91,7 @@ public partial class Vehicle : CharacterBody3D
         SafeMargin = 0.02f;
         // Kollision nach Form (Lord-Regel): schmaler Quader um Rahmen und Räder, Unterkante über dem Boden (Stufen bis ~0,3 m)
         float len = Def.Radstand + Def.Radradius * 2f;
-        AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(Def.BoxBreite, Def.BoxHoehe, len - 0.06f) }, Position = new Vector3(0, 0.30f + Def.BoxHoehe * 0.5f, 0) });
+        if (Def.Raeder == 2) AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(Def.BoxBreite, Def.BoxHoehe, len - 0.06f) }, Position = new Vector3(0, 0.30f + Def.BoxHoehe * 0.5f, 0) });
         _lean = new Node3D { Name = "Neigung" };
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
@@ -108,6 +108,7 @@ public partial class Vehicle : CharacterBody3D
             if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = 120f; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled; }
         _parkLean = Mathf.DegToRad(StandLeanDeg);
         if (Aufkleber != null) ZeigeAufkleber();
+        if (Vierrad) { BaueVierrad(); SyncVierrad(0f); return; }
         Pose(0f);
     }
 
@@ -192,6 +193,7 @@ public partial class Vehicle : CharacterBody3D
         p.AddCollisionExceptionWith(this);
         AddCollisionExceptionWith(p);
         Sim.Yaw = Rotation.Y;
+        VierradFahrer(p, true);
     }
 
     /// <summary>Absteigen: Fußpunkt links neben dem Rad, sonst rechts, sonst dahinter (frei geprüft). Gibt den Fußpunkt zurück.</summary>
@@ -201,14 +203,18 @@ public partial class Vehicle : CharacterBody3D
         Rider = null;
         if (p == null) return GlobalPosition;
         var b = GlobalTransform.Basis;
-        Vector3 best = GlobalPosition + b.X * -0.75f;
-        foreach (var off in new[] { b.X * -0.75f, b.X * 0.75f, b.Z * 1.3f, b.Z * -1.3f })
+        // Abstand nach Breite/Länge: die Fußpunkte liegen immer außerhalb des Fahrgestells (die Ausnahmen gelten während der Prüfung noch;
+        // sie erst danach zu lösen verhindert, dass Jolt Figur und Fahrgestell auseinanderstößt)
+        float seite = MathF.Max(0.75f, Def.BoxBreite * 0.5f + 0.45f), hinten = MathF.Max(1.3f, Def.KastenLaenge * 0.5f + 0.45f);
+        Vector3 best = GlobalPosition + b.X * -seite;
+        foreach (var off in new[] { b.X * -seite, b.X * seite, b.Z * hinten, b.Z * -hinten })
         {
             var t = new Transform3D(p.GlobalTransform.Basis, GlobalPosition + off + Vector3.Up * 0.05f);
             if (!p.TestMove(t, Vector3.Up * 0.01f)) { best = t.Origin; break; }
         }
         p.RemoveCollisionExceptionWith(this);
         RemoveCollisionExceptionWith(p);
+        if (Vierrad) VierradFahrer(p, false);
         return best;
     }
 
@@ -244,6 +250,7 @@ public partial class Vehicle : CharacterBody3D
             inp.Kraft = Benzin > 0f;
             if (Benzin <= 0f && inp.Gas > 0f) inp.Gas = 0f;
         }
+        if (Vierrad) { TickVierrad(inp, dt); UpdateSchmutz(dt); return; }
         var fwd = -GlobalTransform.Basis.Z;
         bool floor = IsOnFloor();
         if (floor)
@@ -316,7 +323,7 @@ public partial class Vehicle : CharacterBody3D
         float weich = Untergrund?.Invoke(GlobalPosition) ?? 0.5f;
         float v = MathF.Abs(Sim.Speed);
         Naesse = Math.Clamp(Naesse + (regen * 0.2f - (1f - regen) * 0.01f) * dt, 0f, 1f);
-        if (IsOnFloor() && v > 0.5f) Schmutz += v * dt * (0.0008f + weich * (0.002f + Naesse * 0.006f));
+        if (AmBoden && v > 0.5f) Schmutz += v * dt * (0.0008f + weich * (0.002f + Naesse * 0.006f));
         Schmutz -= regen * 0.0015f * dt;
         Schmutz = Math.Clamp(Schmutz, 0f, 1f);
     }
