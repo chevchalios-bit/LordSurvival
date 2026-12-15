@@ -129,7 +129,7 @@ public readonly struct SchuttHaufen
         var la = Laengs;
         float flaeche = MathF.PI * 0.5f * L * D;
         float fuss = Art switch { Fracture.Break.Ziegel => 0.022f, Fracture.Break.Holz => 0.04f, Fracture.Break.Metall => 0.012f, _ => 0.012f };
-        anzahl = Math.Clamp((int)(flaeche / fuss * 2.4f), 6, 600);
+        anzahl = Math.Clamp((int)(flaeche / fuss * (Art == Fracture.Break.Holz ? 1.1f : 2.4f)), 6, 600);
         var res = new Transform3D[anzahl];
         var rng = new Core.Rng((ulong)(uint)Seed * 0x9E3779B97F4A7C15UL + 99);
         float R() => (rng.NextU() & 0xFFFF) / 65535f;

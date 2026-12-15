@@ -351,7 +351,8 @@ public sealed partial class Structure
             for (int seite = 0; seite < 2; seite++)
             {
                 float anteil = seite == 0 ? vorn / (float)r.Schutt.Count : 1f - vorn / (float)r.Schutt.Count;
-                float hv = vol * 1.4f * 0.5f * anteil;
+                // Holz: Bretter brechen zu Spänen/Splittern und verteilen sich; der Haufen ist flacher und kleiner (Rest = Einzelstücke)
+                float hv = vol * 1.4f * (hitKind == Fracture.Break.Holz ? 0.22f : hitKind == Fracture.Break.Metall ? 0.12f : 0.5f) * anteil;
                 if (hv < 0.0015f) continue;
                 var aussen = seite == 0 ? nh : -nh;
                 // Wandfläche: vorn N·x = Flaeche, hinten Flaeche − Dicke
@@ -360,7 +361,7 @@ public sealed partial class Structure
                 fuss.Y = hp.FloorY;
                 // Explosion wirft das Material auf der Abseite weit: flacher Haufen, etwas von der Wand weg
                 bool weit = e.Art == EinschlagArt.Explosion && seite == 1;
-                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, 0.45f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
+                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.3f : 0.45f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
                 // Abseite nach Explosion: Material fliegt weit → ein flacher Hauptkegel an der Wand und 2–3 verstreute Ausläufer
                 int n = 3 + (int)(rng.NextU() % 2);
                 for (int i = 0; i < n; i++)

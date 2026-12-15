@@ -56,6 +56,12 @@ public partial class WandSchutt : Node3D
             am.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
             am.SurfaceSetMaterial(0, SteinMaterial());
         }
+        else if (key == 100 + (int)BMat.Beton || key == 100 + (int)BMat.Stahlbeton || key == (int)Mat.Concrete)
+        {
+            // Beton: kantiger Brocken statt Würfel (verzerrtes Ikosaeder, flach schattiert, Bruchfläche)
+            am = BetonBrocken();
+            try { am.SurfaceSetMaterial(0, Structure.MatFor(key)); } catch (Exception) { }
+        }
         else
         {
             var uv2 = new Vector2[n];
@@ -87,6 +93,37 @@ public partial class WandSchutt : Node3D
         if (ResourceLoader.Exists(d + "normal_gl.jpg")) { m.NormalEnabled = true; m.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
         _kern[art] = m;
         return m;
+    }
+
+    /// <summary>Unregelmäßiger Betonbrocken in der Einheitsbox (−0,5..0,5): Ikosaeder, Ecken radial 0,7–1,1 verschoben, eine Seite abgeflacht.</summary>
+    private static ArrayMesh BetonBrocken()
+    {
+        float t = (1f + MathF.Sqrt(5f)) / 2f;
+        var p = new[]
+        {
+            new Vector3(-1, t, 0), new Vector3(1, t, 0), new Vector3(-1, -t, 0), new Vector3(1, -t, 0),
+            new Vector3(0, -1, t), new Vector3(0, 1, t), new Vector3(0, -1, -t), new Vector3(0, 1, -t),
+            new Vector3(t, 0, -1), new Vector3(t, 0, 1), new Vector3(-t, 0, -1), new Vector3(-t, 0, 1),
+        };
+        int[] f = { 0,11,5, 0,5,1, 0,1,7, 0,7,10, 0,10,11, 1,5,9, 5,11,4, 11,10,2, 10,7,6, 7,1,8, 3,9,4, 3,4,2, 3,2,6, 3,6,8, 3,8,9, 4,9,5, 2,4,11, 6,2,10, 8,6,7, 9,8,1 };
+        uint h = 0x9E3779B9u;
+        float R() { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h & 0xFFFF) / 65535f; }
+        for (int i = 0; i < p.Length; i++)
+        {
+            var v = p[i].Normalized() * (0.7f + 0.4f * R());
+            if (v.Y < -0.45f) v.Y = -0.45f - 0.05f * R();   // Bruchkante unten flach (liegt auf)
+            p[i] = v * 0.5f;
+        }
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int i = 0; i < f.Length; i += 3)
+        {
+            var a = p[f[i]]; var b = p[f[i + 1]]; var c = p[f[i + 2]];
+            var n = (c - a).Cross(b - a).Normalized();
+            if (n.Dot(a + b + c) < 0) { (b, c) = (c, b); n = -n; }
+            foreach (var v in new[] { a, b, c }) { st.SetNormal(n); st.SetUV2(new Vector2(1f, 0.12f)); st.SetColor(Colors.White); st.AddVertex(v); }
+        }
+        return st.Commit();
     }
 
     private static StandardMaterial3D _stein;
