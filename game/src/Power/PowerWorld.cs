@@ -13,6 +13,8 @@ public sealed class PowerWorld
     public readonly TrapSystem Traps = new();
     public readonly TargetSet Targets = new();
     public IDefenseSink Sink;
+    /// <summary>Haltbarkeit der Fallen/Türme = Block-HP (Lord 15.12. 13:47). Im Spiel das Blocksystem setzen; ohne Welt der lokale Ersatz.</summary>
+    public IBlockHp Blocks { get => Traps.Blocks; set { Traps.Blocks = value; Turrets.Blocks = value; } }
     private float _acc;
     public float Step => 1f / PowerData.D.TickHz;
     public double LastTickMs, MaxTickMs;
@@ -35,9 +37,11 @@ public sealed class PowerWorld
         public PowerGrid.State Grid;
         public List<TurretSystem.Rec> Turrets;
         public List<TrapSystem.Rec> Traps;
+        /// <summary>Nur ohne Blocksystem (Tests): Block-HP des lokalen Ersatzes. Im Spiel speichert das Blocksystem die HP (PieceHp).</summary>
+        public List<float> LocalHp;
     }
 
-    public State Save() => new() { Grid = Grid.Save(), Turrets = Turrets.Save(), Traps = Traps.Save() };
+    public State Save() => new() { Grid = Grid.Save(), Turrets = Turrets.Save(), Traps = Traps.Save(), LocalHp = Blocks is LocalBlockHp l ? new List<float>(l.Hp) : null };
 
     public static PowerWorld Load(State s)
     {
@@ -45,11 +49,12 @@ public sealed class PowerWorld
         if (s == null) return w;   // alter Spielstand ohne Strom
         var g = PowerGrid.Load(s.Grid);
         var nw = new PowerWorld(g);
+        if (s.LocalHp != null) { var l = new LocalBlockHp(); l.Hp.AddRange(s.LocalHp); nw.Blocks = l; }
         nw.Turrets.Load(s.Turrets);
         nw.Traps.Load(s.Traps);
         return nw;
     }
 
-    public PowerWorld() { }
-    private PowerWorld(PowerGrid g) { Grid = g; }
+    public PowerWorld() { Blocks = new LocalBlockHp(); }
+    private PowerWorld(PowerGrid g) : this() { Grid = g; }
 }

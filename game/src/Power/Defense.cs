@@ -39,6 +39,29 @@ public interface IDefenseSink
     bool LineOfSight(float ax, float ay, float az, float bx, float by, float bz);
 }
 
+/// <summary>
+/// Haltbarkeit von Fallen und Geschützen = Haltbarkeit ihres Blocks (Lord 15.12. 13:47: „Fallen sollten genauso angegriffen werden
+/// wie Blöcke, keine extra Behandlung“). Zombies greifen sie über den normalen Blockschaden an (Wegsuche nach Haltbarkeit, 10g);
+/// die Abnutzung je Treffer (UL DamageReceived) geht über denselben Weg. Im Spiel liefert das Blocksystem (BaseBuilder-Teile) diese
+/// Schnittstelle; <see cref="LocalBlockHp"/> ist nur der Ersatz ohne Welt (Tests, Vorschau).
+/// </summary>
+public interface IBlockHp
+{
+    /// <summary>Legt den Block mit seiner Höchst-HP an (im Spiel: Block existiert schon, gibt seine Id zurück).</summary>
+    int Register(float maxHp);
+    float Get(int block);
+    void Damage(int block, float amount);
+}
+
+/// <summary>Blockhaltbarkeit ohne Welt (Tests). Im Spiel ersetzt durch das Blocksystem.</summary>
+public sealed class LocalBlockHp : IBlockHp
+{
+    public readonly List<float> Hp = new();
+    public int Register(float maxHp) { Hp.Add(maxHp); return Hp.Count - 1; }
+    public float Get(int b) => b >= 0 && b < Hp.Count ? Hp[b] : 0f;
+    public void Damage(int b, float a) { if (b >= 0 && b < Hp.Count) Hp[b] = MathF.Max(0, Hp[b] - a); }
+}
+
 /// <summary>Munitionsinventar wie in 7 Days: feste Zahl Fächer, je Fach eine Munitionsart, „gesperrt“ = darf verschossen werden
 /// (7 Days: Munition muss eingerastet sein, sonst feuert das Geschütz nicht).</summary>
 public struct AmmoSlots
@@ -86,7 +109,11 @@ public sealed class TurretSystem
     /// <summary>Aktuelle Laufrichtung relativ zur Blickrichtung (Grad).</summary>
     public readonly float[] CurYaw = new float[Capacity], CurPitch = new float[Capacity];
     public readonly TState[] State = new TState[Capacity];
-    public readonly float[] Timer = new float[Capacity], Hp = new float[Capacity];
+    public readonly float[] Timer = new float[Capacity];
+    /// <summary>Block des Turms im Blocksystem; Haltbarkeit = Block-HP.</summary>
+    public readonly int[] Block = new int[Capacity];
+    public IBlockHp Blocks = new LocalBlockHp();
+    public float Hp(int t) => Blocks.Get(Block[t]);
     public readonly int[] Target = new int[Capacity], BurstLeft = new int[Capacity], Owner = new int[Capacity];
     public readonly TargetMask[] Targets = new TargetMask[Capacity];
     public readonly AmmoSlots[] Ammo = new AmmoSlots[Capacity];
@@ -108,13 +135,13 @@ public sealed class TurretSystem
         return m;
     }
 
-    public int Add(string defId, PowerGrid grid, float x, float y, float z, float facingYawDeg, int owner = 0)
+    public int Add(string defId, PowerGrid grid, float x, float y, float z, float facingYawDeg, int owner = 0, int block = -1)
     {
         var d = PowerData.TurretDef(defId);
         if (Count >= Capacity) throw new InvalidOperationException("zu viele Geschütze");
         int t = Count++;
         Def[t] = d; X[t] = x; Y[t] = y; Z[t] = z; AimYaw[t] = facingYawDeg; AimPitch[t] = 0; CurYaw[t] = CurPitch[t] = 0;
-        State[t] = TState.Schlaf; Timer[t] = 0; Hp[t] = d.Hp; Target[t] = -1; BurstLeft[t] = 0; Owner[t] = owner;
+        State[t] = TState.Schlaf; Timer[t] = 0; Block[t] = block >= 0 ? block : Blocks.Register(d.Hp); Target[t] = -1; BurstLeft[t] = 0; Owner[t] = owner;
         Targets[t] = DefaultTargets(); Ammo[t] = AmmoSlots.Make(d.Slots, d.SlotMax); Locked[t] = true; Blocked[t] = false; Removed[t] = false;
         Node[t] = grid.AddLoad(defId, "geschuetz", d.Watt, x, y, z);
         return t;
@@ -127,7 +154,7 @@ public sealed class TurretSystem
         AimPitch[t] = Math.Clamp(pitchDeg, -Def[t].PitchRange * 0.5f, Def[t].PitchRange * 0.5f);
     }
 
-    public bool Ready(int t, PowerGrid g) => !Removed[t] && Hp[t] > 0 && g.Powered[Node[t]] && g.On[Node[t]] && !Blocked[t];
+    public bool Ready(int t, PowerGrid g) => !Removed[t] && Hp(t) > 0 && g.Powered[Node[t]] && g.On[Node[t]] && !Blocked[t];
 
     private static float Wrap(float a) { a %= 360f; if (a > 180f) a -= 360f; if (a < -180f) a += 360f; return a; }
     private float Rand01() { _rng ^= _rng << 13; _rng ^= _rng >> 17; _rng ^= _rng << 5; return (_rng & 0xFFFFFF) / 16777216f; }
@@ -238,12 +265,12 @@ public sealed class TurretSystem
     }
 
     // ---------- Speichern ----------
-    public sealed class Rec { public string Def; public int Node, Owner; public float X, Y, Z, AimYaw, AimPitch, Hp; public byte Targets; public string[] AmmoItem; public int[] AmmoCount; public bool Locked, Removed; }
+    public sealed class Rec { public string Def; public int Node, Owner, Block; public float X, Y, Z, AimYaw, AimPitch; public byte Targets; public string[] AmmoItem; public int[] AmmoCount; public bool Locked, Removed; }
     public List<Rec> Save()
     {
         var l = new List<Rec>();
         for (int t = 0; t < Count; t++)
-            l.Add(new Rec { Def = Def[t].Id, Node = Node[t], Owner = Owner[t], X = X[t], Y = Y[t], Z = Z[t], AimYaw = AimYaw[t], AimPitch = AimPitch[t], Hp = Hp[t], Targets = (byte)Targets[t], AmmoItem = (string[])Ammo[t].Item.Clone(), AmmoCount = (int[])Ammo[t].Count.Clone(), Locked = Locked[t], Removed = Removed[t] });
+            l.Add(new Rec { Def = Def[t].Id, Node = Node[t], Owner = Owner[t], X = X[t], Y = Y[t], Z = Z[t], AimYaw = AimYaw[t], AimPitch = AimPitch[t], Block = Block[t], Targets = (byte)Targets[t], AmmoItem = (string[])Ammo[t].Item.Clone(), AmmoCount = (int[])Ammo[t].Count.Clone(), Locked = Locked[t], Removed = Removed[t] });
         return l;
     }
     public void Load(List<Rec> l)
@@ -253,7 +280,7 @@ public sealed class TurretSystem
         foreach (var r in l)
         {
             int t = Count++; var d = PowerData.TurretDef(r.Def);
-            Def[t] = d; Node[t] = r.Node; Owner[t] = r.Owner; X[t] = r.X; Y[t] = r.Y; Z[t] = r.Z; AimYaw[t] = r.AimYaw; AimPitch[t] = r.AimPitch; Hp[t] = r.Hp;
+            Def[t] = d; Node[t] = r.Node; Owner[t] = r.Owner; X[t] = r.X; Y[t] = r.Y; Z[t] = r.Z; AimYaw[t] = r.AimYaw; AimPitch[t] = r.AimPitch; Block[t] = r.Block;
             Targets[t] = (TargetMask)r.Targets; Ammo[t] = AmmoSlots.Make(d.Slots, d.SlotMax); Array.Copy(r.AmmoItem, Ammo[t].Item, Math.Min(r.AmmoItem.Length, d.Slots)); Array.Copy(r.AmmoCount, Ammo[t].Count, Math.Min(r.AmmoCount.Length, d.Slots));
             Locked[t] = r.Locked; Removed[t] = r.Removed; State[t] = TState.Schlaf; Target[t] = -1; CurYaw[t] = CurPitch[t] = 0;
         }
@@ -263,7 +290,7 @@ public sealed class TurretSystem
 /// <summary>
 /// Fallen (Master v19 10g „Fallen und Geschütze“, UL-Werte): Klingenfalle, Elektrozaun (Pfostenpaar), ausfahrende Stachelplatte,
 /// Flammenfalle (Brennstoff), Pfeilfalle (Munition), Druckmine (ohne Strom). Sie nutzen sich je Treffer ab (UL DamageReceived),
-/// Gegner können sie angreifen (<see cref="Damage"/>), unter aus_unter_hp schaltet der Zaun ab (7 Days).
+/// Gegner greifen sie wie jeden anderen Block an (Block-HP über <see cref="IBlockHp"/>), unter aus_unter_hp schaltet der Zaun ab (7 Days).
 /// </summary>
 public sealed class TrapSystem
 {
@@ -272,19 +299,24 @@ public sealed class TrapSystem
     public readonly PowerData.Trap[] Def = new PowerData.Trap[Capacity];
     public readonly int[] Node = new int[Capacity], Partner = new int[Capacity];
     public readonly float[] X = new float[Capacity], Y = new float[Capacity], Z = new float[Capacity], DirYaw = new float[Capacity];
-    public readonly float[] Hp = new float[Capacity], Cd = new float[Capacity], FuelShots = new float[Capacity];
+    public readonly float[] Cd = new float[Capacity], FuelShots = new float[Capacity];
+    /// <summary>Block der Falle im Blocksystem; Haltbarkeit = Block-HP, Zombies greifen sie wie jeden Block an.</summary>
+    public readonly int[] Block = new int[Capacity];
+    public IBlockHp Blocks = new LocalBlockHp();
+    public float Hp(int t) => Blocks.Get(Block[t]);
+    private void Wear(int t, float a) => Blocks.Damage(Block[t], a);
     public readonly bool[] Removed = new bool[Capacity], Active = new bool[Capacity];
     public readonly AmmoSlots[] Ammo = new AmmoSlots[Capacity];
     private readonly float[] _shockUntil = new float[TargetSet.MaxId], _immuneUntil = new float[TargetSet.MaxId];
     private float _time;
     public long HitsDealt;
 
-    public int Add(string defId, PowerGrid grid, float x, float y, float z, float dirYawDeg = 0)
+    public int Add(string defId, PowerGrid grid, float x, float y, float z, float dirYawDeg = 0, int block = -1)
     {
         var d = PowerData.TrapDef(defId);
         if (Count >= Capacity) throw new InvalidOperationException("zu viele Fallen");
         int t = Count++;
-        Def[t] = d; X[t] = x; Y[t] = y; Z[t] = z; DirYaw[t] = dirYawDeg; Hp[t] = d.Hp; Cd[t] = 0; Partner[t] = -1; Removed[t] = false; Active[t] = false; FuelShots[t] = 0;
+        Def[t] = d; X[t] = x; Y[t] = y; Z[t] = z; DirYaw[t] = dirYawDeg; Block[t] = block >= 0 ? block : Blocks.Register(d.Hp); Cd[t] = 0; Partner[t] = -1; Removed[t] = false; Active[t] = false; FuelShots[t] = 0;
         Ammo[t] = d.Slots > 0 ? AmmoSlots.Make(d.Slots, d.SlotMax) : AmmoSlots.Make(1, 1000);
         Node[t] = d.Watt > 0 ? grid.AddLoad(defId, "falle", d.Watt, x, y, z) : -1;
         return t;
@@ -299,13 +331,11 @@ public sealed class TrapSystem
         Partner[a] = b; return true;
     }
 
-    /// <summary>Gegner greifen die Falle an.</summary>
-    public void Damage(int t, float dmg) { Hp[t] = MathF.Max(0, Hp[t] - dmg); }
-
     public bool Working(int t, PowerGrid g)
     {
-        if (Removed[t] || Hp[t] <= 0) return false;
-        if (Def[t].OffBelowHp > 0 && Hp[t] < Def[t].OffBelowHp) return false;
+        float hp = Hp(t);
+        if (Removed[t] || hp <= 0) return false;
+        if (Def[t].OffBelowHp > 0 && hp < Def[t].OffBelowHp) return false;
         return Node[t] < 0 || (g.Powered[Node[t]] && g.On[Node[t]]);
     }
 
@@ -351,7 +381,7 @@ public sealed class TrapSystem
             if (ts.Hp[k] <= 0) continue;   // Fallen treffen alles, auch Spieler (7 Days)
             float dx = ts.X[k] - X[t], dz = ts.Z[k] - Z[t], dy = ts.Y[k] - Y[t];
             if (dx * dx + dz * dz > r * r || dy < -0.5f || dy > hy + 1.2f) continue;
-            ts.Hp[k] -= d.Damage; sink?.Hit(ts.Id[k], d.Damage, false); Hp[t] -= d.WearPerHit; HitsDealt++; any = true;
+            ts.Hp[k] -= d.Damage; sink?.Hit(ts.Id[k], d.Damage, false); Wear(t, d.WearPerHit); HitsDealt++; any = true;
         }
         if (any) { Cd[t] = d.Interval; Active[t] = true; }
     }
@@ -374,7 +404,7 @@ public sealed class TrapSystem
             _shockUntil[id] = _time + d.ShockSec; _immuneUntil[id] = _time + d.ShockSec + d.ImmuneSec;
             float dmg = d.Damage * d.ShockSec;   // 7 Days: 6 Schaden je s über 4 s; hier als Summe beim Schlag
             ts.Hp[k] -= dmg; sink?.Hit(id, dmg, false); sink?.Stun(id, d.ShockSec);
-            Hp[t] -= d.WearPerHit; HitsDealt++; Active[t] = true;
+            Wear(t, d.WearPerHit); HitsDealt++; Active[t] = true;
         }
     }
 
@@ -396,12 +426,12 @@ public sealed class TrapSystem
         if (flame)
         {
             if (FuelShots[t] <= 0) { if (!Ammo[t].TakeOne()) return; FuelShots[t] = d.ShotsPerUnit; }
-            FuelShots[t]--; Hp[t] -= d.WearPerHit;
+            FuelShots[t]--; Wear(t, d.WearPerHit);
         }
         else
         {
             if (!Ammo[t].TakeOne()) return;
-            ts.Hp[best] -= d.Damage; sink?.Hit(ts.Id[best], d.Damage, false); Hp[t] -= d.WearPerHit; HitsDealt++;
+            ts.Hp[best] -= d.Damage; sink?.Hit(ts.Id[best], d.Damage, false); Wear(t, d.WearPerHit); HitsDealt++;
         }
         Cd[t] = d.Interval; Active[t] = true;
     }
@@ -418,16 +448,16 @@ public sealed class TrapSystem
             ts.Hp[k] -= dmg; sink?.Hit(ts.Id[k], dmg, false); HitsDealt++;
         }
         sink?.BlockDamage(X[t], Y[t], Z[t], d.Radius, d.BlockDamage);
-        Hp[t] = 0; Removed[t] = true; Active[t] = true;
+        Wear(t, Hp(t)); Removed[t] = true; Active[t] = true;
     }
 
     // ---------- Speichern ----------
-    public sealed class Rec { public string Def; public int Node, Partner; public float X, Y, Z, Dir, Hp; public string[] AmmoItem; public int[] AmmoCount; public float FuelShots; public bool Removed; }
+    public sealed class Rec { public string Def; public int Node, Partner, Block; public float X, Y, Z, Dir; public string[] AmmoItem; public int[] AmmoCount; public float FuelShots; public bool Removed; }
     public List<Rec> Save()
     {
         var l = new List<Rec>();
         for (int t = 0; t < Count; t++)
-            l.Add(new Rec { Def = Def[t].Id, Node = Node[t], Partner = Partner[t], X = X[t], Y = Y[t], Z = Z[t], Dir = DirYaw[t], Hp = Hp[t], AmmoItem = (string[])Ammo[t].Item.Clone(), AmmoCount = (int[])Ammo[t].Count.Clone(), FuelShots = FuelShots[t], Removed = Removed[t] });
+            l.Add(new Rec { Def = Def[t].Id, Node = Node[t], Partner = Partner[t], X = X[t], Y = Y[t], Z = Z[t], Dir = DirYaw[t], Block = Block[t], AmmoItem = (string[])Ammo[t].Item.Clone(), AmmoCount = (int[])Ammo[t].Count.Clone(), FuelShots = FuelShots[t], Removed = Removed[t] });
         return l;
     }
     public void Load(List<Rec> l)
@@ -437,7 +467,7 @@ public sealed class TrapSystem
         foreach (var r in l)
         {
             int t = Count++; var d = PowerData.TrapDef(r.Def);
-            Def[t] = d; Node[t] = r.Node; Partner[t] = r.Partner; X[t] = r.X; Y[t] = r.Y; Z[t] = r.Z; DirYaw[t] = r.Dir; Hp[t] = r.Hp; FuelShots[t] = r.FuelShots; Removed[t] = r.Removed; Cd[t] = 0;
+            Def[t] = d; Node[t] = r.Node; Partner[t] = r.Partner; X[t] = r.X; Y[t] = r.Y; Z[t] = r.Z; DirYaw[t] = r.Dir; Block[t] = r.Block; FuelShots[t] = r.FuelShots; Removed[t] = r.Removed; Cd[t] = 0;
             Ammo[t] = d.Slots > 0 ? AmmoSlots.Make(d.Slots, d.SlotMax) : AmmoSlots.Make(1, 1000);
             Array.Copy(r.AmmoItem, Ammo[t].Item, Math.Min(r.AmmoItem.Length, Ammo[t].Item.Length)); Array.Copy(r.AmmoCount, Ammo[t].Count, Math.Min(r.AmmoCount.Length, Ammo[t].Count.Length));
         }

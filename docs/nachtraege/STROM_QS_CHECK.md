@@ -48,3 +48,9 @@ Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 
 - Seed: `| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 72883BF3E4901A59, 33 Orte, Erzeugung 4564 ms |`
 - Leistung im Suitenlauf: `| bestanden | Leistung L8-Posten Fallen/Geschütze: 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten – Zeit je Bild und 0 B Belegung | Mittel 0.045 ms, längstes 0.666 ms je Bild (inkl. Zielbefüllung), Belegung 0 B in 3600 Bildern (0 Bilder mit Belegung, erstes -1); 5118 Schuss, 467 Fallentreffer, 300 Knoten |`
 - Rauchtest (`--smoke`) nicht nötig: keine Welt-/POI-Änderung.
+
+## Nachtrag 15.12. (Lord 13:47): Fallen wie Blöcke
+- Lord: „Fallen sollten genauso angegriffen werden wie Blöcke, keine extra Behandlung“ / „So wie es das masterdokument vorgibt“.
+- Master 10g: „Zombies beschädigen Blöcke … nach Material“, Wegsuche nach Haltbarkeit, „Gegner meiden bekannte Fallen nicht vollständig“.
+- Umsetzung: `IBlockHp` in Defense.cs; Fallen/Türme halten nur einen Block-Index, keine eigenen HP; `TrapSystem.Damage()` entfernt; Abnutzung geht auf Block-HP; `PowerWorld.Blocks` gemeinsam für Fallen und Türme, `LocalBlockHp` im Spielstand (`State.LocalHp`).
+- Neuer Test: „Block-HP 0 → Falle und Turm aus, gemeinsame IBlockHp“. `LS_TEST=StromTest`: 15/15 bestanden, Leistung Mittel 0,046 ms, 0 B. Nur Power-Dateien geändert, übrige Suite unberührt (letzter Volllauf 290/290 auf 0a27b3fb).

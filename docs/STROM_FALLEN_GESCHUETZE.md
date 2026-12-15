@@ -10,7 +10,7 @@ Rangfolge: Lord > Undead Legacy > 7 Days. Werte stehen in `game/data/strom.json`
 |---|---|---|
 | 11 „Netz“ | „Erzeuger, Solarversorgung, Batterien, Verbraucher, Leitungen, Schalter, Relais, Zeitsteuerung, Signale, Beleuchtung, Türen und elektrische Basisobjekte als verbundenes Netz speichern. Leistung, Ladezustand und Schaltzustand getrennt anzeigen.“ | `PowerGrid` (Knotenarten Generator, Solar, Wind, Batterie, Verbraucher, Schalter, Relais, Zeitschaltung, Sensor), Felder `Supplied`, `Charge`, `On` getrennt; Speichern `PowerWorld.State` |
 | 11 „Probe“ | „Stromversorgung bei laufender Zeitschaltung unterbrechen. … den Host neu starten. Sitz, Inventar und Energie vergleichen.“ | Test R-P12 (Zeitschaltung läuft, speichern/laden, 10 s Weiterlauf identisch) |
-| 10g „Fallen und Geschütze“ | „Holz- und Eisenstacheln, Stacheldraht, Klingenfalle, Elektrozaun, Pfeilfalle, Flammenfalle, Selbstschussanlagen (Schrot, Automatik) und Minen. Sie nutzen sich ab, brauchen Strom bzw. Munition, und Gegner können sie angreifen.“ | `TrapSystem` (Klinge, Zaun, Stacheln, Flamme, Pfeil, Mine; Abnutzung je Treffer, `Damage()` für Zombie-Angriffe), `TurretSystem` (Schrot, MP, Gatling) |
+| 10g „Fallen und Geschütze“ | „Holz- und Eisenstacheln, Stacheldraht, Klingenfalle, Elektrozaun, Pfeilfalle, Flammenfalle, Selbstschussanlagen (Schrot, Automatik) und Minen. Sie nutzen sich ab, brauchen Strom bzw. Munition, und Gegner können sie angreifen.“ | `TrapSystem` (Klinge, Zaun, Stacheln, Flamme, Pfeil, Mine; Abnutzung je Treffer; Haltbarkeit = Block-HP über `IBlockHp`, Zombies greifen sie wie jeden Block über den normalen Blockschaden an, keine Sonderlogik – Lord 15.12. 13:47), `TurretSystem` (Schrot, MP, Gatling) |
 | 10g „Leistungsziel“ | „… CPU-Budget dort mit eigenen Posten für Zerstörung (0,5 ms) und Fallen/Geschütze (0,4 ms).“ | Leistungstest: Mittel 0,047 ms je Bild in der Cloud, 0 B je Bild |
 | 08 „Stationen für Bauteile“ | „Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten.“ | elektrische Stationen als Verbraucher (E-Herd 500 W, Tischsäge 200 W …) |
 | 01b | „Schlüssel, Codes, Schalter, Stromversorgung und mehrteilige Hinweise nach Anlage kombinieren.“ | Grundlage für POI-Netze (Abschnitt 8) |
@@ -100,3 +100,7 @@ Lord: je Blockfamilie 4–5 Geometrie-Varianten in ≥ 3 Zuständen, AAA. Welle 
 3. Gegenstände und Rezepte nach UL (Benzin, 9x19, 5,56, Schrot, Pfeile, E-Motor, Platine, Kabel, Relais, Sicherung …).
 4. POI-Netze (Abschnitt 8) nach Lords Ja.
 5. Release-Messung L8 auf Lords PC.
+
+
+## Nachtrag 15.12. 13:47 (Lord): Fallen wie Blöcke
+Lord: „Fallen sollten genauso angegriffen werden wie Blöcke, keine extra Behandlung“, „So wie es das masterdokument vorgibt“. Umsetzung: Fallen und Geschütztürme haben keine eigenen HP mehr. Jede Anlage verweist auf einen Block (`IBlockHp`, Index `Block[t]`); Abnutzung je Treffer und Zombie-Schaden gehen beide auf diese Block-HP. Zombies wählen Ziele und Wege nach Master 10g (Blockschaden nach Material, Wegsuche nach Haltbarkeit, „Gegner meiden bekannte Fallen nicht vollständig“) – ohne Fallen-Sonderlogik. Block-HP 0 → Anlage aus/zerstört. Ohne Welt dient `LocalBlockHp` (wird im Spielstand gesichert). Beim Einbau wird `IBlockHp` an die Block-HP des Bausystems angeschlossen.

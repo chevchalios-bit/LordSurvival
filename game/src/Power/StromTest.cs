@@ -44,7 +44,7 @@ public static class StromTest
         Try("Geschütz R-P10: braucht Strom, eingerastete Munition, freie Oberseite, Ziel in Reichweite und Schwenkbereich", TurretRules);
         Try("Geschütz R-P10: Zielwahl (Gegner/Selbst/Verbündete/Fremde/Tiere), Sichtlinie, Munitionsverbrauch, Kamera-Ausrichtung", TurretTargets);
         Try("Geschütz R-P10: Munitionsinventar 3 Fächer, nur passende Munition, Rest zurück", AmmoInv);
-        Try("Falle R-P11: Klingenfalle, Elektrozaun (Schock, Immunität, Aus unter 50 HP), Pfeilfalle, Mine, Abnutzung, angreifbar", TrapRules);
+        Try("Falle R-P11: Klingenfalle, Elektrozaun (Schock, Immunität, Aus unter 50 HP), Pfeilfalle, Mine, Abnutzung; Haltbarkeit = Block-HP", TrapRules);
         Try("Strom R-P12: Speichern und Laden ergeben denselben Zustand und dasselbe Verhalten", SaveLoad);
         Try("Leistung L8-Posten Fallen/Geschütze: 100 Zombies, 12 Türme, 40 Fallen, 300 Knoten – Zeit je Bild und 0 B Belegung", Perf);
         return res;
@@ -287,9 +287,9 @@ public static class StromTest
         w.Targets.Add(1, 5.3f, 0, 0.2f, 1000, TargetMask.Gegner);   // in der Klinge
         w.Targets.Add(2, 4, 0, 5.2f, 1000, TargetMask.Gegner);       // am Zaun
         w.Targets.Add(3, -5, 0, 6, 1000, TargetMask.Gegner);         // vor der Pfeilfalle
-        float hpBlade0 = w.Traps.Hp[blade];
+        float hpBlade0 = w.Traps.Hp(blade);
         for (int f = 0; f < 60; f++) w.Update(1f / 60f, 1, 0, 0, 22);   // 1 s
-        bool bladeHits = w.Targets.Hp[0] < 1000 && w.Traps.Hp[blade] < hpBlade0;
+        bool bladeHits = w.Targets.Hp[0] < 1000 && w.Traps.Hp(blade) < hpBlade0;
         bool fence = s.Stuns == 1 && w.Targets.Hp[1] == 1000 - 6 * 4;  // Schock, dann Immunität (4 s + 1,5 s)
         bool dartNoAmmo = w.Targets.Hp[2] == 1000;
         w.Traps.Ammo[dart].Add("munition_pfeil_eisen", 10, w.Traps.Def[dart].Ammo);
@@ -298,12 +298,18 @@ public static class StromTest
         w.Targets.Add(4, 0.2f, 0, -10, 500, TargetMask.Gegner);
         w.Update(1f / 60f, 1, 0, 0, 22);
         bool boom = w.Traps.Removed[mine] && w.Targets.Hp[3] < 500 && s.Blocks >= 1;
-        w.Traps.Damage(f1, 160); for (int f = 0; f < 600; f++) w.Update(1f / 60f, 1, 0, 0, 22);
-        bool fenceOff = !w.Traps.Working(f1, w.Grid) && w.Traps.Hp[f1] < 50;
+        w.Traps.Blocks.Damage(w.Traps.Block[f1], 160);   // Zombie-Schläge kommen als normaler Blockschaden for (int f = 0; f < 600; f++) w.Update(1f / 60f, 1, 0, 0, 22);
+        bool fenceOff = !w.Traps.Working(f1, w.Grid) && w.Traps.Hp(f1) < 50;
         w.Grid.On[gen] = false; for (int f = 0; f < 12; f++) w.Update(1f / 60f, 1, 0, 0, 22);
         bool noPower = !w.Traps.Working(blade, w.Grid) && w.Traps.Working(mine, w.Grid) == false;
+        // Zerstört wie jeder Block: Block-HP 0 → Falle/Turm außer Betrieb, keine eigene Angriffslogik
+        w.Grid.On[gen] = true; w.Blocks.Damage(w.Traps.Block[blade], 1e9f); for (int f = 0; f < 12; f++) w.Update(1f / 60f, 1, 0, 0, 22);
+        var (tw, _, tt) = TurretWorld(); tw.Turrets.Ammo[tt].Add("munition_9x18", 100, tw.Turrets.Def[tt].Ammo); tw.Update(0.2f, 1, 0, 0, 22);
+        bool turretUp = tw.Turrets.Ready(tt, tw.Grid); tw.Blocks.Damage(tw.Turrets.Block[tt], 1e9f);
+        bool broken = !w.Traps.Working(blade, w.Grid) && turretUp && !tw.Turrets.Ready(tt, tw.Grid) && ReferenceEquals(w.Traps.Blocks, w.Turrets.Blocks);
+        noPower &= broken;
         bool ok = link && bladeHits && fence && dartNoAmmo && dartHits && boom && fenceOff && noPower;
-        return (ok, $"Zaun verbinden ≤14 m {link}; Klinge trifft und nutzt sich ab ({hpBlade0:0}→{w.Traps.Hp[blade]:0}) {bladeHits}; Zaun 1 Schock 24 Schaden {fence}; Pfeilfalle ohne/mit Munition {dartNoAmmo}/{dartHits}; Mine {boom}; Zaun unter 50 HP aus {fenceOff}; ohne Strom aus {noPower}");
+        return (ok, $"Zaun verbinden ≤14 m {link}; Klinge trifft und nutzt sich ab ({hpBlade0:0}→{w.Traps.Hp(blade):0}) {bladeHits}; Zaun 1 Schock 24 Schaden {fence}; Pfeilfalle ohne/mit Munition {dartNoAmmo}/{dartHits}; Mine {boom}; Zaun nach Blockschaden unter 50 HP aus {fenceOff}; ohne Strom aus, Block-HP 0 → Falle und Turm aus {noPower}");
     }
 
     private static (bool, string) SaveLoad()
@@ -312,14 +318,14 @@ public static class StromTest
         w.Turrets.Ammo[t].Add("munition_9x18", 123, w.Turrets.Def[t].Ammo); w.Turrets.SetAim(t, 45, 10); w.Turrets.Targets[t] = TargetMask.Gegner | TargetMask.Tiere;
         int bat = w.Grid.AddBattery("batterie_block", 1, 0, -2, 0.37f); w.Grid.Connect(gen, bat, out _);
         int tm = w.Grid.AddConsumer("zeitschaltung", 1, 0, 1); w.Grid.SetTimer(tm, 18, 7); w.Grid.Connect(gen, tm, out _);
-        int trap = w.Traps.Add("klingenfalle_3", w.Grid, 3, 0, 0); w.Grid.Connect(bat, w.Traps.Node[trap], out _); w.Traps.Damage(trap, 77);
+        int trap = w.Traps.Add("klingenfalle_3", w.Grid, 3, 0, 0); w.Grid.Connect(bat, w.Traps.Node[trap], out _); w.Traps.Blocks.Damage(w.Traps.Block[trap], 77);
         for (int f = 0; f < 120; f++) w.Update(1f / 60f, 0.5f, 0, 0, 19);
         var opts = new JsonSerializerOptions { IncludeFields = true };   // wie SaveSystem
         string j1 = JsonSerializer.Serialize(w.Save(), opts);
         var w2 = PowerWorld.Load(JsonSerializer.Deserialize<PowerWorld.State>(j1, opts));
         string j2 = JsonSerializer.Serialize(w2.Save(), opts);
         for (int f = 0; f < 600; f++) { w.Update(1f / 60f, 0.5f, 0, 0, 19); w2.Update(1f / 60f, 0.5f, 0, 0, 19); }
-        bool same = j1 == j2 && JsonSerializer.Serialize(w.Grid.Save(), opts) == JsonSerializer.Serialize(w2.Grid.Save(), opts);
+        bool same = j1 == j2 && JsonSerializer.Serialize(w.Save(), opts) == JsonSerializer.Serialize(w2.Save(), opts) && w2.Traps.Hp(trap) == w.Traps.Hp(trap);
         bool old = PowerWorld.Load(null).Grid.Count == 0;
         return (same && old, $"{j1.Length} Zeichen, identisch nach Laden und nach 10 s Weiterlauf {same}; alter Stand ohne Strom lädt leer {old}");
     }

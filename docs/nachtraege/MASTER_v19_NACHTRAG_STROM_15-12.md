@@ -12,7 +12,7 @@ Vorschlag Nummer: nächste freie S-Nummer nach S23 (Ober-QS vergibt). Ergänzt K
 
 **d) Geschütztürme mit allen 7-Days-Eigenschaften.** Strom, Munitionsinventar mit 3 Fächern und Einrasten, Zielwahl (Selbst, Verbündete, Fremde, Gegner, Tiere), Reichweite und Schwenkbereich, Kamera-Vorschau im Turmfenster zum Ausrichten (Klick ins Bild) mit Kegelanzeige, Schlafen/Aufwachen, Salve, Abkühlen, Streuung, Kopftreffer, Blockschaden, Block darüber sperrt, Haltbarkeit. Typen: MP-, Schrot- und Gatling-Turm (UL), Rezepte am Ballistiktisch Stufe 2 nach UL. Lords eigene Turm-Modelle als Varianten.
 
-**e) Fallen.** Klingenfalle (3 Stufen), Elektrozaun (3 Stufen, Schock mit Lähmung und Immunität, aus unter 50 HP), Stachelplatte, Flammenfalle, Pfeilfalle mit Munition, Druckmine; Holz-/Eisenstacheln und Draht ohne Strom. Abnutzung je Treffer, Gegner können sie angreifen.
+**e) Fallen.** Klingenfalle (3 Stufen), Elektrozaun (3 Stufen, Schock mit Lähmung und Immunität, aus unter 50 HP), Stachelplatte, Flammenfalle, Pfeilfalle mit Munition, Druckmine; Holz-/Eisenstacheln und Draht ohne Strom. Abnutzung je Treffer. Haltbarkeit = Block-HP: Gegner greifen Fallen und Geschütztürme genauso an wie jeden anderen Block (Blockschaden nach Material, Wegsuche nach Haltbarkeit, 10g), ohne Sonderbehandlung (Lord 15.12. 13:47).
 
 **f) Leistung.** Posten „Fallen und Geschütze“ 0,40 ms CPU in L8 bleibt; 0 B Belegung je Bild; Kamera-Vorschau kostet nur bei offenem Fenster. Test `StromTest` mit 100 Zombies, 12 Türmen, 40 Fallen.
 
