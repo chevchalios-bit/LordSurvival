@@ -120,7 +120,40 @@ def rolltor_kasten(name, w):
 
 
 # ---------- Leuchten ----------
-GLAS_LAMPE = Mat("ls_lampenglas_klar", "acrylglas_klar_verblasst", tint=(0.88, 0.88, 0.82), tag="farbe", metal=0.0, alpha=0.30, double=True)   # durchsichtig, leicht verschmutzt (Schmutzmaske im Set)
+def _schmutz_tex(art, seed=3, W=512):
+    """Eigene Schmutztextur (Lampenregel, Lord 15.12.): 'glas' = leicht verschmutztes Lampenglas (Staubfilm, Wischspuren, Fliegenpunkte, Tropfstreifen),
+    'gehaeuse' = Lampengehaeuse (dunkles Metall, Staub, Rostlaeufer, Fliegenpunkte)."""
+    rng = np.random.default_rng(seed); yy, xx = np.mgrid[0:W, 0:W] / W
+    def blur(n, r):
+        f = np.fft.fft2(n); fx = np.fft.fftfreq(W)[:, None]; fy = np.fft.fftfreq(W)[None, :]
+        return np.real(np.fft.ifft2(f * np.exp(-(fx ** 2 + fy ** 2) * (r * r) * 40)))
+    wolke = blur(rng.normal(size=(W, W)), 14); wolke = (wolke - wolke.min()) / (np.ptp(wolke) + 1e-6)
+    fein = blur(rng.normal(size=(W, W)), 2.5); fein = (fein - fein.min()) / (np.ptp(fein) + 1e-6)
+    str_ = np.zeros((W, W))
+    for x0 in rng.uniform(0, 1, 9):
+        w = rng.uniform(0.004, 0.012); l = rng.uniform(0.3, 0.9); y0 = rng.uniform(0, 0.4)
+        str_ += np.exp(-((xx - x0 - 0.01 * np.sin(yy * 20 + x0 * 9)) ** 2) / (w * w)) * np.clip((yy - y0) / 0.05, 0, 1) * np.clip((y0 + l - yy) / 0.2, 0, 1)
+    pkt = np.zeros((W, W))
+    for _ in range(70):
+        px, py = rng.integers(0, W, 2); r = rng.integers(1, 3); pkt[max(0, py - r):py + r, max(0, px - r):px + r] = 1
+    if art == "glas":
+        dreck = np.clip(0.30 * wolke + 0.35 * fein * wolke + 0.45 * np.clip(str_, 0, 1) + 0.7 * pkt, 0, 1)
+        base = np.array([205, 210, 200.]); dun = np.array([95, 88, 70.])
+        a = base[None, None, :] * (1 - dreck[..., None]) + dun[None, None, :] * dreck[..., None]
+        orm = np.stack([np.full((W, W), 255.), 70 + 120 * dreck, np.zeros((W, W))], -1)
+    else:
+        dreck = np.clip(0.35 * wolke + 0.3 * fein + 0.35 * np.clip(str_, 0, 1), 0, 1)
+        base = np.array([52, 56, 60.]); rost = np.array([120, 66, 36.]); staub = np.array([112, 108, 98.])
+        a = base[None, None, :] * (1 - 0.55 * fein[..., None]) + staub[None, None, :] * (0.35 * wolke[..., None] ** 2)
+        a = a * (1 - np.clip(str_, 0, 1)[..., None] * 0.8) + rost[None, None, :] * (np.clip(str_, 0, 1)[..., None] * 0.8)
+        a = a * (1 - pkt[..., None] * 0.7)
+        orm = np.stack([np.full((W, W), 255.), 150 + 80 * dreck, np.full((W, W), 160.)], -1)
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); o = Image.fromarray(np.clip(orm, 0, 255).astype(np.uint8))
+    return (_jpg(img), _jpg(Image.new("RGB", (W, W), (128, 128, 255))), _jpg(o))
+
+
+GLAS_LAMPE = Mat("ls_lampenglas_schmutz", "ls_lampenglas_schmutz", custom=_schmutz_tex("glas"), metal=0.0, rough=0.4, alpha=0.38, double=True)   # durchsichtig, verschmutzt
+LGEH = Mat("ls_lampengehaeuse_schmutz", "ls_lampengehaeuse_schmutz", custom=_schmutz_tex("gehaeuse", seed=5), metal=0.6, rough=0.7)
 BIRNE = Mat("ls_gluehbirne_klar", "acrylglas_klar_verblasst", tint=(1.0, 0.93, 0.7), tag="farbe", metal=0.0, alpha=0.85, double=True)
 FASSUNG = Mat("ls_fassung_messing", "stahl_verzinkt_rostadern", tint=(0.75, 0.6, 0.3), tag="farbe")
 ROEHRE = Mat("ls_leuchtstoffroehre", "acrylglas_klar_verblasst", tint=(0.95, 0.97, 1.0), tag="farbe", metal=0.0, alpha=0.9, double=True)
@@ -136,16 +169,16 @@ def birne(m, x, y0, z, h=0.12, r=0.035):
 def hallenleuchte(name, zustand="intakt"):
     """Haengende Hallenleuchte: Reflektorwanne, zwei Leuchtstoffroehren in Fassungen, durchsichtige verschmutzte Abdeckung (Lord 15.12.)."""
     m = Mesh()
-    for cx in (-0.5, 0.5): m.box(ST_GRAU, cx - 0.06, cx + 0.06, 0.97, 1.0, -0.04, 0.04, ch=0.003)
+    for cx in (-0.5, 0.5): m.box(LGEH, cx - 0.06, cx + 0.06, 0.97, 1.0, -0.04, 0.04, ch=0.003)
 
     def lampe(kaputt=False):
         for sx in (-0.5, 0.5):
             for k in range(7):
                 y = 0.96 - k * 0.04
                 m.box(ST, sx - 0.006, sx + 0.006, y - 0.034, y, -0.012 if k % 2 == 0 else -0.003, 0.012 if k % 2 == 0 else 0.003, ch=0.002, col=False)
-        m.box(ST_GRAU, -0.6, 0.6, 0.675, 0.70, -0.08, 0.08, ch=0.004)                       # Reflektor-Rueckwand
-        for z0, z1 in ((-0.08, -0.07), (0.07, 0.08)): m.box(ST_GRAU, -0.6, 0.6, 0.65, 0.70, z0, z1, ch=0.002, col=False)
-        for sx in (-0.6, 0.6): m.box(ST_GRAU, sx - 0.01, sx + 0.01, 0.58, 0.70, -0.08, 0.08, ch=0.002, col=False)
+        m.box(LGEH, -0.6, 0.6, 0.675, 0.70, -0.08, 0.08, ch=0.004)                       # Reflektor-Rueckwand
+        for z0, z1 in ((-0.08, -0.07), (0.07, 0.08)): m.box(LGEH, -0.6, 0.6, 0.65, 0.70, z0, z1, ch=0.002, col=False)
+        for sx in (-0.6, 0.6): m.box(LGEH, sx - 0.01, sx + 0.01, 0.58, 0.70, -0.08, 0.08, ch=0.002, col=False)
         for sx in (-0.56, 0.56):
             for tz in (-0.03, 0.03): m.box(FASSUNG, sx - 0.012, sx + 0.012, 0.605, 0.65, tz - 0.012, tz + 0.012, ch=0.0, col=False)
         if not kaputt:
@@ -167,8 +200,8 @@ def hallenleuchte(name, zustand="intakt"):
 def wandleuchte(name, zustand="intakt"):
     """Aussen-Wandleuchte: Wandplatte, Fassung mit Gluehbirne, durchsichtiger verschmutzter Glasschirm unter Schutzkorb."""
     m = Mesh()
-    m.box(ST_GRAU, -0.13, 0.13, 0.52, 0.80, 0.0, 0.02, ch=0.004)
-    m.box(ST_GRAU, -0.10, 0.10, 0.52, 0.56, 0.02, 0.10, ch=0.006); m.box(ST_GRAU, -0.10, 0.10, 0.76, 0.80, 0.02, 0.10, ch=0.006)
+    m.box(LGEH, -0.13, 0.13, 0.52, 0.80, 0.0, 0.02, ch=0.004)
+    m.box(LGEH, -0.10, 0.10, 0.52, 0.56, 0.02, 0.10, ch=0.006); m.box(LGEH, -0.10, 0.10, 0.76, 0.80, 0.02, 0.10, ch=0.006)
     if zustand == "intakt":
         birne(m, 0.0, 0.575, 0.06, h=0.13, r=0.04)
         m.box(GLAS_LAMPE, -0.095, 0.095, 0.56, 0.76, 0.03, 0.115, ch=0.01, col=False)
@@ -180,20 +213,20 @@ def wandleuchte(name, zustand="intakt"):
         if zustand == "zerbrochen" and k == 3: continue
         e = (x, 0.565, 0.14) if zustand == "intakt" else (x + 0.01 * k, 0.565, 0.12)
         e2 = (x, 0.755, 0.14) if zustand == "intakt" else (x + 0.01 * k, 0.755, 0.12)
-        m.tube(ST_GRAU, (x, 0.565, 0.10), e, 0.006, segs=6, col=False); m.tube(ST_GRAU, (x, 0.755, 0.10), e2, 0.006, segs=6, col=False)
-    m.tube(ST_GRAU, (-0.1, 0.66, 0.135), (0.1, 0.66, 0.135), 0.006, segs=6, col=False)
+        m.tube(LGEH, (x, 0.565, 0.10), e, 0.006, segs=6, col=False); m.tube(LGEH, (x, 0.755, 0.10), e2, 0.006, segs=6, col=False)
+    m.tube(LGEH, (-0.1, 0.66, 0.135), (0.1, 0.66, 0.135), 0.006, segs=6, col=False)
     for sx in (-0.09, 0.09):
         for sy in (0.55, 0.77):
             m.tube(ST, (sx, sy, 0.02), (sx, sy, 0.028), 0.01, segs=6, col=False)
-    m.tube(ST_GRAU, (0.0, 0.52, 0.0), (0.0, 0.40, 0.0), 0.01, segs=6, col=False)
+    m.tube(LGEH, (0.0, 0.52, 0.0), (0.0, 0.40, 0.0), 0.01, segs=6, col=False)
     fertig(name, m)
 
 
 def einbauleuchte(name, zustand="intakt"):
     """Einbauleuchte (Vordach): Gehaeuse oben, Gluehbirne in Fassung, Glaszylinder durchsichtig und verschmutzt."""
     m = Mesh()
-    m.tube(ST_GRAU, (0, 0.92, 0), (0, 0.935, 0), 0.115, segs=24)
-    m.tube(ST_GRAU, (0, 0.915, 0), (0, 0.92, 0), 0.09, segs=24, col=False)
+    m.tube(LGEH, (0, 0.92, 0), (0, 0.935, 0), 0.115, segs=24)
+    m.tube(LGEH, (0, 0.915, 0), (0, 0.92, 0), 0.09, segs=24, col=False)
     m.tube(FASSUNG, (0, 0.905, 0), (0, 0.915, 0), 0.02, segs=8, col=False)
     if zustand == "intakt":
         m.tube(BIRNE, (0, 0.905, 0), (0, 0.84, 0), 0.02, segs=10, col=False, r1=0.04)
@@ -201,8 +234,8 @@ def einbauleuchte(name, zustand="intakt"):
         m.tube(GLAS_LAMPE, (0, 0.915, 0), (0, 0.80, 0), 0.085, segs=24, col=False, caps=True)
     else:
         m.tube(GLAS_LAMPE, (0.06, 0.88, 0.02), (0.08, 0.915, 0.0), 0.02, segs=6, col=False)       # Glasrest, Birne fehlt
-        m.tube(ST_GRAU, (0.1, 0.80, 0.0), (0.0, 0.92, 0.0), 0.008, segs=6, col=False)
-    m.box(ST_GRAU, -0.14, 0.14, 0.935, 0.95, -0.14, 0.14, ch=0.004)
+        m.tube(LGEH, (0.1, 0.80, 0.0), (0.0, 0.92, 0.0), 0.008, segs=6, col=False)
+    m.box(LGEH, -0.14, 0.14, 0.935, 0.95, -0.14, 0.14, ch=0.004)
     for a in range(4):
         px, pz = 0.095 * math.cos(a * math.pi / 2 + 0.78), 0.095 * math.sin(a * math.pi / 2 + 0.78)
         m.tube(ST, (px, 0.935, pz), (px, 0.943, pz), 0.007, segs=6, col=False)

@@ -27,3 +27,10 @@ Vorher: Schirm milchig-undurchsichtig, keine Birne. Nachher: `docs/qs/bilder_leu
 
 ## Master-Abgleich
 S19 (AAA, nichts grell: kein Emissivmaterial, Birne nur Alpha), S21 Lampenregel erfüllt für Eigenbau, S23 Fab-Teile nur lokal, `docs/LIZENZEN.md` ergänzt.
+
+## Nachtrag P13–P15 (15.12. 10:40)
+- **P12/P13 Schmutz sichtbar (Nachbesserung Koordinator):** neue Eigentexturen `ls_lampenglas_schmutz` (Staubfilm, Wischspuren, Tropfstreifen, Fliegenpunkte; Schirm weiter alpha 0,38, ein Glasnetz je Leuchte) und `ls_lampengehaeuse_schmutz` (dunkles Metall, Staub, Rostläufer, Punkte). Fremdleuchten ersetzt durch Eigenbau mit Glas, Birne und Fassung: Kirche-Radleuchter 2x2 (12 Gläser, 4 Ketten, +zerbrochen), Peitschenlaterne 1x4 (+zerbrochen), Käfigleuchte Industrie (Röhren, Drahtkorb, +zerbrochen), Sicherheitsleuchte Wand (Glaszylinder, Birne, Schutzkorb, +zerbrochen). Marker `ls_light`/`braucht_strom` bleiben. Bilder: `bilder_leuchten/leuchten_schmutz_1/2.jpg`.
+- **P14 Friedhof (AAA-Nachbesserung):** 28 Blöcke = 7 Formen (Kreuz, Stele, Liegestein, Kindergrab, Doppelgrab 2x1, Stele mit Urnenaufsatz, Urnenwand 2x1) × 4 Texturen (hell, dunkel, moosig, zerstört). Eigentexturen mit Inschrift-Relief (Normalmap aus eingemeißeltem Text), Moos, Flechten, Setzrisse, Tropfstreifen; Rundbogen-Stelen, Sockelstufen, Fasen, Bruchform (zerstört: abgebrochener Bogen, fehlender Kreuzarm, herausgebrochene Urnenplatten). Die 5 einfachen Grabsteine aus P11 sind zurückgezogen. Bilder: `bilder_friedhof/`.
+- **P15 Handkurbel:** siehe `TOR_KURBEL_SCHNITTSTELLE.md`, 4 Modelle, 14 Tore mit `ls_crank_mount`, Bilder `bilder_kurbel/`.
+- **Test:** `NeueBloeckeTest` 29/29 mit MusterhausTest (neu: Lampenmarker, Handkurbel; Maßprüfung rechnet jetzt die Knoten-Transforms ein). Achtung: nach Testcode-Änderung vor dem Lauf `dotnet build`, sonst läuft der alte Stand.
+- **Maßangaben:** `katalog_nachpflegen.bbox` addiert Knoten-Translationen (Kurbel-Pivot) und fällt bei Nur-Kollisions-GLBs auf 0 zurück; 11 versehentlich überschriebene Maße der alten Stadtblöcke (Ampelmast usw.) wiederhergestellt.

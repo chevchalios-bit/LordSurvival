@@ -6,6 +6,16 @@ src, dst = a[0], a[1]; os.makedirs(dst, exist_ok=True)
 for p in sorted(glob.glob(os.path.join(src, "*.glb"))):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=p)
+    fr = os.environ.get("LS_FRAC"); clip = os.environ.get("LS_CLIP", "")
+    if fr is not None:
+        for ob in bpy.data.objects:
+            ad = ob.animation_data
+            if ad is None: continue
+            for ac in bpy.data.actions:
+                if clip in ac.name and ac.name.split("|")[0] == ob.name: ad.action = ac
+        acs = [a for a in bpy.data.actions if clip in a.name]
+        if acs:
+            f0, f1 = acs[0].frame_range; bpy.context.scene.frame_set(int(f0 + float(fr) * (f1 - f0) + 0.5)); bpy.context.view_layer.update()
     objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and "col" not in o.name.lower().split("_mesh")[-1]]
     for o in bpy.context.scene.objects:
         if o.type == "MESH" and "col" in o.name.lower().split("_mesh")[-1]: o.hide_render = True

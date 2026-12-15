@@ -16,19 +16,31 @@ def glb_json(p):
         n, t = struct.unpack("<II", f.read(8))
         return json.loads(f.read(n).decode("utf-8"))
 
+def _versatz(g):
+    """Summe der Knoten-Translationen je Mesh (nur Translation, Ruhepose)."""
+    v = {}
+    def walk(i, t):
+        n = g["nodes"][i]; t = [t[k] + n.get("translation", [0, 0, 0])[k] for k in range(3)]
+        if "mesh" in n: v.setdefault(n["mesh"], t)
+        for c in n.get("children", []): walk(c, t)
+    for r in g["scenes"][g.get("scene", 0)]["nodes"]: walk(r, [0, 0, 0])
+    return v
+
 def bbox(g):
-    mn = [1e9] * 3; mx = [-1e9] * 3
+    mn = [1e9] * 3; mx = [-1e9] * 3; vs = _versatz(g)
     colm = {n.get("mesh") for n in g.get("nodes", []) if "mesh" in n and "col" in n.get("name", "").lower().split("_mesh")[-1]}
     for mi, m in enumerate(g.get("meshes", [])):
         if mi in colm: continue
         for pr in m.get("primitives", []):
             a = g["accessors"][pr["attributes"]["POSITION"]]
+            o = vs.get(mi, [0, 0, 0])
             for i in range(3):
-                mn[i] = min(mn[i], a["min"][i]); mx[i] = max(mx[i], a["max"][i])
+                mn[i] = min(mn[i], a["min"][i] + o[i]); mx[i] = max(mx[i], a["max"][i] + o[i])
+    if mn[0] > 1e8: return [0, 0, 0], [0, 0, 0]
     return mn, mx
 
 import glob as _g
-VEREDELT = {os.path.basename(f)[:-4] for w in ('welle20_veredelung', 'welle21_props2', 'welle23_fab2', 'welle24_fab3', 'welle26_fab4', 'welle27_fab5') for f in _g.glob('I:/LordSurvival/_neue_bloecke/' + w + '/glb/*.glb')}
+VEREDELT = {os.path.basename(f)[:-4] for w in ('welle20_veredelung', 'welle21_props2', 'welle23_fab2', 'welle24_fab3', 'welle26_fab4', 'welle27_fab5', 'welle29_leuchten2', 'welle30_friedhof', 'welle31_kurbel') for f in _g.glob('I:/LordSurvival/_neue_bloecke/' + w + '/glb/*.glb')}
 
 def klassifiere(i):
     if i in VEREDELT or i.startswith(("ls_block_kompressor_alt", "ls_block_werkzeugwagen_gruen", "ls_block_werkbank_rostig", "ls_block_fass_", "ls_block_kanister_gruen", "ls_block_reifen_alt", "ls_block_reifen_haufen")): return ("Veredelt Fab/PH", ["Werkstatt", "Tankstelle", "Industrie/Fabrik", "Bauernhof", "Laden/Supermarkt"], "AAA-Prop (Poly Haven CC0 / Fab)")

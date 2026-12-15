@@ -18429,34 +18429,172 @@
         "tiefe": 1.228
       },
       {
-        "id": "ls_block_grabstein_kindergrab_1x1",
-        "breite": 1,
-        "hoehe": 0.72,
+        "id": "ls_block_grabstein_doppelgrab_dunkel_2x1",
+        "breite": 1.9,
+        "hoehe": 1.048,
         "tiefe": 0.6
       },
       {
-        "id": "ls_block_grabstein_kreuz_1x1",
+        "id": "ls_block_grabstein_doppelgrab_hell_2x1",
+        "breite": 1.9,
+        "hoehe": 1.048,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_doppelgrab_moosig_2x1",
+        "breite": 1.9,
+        "hoehe": 1.048,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_doppelgrab_zerstoert_2x1",
+        "breite": 1.9,
+        "hoehe": 1.048,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_kindergrab_dunkel_1x1",
+        "breite": 0.8,
+        "hoehe": 0.66,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_kindergrab_hell_1x1",
+        "breite": 0.8,
+        "hoehe": 0.66,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_kindergrab_moosig_1x1",
+        "breite": 0.8,
+        "hoehe": 0.66,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_kindergrab_zerstoert_1x1",
+        "breite": 0.8,
+        "hoehe": 0.66,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_kreuz_dunkel_1x1",
         "breite": 1,
-        "hoehe": 1.5,
+        "hoehe": 1.58,
         "tiefe": 0.5
       },
       {
-        "id": "ls_block_grabstein_liegestein_1x1",
+        "id": "ls_block_grabstein_kreuz_hell_1x1",
         "breite": 1,
-        "hoehe": 0.4,
+        "hoehe": 1.58,
         "tiefe": 0.5
       },
       {
-        "id": "ls_block_grabstein_stele_1x1",
+        "id": "ls_block_grabstein_kreuz_moosig_1x1",
         "breite": 1,
-        "hoehe": 1.32,
+        "hoehe": 1.58,
         "tiefe": 0.5
       },
       {
-        "id": "ls_block_grabstein_urnenwand_2x1",
-        "breite": 2,
-        "hoehe": 2,
+        "id": "ls_block_grabstein_kreuz_zerstoert_1x1",
+        "breite": 1,
+        "hoehe": 1.58,
         "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_liegestein_dunkel_1x1",
+        "breite": 1,
+        "hoehe": 0.42,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_liegestein_hell_1x1",
+        "breite": 1,
+        "hoehe": 0.42,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_liegestein_moosig_1x1",
+        "breite": 1,
+        "hoehe": 0.42,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_liegestein_zerstoert_1x1",
+        "breite": 1,
+        "hoehe": 0.42,
+        "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_grabstein_stele_dunkel_1x1",
+        "breite": 0.9,
+        "hoehe": 1.298,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_hell_1x1",
+        "breite": 0.9,
+        "hoehe": 1.298,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_moosig_1x1",
+        "breite": 0.9,
+        "hoehe": 1.298,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_urne_dunkel_1x1",
+        "breite": 0.9,
+        "hoehe": 1.6,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_urne_hell_1x1",
+        "breite": 0.9,
+        "hoehe": 1.6,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_urne_moosig_1x1",
+        "breite": 0.9,
+        "hoehe": 1.6,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_urne_zerstoert_1x1",
+        "breite": 0.9,
+        "hoehe": 1.6,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_stele_zerstoert_1x1",
+        "breite": 0.9,
+        "hoehe": 1.15,
+        "tiefe": 0.5
+      },
+      {
+        "id": "ls_block_grabstein_urnenwand_dunkel_2x1",
+        "breite": 2.08,
+        "hoehe": 2.08,
+        "tiefe": 0.44
+      },
+      {
+        "id": "ls_block_grabstein_urnenwand_hell_2x1",
+        "breite": 2.08,
+        "hoehe": 2.08,
+        "tiefe": 0.44
+      },
+      {
+        "id": "ls_block_grabstein_urnenwand_moosig_2x1",
+        "breite": 2.08,
+        "hoehe": 2.08,
+        "tiefe": 0.44
+      },
+      {
+        "id": "ls_block_grabstein_urnenwand_zerstoert_2x1",
+        "breite": 2.08,
+        "hoehe": 2.08,
+        "tiefe": 0.44
       },
       {
         "id": "ls_block_haengeleuchte_diner_1x1",
@@ -18472,21 +18610,21 @@
       },
       {
         "id": "ls_block_hallenleuchte_haengend_1x1",
-        "breite": 1.2,
-        "hoehe": 0.425,
-        "tiefe": 0.146
+        "breite": 1.22,
+        "hoehe": 0.42,
+        "tiefe": 0.16
       },
       {
         "id": "ls_block_hallenleuchte_haengend_1x1_abgehaengt",
-        "breite": 1.248,
-        "hoehe": 0.989,
-        "tiefe": 0.146
+        "breite": 1.268,
+        "hoehe": 1.001,
+        "tiefe": 0.16
       },
       {
         "id": "ls_block_hallenleuchte_haengend_1x1_zerbrochen",
-        "breite": 1.2,
-        "hoehe": 0.512,
-        "tiefe": 0.146
+        "breite": 1.22,
+        "hoehe": 0.445,
+        "tiefe": 0.16
       },
       {
         "id": "ls_block_hallentor_feuerwehr_4x4",
@@ -18640,9 +18778,15 @@
       },
       {
         "id": "ls_block_kaefigleuchte_industrie_1x1",
-        "breite": 1.21,
-        "hoehe": 0.917,
-        "tiefe": 0.401
+        "breite": 1.212,
+        "hoehe": 0.717,
+        "tiefe": 0.412
+      },
+      {
+        "id": "ls_block_kaefigleuchte_industrie_1x1_zerbrochen",
+        "breite": 1.212,
+        "hoehe": 0.717,
+        "tiefe": 0.412
       },
       {
         "id": "ls_block_kanaldeckel_1x1",
@@ -18820,9 +18964,15 @@
       },
       {
         "id": "ls_block_kirche_radleuchter_2x2",
-        "breite": 2,
-        "hoehe": 2,
-        "tiefe": 1.84
+        "breite": 1.644,
+        "hoehe": 1.242,
+        "tiefe": 1.649
+      },
+      {
+        "id": "ls_block_kirche_radleuchter_2x2_zerbrochen",
+        "breite": 1.652,
+        "hoehe": 1.242,
+        "tiefe": 1.649
       },
       {
         "id": "ls_block_kirche_spitzbogen_fenster_2x3",
@@ -19966,9 +20116,15 @@
       },
       {
         "id": "ls_block_sicherheitsleuchte_wand_1x1",
-        "breite": 0.323,
-        "hoehe": 0.531,
-        "tiefe": 0.417
+        "breite": 0.3,
+        "hoehe": 0.46,
+        "tiefe": 0.336
+      },
+      {
+        "id": "ls_block_sicherheitsleuchte_wand_1x1_zerbrochen",
+        "breite": 0.3,
+        "hoehe": 0.46,
+        "tiefe": 0.336
       },
       {
         "id": "ls_block_sicherheitstuer_bunker_1x2",
@@ -20236,9 +20392,15 @@
       },
       {
         "id": "ls_block_strassenlaterne_peitsche_1x4",
-        "breite": 1,
-        "hoehe": 4,
-        "tiefe": 0.4
+        "breite": 0.4,
+        "hoehe": 3.99,
+        "tiefe": 1.8
+      },
+      {
+        "id": "ls_block_strassenlaterne_peitsche_1x4_zerbrochen",
+        "breite": 0.4,
+        "hoehe": 3.99,
+        "tiefe": 1.8
       },
       {
         "id": "ls_block_stromaggregat_gross_1x1",
@@ -20523,6 +20685,30 @@
         "tiefe": 0.642
       },
       {
+        "id": "ls_block_tor_handkurbel_gross_1x1",
+        "breite": 0.576,
+        "hoehe": 0.584,
+        "tiefe": 0.342
+      },
+      {
+        "id": "ls_block_tor_handkurbel_gross_verbogen_1x1",
+        "breite": 0.597,
+        "hoehe": 0.584,
+        "tiefe": 0.342
+      },
+      {
+        "id": "ls_block_tor_handkurbel_klein_1x1",
+        "breite": 0.506,
+        "hoehe": 0.4,
+        "tiefe": 0.317
+      },
+      {
+        "id": "ls_block_tor_handkurbel_klein_verbogen_1x1",
+        "breite": 0.527,
+        "hoehe": 0.4,
+        "tiefe": 0.317
+      },
+      {
         "id": "ls_block_trafo_schaltanlage_1x2",
         "breite": 1,
         "hoehe": 2,
@@ -20585,7 +20771,7 @@
       {
         "id": "ls_block_vordach_einbauleuchte_1x1",
         "breite": 0.28,
-        "hoehe": 0.045,
+        "hoehe": 0.15,
         "tiefe": 0.28
       },
       {
@@ -20962,7 +21148,7 @@
       },
       {
         "id": "ls_block_wandleuchte_aussen_1x1_zerbrochen",
-        "breite": 0.265,
+        "breite": 0.263,
         "hoehe": 0.4,
         "tiefe": 0.151
       },

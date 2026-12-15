@@ -206,7 +206,7 @@ def _pad(b, f=b"\0"):
     while len(b) % 4: b += f
     return b
 
-def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None):
+def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=None, empties=None, extras=None):
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
     buf = bytearray(); views = []; accs = []; images = []; textures = []; materials = []; prims = []
     def add_view(data, target=None):
@@ -257,7 +257,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None):
     if cm: meshes.append(cm); nodes[0]["children"].append(len(nodes)); nodes.append(dict(name=name + "-col", mesh=len(meshes) - 1))
     for pn, pm in (parts or {}).items():
         meshes.append(dict(name=pn + "_mesh", primitives=build_prims(pm))); pi = len(nodes)
-        nodes[0]["children"].append(pi); nodes.append(dict(name=pn, children=[pi + 1], translation=[0, 0, 0])); nodes.append(dict(name=pn + "_mesh", mesh=len(meshes) - 1))
+        nodes[0]["children"].append(pi); nodes.append(dict(name=pn, children=[pi + 1], translation=list((part_t or {}).get(pn, [0, 0, 0])))); nodes.append(dict(name=pn + "_mesh", mesh=len(meshes) - 1))
         pc = col_mesh(pm, pn + "-col")
         if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + "-col", mesh=len(meshes) - 1))
     animations = []
@@ -266,8 +266,14 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None):
         tin = add_acc(np.array(an["times"], np.float32).reshape(-1, 1)[:, 0], "SCALAR", 5126, False)
         accs[tin]["min"] = [float(min(an["times"]))]; accs[tin]["max"] = [float(max(an["times"]))]
         views[accs[tin]["bufferView"]].pop("target", None)
-        tout = add_acc(np.array(an["values"], np.float32), "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
-        animations.append(dict(name=an["name"], samplers=[dict(input=tin, output=tout, interpolation="LINEAR")], channels=[dict(sampler=0, target=dict(node=ni, path="translation"))]))
+        pth = an.get("path", "translation")
+        tout = add_acc(np.array(an["values"], np.float32), "VEC4" if pth == "rotation" else "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
+        animations.append(dict(name=an["name"], samplers=[dict(input=tin, output=tout, interpolation="LINEAR")], channels=[dict(sampler=0, target=dict(node=ni, path=pth))]))
+    for em in (empties or []):          # leere Knoten (Marker/Griffpunkte) mit Metadaten, Kind von em['parent']
+        pi_ = [i for i, n in enumerate(nodes) if n["name"] == em["parent"]][0]
+        nodes.append(dict(name=em["name"], translation=list(em["t"]), **({"extras": em["extras"]} if em.get("extras") else {})))
+        nodes[pi_].setdefault("children", []).append(len(nodes) - 1)
+    if extras: nodes[0]["extras"] = extras
     g = dict(asset=dict(version="2.0", generator="LordSurvival Block-Bauer (glbbau.py)"), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, meshes=meshes, materials=materials,
              textures=textures, images=images, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(buf))])
     if animations: g["animations"] = animations

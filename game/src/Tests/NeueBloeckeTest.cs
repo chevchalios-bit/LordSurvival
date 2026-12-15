@@ -13,6 +13,14 @@ namespace LordSurvival.Tests;
 /// </summary>
 public static class NeueBloeckeTest
 {
+    /// <summary>Transform von n relativ zu wurzel (die Knoten stehen im Test nicht im Baum, GlobalTransform ginge nicht).</summary>
+    static Godot.Transform3D ZuWurzel(Godot.Node3D n, Godot.Node wurzel)
+    {
+        var t = Godot.Transform3D.Identity; Godot.Node p = n;
+        while (p != null && p is Godot.Node3D q) { t = q.Transform * t; if (q == wurzel) break; p = q.GetParent(); }
+        return t;
+    }
+
     public static List<(string name, bool ok, string detail)> Run()
     {
         var res = new List<(string, bool, string)>();
@@ -79,7 +87,7 @@ public static class NeueBloeckeTest
                     if (gis.Count == 0) { errs.Add("kein Netz " + id); continue; }
                     if (node.FindChildren("*", "StaticBody3D", true, false).Count == 0) errs.Add("keine Kollision " + id);
                     Godot.Aabb box = default; bool first = true;
-                    foreach (var mi in gis) { var a = mi.GlobalTransform * mi.GetAabb(); box = first ? a : box.Merge(a); first = false; }
+                    foreach (var mi in gis) { var a = ZuWurzel(mi, node) * mi.GetAabb(); box = first ? a : box.Merge(a); first = false; }
                     var size = DekoModelle.Teile().First(t => t.id == id).size;
                     if (box.Position.Y < -0.05f) errs.Add($"{id}: Ursprung y {box.Position.Y:0.00}");
                     if (Math.Abs(box.Size.X - size.X) > 0.15f || Math.Abs(box.Size.Y - size.Y) > 0.15f || Math.Abs(box.Size.Z - size.Z) > 0.15f) errs.Add($"{id}: Maß {box.Size} statt {size}");
@@ -92,8 +100,8 @@ public static class NeueBloeckeTest
         {
             var errs = new List<string>(); int nl = 0, nt = 0;
             using var doc = System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString(DekoModelle.NeueBloeckeIndex));
-            var lampe = new System.Text.RegularExpressions.Regex("leuchte|lampe|laterne|lichterkette|lichtband|radleuchter|leuchtstoff");
-            var nein = new System.Text.RegularExpressions.Regex("schlicht|ampel");
+            var lampe = new System.Text.RegularExpressions.Regex("leuchte|lampe|laterne|lichterkette|radleuchter|leuchtstoff");
+            var nein = new System.Text.RegularExpressions.Regex("schlicht|ampel|oberlicht");
             var host = new Godot.Node3D();
             try
             {
@@ -113,6 +121,38 @@ public static class NeueBloeckeTest
             }
             finally { host.Free(); }
             return (errs.Count == 0 && nl >= 20 && nt >= 5, errs.Count == 0 ? $"{nl} Lampen, {nt} Tore markiert" : string.Join(" | ", errs.Take(6)));
+        });
+        Try("Neue Blöcke: Tore mit Fallback Handkurbel haben ls_crank_mount + Kurbeldaten, Kurbelmodelle haben ls_crank_pivot/grip/hold und Clip crank_turn (Lord 15.12.)", () =>
+        {
+            var errs = new List<string>(); int n = 0, nm = 0;
+            using var doc = System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString(DekoModelle.NeueBloeckeIndex));
+            var teile = doc.RootElement.GetProperty("teile");
+            var host = new Godot.Node3D();
+            try
+            {
+                foreach (var kv in teile.EnumerateObject())
+                {
+                    bool hk = kv.Value.TryGetProperty("strom_fallback", out var fb) && fb.GetString() == "handkurbel";
+                    if (!hk) continue;
+                    n++;
+                    if (!kv.Value.TryGetProperty("kurbel", out var k) || !k.TryGetProperty("umdrehungen_gesamt", out var u) || u.GetInt32() < 1 || !k.TryGetProperty("kurbel_sekunden_pro_umdrehung", out var s) || s.GetSingle() <= 0f
+                        || !k.TryGetProperty("modell", out var mo) || !teile.TryGetProperty(mo.GetString(), out _)) { errs.Add("Kurbeldaten " + kv.Name); continue; }
+                    if (!DekoModelle.IstVorhanden(kv.Name)) continue;
+                    var node = DekoModelle.PlaceId(host, kv.Name, Godot.Vector3.Zero, 0f);
+                    if (node == null || node.FindChild("ls_crank_mount", true, false) == null) errs.Add("kein ls_crank_mount " + kv.Name);
+                }
+                foreach (var id in new[] { "ls_block_tor_handkurbel_klein_1x1", "ls_block_tor_handkurbel_klein_verbogen_1x1", "ls_block_tor_handkurbel_gross_1x1", "ls_block_tor_handkurbel_gross_verbogen_1x1" })
+                {
+                    if (!DekoModelle.IstVorhanden(id)) { errs.Add("fehlt " + id); continue; }
+                    var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); nm++;
+                    foreach (var nn in new[] { "ls_crank_pivot", "ls_crank_grip", "ls_crank_hold" }) if (node.FindChild(nn, true, false) == null) errs.Add($"{id}: {nn} fehlt");
+                    var ap = node.FindChildren("*", "AnimationPlayer", true, false).Cast<Godot.AnimationPlayer>().FirstOrDefault();
+                    string key = ap?.GetAnimationList().FirstOrDefault(a => a.ToString().EndsWith("crank_turn")) ?? "";
+                    if (key == "") errs.Add(id + ": Clip crank_turn fehlt"); else if (Math.Abs(ap.GetAnimation(key).Length - 1.0f) > 0.05f) errs.Add(id + ": Clip nicht 1 s");
+                }
+            }
+            finally { host.Free(); }
+            return (errs.Count == 0 && n >= 10 && nm == 4, errs.Count == 0 ? $"{n} Tore mit Handkurbel, {nm} Kurbelmodelle" : string.Join(" | ", errs.Take(6)));
         });
         Try("Neue Blöcke: Rolltore haben die Clips „open“ und „close“ (AnimationPlayer), Blatt bewegt sich zwischen Anfang und Ende", () =>
         {

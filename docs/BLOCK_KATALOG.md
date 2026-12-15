@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3294 Einträge:** 2357 Formen im Code, 852 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 712; geplant (Fehllisten, noch nicht gebaut): 88.
+**3330 Einträge:** 2357 Formen im Code, 888 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 743; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -10,35 +10,35 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 
 | Gebäudetyp | GLB-Blöcke | geplant (Fehlliste) |
 |---|---|---|
-| Werkstatt | 310 | 59 |
-| Industrie/Fabrik | 306 | 0 |
-| Laden/Supermarkt | 278 | 0 |
-| Tankstelle | 277 | 29 |
+| Werkstatt | 318 | 59 |
+| Industrie/Fabrik | 314 | 0 |
+| Laden/Supermarkt | 282 | 0 |
+| Tankstelle | 281 | 29 |
 | Wohnhaus | 185 | 0 |
 | Büro | 146 | 0 |
-| Bauernhof | 136 | 0 |
+| Bauernhof | 140 | 0 |
 | Gastronomie | 134 | 0 |
-| Feuerwehr | 70 | 0 |
+| Feuerwehr | 74 | 0 |
+| Kirche | 66 | 0 |
+| Friedhof | 51 | 0 |
 | Werbetafel | 44 | 0 |
 | Landgasthof | 44 | 0 |
-| Kirche | 38 | 0 |
 | Schule | 34 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
 | Straße | 27 | 0 |
 | Bahnhof | 26 | 0 |
+| Bunker | 24 | 0 |
 | Supermarkt | 23 | 0 |
-| Friedhof | 23 | 0 |
 | Militär | 21 | 0 |
-| Bunker | 20 | 0 |
 | Baustelle | 18 | 0 |
 | Bäckerei | 16 | 0 |
+| Bundeswehr-Depot | 15 | 0 |
 | Laden | 14 | 0 |
 | Gleis | 14 | 0 |
 | Industrie-Anschlussgleis | 13 | 0 |
 | Café/Bäckerei | 13 | 0 |
 | JVA | 12 | 0 |
-| Bundeswehr-Depot | 11 | 0 |
 | Café | 11 | 0 |
 | Polizei | 10 | 0 |
 | Klinik | 9 | 0 |
@@ -195,7 +195,7 @@ Bau-Blätter: `docs/poi_plaene/18_bahnhof_kaltenbach.md`, `docs/poi_plaene/55_oe
 |---|---|---|---|---|
 | ls_block_gleis_bahnsteigkante_2x1 | Bahnsteigkante 2×1 | Raster 2×1; 2.0 × 0.923 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_gleis_beton_bogen45_2x2 | Gleisbogen 45° auf Betonschwellen 2×2 | Raster 2×2; 2.263 × 0.364 × 2.005 m (B × H × T) | im Spiel |  |
-| ls_block_telefonzelle_rabenpost_1x2 | Rabenpost-Telefonzelle 1×2 | Raster 1×2; 1.04 × 2.0 × 1.073 m (B × H × T) | im Spiel | ja |
+| ls_block_telefonzelle_rabenpost_1x2 | Rabenpost-Telefonzelle 1×2 | 1.0 x 2.0 x 1.04 m (B x H x T) | im Spiel | ja |
 
 **Fenster/Tür/Tor** (1)
 
@@ -445,11 +445,13 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 |---|---|---|---|---|
 | ls_block_silo_trichter_2x2 | Silo-Trichter 2×2 | Raster 2×2; 1.806 × 2.0 × 1.806 m (B × H × T) | im Spiel |  |
 
-**Veredelt Fab/PH** (9)
+**Veredelt Fab/PH** (13)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1_zerbrochen | Kaefigleuchte Industrie 1X1 Zerbrochen | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_radleuchter_2x2_zerbrochen | Kirche Radleuchter 2X2 Zerbrochen | 1.652 x 1.242 x 1.649 m (B x H x T) | im Spiel |  |
 | ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
 | ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
@@ -458,6 +460,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 | ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
 | ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
 | ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1_zerbrochen | Sicherheitsleuchte Wand 1X1 Zerbrochen | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
+| ls_block_strassenlaterne_peitsche_1x4_zerbrochen | Strassenlaterne Peitsche 1X4 Zerbrochen | 0.4 x 3.99 x 1.8 m (B x H x T) | im Spiel |  |
 
 **Zaun** (6)
 
@@ -487,7 +491,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_baustrom_verteiler_1x2 | Baustrom-Verteiler 1×2 | Raster 1×2; 0.69 × 1.66 × 0.64 m (B × H × T) | im Spiel | ja |
+| ls_block_baustrom_verteiler_1x2 | Baustrom-Verteiler 1×2 | 1.0 x 2.0 x 0.69 m (B x H x T) | im Spiel | ja |
 
 **Prop (Fab, nur lokal)** (15)
 
@@ -513,8 +517,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | Raster 2×2; 2.08 × 2.003 × 0.84 m (B × H × T) | im Spiel |  |
-| ls_block_baustellen_schuttrutsche_1x2 | Baustellen-Schuttrutsche 1×2 | Raster 1×2; 0.824 × 1.992 × 0.824 m (B × H × T) | im Spiel |  |
+| ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | 2.0 x 2.0 x 2.08 m (B x H x T) | im Spiel |  |
+| ls_block_baustellen_schuttrutsche_1x2 | Baustellen-Schuttrutsche 1×2 | 1.0 x 2.0 x 0.824 m (B x H x T) | im Spiel |  |
 
 ### Bergwerk
 
@@ -592,6 +596,15 @@ Bau-Blätter: `docs/poi_plaene/08_bundeswehr_depot_kraehenau.md`, `docs/poi_plae
 | ls_block_betonzaun_sockel_gerade_2x1 | Betonzaun Sockel Gerade 2X1 | 2.02 x 2.506 x 0.3 m (B x H x T) | im Spiel |  |
 | ls_block_wachturm_holz_3x3x9 | Wachturm Holz 3X3X9 | 2.9 x 8.503 x 3.041 m (B x H x T) | im Spiel |  |
 
+**Handkurbel fuer Tore (strom_fallback=handkurbel), Interface docs/qs/TOR_KURBEL_SCHNITTSTELLE.md** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_tor_handkurbel_gross_1x1 | Tor Handkurbel Gross 1X1 | 0.576 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_gross_verbogen_1x1 | Tor Handkurbel Gross Verbogen 1X1 | 0.597 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_1x1 | Tor Handkurbel Klein 1X1 | 0.506 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_verbogen_1x1 | Tor Handkurbel Klein Verbogen 1X1 | 0.527 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+
 **Prop (Fab, nur lokal)** (7)
 
 | ID | Name | Maße | Status | anim. |
@@ -629,6 +642,15 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_stahltuer_industrie_1x2 | Industrie-Stahltür 1×2 | Raster 1×2; 1.01 × 2.0 × 0.189 m (B × H × T) | im Spiel | ja |
 | ls_block_tresortuer | Bank-/Bunker-Tresortür mit Handrad | 1.0 × 2.0 × 0.6 m (B × H × T) | im Spiel | ja |
 
+**Handkurbel fuer Tore (strom_fallback=handkurbel), Interface docs/qs/TOR_KURBEL_SCHNITTSTELLE.md** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_tor_handkurbel_gross_1x1 | Tor Handkurbel Gross 1X1 | 0.576 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_gross_verbogen_1x1 | Tor Handkurbel Gross Verbogen 1X1 | 0.597 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_1x1 | Tor Handkurbel Klein 1X1 | 0.506 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_verbogen_1x1 | Tor Handkurbel Klein Verbogen 1X1 | 0.527 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+
 **Schild/Billboard** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -659,7 +681,7 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_bushaltestelle_rvb_3x2 | RVB-Bushaltestelle mit Wartehäuschen 3×2 | Raster 3×2; 3.12 × 2.72 × 1.662 m (B × H × T) | im Spiel |  |
+| ls_block_bushaltestelle_rvb_3x2 | RVB-Bushaltestelle mit Wartehäuschen 3×2 | 3.0 x 2.0 x 3.12 m (B x H x T) | im Spiel |  |
 
 ### Bäckerei
 
@@ -674,7 +696,7 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | Raster 2×2; 2.0 × 2.0 × 0.503 m (B × H × T) | im Spiel |  |
+| ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | 2.0 x 2.0 x 2.0 m (B x H x T) | im Spiel |  |
 
 **Prop (Fab, nur lokal)** (11)
 
@@ -821,7 +843,7 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_hydrant_doppel_1x1 | Hydrant Doppel 1X1 | 0.874 x 0.8 x 0.317 m (B x H x T) | im Spiel |  |
-| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.21 x 0.917 x 0.401 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
 | ls_block_kasse_register_1x1 | Kasse Register 1X1 | 0.6 x 0.621 x 0.624 m (B x H x T) | im Spiel |  |
 | ls_block_klima_aussengeraet_doppel_2x1 | Klima Aussengeraet Doppel 2X1 | 1.8 x 0.928 x 0.374 m (B x H x T) | im Spiel |  |
 | ls_block_muelltonne_metall_1x1 | Muelltonne Metall 1X1 | 1.779 x 0.906 x 0.556 m (B x H x T) | im Spiel |  |
@@ -829,7 +851,7 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_regal_stahlrahmen_b_1x2 | Regal Stahlrahmen B 1X2 | 0.593 x 2.142 x 0.502 m (B x H x T) | im Spiel |  |
 | ls_block_schaltschrank_verwittert_1x1 | Schaltschrank Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
 | ls_block_schreibtisch_metall_2x1 | Schreibtisch Metall 2X1 | 2.0 x 0.788 x 0.947 m (B x H x T) | im Spiel |  |
-| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.323 x 0.531 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
 | ls_block_verteilerschrank_breit_1x1 | Verteilerschrank Breit 1X1 | 0.92 x 1.12 x 0.432 m (B x H x T) | im Spiel |  |
 | ls_block_verteilerschrank_schmal_1x1 | Verteilerschrank Schmal 1X1 | 0.52 x 1.12 x 0.432 m (B x H x T) | im Spiel |  |
 
@@ -1039,7 +1061,7 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hydrant_oberflur_1x1 | Überflurhydrant 1×1 | Raster 1×1; 0.992 × 1.025 × 0.992 m (B × H × T) | im Spiel |  |
+| ls_block_hydrant_oberflur_1x1 | Überflurhydrant 1×1 | 1.0 x 1.0 x 0.992 m (B x H x T) | im Spiel |  |
 
 **Bauteil (Eigenbau)** (6)
 
@@ -1079,6 +1101,15 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 | ls_block_feuerwehr_hallentor_3x3 | Feuerwehr-Hallentor 3×3 | Raster 3×3; 3.0 × 3.0 × 0.36 m (B × H × T) | im Spiel | ja |
 | ls_block_rolltor_3x3 | Industrie-Rolltor 3×3 m | Raster 3×3; 3.0 × 3.0 × 0.42 m (B × H × T) | im Spiel | ja |
 | ls_block_rolltor_5x4 | Lagerhallen-/Feuerwehr-Rolltor 5×4 m | Raster 5×4; 5.0 × 4.0 × 0.433 m (B × H × T) | im Spiel | ja |
+
+**Handkurbel fuer Tore (strom_fallback=handkurbel), Interface docs/qs/TOR_KURBEL_SCHNITTSTELLE.md** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_tor_handkurbel_gross_1x1 | Tor Handkurbel Gross 1X1 | 0.576 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_gross_verbogen_1x1 | Tor Handkurbel Gross Verbogen 1X1 | 0.597 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_1x1 | Tor Handkurbel Klein 1X1 | 0.506 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_verbogen_1x1 | Tor Handkurbel Klein Verbogen 1X1 | 0.527 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
 
 **Prop (Fab, nur lokal)** (27)
 
@@ -1200,13 +1231,46 @@ Bau-Blätter: `docs/poi_plaene/75_verkehrslandeplatz_rabenmark.md`
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_grabstein_kindergrab_1x1 | Grabstein Kindergrab 1X1 | 1.0 x 0.72 x 0.6 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_kreuz_1x1 | Grabstein Kreuz 1X1 | 1.0 x 1.5 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_liegestein_1x1 | Grabstein Liegestein 1X1 | 1.0 x 0.4 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_stele_1x1 | Grabstein Stele 1X1 | 1.0 x 1.32 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_1x1 | Grabstein Kindergrab 1X1 | 1.0 x 0.72 x 0.6 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_kreuz_1x1 | Grabstein Kreuz 1X1 | 1.0 x 1.5 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_liegestein_1x1 | Grabstein Liegestein 1X1 | 1.0 x 0.4 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_stele_1x1 | Grabstein Stele 1X1 | 1.0 x 1.32 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | auf PC |  |
 | ls_block_kirche_strebepfeiler_1x4 | Kirche Strebepfeiler 1X4 | 0.8 x 4.0 x 1.04 m (B x H x T) | im Spiel |  |
 | ls_block_kirchenbank_3x1 | Kirchenbank 3X1 | 3.02 x 0.98 x 0.94 m (B x H x T) | im Spiel |  |
+
+**Grabstein / Friedhofsblock** (28)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_grabstein_doppelgrab_dunkel_2x1 | Grabstein Doppelgrab Dunkel 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_doppelgrab_hell_2x1 | Grabstein Doppelgrab Hell 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_doppelgrab_moosig_2x1 | Grabstein Doppelgrab Moosig 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_doppelgrab_zerstoert_2x1 | Grabstein Doppelgrab Zerstoert 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_dunkel_1x1 | Grabstein Kindergrab Dunkel 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_hell_1x1 | Grabstein Kindergrab Hell 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_moosig_1x1 | Grabstein Kindergrab Moosig 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_zerstoert_1x1 | Grabstein Kindergrab Zerstoert 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_dunkel_1x1 | Grabstein Kreuz Dunkel 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_hell_1x1 | Grabstein Kreuz Hell 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_moosig_1x1 | Grabstein Kreuz Moosig 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_zerstoert_1x1 | Grabstein Kreuz Zerstoert 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_dunkel_1x1 | Grabstein Liegestein Dunkel 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_hell_1x1 | Grabstein Liegestein Hell 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_moosig_1x1 | Grabstein Liegestein Moosig 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_zerstoert_1x1 | Grabstein Liegestein Zerstoert 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_dunkel_1x1 | Grabstein Stele Dunkel 1X1 | 0.9 x 1.298 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_hell_1x1 | Grabstein Stele Hell 1X1 | 0.9 x 1.298 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_moosig_1x1 | Grabstein Stele Moosig 1X1 | 0.9 x 1.298 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_dunkel_1x1 | Grabstein Stele Urne Dunkel 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_hell_1x1 | Grabstein Stele Urne Hell 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_moosig_1x1 | Grabstein Stele Urne Moosig 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_zerstoert_1x1 | Grabstein Stele Urne Zerstoert 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_zerstoert_1x1 | Grabstein Stele Zerstoert 1X1 | 0.9 x 1.15 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_dunkel_2x1 | Grabstein Urnenwand Dunkel 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_hell_2x1 | Grabstein Urnenwand Hell 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_moosig_2x1 | Grabstein Urnenwand Moosig 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_zerstoert_2x1 | Grabstein Urnenwand Zerstoert 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
 
 **Prop (Fab, nur lokal)** (8)
 
@@ -1330,7 +1394,7 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.15 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
@@ -1662,9 +1726,9 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_baustrom_verteiler_1x2 | Baustrom-Verteiler 1×2 | Raster 1×2; 0.69 × 1.66 × 0.64 m (B × H × T) | im Spiel | ja |
+| ls_block_baustrom_verteiler_1x2 | Baustrom-Verteiler 1×2 | 1.0 x 2.0 x 0.69 m (B x H x T) | im Spiel | ja |
 | ls_block_laderampe_ueberladebruecke_2x1 | Laderampe mit Überladebrücke 2×1 | Raster 2×1; 2.008 × 1.009 × 1.005 m (B × H × T) | im Spiel | ja |
-| ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | Raster 2×1; 1.422 × 1.419 × 1.196 m (B × H × T) | im Spiel | ja |
+| ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | 2.0 x 1.0 x 1.422 m (B x H x T) | im Spiel | ja |
 
 **Bau/Ausstattung** (2)
 
@@ -1756,6 +1820,15 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_schranke_sockel | Stahl-Schrankensockel rot-weiß mit Gegengewicht | 0.935 × 0.96 × 0.56 m (B × H × T) | im Spiel |  |
 | ls_block_stahltuer_industrie_1x2 | Industrie-Stahltür 1×2 | Raster 1×2; 1.01 × 2.0 × 0.189 m (B × H × T) | im Spiel | ja |
 
+**Handkurbel fuer Tore (strom_fallback=handkurbel), Interface docs/qs/TOR_KURBEL_SCHNITTSTELLE.md** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_tor_handkurbel_gross_1x1 | Tor Handkurbel Gross 1X1 | 0.576 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_gross_verbogen_1x1 | Tor Handkurbel Gross Verbogen 1X1 | 0.597 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_1x1 | Tor Handkurbel Klein 1X1 | 0.506 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_verbogen_1x1 | Tor Handkurbel Klein Verbogen 1X1 | 0.527 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+
 **Innenausstattung** (2)
 
 | ID | Name | Maße | Status | anim. |
@@ -1767,11 +1840,11 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.248 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.22 x 0.42 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.268 x 1.001 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.22 x 0.445 x 0.16 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
-| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.263 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 
 **Prop (Fab, nur lokal)** (29)
 
@@ -1818,7 +1891,7 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_fassofen_1x1 | Fassofen 1X1 | 0.593 x 0.856 x 0.593 m (B x H x T) | im Spiel |  |
 | ls_block_generator_tragbar_1x1 | Generator Tragbar 1X1 | 0.818 x 0.577 x 0.564 m (B x H x T) | im Spiel |  |
 | ls_block_hydrant_doppel_1x1 | Hydrant Doppel 1X1 | 0.874 x 0.8 x 0.317 m (B x H x T) | im Spiel |  |
-| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.21 x 0.917 x 0.401 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
 | ls_block_kiste_holz_militaer_1x1 | Kiste Holz Militaer 1X1 | 0.68 x 0.256 x 0.624 m (B x H x T) | im Spiel |  |
 | ls_block_klima_aussengeraet_doppel_2x1 | Klima Aussengeraet Doppel 2X1 | 1.8 x 0.928 x 0.374 m (B x H x T) | im Spiel |  |
 | ls_block_kompressor_alt_1x2 | Kompressor Alt 1X2 | 0.598 x 1.181 x 1.674 m (B x H x T) | im Spiel |  |
@@ -1831,7 +1904,7 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_schaltschrank_verwittert_1x1 | Schaltschrank Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
 | ls_block_schubkarre_industrie_1x1 | Schubkarre Industrie 1X1 | 0.747 x 0.839 x 1.589 m (B x H x T) | im Spiel |  |
 | ls_block_schweisswagen_1x1 | Schweisswagen 1X1 | 0.838 x 1.563 x 0.654 m (B x H x T) | im Spiel |  |
-| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.323 x 0.531 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
 | ls_block_stahlkiste_genietet_1x1 | Stahlkiste Genietet 1X1 | 0.785 x 0.451 x 0.5 m (B x H x T) | im Spiel |  |
 | ls_block_truhe_militaer_1x1 | Truhe Militaer 1X1 | 0.619 x 0.413 x 0.416 m (B x H x T) | im Spiel |  |
 | ls_block_verteilerschrank_breit_1x1 | Verteilerschrank Breit 1X1 | 0.92 x 1.12 x 0.432 m (B x H x T) | im Spiel |  |
@@ -1938,11 +2011,13 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 
-**Veredelt Fab/PH** (9)
+**Veredelt Fab/PH** (13)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1_zerbrochen | Kaefigleuchte Industrie 1X1 Zerbrochen | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_radleuchter_2x2_zerbrochen | Kirche Radleuchter 2X2 Zerbrochen | 1.652 x 1.242 x 1.649 m (B x H x T) | im Spiel |  |
 | ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
 | ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
@@ -1951,6 +2026,8 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
 | ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
 | ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1_zerbrochen | Sicherheitsleuchte Wand 1X1 Zerbrochen | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
+| ls_block_strassenlaterne_peitsche_1x4_zerbrochen | Strassenlaterne Peitsche 1X4 Zerbrochen | 0.4 x 3.99 x 1.8 m (B x H x T) | im Spiel |  |
 
 **Wand/Boden Vollblock** (29)
 
@@ -2129,11 +2206,11 @@ Bau-Blätter: `docs/poi_plaene/05_kirche_st_jakob.md`
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_aushangkasten_1x1 | Aushangkasten 1X1 | 1.0 x 1.84 x 0.16 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_kindergrab_1x1 | Grabstein Kindergrab 1X1 | 1.0 x 0.72 x 0.6 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_kreuz_1x1 | Grabstein Kreuz 1X1 | 1.0 x 1.5 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_liegestein_1x1 | Grabstein Liegestein 1X1 | 1.0 x 0.4 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_stele_1x1 | Grabstein Stele 1X1 | 1.0 x 1.32 x 0.5 m (B x H x T) | im Spiel |  |
-| ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_1x1 | Grabstein Kindergrab 1X1 | 1.0 x 0.72 x 0.6 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_kreuz_1x1 | Grabstein Kreuz 1X1 | 1.0 x 1.5 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_liegestein_1x1 | Grabstein Liegestein 1X1 | 1.0 x 0.4 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_stele_1x1 | Grabstein Stele 1X1 | 1.0 x 1.32 x 0.5 m (B x H x T) | auf PC |  |
+| ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | auf PC |  |
 | ls_block_kirche_strebepfeiler_1x4 | Kirche Strebepfeiler 1X4 | 0.8 x 4.0 x 1.04 m (B x H x T) | im Spiel |  |
 | ls_block_kirchenbank_3x1 | Kirchenbank 3X1 | 3.02 x 0.98 x 0.94 m (B x H x T) | im Spiel |  |
 
@@ -2149,6 +2226,39 @@ Bau-Blätter: `docs/poi_plaene/05_kirche_st_jakob.md`
 |---|---|---|---|---|
 | ls_block_kirche_portal_doppel_2x3 | Kirchen-Doppelportal 2×3 | Raster 2×3; 2.0 × 3.0 × 0.626 m (B × H × T) | im Spiel | ja |
 | ls_block_kirche_spitzbogen_fenster_2x3 | Kirchen-Spitzbogenfenster 2×3 | Raster 2×3; 2.0 × 3.067 × 0.58 m (B × H × T) | im Spiel |  |
+
+**Grabstein / Friedhofsblock** (28)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_grabstein_doppelgrab_dunkel_2x1 | Grabstein Doppelgrab Dunkel 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_doppelgrab_hell_2x1 | Grabstein Doppelgrab Hell 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_doppelgrab_moosig_2x1 | Grabstein Doppelgrab Moosig 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_doppelgrab_zerstoert_2x1 | Grabstein Doppelgrab Zerstoert 2X1 | 1.9 x 1.048 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_dunkel_1x1 | Grabstein Kindergrab Dunkel 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_hell_1x1 | Grabstein Kindergrab Hell 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_moosig_1x1 | Grabstein Kindergrab Moosig 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kindergrab_zerstoert_1x1 | Grabstein Kindergrab Zerstoert 1X1 | 0.8 x 0.66 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_dunkel_1x1 | Grabstein Kreuz Dunkel 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_hell_1x1 | Grabstein Kreuz Hell 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_moosig_1x1 | Grabstein Kreuz Moosig 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_kreuz_zerstoert_1x1 | Grabstein Kreuz Zerstoert 1X1 | 1.0 x 1.58 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_dunkel_1x1 | Grabstein Liegestein Dunkel 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_hell_1x1 | Grabstein Liegestein Hell 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_moosig_1x1 | Grabstein Liegestein Moosig 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_liegestein_zerstoert_1x1 | Grabstein Liegestein Zerstoert 1X1 | 1.0 x 0.42 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_dunkel_1x1 | Grabstein Stele Dunkel 1X1 | 0.9 x 1.298 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_hell_1x1 | Grabstein Stele Hell 1X1 | 0.9 x 1.298 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_moosig_1x1 | Grabstein Stele Moosig 1X1 | 0.9 x 1.298 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_dunkel_1x1 | Grabstein Stele Urne Dunkel 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_hell_1x1 | Grabstein Stele Urne Hell 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_moosig_1x1 | Grabstein Stele Urne Moosig 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_urne_zerstoert_1x1 | Grabstein Stele Urne Zerstoert 1X1 | 0.9 x 1.6 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_stele_zerstoert_1x1 | Grabstein Stele Zerstoert 1X1 | 0.9 x 1.15 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_dunkel_2x1 | Grabstein Urnenwand Dunkel 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_hell_2x1 | Grabstein Urnenwand Hell 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_moosig_2x1 | Grabstein Urnenwand Moosig 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
+| ls_block_grabstein_urnenwand_zerstoert_2x1 | Grabstein Urnenwand Zerstoert 2X1 | 2.08 x 2.08 x 0.44 m (B x H x T) | im Spiel |  |
 
 **Prop (Fab, nur lokal)** (11)
 
@@ -2193,7 +2303,7 @@ Bau-Blätter: `docs/poi_plaene/05_kirche_st_jakob.md`
 | ls_block_kirche_kanzel_2x3 | Kirche kanzel 2×3 | Raster 2×3; 1.95 × 3 × 1.24 m (B × H × T) | im Spiel |  |
 | ls_block_kirche_kirchenbank_2x1 | Kirche kirchenbank 2×1 | Raster 2×1; 2.02 × 1.08 × 0.74 m (B × H × T) | im Spiel |  |
 | ls_block_kirche_ornament_fries_2x1 | Kirche ornament fries 2×1 | Raster 2×1; 2.01 × 1 × 0.41 m (B × H × T) | im Spiel |  |
-| ls_block_kirche_radleuchter_2x2 | Kirche radleuchter 2×2 | Raster 2×2; 1.84 × 1.34 × 1.84 m (B × H × T) | im Spiel |  |
+| ls_block_kirche_radleuchter_2x2 | Kirche radleuchter 2×2 | 1.644 x 1.242 x 1.649 m (B x H x T) | im Spiel |  |
 | ls_block_kirche_strebepfeiler_fiale_1x3 | Kirche strebepfeiler fiale 1×3 | Raster 1×3; 0.8 × 3.03 × 1.05 m (B × H × T) | im Spiel |  |
 | ls_block_kirche_wasserspeier_rabe_1x1 | Kirche wasserspeier rabe 1×1 | Raster 1×1; 0.7 × 1 × 1.06 m (B × H × T) | im Spiel |  |
 
@@ -2319,7 +2429,7 @@ Bau-Blätter: `docs/poi_plaene/07_kreiskrankenhaus_kaltenbach.md`, `docs/poi_pla
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_ampel_mast_1x3 | Ampelmast 1×3 | Raster 1×3; 0.54 × 3.075 × 0.73 m (B × H × T) | im Spiel |  |
+| ls_block_ampel_mast_1x3 | Ampelmast 1×3 | 1.0 x 3.0 x 0.54 m (B x H x T) | im Spiel |  |
 
 ### Labor
 
@@ -2341,7 +2451,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_fenster_schiebe_2x1 | Schiebefenster 2×1 | Raster 2×1; 2 × 1.02 × 0.4 m (B × H × T) | im Spiel | ja |
 | ls_block_fenster_vernagelt | Vernageltes Fenster | 1.0 × 1.0 × 0.215 m (B × H × T) | im Spiel |  |
 | ls_block_kellertuer_doppel | Doppelte schräge Außen-Kellertür (Riffelblech) | 2.009 × 0.979 × 1.0 m (B × H × T) | im Spiel | ja |
-| ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | Raster 2×2; 2.0 × 2.0 × 0.503 m (B × H × T) | im Spiel |  |
+| ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | 2.0 x 2.0 x 2.0 m (B x H x T) | im Spiel |  |
 | ls_block_rollladen_1x1 | Rollladen 1×1 | Raster 1×1; 1 × 1.02 × 0.28 m (B × H × T) | im Spiel | ja |
 | ls_block_rollladen_2x1 | Rollladen 2×1 | Raster 2×1; 2 × 1.02 × 0.28 m (B × H × T) | im Spiel | ja |
 | ls_block_rollladen_sicherheit_2x2 | Sicherheits-Rollladen 2×2 | Raster 2×2; 2 × 2.01 × 0.33 m (B × H × T) | im Spiel | ja |
@@ -2352,7 +2462,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | Raster 2×2; 2.0 × 2.0 × 0.822 m (B × H × T) | im Spiel | ja |
+| ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | 2.0 x 2.0 x 2.0 m (B x H x T) | im Spiel | ja |
 
 **Technik/Rohre** (1)
 
@@ -2433,7 +2543,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.15 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
@@ -2490,9 +2600,9 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.248 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.22 x 0.42 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.268 x 1.001 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.22 x 0.445 x 0.16 m (B x H x T) | im Spiel |  |
 | ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
 | ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
@@ -2500,7 +2610,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_5x1_defekt | Lichterkette Girlande 5X1 Defekt | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
-| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.263 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 
 **Möbel/Gerät** (18)
 
@@ -2648,11 +2758,13 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 
-**Veredelt Fab/PH** (9)
+**Veredelt Fab/PH** (13)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1_zerbrochen | Kaefigleuchte Industrie 1X1 Zerbrochen | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_radleuchter_2x2_zerbrochen | Kirche Radleuchter 2X2 Zerbrochen | 1.652 x 1.242 x 1.649 m (B x H x T) | im Spiel |  |
 | ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
 | ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
@@ -2661,6 +2773,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
 | ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
 | ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1_zerbrochen | Sicherheitsleuchte Wand 1X1 Zerbrochen | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
+| ls_block_strassenlaterne_peitsche_1x4_zerbrochen | Strassenlaterne Peitsche 1X4 Zerbrochen | 0.4 x 3.99 x 1.8 m (B x H x T) | im Spiel |  |
 
 **Wand/Boden Vollblock** (29)
 
@@ -2898,7 +3012,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_parkschein_automat_1x2 | Parkscheinautomat 1×2 | Raster 1×2; 0.52 × 1.634 × 0.449 m (B × H × T) | im Spiel |  |
+| ls_block_parkschein_automat_1x2 | Parkscheinautomat 1×2 | 1.0 x 2.0 x 0.52 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (1)
 
@@ -2968,7 +3082,7 @@ Bau-Blätter: `docs/poi_plaene/50_polizeiinspektion_rabenmark.md`
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_briefkasten_paketstation_2x2 | Rabenpost-Paketstation 2×2 | Raster 2×2; 2.12 × 2.0 × 0.76 m (B × H × T) | im Spiel | ja |
-| ls_block_telefonzelle_rabenpost_1x2 | Rabenpost-Telefonzelle 1×2 | Raster 1×2; 1.04 × 2.0 × 1.073 m (B × H × T) | im Spiel | ja |
+| ls_block_telefonzelle_rabenpost_1x2 | Rabenpost-Telefonzelle 1×2 | 1.0 x 2.0 x 1.04 m (B x H x T) | im Spiel | ja |
 
 **Innenausstattung** (2)
 
@@ -3077,7 +3191,7 @@ Bau-Blätter: `docs/poi_plaene/50_polizeiinspektion_rabenmark.md`
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | Raster 2×2; 2.08 × 2.003 × 0.84 m (B × H × T) | im Spiel |  |
+| ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | 2.0 x 2.0 x 2.08 m (B x H x T) | im Spiel |  |
 
 ### Scheune
 
@@ -3439,12 +3553,12 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_ampel_mast_1x3 | Ampelmast 1×3 | Raster 1×3; 0.54 × 3.075 × 0.73 m (B × H × T) | im Spiel |  |
-| ls_block_bushaltestelle_rvb_3x2 | RVB-Bushaltestelle mit Wartehäuschen 3×2 | Raster 3×2; 3.12 × 2.72 × 1.662 m (B × H × T) | im Spiel |  |
-| ls_block_hydrant_oberflur_1x1 | Überflurhydrant 1×1 | Raster 1×1; 0.992 × 1.025 × 0.992 m (B × H × T) | im Spiel |  |
-| ls_block_parkschein_automat_1x2 | Parkscheinautomat 1×2 | Raster 1×2; 0.52 × 1.634 × 0.449 m (B × H × T) | im Spiel |  |
-| ls_block_strassenlaterne_peitsche_1x4 | Peitschen-Straßenlaterne 1×4 | Raster 1×4; 0.4 × 3.995 × 1.6 m (B × H × T) | im Spiel |  |
-| ls_block_telefonzelle_rabenpost_1x2 | Rabenpost-Telefonzelle 1×2 | Raster 1×2; 1.04 × 2.0 × 1.073 m (B × H × T) | im Spiel | ja |
+| ls_block_ampel_mast_1x3 | Ampelmast 1×3 | 1.0 x 3.0 x 0.54 m (B x H x T) | im Spiel |  |
+| ls_block_bushaltestelle_rvb_3x2 | RVB-Bushaltestelle mit Wartehäuschen 3×2 | 3.0 x 2.0 x 3.12 m (B x H x T) | im Spiel |  |
+| ls_block_hydrant_oberflur_1x1 | Überflurhydrant 1×1 | 1.0 x 1.0 x 0.992 m (B x H x T) | im Spiel |  |
+| ls_block_parkschein_automat_1x2 | Parkscheinautomat 1×2 | 1.0 x 2.0 x 0.52 m (B x H x T) | im Spiel |  |
+| ls_block_strassenlaterne_peitsche_1x4 | Peitschen-Straßenlaterne 1×4 | 0.4 x 3.99 x 1.8 m (B x H x T) | im Spiel |  |
+| ls_block_telefonzelle_rabenpost_1x2 | Rabenpost-Telefonzelle 1×2 | 1.0 x 2.0 x 1.04 m (B x H x T) | im Spiel | ja |
 
 **Boden/Entwässerung** (1)
 
@@ -3495,7 +3609,7 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 |---|---|---|---|---|
 | ls_block_briefkasten_paketstation_2x2 | Rabenpost-Paketstation 2×2 | Raster 2×2; 2.12 × 2.0 × 0.76 m (B × H × T) | im Spiel | ja |
 | ls_block_laderampe_ueberladebruecke_2x1 | Laderampe mit Überladebrücke 2×1 | Raster 2×1; 2.008 × 1.009 × 1.005 m (B × H × T) | im Spiel | ja |
-| ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | Raster 2×1; 1.422 × 1.419 × 1.196 m (B × H × T) | im Spiel | ja |
+| ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | 2.0 x 1.0 x 1.422 m (B x H x T) | im Spiel | ja |
 
 **Bauteil (Eigenbau)** (2)
 
@@ -3509,7 +3623,7 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_doppeltuer_laden_2x2 | Laden-Doppeltür 2×2 (Glas) | Raster 2×2; 2.0 × 2.0 × 0.198 m (B × H × T) | im Spiel | ja |
-| ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | Raster 2×2; 2.0 × 2.0 × 0.503 m (B × H × T) | im Spiel |  |
+| ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | 2.0 x 2.0 x 2.0 m (B x H x T) | im Spiel |  |
 | ls_block_scherengitter | Metall-Scherengitter für Ladenfronten | 1.0 × 2.0 × 0.12 m (B × H × T) | im Spiel | ja |
 | ls_block_schiebetuer_automatik_2x2 | Automatik-Schiebetür 2×2 | Raster 2×2; 3.8 × 2.0 × 0.23 m (B × H × T) | im Spiel | ja |
 
@@ -3517,7 +3631,7 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | Raster 2×2; 2.0 × 2.0 × 0.822 m (B × H × T) | im Spiel | ja |
+| ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | 2.0 x 2.0 x 2.0 m (B x H x T) | im Spiel | ja |
 
 **Prop (Fab, nur lokal)** (4)
 
@@ -3641,7 +3755,7 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.15 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
@@ -3689,18 +3803,18 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | Raster 2×2; 2.0 × 2.0 × 0.822 m (B × H × T) | im Spiel | ja |
+| ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | 2.0 x 2.0 x 2.0 m (B x H x T) | im Spiel | ja |
 | ls_block_werkstatt_hebebuehne_3x2 | Werkstatt-Hebebühne 3×2 | Raster 3×2; 2.996 × 2.0 × 1.83 m (B × H × T) | im Spiel | ja |
 
 **Licht** (5)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.248 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.22 x 0.42 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.268 x 1.001 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.22 x 0.445 x 0.16 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
-| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.263 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 
 **Möbel/Gerät** (18)
 
@@ -3810,7 +3924,7 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_gasflasche_1x1 | Gasflasche 1X1 | 0.35 x 1.054 x 0.353 m (B x H x T) | im Spiel |  |
 | ls_block_hoftor_eisen_1x1 | Hoftor Eisen 1X1 | 2.95 x 2.929 x 0.097 m (B x H x T) | im Spiel |  |
 | ls_block_hydrant_doppel_1x1 | Hydrant Doppel 1X1 | 0.874 x 0.8 x 0.317 m (B x H x T) | im Spiel |  |
-| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.21 x 0.917 x 0.401 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
 | ls_block_kanaldeckel_1x1 | Kanaldeckel 1X1 | 0.692 x 0.068 x 0.692 m (B x H x T) | im Spiel |  |
 | ls_block_kanister_gruen_1x1 | Kanister Gruen 1X1 | 0.36 x 0.5 x 0.171 m (B x H x T) | im Spiel |  |
 | ls_block_kasse_register_1x1 | Kasse Register 1X1 | 0.6 x 0.621 x 0.624 m (B x H x T) | im Spiel |  |
@@ -3821,7 +3935,7 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_regal_stahlrahmen_b_1x2 | Regal Stahlrahmen B 1X2 | 0.593 x 2.142 x 0.502 m (B x H x T) | im Spiel |  |
 | ls_block_schaltschrank_verwittert_1x1 | Schaltschrank Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
 | ls_block_schreibtisch_metall_2x1 | Schreibtisch Metall 2X1 | 2.0 x 0.788 x 0.947 m (B x H x T) | im Spiel |  |
-| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.323 x 0.531 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
 | ls_block_strassenlampe_a_1x1 | Strassenlampe A 1X1 | 0.704 x 3.871 x 0.386 m (B x H x T) | im Spiel |  |
 | ls_block_strassenlampe_b_1x1 | Strassenlampe B 1X1 | 0.386 x 1.675 x 0.806 m (B x H x T) | im Spiel |  |
 | ls_block_verteilerschrank_breit_1x1 | Verteilerschrank Breit 1X1 | 0.92 x 1.12 x 0.432 m (B x H x T) | im Spiel |  |
@@ -3932,11 +4046,13 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_zapfsaeule_super_1x2_aufgeplatzt | Zapfsaeule Super 1X2 Aufgeplatzt | 0.884 x 1.7 x 0.638 m (B x H x T) | auf PC |  |
 | ls_block_zapfsaeule_super_1x2_umgestuerzt | Zapfsaeule Super 1X2 Umgestuerzt | 1.74 x 0.877 x 0.46 m (B x H x T) | auf PC |  |
 
-**Veredelt Fab/PH** (9)
+**Veredelt Fab/PH** (13)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1_zerbrochen | Kaefigleuchte Industrie 1X1 Zerbrochen | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_radleuchter_2x2_zerbrochen | Kirche Radleuchter 2X2 Zerbrochen | 1.652 x 1.242 x 1.649 m (B x H x T) | im Spiel |  |
 | ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
 | ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
@@ -3945,6 +4061,8 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
 | ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
 | ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1_zerbrochen | Sicherheitsleuchte Wand 1X1 Zerbrochen | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
+| ls_block_strassenlaterne_peitsche_1x4_zerbrochen | Strassenlaterne Peitsche 1X4 Zerbrochen | 0.4 x 3.99 x 1.8 m (B x H x T) | im Spiel |  |
 
 **Zaun** (6)
 
@@ -4213,7 +4331,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.15 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
@@ -4259,6 +4377,15 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_schiebetor_werkstatt_3x3 | Werkstatt-Schiebetor 3×3 | Raster 3×3; 6.21 × 2.98 × 0.32 m (B × H × T) | im Spiel | ja |
 | ls_block_stahltuer_industrie_1x2 | Industrie-Stahltür 1×2 | Raster 1×2; 1.01 × 2.0 × 0.189 m (B × H × T) | im Spiel | ja |
 
+**Handkurbel fuer Tore (strom_fallback=handkurbel), Interface docs/qs/TOR_KURBEL_SCHNITTSTELLE.md** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_tor_handkurbel_gross_1x1 | Tor Handkurbel Gross 1X1 | 0.576 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_gross_verbogen_1x1 | Tor Handkurbel Gross Verbogen 1X1 | 0.597 x 0.584 x 0.342 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_1x1 | Tor Handkurbel Klein 1X1 | 0.506 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+| ls_block_tor_handkurbel_klein_verbogen_1x1 | Tor Handkurbel Klein Verbogen 1X1 | 0.527 x 0.4 x 0.317 m (B x H x T) | im Spiel | ja |
+
 **Innenausstattung** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -4269,11 +4396,11 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.248 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
-| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.22 x 0.42 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.268 x 1.001 x 0.16 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.22 x 0.445 x 0.16 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
-| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.263 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 
 **Möbel/Theke** (39)
 
@@ -4374,7 +4501,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_generator_tragbar_1x1 | Generator Tragbar 1X1 | 0.818 x 0.577 x 0.564 m (B x H x T) | im Spiel |  |
 | ls_block_hoftor_eisen_1x1 | Hoftor Eisen 1X1 | 2.95 x 2.929 x 0.097 m (B x H x T) | im Spiel |  |
 | ls_block_hydrant_doppel_1x1 | Hydrant Doppel 1X1 | 0.874 x 0.8 x 0.317 m (B x H x T) | im Spiel |  |
-| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.21 x 0.917 x 0.401 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
 | ls_block_kanaldeckel_1x1 | Kanaldeckel 1X1 | 0.692 x 0.068 x 0.692 m (B x H x T) | im Spiel |  |
 | ls_block_kanister_gruen_1x1 | Kanister Gruen 1X1 | 0.36 x 0.5 x 0.171 m (B x H x T) | im Spiel |  |
 | ls_block_kiste_holz_klein_1x1 | Kiste Holz Klein 1X1 | 0.529 x 0.464 x 1.166 m (B x H x T) | im Spiel |  |
@@ -4396,7 +4523,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_schaltschrank_verwittert_1x1 | Schaltschrank Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
 | ls_block_schubkarre_industrie_1x1 | Schubkarre Industrie 1X1 | 0.747 x 0.839 x 1.589 m (B x H x T) | im Spiel |  |
 | ls_block_schweisswagen_1x1 | Schweisswagen 1X1 | 0.838 x 1.563 x 0.654 m (B x H x T) | im Spiel |  |
-| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.323 x 0.531 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
 | ls_block_stahlkiste_genietet_1x1 | Stahlkiste Genietet 1X1 | 0.785 x 0.451 x 0.5 m (B x H x T) | im Spiel |  |
 | ls_block_strassenlampe_a_1x1 | Strassenlampe A 1X1 | 0.704 x 3.871 x 0.386 m (B x H x T) | im Spiel |  |
 | ls_block_strassenlampe_b_1x1 | Strassenlampe B 1X1 | 0.386 x 1.675 x 0.806 m (B x H x T) | im Spiel |  |
@@ -4489,11 +4616,13 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 | ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 
-**Veredelt Fab/PH** (9)
+**Veredelt Fab/PH** (13)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_automat_getraenke_1x1 | Automat Getraenke 1X1 | 0.508 x 0.918 x 0.376 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1_zerbrochen | Kaefigleuchte Industrie 1X1 Zerbrochen | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
+| ls_block_kirche_radleuchter_2x2_zerbrochen | Kirche Radleuchter 2X2 Zerbrochen | 1.652 x 1.242 x 1.649 m (B x H x T) | im Spiel |  |
 | ls_block_klinikwagen_1x1 | Klinikwagen 1X1 | 1.059 x 0.914 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_krankenbett_alt_1x1 | Krankenbett Alt 1X1 | 1.333 x 1.303 x 2.098 m (B x H x T) | im Spiel |  |
 | ls_block_laborregal_1x1 | Laborregal 1X1 | 0.552 x 2.5 x 1.203 m (B x H x T) | im Spiel |  |
@@ -4502,6 +4631,8 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_regal_holz_verwittert_1x1 | Regal Holz Verwittert 1X1 | 1.129 x 1.79 x 0.637 m (B x H x T) | im Spiel |  |
 | ls_block_schrank_metall_rostig_1x1 | Schrank Metall Rostig 1X1 | 0.676 x 1.744 x 0.519 m (B x H x T) | im Spiel |  |
 | ls_block_schulbank_alt_1x1 | Schulbank Alt 1X1 | 0.773 x 0.717 x 0.523 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1_zerbrochen | Sicherheitsleuchte Wand 1X1 Zerbrochen | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
+| ls_block_strassenlaterne_peitsche_1x4_zerbrochen | Strassenlaterne Peitsche 1X4 Zerbrochen | 0.4 x 3.99 x 1.8 m (B x H x T) | im Spiel |  |
 
 **Zaun** (6)
 
@@ -4624,7 +4755,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_briefkasten_paketstation_2x2 | Rabenpost-Paketstation 2×2 | Raster 2×2; 2.12 × 2.0 × 0.76 m (B × H × T) | im Spiel | ja |
-| ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | Raster 2×1; 1.422 × 1.419 × 1.196 m (B × H × T) | im Spiel | ja |
+| ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | 2.0 x 1.0 x 1.422 m (B x H x T) | im Spiel | ja |
 | ls_block_muelltonnenbox_doppel_2x1 | Doppel-Mülltonnenbox 2×1 | Raster 2×1; 2.01 × 1 × 0.95 m (B × H × T) | im Spiel | ja |
 
 **Dach/Entwässerung** (43)
@@ -4746,7 +4877,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_eimer_holz_1x1 | Eimer Holz 1X1 | 0.614 x 0.351 x 0.615 m (B x H x T) | im Spiel |  |
 | ls_block_elektroherd_1x1 | Elektroherd 1X1 | 0.503 x 0.859 x 0.648 m (B x H x T) | im Spiel |  |
 | ls_block_hydrant_doppel_1x1 | Hydrant Doppel 1X1 | 0.874 x 0.8 x 0.317 m (B x H x T) | im Spiel |  |
-| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.21 x 0.917 x 0.401 m (B x H x T) | im Spiel |  |
+| ls_block_kaefigleuchte_industrie_1x1 | Kaefigleuchte Industrie 1X1 | 1.212 x 0.717 x 0.412 m (B x H x T) | im Spiel |  |
 | ls_block_kiste_holz_klein_1x1 | Kiste Holz Klein 1X1 | 0.529 x 0.464 x 1.166 m (B x H x T) | im Spiel |  |
 | ls_block_klima_aussengeraet_doppel_2x1 | Klima Aussengeraet Doppel 2X1 | 1.8 x 0.928 x 0.374 m (B x H x T) | im Spiel |  |
 | ls_block_laterne_holz_1x1 | Laterne Holz 1X1 | 0.221 x 0.53 x 0.235 m (B x H x T) | im Spiel |  |
@@ -4760,7 +4891,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_rollladen_fenster_b_1x1 | Rollladen Fenster B 1X1 | 3.6 x 1.561 x 0.168 m (B x H x T) | auf PC |  |
 | ls_block_rolltor_scan_1x1 | Rolltor Scan 1X1 | 3.08 x 2.4 x 0.3 m (B x H x T) | auf PC |  |
 | ls_block_schaltschrank_verwittert_1x1 | Schaltschrank Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
-| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.323 x 0.531 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_sicherheitsleuchte_wand_1x1 | Sicherheitsleuchte Wand 1X1 | 0.3 x 0.46 x 0.336 m (B x H x T) | im Spiel |  |
 | ls_block_standuhr_klein_1x1 | Standuhr Klein 1X1 | 0.342 x 0.16 x 0.126 m (B x H x T) | im Spiel |  |
 | ls_block_tisch_stuehle_aussen_2x2 | Tisch Stuehle Aussen 2X2 | 0.742 x 0.858 x 1.717 m (B x H x T) | im Spiel |  |
 | ls_block_truemmer_ziegel_1x1 | Truemmer Ziegel 1X1 | 1.731 x 0.089 x 1.596 m (B x H x T) | im Spiel |  |
@@ -4838,7 +4969,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abschlussprofil_fassade_1x1 | Abschlussprofil Fassade 1X1 | 1.04 x 1.065 x 0.2 m (B x H x T) | im Spiel |  |
-| ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | Raster 2×2; 2.08 × 2.003 × 0.84 m (B × H × T) | im Spiel |  |
+| ls_block_baustellen_geruest_2x2 | Baustellen-Gerüst 2×2 | 2.0 x 2.0 x 2.08 m (B x H x T) | im Spiel |  |
 | ls_block_briefkasten_anlage_1x1 | Briefkastenanlage 1×1 | Raster 1×1; 0.9 × 0.98 × 0.39 m (B × H × T) | im Spiel | ja |
 | ls_block_eckpfeiler_ziegel_1x1 | Eckpfeiler Ziegel 1X1 | 0.76 x 1.086 x 0.76 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_1x3 | Fassade Abschlussprofil Blech 1X3 | 0.12 x 3.0 x 0.12 m (B x H x T) | im Spiel |  |
@@ -4957,6 +5088,8 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Fassade Zubehör | 4 | 0 | 4 |
 | Fenster/Tür | 158 | 154 | 4 |
 | Fenster/Tür/Tor | 44 | 0 | 44 |
+| Grabstein / Friedhofsblock | 28 | 0 | 28 |
+| Handkurbel fuer Tore (strom_fallback=handkurbel), Interface docs/qs/TOR_KURBEL_SCHNITTSTELLE.md | 4 | 0 | 4 |
 | Innenausstattung | 24 | 0 | 24 |
 | Licht | 11 | 0 | 11 |
 | Möbel/Gerät | 18 | 0 | 18 |
@@ -4975,7 +5108,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Technik/Rohre | 241 | 222 | 19 |
 | Tor/Tür | 8 | 0 | 8 |
 | Treppe/Steg | 97 | 97 | 0 |
-| Veredelt Fab/PH | 9 | 0 | 9 |
+| Veredelt Fab/PH | 13 | 0 | 13 |
 | Wand/Boden Vollblock | 29 | 0 | 29 |
 | Wand/Tür | 5 | 0 | 5 |
 | Wand/Voll | 477 | 477 | 0 |
