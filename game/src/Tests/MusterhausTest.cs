@@ -122,11 +122,49 @@ public static class MusterhausTest
             bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
             res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
         }
+        // glb:<name>[:grad[:zustand]] (ls-poi-Format, Lord 15.12.): Lesen, Zustand, Kippung
+        {
+            var errs = new List<string>();
+            foreach (var (s, ok) in new[] { ("glb:kommode_1", true), ("glb:kommode_1:90", true), ("glb:kommode_1:-45.5:zerstoert", true), ("glb:kommode_1::fehlt", true), ("glb:", false), ("glb:a b", false),
+                ("glb:x:abc", false), ("glb:x:400", false), ("glb:x:0:kaputt", false), ("glb:x:0:intakt:zuviel", false) })
+                if (PoiGlb.TryParse(s, out _, out _) != ok) errs.Add($"{s}: Lesen {(ok ? "abgelehnt" : "angenommen")}");
+            if (PoiGlb.TryParse("glb:kommode_1:90:zerstoert", out var e1, out _) && (e1.Name != "kommode_1" || e1.Grad != 90 || e1.Zustand != "zerstoert")) errs.Add("Felder falsch gelesen");
+            if (PoiGlb.Wirksam("auto", PoiState.Intakt) != "intakt" || PoiGlb.Wirksam("auto", PoiState.Zerstoert) != "beschaedigt" || PoiGlb.Wirksam("auto", PoiState.Ruine) != "zerstoert") errs.Add("Zustand auto falsch");
+            var k0 = PoiGlb.Kippung("intakt", Vector3.Zero); var k1 = PoiGlb.Kippung("beschaedigt", new Vector3(1, 0, 1)); var k2 = PoiGlb.Kippung("zerstoert", new Vector3(1, 0, 1));
+            if (k0 != (0, 0, 0) || MathF.Abs(k2.kippX) <= MathF.Abs(k1.kippX) || k2.runter <= k1.runter || k1.runter <= 0) errs.Add($"Kippung: {k0} {k1} {k2}");
+            {   // Build-Zweig: Modell wirklich unter st.Root (Name, Lage, Kippung), "fehlt" = nichts
+                var w = new WorldGen(new WorldConfig { Seed = "H8", Generator = "ls-gen-3.1" });
+                var pv = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i))).Where(x => x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt
+                    && !w.Bunkers.Any(bk => bk.Settlement == w.Settlements.IndexOf(x.s) && bk.Building == x.i)).FirstOrDefault();
+                if (pv.b == null) errs.Add("kein Haus für Build-Probe");
+                else
+                {
+                    var pos = new Vector3(1.25f, 0.5f, 2.5f);
+                    int Zaehle(string set, out Node3D k)
+                    {
+                        var st = new Structure(0, "glbprobe", 1);
+                        PoiBlocks.TestDeko = new() { (pos, new Vector2(0, 1), set) };
+                        try { PoiBlocks.Build(st, pv.b, pv.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null, new Rng(Rng.Mix(w.SeedHash, (ulong)(pv.s.Id * 1000 + pv.i) + 0xB10C))); }
+                        finally { PoiBlocks.TestDeko = null; }
+                        var f = st.Root.GetChildren().OfType<Node3D>().Where(c => c.Name.ToString().StartsWith("kommode_1")).ToList();
+                        k = f.FirstOrDefault(); return f.Count;
+                    }
+                    int n1 = Zaehle("glb:kommode_1:90", out var m1);
+                    if (n1 != 1) errs.Add($"Build setzt {n1}× kommode_1 statt 1");
+                    else if (m1.Position.DistanceTo(pos) > 0.001f || MathF.Abs(m1.Rotation.X) > 0.001f || MathF.Abs(Mathf.RadToDeg(m1.Rotation.Y) - 90f) > 0.1f) errs.Add($"Lage/Drehung falsch {m1.Position} {m1.RotationDegrees}");
+                    int n2 = Zaehle("glb:kommode_1:0:zerstoert", out var m2);
+                    if (n2 != 1 || MathF.Abs(m2.Rotation.X) < 0.05f || m2.Position.Y >= pos.Y) errs.Add("zerstoert: Kippung/Absenkung fehlt");
+                    { bool vis = false; void Suche(Node n) { if (n is GeometryInstance3D g && g.VisibilityRangeEnd > 0) vis = true; foreach (var c in n.GetChildren()) Suche(c); } Suche(m1); if (!vis) errs.Add("keine Sichtweite (VisibilityRange) am Modell"); }
+                    if (Zaehle("glb:kommode_1:0:fehlt", out _) != 0) errs.Add("fehlt setzt trotzdem");
+                }
+            }
+            res.Add(("glb:<name>[:grad[:zustand]] – Lesen, Zustand, Kippung", errs.Count == 0, errs.Count == 0 ? "10 Schreibweisen, auto/intakt/beschaedigt/zerstoert, Kippung wächst" : string.Join("; ", errs)));
+        }
         // Enum-Werte festgeschrieben (Spielstände speichern Zahlen; Code-QS P2 15.12.): neue Arten nur hinten anhängen
         {
-            var soll = new (BuildingKind k, int v)[] { (BuildingKind.House, 0), (BuildingKind.Farmhouse, 1), (BuildingKind.Church, 4), (BuildingKind.Hospital, 16), (BuildingKind.Stable, 20), (BuildingKind.Shelter, 21), (BuildingKind.Inn, 22), (BuildingKind.BankBranch, 23), (BuildingKind.ChurchYard, 24), (BuildingKind.Clinic, 25) };
+            var soll = new (BuildingKind k, int v)[] { (BuildingKind.House, 0), (BuildingKind.Farmhouse, 1), (BuildingKind.Church, 4), (BuildingKind.Hospital, 16), (BuildingKind.Stable, 20), (BuildingKind.Shelter, 21), (BuildingKind.Inn, 22), (BuildingKind.BankBranch, 23), (BuildingKind.ChurchYard, 24), (BuildingKind.Clinic, 25), (BuildingKind.Factory, 26), (BuildingKind.LogisticsHub, 27), (BuildingKind.ColdStore, 28), (BuildingKind.Silo, 29), (BuildingKind.FuelDepot, 30), (BuildingKind.Depot, 31), (BuildingKind.Sawmill, 32), (BuildingKind.Chemical, 33), (BuildingKind.Station, 34), (BuildingKind.Amt, 35), (BuildingKind.Court, 36), (BuildingKind.PowerPlant, 37), (BuildingKind.Substation, 38), (BuildingKind.WaterWorks, 39), (BuildingKind.Hotel, 40), (BuildingKind.Cinema, 41), (BuildingKind.Broadcast, 42), (BuildingKind.Office, 43), (BuildingKind.PostOffice, 44), (BuildingKind.Kindergarten, 45), (BuildingKind.RescueStation, 46), (BuildingKind.ClubHouse, 47), (BuildingKind.Mine, 48), (BuildingKind.Quarry, 49), (BuildingKind.Airfield, 50), (BuildingKind.AmusementPark, 51), (BuildingKind.Pool, 52), (BuildingKind.Stadium, 53), (BuildingKind.Campsite, 54), (BuildingKind.BusStation, 55), (BuildingKind.Market, 56), (BuildingKind.Cemetery, 57), (BuildingKind.TrainShed, 58), (BuildingKind.HeatingPlant, 59), (BuildingKind.WindFarm, 60), (BuildingKind.SolarFarm, 61), (BuildingKind.Dam, 62), (BuildingKind.TelecomTower, 63), (BuildingKind.Harbor, 64) };
             var falsch = soll.Where(t => (int)t.k != t.v).Select(t => $"{t.k}={(int)t.k} statt {t.v}").ToList();
-            res.Add(("BuildingKind-Werte festgeschrieben (neue Arten nur hinten angehängt)", falsch.Count == 0, falsch.Count == 0 ? "House 0 … Shelter 21, Inn 22, BankBranch 23, ChurchYard 24, Clinic 25" : string.Join(", ", falsch)));
+            res.Add(("BuildingKind-Werte festgeschrieben (neue Arten nur hinten angehängt)", falsch.Count == 0, falsch.Count == 0 ? "House 0 … Shelter 21, Inn 22, BankBranch 23, ChurchYard 24, Clinic 25, Factory 26 … Harbor 64" : string.Join(", ", falsch)));
         }
         res.Add(PfadLaenge());
         return res;
