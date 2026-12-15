@@ -1,0 +1,31 @@
+# Gebäude-Planung (Glied 1 der Kette)
+
+Kette (Lord 15.12.2026): **Gebäude-Planer** → Block-Bauer → Gebäude-Bauer (Mega-Prompt v1.3) → Gebäude-Prüfer → Ober-QS.
+Der Planer liefert je Gebäude ein **Bau-Blatt** und eine **Fehlliste** (Blöcke, Modelle, Decals, die es im Katalog nicht gibt). Der Gebäude-Bauer startet erst, wenn alle Pflicht-Einträge (Prio A) seiner Fehlliste geliefert und im Spielkatalog angemeldet sind.
+
+## Dateien
+| Datei | Inhalt |
+|---|---|
+| `06_rudis_werkstatt_bau.md` | Bau-Blatt Rudis Werkstatt (Plan 06, 5 Variationen) |
+| `FEHLLISTE_06_rudis_werkstatt.md` | Fehlende Blöcke/Modelle/Decals Werkstatt (WS-xx) |
+| `01_landtank_bau.md` | Bau-Blatt Landtank 24h (Plan 01, 5 Variationen) |
+| `FEHLLISTE_01_landtank.md` | Fehlende Blöcke/Modelle Tankstelle (TK-xx) |
+| `FEHLLISTE_GESAMT.md` | Zusammenführung, nach Prio und Block-Bauer-Paket sortiert, mit Überschneidungen |
+
+## Quellen (Stand 15.12.2026, alle auf Lords PC unter `I:\LordSurvival`)
+`_billboards\LORE_FIRMEN_MARKEN.md` (Lore, Master v19 S19) · `docs\poi_plaene\01, 06, README` · `_neue_bloecke\LORDSURVIVAL_BLOCK_MASTERKATALOG.md` (377 Einträge, Stand 13.12.), `SET_LUECKEN_ANALYSE.md`, `LORDSURVIVAL_WEITERE_PLAENE.md` · `docs\MOEBEL_RASTER.md` · `assets\KATALOG.md` · Master v19 S19, S23.
+
+## Verbindliche Regeln dieser Blätter
+- **Lord 15.12.:** Jeder Wohnraum/Arbeitsraum bekommt eine Lampe (löst den offenen Punkt „Lampe je Raum vs. Breadcrumb-Licht“ im Sinn von S17: Lampe je Raum). Werkstätten und Gewerbe werden in **Vollblock-Bauweise** gebaut wie die Tankstelle (Master v19 S23 a: `Bau.Voll`, 1×1×1 m, keine ¼-m-Flicken).
+- Master S19 b/c (einmalig vs. wiederholbar, 4–5 Variationen, nie identisch nebeneinander), S19 f (7-Days-Raster als Richtschnur, begründete Abweichung erlaubt), S23 b/c (keine Low-Poly-/Kasten-Platzhalter, keine sinnfreie Deko).
+- Lore wird nicht erfunden. Kennzeichnung: **[Lore]** belegt, **[Plan]** abgeleitet, **[Offen]** Entscheidung nötig. Namen der Lore nur am Lore-Ort.
+- Status-Spalte in Fehllisten: **Katalog ✓** = laut Masterkatalog/KATALOG.md vorhanden; **Roh** = Quelle liegt auf dem PC, noch nicht umgewandelt; **fehlt** = neu zu bauen. „Nicht verifiziert“ = Planer konnte die Datei nur über Katalogtext, nicht im Spielstand prüfen (Asset-Verteiler gegenprüfen).
+
+## Regel „Eigene Blöcke aktiv nutzen“ (Lord 15.12. 06:26)
+Unsere eigenen Blöcke, die 7 Days nicht hat (Regenrinnen, Fallrohre, animierte GLB-Tore/-Fenster, Billboards/Gerüstblöcke, Schilder, Zäune, Vordächer, Lüftung, Klima, Solar, Ablaufrinnen usw.), werden in **jedem** Bau-Blatt aktiv eingeplant, wo sie passen. Jedes Bau-Blatt führt dazu den Abschnitt „Eigene Blöcke (Pflicht-Einsatz)“ mit Stückzahl-Richtwert je Variante. Der Bauer darf sie nicht weglassen, ohne Begründung im QS_CHECK.
+
+## Regel „Schild/Billboard auf jedem Nicht-Privatgebäude“ (Lord 15.12. 06:28)
+Jedes **nicht private** Gebäude (Gewerbe, Tankstelle, Werkstatt, Amt, Klinik, Hof mit Verkauf usw.) bekommt auf seinem Grundstück ein passendes Schild oder Billboard nach der Lore (Tafel bb_xx, falls die Lore eine nennt; sonst generisches Schild im Lore-Stil, Name nach Master S19 c). Jedes Bau-Blatt führt dazu den Abschnitt „Schilder und Billboards“ (Art, Ort auf dem Grundstück, Motiv, Gerüst). Fehlende Schildblöcke stehen in der Fehlliste (Paket P6). Wohnhäuser bleiben ohne Schild (nur Hausnummer).
+
+## Regel „Nicht an Blöcken geizen“ (Lord 15.12. 06:41)
+Jedes Gebäude bekommt alle Blöcke, die es glaubwürdig und detailreich machen, inklusive Varianten (je Block mind. 2–3 Optik-Varianten: sauber, verwittert, beschädigt) und gebäudetypischer Spezialblöcke. Im Zweifel steht ein Block mehr auf der Fehlliste. Die Fehllisten enthalten dafür den Abschnitt „Erweiterung großzügig“ (Nummern WSx-/TKx-). Der Block-Bauer entscheidet über Zusammenlegen, nicht über Streichen.
