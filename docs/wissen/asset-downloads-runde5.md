@@ -1,0 +1,21 @@
+---
+name: Asset-Downloads und Runde 5 (Asset-Thread)
+description: Wege für Gratis-Downloads (Sketchfab/Poly Haven), Runde-5-Pipeline, QS-Lehren 9.12.
+---
+- Cloud erreicht polyhaven/ambientcg/sketchfab NICHT (Proxy 403); APIs per WebFetch gehen. sketchfab-prod-media.s3.amazonaws.com (signierte Links) geht per curl aus der Cloud.
+- Sketchfab-Weg (9.12.): Lord meldet sich selbst im App-Browser an (Claude_Browser navigate sketchfab.com/login). Dann per javascript_tool `fetch('/i/archives/latest?archiveType=gltf&model=<uid>',{credentials:'include',headers:{'X-Requested-With':'XMLHttpRequest','Accept':'application/json'}})` → JSON url (S3, ~5 min gültig) → curl in Cloud (/home/user/dl_sf/get.sh name pfad). Max ~2 Abrufe je Aufruf, sonst 429. Browser-Downloads/Anker landen NICHT in Downloads. Lizenz steht in license.txt im zip.
+- 13 Modelle (alle CC BY 4.0) liegen auf PC I:\LordSurvival\_quellen\texturen\sketchfab_ccby\ (+LIZENZEN_sketchfab.md, große als .teilNN + zusammenfuegen.bat; device_commit_files max 25 MB je Datei). Kopie lordsurvival/_transfer_sf/ (187 MB) löschen erst nach Freigabe.
+- Poly Haven 38 Modelle auf PC _quellen\texturen\polyhaven_cc0\ (per RC geladen); Bodenscans boden_cc0 (PC + Projektablage).
+- Runde 5 Musterhaus (Küche k_*, esstisch, kuehlschrank_alt, bett_doppel): Skripte zpipe/k5/ (prep, koll, bake, bett, bett_koll2), zpipe/kuehl/. Bilder bilder/moebel-5/, glbs moebel_muster/.
+- Bild-QS 9.12. 12:48 alle 4 GESPERRT: gebackene Abnutzung als gleichmäßige Kantenbänder/Linealstriche/gestempelte Punkte = P1. Soll: Masken aus Krümmung/AO + Rauschen + Schwelle, gehäuft an Griffen/Unterkanten/Ecken, unregelmäßig; Lüftungslamellen als Form/gleichmäßiges Gitter. Bett: stückweise Dehnung verzieht Kopf-/Fußteil → neu teilen (Teile versetzen) statt dehnen.
+- Bau/Welt: Bett-Kollision Voxel-Trimesh p95 2,53 = P1. Besser: Decke+Matratze als dezimierte Kopie (600) + Holz Voxel 10 mm (390) → Decke p95 0,87.
+- Lord 9.12. 13:30 FESTE REGEL Möbel-Raster: Breite = n,00 m nach 7DtD-Block (Tabelle lordsurvival/masstab/MOEBEL_RASTER.md, Maßstab), Tiefe/Höhe real. Bett doppelt 2×2 (Lord-Entscheid). QS_CHECK nennt Stellfläche in Blöcken + Vorbild-Block. Werkzeuge: zpipe/k5/breit.py (Küche 0,80→1,00, Becken-Mitte/Rand fest), zpipe/g3/glb_raster.py (glb direkt, x-Breite oder y-Höhe, kleine Inseln starr).
+- Ab 9.12. 13:43 Sparregel: je Möbel max 2–3 Prüfbilder als Tafel, Abgaben bündeln, keine Weckrufe.
+- Küche „Strichcode“-Linien = Quell-UVs überlappen (Türfugen zeigen Plattenholz) → zpipe/k5/uv_neu.py (smart_project), dann bake.
+- Fassade 9.12.: klima_wand(_rost) Poly Haven (Gitter-Basisfarbe war nur Deckkraft → RGBA bauen), sat_schuessel/zaehlerkasten Fab (koll_dec.py dezimierte Kopie), fernseher_roehre Fab CRT_TV; Außenvorschau mit `--bloecke putz --wand 4x3` statt --raum.
+- Ober-QS 9.12. 15:52 REGEL: falsche Behauptung im QS_CHECK = selbst P1. Schrift/Logos/Typenschilder im Basisfarb-Atlas vergrößert selbst prüfen (Fab-Modelle haben oft Typenschilder: CRT_TV Rückschild+Tastenwörter, Poly-Haven-Klima Typenschild, Sat-Logo, Zähler-Aufkleber). qs6 hat Feld `schrift` (leer = „NICHT GEPRÜFT“). Entfernen: Niederfrequenz-Inpaint + Detail (Hochpass) aus schriftfreier Nachbarfläche (/tmp/schrift/fix.py, /tmp/logo_fix/sat2.py – flüchtig).
+- Kollision nachbessern ohne glb-Neuexport: Hülle je Insel ergänzen (/tmp/koll_add_insel.py, BOX/PTS/NUR) und nur die colonly-Geometrie in die fertige glb spleißen (/tmp/koll_splice.py) → Texturänderungen bleiben. Klima: Lüfterrad innen braucht eigene Hülle (sonst max 11 cm).
+- Asphalt 9.12. für TA: Poly Haven asphalt_07, road_damaged_clean, clean_asphalt (CC0, 2K) per RC auf PC geladen → boden_cc0/ (PC + Projektablage).
+- Kinderbett = altes bett_einzel (Megascans Kastenbett 1,82×0,65), als Kinderbett 1×2 (bunkBed 1,1,2) eingestuft.
+- Fallen: `rm _v3c/${k}_*` löscht auch Szenen → nur `${k}_${k}_*`. koll_mess speichert unter dem ERSTEN Namen. glb-Export aus blend überschreibt nachträgliche glb-Texturänderungen (danach neu anwenden).
+- Elektro + Deko-Ladung 2 (ab 9.12. 16:42): siehe asset-elektro-deko.md

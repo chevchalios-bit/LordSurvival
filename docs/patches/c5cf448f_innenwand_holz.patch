@@ -1,0 +1,77 @@
+From c5cf448f9bb63ab2bfa0115f536a7f49c2e5f78a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 07:04:36 +0000
+Subject: [PATCH] =?UTF-8?q?Musterhaus:=20OG-Innenwand=20x=204=20vorn=20(El?=
+ =?UTF-8?q?tern/Kinder)=20aus=20Holz=20statt=20Tapete=20=E2=80=93=20Tapete?=
+ =?UTF-8?q?=20(Spannweite=202)=20fiel=20bei=20Settle=20an=20z=202=20weg;?=
+ =?UTF-8?q?=20MusterhausTest=20pr=C3=BCft,=20dass=20jede=20geplante=20Inne?=
+ =?UTF-8?q?nwand=20Settle=20=C3=BCbersteht?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0135YUNEYtXv4vrrpyCY4ub5
+---
+ game/src/Tests/MusterhausTest.cs | 5 +++++
+ game/src/World/Poi/Musterhaus.cs | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/game/src/Tests/MusterhausTest.cs b/game/src/Tests/MusterhausTest.cs
+index 0e6f88a9..1f7d6630 100644
+--- a/game/src/Tests/MusterhausTest.cs
++++ b/game/src/Tests/MusterhausTest.cs
+@@ -17,6 +17,7 @@ public static class MusterhausTest
+         var res = new List<(string, bool, string)>();
+         int noRoad = 0; float maxZuf = 0, maxWeg = 0; (string ort, float zuf, float weg)? vorschau = null;
+         int n = 0, bad = 0, fire = 0, felder = 0, rinneOk = 0; float auslaufMax = 0, zkMin = 99, wandSpalt = 0; int geraete = 0; var rinneFehler = new List<string>();
++        int wandGeplant = 0, wandWeg = 0; var wandFehler = new List<string>();
+         BShape S(string k) => (BShape)Blocks.Find(k); float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
+         var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
+         try
+@@ -33,6 +34,8 @@ public static class MusterhausTest
+                     Musterhaus.Prepare(b);
+                     var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + i) + 0xB10C)));
+                     var z = MusterhausAussen.ZaunCheck(p, (x, zz) => w.Height(x, zz));
++                    // Statik (Bauer 1/Ober-QS 10.12. P1): jede geplante Innenwand steht nach Settle noch (Spannweite des Baustoffs reicht)
++                    foreach (var c in Musterhaus.GeplanteInnenwand) { wandGeplant++; if (!p.Cells.ContainsKey(c)) { wandWeg++; if (wandFehler.Count < 4) wandFehler.Add($"{seed}#{i} x{c.x - p.X0}/y{c.y - p.Yg}/z{c.z - p.Z0}"); } }
+                     felder += z.felder; fuss = MathF.Max(fuss, z.fuss); eck = MathF.Max(eck, z.eck); enden += z.enden;
+                     // Brennzelle: Schornsteinzelle hinter der Giebelwand auf Fußbodenhöhe, Zelle und Öffnung frei, kein Teil darin
+                     var fc = (p.X0 + 4, p.Yg, p.Z0 - 1); var oc = (p.X0 + 4, p.Yg, p.Z0);
+@@ -89,6 +92,8 @@ public static class MusterhausTest
+         finally { PoiBlocks.PreviewPlinth = keepPlinth; Musterhaus.Target = null; }
+         res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 3 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
+             $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
++        res.Add(("Musterhaus Statik: alle Innenwände überstehen Settle (keine Lücke durch Spannweite)", n >= 3 && wandGeplant > 0 && wandWeg == 0,
++            $"{wandGeplant} Innenwandzellen in {n} Häusern, weggefallen {wandWeg}{(wandFehler.Count > 0 ? ": " + string.Join(", ", wandFehler) : "")}"));
+         res.Add(("Musterhaus Dachrinnen geschlossen (Rinnenenden, 4 Fallrohre bis unten, S-Anschluss)", n >= 3 && rinneOk == n,
+             $"{rinneOk} von {n} Häusern vollständig, Auslauf max {auslaufMax * 100:0} cm über Gelände{(rinneFehler.Count > 0 ? "; " + string.Join("; ", rinneFehler.Take(3)) : "")}"));
+         res.Add(("Musterhaus Haustechnik an der Wand (Spalt ≤ 1 cm, Zählerkasten Unterkante ≥ 1,5 m)", n >= 3 && geraete >= n && wandSpalt <= 0.01f && zkMin >= 1.5f,
+diff --git a/game/src/World/Poi/Musterhaus.cs b/game/src/World/Poi/Musterhaus.cs
+index 299d92bb..1db7a6dc 100644
+--- a/game/src/World/Poi/Musterhaus.cs
++++ b/game/src/World/Poi/Musterhaus.cs
+@@ -27,6 +27,8 @@ internal static class Musterhaus
+     public static int OrigDoorSide = -1;
+     /// <summary>Länge der Zufahrt vom Zaun bis zum Straßenrand (m), −1 = keine Straße in 12 m (S-Straße).</summary>
+     public static float ZufahrtLaenge = -1, WegLaenge = -1;
++    /// <summary>Innenwandzellen vor der Statik (letzter Entwurf), für MusterhausTest: keine darf bei Settle wegfallen.</summary>
++    public static HashSet<(int x, int y, int z)> GeplanteInnenwand = new();
+     public static void Prepare(Building b)
+     {
+         b.Size = new Vector2(W, D);
+@@ -109,9 +111,10 @@ internal static class Musterhaus
+         // Obergeschoss (Lord 9.12.: sinnvoller Grundriss, 2 Schlafzimmer + Flur + Bad): z = 5 quer (Türen x 2 Querflur→Elternschlafzimmer,
+         // x 6 Flur→Kinderzimmer), x = 4 längs hinten (trennt die Schlafzimmer) und vorn (Durchgang z 6 Flur→Querflur), z = 7 quer links (Tür x 3 Querflur→Bad)
+         InnerLine(p, Up, true, 5, 1, W - 1, new[] { 2, 5 }, BMat.Tapete);   // Kinderzimmertür x 5 (x 6 Treppenloch)
+-        InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Tapete);
++        InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Holz);   // Holz (Spannweite 3): steht auf der Holzdecke über dem Wohnzimmer, Tapete (2) fiel bei Settle an z 2 weg (Bauer 1/Ober-QS 10.12. P1); Verkleidung deckt beide Seiten
+         InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
+         InnerLine(p, Up, true, 7, 1, 3, new[] { 3 }, BMat.Tapete);
++        GeplanteInnenwand = p.Cells.Where(kv => kv.Value.Part == Part.Innenwand).Select(kv => kv.Key).ToHashSet();   // Statik-Test: alle müssen Settle überstehen
+         // Bild-QS/Bau-Welt R1j P1: innen sah man die gestrichene Außen-Stülpschalung. Bis der Anstrich je Blockseite kommt (Lord 9.12.,
+         // 7D-Vorbild: Wandblock innen tapeziert), deckt eine 8-mm-Verkleidung die Innenseite der Außenwände: Tapete in Wohn-/Schlafräumen
+         // und Fluren, Putz in Küche und Bad. Fenster, Türen und die Kaminöffnung bleiben frei; Bahnen gleichen Stoffs zusammengefasst.
+-- 
+2.43.0
+

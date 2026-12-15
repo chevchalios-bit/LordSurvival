@@ -147,6 +147,73 @@ public partial class Main
                 var img = GetViewport().GetTexture().GetImage();
                 img.SaveJpg(System.IO.Path.Combine(res, $"{name}_{stamp}_bild{k}.jpg"), 0.85f);
             }
+            // Leistungsprüfer 10.12. (Lord: Handhaltung nur mit Release-Bild belegt): LS_MESS_WAFFEN=rohr,keule,... rüstet jede Waffe aus,
+            // Bild nach 2,5 s Ruhe (waffe_<id>_ruhe.jpg) und in der Schlagphase ~0,4 (waffe_<id>_schlag.jpg). Ohne Variable keine Änderung.
+            if (OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } mw && DisplayServer.GetName() != "headless" && _player?.Rig != null)
+            {
+                // Leistungsprüfer 10.12. (Liste P, Regel R): Freezes 44–48 ms je Wechsel lagen genau auf den beiden Messbildern je Waffe
+                // (GetImage = GPU-Rücklesen + JPEG-Kodierung). Deshalb zuerst ein Durchgang OHNE Bilder: je Waffe ausrüsten, ruhen, schlagen,
+                // Bildzeiten messen → Zeile „WAFFEN Wechselzeit“ (max ms, Bilder > 13,99 / > 33,3 ms) und waffen_wechsel_<stamp>.csv. Danach erst die Bilder.
+                var csv = new System.Text.StringBuilder("waffe;phase;bild;bild_ms\n");
+                {
+                    // Phase „vorlauf“: 1 s nach den drei Spielbildern (bild3 = GetImage, ~40 ms) bis zum ersten Wechsel, damit keine Lücke bleibt
+                    var swv = System.Diagnostics.Stopwatch.StartNew(); double lv = 0; int nv = 0; double endev = _now + 1.0;
+                    while (_now < endev)
+                    {
+                        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        double j = swv.Elapsed.TotalMilliseconds; csv.Append(System.FormattableString.Invariant($"-;vorlauf;{++nv};{j - lv:0.00}\n")); lv = j;
+                    }
+                }
+                foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    string id = raw.ToLowerInvariant();
+                    if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) continue;
+                    if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
+                    var sw = new System.Diagnostics.Stopwatch(); double maxMs = 0, letzt = 0; int ueber14 = 0, ueber33 = 0, n = 0;
+                    async System.Threading.Tasks.Task Messen(double s, string phase)
+                    {
+                        double ende = _now + s;
+                        while (_now < ende)
+                        {
+                            // Bildzeit = Abstand der Bildsignale; die Uhr läuft durch und wird vor Equip/Swing gesetzt (Code-QS P2:
+                            // die Equip-/Swing-Arbeit gehört ins erste gemessene Bild)
+                            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                            double jetzt = sw.Elapsed.TotalMilliseconds, ms = jetzt - letzt; letzt = jetzt; n++; maxMs = Math.Max(maxMs, ms);
+                            csv.Append(System.FormattableString.Invariant($"{id};{phase};{n};{ms:0.00}\n"));
+                            if (ms > 13.99) ueber14++; if (ms > 33.3) ueber33++;
+                        }
+                    }
+                    sw.Restart(); letzt = 0;   // vor Equip: Equip-Zeit liegt im ersten Bild
+                    _player.Rig.ErzwingeFaust = false;   // LS_MESS_START_FAUST: erst hier die erste Waffe (erster Ego7-Wechsel liegt in der CSV)
+                    _player.Equip(id);
+                    GD.Print(System.FormattableString.Invariant($"WAFFEN Equip-Aufruf {id}: {sw.Elapsed.TotalMilliseconds:0.0} ms"));
+                    await Messen(1.5, "wechsel");
+                    // Swing ohne Neustart: die Uhr läuft seit dem letzten Bildsignal, Swing-Arbeit zählt ins erste Schlagbild
+                    _player.Rig.Swing();
+                    await Messen(1.5, "schlag");
+                    GD.Print($"WAFFEN Wechselzeit {id}: {n} Bilder, max {maxMs:0.0} ms, über 13,99 ms {ueber14}, über 33,3 ms {ueber33} (ohne Messbilder)");
+                }
+                System.IO.File.WriteAllText(System.IO.Path.Combine(res, $"waffen_wechsel_{stamp}.csv"), csv.ToString());
+                foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    string id = raw.ToLowerInvariant();
+                    if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) { GD.PushError($"LS_MESS_WAFFEN: unbekannte Waffe {id}"); continue; }
+                    if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
+                    _player.Equip(id);
+                    double until = _now + 2.5;
+                    while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                    GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffe_{id}_{stamp}_ruhe.jpg"), 0.9f);
+                    bool los = _player.Rig.Swing();
+                    double bis = _now + 1.5;
+                    while (_now < bis && _player.Rig.SwingPhase < 0.4f) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                    GetViewport().GetTexture().GetImage().SaveJpg(System.IO.Path.Combine(res, $"waffe_{id}_{stamp}_schlag.jpg"), 0.9f);
+                    GD.Print($"WAFFEN Messbild {id}: Held {_player.Held}, Schlag {(los ? "ja" : "NEIN")}, Phase {_player.Rig.SwingPhase:0.00}");
+                    until = _now + 1.2;
+                    while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                }
+            }
         }
         catch (Exception e) { GD.PushError("Messbilder: " + e.Message); }
         GetTree().Quit(0);

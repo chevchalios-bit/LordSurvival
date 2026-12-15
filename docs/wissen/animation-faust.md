@@ -1,0 +1,9 @@
+---
+name: Nahkampf-Faust v2.1 (ab 9.12. R4b)
+description: Regie: Stiel-Faust der v2.1-Hand neu bauen (Bild-QS-Sperre R4), Befunde, Werkzeuge
+---
+- Anlass: Bild-QS/Ober-QS 9.12. 07:56Z sperren R4 (5d1b9c3c): Faust wirkt offen, Stiel liegt sichtbar vor der Hand. Waffen-Designer hatte R4 schon in #70 (5bfbc122), wartet nun auf neue Faust.
+- Befunde: Endglieder x_03_r der Faust 'stiel' (griffe.json, ego_nahkampf.glb) seitlich um lokales Z gedreht statt gebeugt. Fix: Endglied als Beugung um lokales X (T3≈60°). Keulengriff war r20 → Waffen-Designer 2faa1784: r15,5–16 + Knauf r19. Fingerreichweite: 40-mm-Stiel nur ~180° umschlingbar, 30 mm sichtbar umschlossen (Blender).
+- Ich-Sicht-Geometrie: Kopf oben + Unterarm von rechts unten ⇒ rechte Handfläche zeigt immer teils zur Kamera (Handrücken-Sicht nur mit Stiel nach links). Bei jeder Handrolle (HK −0,06…+0,7) liegt der Stiel im Spiel sichtbar VOR der Hand: Daumen/Zeigefinger schließen die kamerazugewandte Seite nicht. Nächster Schritt: Daumen über den Stiel legen (Daumen-Glieder 01–03 neu), Faust von der Kamera aus prüfen.
+- Fäuste je Waffe gerechnet (Stielmitte hand_r): keule r15,5 (−0,04414;0,08082;0,00976), rohr r17,8 (−0,04514;0,07745;0,01167), machete 17×12 / axt 17×13 wie keule-Mitte, hammer 18×14 wie rohr-Mitte. Dateien flüchtig /tmp/fz_<waffe>.glb (Clip ego_nahkampf_stiel_<waffe>), Bilder bilder/animation-nahkampf/7dtd_r4b_faust/ (noch kein QS_CHECK).
+- Werkzeuge flüchtig: /home/user/anim/faust/faust_neu.py (Löser: Krümmung + Grundglied, Haut-Lücke, GD/GN-Gitter, T3), /tmp/faustbild.py (Blender palm/ruecken/seite), /tmp/egobild.py (Blender-Ich-Sicht aus sieben-blend, ZOOM, gleiche Geometrie wie Spiel), sieben.py HALTE_N (Soll-Handflächennormale im Kameraraum) + HALTE_ROLL. Spieltest wt_waffe: griffe.json stiel_<waffe> + waffen.json griff/griff_mitte (Backups /tmp/*_wt_bak).

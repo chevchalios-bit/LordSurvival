@@ -50,6 +50,8 @@ public sealed class WeaponDef
     public Vector3? GriffMitte;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
+    /// <summary>Lord 10.12. 15:01: 7DtD-Ego 1:1 (ROT, nur privat). Arme, Finger und Waffenanker kommen unverändert aus dem 7DtD-Clip, keine IK, keine Drehung, keine Bahnrechnung.</summary>
+    public Ego7Def Ego7;
     // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
     public bool Fern => Klasse is "pistole" or "gewehr";
     public int Magazin; public string Munition; public float Kadenz, AbfallAb, Streuung = 1.5f, SerienFaktor = 2f, Nachladen = 2f;
@@ -58,6 +60,19 @@ public sealed class WeaponDef
     public (Vector3, Vector3)? RahmenR, RahmenL;   // Rückstoß senkrecht in Grad (min, max)
     /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
     public Vector3 HaltPos = new(0.2f, -0.25f, -0.36f), HaltRot;
+}
+
+/// <summary>7DtD-Ego-Clips einer Waffe (Namen im glb), Versatz der Waffe längs des Stiels am Anker Waffe7R (m).</summary>
+public sealed class Ego7Def
+{
+    public string Ruhe, Schlag, Schwer, Ziehen, Weg;
+    public float Versatz;
+    /// <summary>Stiel genau auf der Y-Achse des 7DtD-Waffenknochens RightWeapon7 (Platzhalter in 7DtD-Item-Lage, 180° um Y).</summary>
+    public bool Achse;
+    /// <summary>Rechte Finger im Schlag auf der Ruhepose des 7DtD-Ruheclips halten (Arm und Bahn 1:1), z. B. Machete.</summary>
+    public bool FingerFest;
+    /// <summary>Griffsitz im Schlag-Fenster nachstellen (Machete, Lord 10.12. 17:35).</summary>
+    public bool GriffSitz;
 }
 
 /// <summary>Lädt und hält alle Waffenwerte. Der Code liest nur Werte, keine Waffe ist fest verdrahtet (Kap. 10).</summary>
@@ -107,6 +122,11 @@ public static class WeaponDefs
                     d.VmKurve = vk.EnumerateArray().Select(k => new Vector3(k[0].GetSingle(), k[1].GetSingle(), k[2].GetSingle())).ToArray(); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
                 // Dauer und Trefferzeit kommen 1:1 aus dem Clip
                 if (ClipTiming(d.SchwungClip) is (float du, float tr)) { d.Dauer = du; d.Treffer = tr / du; }
+            }
+            if (e.TryGetProperty("ego7", out var e7) && e7.ValueKind == JsonValueKind.Object)
+            {
+                d.Ego7 = new Ego7Def { Ruhe = Str(e7, "ruhe", null), Schlag = Str(e7, "schlag", null), Schwer = Str(e7, "schwer", null), Ziehen = Str(e7, "ziehen", null), Weg = Str(e7, "weg", null), Versatz = Num(e7, "versatz", 0f), Achse = e7.TryGetProperty("achse", out var a7) && a7.ValueKind == JsonValueKind.True, FingerFest = e7.TryGetProperty("finger_fest", out var ff7) && ff7.ValueKind == JsonValueKind.True, GriffSitz = e7.TryGetProperty("griff_sitz", out var gs7) && gs7.ValueKind == JsonValueKind.True };
+                d.Dauer = Num(e7, "dauer", d.Dauer); d.Treffer = Num(e7, "treffer", d.Treffer);
             }
             if (e.TryGetProperty("halt", out var h))
             {

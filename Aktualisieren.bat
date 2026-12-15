@@ -24,10 +24,10 @@ git pull
 if "%ERRORLEVEL%"=="0" goto pull_ok
 rem Pull blockiert: lokale Aenderungen beiseitelegen (git stash, nichts wird geloescht), dann neuer Versuch.
 rem a) geaenderte versionierte Dateien im ganzen Projekt (z. B. .gitignore, export_presets.cfg, project.godot)
-rem b) von Godot erzeugte, nicht versionierte Dateien unter game (.import, .uid)
+rem Nicht versionierte Dateien (eigene Arbeit, neue Quelltexte, Godot-Dateien) werden NIE beiseitegelegt (Ober-QS 10.12.).
+rem Blockiert eine davon den Pull, bricht das Skript mit der Dateiliste ab und aendert nichts.
 echo Lokale Aenderungen blockieren das Aktualisieren. Sichere sie im Stash "auto vor Aktualisierung" ...
 git stash push -m "auto vor Aktualisierung %DATE% %TIME% (geaenderte Dateien)"
-git stash push --include-untracked -m "auto vor Aktualisierung %DATE% %TIME% (game)" -- game
 git pull
 if "%ERRORLEVEL%"=="0" goto pull_ok
 set "FEHLER=git pull ist fehlgeschlagen. Bitte die Meldung oben an Claude schicken. Gesicherte Aenderungen: git stash list"

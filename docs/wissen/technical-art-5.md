@@ -1,0 +1,62 @@
+---
+name: Technical Art / Optik (Teil 5, ab 9.12. 10:30 Wege/Einfahrten)
+description: TA-Stand Wege-Variation PR #73, Einfahrt-Werte _roadKind, Fassadenschmutz
+---
+- 9.12. ~10:40 UTC: PR #73 Runde 2 (24a8beb7): Wegbreite nur nach innen (sonst gerade Kante am 2-m-Raster), uniform weg_test (1 Kies, 2 Laub, 3 einspurig, 4 zweispurig, nur Prüfbilder), Vorschau --weg_test. Bilder bilder/TA-wege-variation/wv3_*.png, QS_CHECK Runde 2. Bei Bild-QS, Ober-QS, Code-QS.
+- Einfahrten: Vorschlag _roadKind 13 Kies, 14 Asphalt, 15 Pflaster, 16 Beton, 17 Erde (Ölflecken im Shader), Werte bis 31 → COLOR.a = Wert/32. Welt schreibt die Maske; wie der POI die Fläche übergibt, ist offen (Stadtplaner/Welt/POI).
+- Fassadenschmutz (Wasserstreifen unter Simsen, Sockelspritzer, Moos Wetterseite) kommt nach dem Grundgerüst aus dem Shader über CUSTOM0.a (Alter), keine Decals. Dem Fassaden-Helfer (Thread „Musterhaus-Fassade und Grundstück gestalten“) so gesagt.
+- 9.12. ~11 UTC: Stadtplaner stempelt nur 13 = Einfahrt (Haus/Hof/Garage), Belag wählt TA per Hash + Ortsnähe; Türwege (Haustür→Straße) als 10 Gehweg (Platten mit Grasfugen). Welt-PR #75 (42662124) liefert RoadKindAtIndex: 0, 1–9 RoadClass+1, 10 Gehweg, 11 Kopfstein, 12 Platz, 13–31 Einfahrten; COLOR.a = Wert/32. Feldwege tragen Wert nur in der Spur.
+- FALLE terrain.gdshader: Rauschtextur `detail` liegt bei 0,55–1,08. Straßenrisse/Schlaglöcher nutzten 0–1-Schwellen → keine Risse, Fahrbahn großteils „Schlagloch“ (helle Flecken mit dunklem Rand). Behoben durch Strecken (x−0,55)/0,53. Gleiches Problem beim Wegrand (n_mid um 0,8 zentriert). Wegmaske smoothstep(0.02,0.14) — sonst gerade Linie am Maskenrand.
+- Asphaltstruktur (Korn, Splitt, Flickstellen, Bump) im Straßenzweig, Vorschau --strasse breite,verschleiss. Pfützen: Albedo ×0,18, Rauheit 0,02, SPECULAR 0,25, nasser Rand. Ohne SSR (nur Grafik max) spiegeln Pfützen nur den Himmel.
+- Welt 10:46: Weltrand ab ls-gen-3.2 (PR #74) Fernkulisse BuildFarRing; TA nach Grundgerüst: Dunst/Farbstich Strahlungszone ab 128 m vor dem Rand + Fernmaterial (Bilder welt/W3_weltrand/).
+- 9.12. ~11:30 UTC: #73 R3 Wege FREI (Bild-QS). Asphalt GESPERRT und aus #73 herausgenommen (fa792fde, Straßenzweig = main). Asphalt-Stand gesichert: Projektdateien lordsurvival/ta_vorrat/terrain_asphalt_r3_e0e3d387.gdshader (enthält Schwellen-Fix 0,55–1,08). Offen für den Asphalt-PR (mit _roadKind nach #75): wenige Längs-/Querrisse, Netzrisse nur stellenweise (nicht Höhenlinien-Netz), Flickstellen = dunklerer Asphalt mit Kante, Schlaglöcher mit Tiefe/Rand, Korn feiner (wirkte wie Schotter), 7-Days-Straßenvergleich (Liste A), Fernbild/Flimmern. Musterhaus-Fahrbahn-P1 hängt daran. #73 wartet noch auf den Liste-P-Messwert (Leistungsprüfer). P2: Waldweg hinten gleich breit.
+- 9.12. ~11:50: #73 gemergt. PR #77 Asphalt neu (16010f88, Voronoi-Risse/Flicken/Schlaglöcher, Bilder bilder/TA-asphalt/), bei Bild-/Code-QS. #75 _roadKind ist auf main (ac0133af), COLOR.a ist aber durch das Walddach (1 − Kronendichte) belegt → Straßenart über UV2 bzw. flat varying einspeisen.
+- PC 9.12. SDFGI-Vergleich Musterhaus (e7c0b624, RTX 4080, 1080p Hoch): GPU +0,34/+0,38 ms, VRAM +414 MB, ohne SSIL +0,16–0,19 ms; KEINE CPU-Spitzen mehr (6.12. +3,5–5 ms). Innen räumlicher, ~1 Blende dunkler. Ablage I:\LordSurvival\tests\results\ta_pc\gi_vergleich_0912\. Kandidat Endoptik, L8-Messung offen. _ta_pruef steht auf e7c0b624.
+- Lord 9.12. 11:42/11:44: Weltboden ohne sichtbare Kachelwiederholung, gern viele Texturen, Übergänge sehr sauber. Plan: stochastisches/Hex-Tiling je Lage, Makro-Farbvariation, 3–4 Scans je Biom, Höhenblende + verzerrte Übergänge, ~0,1–0,2 ms. Scan-Liste über Koordinator an Asset-Suche.
+- 9.12. ~12:05: #77 R2 (0572c403) Bild-QS FREI; Ober-QS-Endfreigabe braucht PC-Messwert (läuft), Flimmer-Clip (Cloud-Bildfolge 12 Kameras läuft), 7-Days-Land/Ortsstraße-Vergleich (unter den 13 Ref-Bildern keine Landstraße → Lords PC-Ordner). P2: Flicken wie Papier, Grasrand unscharf, Schlaglöcher noch oval, Korn nah gestreckt.
+- Weltboden-Tiling: LOKALER Branch ta-boden-tiling cdbcb647 (Hex-Tiling in lage(), Rauschflecken fl/g_hi ohne achsparalleles Wertrauschen-Gitter = Schachbrett im Laub war die eigentliche sichtbare „Kachel“; ErdFleck-Textur Ganzzahl-Hash + weiche Kiesel). Patch: ta_vorrat/boden_tiling_erdfleck.patch, Bilder bilder/TA-boden-tiling/. Push/PR erst nach #77-Merge. lage() hat jetzt Signatur (i, p, gx, gy, fern, …), t_mix unbenutzt.
+- Discord 9.12.: GI-Bilder 400–405 gesendet (Nachrichten 1580189072432046201/…095672418304); nächste freie Nummer 406.
+- 9.12. ~12:30: #77 R3 0c2d73e6 (Voronoi in einem Durchgang, gemeinsame Zellen, Grenze 70 m) nach Leistungsprüfer-Messung +0,217 ms → Nachmessung läuft, Ziel ≤0,05 ms, sonst Risse/Zellen in Textur backen. 7-Days-Straßenbilder beim Koordinator angefragt (Ziel referenz/optik_7days/strasse/, projektintern). Neue CC0-Bodenscans: assets/texturen/materialien/boden_cc0/ (15 Arten), Packen mit boden_pack.py nach dem Tiling-PR.
+- Hausfarbe P1: LOKALER Branch ta-haus-farbe cedff3f6 (block.gdshader: varying flat haus_id = CUSTOM0.g×255, Tapete/Stülpschalung je Haus statt 16-m-Zelle). Patch ta_vorrat/haus_farbe_custom0g.patch. Block-Designer soll ihn in seinen Mesher-PR nehmen (CUSTOM0 RGBA8 unorm = (0, Haus-Hash 1–255, 0, 0)), sonst Push nach seinem Merge.
+- 9.12. 12:40: #77 0c2d73e6 Nachmessung +0,184 ms (Grenze 0,05) → Risse/Zellen/Korn gebacken: tools/asphalt_zellen.py erzeugt game/assets/materials/strasse/asph_a (2048²/64 m), asph_b (1024²/64 m), asph_korn (1024²/4 m). Lord-REGEL 9.12. 13:42 Berlin: PC-Leistungsläufe nur 1×/Tag gebündelt (plus 3-Uhr-Nachtlauf), Einzelmessung nur bei P1-Notfall. Neuer #77-Kopf geht in den Tageslauf 10.12. (mit #74), Kopf vorher an Leistungsprüfer melden.
+- 9.12. ~13:20: #77 R4 Kopf 15ab42de: alles gebacken (3 Texturabfragen, 32 MB VRAM). Die Flickkante ist als vorzeichenbehafteter Abstand in asph_a.G gespeichert. FALLE: Ein Rang je Zelle gab eine Sägezahnkante, weil die Mipmaps den Rang mitteln. Das Rissgate ist je Kante gehasht. Die Bilder und der 7-Days-Vergleich (intern) liegen in bilder/TA-asphalt/r4_*. Offen sind die P2 Ton zu hell/kühl, Korn fleckig, Flicken zu groß, Markierungen und Sandrand. Die Ober-QS, Bild-QS und der Leistungsprüfer (Tageslauf 10.12.) sind informiert. Hausfarbe CUSTOM0.g (1b11eb6b) steckt im PR #79 des Block-Designers, von mir ist nichts mehr abzugeben.
+- 9.12. 13:15 Ober-QS sperrt #77 R4 mit 5 P1:
+  - Ton hell/kühl → Anthrazit 0,036/0,033/0,030, Ausbleichen über n_lo/n_mid-Wolken
+  - Korn Salz/Pfeffer → fein, nur bis 1,2 cm/px, plus Ölflecken
+  - Gras gleichverteilt: Das war ein Vorschaufehler, F("strasse") las „8,0.85“ nicht. Im Spiel gab es vorher gar kein Straßengras. Jetzt GrassField.StrassenGras/RissGras über die CPU-Kopie von asph_a/b (Art.Init → SetRissKarten), Rand wächst mit dem Verschleiß zu, GrassTest angepasst.
+  - Schlaglöcher als glatte Teller → Grund mit Korn, Splitt und dunkler Mitte
+  - Vorher/Nachher mit gleicher Kamera fehlte
+  Offen:
+  - Dunkle Spurrillen brauchen den Querabstand zur Fahrbahnmitte (Abstandskarte der Welt)
+  - Flicken zu groß (P2)
+- Lord 9.12. 13:41 Token sparen: je Abgabe höchstens 2–3 Prüfbilder, Pflichtansichten als EINE Tafel, Bildrunden bündeln, keine regelmäßigen Weckrufe. Vorschau mit 3 parallelen Läufen und 4 eigenen Kameras läuft in das Zeitlimit von 1500 s, deshalb je Lauf höchstens 2–3 Kameras (--nur-eigene). Vorher-Stand per git worktree /tmp/wt77 rendern.
+- 9.12. ~14:40: #77 R6 27017a0d (Grasriss ohne grünen Strang, Haarriss-Auslauf, GrassField ohne Delegaten, Test 0 B, 228/228). Lord 15:17: „mehr nach Asphalt / wie 7 Days“ → echte CC0-Asphaltscans (3 Stück) bei der Asset-Suche angefragt (Ablage boden_cc0/), Cloud-Proxy sperrt ambientCG/Poly Haven. Danach Scan als Grundfläche, Risse/Flicken darüber, 2 Bilder mit 7D-Vergleich.
+- 9.12. ~15:30 UTC: #77 R7 bc06d6e4.
+  - Asphaltscans Poly Haven CC0: 0 asphalt_07, 1 road_damaged_clean, 2 clean_asphalt. Gepackt mit tools/asphalt_scans.py nach game/assets/materials/strasse/asph_scan_alb/nrm.png. Das ist ein 2d_array_texture BPTC (laden als TextureLayered, NICHT Texture2DArray). Abschalten mit LS_AUS=asphaltscan.
+  - Risse folgen der Scanhöhe (hs), dazu Schulter und Verguss bei tb.r ≥ 0,88.
+  - FALLE: fract() auf einem gefilterten Hash ergibt Kammstreifen.
+  - Flicken: eigene 40er-Zellen, verzerrt, 5 %.
+  - Schlagloch: Kante plus hs·0,35, Innenwand.
+  - Offen: Netzrisse fern als Zellnetz (P2). Spurrillen und Markierungen brauchen die Abstandskarte der Welt.
+  - Messung im Tageslauf 10.12.
+- 9.12. ~15:50 UTC, #77 Kopf ed518d1e (R9):
+  - Stand: Riss mit harter Flanke, 1,4–3,2 cm breit.
+  - FALLE: Unter ~1,4 cm zerfällt der Riss am 3-cm-Abstandsraster in Punkte.
+  - FALLE: Ein Verlauf über die ganze Breite wirkt wie Airbrush.
+  - Bankett ist dabei.
+  - Bild-QS prüft gerade.
+  - Messung im Tageslauf 10.12.
+- Weltboden-Varianten: LOKAL auf ta-boden-tiling, Commit c5e57a1c (auf cdbcb647), Worktree /tmp/wtb.
+  - tools/boden_varianten.py erweitert den Stapel auf 16 Lagen. Lage i+8 ist die Variante von Lage i: Grass007, dry_decay_leaves, forrest_ground_03, brown_mud_03, Ground037, gravel_ground_01, dry_ground_01, leaf_scattered_gravel. Die Farbmittel sind an die Grundlage angeglichen.
+  - Die webp-Datei liegt als 2×8 Raster vor (horizontal=2), weil WebP höchstens 16383 px erlaubt.
+  - Die Variante wird je Hex-Zelle gewählt (boden_var), ohne zusätzliche Abfrage.
+  - Patch für Shader und Tool: ta_vorrat/boden_varianten_shader_tool.patch.
+  - Offen: Ein Testbild mit Wald (--biom wald zeigte Wiese, Biomname prüfen). Push und PR erst nach dem Merge von #77.
+- 9.12. 16:10 UTC, #77 R10 48431fae:
+  - asph_a.R ist jetzt ein VORZEICHENBEHAFTETER Rissabstand (0,5 + m/0,5, Seite über die kleinere Zell-Nr.).
+  - FALLE: Ein vorzeichenloser Abstand gibt beim bilinearen Filtern eine „Perlenkette“ im Texeltakt.
+  - GrassField liest abs(R − 0,5)·0,5.
+  - Der Leistungsprüfer misst im Tageslauf einfach die Branch-Spitze, neue Köpfe muss ich nicht mehr melden.
+- 9.12. 17:10 UTC #77 R11 a3fdde59: FALLE vorzeichenbehafteter Voronoi-Abstand kippt dort, wo die zweitnächste Zelle wechselt → Phantomrisse (Code-QS). Lösung: asph_a.B = vorzeichenloser Abstand (m/0,25), Shader k = max(|R|, B − (0,004 + 0,5·max(0,031, a_px))), GrassField −0,02. Schlagloch neu (Lord 17:48 „Übergang nicht schön“): Kante in Brocken (kt.b/kt.r), Bruchfläche pd 0,78–1, Grund = Scan-Splitt, kein dunkler Hof. Voller Testlauf hängt in der Cloud bei 169/228 (Biome) → einzeln mit LS_TEST=Name.
+- 9.12. 17:50 UTC #77 R12 3f340732 (Code-QS R11 FREI, 237/237): Flicken = gefräste Rechtecke (64 + 30 % Zweitflick, rng 71, Weltachsen, 2,8 %) in asph_a.G; Schlagloch Grund −52 %, Wandsicht über dot(-pot_rich, Kamera) (pot_rich zeigt vom Zellpunkt weg), dunkle Oberkante. Bei Bild-QS. FALLE: Trailer-Session-URL beim Commit nicht aus Relay-Notizen kopieren.
+- 9.12. 18:20 UTC #77 R13 12a1aa86 bei QS (R12 Flicken FREI). asph_b.BA = Richtung Zellpunkt→Pixel (nach außen); Wandsicht p_sicht = dot(-pot_rich, Kamera). Wertrauschen-Brocken im Grund = Tarnmuster (verworfen). Vorschau --strasse_winkel <Grad>. Offen: Flicken an Weltachsen, schief an schrägen Straßen → Ober-QS entscheidet (akzeptieren bis Abstandskarte oder achsneutral).

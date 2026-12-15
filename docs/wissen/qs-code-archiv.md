@@ -1,0 +1,25 @@
+---
+name: Code-QS Archiv (erledigte Läufe 6.–9.12.)
+description: Verlauf erledigter Code-QS-Läufe; nur bei Rückfragen zu alten Urteilen lesen
+---
+- Lauf 1 (18:40): main b8d8b73 GESPERRT (P1 Culling an in project.godot, #11 schaltet aus). Konflikte: #6×main/#10 LIZENZEN.md, #6×#11 SpielVorschau.cs, #12×#13 Crafting.cs. QS_CHECK nur in #12.
+- Lauf 2/3 (19:15/19:35): 0.41 (claude/spiel-0.41 0ff31c3) GESPERRT: P1 Kapitel fehlt, P1 kein Test „Ausrüsten“; P2 HeightHash ignoriert PadBuildings, absolute TerrainEdits, Krater 18,7 ms/Netz. #12 FREI (Code), #13 FREI (in 0.41). #15 GESPERRT (Konflikte mit 0.41, Krater bis 31k Dreiecke). #16 GESPERRT (Dictionary je Bild, kein Test). Offen: #8, #4, #6, #14 testen.
+- Lauf 4 (~19:45Z): #16 c5a2ad0 FREI, #15 57618ef FREI (MaxTris 8000), #8 a639ec7 GESPERRT (Konflikt + doppelte Waffenlogik mit 0.41). Beta 0.40 eingeordnet → 0.41-Bedingungen an Spiel-Thread: P1 TryLedge 1-m-Hindernis, Test Gürtel/Ausrüsten, Leiter Bunker 13. Offen: #4, #6, #14, #17.
+- Lauf 9 (~21:25Z): 0.41 6011edc GESPERRT (P1 Gehen-Stufe 0,35 m FEHLER im eigenen Rauchtest, P1 „Zustände nach Laden“ schwankt). FREI: #4 cd53c72, #6 1829ec2, #16 a73ed86, #13. #12 0c94d2f 78/78 nur Fracture-Konflikt mit 0.41 (via #15). #17 c82e2af GESPERRT: ls-gen-2.5 Hash ändert sich (02F5917BF13C9C20→8A6F8CE23D87BA83) → 2.6 gefordert. #3 605e45f gesperrt (Konflikte), neu 9555acf ungeprüft.
+- Lauf 10 (~22:15Z): FREI #3 4b598be (84/84), #15 c68da8b (79/79, 0.41 enthalten), #16 497b8e1 (77/77), #14 (kein Code). #18 386b79b GESPERRT (Konflikte mit 0.41 und #15).
+- Lauf 11 (~22:55Z): FREI #15 86b98cc (86/86, 2335 Formen), #3 81a0782 (86/86), #17 0ff829d (81/81, 2.5 eingefroren, neu 2.6). Ober-QS: #17 vor #18.
+- Lauf 12 (~23:25Z): main 2e3f64e = +#16. 0.41 adb3c84 (82/82) GESPERRT: Überwinden „True“ aber Höhe +0,00 m, Rauchtest-ok muss climbed UND Höhe sein.
+- Lauf 13/14 (7.12. früh): 0.41 340cad6 FREI (83/83). #6 1071af1 GESPERRT (Konflikt LIZENZEN.md). FREI #11 3c6fed0 (83/83, Culling false), #17 55c8fa29 (88/88). #11×#17 Konflikt GrassField.Density → #17 zuerst.
+- Lauf 15 (7.12. ~01:00–01:50Z): main e0f200f = 0.41 + #15 + #3. FREI: #11 5007b20 (92/92), #4 280e810, #8 5526234 (Waffenlogik einheitlich über Held/Equipped + WeaponDefs), #6 960e4ab, #20 Ziegelkette e9f3eb2 (Spielstand Format 3, Migrate bei jedem Laden, CraftJob.Paid). Konflikte mit main: #10, #12.
+- Lauf 16 (7.12. 02:08–03:00Z): main ae0e864 (+#4, +#20). FREI #11 49ecf44 (94/94), #6 4391001, #13 9997ceb (113/113).
+- Lauf 17–19 (7.12. 03:20–05:30Z): main 3b848aa. FREI #8 fd2774c (119/119), #24 (nur Doku), #25 f506152 (P2 Flinch unterbricht Angriff nicht), #26 41fa655 (P2 tests/results im PR). Neue Threads: Gegner-KI session_0135YUNGXjNezEZLC7pwPmxi, Game Designer session_0135YUNGA3A6nVbnsJ94Pi9n, Aufräumer session_0135YUNDeLAtFfkP29iPNjK2.
+- Lauf 20 (7.12. 05:23–06:40Z): main 48961c0. FREI #25 63e7053, #23 be4b5e4 (Leistungsprüfer session_0135YUNE9izdS6gpC8KEE79D), #6 11e467c, #27 61bbb7a. #8 f113ff8 GESPERRT (Konflikt TestRunner). 0.42 a1b2262: P1 RebarTest nur Einheitswürfel.
+- Lauf 21 (7.12. 06:40–08:00Z): FREI #8 1891767, #27 f7f4c8a, #30 007b054, #25 0d70779. 0.42 8bf964e GESPERRT: Ziegel/Splitter-Tests nur Einheitswürfel; P2 Ziegelbruch 139/191 ms je Netz.
+- PAUSE 7.12. 08:35Z (Lord: Token 5 %). main 0d5e41f 131/131 grün. Beta-Code-Befunde an Spiel-Thread (Respawn-Schutz, Versionsprüfung Laden).
+- Lauf 22 (8.12. 06:30–07:55Z): FREI 0.42 0339c91e (152), #8 83d028dd, #33 0dc09e07/08a26a29, #34 8e6640bd (Ø 0,201 ms), #35 ac74585. GESPERRT #29 134d5968 (P1 kein Test Messstrecke, P2 Endlosschleife bei Weglänge 0).
+- Lauf 23 (8.12. 08:00–09:20Z): FREI #28, #29 54580a62, Makarov 0.42 a28f28e5 (168), #37 63b1a7db (Format 4, LegacyHp), #38, #39 5b69b57d.
+- Lauf 24 (8.12. 09:20–10:50Z): FREI #8 bee9eb48+#41, #40+#42+#36-Nachtrag, LP-11, Magazinstand, Abbruch-Test, Magazin-Grenze+#43+#44, #18 7bb77076.
+- 8.12. nachmittags: FREI #18 8b34174 (3.0-Hash 5F3DCCACB9851C73), #44–#49, B41, settings-defaults. Lords Prüfauftrag Hunger/Durst/Tod: P1 Makarov ohne Schaden, P1 Effect.Level nicht gespeichert, P2 Tod umgehbar, P2 CallDeferred(Respawn) ohne bool → Spiel-Thread.
+- 8.12. ~17:15Z: FREI Überlebens-Fixes 6f83f178 (SmokeLogger zählt Motorfehler), #51 9b03f7b0, #52 ed8bdf1d, #53 9366c08e, #55 fb4898a0, #50 0c188b25. LEHRE: #18 brach Wand-Schritt im Rauchtest (Main.cs ~1274).
+- 9.12. Vormittag: FREI #70 31a35cd2, #73 fa792fde, #75, #76, Weltrand-Strahlung, #74 91f97633, Fassaden-Helfer om6r0o. Nachmittag FREI: #78 Bewehrung, #76 R2, #74 0c2457eb, #79 Haus-Kennung (CUSTOM0 r Anstrich, g Haus, b Unterkante, a Alter), LP-17.
+- 9.12. abends #77 Asphalt: R5 GESPERRT (Delegaten je Grasprobe) → R7 bc06d6e4 FREI (Scans 2× 4 MB BPTC, Laden 7,5 ms in Art.Init), R8/R9 FREI (+4 wr Nahzweig), R10 48431fae GESPERRT (Phantomrisse: Vorzeichen-Sprünge in asph_a.R), R11 a3fdde59 FREI (Wächter B, 0 Phantome Mip 0–3, Suite 237/237), R12 3f340732 FREI (nur G neu), R13 12a1aa86 FREI (P2: Schlaglochblock Z. 427–442 ungegatet).

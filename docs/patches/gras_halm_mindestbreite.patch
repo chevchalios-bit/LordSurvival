@@ -1,0 +1,173 @@
+diff --git a/game/shaders/grass.gdshader b/game/shaders/grass.gdshader
+index e717bcfe..d447b9dd 100644
+--- a/game/shaders/grass.gdshader
++++ b/game/shaders/grass.gdshader
+@@ -22,7 +22,26 @@ void vertex() {
+ 	VERTEX.y *= keep;
+ 	VERTEX.xz *= mix(0.4, 1.0, keep);
+ 	vec3 off = vec3(wind_dir.x, 0.0, wind_dir.y) * sway * wind_strength * h * 0.5;
+-	VERTEX += (inverse(mat3(MODEL_MATRIX)) * off);
++	// Basis = Y-Drehung × diag(sc, sy, sc) (auch BinsenForm). Für waagrechte Vektoren (off, quer_w) ist
++	// M⁻¹·v = Mᵀ·v / sc² exakt, spart je Ecke ~25 Mul gegenüber inverse() (Code-QS P2).
++	mat3 m3 = mat3(MODEL_MATRIX);
++	float inv_sc2 = 1.0 / dot(m3[0], m3[0]);
++	VERTEX += transpose(m3) * off * inv_sc2;
++	// Halme schmaler als ~0,6 px fallen ohne MSAA/TAA pixelweise aus dem Raster (gestrichelt). Halbe Breite auf ≥ 0,3 px anheben,
++	// nur bei Ecken mit Breite (UV.x ≠ 0; Spitze bleibt spitz). Pixelgröße aus Projektion und Abstand.
++	if (UV.x != 0.0) {
++		vec3 wpv = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
++		vec3 to_cam = INV_VIEW_MATRIX[3].xyz - wpv;
++		float d_cam = max(length(to_cam), 0.05);
++		float px = 2.0 * d_cam / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
++		vec3 side_m = normalize(cross(vec3(0.0, 1.0, 0.0), NORMAL));                 // Halmbreite (Modellraum)
++		vec3 side_w = normalize(mat3(MODEL_MATRIX) * side_m);
++		vec3 quer_w = normalize(cross(vec3(0.0, 1.0, 0.0), to_cam / d_cam) + 1e-5);  // quer zur Blickrichtung (auch bei Halm von der Kante)
++		float sicht = abs(UV.x) * abs(dot(side_w, quer_w));                           // sichtbare halbe Breite in m
++		float extra = max(0.0, mix(0.3, 0.55, step(0.5, UV.y)) * px - sicht);   // Halmmitte breiter: oberes Dreieck läuft zur Spitze auf null zu
++		VERTEX += transpose(m3) * (quer_w * sign(UV.x) * sign(dot(side_w, quer_w) + 1e-4) * extra) * inv_sc2;
++	}
++
+ 	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.85));
+ 	vnorm = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+ 	// Halme grüner als vorher (sie lasen sich im Spiel-Licht als Stroh, Boden grün darunter): Ton aus Wiesenfotos, linear
+diff --git a/game/src/Render/SpielVorschau.cs b/game/src/Render/SpielVorschau.cs
+index 4f9424a1..ba23c1cd 100644
+--- a/game/src/Render/SpielVorschau.cs
++++ b/game/src/Render/SpielVorschau.cs
+@@ -72,6 +72,7 @@ public partial class SpielVorschau : Node3D
+         _env.Wetness = wx == WeatherKind.Regen || wx == WeatherKind.Gewitter ? 1f : 0f;
+         var vp = GetViewport();
+         vp.Scaling3DScale = 1f; vp.Msaa3D = Viewport.Msaa.Disabled; vp.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Fxaa;
++        if (A("aa", "") == "msaa") vp.Msaa3D = Viewport.Msaa.Msaa4X;   // QS-Vergleich: über FXAA (höchste Spielstufe) hinaus
+         RenderingServer.DirectionalShadowAtlasSetSize(4096, true);
+ 
+         // Boden: Spielgelände (Wiese) mit Gras aus dem Spiel, oder Betonplatte / keiner
+@@ -254,17 +255,23 @@ public partial class SpielVorschau : Node3D
+         float strV = sg.Length >= 2 ? float.Parse(sg[1], CultureInfo.InvariantCulture) : 0f;
+         _strB = strB; _strV = strV; _strW = Mathf.DegToRad(F("strasse_winkel", 0f));
+         float qx(Vector3 p) => p.X * MathF.Cos(_strW) - p.Z * MathF.Sin(_strW);   // Querabstand zur gedrehten Straßenachse
+-        int N = wegB > 0 || strB > 0 ? 128 : 64; float S = wegB > 0 || strB > 0 ? 2f : 4f, H = N * S / 2f;
++        // --ortsboden radius: Ortsboden wie WorldGen (COLOR.r 0,7 Mitte → 0,35 am Radius, außen 0, 2-m-Raster), Mitte (0, 0, 20)
++        float hang = Mathf.DegToRad(F("hang", 0f));   // --hang <Grad>: Gelände steigt ab x = 6 m an (Streckung der Scans prüfen)
++        float ortR = F("ortsboden", 0f); bool ortUv2 = _a.ContainsKey("orts_uv2");
++        int N = wegB > 0 || strB > 0 || ortR > 0 ? 128 : 64; float S = wegB > 0 || strB > 0 || ortR > 0 ? 2f : 4f, H = N * S / 2f;
+         // schräge Straße: COLOR.g als Rampe wie die Weltmaske (harte Ecken am 2-m-Raster wären ein Vorschaufehler)
+         Color Farbe(Vector3 p) => strB > 0 && _strW != 0f && MathF.Abs(qx(p)) < strB / 2f + 1f ? new Color(0, Math.Clamp((strB / 2f + 1f - MathF.Abs(qx(p))) / 2f, 0f, 1f), strV, 1)
+             : strB > 0 && MathF.Abs(qx(p)) <= strB / 2f + 0.01f ? new Color(0, 1, strV, 1)
+-            : wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
++            : wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1)
++            : ortR > 0 && !ortUv2 && new Vector2(p.X, p.Z - 20f).Length() < ortR ? new Color(0.7f * (1f - new Vector2(p.X, p.Z - 20f).Length() / ortR * 0.5f), 0, 0, 1) : new Color(0, 0, 0, 1);
++        // --orts_uv2: Ortsboden als eigene Fläche in UV2.y (1 Mitte → 0,5 am Radius → 0 über 20 m, wie Welt-Entwurf), COLOR.r bleibt 0
++        Vector2 Uv2(Vector3 p) { float d = new Vector2(p.X, p.Z - 20f).Length(); return new Vector2(0, !ortUv2 || ortR <= 0 ? 0f : d < ortR ? 1f - d / ortR * 0.5f : Math.Max(0f, 0.5f * (1f - (d - ortR) / 20f))); }
+         for (int z = 0; z < N; z++)
+             for (int x = 0; x < N; x++)
+             {
+-                Vector3 P(int i, int j) => new(i * S - H, 0, j * S - H);
++                Vector3 P(int i, int j) { float px = i * S - H; return new(px, hang > 0 ? MathF.Max(0f, px - 6f) * MathF.Tan(hang) : 0f, j * S - H); }
+                 foreach (var (i, j) in new[] { (x, z), (x + 1, z), (x, z + 1), (x + 1, z), (x + 1, z + 1), (x, z + 1) })
+-                { var v = P(i, j); st.SetColor(Farbe(v)); st.SetNormal(Vector3.Up); st.AddVertex(v); }
++                { var v = P(i, j); st.SetColor(Farbe(v)); st.SetUV2(Uv2(v)); st.SetNormal(hang > 0 && v.X > 6.01f ? new Vector3(-MathF.Sin(hang), MathF.Cos(hang), 0) : Vector3.Up); st.AddVertex(v); }
+             }
+         st.Index();
+         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
+@@ -324,7 +331,7 @@ public partial class SpielVorschau : Node3D
+                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
+                 if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz))))) continue;
+                 float sc = 0.7f + (float)rng.Next() * 0.6f, yaw = (float)rng.Next() * MathF.Tau, hue = (float)rng.Next(), dry = Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1);
+-                var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
++                var basis = GrassField.HalmForm(yaw, sc, patch);
+                 // Binsen in der Aue wie im Spiel (GrassField.Binse), Aue-Gewicht aus der verzahnten Grenze
+                 float sb = Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz));
+                 float aue = Mathf.Lerp(A("biom", "wiese") == "aue" ? 1f : 0f, A("biom2", A("biom", "wiese")) == "aue" ? 1f : 0f, sb);
+diff --git a/game/src/Tests/TestRunner.cs b/game/src/Tests/TestRunner.cs
+index 63495b21..6893eaa6 100644
+--- a/game/src/Tests/TestRunner.cs
++++ b/game/src/Tests/TestRunner.cs
+@@ -3573,6 +3573,23 @@ public static partial class TestRunner
+         }
+         Check("Gras: auf Straßen nur alt in Rissen/am Rand, nicht in Gebäuden, freie Wiesen bewachsen", problems.Count == 0,
+             (problems.Count == 0 ? "" : string.Join("; ", problems.Take(4)) + " · ") + string.Join(", ", parts));
++        // Code-QS P2 Gras-Mindestbreite: der Shader ersetzt inverse(M) durch Mᵀ/sc². Alle Halm-/Binsenformen müssen dafür
++        // Y-Drehung × diag(a, b, a) sein; eine gescherte oder geneigte Basis muss der Wächter erkennen.
++        {
++            var rb = new Rng(13); int falsch = 0;
++            for (int k = 0; k < 500; k++)
++            {
++                float yaw = rb.Range(0f, MathF.Tau), sc = rb.Range(0.5f, 1.6f), pa = rb.Range(0f, 1f);
++                if (!GrassField.ShaderInversExakt(GrassField.HalmForm(yaw, sc, pa))) falsch++;
++                if (!GrassField.ShaderInversExakt(GrassField.BinsenForm(yaw, sc))) falsch++;
++            }
++            var geschert = new Basis(new Vector3(1, 0, 0), new Vector3(0.3f, 1, 0), new Vector3(0, 0, 1));
++            var geneigt = new Basis(Vector3.Right, 0.3f) * Basis.FromScale(new Vector3(1f, 2f, 1f)); // geneigter, gestreckter Halm
++            var ungleich = new Basis(Vector3.Up, 0.7f).Scaled(new Vector3(1f, 1f, 1.5f));
++            bool wacht = !GrassField.ShaderInversExakt(geschert) && !GrassField.ShaderInversExakt(geneigt) && !GrassField.ShaderInversExakt(ungleich);
++            Check("Gras: Shader-Inverse Mᵀ/sc² exakt für alle Halmformen, Scherung/Neigung erkannt", falsch == 0 && wacht,
++                $"{falsch} von 1000 Formen falsch, Wächter {(wacht ? "ok" : "erkennt Scherung NICHT")}");
++        }
+     }
+ 
+     private static void TraderTest()
+diff --git a/game/src/World/GrassField.cs b/game/src/World/GrassField.cs
+index ea45faff..92145610 100644
+--- a/game/src/World/GrassField.cs
++++ b/game/src/World/GrassField.cs
+@@ -63,10 +63,12 @@ public partial class GrassField : Node3D
+             var n = side.Cross(Vector3.Up).Normalized();
+             Vector3 P(float t, float s) => root + side * (s * w * (1 - t * 0.85f)) + Vector3.Up * (h * t) + lean * (t * t) * h;
+             var p0 = P(0, -1); var p1 = P(0, 1); var p2 = P(0.55f, -1); var p3 = P(0.55f, 1); var p4 = P(1, 0);
+-            void V(Vector3 p, float t) { st.SetNormal(n); st.SetUV(new Vector2(0, t)); st.AddVertex(p); }
+-            V(p0, 0); V(p2, 0.55f); V(p1, 0);
+-            V(p1, 0); V(p2, 0.55f); V(p3, 0.55f);
+-            V(p2, 0.55f); V(p4, 1); V(p3, 0.55f);
++            // UV.x = vorzeichenbehaftete halbe Halmbreite (m): der Shader weitet Halme unter ~0,6 px auf (Rasterausfall, Ober-QS P1)
++            void V(Vector3 p, float t, float sx) { st.SetNormal(n); st.SetUV(new Vector2(sx, t)); st.AddVertex(p); }
++            float w0 = w, w1 = w * (1 - 0.55f * 0.85f);
++            V(p0, 0, -w0); V(p2, 0.55f, -w1); V(p1, 0, w0);
++            V(p1, 0, w0); V(p2, 0.55f, -w1); V(p3, 0.55f, w1);
++            V(p2, 0.55f, -w1); V(p4, 1, 0); V(p3, 0.55f, w1);
+         }
+         return st.Commit();
+     }
+@@ -239,6 +241,24 @@ public partial class GrassField : Node3D
+         aue * 0.85f * Mathf.SmoothStep(0.5f, 0.72f, WertRauschen(x * 0.15f + 61f, z * 0.15f + 2f) * 0.7f + WertRauschen(x * 0.6f, z * 0.6f + 9f) * 0.3f);
+ 
+     /// <summary>Binse: Grasbüschel hoch und schmal (steife, senkrechte Halme).</summary>
++    /// <summary>Normale Halmbüschel-Basis: Y-Drehung × diag(sc, sy, sc).</summary>
++    public static Basis HalmForm(float yaw, float sc, float patch) => new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
++
++    /// <summary>grass.gdshader rechnet M⁻¹·v für waagrechte v als Mᵀ·v / |Spalte 0|² (spart inverse() je Ecke).
++    /// Das gilt nur für Y-Drehung × diag(a, b, a). Prüft, ob eine Basis diese Form hat (keine Scherung, keine Neigung).</summary>
++    public static bool ShaderInversExakt(Basis b, float tol = 1e-4f)
++    {
++        float s2 = b.Column0.Dot(b.Column0);
++        if (s2 < 1e-12f) return false;
++        foreach (var v in new[] { new Vector3(1, 0, 0), new Vector3(0, 0, 1), new Vector3(0.6f, 0, -0.8f) })
++        {
++            var exakt = b.Inverse() * v;
++            var schnell = b.Transposed() * v / s2;
++            if ((exakt - schnell).Length() > tol * (1f + exakt.Length())) return false;
++        }
++        return true;
++    }
++
+     public static Basis BinsenForm(float yaw, float sc) => new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc * 0.45f, sc * 2.3f, sc * 0.45f));
+ 
+     /// <summary>Glattes Wertrauschen 0..1 ohne Periode (Gitter gehasht).</summary>
+@@ -275,7 +295,7 @@ public partial class GrassField : Node3D
+                 float dens = Cleared != null && Cleared(x, z) ? 0 : Density(_w, x, z) * (0.55f + 0.45f * patch) * horst;
+                 if (pick > dens) continue;
+                 float y = _w.Height(x, z) - 0.03f;
+-                var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
++                var basis = HalmForm(yaw, sc, patch);
+                 float dry = Math.Clamp((dryR - 0.75f) * 3f + _w.DirtMask(x, z) * 1.2f, 0, 1);
+                 if (_w.Biomes != null)
+                 {
+@@ -287,7 +307,7 @@ public partial class GrassField : Node3D
+             }
+         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = _mesh, InstanceCount = xf.Count };
+         for (int q = 0; q < xf.Count; q++) { mm.SetInstanceTransform(q, xf[q]); mm.SetInstanceCustomData(q, cd[q]); }
+-        var node = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = Mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Layers = LordSurvival.Vfx.VfxSystem.LayerNoDecal };   // keine Blutlachen auf Halmen
++        var node = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = Mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Layers = LordSurvival.Vfx.VfxSystem.LayerNoDecal, Visible = !LordSurvival.Env.EnvController.Aus("gras") };   // keine Blutlachen auf Halmen; LS_AUS=gras nur für Ursachensuche
+         AddChild(node);
+         _cells[k] = (node, lod);
+         Instances += xf.Count;

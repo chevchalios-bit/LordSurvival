@@ -27,7 +27,7 @@ public static class UiItems
         if (id == null) return "";
         if (id.StartsWith("bau_")) return "Bauteil";
         if (Craft.Kits.ContainsKey(id)) return "Station";
-        if (Inventory.IsDurable(id)) return id is "keule" or "machete" or "rohr" ? "Waffe" : "Werkzeug";
+        if (Inventory.IsDurable(id)) return id is "keule" or "machete" or "rohr" or "makarov_pm" ? "Waffe" : "Werkzeug";   // Schusswaffen sind Waffen (Lord 11.12.)
         return id switch
         {
             "verband" or "schiene" or "antibiotika" => "Arznei",
