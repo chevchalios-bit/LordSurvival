@@ -26,3 +26,7 @@ Zusätzlich zu P1–P6: **P7 Werkstatt-Spezial** (WSx-01–36), **P8 Tankstellen
 | 10 Frisch & Nah | `10_frisch_und_nah_bau.md` | SM-01–22 (P11) |
 | 02 Birkenhof | `02_birkenhof_bau.md` | BH-01–22 (P12) |
 Überschneidungen: Schilder (WS-15/16, TK-16/17, BK-01, FW-02, BH-01/02) = **eine Schild-Familie mit austauschbarer Textur**; Vollblock-Wandsets (WSx-28–30, TKx-22, FW-21, SM-14, BH-22) = **ein gemeinsames Vollblock-Set**; Leuchten (P3, SM-10) einmal bauen; Vordächer P1 einmal.
+
+## Batch 2 (15.12.)
+23 Apotheke `23_apotheke_bau.md` (AP-01–15, P13) · 25 Bankfiliale `25_bankfiliale_bau.md` (BN-01–15, P14) · 32 Metzgerei `32_metzgerei_bau.md` (MZ-01–14, P15).
+Gemeinsame Familien (einmal bauen): Reihen-Theken-Modul (BK-03, AP-05, BN-04, MZ-03, TKx-06, SM-04, WSx-26), Ausleger-/Fassadenschild (WS-15 Basis), Isoliertür/Kühlraum (SM-13), Fassaden-Erker/Gaube (BK-11/AP-11), Fachwerk-Fassade (BK-12), Fliesen-Vollblock-Set (MZ-08), Kreide-Aufsteller (BK-02).
