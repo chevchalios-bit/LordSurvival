@@ -46,3 +46,9 @@ Cloud (headless): Abgleich 2000× über 256 Leichen 0 B; Pool-Takt 600× 0 B. Vo
 1. Standard „Leichen- und Trümmerphysik“ bis zur PC-Messung auf **niedrig (8 Leichen / 8 Brocken)**; Ziel „hoch“ (Master 10f „Startwert 32 gleichzeitig“) erst nach Nachtlauf 16.12. (Liste P). Hinweis im Menütext.
 2. Neuer Test `CorpseDeathInTick`: echter Tod im Sim-Takt (`Update` + `Hit` + `Damage`/`Kill` + Leichenkörper + Ersatz-Spawn + `Sync`), 600 Takte mit 600 Toden nach Aufwärmen: **0 B**, 300 Körper geholt; prüft auch Standardstufe 1. Gegenprobe mit 16-B-Ballast in `Kill`: 24000 B → rot (Test greift).
 3. Bildsicht Ragdoll/Brocken nach dem Nachtlauf an die Bild-QS (Cloud-Video: /mnt/project-files/gegner_ki/horde_leichen.mp4, Befund Stoß ~1 m, Brocken klein).
+
+## Quellenprüfung (Dauerregel Lord 15.12. 18:16)
+- Flussfeld: Godot NavigationServer3D (NavMesh/Agents) geprüft als Alternative – Wegsuche je Agent und NavMesh-Neubacken nach Blockzerstörung sind für ≥ 100 Jäger teurer als ein gemeinsames Feld; 7 Days hat keine übernehmbaren Daten dafür (Engine-Code, nicht in Mods). Eigenbau bleibt.
+- Körperpool: nutzt Jolt (in Godot eingebaut) direkt, kein Fremd-Addon nötig.
+- Leichen-/Brocken-Optik: nutzt vorhandene VAT-Zombies und Blockmaterialien, keine neuen Assets.
+- Für den Skelett-/Real-Limbs-Plan vor Schritt 1 zu prüfen: geriggte Zombie-Modelle in Lords Fab-Bibliothek/BlenderKit, Mixamo-Rig für die MakeHuman-Modelle, 7-Days-Ragdoll-Werte (Gelenkgrenzen) als Richtwerte.
