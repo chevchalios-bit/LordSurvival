@@ -232,3 +232,7 @@ Anlass: 107 animierte Blöcke, im Spiel spielt keiner seinen Clip ab; Tests prü
 - Jede Abgabe weist die Funktion IM SPIEL nach (Tür öffnet, Turm dreht/schießt, Lampe leuchtet, Block steht im Katalog und ist platzierbar, Klang kommt aus dem echten Hub, Fahrzeug fährt über Main), nicht nur „Datei/Clip/Test auf Hilfsfunktion vorhanden“.
 - QS_CHECK trägt die Zeile „Spielnachweis“: Weg (Test über den echten Pfad oder Spielbild/Probe), Gegenprobe (Verdrahtung entfernt → rot).
 - Fehlt der Spielnachweis = P1, keine Endfreigabe. Bildsicht allein reicht nicht, wenn nur ein Vorschauszenen-Bild vorliegt (Release-Spielbild nötig).
+
+## Liste B-Fenster – Fenster und Türen sind eigene Blöcke (Lord 15.12. 20:06 „Nein, Fenster sind eigene Blöcke. Das solltet ihr wissen“)
+- Fenster und Türen sind IMMER eigene Blöcke (eigene Blockart im Katalog, eigene Zelle), nie Wandblöcke mit eingearbeiteter Öffnung. Gilt für Blöcke, Gebäude, POI, Gebäude-Bauer/Prüfer und Mega-Prompt.
+- Abweichung = P1 (Wandblock mit Fensterloch, Fenster als Textur/Decal, Tür als Wandöffnung ohne Türblock). Prüfen im Katalog und im Plan, nicht nur im Bild.
