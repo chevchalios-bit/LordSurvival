@@ -12,27 +12,31 @@ BASIS = "I:/LordSurvival/_projektablage/assets/texturen/materialien_1k/"
 import json, io
 from PIL import Image
 _cache = {}
-def foto(name, zust, tag):
+def foto(name, zust, tag, tint=None):
     """Echte Foto-PBR (Megascans/Fab, Lords Bibliothek, metrisch skaliert ueber uv_skala_je_meter). Verwittert = Foto + prozeduraler Overlay (Schmutzlaeufer, Bodendreck, Abdunklung)."""
-    key = (name, zust)
+    key = (name, zust, tint)
     if key in _cache: return _cache[key]
     d = BASIS + name + "/"; j = json.load(open(d + "material.json", encoding="utf-8"))
     al = Image.open(d + "albedo.jpg").convert("RGB"); nm = open(d + "normal_gl.jpg", "rb").read(); orm = Image.open(d + "orm.jpg").convert("RGB")
+    if tint:   # Fotomaterial umfaerben: Luminanz bleibt (Fugen, Kratzer, Glasur), Farbe wird die Zielfarbe
+        lum = np.asarray(al.convert("L"), np.float32) / 255.0; lum = np.clip((lum - lum.min()) / max(lum.max() - lum.min(), 1e-3), 0, 1) ** 0.8
+        al = Image.fromarray(np.clip((0.35 + 0.65 * lum)[..., None] * np.array(tint, np.float32), 0, 255).astype(np.uint8))
     if zust == "verwittert":
         n = al.size[0]; rng = np.random.default_rng(abs(hash(name)) % 1000); a = np.asarray(al, np.float32)
         dirt = np.clip(T._runs(rng, n, 30) * 0.7 + T._gradient_bottom(n, 2.5) * 0.45, 0, 1)
         rust = np.clip(T._runs(rng, n, 26) * 1.0, 0, 1) * (T._gradient_bottom(n, 1.2) + 0.2)
-        a = a * (1 - dirt[..., None] * 0.7) * 0.8
+        blot = T._noise(rng, n, 10) * 0.6 + T._noise(rng, n, 40) * 0.4
+        a = a * (0.62 + 0.5 * blot[..., None]) * (1 - dirt[..., None] * 0.8) * 0.85
         a = a * (1 - rust[..., None] * 0.5) + np.array([110, 62, 32], np.float32) * (rust * 0.5)[..., None]
         al = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         o = np.asarray(orm, np.float32); o[..., 1] = np.clip(o[..., 1] + dirt * 60, 0, 255); orm = Image.fromarray(o.astype(np.uint8))
     def jpg(im): b = io.BytesIO(); im.save(b, "JPEG", quality=90); return b.getvalue()
-    m = Mat("ls_" + name + ("_v" if zust == "verwittert" else ""), name, custom=(jpg(al), nm, jpg(orm)), metal=1.0, rough=1.0, uv=float(j["uv_skala_je_meter"][0]))
+    m = Mat("ls_" + name + ("_t" if tint else "") + ("_v" if zust == "verwittert" else ""), name, custom=(jpg(al), nm, jpg(orm)), metal=1.0, rough=1.0, uv=float(j["uv_skala_je_meter"][0]))
     _cache[key] = m; return m
 def satz(zust):
     f = lambda n: foto(n, zust, n)
     return dict(
-        fliese_beige=f("fliesen_ceramic_tiles_ui5ibbxg"), fliese_weiss=f("fliesen_ceramic_tiles_ui5ibbxg"),
+        fliese_beige=foto("fliesen_shiny_worn_shower_tiles_tbskcjdr", zust, "", (236, 224, 190)), fliese_weiss=foto("fliesen_shiny_worn_shower_tiles_tbskcjdr", zust, "", (240, 242, 240)),
         klinker=f("ziegel_brick_wall_worn_sexkaitb"), holz=f("holz_wooden_planks_ueynbafew"), holz_hell=f("holz_wood_planks_throbglfw"),
         beton=f("beton_precast_concrete_wall_vdqhbg0"), blech=f("fliesen_grey_tiles_ub5ocfvfw"),
         edel=f("metall_metal_sheet_tlbmdexn"), terrazzo=f("fliesen_arabescato_marble_tiles_uismeddl"), marmor=f("fliesen_marble_tiles_tjemebuew"),
