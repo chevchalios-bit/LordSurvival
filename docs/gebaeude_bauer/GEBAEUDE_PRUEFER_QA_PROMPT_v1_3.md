@@ -61,6 +61,7 @@ Kannst du eine Live-Quelle nicht erreichen, prüfst du gegen die beste verfügba
 - **Innen (Q7, Q14):** leerer Wohnraum = Wichtig; leere Auflagefläche = Hinweis.
 - **Story (Q8, neuer F-Punkt):** Hauptgeschichte nicht in 5 Sekunden erkennbar = Wichtig; Szene ohne Lore-Bezug oder gleich wie im Nachbarhaus = Feinschliff.
 - **Varianten (Q11, B5):** Variantenvergleich als Tafel K2 aller Varianten; weniger als 3 von 6 Achsen verschieden = Wichtig.
+- **Eigene Blöcke (Q15, Lord 15.12.):** 7 Days ist Maßstab, nicht Grenze. Fehlt an einer passenden Stelle ein eigener Block, den 7 Days nicht hat (Regenrinne/Fallrohr an der Traufe, Zaun-Ecken, Fenster-/Tor-GLBs, Schilder, Billboards, Props), ist das **Wichtig**. Der Bau-Bericht muss die Liste „Eigene Blöcke“ (eingebaut / bewusst nicht + Grund) enthalten; fehlt sie, ist das Wichtig. Der Vergleich H1–H7 gegen 7 Days darf einen Mangel nicht entschuldigen („7 Days hat das auch nicht“).
 - **Bild-Pflicht (Q3):** Feste Kameras K1–K8 (Bauer §0.7); K1, K2, K5 neben 7-Days-Referenz und Zielbild (nur intern).
 
 ### 0.4 Prüfablauf (Reihenfolge verbindlich)
@@ -217,7 +218,7 @@ Je Kriterium 1–5 Punkte; **Freigabe erst ab ≥ 4 in jedem Kriterium**. Die Be
 | Kriterium | 5 = 7-Days-Niveau |
 |---|---|
 | H1 Silhouette | Gebäudeart am Umriss erkennbar, Dachlandschaft gegliedert |
-| H2 Fassade | Rahmen, Gesims, Sockel, Flicken, Alterung, nichts glatt |
+| H2 Fassade | Rahmen, Gesims, Sockel, Flicken, Alterung, nichts glatt, Regenrinnen/Fallrohre und weitere eigene Blöcke eingebaut |
 | H3 Umfeld | Grundstück lesbar, Zaun, Weg, Nebenteile, Bewuchs bis an die Wand |
 | H4 Innen | jeder Raum sofort erkennbar, voll eingerichtet, Unordnung mit Ursache |
 | H5 Story | eine Hauptgeschichte in 5 Sekunden lesbar, Nebenszenen |
