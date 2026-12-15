@@ -1866,3 +1866,7 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Prüfung: Marker je betroffenem Block/Tor im QS_CHECK der Block-/POI-Abgabe (Zeile Zitat S22), Verhalten im Test (ohne Strom zu, mit Strom auf), Liste P für Leitungsnetz (Flussfeld/Graph, keine Bildkosten). Fehlt der Marker bei Stahl-/Rolltoren neuer Abgaben = P1. Umsetzung des Netzes: Game Designer/Code (Stromsystem), Block-Bauer setzt Marker bei den bestehenden Toren.
 
 - Lord 15.12. 09:06 Ergänzung: Strom gilt auch für Fallen, Geschütztürme und alle Verteidigungsanlagen, die in Undead Legacy Strom brauchen (Marker „braucht Strom“ wie bei Toren; ohne Strom inaktiv). Umsetzung des Stromsystems später auf Lords Wort.
+
+## S23 Geschütztürme (Lord 15.12. 09:07, FESTE REGEL, ergänzt S22)
+- Geschütztürme bekommen alle Eigenschaften aus 7 Days: Munitionsinventar (Munition einlegen/entnehmen, Anzeige), Stromanschluss (S22, ohne Strom inaktiv), Einstellungen (Ziele, Reichweite, Feuermodus, Freund/Feind nach 7-Days-Muster), Kamera-Vorschau zum Ausrichten, Besitz/Bedienung, Schaden und Reparatur. Wo Undead Legacy abweicht, hat UL Vorrang (Rangfolge Lord > UL > 7 Days).
+- Prüfung: je Eigenschaft ein Test (Munition verbraucht und nachfüllbar, ohne Strom/Munition kein Schuss, Einstellungen wirken, Vorschau-Kamera nur beim Ausrichten, Speichern/Laden), Liste G-Wirkung (Treffer bis Hp/Kill über Spielweg), Liste P (mehrere Türme + Horde 100+). QS_CHECK mit Zitat S23 und 7-Days-/UL-Vergleichsbild der Bedienung. Umsetzung später auf Lords Wort.
