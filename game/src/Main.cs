@@ -870,22 +870,53 @@ public partial class Main : Node3D
             await Shot("wald", edge.Value, 1.7f, edge.Value + new Vector2(90, 0), 0.1f);
             await Shot("wald_nah", edge.Value + new Vector2(70, 0), 1.7f, edge.Value + new Vector2(100, 8), 0.3f);
         }
-        // Endgrafik Lichtschächte/Waldboden (Master v19 04a R2/R6): mitten im dichten Wald, eben, frei von Stämmen
-        Vector2? innen = null;
-        for (int k = 0; k < 4000 && innen == null; k++)
+        // Endgrafik Lichtschächte/Waldboden (Master v19 04a R2/R6): mitten im dichten Wald auf einer kleinen Lücke
+        // (≥ 5 m zur nächsten Fichte, ≥ 3,5 m zum nächsten Laubbaum), Blickrichtung ohne Stamm in 14 m, Bodenblick auf einen Stammfuß 6–11 m.
         {
-            float x = -1200 + (k % 63) * 38f, z = -1200 + (k / 63) * 38f;
-            bool dicht = true;
-            for (int q = 0; q < 8 && dicht; q++) { float a = q * MathF.Tau / 8; dicht = _w.Forest(x + MathF.Cos(a) * 40f, z + MathF.Sin(a) * 40f) > 0.6f; }
-            if (dicht && _w.Forest(x, z) > 0.7f && _w.Slope(x, z) < 0.2f && _w.SettlementAt(x, z, 60f) == null && _w.RoadMask(x, z) < 0.01f && _w.Obstacles.Find(x, z, 1.5f) < 0) innen = new Vector2(x, z);
-        }
-        if (innen != null)
-        {
-            var w0 = innen.Value;
-            Vector2 SonneBlick(double hour, float vor) { _clock.GameMinutes = hour * 60; float az = _clock.SunAzimuth; return w0 + new Vector2(MathF.Cos(az), 0.35f).Normalized() * (vor * 60f); }
-            await Shot("wald_innen_morgen", w0, 1.7f, SonneBlick(7.5, 1f), 0.12f, hour: 7.5, wxo: WeatherKind.Klar);
-            await Shot("wald_innen_morgen_weg", w0, 1.7f, SonneBlick(7.5, -1f), 0.05f, hour: 7.5, wxo: WeatherKind.Klar);
-            await Shot("wald_boden_mittag", w0, 1.7f, w0 + new Vector2(30, 12), -0.18f, hour: 12.5, wxo: WeatherKind.Klar);
+            var orte = new List<(Transform3D tr, bool pine, int t)>();
+            var nah = new List<(Vector2 p, bool pine)>();
+            Vector2 sonne = Vector2.Zero;
+            { _clock.GameMinutes = 7.5 * 60; float az = _clock.SunAzimuth; sonne = new Vector2(MathF.Cos(az), 0.35f).Normalized(); }
+            bool Frei(Vector2 e, Vector2 d, float weit) { foreach (var (p, _) in nah) { var v = p - e; float l = v.Dot(d); if (l > 0 && l < weit && MathF.Abs(v.X * d.Y - v.Y * d.X) < 2.5f) return false; } return true; }
+            Vector2? innen = null; Vector2 bodenZiel = Vector2.Zero;
+            for (int k = 0; k < 4000 && innen == null; k++)
+            {
+                float x = -1200 + (k % 63) * 38f, z = -1200 + (k / 63) * 38f;
+                bool dicht = _w.Forest(x, z) > 0.7f;
+                for (int q = 0; q < 8 && dicht; q++) { float a = q * MathF.Tau / 8; dicht = _w.Forest(x + MathF.Cos(a) * 40f, z + MathF.Sin(a) * 40f) > 0.6f; }
+                if (!dicht || _w.Slope(x, z) > 0.2f || _w.SettlementAt(x, z, 60f) != null || _w.RoadMask(x, z) > 0.01f) continue;
+                int cx0 = (int)MathF.Floor((x + _w.Half) / TerrainManager.ChunkSize), cz0 = (int)MathF.Floor((z + _w.Half) / TerrainManager.ChunkSize);
+                orte.Clear();
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) TerrainManager.BaumOrte(_w, cx0 + dx, cz0 + dz, orte);
+                // Lücke im Umkreis von 12 m um den Rasterpunkt suchen
+                for (int g = 0; g < 49 && innen == null; g++)
+                {
+                    var e = new Vector2(x + (g % 7 - 3) * 4f, z + (g / 7 - 3) * 4f);
+                    nah.Clear(); int dichte = 0; bool luecke = true;
+                    foreach (var (tr, pine, _) in orte)
+                    {
+                        var p = new Vector2(tr.Origin.X, tr.Origin.Z); float d = p.DistanceTo(e);
+                        if (d < 30f) nah.Add((p, pine));
+                        if (d < 25f) dichte++;
+                        if (d < (pine ? 5f : 3.5f)) luecke = false;
+                    }
+                    if (!luecke || dichte < 10 || _w.Obstacles.Find(e.X, e.Y, 2f) >= 0) continue;
+                    if (!Frei(e, sonne, 14f) || !Frei(e, -sonne, 14f)) continue;
+                    var ziel = nah.Where(n => !n.pine && n.p.DistanceTo(e) is > 6f and < 11f && Frei(e, (n.p - e).Normalized(), n.p.DistanceTo(e) - 1.5f))
+                                  .Select(n => (Vector2?)n.p).FirstOrDefault();
+                    if (ziel == null) continue;
+                    innen = e; bodenZiel = ziel.Value;
+                }
+            }
+            if (innen != null)
+            {
+                var w0 = innen.Value;
+                GD.Print($"BILD Waldinnen: Stelle {w0.X:0},{w0.Y:0}, Bodenziel {bodenZiel.X:0},{bodenZiel.Y:0}");
+                await Shot("wald_innen_morgen", w0, 1.7f, w0 + sonne * 60f, 0.12f, hour: 7.5, wxo: WeatherKind.Klar);
+                await Shot("wald_innen_morgen_weg", w0, 1.7f, w0 - sonne * 60f, 0.05f, hour: 7.5, wxo: WeatherKind.Klar);
+                await Shot("wald_boden_mittag", w0, 1.7f, bodenZiel, -0.2f, hour: 12.5, wxo: WeatherKind.Klar);
+            }
+            else GD.Print("BILD Waldinnen: keine Stelle gefunden");
         }
         // Handelsposten (M5): Stand mit Theke, Schild und Händler
         if (_w.Traders.Count > 0)
