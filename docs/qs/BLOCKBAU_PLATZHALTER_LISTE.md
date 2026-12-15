@@ -315,3 +315,7 @@ Schnellmaß: Median 366 Dreiecke, 129 Blöcke unter 300, 207 unter 800.
 | ls_block_zaun_wellblech_gerade_2x2_flickwerk | Wellblechzaun | 5784 | 1 | 4 |
 | ls_block_zaun_wellblech_gerade_2x2_luecke | Wellblechzaun | 4040 | 1 | 3 |
 | ls_block_zaun_wellblech_gerade_2x2_umgekippt | Wellblechzaun | 5432 | 1 | 3 |
+
+## Nachtrag 15.12. 10:42: P8-Tafel (Lord: „inakzeptabel“)
+Aus dem Spielindex genommen (`zurueckgezogen_nicht_aaa`, PC-Originale bleiben): Fässer (4 Farben + offen/umgekippt), Kanister (3 Farben + umgekippt), Reifenstapel 1/3/5, stehender Reifen (schon zuvor), jetzt zusätzlich Hausnummer-Emailleschild (2), Hinweisschild Hausnummer, hängende Hauslaterne (2). Urteil 3/10: Blob-Rauschtextur, grobe Formen.
+Ersatz: Fässer, Kanister, Reifen zuerst Poly Haven/Fab/CC0 (die Veredelung-Bestände `fass_stahl/rost_stahl/explosiv`, `kanister_gruen`, `reifen_alt/haufen` sind bereits Poly-Haven-Umwandlungen und bleiben); Hausnummer-Schild und Hauslaterne als Eigenbau nur in AAA-Detail oder Fab.

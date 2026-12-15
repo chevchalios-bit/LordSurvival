@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3330 Einträge:** 2357 Formen im Code, 888 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 743; geplant (Fehllisten, noch nicht gebaut): 88.
+**3330 Einträge:** 2357 Formen im Code, 888 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 738; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -334,8 +334,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
-| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | auf PC |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 
@@ -755,8 +755,8 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
-| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | auf PC |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 
@@ -1433,8 +1433,8 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
-| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | auf PC |  |
+| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | auf PC |  |
 | ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_3x1_defekt | Lichterkette Girlande 3X1 Defekt | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |
@@ -2576,8 +2576,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
-| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | auf PC |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 
@@ -2603,8 +2603,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.22 x 0.42 x 0.16 m (B x H x T) | im Spiel |  |
 | ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.268 x 1.001 x 0.16 m (B x H x T) | im Spiel |  |
 | ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.22 x 0.445 x 0.16 m (B x H x T) | im Spiel |  |
-| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
-| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | auf PC |  |
+| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | auf PC |  |
 | ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_3x1_defekt | Lichterkette Girlande 3X1 Defekt | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |
@@ -3960,7 +3960,7 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_schild_hinweis_24h_1x1 | Schild Hinweis 24H 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_ausfahrt_1x1 | Schild Hinweis Ausfahrt 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_einfahrt_1x1 | Schild Hinweis Einfahrt 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
-| ls_block_schild_hinweis_hausnummer_1x1 | Schild Hinweis Hausnummer 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hinweis_hausnummer_1x1 | Schild Hinweis Hausnummer 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | auf PC |  |
 | ls_block_schild_hinweis_motor_aus_1x1 | Schild Hinweis Motor Aus 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_rauchen_verboten_1x1 | Schild Hinweis Rauchen Verboten 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hof_1x1_blau | Schild Hof 1X1 Blau | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
@@ -4550,7 +4550,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_schild_hinweis_24h_1x1 | Schild Hinweis 24H 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_ausfahrt_1x1 | Schild Hinweis Ausfahrt 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_einfahrt_1x1 | Schild Hinweis Einfahrt 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
-| ls_block_schild_hinweis_hausnummer_1x1 | Schild Hinweis Hausnummer 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hinweis_hausnummer_1x1 | Schild Hinweis Hausnummer 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | auf PC |  |
 | ls_block_schild_hinweis_motor_aus_1x1 | Schild Hinweis Motor Aus 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hinweis_rauchen_verboten_1x1 | Schild Hinweis Rauchen Verboten 1X1 | 0.5 x 1.0 x 0.102 m (B x H x T) | im Spiel |  |
 | ls_block_schild_hof_1x1_blau | Schild Hof 1X1 Blau | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
@@ -4810,8 +4810,8 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | im Spiel |  |
-| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | im Spiel |  |
+| ls_block_hausnummer_emaille_1x1 | Hausnummer Emaille 1X1 | 0.3 x 0.25 x 0.03 m (B x H x T) | auf PC |  |
+| ls_block_hausnummer_emaille_1x1_schief | Hausnummer Emaille 1X1 Schief | 0.357 x 0.324 x 0.03 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1 | Wandleuchte Haus Laterne 1X1 | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 | ls_block_wandleuchte_haus_laterne_1x1_zerbrochen | Wandleuchte Haus Laterne 1X1 Zerbrochen | 0.16 x 0.3 x 0.28 m (B x H x T) | auf PC |  |
 
@@ -4851,8 +4851,8 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
-| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
-| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.22 x 0.82 x 0.22 m (B x H x T) | auf PC |  |
+| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.22 x 0.82 x 0.22 m (B x H x T) | auf PC |  |
 | ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_3x1_defekt | Lichterkette Girlande 3X1 Defekt | 3.024 x 0.456 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |

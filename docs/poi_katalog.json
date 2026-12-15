@@ -18651,18 +18651,6 @@
         "tiefe": 0.34
       },
       {
-        "id": "ls_block_hausnummer_emaille_1x1",
-        "breite": 0.3,
-        "hoehe": 0.25,
-        "tiefe": 0.03
-      },
-      {
-        "id": "ls_block_hausnummer_emaille_1x1_schief",
-        "breite": 0.357,
-        "hoehe": 0.324,
-        "tiefe": 0.03
-      },
-      {
         "id": "ls_block_haustuer_holz_1x2",
         "breite": 1,
         "hoehe": 2,
@@ -19153,18 +19141,6 @@
         "breite": 2,
         "hoehe": 1,
         "tiefe": 2.008
-      },
-      {
-        "id": "ls_block_laterne_haengend_1x1",
-        "breite": 0.22,
-        "hoehe": 0.82,
-        "tiefe": 0.22
-      },
-      {
-        "id": "ls_block_laterne_haengend_1x1_zerbrochen",
-        "breite": 0.22,
-        "hoehe": 0.82,
-        "tiefe": 0.22
       },
       {
         "id": "ls_block_laterne_holz_1x1",
@@ -19936,12 +19912,6 @@
       },
       {
         "id": "ls_block_schild_hinweis_einfahrt_1x1",
-        "breite": 0.5,
-        "hoehe": 1,
-        "tiefe": 0.102
-      },
-      {
-        "id": "ls_block_schild_hinweis_hausnummer_1x1",
         "breite": 0.5,
         "hoehe": 1,
         "tiefe": 0.102
