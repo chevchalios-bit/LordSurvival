@@ -14,7 +14,18 @@ uniform vec2 wind = vec2(0.006, 0.0025);
 uniform float cloud_layers : hint_range(0.0, 1.0) = 1.0;
 uniform float sun_low : hint_range(0.0, 1.0) = 0.0;   // 0 Sonne hoch, 1 Sonne am Horizont
 
-float hash2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+// Gitter-Hash als Ganzzahl-Hash (PCG2D). Vorher fract(p * 123.34): für ganzzahlige Gitterpunkte ist das i * 0,34 mod 1,
+// also linear im Gitter → Rauschwerte entlang Geraden korreliert → Schleierwolken mit geraden Facettenkanten und
+// sternförmigen Kreuzungen (Lords Fund 15.12. auf den Tageslauf-Bildern 515–518).
+float hash2(vec2 p) {
+	uvec2 v = uvec2(ivec2(floor(p)) + ivec2(32768));
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * 1664525u; v.y += v.x * 1664525u;
+	v ^= v >> 16u;
+	v.x += v.y * 1664525u; v.y += v.x * 1664525u;
+	v ^= v >> 16u;
+	return float(v.x ^ v.y) * (1.0 / 4294967296.0);
+}
 float vnoise(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
@@ -41,11 +52,13 @@ void sky() {
 	vec3 L = LIGHT0_DIRECTION;
 	float cs = dot(d, L);
 	// Abendhof: breiter warmer Schein um die tiefe Sonne, zum Zenit hin schwächer (Mie-Streuung im Dunst)
-	vec3 warm = sun_tint * vec3(1.0, 0.64, 0.34);
+	// golden statt rotstichig: Rot über bläulichem Grau ergab Mauve/Rosa (Z3 „unten orange, oben grau“)
+	vec3 warm = sun_tint * vec3(1.0, 0.74, 0.42);
 	// (nur mit Endgrafik-Wolken, damit „einfach“ exakt der alte Himmel bleibt)
 	col += warm * (pow(max(cs, 0.0), 3.0) * 0.9 + pow(max(cs, 0.0), 24.0) * 0.8) * sun_low * daylight * (1.0 - up * 0.7) * (1.0 - cloud_cover * 0.5) * cloud_layers;
 	// Horizontband um die Sonnenseite warm (Z3: Himmel unten orange, oben grau)
-	col = mix(col, col * vec3(1.18, 0.98, 0.82), cloud_layers * sun_low * daylight * (1.0 - smoothstep(0.0, 0.35, abs(d.y))) * (0.4 + 0.6 * max(cs, 0.0)));
+	// sonnenwärts kräftiger (Gegenseite bleibt grauer, wie im echten Abendhimmel)
+	col = mix(col, col * vec3(1.24, 0.97, 0.74), cloud_layers * sun_low * daylight * (1.0 - smoothstep(0.0, 0.35, abs(d.y))) * (0.25 + 0.75 * pow(max(cs, 0.0), 1.5)));
 	if (cloud_layers > 0.5 && d.y > 0.0) {
 		// hohe Schleierwolken: gestreckt in Windrichtung, dünn, von der tiefen Sonne angestrahlt
 		vec2 uc = d.xz / (d.y * 0.6 + 0.04) * 0.32 + TIME * wind * 1.7;

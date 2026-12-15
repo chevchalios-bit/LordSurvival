@@ -1,0 +1,68 @@
+{
+ "birke_01": {
+  "dreiecke": 10838,
+  "hoehe_m": 19.77,
+  "kronenradius_m": 6.43,
+  "rinde": 1
+ },
+ "birke_02": {
+  "dreiecke": 10952,
+  "hoehe_m": 15.53,
+  "kronenradius_m": 6.11,
+  "rinde": 2
+ },
+ "birke_03": {
+  "dreiecke": 5120,
+  "hoehe_m": 23.4,
+  "kronenradius_m": 6.34,
+  "rinde": 1
+ },
+ "birke_04": {
+  "dreiecke": 7092,
+  "hoehe_m": 29.18,
+  "kronenradius_m": 7.09,
+  "rinde": 2
+ },
+ "birke_05": {
+  "dreiecke": 8041,
+  "hoehe_m": 25.32,
+  "kronenradius_m": 5.83,
+  "rinde": 2
+ },
+ "birke_06": {
+  "dreiecke": 3488,
+  "hoehe_m": 31.02,
+  "kronenradius_m": 5.82,
+  "rinde": 2
+ },
+ "birke_07": {
+  "dreiecke": 3413,
+  "hoehe_m": 27.93,
+  "kronenradius_m": 5.44,
+  "rinde": 2
+ },
+ "birke_08": {
+  "dreiecke": 2944,
+  "hoehe_m": 18.77,
+  "kronenradius_m": 3.81,
+  "rinde": 2
+ },
+ "birke_jung_03": {
+  "dreiecke": 2916,
+  "hoehe_m": 7.46,
+  "kronenradius_m": 2.37,
+  "rinde": 2
+ },
+ "birke_jung_02": {
+  "dreiecke": 2866,
+  "hoehe_m": 3.12,
+  "kronenradius_m": 1.21,
+  "rinde": 2
+ },
+ "birke_jung_01": {
+  "dreiecke": 1801,
+  "hoehe_m": 2.26,
+  "kronenradius_m": 0.75,
+  "rinde": 2
+ }
+}

@@ -43,7 +43,7 @@ public static class MusterhausTest
                     { float lo = 1e9f, hi = -1e9f; for (float gx = -4; gx <= Musterhaus.W + 4; gx += 0.5f) for (float gz = -9; gz <= Musterhaus.D + 9; gz += 0.5f) { float h = w.Height(p.X0 + gx, p.Z0 + gz); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); } ebenMax = MathF.Max(ebenMax, hi - lo); }
                     felder += z.felder; fuss = MathF.Max(fuss, z.fuss); eck = MathF.Max(eck, z.eck); enden += z.enden;
                     // Brennzelle: Schornsteinzelle hinter der Giebelwand auf Fußbodenhöhe, Zelle und Öffnung frei, kein Teil darin
-                    var fc = (p.X0 + 4, p.Yg, p.Z0 - 1); var oc = (p.X0 + 4, p.Yg, p.Z0);
+                    var fc = (p.X0 + 4, p.Yg, p.Z0 + 1); var oc = (p.X0 + 4, p.Yg, p.Z0 + 2);   // Feuerstelle innen (10.12.)
                     var box = new Aabb(new Vector3(fc.Item1 + 0.01f, p.Yg + 0.01f, fc.Item3 + 0.01f), new Vector3(0.98f, 0.98f, 0.98f));
                     bool free = !p.Cells.ContainsKey(fc) && !p.Cells.ContainsKey(oc) && p.Cells.ContainsKey((fc.Item1, p.Yg - 1, fc.Item3))
                         && !p.Props.Any(pr => new Aabb(pr.c - pr.s / 2, pr.s).Intersects(box));
@@ -121,6 +121,12 @@ public static class MusterhausTest
             var brett = DekoKollision.Boxen("Bank", new Vector3(0, 0.25f, 0), new Vector3(1.6f, 0.5f, 0.45f), MathF.PI / 2, 1).ToList();
             bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
             res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
+        }
+        // Enum-Werte festgeschrieben (Spielstände speichern Zahlen; Code-QS P2 15.12.): neue Arten nur hinten anhängen
+        {
+            var soll = new (BuildingKind k, int v)[] { (BuildingKind.House, 0), (BuildingKind.Farmhouse, 1), (BuildingKind.Church, 4), (BuildingKind.Hospital, 16), (BuildingKind.Stable, 20), (BuildingKind.Shelter, 21), (BuildingKind.Inn, 22), (BuildingKind.BankBranch, 23), (BuildingKind.ChurchYard, 24), (BuildingKind.Clinic, 25) };
+            var falsch = soll.Where(t => (int)t.k != t.v).Select(t => $"{t.k}={(int)t.k} statt {t.v}").ToList();
+            res.Add(("BuildingKind-Werte festgeschrieben (neue Arten nur hinten angehängt)", falsch.Count == 0, falsch.Count == 0 ? "House 0 … Shelter 21, Inn 22, BankBranch 23, ChurchYard 24, Clinic 25" : string.Join(", ", falsch)));
         }
         res.Add(PfadLaenge());
         return res;
