@@ -85,6 +85,46 @@ public static partial class TestRunner
         sim.CorpseBodies = null;
     }
 
+    /// <summary>Ober-QS 15.12.: echter Tod im Sim-Takt (Treffer, Schaden, Kill, Leichenkörper, Ersatz) ohne Speicherbelegung; Standardstufe sicher bis zur PC-Messung.</summary>
+    private static void CorpseDeathInTick()
+    {
+        var (w, sim, at) = ReactWorld();
+        var fb = new FakeBodies();
+        sim.CorpseBodies = fb;
+        var rnd = new Random(9);
+        var sense = new ZombieSim.PlayerSense { Pos = new Vector3(at.X, w.Height(at.X, at.Y), at.Y), NoiseRadius = 30f, SightRadius = 40f, Valid = true };
+        var ids = new int[40];
+        for (int k = 0; k < ids.Length; k++) ids[k] = sim.Spawn(at.X + (k % 8) * 1.5f - 6f, at.Y + 6f + (k / 8) * 1.5f, rnd, ZState.Chase);
+        var hitDir = new Vector3(1, 0, 0);
+        void Round(int n)
+        {
+            for (int t = 0; t < n; t++)
+            {
+                sim.Update(1f / 60f, sense, rnd);
+                int k = t % ids.Length;
+                if (ids[k] >= 0 && sim.State[ids[k]] != ZState.Free)
+                {
+                    sim.Hit(ids[k], HitZone.Chest, WoundType.Blunt, 70f, hitDir, rnd);
+                    sim.Damage(ids[k], 1e6f, sense.Pos);
+                }
+                ids[k] = sim.Spawn(at.X + (k % 8) * 1.5f - 6f, at.Y + 6f + (k / 8) * 1.5f, rnd, ZState.Chase);
+                CorpsePhysics.Sync(sim.Corpses, sim.CorpseCount, fb, CorpsePhysics.CorpseHalfH);
+                if ((t & 7) == 0) for (int s = 0; s < 4; s++) if (fb.Busy[s]) { fb.Busy[s] = false; fb.Own[s] = -1; }   // Puppen schlafen ein, Plätze frei
+            }
+        }
+        Round(400);   // aufwärmen (Stufen-JIT, Ring füllt sich)
+        int taken0 = fb.Taken;
+        long a0 = GC.GetAllocatedBytesForCurrentThread();
+        Round(600);
+        long alloc = GC.GetAllocatedBytesForCurrentThread() - a0;
+        int taken = fb.Taken - taken0;
+        int std = new LordSurvival.UI.Menu.GameSettings().Koerperphysik;
+        Check("Leichenkörper: Tod im Sim-Takt (Treffer, Kill, Körper, Ersatz) 0 B; Standard bis PC-Messung niedrig (Ober-QS 15.12.)",
+            alloc == 0 && taken > 100 && std == 1 && LordSurvival.UI.Menu.GameSettings.KoerperLeichen[std] == 8,
+            $"{alloc} B bei 600 Takten mit 600 Toden, {taken} Körper geholt, Standardstufe {std} ({LordSurvival.UI.Menu.GameSettings.KoerperLeichen[std]} Leichen/{LordSurvival.UI.Menu.GameSettings.KoerperTruemmer[std]} Brocken)");
+        sim.CorpseBodies = null;
+    }
+
     /// <summary>Echter Pool im Szenenbaum: Aufbau, Obergrenze, Schlaf, Freigabe, Trümmer-Haken, 0 B je Takt.</summary>
     private static void BodyPoolLive()
     {

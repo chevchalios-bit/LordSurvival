@@ -182,7 +182,7 @@ public partial class SettingsWindow : DesignScreen
                 Seg("Sichtfeld", "Blickwinkel der Kamera in Grad.", new[] { "70°", "80°", "90°", "100°" }, Math.Clamp((s.Fov - 70) / 10, 0, 3), k => s.Fov = 70 + k * 10);
                 Seg("Zombie-Schatten", "Wie viele der nächsten Zombies einen Schatten werfen. Jeder Schatten kostet Grafikleistung, in der Hordennacht deutlich.",
                     new[] { "aus", "12", "24", "50", "alle" }, Math.Clamp(s.ZombieShadows, 0, 4), k => s.ZombieShadows = k);
-                Seg("Leichen- und Trümmerphysik", "Wie viele der nächsten Gefallenen und Bruchstücke echt fallen, rutschen und abprallen (Leichen/Brocken: niedrig 8/8, mittel 16/16, hoch 32/24). Ruhende Körper kosten nichts. Gilt ab dem nächsten Laden der Welt.",
+                Seg("Leichen- und Trümmerphysik", "Wie viele der nächsten Gefallenen und Bruchstücke echt fallen, rutschen und abprallen (Leichen/Brocken: niedrig 8/8, mittel 16/16, hoch 32/24). Ruhende Körper kosten nichts. Gilt ab dem nächsten Laden der Welt. Standard „niedrig“, bis die Messung am Referenz-PC vorliegt.",
                     new[] { "aus", "niedrig", "mittel", "hoch" }, Math.Clamp(s.Koerperphysik, 0, 3), k => s.Koerperphysik = k);
                 Group("Licht und Atmosphäre");
                 Seg("Farbabstimmung", "„Natürlich“: filmische Tonkurve, gedeckte Farben, warmes Sonnenlicht und kühle Schatten. „Neutral“ ist die alte Abstimmung. Kostet fast nichts.",

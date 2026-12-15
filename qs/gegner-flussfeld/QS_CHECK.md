@@ -41,3 +41,8 @@ Cloud (headless): Abgleich 2000× über 256 Leichen 0 B; Pool-Takt 600× 0 B. Vo
 - Rauchtest `-- --smoke` auf 240155f: „Motorfehler: 0“, „alles ok“ (Wand-Einsturz M2 mit Brocken-Haken).
 - **P2 offen:** Flussfeld kostet weiter +0,3–0,6 ms p99 gegenüber ohne (Neuaufbau Array.Fill + Heap). Kandidat: kleineres Fenster (128) oder Aufbau nur bei > 20 Jägern. PC-Messung entscheidet.
 - **Fallen (Lord 15.12. 12:47):** keine Sonderbehandlung; Fallen sind Bauteile in BaseBuilder → IsBuildBox/BuildHits wie Blöcke (mit Fallen-Thread abgestimmt).
+
+## Nachbesserung Ober-QS 15.12. (Code-QS FREI 8/10 auf 404dedcc)
+1. Standard „Leichen- und Trümmerphysik“ bis zur PC-Messung auf **niedrig (8 Leichen / 8 Brocken)**; Ziel „hoch“ (Master 10f „Startwert 32 gleichzeitig“) erst nach Nachtlauf 16.12. (Liste P). Hinweis im Menütext.
+2. Neuer Test `CorpseDeathInTick`: echter Tod im Sim-Takt (`Update` + `Hit` + `Damage`/`Kill` + Leichenkörper + Ersatz-Spawn + `Sync`), 600 Takte mit 600 Toden nach Aufwärmen: **0 B**, 300 Körper geholt; prüft auch Standardstufe 1. Gegenprobe mit 16-B-Ballast in `Kill`: 24000 B → rot (Test greift).
+3. Bildsicht Ragdoll/Brocken nach dem Nachtlauf an die Bild-QS (Cloud-Video: /mnt/project-files/gegner_ki/horde_leichen.mp4, Befund Stoß ~1 m, Brocken klein).
