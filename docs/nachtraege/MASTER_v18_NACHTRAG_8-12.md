@@ -166,3 +166,9 @@ Lord 10.12. 17:12 (Karte): Ausnahme davon: Beim Machetenschlag bleibt die rechte
 - VFX: Effekseer nur als Editor; Effekte als Bildfolgen für unser VFX-System, kein Laufzeit-Plugin. Animation: Mixamo-Retarget/IK nur mit Godot-Bordmitteln (Lizenz je Clip in LIZENZEN.md prüfen).
 - Abgelehnt: Terrain3D, Voxel Tools (für W7 Höhlen später GDExtension-Probe), Roh-Recast, Motion Matching, eigene Engine. Alles Genannte gratis (MIT/zlib).
 - Prüfung: Ober-QS prüft jede Umsetzung nach Liste P (Ragdoll-Obergrenze, Schlafmodus, Flussfeld ≤ Budget, Horde 100+ ohne Physikkörper) und Liste Z (Kapitel+Zitat).
+
+## S20b Werkzeug-Nachtrag (Lord 15.12. 08:54 „Auch was für Fahrzeuge, Animation etc. … absolut alles was uns nutzen kann“)
+- Übernommen: Godot-IK (TwoBoneIK3D, FABRIK3D, LookAt, ab 4.6), SpringBoneSimulator3D, Mixamo-Retarget mit Bordmitteln, OpenVAT (Blender, GPL, nur Werkzeug, Ergebnis eigen), Shader-Vorkompilieren (Leistungsprüfer), Asset-Werkzeuge Auto-Kollision/Goblend/Instant Meshes/License Manager (Asset-Verteiler), Godot-AdvancedVehicle als Vorlage (Fahrrad-Thread), Tracy/RenderDoc (Leistungsprüfer), FSR 2 (Endgrafik, als Option).
+- Später vorgemerkt: LimboAI (Tiere/Händler/Banditen), Steamworks.NET/GodotSteam (Koop-Lobby; Koop sonst Godot-ENet), Shift Advanced Vehicle Physics (Autos), Verdeckungs-Culling in Städten neu messen, DLSS/XeSS über Streamline, Voxel Tools für W7.
+- Abgelehnt: Mesh-Slicer zur Laufzeit, netfox, Beehave, friflo ECS, ProtonScatter/Spatial Gardener, Lua-Modding.
+- Prüfung: jede Übernahme mit Lizenzzeile (Liste Z/LIZENZEN.md, Eingaben und Werkzeug getrennt), Messung nach Liste P; GPL-Werkzeuge (OpenVAT) nur als Werkzeug, nie ins Spiel.
