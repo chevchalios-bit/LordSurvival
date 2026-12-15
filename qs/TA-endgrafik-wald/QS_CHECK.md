@@ -57,3 +57,9 @@ Keine Schrift, keine Logos in Texturen oder Bildern (Atlanten gesichtet).
 
 ## Neuer Befund (P2, für Folgerunde)
 Die alten Fichten wirken neben den Scan-Birken comichaft (`tafel_vorher_nachher.jpg`) → Scan-Fichte nötig.
+
+## Runde 3 (Code-QS R1: 2 × P1, P2 Überblendung)
+1. **Vorwärmen (Regel R):** `TerrainManager.Init` (Weltstart im Ladebild) ruft `TreeModels.Vorwaermen()`: alle 11 Birken, Texturen und den Impostor. Zusätzlich legt `Main.PreloadAround` mit `TreeModels.PipelineProbe` je Form ein Exemplar vor die Kamera, in denselben 3 Bildern wie das Effekt-Vorwärmen, damit die Pipelines entstehen. Log im Ladebild: „Bäume N ms“. Test „R3: TerrainManager.Init wärmt …“: Kalt zählt ein Abschnitt 10 Ladungen, nach Init 0 (Vorwärmen 37 ms in der Cloud). **Gegenprobe:** Ohne den Aufruf in Init wird der Test rot („nach Init 11“).
+2. **Verdrahtung LS_AUS=birken:** Apply ruft `TerrainManager.MakeLaub` auf. Test „R3: Abschnitt-Laubbäume …“: Mit Birken entstehen 6 Birken-Instanzen. Mit `EnvController.SetzeAusFuerTest("birken")` entstehen 3 alte Instanzen und 0 Birken.
+3. **Überblendung:** Volle Birken mit `VisibilityRangeEndMargin` 12 m, Impostor mit `BeginMargin` 12 m, beide mit `FadeMode Self`. Test „R3: Überblendung …“. Bilder in `stufe5/r3/` (R2 130 m ohne Überblendung, R3 130 m und 140 m mit Überblendung).
+Test BaumScanTest 6/6.

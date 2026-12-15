@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using LordSurvival.Core;
 
@@ -221,6 +222,7 @@ public static class TreeModels
     public static Mesh Birke(string name)
     {
         if (_birken.TryGetValue(name, out var cached)) return cached;
+        KaltLadungen++;
         Mesh mesh = null;
         var scene = ResourceLoader.Exists(BirkenPfad + name + ".glb") ? GD.Load<PackedScene>(BirkenPfad + name + ".glb") : null;
         if (scene != null)
@@ -259,6 +261,7 @@ public static class TreeModels
     public static ArrayMesh ImpostorMesh()
     {
         if (_impostorMesh != null) return _impostorMesh;
+        KaltLadungen++;
         var masse = new Vector2[8];
         float maxH = 1f, maxW = 1f;
         using (var f = FileAccess.Open(BirkenPfad + "impostor.json", FileAccess.ModeFlags.Read))
@@ -318,7 +321,11 @@ public static class TreeModels
                 if (groups[g].Count == 0) continue;
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Birke(names[g]), InstanceCount = groups[g].Count };
                 for (int k = 0; k < groups[g].Count; k++) { mm.SetInstanceTransform(k, groups[g][k].t); mm.SetInstanceColor(k, groups[g][k].c); }
-                holder.AddChild(new MultiMeshInstance3D { Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM });
+                holder.AddChild(new MultiMeshInstance3D
+                {
+                    Multimesh = mm, CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = nahM,
+                    VisibilityRangeEndMargin = UeberblendM, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self,
+                });
             }
         // Unterholz: Jungbirken um die Bäume (je Baum 0–2, 2–6 m entfernt), nur nah, ohne Schatten, bis nahM/2
         if (lod == 0 && list.Count > 0)
@@ -360,8 +367,55 @@ public static class TreeModels
                     mi.SetInstanceCustomData(i, new Color(Math.Max(0, ImpostorZeile(names[g])), 0, 0, 0));
                     i++;
                 }
-            holder.AddChild(new MultiMeshInstance3D { Multimesh = mi, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = lod == 0 ? nahM : 0f });
+            holder.AddChild(new MultiMeshInstance3D
+            {
+                Multimesh = mi, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = lod == 0 ? nahM : 0f,
+                VisibilityRangeBeginMargin = lod == 0 ? UeberblendM : 0f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self,
+                Name = "Impostor",
+            });
         }
         return holder;
+    }
+
+    // ---------------- Vorwärmen (Code-QS R1 P1-1, Regel R) ----------------
+    /// <summary>Zähler für Ladevorgänge von der Platte (Birke, Impostor); nach Vorwaermen darf ein Abschnitt ihn nicht erhöhen.</summary>
+    public static int KaltLadungen { get; private set; }
+    /// <summary>Breite der Überblendung voll ↔ Impostor um BirkeNahM (Code-/Bild-QS R1: kein hartes Poppen).</summary>
+    public const float UeberblendM = 12f;
+    /// <summary>Dauer des letzten Vorwärmens in ms (Log im Ladebild).</summary>
+    public static double VorwaermMs { get; private set; }
+
+    /// <summary>Alle Birken, Jungbirken, Texturen und den Impostor laden (Ladebild, TerrainManager.Init).</summary>
+    public static void Vorwaermen()
+    {
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var n in BirkenNamen) Birke(n);
+        foreach (var n in JungbirkenNamen) Birke(n);
+        ImpostorMesh();
+        VorwaermMs = sw.Elapsed.TotalMilliseconds;
+    }
+
+    /// <summary>Nur für Tests: Zwischenspeicher leeren (Gegenprobe kalt).</summary>
+    internal static void CacheLeerenFuerTest()
+    {
+        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null;
+        for (int i = 0; i < _rinde.Length; i++) _rinde[i] = null;
+    }
+
+    /// <summary>
+    /// Je Baumform ein Exemplar (voll + Impostor) vor der Kamera, damit Godot die Pipelines im Ladebild anlegt
+    /// (Main.PreloadAround, gleiche 3 Bilder wie das Effekt-Vorwärmen). Rückgabe: Knoten zum Entfernen.
+    /// </summary>
+    public static Node3D PipelineProbe(Vector3 at)
+    {
+        var n = new Node3D { Name = "BaumProbe", Position = at };
+        if (Birke(BirkenNamen[0]) == null) return n;
+        var liste = new List<Transform3D> { new(Basis.Identity.Scaled(new Vector3(0.02f, 0.02f, 0.02f)), Vector3.Zero) };
+        foreach (var name in BirkenNamen.Concat(JungbirkenNamen))
+            n.AddChild(new MeshInstance3D { Mesh = Birke(name), Scale = new Vector3(0.02f, 0.02f, 0.02f), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
+        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = true, Mesh = ImpostorMesh(), InstanceCount = 1 };
+        mm.SetInstanceTransform(0, liste[0]); mm.SetInstanceColor(0, Colors.White); mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
+        n.AddChild(new MultiMeshInstance3D { Multimesh = mm });
+        return n;
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using LordSurvival.World;
+using LordSurvival.Core;
 
 namespace LordSurvival.Tests;
 
@@ -25,7 +26,77 @@ public static class BaumScanTest
         Try("Stufe 5: alle Birken laden mit Rinde + Laub, ≤ 12.000 Dreiecke, Höhe 12–32 m", Birken);
         Try("Stufe 5: Impostor-Atlas kennt jede große Birke, Maße > 0", Impostor);
         Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz nur nah, fern = nur Impostor", Halter);
+        Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
+        Try("Stufe 5 R3: Abschnitt-Laubbäume = Birken, mit LS_AUS=birken alte Laubbäume (MakeLaub-Verdrahtung)", Verdrahtung);
+        Try("Stufe 5 R3: Überblendung voll ↔ Impostor um BirkeNahM (Fade Self, Rand > 0)", Ueberblendung);
+        _tm?.Free(); _tm = null;
         return res;
+    }
+
+    private static TerrainManager _tm;
+    private static TerrainManager Tm()
+    {
+        if (_tm != null) return _tm;
+        _tm = new TerrainManager();
+        _tm.Init(new WorldGen(new WorldConfig { Seed = "LORD-16" }), new StandardMaterial3D(), new BoxMesh(), new BoxMesh());
+        return _tm;
+    }
+
+    private static List<Transform3D> Liste(int n)
+    {
+        var l = new List<Transform3D>(); var r = new LordSurvival.Core.Rng(9);
+        for (int k = 0; k < n; k++) l.Add(new Transform3D(Basis.Identity, new Vector3(r.Range(0, 64), 0, r.Range(0, 64))));
+        return l;
+    }
+
+    private static (bool, string) Vorwaermen()
+    {
+        // Gegenprobe: ohne Vorwärmen lädt der erste Abschnitt von der Platte
+        TreeModels.CacheLeerenFuerTest();
+        int g0 = TreeModels.KaltLadungen;
+        var kalt = TreeModels.BirkenHalter(Liste(30), 0, new Vector3(32, 0, 32), 140f);
+        int gegen = TreeModels.KaltLadungen - g0;
+        kalt.Free();
+        // Weg im Spiel: Init (Ladebild) wärmt vor, danach kostet ein Abschnitt keine Ladung mehr
+        TreeModels.CacheLeerenFuerTest();
+        _tm?.Free(); _tm = null;
+        var tm = Tm();
+        int k0 = TreeModels.KaltLadungen;
+        var n = tm.MakeLaub(Liste(30), 0, new Vector3(32, 0, 32));
+        int warm = TreeModels.KaltLadungen - k0;
+        n.QueueFree();
+        return (gegen > 0 && warm == 0, $"kalt {gegen} Ladungen im Abschnitt, nach Init {warm}; Vorwärmen {TreeModels.VorwaermMs:0} ms");
+    }
+
+    private static (bool, string) Verdrahtung()
+    {
+        var tm = Tm();
+        var birken = TreeModels.BirkenNamen.Select(TreeModels.Birke).ToHashSet();
+        var a = tm.MakeLaub(Liste(30), 0, new Vector3(32, 0, 32));
+        int mitBirke = a.GetChildren().OfType<MultiMeshInstance3D>().Count(m => birken.Contains(m.Multimesh.Mesh));
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("birken", true);
+        Node3D b;
+        try { b = tm.MakeLaub(Liste(30), 0, new Vector3(32, 0, 32)); }
+        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("birken", false); }
+        var mmB = b.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+        int altBirke = mmB.Count(m => birken.Contains(m.Multimesh.Mesh));
+        a.QueueFree(); b.QueueFree();
+        return (mitBirke > 0 && altBirke == 0 && mmB.Count > 0, $"Birken an: {mitBirke} Birken-Instanzen; LS_AUS=birken: {mmB.Count} alte, {altBirke} Birken");
+    }
+
+    private static (bool, string) Ueberblendung()
+    {
+        var h = TreeModels.BirkenHalter(Liste(30), 0, new Vector3(32, 0, 32), 140f);
+        try
+        {
+            var mm = h.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+            var voll = mm.Where(m => m.VisibilityRangeEnd == 140f).ToList();
+            var imp = mm.First(m => m.Name == "Impostor");
+            bool ok = voll.Count > 0 && voll.All(m => m.VisibilityRangeFadeMode == GeometryInstance3D.VisibilityRangeFadeModeEnum.Self && m.VisibilityRangeEndMargin > 0)
+                && imp.VisibilityRangeFadeMode == GeometryInstance3D.VisibilityRangeFadeModeEnum.Self && imp.VisibilityRangeBeginMargin > 0;
+            return (ok, $"Rand {TreeModels.UeberblendM} m, {voll.Count} volle Formen");
+        }
+        finally { h.Free(); }
     }
 
     private static (bool, string) Birken()

@@ -120,6 +120,8 @@ public partial class TerrainManager : Node3D
         _w = w; _terrainMat = terrainMat; _pineMesh = pine; _broadMesh = broad;
         _pineNear = new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
         _broadNear = new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) };
+        // Stufe 5 (Code-QS R1 P1-1): Birken, Texturen und Impostor beim Welt-Start laden, nicht beim ersten Abschnitt (78 ms kalt)
+        if (!LordSurvival.Env.EnvController.Aus("birken")) TreeModels.Vorwaermen();
         if (w.Land != null && w.Land.SoftRim) AddChild(BuildFarRing(w, terrainMat));
     }
 
@@ -515,9 +517,7 @@ public partial class TerrainManager : Node3D
         if (j.HasTrees)
         {
             c.Pines = MakeTrees(_pineMesh, _pineNear, j.Pines, j.Lod);
-            c.Broads = BirkenAktiv
-                ? MakeBirken(j.Broads, j.Lod, new Vector3(-_w.Half + (j.Cx + 0.5f) * ChunkSize, 0, -_w.Half + (j.Cz + 0.5f) * ChunkSize))
-                : MakeTrees(_broadMesh, _broadNear, j.Broads, j.Lod);
+            c.Broads = MakeLaub(j.Broads, j.Lod, new Vector3(-_w.Half + (j.Cx + 0.5f) * ChunkSize, 0, -_w.Half + (j.Cz + 0.5f) * ChunkSize));
             c.TreeCount = j.Pines.Count + j.Broads.Count;
             if (j.Stumps.Count > 0 && j.Lod == 0)
             {
@@ -577,6 +577,10 @@ public partial class TerrainManager : Node3D
     public static bool BirkenAktiv => !LordSurvival.Env.EnvController.Aus("birken") && TreeModels.Birke(TreeModels.BirkenNamen[0]) != null;
     /// <summary>Bis zu diesem Abstand (Kamera – Abschnittsmitte) volle Birken, dahinter Impostor.</summary>
     public static float BirkeNahM = 140f;
+
+    /// <summary>Laubbäume eines Abschnitts: Scan-Birken (Stufe 5) oder mit LS_AUS=birken die alten Laubbäume. Test BaumScanTest.</summary>
+    internal Node3D MakeLaub(List<Transform3D> list, int lod, Vector3 center)
+        => BirkenAktiv ? MakeBirken(list, lod, center) : MakeTrees(_broadMesh, _broadNear, list, lod);
 
     private Node3D MakeBirken(List<Transform3D> list, int lod, Vector3 center)
     {

@@ -2138,15 +2138,18 @@ public partial class Main : Node3D
         var fwd = cam != null ? -cam.GlobalBasis.Z : Vector3.Forward;
         var at = (cam?.GlobalPosition ?? p) + fwd * 3f;
         LordSurvival.Vfx.VfxSystem.I?.WarmUp(at, fwd);
+        var baumProbe = LordSurvival.World.TreeModels.PipelineProbe(at);   // Stufe 5: Birken-/Impostor-Pipelines im Ladebild
+        AddChild(baumProbe);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);   // Pipelines und Atlas im Ladebild anlegen
         LordSurvival.Vfx.VfxSystem.I?.WarmClear();   // Probewolken weg, bevor gespielt wird
+        baumProbe.QueueFree();
         PreloadVfxMs = swv.Elapsed.TotalMilliseconds;
         PreloadMs = sw.Elapsed.TotalMilliseconds; PreloadChunks = _terrain.LoadedChunks;
         var sg = Stopwatch.StartNew();
         GC.Collect(2, GCCollectionMode.Forced, true, true);
         GC.WaitForPendingFinalizers();
         PreloadGcMs = sg.Elapsed.TotalMilliseconds;
-        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Effekte vorgewärmt in {PreloadVfxMs:0} ms ({LordSurvival.Vfx.VfxSystem.I?.AtlasAnchored ?? 0} Bluttexturen im Atlas), Speicherbereinigung {PreloadGcMs:0} ms");
+        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Effekte vorgewärmt in {PreloadVfxMs:0} ms (Bäume {LordSurvival.World.TreeModels.VorwaermMs:0} ms, {LordSurvival.Vfx.VfxSystem.I?.AtlasAnchored ?? 0} Bluttexturen im Atlas), Speicherbereinigung {PreloadGcMs:0} ms");
     }
 
     private void SetupStressTest()

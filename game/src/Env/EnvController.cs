@@ -165,6 +165,8 @@ public partial class EnvController : Node3D
     }
     /// <summary>true, wenn dieser Teil per LS_AUS bzw. LS_GRAFIK=...,-teil abgeschaltet ist.</summary>
     public static bool Aus(string teil) => _aus.Contains(teil);
+    /// <summary>Nur für Tests: Teil wie mit LS_AUS ab- (true) oder wieder anschalten.</summary>
+    internal static void SetzeAusFuerTest(string teil, bool aus) { if (aus) _aus.Add(teil); else _aus.Remove(teil); }
     private readonly List<OmniLight3D> _maxLichter = new();
     private float _maxLichtT;
 
