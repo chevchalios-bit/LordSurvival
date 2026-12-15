@@ -108,3 +108,4 @@ Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (
 Tank-Aufkleber (motorrad/aufkleber/) und Bauskripte tools/fahrzeuge/ sind eigene Arbeit.
 
 Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfahren (Strahlentest für verdeckte Flächen, Höhenschnitt-Vergleich) angelehnt an arthur-pedro/blender-object-bundle (MIT), Code neu geschrieben, nichts kopiert. Grün, keine Nennungspflicht.
+Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.

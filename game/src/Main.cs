@@ -128,6 +128,9 @@ public partial class Main : Node3D
             return pid >= 0 ? LordSurvival.Vfx.VfxCatalog.FromMat(st.Pieces[pid].Mat) : null;
         };
         var args = OS.GetCmdlineUserArgs();
+        // Klang (Sound-Designer 15.12.): AudioHub war noch nirgends im Spiel eingehängt, ohne ihn bleiben Schuss, Fahrzeuge, Hülsen und UI stumm.
+        // Nicht im Testlauf (Dummy-Treiber, Messläufe wie bisher) und mit --ohne-klang abschaltbar.
+        if (!args.Contains("--test") && !args.Contains("--ohne-klang") && LordSurvival.Audio.AudioHub.Instance == null) AddChild(new LordSurvival.Audio.AudioHub { Name = "AudioHub" });
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         LoadBalance(args.Contains("--test"));
