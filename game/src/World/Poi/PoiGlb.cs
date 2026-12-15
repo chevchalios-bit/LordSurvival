@@ -79,6 +79,15 @@ public static class PoiGlb
         return wirksam == "beschaedigt" ? (4f * s, 3f, 0.02f) : (-18f * s, 12f, 0.1f);
     }
 
+    static readonly Dictionary<string, PackedScene> _cache = new();
+    /// <summary>Sichtweite der GLB-Blöcke (m): darüber ausgeblendet, mit Übergang (Leistung, Liste P).</summary>
+    public const float Sichtweite = 90f;
+    static void SichtweiteSetzen(Node n)
+    {
+        if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = Sichtweite; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self; }
+        foreach (var c in n.GetChildren()) SichtweiteSetzen(c);
+    }
+
     /// <summary>Modell setzen; false, wenn nichts gesetzt wurde (Zustand fehlt oder Modell nicht gefunden).</summary>
     public static bool Setzen(Node3D wurzel, string set, Vector3 pos, Vector2 dir, PoiState poi)
     {
@@ -87,7 +96,9 @@ public static class PoiGlb
         if (w == "fehlt") return false;
         string pfad = Find(e.Name);
         if (pfad == null) { GD.PushWarning($"PoiGlb: Modell '{e.Name}' nicht gefunden ({string.Join(", ", Dirs)})"); return false; }
-        var mod = GD.Load<PackedScene>(pfad).Instantiate<Node3D>();
+        if (!_cache.TryGetValue(pfad, out var ps)) _cache[pfad] = ps = GD.Load<PackedScene>(pfad);   // je Modell nur einmal laden
+        var mod = ps.Instantiate<Node3D>();
+        SichtweiteSetzen(mod);
         var (kx, kz, runter) = Kippung(w, pos);
         mod.Position = pos - new Vector3(0, runter, 0);
         mod.Rotation = new Vector3(Mathf.DegToRad(kx), MathF.Atan2(dir.X, dir.Y) + Mathf.DegToRad(e.Grad), Mathf.DegToRad(kz));
