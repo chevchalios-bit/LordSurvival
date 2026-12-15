@@ -82,10 +82,11 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     """Mat aus einem Ausschnitt der ambientCG-Textur (eine einzelne Ziegelflaeche). Der Ausschnitt belegt 256x256 (kante_m x kante_m), die Flaeche (Ziegel 0,24 x 0,09 m) nutzt die untere linke Haelfte."""
     key = ("crop", mid, box, name, kante_m, tint, zust)
     if key in _cache: return _cache[key]
-    d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box; x, y, w, h = x + 10, y + 6, w - 20, h - 12
     def cut(f, mode):
         im = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 108), Image.LANCZOS)
-        full = Image.new(mode, (256, 256)); full.paste(im, (0, 0)); full.paste(im.transpose(Image.FLIP_TOP_BOTTOM), (0, 108)); full.paste(im, (0, 216 - 0)) if False else None
+        full = Image.new(mode, (256, 256)); fl = im.transpose(Image.FLIP_TOP_BOTTOM)
+        for k in range(3): full.paste(im if k % 2 == 0 else fl, (0, k * 108))
         return full
     a = np.asarray(cut("Color.jpg", "RGB"), np.float32)
     if tint is not None:
@@ -95,4 +96,34 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
     orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
     m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / kante_m)
+    _cache[key] = m; return m
+
+
+def plank_crops(mid, n=5, trim=4):
+    """Zeilen einzelner Bretter (Hoehe, y0) aus einer Bretterwand-Textur: Luminanzminima = Fugen."""
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"
+    lum = np.asarray(Image.open(d + "Color.jpg").convert("L"), np.float32).mean(1)
+    k = np.ones(5) / 5; sm = np.convolve(lum, k, "same"); H = len(sm)
+    mins = [i for i in range(3, H - 3) if sm[i] < sm[i - 3:i + 4].min() + 1e-6 and sm[i] < sm.mean() * 0.8]
+    segs = []; last = 0
+    for i in mins:
+        if i - last >= 30: segs.append((last + trim, i - last - 2 * trim))
+        last = i
+    segs.sort(key=lambda s: -s[1]); return sorted(segs[:n])
+
+
+def plank_mat(mid, seg, name, tint=None, zust="heil", breite_m=1.0, hoehe_m=0.135):
+    """Mat fuer ein Brett (Breite 1 m x Hoehe 0,135 m aus einer Texturzeile), nicht quadratisch."""
+    key = ("plank", mid, seg, name, tint, zust)
+    if key in _cache: return _cache[key]
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"; y, h = seg; W = 1024; Hh = int(W * hoehe_m / breite_m)
+    def cut(f, mode): return Image.open(d + f).convert(mode).crop((0, y, W, y + h)).resize((W, Hh), Image.LANCZOS)
+    a = np.asarray(cut("Color.jpg", "RGB"), np.float32)
+    if tint is not None:
+        lum = a.mean(2, keepdims=True) / 255.0; a = np.clip(lum * 1.2 * np.array(tint, np.float32) + (a - a.mean(2, keepdims=True)) * 0.35, 0, 255)
+    if zust != "heil": a = a * 0.85
+    nm = cut("NormalGL.jpg", "RGB"); ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
+    ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
+    orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
+    m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / breite_m)
     _cache[key] = m; return m

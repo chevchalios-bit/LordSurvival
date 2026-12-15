@@ -90,14 +90,21 @@ def defs(art, zust):
     elif art == "beton":
         D["P"] = C.mat("Concrete034", 2.0, v, (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)
     elif art == "holz":
-        tints = [(158, 118, 80), (176, 134, 92), (138, 102, 70)]
-        D["M"] = [C.mat("Planks037A", 0.6, v, t, name="ls_schalung_%d_%s" % (k, v), seed=k) for k, t in enumerate(tints)]
+        segs = C.plank_crops("Planks040", n=5)
+        tints = [(176, 138, 98), (190, 150, 108), (160, 124, 90), (182, 140, 100), (150, 118, 84)] if v == "heil" else [(120, 108, 96), (108, 96, 86), (132, 118, 104), (100, 90, 80), (124, 112, 98)]
+        D["M"] = [C.plank_mat("Planks040", sg, "ls_brett_%d_%s" % (k, v), tints[k % 5], v) for k, sg in enumerate(segs)]
+        D["KERN"] = C.flach((54, 44, 36) if v == "heil" else (44, 38, 32), "ls_holzgrund_" + v, 0.9)
+        D["NAGEL"] = C.flach((44, 44, 48), "ls_nagel", 0.5, 1.0)
     elif art == "fliese":
         tints = [(236, 234, 226), (228, 228, 220), (241, 239, 231)] if v == "heil" else [(190, 184, 166), (170, 164, 148), (200, 194, 176)]
         D["M"] = [C.flach(t, "ls_fliese_%d_%s" % (k, v), rough=0.12 if v == "heil" else 0.45) for k, t in enumerate(tints)]
         D["FUGE"] = C.flach((120, 116, 108), "ls_fuge", 0.9)
     elif art == "wellblech":
-        D["P"] = C.mat("Metal027", 1.0, v, (122, 130, 126), name="ls_wellblech_" + v)
+        if v == "heil":
+            D["PL"] = [C.flach(c, "ls_zink_%d" % k, 0.32, 1.0) for k, c in enumerate([(172, 178, 182), (160, 166, 170), (182, 186, 188)])]
+        else:
+            D["PL"] = [C.mat("Metal064", 0.9, v, t, name="ls_wb_rost_%d" % k, seed=k) for k, t in enumerate([(170, 150, 140), (140, 120, 110), (190, 170, 155)])]
+        D["KERN"] = C.flach((60, 62, 64), "ls_unterkonstr", 0.6, 1.0); D["SCHR"] = C.flach((70, 72, 76), "ls_schraube", 0.4, 1.0)
     return D
 
 
@@ -121,16 +128,19 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
                     if not hit((cx - .01, cy - .01, cx + .01, cy + .01), excl):
                         m.tube(D["DUNKEL"], (cx, cy, 0.5 - amp * 0.0 - 0.0035), (cx, cy, 0.5 - 0.0005), 0.011, segs=10, col=False)
     elif art == "holz":
-        for i in range(9):
-            yb = i * 0.105; yt = yb + 0.135
+        for i in range(8):
+            yb = i * 0.1275; yt = yb + 0.1325
             xs = [-0.5, 0.5]
-            if rng.random() < 0.7: c = -0.45 + 0.9 * rng.random(); xs = [-0.5, c - 0.002, c + 0.002, 0.5]
+            if rng.random() < 0.6: c = -0.45 + 0.9 * rng.random(); xs = [-0.5, c - 0.002, c + 0.002, 0.5]
             for a, b_ in zip(xs[::2], xs[1::2]) if len(xs) == 4 else [(xs[0], xs[1])]:
                 bb = (a, yb, b_, min(yt, 1.0))
                 if bb[2] <= x0 or bb[0] >= x1 or bb[3] <= y0 or bb[1] >= y1 or hit(bb, excl): continue
                 mk = m.mark(); mt = D["M"][int(rng.integers(len(D["M"])))]
-                m.box(mt, a, b_, 0.0, min(0.135, 1.0 - yb), 0.0, 0.016, ch=0.002, col=False)
-                m.xform(mk, p2.rot_x(0.07), (0.0, yb, ZC - 0.002 + (amp * rng.random() if zust != "heil" else 0)))
+                m.box(mt, a, b_, 0.0, min(0.1325, 1.0 - yb), 0.0, 0.018, ch=0.0025, col=False)
+                m.xform(mk, p2.rot_x(0.05 + (0.03 * rng.random() if zust != "heil" else 0)), (0.0, yb, ZC - 0.002 + (amp * rng.random() if zust != "heil" else 0)))
+                for nx in (-0.42, -0.14, 0.14, 0.42):
+                    if a + 0.02 < nx < b_ - 0.02 and not hit((nx - .01, yb + .05, nx + .01, yb + .09), excl):
+                        m.tube(D["NAGEL"], (nx, yb + 0.066, ZC + 0.014), (nx, yb + 0.066, ZC + 0.0205), 0.0045, segs=8, col=False)
     elif art == "fliese":
         cw, chh = 0.2, 0.25
         for i in range(5):
@@ -140,24 +150,35 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
                 mt = D["M"][int(rng.integers(len(D["M"])))]
                 m.box(mt, b[0], b[2], b[1], b[3], ZC - 0.003, 0.5 - 0.0015 - (rng.random() * 0.002 if zust != "heil" else 0), ch=0.0015, col=False)
     elif art == "wellblech":
-        pitch = 0.108
-        for k in range(-1, int(1.0 / pitch) + 1):
-            xa = -0.5 + k * pitch
-            prof = [(xa, ZC), (xa + 0.018, 0.5), (xa + 0.054, 0.5), (xa + 0.072, ZC), (xa + 0.108, ZC)]
-            for (p0, z0_), (p1, z1_) in zip(prof, prof[1:]):
-                if p1 <= -0.5 or p0 >= 0.5: continue
-                a0, a1 = max(p0, -0.5), min(p1, 0.5)
-                za = z0_ + (z1_ - z0_) * (a0 - p0) / max(p1 - p0, 1e-6); zb = z0_ + (z1_ - z0_) * (a1 - p0) / max(p1 - p0, 1e-6)
+        wave = 1.0 / 12; zb = ZC + 0.004; dep = 0.019; nseg = 4
+        for pn in range(2):                      # zwei Tafeln je 0,5 m, leichter Versatz in der Hoehe
+            mt = D["PL"][int(rng.integers(len(D["PL"])))]
+            xa, xb = -0.5 + pn * 0.5, pn * 0.5 + (0.0 if pn else 0.0)
+            xa, xb = (-0.5, 0.0) if pn == 0 else (0.0, 0.5)
+            lift = 0.002 if pn else 0.0
+            pts = [xa + (xb - xa) * k / (6 * nseg) for k in range(6 * nseg + 1)]
+            for k in range(len(pts) - 1):
+                a0, a1 = pts[k], pts[k + 1]
+                za = zb + lift + dep * 0.5 * (1 - math.cos(2 * math.pi * (a0 - xa) / wave)) * 0.5
+                zc = zb + lift + dep * 0.5 * (1 - math.cos(2 * math.pi * (a1 - xa) / wave)) * 0.5
+                if a1 <= x0 or a0 >= x1: continue
                 blk = sorted([(r[1], r[3]) for r in excl if not (a1 <= r[0] or a0 >= r[2])])
-                ys = [y0]; segs = []
-                cur = y0
+                segs = []; cur = y0
                 for (b0, b1) in blk:
                     if b0 > cur: segs.append((cur, min(b0, y1)))
                     cur = max(cur, b1)
                 if cur < y1: segs.append((cur, y1))
-                for (ya, yb) in segs:
-                    if yb - ya < 0.01: continue
-                    m.quad(D["P"], (a0, ya, za), (a1, ya, zb), (a1, yb, zb), (a0, yb, za), hint=np.array([0, 0, 1.0]))
+                for (ya, yb_) in segs:
+                    if yb_ - ya < 0.01: continue
+                    m.quad(mt, (a0, ya, za), (a1, ya, zc), (a1, yb_, zc), (a0, yb_, za), hint=np.array([0, 0, 1.0]))
+            for yy in (0.2, 0.8):                # Schrauben mit Dichtscheibe auf den Wellenbergen
+                for k in range(6):
+                    sx = xa + (k + 0.5) * wave * 0.5 * 2 / 2 * 1.0 + wave * 0.5 * 0
+                    sx = xa + k * wave + wave * 0.5
+                    if x0 < sx < x1 and y0 < yy < y1 and not hit((sx - .01, yy - .01, sx + .01, yy + .01), excl):
+                        m.tube(D["SCHR"], (sx, yy, zb + lift + dep * 0.5 - 0.001), (sx, yy, zb + lift + dep * 0.5 + 0.007), 0.007, segs=8, col=False)
+        # Ueberlappung/Randprofil
+        m.box(D["PL"][0], -0.5, 0.5, 0.0, 0.012, ZC, ZC + 0.03, ch=0.002, col=False) if y0 <= 0.0 else None
 
 
 # ---------------- Bloecke ----------------
