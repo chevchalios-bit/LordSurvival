@@ -84,7 +84,7 @@ def defs(art, zust):
         D["M"] = [C.mat("Concrete034", 0.5, v, t, name="ls_klinker_%d_%s" % (k, v), strength=0.9, seed=k) for k, t in enumerate(tints)]
     elif art in ("putz_grau", "putz_ocker"):
         t = (206, 204, 198) if art == "putz_grau" else (214, 182, 128)
-        D["P"] = C.mat("Plaster001", 2.0, v, t, name="ls_%s_%s" % (art, v)); D["SOCKEL"] = C.mat("Concrete034", 2.0, v, (140, 138, 134), name="ls_putzsockel_" + v)
+        D["P"] = C.mat("Plaster001", 2.0, v, t, name="ls_%s_%s" % (art, v), strength=0.55); D["SOCKEL"] = C.mat("Concrete034", 2.0, v, (140, 138, 134), name="ls_putzsockel_" + v, strength=0.6)
         D["M"] = [C.mat("Concrete034", 0.5, v, t2, name="ls_unterbrick_%d" % k, seed=k) for k, t2 in enumerate([(140, 64, 44), (126, 56, 40), (152, 78, 54)])]
     elif art == "beton":
         D["P"] = C.mat("Concrete034", 2.0, v, (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)

@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 1249; geplant (Fehllisten, noch nicht gebaut): 88.
+**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 1289; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -7533,46 +7533,46 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_wandset_klinker_voll_1x1_beschaedigt | Wandset Klinker Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.003 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_klinker_voll_1x1_verwittert | Wandset Klinker Voll 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_klinker_voll_1x1_zerstoert | Wandset Klinker Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.003 m (B x H x T) | im Spiel |  |
-| ls_block_wandset_putz_grau_ecke_1x1 | Wandset Putz Grau Ecke 1X1 | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ecke_1x1_beschaedigt | Wandset Putz Grau Ecke 1X1 Beschaedigt | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ecke_1x1_verwittert | Wandset Putz Grau Ecke 1X1 Verwittert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ecke_1x1_zerstoert | Wandset Putz Grau Ecke 1X1 Zerstoert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ende_1x1 | Wandset Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ende_1x1_beschaedigt | Wandset Putz Grau Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ende_1x1_verwittert | Wandset Putz Grau Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_ende_1x1_zerstoert | Wandset Putz Grau Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_fenster_1x1 | Wandset Putz Grau Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_fenster_1x1_beschaedigt | Wandset Putz Grau Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_fenster_1x1_verwittert | Wandset Putz Grau Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_fenster_1x1_zerstoert | Wandset Putz Grau Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_sockel_1x1 | Wandset Putz Grau Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_sockel_1x1_beschaedigt | Wandset Putz Grau Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_sockel_1x1_verwittert | Wandset Putz Grau Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_sockel_1x1_zerstoert | Wandset Putz Grau Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_voll_1x1 | Wandset Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_voll_1x1_beschaedigt | Wandset Putz Grau Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_voll_1x1_verwittert | Wandset Putz Grau Voll 1X1 Verwittert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_grau_voll_1x1_zerstoert | Wandset Putz Grau Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ecke_1x1 | Wandset Putz Ocker Ecke 1X1 | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt | Wandset Putz Ocker Ecke 1X1 Beschaedigt | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ecke_1x1_verwittert | Wandset Putz Ocker Ecke 1X1 Verwittert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ecke_1x1_zerstoert | Wandset Putz Ocker Ecke 1X1 Zerstoert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ende_1x1 | Wandset Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ende_1x1_beschaedigt | Wandset Putz Ocker Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ende_1x1_verwittert | Wandset Putz Ocker Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_ende_1x1_zerstoert | Wandset Putz Ocker Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_fenster_1x1 | Wandset Putz Ocker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_fenster_1x1_beschaedigt | Wandset Putz Ocker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_fenster_1x1_verwittert | Wandset Putz Ocker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_fenster_1x1_zerstoert | Wandset Putz Ocker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_sockel_1x1 | Wandset Putz Ocker Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt | Wandset Putz Ocker Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_sockel_1x1_verwittert | Wandset Putz Ocker Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_sockel_1x1_zerstoert | Wandset Putz Ocker Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_voll_1x1 | Wandset Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_voll_1x1_beschaedigt | Wandset Putz Ocker Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_voll_1x1_verwittert | Wandset Putz Ocker Voll 1X1 Verwittert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
-| ls_block_wandset_putz_ocker_voll_1x1_zerstoert | Wandset Putz Ocker Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ecke_1x1 | Wandset Putz Grau Ecke 1X1 | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ecke_1x1_beschaedigt | Wandset Putz Grau Ecke 1X1 Beschaedigt | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ecke_1x1_verwittert | Wandset Putz Grau Ecke 1X1 Verwittert | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ecke_1x1_zerstoert | Wandset Putz Grau Ecke 1X1 Zerstoert | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ende_1x1 | Wandset Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ende_1x1_beschaedigt | Wandset Putz Grau Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ende_1x1_verwittert | Wandset Putz Grau Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ende_1x1_zerstoert | Wandset Putz Grau Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_fenster_1x1 | Wandset Putz Grau Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_fenster_1x1_beschaedigt | Wandset Putz Grau Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_fenster_1x1_verwittert | Wandset Putz Grau Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_fenster_1x1_zerstoert | Wandset Putz Grau Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_sockel_1x1 | Wandset Putz Grau Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_sockel_1x1_beschaedigt | Wandset Putz Grau Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_sockel_1x1_verwittert | Wandset Putz Grau Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_sockel_1x1_zerstoert | Wandset Putz Grau Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_voll_1x1 | Wandset Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_voll_1x1_beschaedigt | Wandset Putz Grau Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_voll_1x1_verwittert | Wandset Putz Grau Voll 1X1 Verwittert | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_voll_1x1_zerstoert | Wandset Putz Grau Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ecke_1x1 | Wandset Putz Ocker Ecke 1X1 | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt | Wandset Putz Ocker Ecke 1X1 Beschaedigt | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ecke_1x1_verwittert | Wandset Putz Ocker Ecke 1X1 Verwittert | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ecke_1x1_zerstoert | Wandset Putz Ocker Ecke 1X1 Zerstoert | 1.001 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ende_1x1 | Wandset Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ende_1x1_beschaedigt | Wandset Putz Ocker Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ende_1x1_verwittert | Wandset Putz Ocker Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_ende_1x1_zerstoert | Wandset Putz Ocker Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_fenster_1x1 | Wandset Putz Ocker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_beschaedigt | Wandset Putz Ocker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_verwittert | Wandset Putz Ocker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_zerstoert | Wandset Putz Ocker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_sockel_1x1 | Wandset Putz Ocker Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt | Wandset Putz Ocker Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_sockel_1x1_verwittert | Wandset Putz Ocker Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_sockel_1x1_zerstoert | Wandset Putz Ocker Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_voll_1x1 | Wandset Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_voll_1x1_beschaedigt | Wandset Putz Ocker Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_voll_1x1_verwittert | Wandset Putz Ocker Voll 1X1 Verwittert | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_ocker_voll_1x1_zerstoert | Wandset Putz Ocker Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_wandset_wellblech_ecke_1x1 | Wandset Wellblech Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
 | ls_block_wandset_wellblech_ecke_1x1_beschaedigt | Wandset Wellblech Ecke 1X1 Beschaedigt | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
 | ls_block_wandset_wellblech_ecke_1x1_verwittert | Wandset Wellblech Ecke 1X1 Verwittert | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |

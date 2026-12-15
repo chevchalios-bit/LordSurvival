@@ -119,13 +119,17 @@ def gleis(form, art, z):
         m.box(M["ROST"] if z != "heil" else M["STAHL"], -0.7, 0.7, SH + 0.52, SH + 0.6, 0.36, 0.48, ch=0.006, col=False)
     if form in ("weiche_links", "weiche_rechts"):
         s = -1 if form == "weiche_links" else 1
-        # abzweigende Schiene: leicht schraeg, Zunge an Zungenvorrichtung
-        for sx in (-G, G):
-            mk = m.mark(); schiene(m, M, 0.0, -0.5, 0.5)
-            m.xform(mk, p2.rot_y(s * 0.18), (sx, 0.0, 0.0))
-        m.box(M["STAHL"], s * (G - 0.2), s * (G + 0.1), SH + 0.3, SH + 0.34, -0.32, 0.1, ch=0.004, col=False)     # Zunge
-        m.box(M["BETON"] if art == "beton" else M["HOLZ"], s * 1.0, s * 1.25, SH, SH + 0.3, -0.45, -0.25, ch=0.01)   # Weichenantrieb
-        m.box(M["STAHL"], s * 0.9, s * 1.35, SH + 0.3, SH + 0.34, -0.47, -0.23, ch=0.004, col=False)
+        # Abzweig: Aussenschiene der Abzweigseite rueckt ab, Innenschiene kreuzt (Herzstueck), Zungenschiene mit Gelenk, Radlenker
+        mk = m.mark(); schiene(m, M, 0.0, -0.5, 0.5); m.xform(mk, p2.rot_y(s * 0.16), (s * G + s * 0.12, 0.0, 0.0))
+        mk = m.mark(); schiene(m, M, 0.0, -0.5, 0.5); m.xform(mk, p2.rot_y(s * 0.16), (s * (G - 0.45), 0.0, 0.0))
+        for zc in (-0.25, 0.25):
+            m.box(M["STAHL"], s * (G - 0.62), s * (G + 0.3), SH + 0.285, SH + 0.31, zc - 0.07, zc + 0.07, ch=0.004, col=False)
+        m.box(M["STAHL"], s * (G - 0.24), s * (G - 0.08), SH + 0.44, SH + 0.5, -0.4, -0.1, ch=0.012, col=False)             # Zungenspitze
+        m.box(M["ROST"], s * (G - 0.3), s * (G - 0.2), SH + 0.31, SH + 0.45, -0.44, -0.38, ch=0.004, col=False)             # Zungengelenk
+        m.box(M["STAHL"], s * 0.1, s * 0.16, SH + 0.3, SH + 0.38, 0.05, 0.45, ch=0.004, col=False)                           # Radlenker
+        m.box(M["BETON"] if art == "beton" else M["HOLZ"], s * 1.05, s * 1.3, SH, SH + 0.3, -0.45, -0.2, ch=0.01)             # Weichenantrieb
+        m.box(M["STAHL"], s * 0.95, s * 1.4, SH + 0.3, SH + 0.34, -0.47, -0.17, ch=0.004, col=False)
+        m.box(M["STAHL"], s * 0.7, s * 1.05, SH + 0.31, SH + 0.34, -0.36, -0.33, ch=0.004, col=False)                        # Stellstange
     if form == "uebergang":   # Bohlenbelag zwischen und neben den Schienen
         for i in range(8):
             zc = -0.4375 + i * 0.125

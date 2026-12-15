@@ -1,7 +1,7 @@
 {
- "stand": "15.12.2026 14:48",
- "aktiv": 1249,
- "zurueckgezogen": 229,
+ "stand": "15.12.2026 15:18",
+ "aktiv": 1289,
+ "zurueckgezogen": 189,
  "nur_billboards_emblems": 121,
  "familien": {
   "Theken/Gastro": {
@@ -44,15 +44,15 @@
    ]
   },
   "Dach/Fassade/Wand": {
-   "bloecke": 144,
-   "basen": 106,
-   "zustaende_je_basis": 1.34,
+   "bloecke": 176,
+   "basen": 114,
+   "zustaende_je_basis": 1.53,
    "basen_nur_ein_zustand": 94,
    "zustaende": {
-    "heil": 108,
-    "beschaedigt": 12,
-    "verwittert": 12,
-    "zerstoert": 12
+    "heil": 116,
+    "beschaedigt": 20,
+    "verwittert": 20,
+    "zerstoert": 20
    },
    "duenne_basen": [
     "ablaufrinne_ecke",
@@ -415,6 +415,40 @@
     "werkstueckpalette"
    ]
   },
+  "Fenster/Glas": {
+   "bloecke": 47,
+   "basen": 27,
+   "zustaende_je_basis": 1.74,
+   "basen_nur_ein_zustand": 17,
+   "zustaende": {
+    "heil": 27,
+    "beschaedigt": 5,
+    "verwittert": 5,
+    "zerstoert": 5,
+    "zerbrochen": 3,
+    "loch": 1,
+    "offen": 1
+   },
+   "duenne_basen": [
+    "dach_oberlicht_klappe",
+    "erker_fenster_putz",
+    "fassade_fachwerk_fenster",
+    "fenster_dach",
+    "fenster_doppel",
+    "fenster_drehkipp",
+    "fenster_keller_kipp",
+    "fenster_schiebe",
+    "fenster_vernagelt",
+    "fensterladen_holz",
+    "flugplatz_tower_fenster",
+    "gaube_satteldach",
+    "gaube_schlepp",
+    "jva_wachturm_fenster",
+    "kirche_spitzbogen_fenster",
+    "laden_schaufenster",
+    "schaufenster_ecke"
+   ]
+  },
   "Props/Haushalt": {
    "bloecke": 43,
    "basen": 42,
@@ -468,40 +502,6 @@
     "truhe_militaer",
     "verteilerschrank_breit",
     "verteilerschrank_schmal"
-   ]
-  },
-  "Fenster/Glas": {
-   "bloecke": 39,
-   "basen": 25,
-   "zustaende_je_basis": 1.56,
-   "basen_nur_ein_zustand": 17,
-   "zustaende": {
-    "heil": 25,
-    "zerbrochen": 3,
-    "beschaedigt": 3,
-    "verwittert": 3,
-    "zerstoert": 3,
-    "loch": 1,
-    "offen": 1
-   },
-   "duenne_basen": [
-    "dach_oberlicht_klappe",
-    "erker_fenster_putz",
-    "fassade_fachwerk_fenster",
-    "fenster_dach",
-    "fenster_doppel",
-    "fenster_drehkipp",
-    "fenster_keller_kipp",
-    "fenster_schiebe",
-    "fenster_vernagelt",
-    "fensterladen_holz",
-    "flugplatz_tower_fenster",
-    "gaube_satteldach",
-    "gaube_schlepp",
-    "jva_wachturm_fenster",
-    "kirche_spitzbogen_fenster",
-    "laden_schaufenster",
-    "schaufenster_ecke"
    ]
   },
   "Zaun/Mauer": {
@@ -818,12 +818,12 @@
   "Kurbel/Tor-Technik": 1
  },
  "zustaende_gesamt": {
-  "heil": 782,
-  "verwittert": 199,
-  "beschaedigt": 105,
+  "heil": 792,
+  "verwittert": 209,
+  "beschaedigt": 115,
   "offen": 70,
+  "zerstoert": 33,
   "zerbrochen": 24,
-  "zerstoert": 23,
   "schief": 7,
   "dunkel": 7,
   "hell": 7,
