@@ -90,3 +90,6 @@ Alle Schilder verwittert, verblasst (S19 a, nichts leuchtet), in Zerstört schie
 Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.
 
 **Korrektur 15.12. 12:10 (Lord):** Hebebühne passte nicht in den 9×2-m-Streifen. Werkhalle jetzt 10×11 m mit zwei Hebebühnen (je 2,8×5,2 m plus Auto) im hinteren Teil, davor ≥ 3,8 m Rangierfläche hinter dem Rolltor 4×3, Reifenregal an der Rückwand, Werkbank an der Ostwand; Büro 5×8 mit Obergeschoss, Vordach 10×3. Siehe bilder_v3/06.png.
+
+## 7. Varianten und Verfall
+Mind. 3 Layout-Varianten nach den Achsen in `VERFALLSSTUFEN.md` (hier konkrete Varianten eintragen, [Offen] solange nicht geplant). Je Layout Verfallsstufen **V0 intakt, V1 leicht, V2 mittel, V3 stark verfallen** (+ zerstört/völlig zerstört nach Master) mit den Bruch-, Dach-, Decken-, Schutt- und Überwuchsblöcken aus `VERFALLSSTUFEN.md`; Besonderheiten dieses Gebäudes (z. B. Kran, Silo, Becken, Turm, Glasfront) in Abschnitt 5 als Block-Zeilen ergänzen. Fenster/Türen sind eigene Blöcke.

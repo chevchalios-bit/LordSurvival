@@ -74,3 +74,5 @@ Asphalt/Schotter überall wo sinnvoll, beliebige Grundstücksgrößen/-formen, G
 - **Lord 15.12. 20:43 Markenfarben:** frei wählbar, nur Lursch's 3D Druck (bb_48, Blatt 28) = Grün.
 
 - **Lord 15.12. 20:06 FEST:** Fenster und Türen sind eigene Blöcke, nie Wandblöcke mit Öffnung. In Bau-Blättern, Blockbedarf und Mega-Prompt-Hinweisen so führen.
+
+- **Lord 15.12. 20:09:** je Gebäude mehrere Varianten, jeweils leicht/mittel/stark verfallen (V1–V3), siehe `VERFALLSSTUFEN.md`, Abschnitt 7 in allen Bau-Blättern.
