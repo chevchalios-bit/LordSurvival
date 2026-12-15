@@ -216,12 +216,72 @@ def _pad(b, f=b"\0"):
     while len(b) % 4: b += f
     return b
 
+
+# ---------------------------------------------------------------- Texturatlas (Leistung: je Block <= 7 Surfaces, Koordinator 16.12.)
+# modus None = alte Einzelmaterialien; "sammeln" = nur Materialien erfassen; "nutzen" = je Zustand EIN Atlas, alle Seiten-Slots teilen ihn.
+ATLAS = {"modus": None, "reg": {}, "fertig": {}}
+_SP, _TP = 4, 8      # Polster (Pixel) um Steinzellen / Kachelzellen gegen Mip-Bluten
+def _akey(name): return "verw" if name.endswith(("_verwittert", "_beschaedigt", "_zerstoert")) else "heil"
+
+def _atlas_bauen(key):
+    if key in ATLAS["fertig"]: return ATLAS["fertig"][key]
+    mats = sorted(ATLAS["reg"][key].values(), key=lambda m: (not getattr(m, "brick", False), m.name))
+    W = 2048; st = [m for m in mats if getattr(m, "brick", False)]; tl = [m for m in mats if not getattr(m, "brick", False)]
+    cs = (256 + 2 * _SP, 80 + 2 * _SP); ct = (256 + 2 * _TP, 256 + 2 * _TP)
+    ns = W // cs[0]; nt = W // ct[0]; rs = -(-len(st) // ns); rt = -(-len(tl) // nt)
+    H = (rs * cs[1] + rt * ct[1] + 3) // 4 * 4
+    A = np.full((H, W, 3), 128, np.uint8); Nn = np.zeros((H, W, 3), np.uint8); Nn[..., 0] = 128; Nn[..., 1] = 128; Nn[..., 2] = 255
+    O = np.zeros((H, W, 3), np.uint8); O[..., 0] = 255; O[..., 1] = 200
+    rects = {}
+    def tex(m):
+        a, n, o = m.custom if m.custom else material_set(m.setname, m.tint, tag=m.tag)
+        return [Image.open(io.BytesIO(b)).convert("RGB") for b in (a, n, o)]
+    def paste(arrs, x, y, w, h, pad, mode):
+        for dst, im in zip((A, Nn, O), arrs):
+            p = np.pad(np.asarray(im), ((pad, pad), (pad, pad), (0, 0)), mode=mode); dst[y:y + h + 2 * pad, x:x + w + 2 * pad] = p
+    for i, m in enumerate(st):
+        x = (i % ns) * cs[0]; y = (i // ns) * cs[1]; rects[m.name] = ("brick", x, y)
+        paste([im.resize((256, 80), Image.LANCZOS) for im in tex(m)], x, y, 256, 80, _SP, "edge")
+    y0 = rs * cs[1]
+    for i, m in enumerate(tl):
+        x = (i % nt) * ct[0]; y = y0 + (i // nt) * ct[1]; rects[m.name] = ("tile", x, y)
+        k = (1.0 / m.uv) if getattr(m, "uv", 0) else 1.0; arrs = []
+        for im in tex(m):
+            w_, h_ = im.size
+            if k < 0.999:
+                n_ = max(1, int(round(1.0 / k))); t = im.resize((256 // n_, 256 // n_), Image.LANCZOS); full = Image.new("RGB", (256, 256))
+                for a_ in range(n_):
+                    for b_ in range(n_): full.paste(t, (a_ * (256 // n_), b_ * (256 // n_)))
+                arrs.append(full)
+            else: arrs.append(im.crop((0, 0, int(w_ / k), int(h_ / k))).resize((256, 256), Image.LANCZOS))
+        paste(arrs, x, y, 256, 256, _TP, "wrap")
+    am = Mat("ls_wandset_atlas_" + key, "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)
+    r = dict(mat=am, rects=rects, W=W, H=H); ATLAS["fertig"][key] = r
+    print("Atlas", key, W, H, len(st), "Steine", len(tl), "Kachelzellen", flush=True); return r
+
+def _atlas_uv(atl, mat, Pa, Na, Ta):
+    r = atl["rects"].get(mat.name)
+    if r is None: return Ta, False
+    W, H = atl["W"], atl["H"]; kind, x0, y0 = r
+    if kind == "brick":
+        u = np.clip(Ta[:, 0], 0, 1); v = np.clip(Ta[:, 1], 0, 1)
+        return np.stack([(x0 + _SP + u * 256) / W, (y0 + _SP + v * 80) / H], 1).astype(np.float32), True
+    ax = np.argmax(np.abs(Na), axis=1); u = np.where(ax == 0, Pa[:, 2], Pa[:, 0]) + 0.5; v = np.where(ax == 1, Pa[:, 2] + 0.5, 1.0 - Pa[:, 1])
+    u = np.clip(u, 0, 1); v = np.clip(v, 0, 1)
+    return np.stack([(x0 + _TP + u * 256) / W, (y0 + _TP + v * 256) / H], 1).astype(np.float32), True
+
 SEITEN = [False]   # Lord 15.12. 21:21: je Blockseite eigener Material-Slot (seite_px/nx/py/ny/pz/nz, bruch)
 _BRUCH_MATS = ("ls_ziegelwand", "ls_innenputz", "ls_unterkonstr", "ls_pfette", "ls_innenblech")
 
 
 def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=None, empties=None, extras=None):
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
+    ATL = None
+    if ATLAS["modus"]:
+        key = _akey(name); allm = [m for ms in [mesh] + list((parts or {}).values()) for m in ms.prims]
+        if ATLAS["modus"] == "sammeln":
+            ATLAS["reg"].setdefault(key, {}).update({m.name: m for m in allm}); return dict(name=name, dreiecke=0, bytes=0)
+        ATL = _atlas_bauen(key)
     buf = bytearray(); views = []; accs = []; images = []; textures = []; materials = []; prims = []
     def add_view(data, target=None):
         while len(buf) % 4: buf.append(0)
@@ -247,12 +307,17 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
             acc = {}; first_brick = next((mt for mt in ms.prims if mt.name.startswith("ls_klinker")), None)
             for mat, d in ms.prims.items():
                 Pa = np.array(d["P"], np.float32); Na = np.array(d["N"], np.float32); Ta = np.array(d["T"], np.float32); Ia = np.array(d["I"], np.uint32).reshape(-1, 3)
+                at_mat = None
+                if ATL is not None:
+                    Ta, ok_ = _atlas_uv(ATL, mat, Pa, Na, Ta)
+                    if ok_: at_mat = ATL["mat"]
                 ax_ = np.argmax(np.abs(Na[Ia[:, 0]]), axis=1); sg = Na[Ia[:, 0], ax_] > 0
                 for k, tri in enumerate(Ia):
                     sd = ("p" if sg[k] else "n") + "xyz"[ax_[k]]
                     if mat.name.startswith(_BRUCH_MATS): sd = "bruch"
                     stone = sd == "px" and float(Pa[tri][:, 0].min()) >= 0.494 and float(np.linalg.norm(np.cross(Pa[tri[1]] - Pa[tri[0]], Pa[tri[2]] - Pa[tri[0]])) / 2) > 0.0025      # Sichtflaeche eines Steins an der Eck-Stirnseite behaelt den eigenen Steinmix (Bild-QS 15.12. 22:04)
                     mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and not stone and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
+                    if at_mat is not None: mt = at_mat
                     D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[]))
                     o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3)
             items = [(mt, sd, d) for (mt, sd), d in acc.items()]

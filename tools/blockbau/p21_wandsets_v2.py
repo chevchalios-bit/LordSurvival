@@ -570,7 +570,7 @@ def block(art, form, zust):
         pool = _steinpool(); boxes = [e[1] for e in pool][:6]
         sel = [pool[k] for k in rng.permutation(len(pool))[:24]]        # je Block 24 aus >= 30 fleckenfreien Einzelsteinen (GLB-Groesse)
         D["M"] = [C.crop_mat("Bricks097", bx, "ls_klinker2_%s_%s" % (nm_, v), 0.24, tint=tn, zust=v) for nm_, bx, tn, gr in sel]; D["MG"] = [gr for _, _, _, gr in sel]
-        D["KERN"] = C.mat("Concrete034", 0.5, v, (168, 160, 140) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
+        D["KERN"] = C.mat("Concrete034", 0.5, v, (116, 108, 96) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
         D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
         D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75
     elif art in ("beton", "stahlbeton"):
@@ -713,6 +713,12 @@ def kern_h(m, D, art, y1, remF, remT, form):
 
 
 def main():
+    if os.environ.get("LS_ATLAS", "1") == "1":
+        glbbau.ATLAS["modus"] = "sammeln"; _main_lauf(); P.LOG.clear(); _RECENT.clear(); glbbau.ATLAS["modus"] = "nutzen"
+    _main_lauf()
+
+
+def _main_lauf():
     arten = [a for a in sys.argv[1:] if a in ("klinker", "holz", "wellblech", "beton", "stahlbeton")] or ["klinker", "holz", "wellblech"]
     for art in arten:
         for form in FORMEN:

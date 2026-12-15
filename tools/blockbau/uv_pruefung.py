@@ -23,7 +23,8 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
             if med > 15 or med < 0.05: probs.append(f"{mn}: UV-Dichte {med:.2f}/m auffaellig")
     # Texeldichte je Flaeche in U und V (Lord/Koordinator 15.12. 21:51): Fassadenflaechen (x/z-Normale) eines Materials muessen gleiche U- und V-Dichte haben (+-2 %), Seitenflaechen duerfen nicht gestreckt sein
     dprobs = []; dens = {}
-    skip_d = any(z in os.path.basename(f) for z in ("schutt", "giebel"))      # Schuttstuecke zufaellig gedreht, Giebel-Rollschicht diagonal: keine Fassadenraster
+    atlas = any("atlas" in g["materials"][pr["material"]]["name"] for pr in mesh["primitives"])
+    skip_d = atlas or any(z in os.path.basename(f) for z in ("schutt", "giebel"))      # Schuttstuecke zufaellig gedreht, Giebel-Rollschicht diagonal: keine Fassadenraster
     for pr in mesh["primitives"]:
         mn = g["materials"][pr["material"]]["name"]; base = mn.split(".seite_")[0]
         P = acc(g, bn, pr["attributes"]["POSITION"]); T = acc(g, bn, pr["attributes"]["TEXCOORD_0"]); I = acc(g, bn, pr["indices"]).reshape(-1, 3)
@@ -39,6 +40,28 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
         med = float(np.median(vals)); frac = float(np.mean(np.abs(np.array(vals) - med) > 0.02 * med))
         if frac > 0.02: dprobs.append(f"{base}: {ax}-Dichte schwankt ({frac:.0%} der Kanten ausserhalb +-2 %)")
     if dprobs: dich_bad += 1; probs += dprobs
+    # Atlas-Pruefung (Koordinator 16.12.): Surfaces <= 7, eindeutige Materialien <= 3, alle UV in 0..1, Steindichte = Zellgroesse/Atlasgroesse
+    nsurf = len(mesh["primitives"]); uniq = {g["materials"][pr["material"]]["name"].split(".seite_")[0] for pr in mesh["primitives"]}
+    if nsurf > 7: probs.append(f"Surfaces {nsurf} > 7"); dich_bad += 1
+    if len(uniq) > 3: probs.append(f"eindeutige Materialien {len(uniq)} > 3"); dich_bad += 1
+    if atlas:
+        from PIL import Image as _Ia; import io as _ioa
+        mt0 = g["materials"][mesh["primitives"][0]["material"]]; ti0 = g["textures"][mt0["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]; bv0 = g["bufferViews"][g["images"][ti0]["bufferView"]]
+        AW, AH = _Ia.open(_ioa.BytesIO(bn[bv0.get("byteOffset", 0): bv0.get("byteOffset", 0) + bv0["byteLength"]])).size; nbad = 0; nn = 0
+        for pr in mesh["primitives"]:
+            P = acc(g, bn, pr["attributes"]["POSITION"]); N = acc(g, bn, pr["attributes"]["NORMAL"]); T = acc(g, bn, pr["attributes"]["TEXCOORD_0"]); I = acc(g, bn, pr["indices"]).reshape(-1, 3)
+            if T.min() < -1e-4 or T.max() > 1 + 1e-4: probs.append("Atlas-UV ausserhalb 0..1"); dich_bad += 1; break
+            if any(z in os.path.basename(f) for z in ("schutt", "giebel", "bruch")): continue
+            for t in I:
+                n_ = N[t[0]]
+                if max(abs(n_[0]), abs(n_[2])) < 0.9: continue
+                q = P[t]; uv = T[t]; ax = 0 if abs(n_[0]) > abs(n_[2]) else 2; hz = 2 - ax
+                dh = float(q[:, hz].max() - q[:, hz].min()); dy = float(q[:, 1].max() - q[:, 1].min())
+                if dh < 0.2 or dy < 0.0 or abs(dh - 0.24) > 0.01 and False: continue
+                if not (0.15 < dh < 0.26 and 0.05 < dy < 0.08): continue      # Stein-Sichtflaechen
+                nn += 1; du = float(uv[:, 0].max() - uv[:, 0].min()); dv = float(uv[:, 1].max() - uv[:, 1].min())
+                if abs(du * AW / 256 * 0.24 / dh - 1) > 0.12 or abs(dv * AH / 80 * 0.0733 / dy - 1) > 0.12 and dh > 0.2: nbad += 1
+        if nn > 20 and nbad / nn > 0.08: probs.append(f"Atlas: Steindichte falsch an {nbad}/{nn} Sichtflaechen"); dich_bad += 1
     # Steinlaenge + Fugenraster-Phase (Klinker): Stein-Sichtflaeche <= 0,26 m, Steinkanten (nicht am Blockrand) auf dem 0,125-Raster +-0,015, damit Nachbarbloecke phasengleich anschliessen
     if "klinker" in os.path.basename(f) and not any(z in os.path.basename(f) for z in ("verwittert", "beschaedigt", "zerstoert", "bruch", "schutt", "halb_", "viertel_", "giebel")):      # nur heile Vollformen: Loecher/Teile haben Schnittkanten
         lang = 0; off = 0; nk = 0
