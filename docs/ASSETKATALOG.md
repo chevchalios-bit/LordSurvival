@@ -6,6 +6,8 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 
 ## 1. Regeln
 
+**Qualitätsgrenze (Lord 15.12. 12:09): Mindestqualität 9–10 von 10 für ALLES.** Jede Abgabe vorher ehrlich bewerten, Zahl in den QS_CHECK, nur bei 9–10 abgeben (vorher 8).
+
 **Ablage**
 - Roh (unverändert) auf Lords PC: `I:\LordSurvival\_quellen\<art>\…`. Fab-Gratispakete: `_quellen\texturen\fab_gratis\<paket>\`.
 - Umgewandelt (Godot-fertig, mit Vorschaubildern): Projektdateien `lordsurvival/assets/<bereich>/…`.
