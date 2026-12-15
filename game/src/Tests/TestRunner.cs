@@ -173,7 +173,8 @@ public static partial class TestRunner
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in MusterhausTest.Run()) Check(n, ok, d);   // Musterhaus R1f: Zaun, Brennzelle, Straße (Lord 9.12.)
-        foreach (var (n, ok, d) in GeneratorMatsTest.Run()) Check(n, ok, d);   // Musterhaus-Baustoffe nur für den Generator (Ober-QS 9.12.)   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
+        foreach (var (n, ok, d) in GeneratorMatsTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in EndgrafikTest.Run()) Check(n, ok, d);   // Endgrafik Stufe 2/3 (Master v19 04a/04b, Nachtrag M)   // Musterhaus-Baustoffe nur für den Generator (Ober-QS 9.12.)   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
