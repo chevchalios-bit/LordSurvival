@@ -10,6 +10,8 @@ from glbbau import Mesh
 import p2_ausstattung as p2
 import cc0mat as C
 
+import glbbau
+glbbau.SEITEN[0] = True
 ZC = 0.49; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
 FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets

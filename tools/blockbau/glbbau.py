@@ -206,6 +206,10 @@ def _pad(b, f=b"\0"):
     while len(b) % 4: b += f
     return b
 
+SEITEN = [False]   # Lord 15.12. 21:21: je Blockseite eigener Material-Slot (seite_px/nx/py/ny/pz/nz, bruch)
+_BRUCH_MATS = ("ls_ziegelwand", "ls_innenputz", "ls_unterkonstr", "ls_pfette", "ls_innenblech")
+
+
 def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=None, empties=None, extras=None):
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
     buf = bytearray(); views = []; accs = []; images = []; textures = []; materials = []; prims = []
@@ -227,16 +231,31 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         img_idx[key] = len(textures) - 1; return img_idx[key]
     def build_prims(ms):
         out = []
-        for mat, d in ms.prims.items():
+        items = []
+        if not SEITEN[0]: items = [(mat, None, d) for mat, d in ms.prims.items()]
+        else:
+            acc = {}; first_brick = next((mt for mt in ms.prims if mt.name.startswith("ls_klinker")), None)
+            for mat, d in ms.prims.items():
+                Pa = np.array(d["P"], np.float32); Na = np.array(d["N"], np.float32); Ta = np.array(d["T"], np.float32); Ia = np.array(d["I"], np.uint32).reshape(-1, 3)
+                ax_ = np.argmax(np.abs(Na[Ia[:, 0]]), axis=1); sg = Na[Ia[:, 0], ax_] > 0
+                for k, tri in enumerate(Ia):
+                    sd = ("p" if sg[k] else "n") + "xyz"[ax_[k]]
+                    if mat.name.startswith(_BRUCH_MATS): sd = "bruch"
+                    mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
+                    D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[]))
+                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2])
+            items = [(mt, sd, d) for (mt, sd), d in acc.items()]
+        for mat, sd, d in items:
             P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)
-            if mat in mat_idx: mi_i = mat_idx[mat]
+            mk_ = (mat, sd)
+            if mk_ in mat_idx: mi_i = mat_idx[mk_]
             else:
                 a, n, o = mat.custom if mat.custom else material_set(mat.setname, mat.tint, tag=mat.tag)
                 tid = f"{mat.name}_{mat.setname}_{mat.tint}_{mat.tag}"
-                mi = dict(name=mat.name, doubleSided=True if mat.double else False, pbrMetallicRoughness=dict(baseColorTexture=dict(index=add_tex(a, tid + "_albedo")), metallicFactor=mat.metal, roughnessFactor=mat.rough,
+                mi = dict(name=mat.name + ("" if sd is None else ".seite_" + sd), doubleSided=True if mat.double else False, pbrMetallicRoughness=dict(baseColorTexture=dict(index=add_tex(a, tid + "_albedo")), metallicFactor=mat.metal, roughnessFactor=mat.rough,
                           metallicRoughnessTexture=dict(index=add_tex(o, tid + "_orm"))), normalTexture=dict(index=add_tex(n, tid + "_normal")), occlusionTexture=dict(index=add_tex(o, tid + "_orm")))
                 if mat.alpha is not None: mi["alphaMode"] = "BLEND"; mi["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, mat.alpha]
-                materials.append(mi); mi_i = mat_idx[mat] = len(materials) - 1
+                materials.append(mi); mi_i = mat_idx[mk_] = len(materials) - 1
             out.append(dict(attributes=dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False)),
                             indices=add_acc(I, "SCALAR", 5125), material=mi_i, mode=4))
         return out
@@ -273,6 +292,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         pi_ = [i for i, n in enumerate(nodes) if n["name"] == em["parent"]][0]
         nodes.append(dict(name=em["name"], translation=list(em["t"]), **({"extras": em["extras"]} if em.get("extras") else {})))
         nodes[pi_].setdefault("children", []).append(len(nodes) - 1)
+    if SEITEN[0]: extras = dict(extras or {}, seiten=["seite_px", "seite_nx", "seite_py", "seite_ny", "seite_pz", "seite_nz", "seite_bruch"], uv_dichte="1 UV = 1 m (Schnitt/Kante), Ziegel/Bretter je Teil")
     if extras: nodes[0]["extras"] = extras
     g = dict(asset=dict(version="2.0", generator="LordSurvival Block-Bauer (glbbau.py)"), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, meshes=meshes, materials=materials,
              textures=textures, images=images, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(buf))])
