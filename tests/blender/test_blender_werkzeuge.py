@@ -22,10 +22,20 @@ if n != 6 or len(o.data.polygons) != 6: fehler.append(f"versenkt: {n} gelöscht,
 # 2) Teilweise ragend: nichts wird gelöscht außer ganz verdeckten Flächen (Ragkiste behält ihre 5 sichtbaren)
 o = kisten("b", [(0, 0, 0, 2, 2, 2), (0, 0, 1, 0.5, 0.5, 1.0)])
 V.entfernen(o)
-if len(o.data.polygons) < 11: fehler.append(f"ragend: nur {len(o.data.polygons)} Flächen übrig")
-# 3) Maßvergleich
+# große Kiste 6 + ragende Kiste: Unterseite (z=-0.. liegt innen) und untere Hälfte der Seiten bleiben wegen Teilverdeckung -> exakt 6+5 = 11
+if len(o.data.polygons) != 11: fehler.append(f"ragend: {len(o.data.polygons)} Flächen statt 11")
+# 3) zwei sich nur berührende Blöcke (Wand an Wand): die beiden gemeinsamen Innenflächen entfallen (6+6-2 = 10), die 10 Außenflächen bleiben
+o = kisten("c", [(0, 0, 0, 1, 1, 1), (1, 0, 0, 1, 1, 1)])
+V.entfernen(o)
+if len(o.data.polygons) != 10: fehler.append(f"berührend: {len(o.data.polygons)} statt 10")
+# 4) Teil mit Loch: Stab durch einen Block gesteckt, Blockflächen mit dem Stab-Ende innen bleiben, Stabenden außen bleiben
+o = kisten("d", [(0, 0, 0, 2, 2, 2), (0, 0, 0, 0.3, 0.3, 4)])
+V.entfernen(o)
+if len(o.data.polygons) < 6 + 2 + 4: fehler.append(f"Stab: nur {len(o.data.polygons)} Flächen (Enden/Block fehlen)")
+# 5) Maßvergleich
 e = kisten("E", [(0, 0, 1, 1, 1, 2)]); r = kisten("R", [(5, 0, 1, 1.2, 1, 2)])
 if M.masse("E")[:3] != (1.0, 1.0, 2.0): fehler.append(f"Maße {M.masse('E')}")
 if M.vergleich("E", "R", [0.5, 1.0], ausgabe=lambda s: None) != [0.5, 1.0]: fehler.append("Abweichung nicht erkannt")
 if M.vergleich("E", "E", [0.5, 1.0], ausgabe=lambda s: None): fehler.append("falscher Alarm")
 print("OK" if not fehler else "FEHLER: " + "; ".join(fehler)); sys.exit(1 if fehler else 0)
+
