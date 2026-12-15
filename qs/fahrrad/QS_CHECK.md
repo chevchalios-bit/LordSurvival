@@ -45,3 +45,8 @@ Fahrzeug-Code so gebaut, dass das Motorrad (Enduro aus der Fab-Bibliothek) dense
 - Schmutz-/Nässe-Anzeige im Shader (TA, gleicher Wetterwert wie Endgrafik Stufe 6). Untergrund/Regen in Main noch nicht verbunden (Standard 0,5/0).
 - Zombie-Zusammenstoß mit dem Rad, Beute für Fahrradteile (braucht neue Generator-/Beuteversion).
 - Motorrad: Enduro (fab_gratis, SK_RSG_Bike.fbx) hat getrennte Räder/Lenker/Schwinge → nächster Schritt auf demselben Code.
+
+## Nachtrag 15.12. – volle Suite
+- Volle Suite headless (Cloud, frischer Stand 5b53692): **268/268 bestanden, 0 Fehler**, EXIT 0 (inkl. 3 neue Fahrrad-Tests, Hash-Tests alter Seeds unverändert).
+- Hände nach Griff-Korrektur: 0,0 cm Abstand, Handgelenk 2° (Fahrprobe).
+- Offen für Endfreigabe: Spielbilder/Video aus Release auf Lords PC (`-- --fahrradprobe` mit Fenster), PC-Lauf beim Leistungsprüfer angemeldet.
