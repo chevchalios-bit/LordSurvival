@@ -245,3 +245,4 @@ Anlass: 107 animierte Blöcke, im Spiel spielt keiner seinen Clip ab; Tests prü
 
 ## Leitziel Finale (S24, Lord 15.12. 22:04): Spielgefühl 1:1 wie 7 Days + Undead Legacy + Lords Änderungen
 - Jede Abgabe nennt im QS_CHECK, wie das Verhalten/Gefühl im Vergleich zum 7-Days-/UL-Original aussieht (Werte, Ablauf, Rückmeldung, Tempo). Sichtbare Abweichung ohne Lords Wunsch = P1 (zusammen mit Liste Z).
+- S24 Präzisierung (22:06): gilt für Spielgefühl, UI, Crafting und Abläufe; Optik nach Absprache besser/realistischer als 7 Days. Prüfmaß: „Fühlt es sich beim Spielen wie 7 Days + Undead Legacy an?“
