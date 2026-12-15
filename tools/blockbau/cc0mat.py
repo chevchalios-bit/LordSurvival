@@ -113,19 +113,23 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     """Mat aus einem Ausschnitt der ambientCG-Textur (eine einzelne Ziegelflaeche). Der Ausschnitt belegt 256x256 (kante_m x kante_m), die Flaeche (Ziegel 0,24 x 0,09 m) nutzt die untere linke Haelfte."""
     key = ("crop", mid, box, name, kante_m, tint, zust)
     if key in _cache: return _cache[key]
-    d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box
+    if len(box) == 5:        # Quelle mit eigenem Namensschema (Megascans-Scan, Ordner + Praefix)
+        x, y, w, h, pre = box; d = pre; ext = {"Color.jpg": "BaseColor.jpg", "NormalGL.jpg": "Normal.jpg", "Roughness.jpg": "Roughness.jpg", "AmbientOcclusion.jpg": "AO.jpg"}
+    else:
+        d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box; ext = {}
+    def _open(f): return Image.open(d + ext.get(f, f))
     stein = ("ziegel" in name or "klinker" in name) and w >= 60 and w / h > 2.5      # Einzelziegel: Textur = ein ganzer Stein 256 x 80 (0,24 x 0,0733 m), UV je Stein von 0..1
     if not stein: x, y, w, h = x + 10, y + 6, w - 20, h - 12
     def cut(f, mode):
         if stein:
-            im_ = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 80), Image.LANCZOS)
+            im_ = _open(f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 80), Image.LANCZOS)
             return im_.transpose(Image.FLIP_LEFT_RIGHT) if name.endswith("_f") else im_
-        im = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 108), Image.LANCZOS)
+        im = _open(f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 108), Image.LANCZOS)
         full = Image.new(mode, (256, 256)); fl = im.transpose(Image.FLIP_TOP_BOTTOM)
         for k in range(3): full.paste(im if k % 2 == 0 else fl, (0, k * 108))
         return full
     a = np.asarray(cut("Color.jpg", "RGB"), np.float32)
-    if "ziegel" in name or "klinker" in name:       # Albedo-Flecken (helle Punkte/Ringe der Quelle) entfernen: Hochpass-Ausreisser durch Tiefpass ersetzen (Bild-QS 15.12. 21:35)
+    if ("ziegel" in name or "klinker" in name) and len(box) == 4:       # Albedo-Flecken (helle Punkte/Ringe der Quelle) entfernen: Hochpass-Ausreisser durch Tiefpass ersetzen (Bild-QS 15.12. 21:35)
         from scipy import ndimage as ndi
         lm = a.mean(2); lb = ndi.gaussian_filter(lm, 7); dev = lm - lb
         cdv = a[..., 0] - a[..., 2]; cdv = cdv - ndi.gaussian_filter(cdv, 7)
@@ -139,7 +143,7 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     if "ziegel" in name or "klinker" in name:       # Poren/Dellen der Quelle als runde Stempel sichtbar: Normalen zu 45 % abflachen (Bild-QS 15.12.)
         na = np.asarray(nm, np.float32); nm = Image.fromarray((na * 0.45 + np.array([128, 128, 255], np.float32) * 0.55).astype(np.uint8))
     ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
-    ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
+    ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + ext.get("AmbientOcclusion.jpg", "AmbientOcclusion.jpg")) else np.full_like(ro, 255)
     if "ziegel" in name or "klinker" in name: ro = np.maximum(ro, 0.62 * 255)        # keine Plastik-/Nass-Glanzpunkte (Bild-QS 15.12.): Rauheit >= 0,62
     orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
     m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / kante_m)

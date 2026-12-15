@@ -1,112 +1,386 @@
 {
-  "material": "ziegel",
-  "hinweis": "Eine gemeinsame Definition fuer Wandsets (p21_wandsets_v2.py), Halb/Viertel/Bruchbloecke, dynamisches Loch (WandBruch.cs) und Fracture (Lord 15.12. 21:55). Masse in Metern.",
-  "stein": {
-    "laenge": 0.24,
-    "hoehe": 0.071,
-    "tiefe": 0.115,
-    "lage": 0.08333333333333333
-  },
-  "fuge": 0.01,
-  "fugentiefe": 0.01,
-  "verband": "laeufer",
-  "versatz": 0.125,
-  "wand_dicke": 0.24,
-  "kernfuge": 0.01,
-  "farben": {
-    "stein": [
-      [
-        118,
-        52,
-        40
-      ],
-      [
-        132,
-        60,
-        44
-      ],
-      [
-        104,
-        48,
-        38
-      ],
-      [
-        146,
-        72,
-        52
-      ],
-      [
-        90,
-        44,
-        38
-      ],
-      [
-        124,
-        66,
-        50
-      ]
-    ],
-    "moertel": [
-      168,
-      160,
-      146
-    ],
-    "bruch_innen": [
-      150,
-      82,
-      52
-    ],
-    "schutt_staub": [
-      112,
-      100,
-      92
-    ]
-  },
-  "bruch": {
-    "randband": 0.16,
-    "rand_gebrochen": 0.32,
-    "rand_verdreht": 0.28,
-    "verdrehung": 0.09,
-    "versatz_min": 0.005,
-    "versatz_max": 0.03,
-    "rueckseite_skala": 0.78,
-    "riss_fuge_min": 0.002,
-    "riss_fuge_max": 0.005,
-    "schutt_anteil": 0.6
-  },
-  "durchschuss": {
-    "hinweis": "Penetration je Material, Werte spaeter vom Waffen-Thread",
-    "durchschiessbar": false,
-    "durchdringung_m": 0.0
-  },
-  "kollision": {
-    "aufloesung_m": 0.05,
-    "loch_min_durchmesser_m": 0.05
-  },
-  "stein_l": 0.24,
-  "stein_h": 0.071,
-  "stein_t": 0.115,
-  "lage": 0.08333333333333333,
-  "pitch_laenge": 0.25,
-  "brett_b": 0.0,
-  "blech_d": 0.0,
-  "bewehrung_abstand": 0.0,
-  "bewehrung_ueberdeckung": 0.0,
-  "bewehrung_d": 0.0,
-  "widerstand": 1.0,
-  "durchschuss_cm": 0.0,
-  "splitter_anteil_rand": 0.32,
-  "versatz_anteil": 0.28,
-  "schutt_koernung": [
-    0.35,
-    0.45,
-    0.2
-  ],
-  "schutt_dichte": 1800,
-  "farbe_hinter": [
+ "material": "ziegel",
+ "hinweis": "Eine gemeinsame Definition fuer Wandsets (p21_wandsets_v2.py), Halb/Viertel/Bruchbloecke, dynamisches Loch (WandBruch.cs) und Fracture (Lord 15.12. 21:55). Masse in Metern.",
+ "stein": {
+  "laenge": 0.24,
+  "hoehe": 0.071,
+  "tiefe": 0.115,
+  "lage": 0.08333333333333333
+ },
+ "fuge": 0.01,
+ "fugentiefe": 0.008,
+ "verband": "laeufer",
+ "versatz": 0.125,
+ "wand_dicke": 0.24,
+ "kernfuge": 0.01,
+ "farben": {
+  "stein": [
+   [
     118,
+    52,
+    40
+   ],
+   [
+    132,
+    60,
+    44
+   ],
+   [
+    104,
+    48,
+    38
+   ],
+   [
+    146,
+    72,
+    52
+   ],
+   [
+    90,
+    44,
+    38
+   ],
+   [
+    124,
     66,
     50
+   ]
   ],
-  "lagenmass_entscheidung": "Lagenmass 1/12 m (12 Lagen je Meter, Stein 71 mm + Fuge ~12 mm), Steinlaenge+Fuge 0.25 m: wie Textur Bricks097 und Art.cs (Brick 0.25 x 1.583/19 = 0.0833). Fracture.BrickRow 2/19 (0.105) ist der alte, noch ungestauchte Wert und muss auf diese Datei umgestellt werden (Spiel-Thread/Wandbruch-Thread)."
+  "moertel": [
+   168,
+   160,
+   146
+  ],
+  "bruch_innen": [
+   150,
+   82,
+   52
+  ],
+  "schutt_staub": [
+   112,
+   100,
+   92
+  ]
+ },
+ "bruch": {
+  "randband": 0.16,
+  "rand_gebrochen": 0.32,
+  "rand_verdreht": 0.28,
+  "verdrehung": 0.09,
+  "versatz_min": 0.005,
+  "versatz_max": 0.03,
+  "rueckseite_skala": 0.78,
+  "riss_fuge_min": 0.002,
+  "riss_fuge_max": 0.005,
+  "schutt_anteil": 0.6
+ },
+ "durchschuss": {
+  "hinweis": "Penetration je Material, Werte spaeter vom Waffen-Thread",
+  "durchschiessbar": false,
+  "durchdringung_m": 0.0
+ },
+ "kollision": {
+  "aufloesung_m": 0.05,
+  "loch_min_durchmesser_m": 0.05
+ },
+ "stein_l": 0.24,
+ "stein_h": 0.071,
+ "stein_t": 0.115,
+ "lage": 0.08333333333333333,
+ "pitch_laenge": 0.25,
+ "brett_b": 0.0,
+ "blech_d": 0.0,
+ "bewehrung_abstand": 0.0,
+ "bewehrung_ueberdeckung": 0.0,
+ "bewehrung_d": 0.0,
+ "widerstand": 1.0,
+ "durchschuss_cm": 0.0,
+ "splitter_anteil_rand": 0.32,
+ "versatz_anteil": 0.28,
+ "schutt_koernung": [
+  0.35,
+  0.45,
+  0.2
+ ],
+ "schutt_dichte": 1800,
+ "farbe_hinter": [
+  118,
+  66,
+  50
+ ],
+ "lagenmass_entscheidung": "Lagenmass 1/12 m (12 Lagen je Meter, Stein 71 mm + Fuge ~12 mm), Steinlaenge+Fuge 0.25 m: wie Textur Bricks097 und Art.cs (Brick 0.25 x 1.583/19 = 0.0833). Fracture.BrickRow 2/19 (0.105) ist der alte, noch ungestauchte Wert und muss auf diese Datei umgestellt werden (Spiel-Thread/Wandbruch-Thread).",
+ "steinpool": {
+  "anzahl_gesamt": 37,
+  "je_block": 24,
+  "regel": "Fleck/Strich/Ziffer -> Stein streichen, nie despeckeln; gleicher Ausschnitt nie innerhalb 0,55 m in derselben/Nachbarlage",
+  "quellen": [
+   {
+    "quelle": "ambientCG Bricks097 (CC0)",
+    "steine": 12,
+    "boxen_xywh_1k": [
+     [
+      486,
+      419,
+      105,
+      19
+     ],
+     [
+      867,
+      36,
+      113,
+      20
+     ],
+     [
+      850,
+      291,
+      112,
+      21
+     ],
+     [
+      722,
+      292,
+      109,
+      22
+     ],
+     [
+      800,
+      100,
+      108,
+      21
+     ],
+     [
+      31,
+      100,
+      111,
+      19
+     ],
+     [
+      39,
+      483,
+      112,
+      22
+     ],
+     [
+      846,
+      421,
+      112,
+      21
+     ],
+     [
+      235,
+      37,
+      112,
+      20
+     ],
+     [
+      614,
+      420,
+      109,
+      18
+     ],
+     [
+      736,
+      36,
+      109,
+      21
+     ],
+     [
+      486,
+      35,
+      113,
+      22
+     ]
+    ]
+   },
+   {
+    "quelle": "Megascans Brick_Wall_uckneatfw 2K (Fab, Lords Konto, nur Ausschnitte im Spiel)",
+    "steine": 20,
+    "boxen_xywh_2k": [
+     [
+      560,
+      547,
+      239,
+      59
+     ],
+     [
+      1111,
+      395,
+      248,
+      59
+     ],
+     [
+      1575,
+      1265,
+      245,
+      59
+     ],
+     [
+      1628,
+      1345,
+      249,
+      58
+     ],
+     [
+      977,
+      1977,
+      244,
+      61
+     ],
+     [
+      299,
+      82,
+      248,
+      54
+     ],
+     [
+      1569,
+      1425,
+      249,
+      57
+     ],
+     [
+      755,
+      155,
+      255,
+      57
+     ],
+     [
+      1453,
+      12,
+      253,
+      50
+     ],
+     [
+      1172,
+      475,
+      248,
+      55
+     ],
+     [
+      1229,
+      1186,
+      253,
+      59
+     ],
+     [
+      780,
+      1902,
+      244,
+      57
+     ],
+     [
+      1439,
+      1115,
+      251,
+      55
+     ],
+     [
+      198,
+      1270,
+      251,
+      57
+     ],
+     [
+      842,
+      1815,
+      247,
+      62
+     ],
+     [
+      1356,
+      1343,
+      247,
+      58
+     ],
+     [
+      218,
+      10,
+      257,
+      52
+     ],
+     [
+      578,
+      1818,
+      245,
+      59
+     ],
+     [
+      903,
+      625,
+      250,
+      57
+     ],
+     [
+      1044,
+      1900,
+      249,
+      56
+     ]
+    ]
+   },
+   {
+    "quelle": "Megascans Dark_Brick_Wall_ucmlbhgg 2K (Fab, Lords Konto, nur Ausschnitte im Spiel)",
+    "steine": 5,
+    "boxen_xywh_2k": [
+     [
+      194,
+      429,
+      335,
+      71
+     ],
+     [
+      1035,
+      734,
+      341,
+      74
+     ],
+     [
+      369,
+      1244,
+      337,
+      77
+     ],
+     [
+      1231,
+      1761,
+      339,
+      74
+     ],
+     [
+      666,
+      1963,
+      339,
+      73
+     ]
+    ]
+   }
+  ],
+  "textur_je_stein": {
+   "groesse_px": [
+    256,
+    80
+   ],
+   "uv": "0..1 ueber 0,24 x 0,0733 m"
+  }
+ },
+ "moertel": {
+  "material": "ambientCG Concrete034 (CC0)",
+  "tint_heil": [
+   168,
+   160,
+   140
+  ],
+  "tint_verwittert": [
+   130,
+   122,
+   106
+  ],
+  "rough_add": 0.2,
+  "korn": "aus Quelle"
+ },
+ "rauheit_min_stein": 0.62,
+ "fase_mm": [
+  1.2,
+  3.4
+ ]
 }

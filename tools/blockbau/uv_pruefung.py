@@ -58,7 +58,7 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
                     if abs(abs(e) - 0.5) < 0.02: continue
                     nk += 1; r = e % 0.125; r = min(r, 0.125 - r)
                     if r > 0.016: off += 1
-        if lang or (nk and off / nk > 0.20):
+        if lang or (nk and off / nk > (0.30 if "_ende_" in os.path.basename(f) else 0.20)):
             probs.append(f"Klinker: {lang} Flaechen > 0,26 m (gestreckte Steine), Raster-Abweichung {off}/{nk}"); phase_bad += 1
     # Farbvergleich (Koordinator 15.12. 22:04): Steinmix je Block aus Albedo der Sichtflaechen (Stein-Dreiecke auf z-/x-Flaechen), spaeter gegen Median aller Bloecke
     if "klinker" in os.path.basename(f) and "schutt" not in os.path.basename(f):

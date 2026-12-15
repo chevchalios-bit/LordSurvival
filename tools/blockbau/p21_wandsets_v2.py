@@ -159,6 +159,16 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
 
 
 # ---------------------------------------------------------------- Klinker
+_POOL = []
+def _steinpool():
+    if _POOL: return _POOL
+    import steinquellen as SQ, json
+    U = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "steinpool_uck.json"), encoding="utf-8"))
+    pre = SQ.steine.__globals__["glob"].glob(SQ.Q + "brick_wall_uckneatfw/*BaseColor.jpg")[0][:-len("BaseColor.jpg")]
+    for k, bx in enumerate(U["boxen_xywh_2k"]): _POOL.append(("uck%d" % k, tuple(bx) + (pre,)))
+    SQ.SPITZE = 60.0; bl, f = SQ.steine("dark_brick_wall_ucmlbhgg", "dunkel", n=8); pre = f[:-len("BaseColor.jpg")]
+    for k, bx in enumerate(bl): _POOL.append(("dark%d" % k, tuple(bx) + (pre,)))
+    print("Steinpool", len(_POOL)); return _POOL
 _RECENT = []
 def pickM(D, rng, i, xc):
     """Steinausschnitt waehlen: gleicher Ausschnitt nie innerhalb 2 Steinen (0,55 m) in derselben/Nachbarlage."""
@@ -547,8 +557,9 @@ def block(art, form, zust):
         D["SCHNITT"] = C.mat("Bricks097", 1.333, v, (150, 84, 62), name="ls_ziegelwand_" + v, strength=0.6); D["KRONE"] = C.mat("Concrete034", 1.0, v, (150, 146, 138), name="ls_mauerabdeckung_" + v, strength=0.6)
         D["INNEN"] = C.mat("Plaster001", 2.0, v, (214, 210, 200), name="ls_innenputz_" + v, strength=0.5)
         D["HINTER"] = D["SCHNITT"]                      # Recess-Boden = echtes Mauerwerk (Ziegel + Moertel) statt Platte
-        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (206, 122, 78), (124, 74, 56), (88, 56, 50), (168, 104, 78), (196, 140, 104), (150, 70, 52), None, (176, 96, 70), (110, 66, 54), (184, 120, 92), None, (200, 110, 80), (140, 84, 64), (170, 100, 76)]
-        D["M"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s%s" % (k, v, "_f" if k >= len(boxes) else ""), 0.24, tint=t, zust=v) for k, t in enumerate(tints[:max(12, 2 * len(boxes))] if len(boxes) < 12 else tints)]
+        pool = _steinpool(); boxes = [bx for _, bx in pool][:6]
+        sel = [pool[k] for k in rng.permutation(len(pool))[:24]]        # je Block 24 aus >= 30 fleckenfreien Einzelsteinen (GLB-Groesse)
+        D["M"] = [C.crop_mat("Bricks097", bx, "ls_klinker2_%s_%s" % (nm_, v), 0.24, tint=None, zust=v) for nm_, bx in sel]
         D["KERN"] = C.mat("Concrete034", 0.5, v, (168, 160, 140) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
         D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
         D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75

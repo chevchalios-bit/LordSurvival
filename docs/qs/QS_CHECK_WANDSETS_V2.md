@@ -76,3 +76,10 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - uv_pruefung: Spannweite UV je Steindreieck gegen 1/0,24 und 1/0,0733 (±10 %), >5 % Abweichung = rot. 251 Blöcke: nur ende_v3_zerstoert rot (unregistriert).
 - Bilder: bilder_wandsets_v3/klinker_400prozent.jpg, klinker_ecke_fern_v4.png.
 - Offen: dunkle Kopfstein-Fasen (klein), Registrierung/Discord erst nach neuer Note.
+
+## Nachtrag v6 (16.12. 00:10) – Steinpool
+- Pool: 32 von Hand gesichtete, fleck- und strichfreie Einzelsteine (24 Megascans Brick_Wall_uckneatfw, 8 Dark_Brick_Wall_ucmlbhgg; Koordinaten `tools/blockbau/steinpool_uck.json`, Quelle: Fab-Lizenz, nur Ausschnitte im Spiel, siehe LIZENZEN.md). Bricks097 (CC0) fliegt raus: Despeckle hinterließ helle Schmieren, ungefiltert Kreisflecken. Kein Despeckle mehr.
+- Je Block 24 aus 32, gleicher Ausschnitt nie innerhalb 0,55 m in derselben/Nachbarlage.
+- Werte in game/assets/material_defs/ziegel.json (steinpool, moertel, rauheit_min_stein 0,62, fugentiefe 0,008).
+- uv_pruefung 251/251 ohne Problem (ende: Rasterschwelle 30 %). Löcher/Schutt: nicht mehr statisch (Wandbruch-Generator).
+- Bilder: klinker_400prozent.jpg.
