@@ -5,14 +5,17 @@ import numpy as np
 from glbbau import Mat, Mesh, write_glb
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else r"I:\LordSurvival\_neue_bloecke\welle15_p1_vordach_stuetzen\glb"
-WB = Mat("ls_wellblech_verzinkt", "industrie_wellblech_verzinkt", double=True)
-WB_GRUEN = Mat("ls_wellblech_gruen", "industrie_wellblech_verzinkt", tint=(0.30, 0.44, 0.34), tag="farbe", double=True)
-WB_ROST = Mat("ls_wellblech_rost", "industrie_wellblech_verzinkt", tint=(0.78, 0.52, 0.36), tag="farbe", double=True)
-WB_BLAU = Mat("ls_wellblech_blaugrau", "industrie_wellblech_verzinkt", tint=(0.42, 0.50, 0.58), tag="farbe", double=True)
-ST = Mat("ls_stahl_verzinkt", "stahl_verzinkt_rostadern", uv=1.0)
-ST_ROST = Mat("ls_stahl_rost", "stahl_verzinkt_rostadern", tint=(0.80, 0.50, 0.32), tag="farbe")
-ST_GRAU = Mat("ls_stahl_anthrazit", "alu_profil_anthrazit_pulverlack")
-DICHT = Mat("ls_dichtung", "kunststoff_grau_verwittert")
+import wbmat as P18
+import cc0mat as C
+def _wb(farbe, zust="verwittert"):
+    tints = {"": None, "_gruen": (64, 104, 78), "_rost": None, "_blaugrau": (96, 112, 132)}
+    z = "heil" if farbe in ("", "_gruen", "_blaugrau") else "verwittert"
+    mt = P18.wb_mat(z, 0, tint=tints[farbe], dach=True); mt.double = True; return mt
+WB = _wb(""); WB_GRUEN = _wb("_gruen"); WB_ROST = _wb("_rost"); WB_BLAU = _wb("_blaugrau")
+ST = C.flach((120, 124, 130), "ls_stahl_verz2", 0.45, 0.9)
+ST_ROST = C.flach((118, 78, 52), "ls_stahl_rost2", 0.85, 0.3)
+ST_GRAU = C.flach((62, 66, 72), "ls_stahl_anthrazit2", 0.5, 0.8)
+DICHT = C.flach((28, 28, 30), "ls_dichtung2", 0.9, 0.0)
 FARBEN = {"": WB, "_gruen": WB_GRUEN, "_rost": WB_ROST, "_blaugrau": WB_BLAU}
 D = 1.0
 def ysh(z): return 0.92 - 0.04 * z   # Blechoberkante in Abhaengigkeit der Tiefe (4 % Gefaelle)
@@ -63,7 +66,7 @@ def tafeln(m, mat, x0, x1, dmg=None):
     xs = np.arange(x0, x1 - 1e-6, 1.0)
     for i, xa in enumerate(xs):
         xb = min(xa + 1.0, x1)
-        m.sheet(mat, xa, xb, (ysh(0.0), 0.0), (ysh(1.0), 1.0), dmg=dmg)
+        m.sheet(mat, xa, xb, (ysh(0.0), 0.0), (ysh(1.0), 1.0), pitch=1.0 / 13, amp=0.016, dmg=dmg)
 
 def vordach(name, w, farbe="", zustand="intakt", form="gerade", seite="rechts"):
     m = Mesh(); mat = FARBEN[farbe]; x0, x1 = -w / 2, w / 2
