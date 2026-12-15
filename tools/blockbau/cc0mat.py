@@ -58,3 +58,41 @@ def flach(rgb, name, rough=0.8, metal=0.0, n=32):
     f = lambda arr: _jpg(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), 90)
     m = Mat(name, name, custom=(f(a), f(nrm), f(orm)), metal=1.0, rough=1.0, uv=1.0)
     _cache[key] = m; return m
+
+
+def ziegel_crops(mid, n=6, fenster=(88, 36), seed=0):
+    """Findet n moeglichst fugenfreie Ziegelflaechen in einer ambientCG-Mauertextur (hohe Saettigung, geringe Streuung) -> Liste Boxen (x,y,w,h)."""
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"
+    im = np.asarray(Image.open(d + "Color.jpg").convert("RGB"), np.float32)
+    mx, mn = im.max(2), im.min(2); sat = (mx - mn) / np.maximum(mx, 1)
+    lum = im.mean(2); w, h = fenster; H, W = sat.shape
+    cands = []
+    for y in range(0, H - h, 6):
+        for x in range(0, W - w, 6):
+            s = sat[y:y + h, x:x + w]; l = lum[y:y + h, x:x + w]
+            cands.append((s.mean() - 1.6 * s.std() - 0.004 * l.std(), x, y))
+    cands.sort(reverse=True); out = []
+    for sc, x, y in cands:
+        if all(abs(x - a) > w or abs(y - b) > h for a, b, _, _ in out): out.append((x, y, w, h))
+        if len(out) >= n: break
+    return out
+
+
+def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
+    """Mat aus einem Ausschnitt der ambientCG-Textur (eine einzelne Ziegelflaeche). Der Ausschnitt belegt 256x256 (kante_m x kante_m), die Flaeche (Ziegel 0,24 x 0,09 m) nutzt die untere linke Haelfte."""
+    key = ("crop", mid, box, name, kante_m, tint, zust)
+    if key in _cache: return _cache[key]
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box
+    def cut(f, mode):
+        im = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 108), Image.LANCZOS)
+        full = Image.new(mode, (256, 256)); full.paste(im, (0, 0)); full.paste(im.transpose(Image.FLIP_TOP_BOTTOM), (0, 108)); full.paste(im, (0, 216 - 0)) if False else None
+        return full
+    a = np.asarray(cut("Color.jpg", "RGB"), np.float32)
+    if tint is not None:
+        lum = a.mean(2, keepdims=True) / 255.0; a = np.clip(lum * 1.15 * np.array(tint, np.float32) + (a - a.mean(2, keepdims=True)) * 0.25, 0, 255)
+    if zust != "heil": a = a * 0.8
+    nm = cut("NormalGL.jpg", "RGB"); ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
+    ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
+    orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
+    m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / kante_m)
+    _cache[key] = m; return m

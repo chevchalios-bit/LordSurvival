@@ -30,7 +30,7 @@ def hit(b, rects): return any(not (b[2] <= r[0] or b[0] >= r[2] or b[3] <= r[1] 
 
 # ---------------- Oberflaechen (lokale Koordinaten: Flaeche +Z bei z=0.5, x -0.5..0.5, y 0..1) ----------------
 def klinker(m, M, rng, excl, amp, off0=0.0, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, versetzt=0, rot=False):
-    pitch = 1.0 / 11; bl = 0.24; gap = 0.01; bh = pitch - gap
+    pitch = 1.0 / 11; bl = 0.24; gap = 0.0065; bh = pitch - gap
     for i in range(11):
         by0 = i * pitch + gap / 2; by1 = by0 + bh
         off = (0.125 if (i + int(off0 * 100)) % 2 else 0.0)
@@ -80,8 +80,9 @@ def defs(art, zust):
     D = dict(R=C.flach((38, 33, 30), "ls_riss", 0.9), ROST=C.mat("Metal064" if False else "Concrete034", 2.0, v, (95, 60, 40), name="ls_rost_bewehrung"),
              KERN=C.mat("Concrete034", 2.0, v, (128, 124, 116), name="ls_mauergrund_" + v), ZINK=C.mat("Metal009", 0.3, "heil", (170, 176, 182)))
     if art == "klinker":
-        tints = [(150, 66, 44), (136, 56, 40), (160, 80, 56), (118, 50, 38), (170, 92, 62)]
-        D["M"] = [C.mat("Concrete034", 0.5, v, t, name="ls_klinker_%d_%s" % (k, v), strength=0.9, seed=k) for k, t in enumerate(tints)]
+        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20))
+        D["M"] = [C.crop_mat("Bricks097", b, "ls_klinker_%d_%s" % (k, v), 0.24, zust=v) for k, b in enumerate(boxes)]
+        D["KERN"] = C.flach((92, 85, 76) if v == "heil" else (70, 65, 58), "ls_moertel_" + v, 0.95)
     elif art in ("putz_grau", "putz_ocker"):
         t = (206, 204, 198) if art == "putz_grau" else (214, 182, 128)
         D["P"] = C.mat("Plaster001", 2.0, v, t, name="ls_%s_%s" % (art, v), strength=0.55); D["SOCKEL"] = C.mat("Concrete034", 2.0, v, (140, 138, 134), name="ls_putzsockel_" + v, strength=0.6)

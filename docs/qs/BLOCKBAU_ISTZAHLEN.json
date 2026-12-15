@@ -1,48 +1,9 @@
 {
- "stand": "15.12.2026 15:18",
- "aktiv": 1289,
- "zurueckgezogen": 189,
+ "stand": "15.12.2026 20:10",
+ "aktiv": 767,
+ "zurueckgezogen": 711,
  "nur_billboards_emblems": 121,
  "familien": {
-  "Theken/Gastro": {
-   "bloecke": 449,
-   "basen": 167,
-   "zustaende_je_basis": 2.22,
-   "basen_nur_ein_zustand": 23,
-   "zustaende": {
-    "heil": 154,
-    "verwittert": 144,
-    "beschaedigt": 72,
-    "offen": 66,
-    "zerbrochen": 12,
-    "rostig": 1
-   },
-   "duenne_basen": [
-    "backofen_gross",
-    "barhocker_set",
-    "diner_sitznische",
-    "gelaender_diner",
-    "kuehlraum_wand_ecke",
-    "kuehlraum_wand_gerade",
-    "kuehlraum_wand_sockel",
-    "muelleimer_diner",
-    "supermarkt_kuehlregal",
-    "theke_annahme_ecke_aussen",
-    "theke_annahme_ecke_innen",
-    "theke_apotheke_hv_ecke_aussen",
-    "theke_apotheke_hv_ecke_innen",
-    "theke_baeckerei_glas_ecke_aussen",
-    "theke_baeckerei_glas_ecke_innen",
-    "theke_bank_panzerglas_ecke_aussen",
-    "theke_bank_panzerglas_ecke_innen",
-    "theke_kasse_ecke_aussen",
-    "theke_kasse_ecke_innen",
-    "theke_metzger_vitrine_ecke_aussen",
-    "theke_metzger_vitrine_ecke_innen",
-    "vitrine_pokale",
-    "zellenhocker"
-   ]
-  },
   "Dach/Fassade/Wand": {
    "bloecke": 176,
    "basen": 114,
@@ -273,40 +234,6 @@
     "zapfinsel_sockel",
     "zapfinsel_sockel_ecke",
     "zapfinsel_sockel_ende"
-   ]
-  },
-  "Tueren": {
-   "bloecke": 108,
-   "basen": 58,
-   "zustaende_je_basis": 1.76,
-   "basen_nur_ein_zustand": 20,
-   "zustaende": {
-    "heil": 58,
-    "verwittert": 36,
-    "beschaedigt": 12,
-    "offen": 2
-   },
-   "duenne_basen": [
-    "balkontuer_doppel",
-    "balkontuer_glas",
-    "boden_falltuer_stahl",
-    "bunkertuer_doppel",
-    "doppeltuer_laden",
-    "glasfassade_showroom_tuer",
-    "haustuer_holz",
-    "innentuer_holz",
-    "jva_sicherheitstuer",
-    "kellertuer_doppel",
-    "kellertuer_holz",
-    "polizei_zellentuer",
-    "rollladen_tuer",
-    "schiebetuer_automatik",
-    "sicherheitstuer_bunker",
-    "stahltuer_industrie",
-    "tresor_schliessfach",
-    "tresortuer",
-    "zellentuer",
-    "zellentuer_stahl"
    ]
   },
   "Vordach/Stuetzen": {
@@ -703,6 +630,38 @@
     "wartungssteg_lampe"
    ]
   },
+  "Tueren": {
+   "bloecke": 24,
+   "basen": 22,
+   "zustaende_je_basis": 1.09,
+   "basen_nur_ein_zustand": 20,
+   "zustaende": {
+    "heil": 22,
+    "offen": 2
+   },
+   "duenne_basen": [
+    "balkontuer_doppel",
+    "balkontuer_glas",
+    "boden_falltuer_stahl",
+    "bunkertuer_doppel",
+    "doppeltuer_laden",
+    "glasfassade_showroom_tuer",
+    "haustuer_holz",
+    "innentuer_holz",
+    "jva_sicherheitstuer",
+    "kellertuer_doppel",
+    "kellertuer_holz",
+    "polizei_zellentuer",
+    "rollladen_tuer",
+    "schiebetuer_automatik",
+    "sicherheitstuer_bunker",
+    "stahltuer_industrie",
+    "tresor_schliessfach",
+    "tresortuer",
+    "zellentuer",
+    "zellentuer_stahl"
+   ]
+  },
   "Strasse/Stadt": {
    "bloecke": 24,
    "basen": 24,
@@ -762,6 +721,29 @@
     "kirche_wasserspeier_rabe"
    ]
   },
+  "Theken/Gastro": {
+   "bloecke": 11,
+   "basen": 11,
+   "zustaende_je_basis": 1.0,
+   "basen_nur_ein_zustand": 11,
+   "zustaende": {
+    "heil": 10,
+    "rostig": 1
+   },
+   "duenne_basen": [
+    "backofen_gross",
+    "barhocker_set",
+    "diner_sitznische",
+    "gelaender_diner",
+    "kuehlraum_wand_ecke",
+    "kuehlraum_wand_gerade",
+    "kuehlraum_wand_sockel",
+    "muelleimer_diner",
+    "supermarkt_kuehlregal",
+    "vitrine_pokale",
+    "zellenhocker"
+   ]
+  },
   "Natur/Garten": {
    "bloecke": 8,
    "basen": 8,
@@ -794,7 +776,7 @@
   }
  },
  "marke_stamm": {
-  "stamm_gesamt": 279,
+  "stamm_gesamt": 278,
   "unter_marke": 275
  },
  "unter_marke_familien": {
@@ -818,17 +800,17 @@
   "Kurbel/Tor-Technik": 1
  },
  "zustaende_gesamt": {
-  "heil": 792,
-  "verwittert": 209,
-  "beschaedigt": 115,
-  "offen": 70,
+  "heil": 612,
   "zerstoert": 33,
-  "zerbrochen": 24,
+  "beschaedigt": 31,
+  "verwittert": 29,
+  "zerbrochen": 12,
   "schief": 7,
   "dunkel": 7,
   "hell": 7,
   "moosig": 7,
   "rostig": 5,
+  "offen": 4,
   "verklemmt": 2,
   "defekt": 2,
   "verbogen": 2,

@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 1289; geplant (Fehllisten, noch nicht gebaut): 88.
+**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 767; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -788,528 +788,528 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
 
 **Prop (Fab, nur lokal)** (8)
 
@@ -1942,528 +1942,528 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 | ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
 
 **Schild/Werbung** (7)
 
@@ -3633,528 +3633,528 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
 
 **Prop (veredelt)** (4)
 
@@ -5323,528 +5323,528 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
 
 **Prop (Fab, nur lokal)** (9)
 
@@ -6353,528 +6353,528 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
 | ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | auf PC |  |
-| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
-| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_1x1_verwittert | Theke Annahme Ecke 1X1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch | Theke Annahme Ecke Aussen 1X1 Misch | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_misch_verwittert | Theke Annahme Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen | Theke Annahme Ecke Aussen 1X1 Offen | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_offen_verwittert | Theke Annahme Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe | Theke Annahme Ecke Aussen 1X1 Schiebe | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schiebe_verwittert | Theke Annahme Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2 | Theke Annahme Ecke Aussen 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub2_verwittert | Theke Annahme Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3 | Theke Annahme Ecke Aussen 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub3_verwittert | Theke Annahme Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4 | Theke Annahme Ecke Aussen 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_schub4_verwittert | Theke Annahme Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1 | Theke Annahme Ecke Aussen 1X1 Tuer1 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer1_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2 | Theke Annahme Ecke Aussen 1X1 Tuer2 | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_aussen_1x1_tuer2_verwittert | Theke Annahme Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch | Theke Annahme Ecke Innen 1X1 Misch | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_misch_verwittert | Theke Annahme Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen | Theke Annahme Ecke Innen 1X1 Offen | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_offen_verwittert | Theke Annahme Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe | Theke Annahme Ecke Innen 1X1 Schiebe | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schiebe_verwittert | Theke Annahme Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2 | Theke Annahme Ecke Innen 1X1 Schub2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub2_verwittert | Theke Annahme Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3 | Theke Annahme Ecke Innen 1X1 Schub3 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub3_verwittert | Theke Annahme Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4 | Theke Annahme Ecke Innen 1X1 Schub4 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_schub4_verwittert | Theke Annahme Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1 | Theke Annahme Ecke Innen 1X1 Tuer1 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer1_verwittert | Theke Annahme Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2 | Theke Annahme Ecke Innen 1X1 Tuer2 | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ecke_innen_1x1_tuer2_verwittert | Theke Annahme Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.1 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch | Theke Annahme Ende 1X1 Misch | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_misch_verwittert | Theke Annahme Ende 1X1 Misch Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen | Theke Annahme Ende 1X1 Offen | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_offen_verwittert | Theke Annahme Ende 1X1 Offen Verwittert | 1.051 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe | Theke Annahme Ende 1X1 Schiebe | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schiebe_verwittert | Theke Annahme Ende 1X1 Schiebe Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2 | Theke Annahme Ende 1X1 Schub2 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub2_verwittert | Theke Annahme Ende 1X1 Schub2 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3 | Theke Annahme Ende 1X1 Schub3 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub3_verwittert | Theke Annahme Ende 1X1 Schub3 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4 | Theke Annahme Ende 1X1 Schub4 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_schub4_verwittert | Theke Annahme Ende 1X1 Schub4 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1 | Theke Annahme Ende 1X1 Tuer1 | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_tuer1_verwittert | Theke Annahme Ende 1X1 Tuer1 Verwittert | 1.051 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_ende_1x1_verwittert | Theke Annahme Ende 1X1 Verwittert | 1.051 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt | Theke Annahme Gerade 1X1 Beschaedigt | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.153 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch | Theke Annahme Gerade 1X1 Misch | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt | Theke Annahme Gerade 1X1 Misch Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_misch_verwittert | Theke Annahme Gerade 1X1 Misch Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen | Theke Annahme Gerade 1X1 Offen | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt | Theke Annahme Gerade 1X1 Offen Beschaedigt | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_offen_verwittert | Theke Annahme Gerade 1X1 Offen Verwittert | 1.022 x 1.1 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe | Theke Annahme Gerade 1X1 Schiebe | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt | Theke Annahme Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schiebe_verwittert | Theke Annahme Gerade 1X1 Schiebe Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2 | Theke Annahme Gerade 1X1 Schub2 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt | Theke Annahme Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.1 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub2_verwittert | Theke Annahme Gerade 1X1 Schub2 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3 | Theke Annahme Gerade 1X1 Schub3 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt | Theke Annahme Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.1 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub3_verwittert | Theke Annahme Gerade 1X1 Schub3 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4 | Theke Annahme Gerade 1X1 Schub4 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt | Theke Annahme Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.1 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_schub4_verwittert | Theke Annahme Gerade 1X1 Schub4 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1 | Theke Annahme Gerade 1X1 Tuer1 | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Annahme Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.1 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_tuer1_verwittert | Theke Annahme Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.1 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_verwittert | Theke Annahme Gerade 1X1 Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen_verwittert | Theke Annahme Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.153 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_annahme_klappe_1x1_verwittert | Theke Annahme Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_1x1_verwittert | Theke Apotheke Hv Ecke 1X1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch | Theke Apotheke Hv Ecke Aussen 1X1 Misch | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen | Theke Apotheke Hv Ecke Aussen 1X1 Offen | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2 | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3 | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4 | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2 | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_aussen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch | Theke Apotheke Hv Ecke Innen 1X1 Misch | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_misch_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen | Theke Apotheke Hv Ecke Innen 1X1 Offen | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_offen_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe | Theke Apotheke Hv Ecke Innen 1X1 Schiebe | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schiebe_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2 | Theke Apotheke Hv Ecke Innen 1X1 Schub2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3 | Theke Apotheke Hv Ecke Innen 1X1 Schub3 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub3_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4 | Theke Apotheke Hv Ecke Innen 1X1 Schub4 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_schub4_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1 | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer1_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2 | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ecke_innen_1x1_tuer2_verwittert | Theke Apotheke Hv Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.32 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch | Theke Apotheke Hv Ende 1X1 Misch | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_misch_verwittert | Theke Apotheke Hv Ende 1X1 Misch Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen | Theke Apotheke Hv Ende 1X1 Offen | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_offen_verwittert | Theke Apotheke Hv Ende 1X1 Offen Verwittert | 1.051 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe | Theke Apotheke Hv Ende 1X1 Schiebe | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schiebe_verwittert | Theke Apotheke Hv Ende 1X1 Schiebe Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2 | Theke Apotheke Hv Ende 1X1 Schub2 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub2_verwittert | Theke Apotheke Hv Ende 1X1 Schub2 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3 | Theke Apotheke Hv Ende 1X1 Schub3 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub3_verwittert | Theke Apotheke Hv Ende 1X1 Schub3 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4 | Theke Apotheke Hv Ende 1X1 Schub4 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_schub4_verwittert | Theke Apotheke Hv Ende 1X1 Schub4 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1 | Theke Apotheke Hv Ende 1X1 Tuer1 | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_tuer1_verwittert | Theke Apotheke Hv Ende 1X1 Tuer1 Verwittert | 1.051 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_ende_1x1_verwittert | Theke Apotheke Hv Ende 1X1 Verwittert | 1.051 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Beschaedigt | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.32 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch | Theke Apotheke Hv Gerade 1X1 Misch | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_misch_verwittert | Theke Apotheke Hv Gerade 1X1 Misch Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen | Theke Apotheke Hv Gerade 1X1 Offen | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_offen_verwittert | Theke Apotheke Hv Gerade 1X1 Offen Verwittert | 1.022 x 1.32 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe | Theke Apotheke Hv Gerade 1X1 Schiebe | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schiebe_verwittert | Theke Apotheke Hv Gerade 1X1 Schiebe Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2 | Theke Apotheke Hv Gerade 1X1 Schub2 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.32 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub2_verwittert | Theke Apotheke Hv Gerade 1X1 Schub2 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3 | Theke Apotheke Hv Gerade 1X1 Schub3 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.32 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub3_verwittert | Theke Apotheke Hv Gerade 1X1 Schub3 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4 | Theke Apotheke Hv Gerade 1X1 Schub4 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.32 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_schub4_verwittert | Theke Apotheke Hv Gerade 1X1 Schub4 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1 | Theke Apotheke Hv Gerade 1X1 Tuer1 | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.32 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_tuer1_verwittert | Theke Apotheke Hv Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.32 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_verwittert | Theke Apotheke Hv Gerade 1X1 Verwittert | 1.022 x 1.32 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen_verwittert | Theke Apotheke Hv Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.42 x 0.81 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_verwittert | Theke Apotheke Hv Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1_verwittert | Theke Baeckerei Glas Ecke 1X1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch | Theke Baeckerei Glas Ecke Aussen 1X1 Misch | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen | Theke Baeckerei Glas Ecke Aussen 1X1 Offen | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4 | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2 | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_aussen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch | Theke Baeckerei Glas Ecke Innen 1X1 Misch | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_misch_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen | Theke Baeckerei Glas Ecke Innen 1X1 Offen | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_offen_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schiebe_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2 | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3 | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub3_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4 | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_schub4_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer1_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2 | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ecke_innen_1x1_tuer2_verwittert | Theke Baeckerei Glas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.54 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch | Theke Baeckerei Glas Ende 1X1 Misch | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_misch_verwittert | Theke Baeckerei Glas Ende 1X1 Misch Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen | Theke Baeckerei Glas Ende 1X1 Offen | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_offen_verwittert | Theke Baeckerei Glas Ende 1X1 Offen Verwittert | 1.051 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe | Theke Baeckerei Glas Ende 1X1 Schiebe | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schiebe_verwittert | Theke Baeckerei Glas Ende 1X1 Schiebe Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2 | Theke Baeckerei Glas Ende 1X1 Schub2 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub2_verwittert | Theke Baeckerei Glas Ende 1X1 Schub2 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3 | Theke Baeckerei Glas Ende 1X1 Schub3 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub3_verwittert | Theke Baeckerei Glas Ende 1X1 Schub3 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4 | Theke Baeckerei Glas Ende 1X1 Schub4 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_schub4_verwittert | Theke Baeckerei Glas Ende 1X1 Schub4 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1 | Theke Baeckerei Glas Ende 1X1 Tuer1 | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_tuer1_verwittert | Theke Baeckerei Glas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_ende_1x1_verwittert | Theke Baeckerei Glas Ende 1X1 Verwittert | 1.051 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch | Theke Baeckerei Glas Gerade 1X1 Misch | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_misch_verwittert | Theke Baeckerei Glas Gerade 1X1 Misch Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen | Theke Baeckerei Glas Gerade 1X1 Offen | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_offen_verwittert | Theke Baeckerei Glas Gerade 1X1 Offen Verwittert | 1.022 x 1.54 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe | Theke Baeckerei Glas Gerade 1X1 Schiebe | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schiebe_verwittert | Theke Baeckerei Glas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2 | Theke Baeckerei Glas Gerade 1X1 Schub2 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.54 x 1.008 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub2_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3 | Theke Baeckerei Glas Gerade 1X1 Schub3 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.54 x 0.977 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub3_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4 | Theke Baeckerei Glas Gerade 1X1 Schub4 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.54 x 0.963 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_schub4_verwittert | Theke Baeckerei Glas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1 | Theke Baeckerei Glas Gerade 1X1 Tuer1 | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.54 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_tuer1_verwittert | Theke Baeckerei Glas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_verwittert | Theke Baeckerei Glas Gerade 1X1 Verwittert | 1.022 x 1.54 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen_verwittert | Theke Baeckerei Glas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.52 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_verwittert | Theke Baeckerei Glas Klappe 1X1 Verwittert | 1.02 x 1.825 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1_verwittert | Theke Bank Panzerglas Ecke 1X1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch | Theke Bank Panzerglas Ecke Aussen 1X1 Misch | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen | Theke Bank Panzerglas Ecke Aussen 1X1 Offen | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4 | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2 | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_aussen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch | Theke Bank Panzerglas Ecke Innen 1X1 Misch | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_misch_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen | Theke Bank Panzerglas Ecke Innen 1X1 Offen | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_offen_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schiebe_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2 | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3 | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub3_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4 | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_schub4_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer1_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2 | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ecke_innen_1x1_tuer2_verwittert | Theke Bank Panzerglas Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.62 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch | Theke Bank Panzerglas Ende 1X1 Misch | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_misch_verwittert | Theke Bank Panzerglas Ende 1X1 Misch Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen | Theke Bank Panzerglas Ende 1X1 Offen | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_offen_verwittert | Theke Bank Panzerglas Ende 1X1 Offen Verwittert | 1.051 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe | Theke Bank Panzerglas Ende 1X1 Schiebe | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schiebe_verwittert | Theke Bank Panzerglas Ende 1X1 Schiebe Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2 | Theke Bank Panzerglas Ende 1X1 Schub2 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub2_verwittert | Theke Bank Panzerglas Ende 1X1 Schub2 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3 | Theke Bank Panzerglas Ende 1X1 Schub3 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub3_verwittert | Theke Bank Panzerglas Ende 1X1 Schub3 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4 | Theke Bank Panzerglas Ende 1X1 Schub4 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_schub4_verwittert | Theke Bank Panzerglas Ende 1X1 Schub4 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1 | Theke Bank Panzerglas Ende 1X1 Tuer1 | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_tuer1_verwittert | Theke Bank Panzerglas Ende 1X1 Tuer1 Verwittert | 1.051 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_ende_1x1_verwittert | Theke Bank Panzerglas Ende 1X1 Verwittert | 1.051 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Beschaedigt | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.62 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch | Theke Bank Panzerglas Gerade 1X1 Misch | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_misch_verwittert | Theke Bank Panzerglas Gerade 1X1 Misch Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen | Theke Bank Panzerglas Gerade 1X1 Offen | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_offen_verwittert | Theke Bank Panzerglas Gerade 1X1 Offen Verwittert | 1.022 x 1.62 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe | Theke Bank Panzerglas Gerade 1X1 Schiebe | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schiebe_verwittert | Theke Bank Panzerglas Gerade 1X1 Schiebe Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2 | Theke Bank Panzerglas Gerade 1X1 Schub2 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.62 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub2_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub2 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3 | Theke Bank Panzerglas Gerade 1X1 Schub3 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.62 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub3_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub3 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4 | Theke Bank Panzerglas Gerade 1X1 Schub4 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.62 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_schub4_verwittert | Theke Bank Panzerglas Gerade 1X1 Schub4 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1 | Theke Bank Panzerglas Gerade 1X1 Tuer1 | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.62 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_tuer1_verwittert | Theke Bank Panzerglas Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.62 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_verwittert | Theke Bank Panzerglas Gerade 1X1 Verwittert | 1.022 x 1.62 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen_verwittert | Theke Bank Panzerglas Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_verwittert | Theke Bank Panzerglas Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_1x1_verwittert | Theke Kasse Ecke 1X1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch | Theke Kasse Ecke Aussen 1X1 Misch | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_misch_verwittert | Theke Kasse Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen | Theke Kasse Ecke Aussen 1X1 Offen | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_offen_verwittert | Theke Kasse Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe | Theke Kasse Ecke Aussen 1X1 Schiebe | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schiebe_verwittert | Theke Kasse Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2 | Theke Kasse Ecke Aussen 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub2_verwittert | Theke Kasse Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3 | Theke Kasse Ecke Aussen 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub3_verwittert | Theke Kasse Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4 | Theke Kasse Ecke Aussen 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_schub4_verwittert | Theke Kasse Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1 | Theke Kasse Ecke Aussen 1X1 Tuer1 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer1_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2 | Theke Kasse Ecke Aussen 1X1 Tuer2 | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_aussen_1x1_tuer2_verwittert | Theke Kasse Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch | Theke Kasse Ecke Innen 1X1 Misch | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_misch_verwittert | Theke Kasse Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen | Theke Kasse Ecke Innen 1X1 Offen | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_offen_verwittert | Theke Kasse Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe | Theke Kasse Ecke Innen 1X1 Schiebe | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schiebe_verwittert | Theke Kasse Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2 | Theke Kasse Ecke Innen 1X1 Schub2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub2_verwittert | Theke Kasse Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3 | Theke Kasse Ecke Innen 1X1 Schub3 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub3_verwittert | Theke Kasse Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4 | Theke Kasse Ecke Innen 1X1 Schub4 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_schub4_verwittert | Theke Kasse Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1 | Theke Kasse Ecke Innen 1X1 Tuer1 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer1_verwittert | Theke Kasse Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2 | Theke Kasse Ecke Innen 1X1 Tuer2 | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ecke_innen_1x1_tuer2_verwittert | Theke Kasse Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.0 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch | Theke Kasse Ende 1X1 Misch | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_misch_verwittert | Theke Kasse Ende 1X1 Misch Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen | Theke Kasse Ende 1X1 Offen | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_offen_verwittert | Theke Kasse Ende 1X1 Offen Verwittert | 1.051 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe | Theke Kasse Ende 1X1 Schiebe | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schiebe_verwittert | Theke Kasse Ende 1X1 Schiebe Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2 | Theke Kasse Ende 1X1 Schub2 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub2_verwittert | Theke Kasse Ende 1X1 Schub2 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3 | Theke Kasse Ende 1X1 Schub3 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub3_verwittert | Theke Kasse Ende 1X1 Schub3 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4 | Theke Kasse Ende 1X1 Schub4 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_schub4_verwittert | Theke Kasse Ende 1X1 Schub4 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1 | Theke Kasse Ende 1X1 Tuer1 | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_tuer1_verwittert | Theke Kasse Ende 1X1 Tuer1 Verwittert | 1.051 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_ende_1x1_verwittert | Theke Kasse Ende 1X1 Verwittert | 1.051 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt | Theke Kasse Gerade 1X1 Beschaedigt | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.053 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch | Theke Kasse Gerade 1X1 Misch | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt | Theke Kasse Gerade 1X1 Misch Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_misch_verwittert | Theke Kasse Gerade 1X1 Misch Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen | Theke Kasse Gerade 1X1 Offen | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt | Theke Kasse Gerade 1X1 Offen Beschaedigt | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_offen_verwittert | Theke Kasse Gerade 1X1 Offen Verwittert | 1.022 x 1.0 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe | Theke Kasse Gerade 1X1 Schiebe | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt | Theke Kasse Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schiebe_verwittert | Theke Kasse Gerade 1X1 Schiebe Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2 | Theke Kasse Gerade 1X1 Schub2 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt | Theke Kasse Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.0 x 0.996 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub2_verwittert | Theke Kasse Gerade 1X1 Schub2 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3 | Theke Kasse Gerade 1X1 Schub3 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt | Theke Kasse Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.0 x 0.969 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub3_verwittert | Theke Kasse Gerade 1X1 Schub3 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4 | Theke Kasse Gerade 1X1 Schub4 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt | Theke Kasse Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.0 x 0.958 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_schub4_verwittert | Theke Kasse Gerade 1X1 Schub4 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1 | Theke Kasse Gerade 1X1 Tuer1 | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Kasse Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.0 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_tuer1_verwittert | Theke Kasse Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.0 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_verwittert | Theke Kasse Gerade 1X1 Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen_verwittert | Theke Kasse Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.053 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_kasse_klappe_1x1_verwittert | Theke Kasse Klappe 1X1 Verwittert | 1.02 x 1.725 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1_verwittert | Theke Metzger Vitrine Ecke 1X1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch | Theke Metzger Vitrine Ecke Aussen 1X1 Misch | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Misch Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen | Theke Metzger Vitrine Ecke Aussen 1X1 Offen | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Offen Verwittert | 1.081 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schiebe Verwittert | 1.061 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4 | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer1 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2 | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_aussen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Aussen 1X1 Tuer2 Verwittert | 1.056 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch | Theke Metzger Vitrine Ecke Innen 1X1 Misch | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_misch_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Misch Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen | Theke Metzger Vitrine Ecke Innen 1X1 Offen | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_offen_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Offen Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schiebe_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schiebe Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2 | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3 | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub3_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub3 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4 | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_schub4_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Schub4 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer1_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2 | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ecke_innen_1x1_tuer2_verwittert | Theke Metzger Vitrine Ecke Innen 1X1 Tuer2 Verwittert | 1.022 x 1.49 x 1.01 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch | Theke Metzger Vitrine Ende 1X1 Misch | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_misch_verwittert | Theke Metzger Vitrine Ende 1X1 Misch Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen | Theke Metzger Vitrine Ende 1X1 Offen | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_offen_verwittert | Theke Metzger Vitrine Ende 1X1 Offen Verwittert | 1.051 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe | Theke Metzger Vitrine Ende 1X1 Schiebe | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schiebe_verwittert | Theke Metzger Vitrine Ende 1X1 Schiebe Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2 | Theke Metzger Vitrine Ende 1X1 Schub2 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub2_verwittert | Theke Metzger Vitrine Ende 1X1 Schub2 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3 | Theke Metzger Vitrine Ende 1X1 Schub3 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub3_verwittert | Theke Metzger Vitrine Ende 1X1 Schub3 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4 | Theke Metzger Vitrine Ende 1X1 Schub4 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_schub4_verwittert | Theke Metzger Vitrine Ende 1X1 Schub4 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1 | Theke Metzger Vitrine Ende 1X1 Tuer1 | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_tuer1_verwittert | Theke Metzger Vitrine Ende 1X1 Tuer1 Verwittert | 1.051 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_ende_1x1_verwittert | Theke Metzger Vitrine Ende 1X1 Verwittert | 1.051 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Beschaedigt | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Beschaedigt Verwittert | 1.301 x 1.49 x 0.96 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch | Theke Metzger Vitrine Gerade 1X1 Misch | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_misch_verwittert | Theke Metzger Vitrine Gerade 1X1 Misch Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen | Theke Metzger Vitrine Gerade 1X1 Offen | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Beschaedigt Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_offen_verwittert | Theke Metzger Vitrine Gerade 1X1 Offen Verwittert | 1.022 x 1.49 x 0.78 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe | Theke Metzger Vitrine Gerade 1X1 Schiebe | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Beschaedigt Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schiebe_verwittert | Theke Metzger Vitrine Gerade 1X1 Schiebe Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2 | Theke Metzger Vitrine Gerade 1X1 Schub2 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Beschaedigt Verwittert | 1.022 x 1.49 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub2_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub2 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3 | Theke Metzger Vitrine Gerade 1X1 Schub3 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Beschaedigt Verwittert | 1.022 x 1.49 x 0.973 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub3_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub3 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4 | Theke Metzger Vitrine Gerade 1X1 Schub4 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Beschaedigt Verwittert | 1.022 x 1.49 x 0.961 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_schub4_verwittert | Theke Metzger Vitrine Gerade 1X1 Schub4 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1 | Theke Metzger Vitrine Gerade 1X1 Tuer1 | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_beschaedigt_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Beschaedigt Verwittert | 1.022 x 1.49 x 1.188 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_tuer1_verwittert | Theke Metzger Vitrine Gerade 1X1 Tuer1 Verwittert | 1.022 x 1.49 x 0.772 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_verwittert | Theke Metzger Vitrine Gerade 1X1 Verwittert | 1.022 x 1.49 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen_verwittert | Theke Metzger Vitrine Gerade 1X1 Zerbrochen Verwittert | 1.022 x 1.47 x 0.784 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | auf PC |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_verwittert | Theke Metzger Vitrine Klappe 1X1 Verwittert | 1.02 x 1.775 x 0.805 m (B x H x T) | auf PC |  |
 
 **Prop (Fab, nur lokal)** (34)
 

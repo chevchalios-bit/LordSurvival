@@ -352,3 +352,6 @@ Vorgaben: strom_rolle/strom_def/ls_power_port (docs/STROM_FALLEN_GESCHUETZE.md A
 ### Fehlliste Strom/Fallen (Game Designer, 15.12., Reihenfolge: Generatoren, Batterien, Elektro-Bauteile zuerst)
 1 Gatling-Geschützturm 1×1 (30 m) · 2 Flammenwerfer-Falle (Benzin) · 3 ausfahrende Stachelplatte (Strom) · 4 Benzingeneratoren Stufe 1–7 (mit Display) · 5 Autobatterie, Batterieblock, Batteriecluster · 6 Solar klein/mittel/groß/XL · 7 Windräder klein/mittel/groß/XL (Rotor animiert) · 8 Schalter, Relais, Zeitschaltung, Bewegungsmelder, Druckplatte, Stolperdraht · 9 Kabel/Leitung.
 Schon da: Welle 11 (Klingenfalle, Elektrozaun, Pfeilfalle, Mine, SMG-/Schrot-Turm), Dach-Solarpanel Welle 8. Anschluss: Knoten ls_power_port; Türme Base_Static/Turret_Yaw/Turret_Pitch + ls_muzzle + ls_camera. Pflicht: 4–5 Varianten, ≥3 Zustände, Fotoreferenzen, Note 9. Blocknamen nach Fertigstellung an den Koordinator.
+
+## Audit 15.12.2026 (Auszug, Details in AUDIT_ALLE_BLOECKE_15-12.md)
+Theken (522 Blöcke, Note 8) aus dem Spielindex zurückgezogen (zurueckgezogen_nicht_aaa, PC-Originale in _neue_bloecke\welle32/33 bleiben). Index jetzt 767 Teile. Weitere Rückzüge (ca. 200 Blöcke: Schilder, Vordach, Fenster, Grabstein, Leuchten, Zaun, flache Fassadenteile) warten auf Lords Entscheidung wegen der Wirkung auf vorhandene Gebäude.
