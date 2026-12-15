@@ -42,3 +42,6 @@ tests/results/
 /AGENTS.md
 /UEBERGABE.md
 /CLAUDE_alt_*.md
+
+__pycache__/
+*.pyc
