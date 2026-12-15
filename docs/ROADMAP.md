@@ -1,11 +1,11 @@
 # Roadmap LordSurvival
 
-**Stand:** 15.12.2026, 19:00 Uhr · main mit Horden-Flussfeld, Strom/Fallen Schritt 1, Sound (PR 96), Endgrafik Licht und Boden; Branches: Fahrrad/Motorrad (fertig), Block-Katalog (261 neue Blöcke)  
+**Stand:** 15.12.2026, 19:00 Uhr · main mit Horden-Flussfeld, Strom/Fallen Schritt 1, Sound (PR 96), Endgrafik Licht und Boden; Branches: Fahrrad/Motorrad (Bildprüfung offen), Block-Katalog (261 neue Blöcke)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
 
-Stand 15.12. 18:52, nach Lords neuer Reihenfolge: 1) Block-Bauer hat Vorrang, alle Blöcke für Tankstelle und Werkstatt auf 9 von 10 (Richtwert Do 17.12., Qualität geht vor); 2) danach Musterhaus-Test mit dem Mega-Prompt und dann die Gebäude nach der Liste des Planers (Kette Planer → Block-Bauer → Gebäude-Bauer → Prüfer → Ober-QS); 3) Fahrzeuge, Sound und Endgrafik-Extras ruhen bis März. Fahrrad und Motorrad sind fertig. Das Grundgerüst steht weitgehend auf main; Lords Begehung am PC fehlt noch. Weiter gilt Lords Rangfolge Welt und POIs, dann Zombies und Spieler, dann Herstellen und Überleben, Qualitätsmaßstab 9–10 von 10.
+Stand 15.12. 18:52, nach Lords neuer Reihenfolge: 1) Block-Bauer hat Vorrang, alle Blöcke für Tankstelle und Werkstatt auf 9 von 10 (Richtwert Do 17.12., Qualität geht vor); 2) danach Musterhaus-Test mit dem Mega-Prompt und dann die Gebäude nach der Liste des Planers (Kette Planer → Block-Bauer → Gebäude-Bauer → Prüfer → Ober-QS); 3) Fahrzeuge, Sound und Endgrafik-Extras ruhen bis März. Fahrrad und Motorrad ruhen mit offener Bildprüfung. Das Grundgerüst steht weitgehend auf main; Lords Begehung am PC fehlt noch. Weiter gilt Lords Rangfolge Welt und POIs, dann Zombies und Spieler, dann Herstellen und Überleben, Qualitätsmaßstab 9–10 von 10.
 
 Die Kennungen R1–R32 gelten nur hier; die Aufgaben dahinter stehen mit Board-Nummern in `docs/BOARD.md`. Sicherheit: **sicher** = läuft schon und hängt an nichts Offenem, **wahrscheinlich** = hängt an QS-Runden oder einem anderen Thread, **wackelig** = hängt an mehreren Unbekannten (Assets, PC-Messung, Vorgänger).
 
@@ -61,7 +61,7 @@ Die Kennungen R1–R32 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | 4 | Fallen, Geschütze | R29 Strom, Fallen (Schritt 1 auf main), Rest ab März | 1.3.2027 | 11.4.2027 | wackelig |
 | 4 | Fallen, Geschütze | R29b Feuernde Geschütze, Munition, Kamera | 15.3.2027 | 25.4.2027 | wackelig |
 | 4 | Fallen, Geschütze | R29c Hordennacht messen (L8) | 26.4.2027 | 2.5.2027 | wackelig |
-| 4 | Fahrzeuge M3 | R22a Fahrrad + Motorrad fahrbar (fertig) | 7.12. | 15.12. | sicher |
+| 4 | Fahrzeuge M3 | R22a Fahrrad + Motorrad: ruht, Bildprüfung offen | 7.12. | 15.12. | wahrscheinlich |
 | 4 | Fahrzeuge M3 | R22 Vierrad-Physik (SnowRunner), Quad | 1.3.2027 | 28.3.2027 | wackelig |
 | 4 | Fahrzeuge M3 | R22b Geländewagen, Module, Teile, Schaden | 29.3.2027 | 25.4.2027 | wackelig |
 | 4 | Fahrzeuge M3 | R22c Cockpit, Schlamm, Terrain verformt | 19.4.2027 | 7.5.2027 | wackelig |
@@ -394,14 +394,14 @@ W7/W8: Anbauteile mit echtem Zweck, Haltbarkeit, Ladehemmung, Feuermodus; Übern
 - Fertig, wenn: Je Waffe Bildfreigabe.
 - Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
-### R22 Fahrzeuge M3 (Fahrrad, Motorrad fertig; Rest ruht bis März) (Fahrrad/Motorrad fertig; Rest ab 1.3. (ruht), wackelig)
+### R22 Fahrzeuge M3 (Fahrrad, Motorrad ruhen mit offener Bildprüfung) (Fahrrad/Motorrad ruhen, Bildprüfung offen; Rest ab 1.3., wackelig)
 
-Fahrrad (Fab Vintage Roadster) und Motorrad mit Benzin, Tanken, Teilen und herstellbaren Tank-Aufklebern sind fertig (Branch claude/fahrrad, Suite grün). Als Nächstes Vierrad-Physikkern nach dem SnowRunner-Plan (Jolt, kein Softbody; Terrain verformt sich, Festfahren möglich), dann Quad und Geländewagen, Module, Teile, Schaden, Cockpit, Schlamm und Spurrinnen.
+Fahrrad (Fab Vintage Roadster) und Motorrad mit Benzin, Tanken, Teilen und herstellbaren Tank-Aufklebern sind gebaut, aber noch nicht abgenommen (Branch claude/fahrrad, Suite grün). Als Nächstes Vierrad-Physikkern nach dem SnowRunner-Plan (Jolt, kein Softbody; Terrain verformt sich, Festfahren möglich), dann Quad und Geländewagen, Module, Teile, Schaden, Cockpit, Schlamm und Spurrinnen.
 
 - Hängt ab von: Priorität 1 (Blöcke, Gebäude); Master 13f: nach Abnahme von Welt, Gebäuden, Zombies.
 - Zuständig: Spiel-Thread, neue Rolle Fahrzeuge
 - Fertig, wenn: Jede Klasse fährt, Abnahme am PC.
-- Stand: [15.12. 18:52] Lord: ruht, nach Plan erst ab März. Fertig und auf Branch claude/fahrrad (Suite grün): Fahrrad (Fab Vintage Roadster) und Motorrad mit Benzin, Tanken, Teilen, Tank-Aufklebern. Vierrad-Physik nach SnowRunner-Plan, Quad und Geländewagen folgen ab März. Ehrlich: Die Fahrzeuge waren kurz vorgezogen und werden jetzt wieder auf den ursprünglichen Termin zurückgestellt.
+- Stand: [15.12. 18:52] Lord: ruht, nach Plan erst ab März. Auf Branch claude/fahrrad (Suite grün), aber NICHT fertig: Handhaltung neu, die PC-Bilder aus dem Nachtlauf stehen noch aus: Fahrrad (Fab Vintage Roadster) und Motorrad mit Benzin, Tanken, Teilen, Tank-Aufklebern. Vierrad-Physik nach SnowRunner-Plan, Quad und Geländewagen folgen ab März. Ehrlich: Die Fahrzeuge waren kurz vorgezogen und werden jetzt wieder auf den ursprünglichen Termin zurückgestellt.
 
 ### R29 Fallen, Geschütze und Zerstörung in der Hordennacht (Schritt 1 fertig; Rest ab März, wackelig)
 
