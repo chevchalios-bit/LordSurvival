@@ -10,6 +10,9 @@ Branch `claude/endgrafik-waldboden`, Basis main ed82c23, ein Commit. Farne und T
 | Nur Gratis-Assets | Grundregel | Poly Haven fern_02, dry_branches_medium_01: CC0 (docs/LIZENZEN.md „Waldboden“) |
 | Schrift/Logos | – | keine |
 
+## Quellenprüfung (Lord-Regel 15.12. 18:16)
+Kein Eigenbau der Modelle: fertige Poly-Haven-Scans (fern_02, dry_branches_medium_01, CC0), nur umgewandelt. Auch geprüft: PC-Ordner _quellen\texturen\polyhaven_cc0 (nur 1k-JPG ohne Alpha), Fab-Gratisbibliothek (Farn-Karten stilisiert/Unreal-Material), 7-Days-Daten (Streugut nur als Unity-Bundles, nicht übertragbar). Eigenbau nur das Streuen um die Bäume (TreeModels), weil das an unsere Abschnitts-Bäume gebunden ist.
+
 ## Änderung
 - `TreeModels.WaldbodenStreuen`: je Baum 0–4 Farne (0,8–3,2 m vom Stamm, Maß 1,3–2,3) und mit 35 % ein Totast; feste Saat je Abschnitt (Seeds bleiben bit-gleich, nur Optik).
 - MultiMesh ohne Schatten, Farne bis 0,4 × BirkeNahM (56 m), Totäste bis 0,25 × (35 m).
