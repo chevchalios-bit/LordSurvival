@@ -236,3 +236,9 @@ Anlass: 107 animierte Blöcke, im Spiel spielt keiner seinen Clip ab; Tests prü
 ## Liste B-Fenster – Fenster und Türen sind eigene Blöcke (Lord 15.12. 20:06 „Nein, Fenster sind eigene Blöcke. Das solltet ihr wissen“)
 - Fenster und Türen sind IMMER eigene Blöcke (eigene Blockart im Katalog, eigene Zelle), nie Wandblöcke mit eingearbeiteter Öffnung. Gilt für Blöcke, Gebäude, POI, Gebäude-Bauer/Prüfer und Mega-Prompt.
 - Abweichung = P1 (Wandblock mit Fensterloch, Fenster als Textur/Decal, Tür als Wandöffnung ohne Türblock). Prüfen im Katalog und im Plan, nicht nur im Bild.
+
+## Liste B-Block – Blockaufbau und Verfall (Lord 15.12. 20:10–20:21)
+1. Jede Blockseite hat einen eigenen Material-Slot; UVs am Blockraster, nahtlos an allen Ecken und Kanten (Nahprobe aller Ecken/Kanten Pflicht für 9/10; Verstoß = P1).
+2. Blockmaterialien: Holz, Ziegel, Blech, Beton, Stahlbeton. Putz/Fliese nur als Seiten-Texturen (Innenräume) wie bei 7 Days, keine eigenen Materialblöcke.
+3. Je Material Halb-, Viertel- und Bruchblöcke, damit Löcher/Schäden unordentlich und realistisch wirken (zu ordentliche Löcher = P1).
+4. Jedes Gebäude hat Verfallsstufen leicht/mittel/stark und halb zerfallen (Planer und Bauer liefern alle Stufen; fehlt eine = P1).
