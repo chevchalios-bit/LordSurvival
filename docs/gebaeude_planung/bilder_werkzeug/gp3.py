@@ -28,6 +28,7 @@ def norm(b):
             nf.append(tuple(f))
         b['feats']=nf
         b['doors']=[(s,x-mx,y-my,w,k) for s,x,y,w,k in b['doors']]
+        b['zones']=[(k,a-mx,c-my,w,h) for k,a,c,w,h in b.get('zones',[])]
     b['fp']=bbox(b); return b
 def cells(b,L):
     d={}

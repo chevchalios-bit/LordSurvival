@@ -58,9 +58,15 @@ G['06']=dict(vols=[
  V(9,0,5,3,1,3,'shed',1,['Altteile:15'],ax='x',name='Anbau'),
  ],feats=[('canopy',0,10,9,3,4.2,'Vordach Rolltor'),('chimney',6,2,7.0,2.5),('mast',14,10)],
  doors=[('S',2,9,4,'gate'),('S',11,9,2,'door')])
+Z={'04':[('asphalt',-1,16,11,8),('asphalt',17,12,11,12),('pave',11,20,6,4),('gravel',-3,-3,34,3),('gravel',-3,0,3,16)],
+ '05b':[('pave',-2,22,18,8),('gravel',14,0,3,26),('gravel',-2,0,2,22)],
+ '07':[('asphalt',44,0,10,26),('asphalt',12,15,20,10),('asphalt',-16,9,16,16),('gravel',-4,-3,52,3),('pave',14,21,16,5)],
+ '01':[('asphalt',-3,13,27,11),('asphalt',20,10,9,12),('pave',8,12,6,3)],
+ '10':[('asphalt',29,0,10,10),('asphalt',35,10,5,14),('gravel',-5,-3,45,3),('pave',3,20,14,3)],
+ '06':[('asphalt',-6,10,26,8),('gravel',14,0,10,10),('gravel',-8,0,8,13)]}
 DROP={'04':['Schlauchturm'],'07':['Heli-Pad','Bettenhaus'],'01':['Waschhalle','Vordach+Zapfsäulen'],'10':[],'06':[],'05b':[]}
 LOT={'01':(40,34),'04':(40,30),'10':(46,34),'06':(30,24),'07':(80,60),'05b':(50,48)}
 def get(n):
     b=dict([r for r in ROWS if r['n']==n][0]); g=dict(G[n]); b.update(g)
-    b['lot']=LOT.get(n,b['lot'])
+    b['lot']=LOT.get(n,b['lot']); b['zones']=Z.get(n,[])
     b['extras']=[e for e in b['extras'] if not any(e[0].startswith(d) for d in DROP.get(n,[]))]; return b

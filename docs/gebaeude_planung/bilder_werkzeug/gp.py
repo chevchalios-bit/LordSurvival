@@ -126,6 +126,8 @@ def lot_img(b):
         tex(lay,(0,y0*sc,x0*sc,(y0+bh)*sc),gnd['W'][0],3); lg.text((x0*sc/2,(y0+bh/2)*sc),gnd['W'][1],fill=(70,60,40),font=F(9,True),anchor='mm')
     if gnd.get('N') and y0>3:
         tex(lay,(0,0,W,y0*sc),gnd['N'][0],4); lg.text((W/2,y0*sc/2),gnd['N'][1],fill=(70,60,40),font=F(10,True),anchor='mm')
+    for zi,(zk,za,zc,zw,zh) in enumerate(b.get('zones',[])):
+        tex(lay,((x0+za)*sc,(y0+zc)*sc,(x0+za+zw)*sc,(y0+zc+zh)*sc),zk,11+zi)
     if b['shape']=='Hang':
         for i in range(1,8): lg.arc([-W*0.2,-H*0.1+i*H*0.12,W*1.2,H*0.5+i*H*0.12],200,340,fill=(150,130,100),width=1)
         lg.text((W-6,8),'Hang (Böschung, S18)',fill=(110,90,60),font=F(10,True),anchor='ra')

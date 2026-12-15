@@ -20,6 +20,8 @@ def hull(pts):
         up.append(p)
     return lo[:-1]+up[:-1]
 def iso(b,ox,oy,gx0,gy0,gx1,gy1):
+    import random
+    rnd=random.Random(len(b['vols'])*7+int(b['lot'][0]))
     SC=2; s=15*SC
     vols=b['vols']; feats=b.get('feats',[])
     def Pj(x,y,z): return ((x-y)*S3*s,(x+y)*0.5*s-z*s)
@@ -32,17 +34,38 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
         elif f[0]=='chimney': items.append(('k',j,f[1]+ox,f[2]+oy,f[1]+1+ox,f[2]+1+oy,f[3],f[3]+f[4]))
         elif f[0]=='roofbox': items.append(('r',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,f[5],f[5]+f[6]))
         elif f[0]=='mast': items.append(('m',j,f[1]+ox,b['fp'][1]+oy+1,f[1]+ox+0.5,b['fp'][1]+oy+1.5,0,f[2]))
-    import random
-    rnd=random.Random(len(vols)*7+int(b['lot'][0]))
     fx0,fy0,fx1,fy1=ox-1.5,oy-1.5,ox+b['fp'][0]+1.5,oy+b['fp'][1]+1.5
     cols=[(190,60,50),(60,90,150),(210,210,205),(70,70,76),(200,170,60)]
     gnd=b['ground']; k2=0
-    for t in range(14):
-        x=rnd.uniform(gx0+1,gx1-1); y=rnd.uniform(gy0+1,gy1-1)
-        if fx0-2<x<fx1+2 and fy0-2<y<fy1+2: continue
-        if 'S' in gnd and y>fy1-1.5 and gnd['S'][0]=='asphalt': continue
-        if 'E' in gnd and x>fx1 and gnd['E'][0] in('asphalt',) and fy0<y<fy1: continue
-        items.append(('t',t,x-0.6,y-0.6,x+0.6,y+0.6,0,rnd.uniform(4.5,7.5)))
+    zr=[(za+ox,zc+oy,za+ox+zw,zc+oy+zh) for zk,za,zc,zw,zh in b.get('zones',[])]
+    def free(x,y,m=2.0):
+        if fx0-m<x<fx1+m and fy0-m<y<fy1+m: return False
+        if any(a<x<c and bb<y<d for a,bb,c,d in zr): return False
+        if 'S' in gnd and gnd['S'][0]=='asphalt' and y>fy1-0.5: return False
+        if 'S' in gnd and y>fy1+5: return False
+        if 'E' in gnd and gnd['E'][0]=='asphalt' and x>fx1 and fy0<y<fy1: return False
+        if 'W' in gnd and gnd['W'][0]=='asphalt' and x<fx0 and fy0<y<fy1: return False
+        if 'N' in gnd and y<fy0 and False: return False
+        return gx0+0.8<x<gx1-0.8 and gy0+0.8<y<gy1-0.8
+    nt=0;tries=0
+    while nt<34 and tries<400:
+        tries+=1; x=rnd.uniform(gx0+1,gx1-1); y=rnd.uniform(gy0+1,gy1-1)
+        if not free(x,y,2.5): continue
+        kind=rnd.choice(['d','d','c','b']); h=rnd.uniform(4.5,8.5) if kind!='b' else rnd.uniform(5,7)
+        items.append(('t'+kind,nt,x-0.6,y-0.6,x+0.6,y+0.6,0,h)); nt+=1
+    nb=0;tries=0
+    while nb<40 and tries<600:
+        tries+=1; x=rnd.uniform(gx0+1,gx1-1); y=rnd.uniform(gy0+1,gy1-1)
+        if not free(x,y,1.2): continue
+        items.append(('s',nb,x-0.5,y-0.5,x+0.5,y+0.5,0,0.8)); nb+=1
+    # Beiwerk auf Kies/Asphalt-Zonen
+    pc=[(190,92,50),(60,90,150),(60,130,70),(170,130,80),(120,120,126),(200,200,60)]
+    for q in range(10):
+        if not zr: break
+        zz=rnd.choice(zr); x=rnd.uniform(zz[0]+1,zz[2]-1.5); y=rnd.uniform(zz[1]+1,zz[3]-1.5)
+        if fx0-0.5<x<fx1+0.5 and fy0-0.5<y<fy1+0.5: continue
+        sz=rnd.choice([(0.7,0.7,1.0),(1.0,1.0,0.9),(1.2,0.8,1.2),(1.6,1.0,0.7)])
+        items.append(('p',q%len(pc),x,y,x+sz[0],y+sz[1],0,sz[2]))
     if 'S' in gnd and gnd['S'][0]=='asphalt' and gy1-(fy1)>5:
         for q in range(4):
             x=gx0+3+q*rnd.uniform(6,9)
@@ -99,6 +122,27 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
             xx=rnd.uniform(gx0+2,gx1-2); y2=rnd.uniform(gy1-6,gy1-1); a,c=P(xx,y2,0); R=s*rnd.uniform(0.6,1.4); g.ellipse([a-R,c-R*0.5,a+R,c+R*0.5],fill=(40,40,44,70))
     # Zäune W/N (hinter dem Gebäude)
     fence(gx0+0.3,gy0+0.3,gx0+0.3,gy1-6 if 'S' in gnd else gy1); fence(gx0+0.3,gy0+0.3,gx1-0.3,gy0+0.3)
+    # Zonen (Asphalt/Kies/Pflaster)
+    for zk,za,zc,zw,zh in b.get('zones',[]):
+        xa=max(gx0,za+ox);ya=max(gy0,zc+oy);xb=min(gx1,za+ox+zw);yb=min(gy1,zc+oy+zh)
+        if xb>xa and yb>ya:
+            col=GCOL[zk]; poly([(xa,ya,0.02),(xb,ya,0.02),(xb,yb,0.02),(xa,yb,0.02)],col,shade(col,0.85))
+            for _ in range(int((xb-xa)*(yb-ya)/3)):
+                px,py=P(rnd.uniform(xa,xb),rnd.uniform(ya,yb),0.02); g.point((px,py),fill=shade(col,rnd.choice([0.8,1.1])))
+            if zk=='asphalt':
+                for xx in range(int(xa)+1,int(xb)-1,3):
+                    if yb-ya>=6 and (zw_ok:=True): g.line([P(xx,yb-0.2,0.03),P(xx,yb-2.2,0.03)],fill=(230,230,220),width=1)
+            if zk=='pave':
+                for xx in range(int(xa),int(xb)+1,2): g.line([P(xx,ya,0.03),P(xx,yb,0.03)],fill=shade(col,0.88),width=1)
+                for yy in range(int(ya),int(yb)+1,2): g.line([P(xa,yy,0.03),P(xb,yy,0.03)],fill=shade(col,0.88),width=1)
+    for _ in range(160):
+        x=rnd.uniform(gx0+0.5,gx1-0.5); y=rnd.uniform(gy0+0.5,gy1-0.5)
+        if free(x,y,0.3): a_,c_=P(x,y,0); g.line([(a_,c_),(a_-2,c_-5)],fill=(70,118,56),width=1); g.line([(a_,c_),(a_+2,c_-6)],fill=(86,134,64),width=1)
+    # Hecke entlang W/N
+    for (xa,ya,xb,yb) in((gx0+0.9,gy0+0.9,gx0+0.9,gy1-6 if 'S' in gnd else gy1-1),(gx0+0.9,gy0+0.9,gx1-0.9,gy0+0.9)):
+        n=int(math.hypot(xb-xa,yb-ya)//1.2)
+        for q in range(n+1):
+            bush(xa+(xb-xa)*q/max(1,n),ya+(yb-ya)*q/max(1,n),0.8)
     # Betonsockel unter Gebäude
     poly([(bx0-0.5,by0-0.5,0),(bx0+bw+0.5,by0-0.5,0),(bx0+bw+0.5,by0+bh+0.5,0),(bx0-0.5,by0+bh+0.5,0)],(150,146,140)) if False else None
     # Schatten (Licht von West, leicht Nord)
@@ -142,11 +186,28 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
                     poly([(x1,yc-0.6,zb+1.1),(x1,yc+0.6,zb+1.1),(x1,yc+0.6,zb+2.7),(x1,yc-0.6,zb+2.7)],(70,116,172),(225,225,220)); g.line([P(x1,yc,zb+1.1),P(x1,yc,zb+2.7)],fill=(225,225,220),width=2)
     for idx in order:
         k,i,x0,y0,x1,y1,z0,z1=items[idx]
-        if k=='t':
-            cx=(x0+x1)/2; cy=(y0+y1)/2; g.line([P(cx,cy,0),P(cx,cy,z1*0.45)],fill=(92,66,44),width=5)
-            for dz,rr,cc in((0.45,2.0,(62,110,58)),(0.7,1.6,(76,128,66)),(0.95,1.0,(92,146,76))):
-                a,c=P(cx,cy,z1*dz); R=rr*s*0.8; g.ellipse([a-R,c-R*0.9,a+R,c+R*0.9],fill=cc,outline=(40,80,40))
+        if k[0]=='t':
+            cx=(x0+x1)/2; cy=(y0+y1)/2; kd=k[1:] or 'd'
+            if kd=='c':
+                g.line([P(cx,cy,0),P(cx,cy,1.0)],fill=(80,60,40),width=4)
+                for dz,rr in((0.2,1.9),(0.42,1.5),(0.64,1.1),(0.84,0.7)):
+                    a_,c_=P(cx,cy,z1*dz+0.5); R=rr*s*0.8; g.polygon([(a_,c_-z1*0.34*s),(a_-R,c_+R*0.4),(a_+R,c_+R*0.4)],fill=(36,84,52),outline=(24,60,36))
+            else:
+                g.line([P(cx,cy,0),P(cx,cy,z1*0.45)],fill=(236,232,224) if kd=='b' else (92,66,44),width=5)
+                pal=((130,170,70),(150,184,84),(170,200,100)) if kd=='b' else ((62,110,58),(76,128,66),(92,146,76))
+                for dz,rr,cc in((0.45,2.0,pal[0]),(0.7,1.6,pal[1]),(0.95,1.0,pal[2])):
+                    a_,c_=P(cx,cy,z1*dz); R=rr*s*0.8; g.ellipse([a_-R,c_-R*0.9,a_+R,c_+R*0.9],fill=cc,outline=(40,80,40))
             continue
+        if k=='s':
+            cx=(x0+x1)/2; cy=(y0+y1)/2; bush(cx,cy,rnd.uniform(0.7,1.3))
+            if rnd.random()<0.5:
+                a_,c_=P(cx+0.3,cy,1.0); 
+                for _ in range(4):
+                    fx=a_+rnd.uniform(-8,8); fy=c_+rnd.uniform(-8,4); g.ellipse([fx,fy,fx+4,fy+4],fill=rnd.choice([(230,80,80),(240,220,80),(250,250,250),(200,120,230)]))
+            continue
+        if k=='p':
+            col=pc[i%len(pc)]
+            poly([(x0,y1,0),(x1,y1,0),(x1,y1,z1),(x0,y1,z1)],col); poly([(x1,y0,0),(x1,y1,0),(x1,y1,z1),(x1,y0,z1)],shade(col,0.65)); poly([(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)],shade(col,1.15)); continue
         if k=='a':
             body=cols[i%len(cols)]
             poly([(x0,y1,0.3),(x1,y1,0.3),(x1,y1,1.0),(x0,y1,1.0)],body); poly([(x1,y0,0.3),(x1,y1,0.3),(x1,y1,1.0),(x1,y0,1.0)],shade(body,0.7))
