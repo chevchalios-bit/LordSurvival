@@ -33,3 +33,11 @@ Neuer Test `FlowFieldTest` (5 Prüfungen): Lücke in fester Wand, zerstörbare W
 
 ## P Leistung (vorher/nachher)
 Cloud (headless): Abgleich 2000× über 256 Leichen 0 B; Pool-Takt 600× 0 B. Vorher: keine Körper. Nachher ungemessen im Spiel → PC: `--messlauf blutmond --sekunden 120` je ohne/mit `LS_MESS_KAMPF=1`, Release, Bildzeiten p99, Regel R (kein Bild > 13,99 ms), Physikzeit, Bytes je Bild; Vergleich Einstellung hoch vs. aus.
+
+## V2 Verifikation (Cloud, Godot 4.7.2 mono headless, frischer Import)
+- Volle Suite `-- --test` auf ae6ac1a: 282/286. Rot: 3 KI-Zeitmessungen (ZombieCpuBenchmark, HitReactionLoad, BloodMoonHordeLoad, p99 ≈ 3 ms) + `CorpseBodyLink` 0 B (1424 B Stufen-JIT, Aufwärmen ergänzt).
+- Ursache KI-Spitzen: Flussfeld fragte bis 3000 Weltzellen je Takt ab (Obstacles.Find + Wasser). Gegenprobe `UseFlow=false`: p99 0,7–0,9 ms. Fix 240155f: `SampleBudget` 300 Abfragen je Takt + Zellen-Zwischenspeicher bei gleichem Fenster (frisch nach `MarkDirty`/Fensterwechsel/8 s). Danach 3 Läufe je Test grün: 1500er p99 1,18–1,53, Treffer p99 1,03–1,28, Blutmond p99 ≈ 1,0–1,2 ms. Neuer Test `FlowFieldSampleBudget` (max 302 je Takt, zweiter Aufbau 0 Abfragen, nach Änderung frisch).
+- Volle Suite auf 240155f: 286/287. Rot nur `BloodCrowdSpikes` (bekanntes Cloud-Rauschen); einzeln 3× mit Flussfeld grün (p99 3,2–4,0) und 3× ohne grün (p99 2,5–3,3).
+- Rauchtest `-- --smoke` auf 240155f: „Motorfehler: 0“, „alles ok“ (Wand-Einsturz M2 mit Brocken-Haken).
+- **P2 offen:** Flussfeld kostet weiter +0,3–0,6 ms p99 gegenüber ohne (Neuaufbau Array.Fill + Heap). Kandidat: kleineres Fenster (128) oder Aufbau nur bei > 20 Jägern. PC-Messung entscheidet.
+- **Fallen (Lord 15.12. 12:47):** keine Sonderbehandlung; Fallen sind Bauteile in BaseBuilder → IsBuildBox/BuildHits wie Blöcke (mit Fallen-Thread abgestimmt).
