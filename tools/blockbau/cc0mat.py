@@ -62,7 +62,7 @@ def flach(rgb, name, rough=0.8, metal=0.0, n=32):
 
 
 
-def ziegel_steine(mid="Bricks097", n=8):
+def ziegel_steine(mid="Bricks097", n=12):
     """Einzelne ganze Ziegel (Binder/Laeufer) aus ambientCG-Wand finden: Maske per Saettigung, Komponenten mit Seitenverhaeltnis ~4:1, ohne Mortar-/Kritzel-/Ziffernreste (helle Pixel im Stein). Liefert Boxen (x,y,w,h)."""
     from scipy import ndimage as ndi
     d = ROOT + mid + "/" + mid + "_1K-JPG_"
@@ -79,6 +79,10 @@ def ziegel_steine(mid="Bricks097", n=8):
         inner = (m & ndi.binary_erosion(m, iterations=3)); reg = im[sl]; L = lum[sl]
         pix = L[inner]
         if inner.sum() < 800: continue
+        from scipy import ndimage as ndi2
+        ch = (reg[..., 0] - reg[..., 2]); hp = ndi2.gaussian_filter(ch, 2.0) - ndi2.gaussian_filter(ch, 7.0); lhp = ndi2.gaussian_filter(L, 2.0) - ndi2.gaussian_filter(L, 7.0)
+        fleck = float(max(np.abs(hp[inner]).max() / 22.0, np.abs(lhp[inner]).max() / 16.0))      # runde Flecken (orange/hell), Bild-QS 15.12.
+        if fleck > 1.3: continue
         hell = float((pix > np.percentile(pix, 50) + 60).mean()); sd = float(pix.std())     # Kritzel/Ziffern/Flechten: helle Ausreisser
         if hell > 0.006 or sd > 38: continue
         out.append((sd + 100 * hell, (x0 + 3, y0 + 3, w - 6, h - 6)))
@@ -87,7 +91,7 @@ def ziegel_steine(mid="Bricks097", n=8):
 def ziegel_crops(mid, n=6, fenster=(88, 36), seed=0):
     """Findet n moeglichst fugenfreie Ziegelflaechen in einer ambientCG-Mauertextur (hohe Saettigung, geringe Streuung) -> Liste Boxen (x,y,w,h)."""
     if mid == "Bricks097" and fenster == (60, 20):          # Klinker: echte Einzelziegel statt Flaechenausschnitte (Bild-QS 15.12. 23:32)
-        st = ziegel_steine(mid, max(n, 8))
+        st = ziegel_steine(mid, max(n, 12))
         if len(st) >= 6: return st
     d = ROOT + mid + "/" + mid + "_1K-JPG_"
     im = np.asarray(Image.open(d + "Color.jpg").convert("RGB"), np.float32)
@@ -113,7 +117,9 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     stein = ("ziegel" in name or "klinker" in name) and w >= 60 and w / h > 2.5      # Einzelziegel: Textur = ein ganzer Stein 256 x 80 (0,24 x 0,0733 m), UV je Stein von 0..1
     if not stein: x, y, w, h = x + 10, y + 6, w - 20, h - 12
     def cut(f, mode):
-        if stein: return Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 80), Image.LANCZOS)
+        if stein:
+            im_ = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 80), Image.LANCZOS)
+            return im_.transpose(Image.FLIP_LEFT_RIGHT) if name.endswith("_f") else im_
         im = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 108), Image.LANCZOS)
         full = Image.new(mode, (256, 256)); fl = im.transpose(Image.FLIP_TOP_BOTTOM)
         for k in range(3): full.paste(im if k % 2 == 0 else fl, (0, k * 108))
@@ -122,7 +128,8 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     if "ziegel" in name or "klinker" in name:       # Albedo-Flecken (helle Punkte/Ringe der Quelle) entfernen: Hochpass-Ausreisser durch Tiefpass ersetzen (Bild-QS 15.12. 21:35)
         from scipy import ndimage as ndi
         lm = a.mean(2); lb = ndi.gaussian_filter(lm, 7); dev = lm - lb
-        mask = ndi.binary_dilation(np.abs(dev) > 9, iterations=2); soft = ndi.gaussian_filter(mask.astype(np.float32), 1.5)[..., None]
+        cdv = a[..., 0] - a[..., 2]; cdv = cdv - ndi.gaussian_filter(cdv, 7)
+        mask = ndi.binary_dilation((np.abs(dev) > 7) | (np.abs(cdv) > 12), iterations=2); soft = ndi.gaussian_filter(mask.astype(np.float32), 1.5)[..., None]
         bl = np.stack([ndi.gaussian_filter(a[..., k], 5) for k in range(3)], -1)
         a = a * (1 - soft) + bl * soft
     if tint is not None:
@@ -133,6 +140,7 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
         na = np.asarray(nm, np.float32); nm = Image.fromarray((na * 0.45 + np.array([128, 128, 255], np.float32) * 0.55).astype(np.uint8))
     ro = np.asarray(cut("Roughness.jpg", "L"), np.float32)
     ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
+    if "ziegel" in name or "klinker" in name: ro = np.maximum(ro, 0.62 * 255)        # keine Plastik-/Nass-Glanzpunkte (Bild-QS 15.12.): Rauheit >= 0,62
     orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
     m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / kante_m)
     m.brick = stein; m.uvv = 1.0 / 0.0733 if stein else None

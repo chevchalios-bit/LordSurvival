@@ -12,7 +12,7 @@ import cc0mat as C
 
 import glbbau
 glbbau.SEITEN[0] = True
-ZC = 0.484; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
+ZC = 0.490; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
 FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "krone_ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
 TEILE = ["halb_unten", "halb_oben", "halb_links", "halb_rechts", "viertel_ul", "viertel_ur", "viertel_ol", "viertel_or"]          # Halb-/Viertelbloecke (Lord 15.12. 21:07)
@@ -46,7 +46,7 @@ class Blob:
         s.c = (cx, cy); s.r = (rx * k, ry * k); s.ph = rng.random(3) * 6.28
     def f(s, x, y):
         dx = (x - s.c[0]) / s.r[0]; dy = (y - s.c[1]) / s.r[1]; th = math.atan2(dy, dx)
-        rr = 1 + 0.22 * math.sin(3 * th + s.ph[0]) + 0.14 * math.sin(5 * th + s.ph[1]) + 0.08 * math.sin(9 * th + s.ph[2])
+        rr = 1 + 0.26 * math.sin(3 * th + s.ph[0]) + 0.19 * math.sin(5 * th + s.ph[1]) + 0.12 * math.sin(9 * th + s.ph[2]) + 0.07 * math.sin(14 * th + s.ph[0] * 2.3)
         return math.hypot(dx, dy) / rr
     def inside(s, x, y): return s.f(x, y) < 1.0
     def yrange(s, x):
@@ -159,6 +159,13 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
 
 
 # ---------------------------------------------------------------- Klinker
+_RECENT = []
+def pickM(D, rng, i, xc):
+    """Steinausschnitt waehlen: gleicher Ausschnitt nie innerhalb 2 Steinen (0,55 m) in derselben/Nachbarlage."""
+    n = len(D["M"]); ok = [k for k in range(n) if not any(ki == k and abs(i - ci) <= 1 and abs(xc - xi) < 0.55 for ci, xi, ki in _RECENT[-60:])]
+    k = int(rng.choice(ok if ok else list(range(n)))); _RECENT.append((i, xc, k)); return D["M"][k]
+
+
 def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
     """Ziegel einzeln; am Fenster exakt beschnitten (Teilziegel), Bruchkanten: entfernte Ziegel + halbe Stumpfziegel mit tiefer liegender Bruchflaeche; Hintermauerwerk in der Vertiefung."""
     for i in range(12):
@@ -200,9 +207,9 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                     rxc = (rx0 + rx1) / 2
                     if rx1 - rx0 > 0.02 and not remF(rxc, yc) and not remF(rx0 + 0.01, yc) and not remF(rx1 - 0.01, yc):
                         m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.004, ZC + 0.002 + rng.random() * 0.006, ch=0.0015, col=False)
-                mt = D["M"][int(rng.integers(len(D["M"])))]
+                mt = pickM(D, rng, i, xc)
                 if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
-                m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0022 + 0.0045 * rng.random() ** 2, col=False)
+                m.box(mt, qx0, qx1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
 
 
 def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
@@ -442,7 +449,7 @@ def schutt_block(art, form, zust):
     D = P.defs("beton" if art == "stahlbeton" else art, zust); m = Mesh(); v = "verwittert" if zust != "heil" else "heil"
     W, H, N = {"schutt_klein": (0.5, 0.22, 16), "schutt_mittel": (0.8, 0.42, 36), "schutt_gross": (1.0, 0.7, 70)}[form]
     if art == "klinker":
-        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (124, 74, 56), (88, 56, 50), (168, 104, 78)]
+        boxes = C.ziegel_crops("Bricks097", n=12, fenster=(60, 20)); tints = [None, (190, 86, 58), (124, 74, 56), (88, 56, 50), (168, 104, 78)]
         mats = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
         staub = C.flach((112, 100, 92), "ls_ziegelstaub", 0.97)
     elif art == "holz":
@@ -540,9 +547,9 @@ def block(art, form, zust):
         D["SCHNITT"] = C.mat("Bricks097", 1.333, v, (150, 84, 62), name="ls_ziegelwand_" + v, strength=0.6); D["KRONE"] = C.mat("Concrete034", 1.0, v, (150, 146, 138), name="ls_mauerabdeckung_" + v, strength=0.6)
         D["INNEN"] = C.mat("Plaster001", 2.0, v, (214, 210, 200), name="ls_innenputz_" + v, strength=0.5)
         D["HINTER"] = D["SCHNITT"]                      # Recess-Boden = echtes Mauerwerk (Ziegel + Moertel) statt Platte
-        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (206, 122, 78), (124, 74, 56), (88, 56, 50), (168, 104, 78), (196, 140, 104), (150, 70, 52)]
-        D["M"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s" % (k, v), 0.24, tint=t, zust=v) for k, t in enumerate(tints)]
-        D["KERN"] = C.flach((146, 140, 126) if v == "heil" else (120, 114, 102), "ls_moertel3_" + v, 0.95)
+        boxes = C.ziegel_crops("Bricks097", n=6, fenster=(60, 20)); tints = [None, (190, 86, 58), (206, 122, 78), (124, 74, 56), (88, 56, 50), (168, 104, 78), (196, 140, 104), (150, 70, 52), None, (176, 96, 70), (110, 66, 54), (184, 120, 92), None, (200, 110, 80), (140, 84, 64), (170, 100, 76)]
+        D["M"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker2_%d_%s%s" % (k, v, "_f" if k >= len(boxes) else ""), 0.24, tint=t, zust=v) for k, t in enumerate(tints[:max(12, 2 * len(boxes))] if len(boxes) < 12 else tints)]
+        D["KERN"] = C.mat("Concrete034", 0.5, v, (168, 160, 140) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
         D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
         D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75
     elif art in ("beton", "stahlbeton"):
@@ -591,7 +598,23 @@ def block(art, form, zust):
         else:
             bb = Blob(0.0, 0.42, 0.34, 0.27, rng); blobs.append(bb); thr = [Blob(bb.c[0], bb.c[1], bb.r[0], bb.r[1], rng, 0.62)]; thr[0].ph = bb.ph
         blobs.append(Blob(-0.36, 0.82, 0.08, 0.07, rng)); blobs.append(Blob(0.38, 0.2, 0.07, 0.06, rng))
-    remF = lambda x, y: any_in(blobs, x, y) or in_win(x, y) or outside(x, y)
+    if art == "klinker" and zust in ("beschaedigt", "zerstoert") and blobs:        # Lord 15.12. 22:20: Loecher zu ordentlich -> unregelmaessige Lappen, Steinzaehne, einzelne fehlende/stehende Steine am Rand
+        for _ in range(3 if zust == "zerstoert" else 1):
+            b0 = blobs[0] if blobs else None
+            if b0 is None: break
+            a_ = rng.random() * 6.28; rr_ = 0.6 + 0.5 * rng.random()
+            blobs.append(Blob(b0.c[0] + math.cos(a_) * b0.r[0] * rr_, b0.c[1] + math.sin(a_) * b0.r[1] * rr_, b0.r[0] * (0.25 + 0.3 * rng.random()), b0.r[1] * (0.25 + 0.3 * rng.random()), rng))
+        _bl = list(blobs); _seed = int(rng.integers(1 << 30))
+        def _fmin(x, y): return min(b.f(x, y) for b in _bl)
+        def _rag(x, y):
+            f = _fmin(x, y)
+            if f < 0.82: return True
+            if f > 1.32: return False
+            h = zlib.crc32(("%d_%d_%d" % (_seed, math.floor(x / 0.125 + 0.5), math.floor(y * 12))).encode()) / 4294967295.0
+            return h < (1.32 - f) / 0.5 * 0.85
+        remF = lambda x, y: _rag(x, y) or in_win(x, y) or outside(x, y)
+    else:
+        remF = lambda x, y: any_in(blobs, x, y) or in_win(x, y) or outside(x, y)
     remT = lambda x, y: in_win(x, y) or any_in(thr, x, y) or outside(x, y)
     # --- Kern (Optik + Kollision) ---
     if art == "klinker":
