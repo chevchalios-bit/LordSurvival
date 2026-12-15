@@ -36,6 +36,31 @@ public static class Endgrafik
     /// <summary>Sonnenlichtfarbe für das Richtungslicht (linear, hellster Kanal 1).</summary>
     public static Color SonnenFarbe(float elevSin) => Kelvin(SonnenKelvin(elevSin));
 
+    /// <summary>
+    /// Zenitfarbe am Abend (Nachtrag M Z3: „Himmel unten orange, oben grau“): Der Tagesblau-Zenit wird mit tiefer Sonne
+    /// zu einem gedeckten, leicht warmen Grau gezogen. Ohne das mischt der Verlauf Blau und Orange zu Mauve/Rosa (04a: keine Bonbonfarben).
+    /// elevSin = Sinus der Sonnenhöhe (beginnt unter etwa 27°, voll am Horizont; das Spielbild „abend“ 18:54 Uhr hat 0,23),
+    /// day = Tageslicht, cloud = Bewölkung (bei Wolken greift schon das Wolkengrau).
+    /// </summary>
+    public static Color AbendZenit(Color top, float elevSin, float day, float cloud)
+    {
+        float w = Math.Clamp((1f - Math.Clamp(elevSin / 0.45f, 0f, 1f)) * 1.6f * day * (1f - cloud), 0f, 1f);
+        w = w * w * (3f - 2f * w);
+        return top.Lerp(AbendGrau, w);
+    }
+
+    /// <summary>Anteil Abendorange am Horizont (Z1/Z3 „Himmel unten orange“): setzt wie der Zenit unter etwa 27° Sonnenhöhe ein
+    /// (vorher erst unter 20° und nur zu einem Drittel bei 18:54 Uhr = zu blass). Höchstens 0,55 rundum, sonst wird auch die
+    /// sonnenabgewandte Seite orange; das kräftige Orange zur Sonne hin kommt aus dem Horizontband im Himmelsshader.</summary>
+    public static float AbendHorizont(float elevSin, float day, float cloud)
+    {
+        float w = Math.Clamp((1f - Math.Clamp(elevSin / 0.45f, 0f, 1f)) * 1.6f * day * (1f - cloud), 0f, 1f);
+        return w * (2f - w) * 0.55f;   // rundum nur halb, die Sonnenseite färbt sky.gdshader zusätzlich
+    }
+
+    /// <summary>Zielgrau des Abendzenits (linear): warmes Grau (Z3 „oben grau“, zur Sonne hin grau-orange), mit dem Blaurest des Tageszenits ohne Mauve.</summary>
+    public static readonly Color AbendGrau = new(0.44f, 0.43f, 0.41f);
+
     /// <summary>Kantenlänge der Farb-LUT (32³ RGB8 = 96 KB, eine Abtastung im Tonemap-Durchgang).</summary>
     public const int LutN = 32;
 

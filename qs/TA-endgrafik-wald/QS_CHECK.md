@@ -63,3 +63,11 @@ Die alten Fichten wirken neben den Scan-Birken comichaft (`tafel_vorher_nachher.
 2. **Verdrahtung LS_AUS=birken:** Apply ruft `TerrainManager.MakeLaub` auf. Test „R3: Abschnitt-Laubbäume …“: Mit Birken entstehen 6 Birken-Instanzen. Mit `EnvController.SetzeAusFuerTest("birken")` entstehen 3 alte Instanzen und 0 Birken.
 3. **Überblendung:** Volle Birken mit `VisibilityRangeEndMargin` 12 m, Impostor mit `BeginMargin` 12 m, beide mit `FadeMode Self`. Test „R3: Überblendung …“. Bilder in `stufe5/r3/` (R2 130 m ohne Überblendung, R3 130 m und 140 m mit Überblendung).
 Test BaumScanTest 6/6.
+
+## Nachzug Abendhimmel (15.12., Lord „Ja und so weiter machen“, offener Punkt aus Stufe 2/3)
+Master v19 Zeile 1736 (Nachtrag M): „Abendlicht warm/kühle Schatten, Wolkenhimmel, gedeckte Palette“; Z3 „Himmel unten orange, oben grau“. 04a Zeile 295: „Keine … Bonbonfarben“.
+- **A Befund:** Abendhimmel (Spielbild „abend“ 18:54, Sonnenhöhe sin 0,23) oben mauve/rosa. Ursache: Tagesblau-Zenit (0,20/0,36/0,62) + rotstichiger Abendhof (sun_tint × 1/0,64/0,34) mischen zu Purpur; Horizontorange griff erst unter 20° Sonnenhöhe (bei 18:54 nur 0,39).
+- **Änderung:** `Endgrafik.AbendZenit` (Zenit ab etwa 27° Sonnenhöhe zu warmem Grau 0,44/0,43/0,41), `Endgrafik.AbendHorizont` (Horizontorange ab 27°, rundum höchstens 0,55), Himmelsshader: Abendhof golden (1/0,74/0,42), Horizontband sonnenwärts kräftiger (Gegenseite grauer). Nur mit Farbabstimmung = 1; Stufe 0 = alter Himmel unverändert. Mittags (sin > 0,45) unverändert.
+- **G Test:** „Endgrafik: Abendhimmel oben grau statt mauve (Z3), Gegenprobe alter Zenit mauve“: bildet den Himmelsverlauf nach (Höhe 0,05–1, Sonnenwinkel −1…1), zählt Purpurstich-Punkte (Rot und Blau > Grün + 0,02): neu 0, alt 21 (Gegenprobe rot), Horizont-Orange 18:54 0,50 (alt 0,39), mittags unverändert. EndgrafikTest 6/6.
+- **V Bilder:** bilder/TA-endgrafik/abendhimmel/tafel_abendhimmel.jpg (Vorher/Nachher, zur Sonne + Gegenseite, Vorschau lavapipe, gleiche Kamera/Zeit). PC-Bild „abend“ im Tageslauf (angemeldet).
+- **P Leistung:** 2 Farbmischungen je 0,5 s auf der CPU, im Shader 1 pow mehr im Horizontband (Himmel, Radiance-Map schrittweise) → unter Messgrenze; PC-Beleg mit Tageslauf.
