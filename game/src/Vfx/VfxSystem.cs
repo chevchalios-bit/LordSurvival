@@ -332,6 +332,7 @@ public partial class VfxSystem : Node3D
     {
         _now += delta;
         float dt = (float)delta;
+        FlashStep(dt);
         // Lachen fließen langsam aus (dickflüssig: schnell am Anfang, dann immer langsamer) und verschwinden nach 7 min
         for (int i = 0; i < _pools.Length; i++)
         {

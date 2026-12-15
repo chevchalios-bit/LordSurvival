@@ -39,3 +39,8 @@ Bereits in `Player.Attack` eingebaut: `ZombieHit` bei Nahkampftreffern. `ZombieS
 ## Nächste Stufen
 
 V2 Blut am Körper (VAT-Shader liest `INSTANCE_CUSTOM.a`) · V3 Gore mit Bereichsnummern in den Modellen und Ragdoll M1-16c · V4 Feuer, Rauch, Wasser · V5 Fernkampf.
+
+## Wandbruch (15.12., Master v19 Kap. 04d/04e)
+
+`VfxSystem.WandBruch(at, normal, dir, Surface, bewehrt, energie, EinschlagArt, durch, schuttVolumen)` in `game/src/Vfx/VfxWandBruch.cs`. Eintrittsseite immer (Abplatzer und Staub entlang der Wandnormale), Rückseite nur bei `durch`. Größe, Tempo und Menge folgen der Kubikwurzel der Energie (Zombie 1, Hammer 3, Dynamit 40, Rakete 70). Ziegel rötlicher Staub, Beton grauer Staub, Holz Späne mit wenig Staub, Blech Funken und Fetzen, Stahlbeton Beton plus Bewehrungsfunken. Explosion: Streuung 100°, kurzer Blitz (ein Licht, 0,14 s, keine Schatten). Nur vorhandene Burst-Pools, kleine Treffer höchstens 4 je 0,5 s. Einhängen (Wandbruch-Thread): in `Structure.Eingeschlagen` je Ergebnis `VfxSystem.I?.WandBruch(r.E.Punkt, r.Normale, r.E.Richtung, VfxCatalog.FromMat(mat), stahlbeton, r.E.Energie, r.E.Art, r.Durch, r.SchuttVolumen)`.
+Offen: nachrieselnder Staub am Lochrand, Staub auf Schutt, Bilder (PC/Cloud-Render nach Lords Okay).
