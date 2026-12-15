@@ -326,16 +326,34 @@ public static class AudioTest
         var host = TestHost(); if (host == null) return (false, "kein Szenenbaum");
         AudioBuses.Ensure();
         var hub = new AudioHub { Name = "TestAudioHub3" }; host.AddChild(hub);
+        var alt = LordSurvival.UI.Menu.GameSettings.Current;
+        var env = new LordSurvival.Env.EnvController(); host.AddChild(env);
+        var pl = new Actors.Player { Name = "KlangTestLaeufer" }; pl.Message = _ => { }; host.AddChild(pl);
+        var boden = new StaticBody3D { Name = "KlangTestBoden" };
+        boden.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(60f, 1f, 60f) } });
+        host.AddChild(boden); boden.GlobalPosition = new Vector3(500f, -0.5f, 500f);
         try
         {
-            float klar = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Klar, 0f, 0f), regen = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Regen, 0.8f, 0.8f), sturm = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Gewitter, 1f, 1f);
-            hub.Precip(0.7f, 0f); hub.SetWind(regen); hub.Indoor(1f);
-            bool wind = klar < regen && regen < sturm && sturm <= 1f;
-            bool hubOk = MathF.Abs(hub.Weather.Rain - 0.7f) < 1e-4f && MathF.Abs(hub.Weather.Wind - regen) < 1e-4f && MathF.Abs(hub.Weather.Indoor - 1f) < 1e-4f;
+            // 1. EnvController ruft den Hub: Regen, Wind, Innen
+            env.Init(0x10D5, 10.0, null);
+            env.Weather = LordSurvival.Env.WeatherKind.Regen; env.Target = LordSurvival.Env.WeatherKind.Regen;
+            var clock = new Core.WorldClock();
+            for (int i = 0; i < 1500; i++) env.Tick(0.1f, clock, new Vector3(500f, 1.7f, 500f), true);
+            bool regen = hub.Weather.Rain > 0.2f && MathF.Abs(hub.Weather.Rain - env.RainAmt) < 1e-4f;
+            bool wind = hub.Weather.Wind > 0.3f && MathF.Abs(hub.Weather.Wind - LordSurvival.Env.EnvController.WindFuer(env.Weather, env.Cloud, env.RainAmt)) < 1e-4f;
+            bool innen = env.IndoorFactor > 0.9f && MathF.Abs(hub.Weather.Indoor - env.IndoorFactor) < 1e-4f;
+            float klar = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Klar, 0f, 0f), sturm = LordSurvival.Env.EnvController.WindFuer(LordSurvival.Env.WeatherKind.Gewitter, 1f, 1f);
+            bool ordnung = klar < hub.Weather.Wind && hub.Weather.Wind < sturm;
             float hell = AudioHub.Strike(0.8f); bool blitz = hell >= 0.25f && hell <= 1f;
-            return (wind && hubOk && blitz, $"Wind klar {klar:0.00} < Regen {regen:0.00} < Gewitter {sturm:0.00}; Hub Regen {hub.Weather.Rain:0.00}, Wind {hub.Weather.Wind:0.00}, innen {hub.Weather.Indoor:0.0}; Blitzhelligkeit {hell:0.00}");
+            // 2. Player ruft Footstep: 3 s mit 2,3 m/s auf Boden → mehrere Schritte
+            pl.Frozen = false; pl.GlobalPosition = new Vector3(500f, 0.05f, 500f); pl.InputForTest = new Vector2(0f, -1f); pl.FloorForTest = true;
+            int vor = hub.Schritte;
+            for (int i = 0; i < 240; i++) pl._PhysicsProcess(1.0 / 60.0);
+            int schritte = hub.Schritte - vor;
+            bool lauf = schritte >= 2;
+            return (regen && wind && innen && ordnung && blitz && lauf, $"Hub Regen {hub.Weather.Rain:0.00} (Env {env.RainAmt:0.00}), Wind {hub.Weather.Wind:0.00} (klar {klar:0.00} < … < Gewitter {sturm:0.00}), innen {hub.Weather.Indoor:0.00}; Blitzhelligkeit {hell:0.00}; Schritte in 4 s: {schritte}");
         }
-        finally { host.RemoveChild(hub); hub.Free(); }
+        finally { pl.InputForTest = null; pl.FloorForTest = false; host.RemoveChild(pl); pl.Free(); host.RemoveChild(boden); boden.Free(); host.RemoveChild(env); env.Free(); host.RemoveChild(hub); hub.Free(); }
     }
 
     static (bool, string) FahrzeugVerdrahtung()

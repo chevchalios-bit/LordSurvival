@@ -171,7 +171,7 @@ public partial class Player : CharacterBody3D
 
         if (_climbing) { ClimbStep(dt); return; }
 
-        var input = Input.GetVector(LordSurvival.Core.SN.S("links"), LordSurvival.Core.SN.S("rechts"), LordSurvival.Core.SN.S("vor"), LordSurvival.Core.SN.S("zurueck"));
+        var input = InputForTest ?? Input.GetVector(LordSurvival.Core.SN.S("links"), LordSurvival.Core.SN.S("rechts"), LordSurvival.Core.SN.S("vor"), LordSurvival.Core.SN.S("zurueck"));
         var basis = GlobalTransform.Basis;
         var wish = (basis.X * input.X + basis.Z * input.Y);
         wish.Y = 0;
@@ -319,7 +319,7 @@ public partial class Player : CharacterBody3D
         float hv = new Vector2(Velocity.X, Velocity.Z).Length();
         _bob += hv * dt * 1.6f;
         // Schritte (Sound, KLANGREGELN 3): ein Schritt je ~1,9 m Bodenweg, nicht in der Luft, geduckt/Schleichen leiser über speed
-        if (nowFloor && hv > 0.4f && !_sliding())
+        if ((nowFloor || FloorForTest) && hv > 0.4f && !_sliding())
         {
             _stepDist += hv * dt;
             if (_stepDist >= 1.9f) { _stepDist = 0f; Audio.AudioHub.Instance?.Footstep(GlobalPosition, GroundSurfaceNow(), hv); }
@@ -564,6 +564,10 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Untergrund unter dem Spieler für Klänge (Hülsen, später Schritte); Main kann eine genauere Quelle setzen.</summary>
+    /// <summary>Test: feste Bewegungseingabe (x rechts, y zurück) statt Tastatur.</summary>
+    internal Vector2? InputForTest;
+    /// <summary>Test: Schritte zählen, obwohl der Physikserver im Test keinen Bodenkontakt meldet.</summary>
+    internal bool FloorForTest;
     private float _stepDist;
     private bool _sliding() => _slideT > 0;
     public Func<string> GroundSurface;

@@ -113,8 +113,11 @@ public partial class AudioHub : Node
     public static readonly string[] Surfaces = { "beton", "holz", "metall", "ziegel", "erde", "gras", "laub", "kies", "sand", "asphalt", "wasser", "schlamm", "schnee", "teppich", "fliese", "stein" };
 
     /// <summary>Schrittklang. speed in m/s: unter 1,5 Schleichen, ab 4,5 Rennen (KLANGREGELN 3).</summary>
+    /// <summary>Test: wie oft Footstep aufgerufen wurde (auch ohne Klangdateien).</summary>
+    internal int Schritte;
     public void Footstep(Vector3 pos, string surface, float speed, bool player = true)
     {
+        Schritte++;
         var (key, db) = StepKey(surface, speed);
         var s = Bank.Pick(key) ?? Bank.Pick(StepKey(surface, 3f).key);
         if (s == null) return;
@@ -123,11 +126,13 @@ public partial class AudioHub : Node
         p.GlobalPosition = pos; p.Stream = s; p.PitchScale = Bank.RandPitch(); p.VolumeDb = db + Bank.RandDb(); p.Play();
     }
 
+    static readonly System.Collections.Generic.Dictionary<string, string[]> StepKeys = new();
     public static (string key, float db) StepKey(string surface, float speed)
     {
         string gait = speed < 1.5f ? "schleichen" : speed >= 4.5f ? "rennen" : "gehen";
         float db = gait == "schleichen" ? -8f : gait == "rennen" ? 3f : 0f;
-        return ($"schritt_{surface}_{gait}", db);
+        var tab = StepKeys.TryGetValue(surface ?? "", out var t) ? t : (StepKeys[surface ?? ""] = new[] { $"schritt_{surface}_schleichen", $"schritt_{surface}_gehen", $"schritt_{surface}_rennen" });   // je Untergrund einmal gebaut, danach 0 B
+        return (tab[gait == "schleichen" ? 0 : gait == "rennen" ? 2 : 1], db);
     }
 
     // ---------- Allgemein ----------
