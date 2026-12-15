@@ -27,3 +27,26 @@ Shader: wenige ALU, keine Texturabfrage. CPU: Außenanalyse im Netzbau (Hintergr
 - Wirkung noch zurückhaltend; Moos/Algen nach Neigung und Nordseite, Nässe/Glanz bei Regen außen stärker.
 - FloorY bei Kellern prüfen (Sockelhöhe); Flächen hinter offenen Türen können als außen gelten.
 - Decal-Satz für den Bauer (Laufspur, Spritzwasser, Rostfahne, Ölfleck, Ruß, Wandriss, Putzabplatzer, Graffiti) als eigene Runde.
+
+# Runde 2a (Antwort auf Code-QS P1-1/P1-2 und Bild-QS-Pflichtbilder)
+
+## A – Änderungen
+- P1-1 (Symlink game/.godot eingecheckt): entfernt in 26cc0bd.
+- P1-2 (Außenanalyse teuer, bis +50 ms): `AussenFlaechen` jetzt dichtes Byte-Raster über die Hülle (Bit 0 belegt, Bits 1–6 „frei bis Rand“ je Richtung per Durchlauf), Markieren je Punkt O(1) ohne Strahl/HashSet. Netzbau in `Structure.Instantiate` läuft im Task, Kollision wird parallel im Hauptfaden angehängt.
+- Läufer beginnen unter echten Abtropfkanten (Fensterbank, Dachkante): CUSTOM0.a = Abstand unter der Kante in 0,1 m (255 = keine), Rückfall je Geschoss.
+- Sockelhöhe über Gelände = größtes FloorY (Keller/Hang korrekt, POI-FloorY = min(Zelle, Yg)).
+- LS_AUS=verwitterung schaltet auch die Analyse ab (alter CUSTOM0-Weg, byte-gleich).
+
+## G – Tests (VerwitterungTest, gefiltert 24/24 grün)
+- Haus: 480/168/150/24, 0 falsch (Gegenprobe ohne Bodenplatte schlägt an).
+- Kante: unter Fenster 1,0 m, ohne Öffnung 3,0 m.
+- Leistung: Feld 1,1 ms + Markieren 60k Punkte 2,6 ms (Grenze 8 ms). Instantiate ohne/mit Analyse 32,8/43,1 ms, reiner Netzbau 15,0/22,3 ms (im Task, Cloud-Rauschen ±5 ms).
+
+## V – Bilder (gleiche Kamera vorher/nachher)
+bilder/TA-endgrafik/stufe6/r2a/: st6_r2_tafel.jpg (Übersicht), v_holz, v_ziegel, v_stahl, v_putz (Putz über Ziegelsockel, Keller 1, Sockelblick), v_wand (Ziegelwand 10×4 für S10), je _an/_aus; Holz-Innenraum ohne Läufer.
+
+## P – Leistung
+Hauptfaden: nur Kollision anhängen + Upload; Analyse/Netz im Task. Liste P am PC (A/B LS_AUS=verwitterung) in PC_BELEGUNG angemeldet.
+
+## Offen
+- Wirkung auf Ziegel/Stahl und großer Wand noch dezent (bewusst, Bild-QS entscheidet), Moos/Nässe, Decal-Satz, CUSTOM0-Kanäle mit Belag-Plan abstimmen (Code-QS P2).
