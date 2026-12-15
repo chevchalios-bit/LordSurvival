@@ -80,5 +80,6 @@ Frischer Import + volle Suite in der Cloud (Godot 4.7.2 mono, headless), 15.12. 
 
 **Test R-P14** (StromTest): Generator, SMG-Turm, Klingenfalle mit `PlaceAny` gesetzt, doppelt belegte Zelle abgewiesen, Anschluss an nächste Quelle; echte ZombieSim: Turm tötet Zombie (100→−10, 15 Schuss), Klinge trifft (100→−6); Speichern/Laden über JSON (eigene Objekte wie Spielstand) identisch, Geräte an ihre Blöcke gebunden; Generatorblock zerstört → Netz aus; **0 B in 600 Bildern bei 60 Schuss** auf neue Ziele. Ballast-Gegenprobe (16 B in Hit) → R-P14 FEHLER 240 B, zurückgenommen.
 
+**Suite/Rauchtest (15.12. 18:28–18:50 UTC, 512b89bb):** 292/292 bestanden, SeedDeterminism 72883BF3E4901A59 unverändert; Rauchtest „Motorfehler: 0“, „alles ok“, Laden/Tod/Wiedereinstieg ok.
 **Leistung:** Einbau-Takt mit leerer Welt: `Any` = false → sofort zurück (0 Kosten ohne Anlagen). Mit Anlagen: Zielbefüllung 6000 Plätze linear (Posten im L8-Test enthalten, Mittel 0,045 ms). PC-Messung Hordennacht mit Anlagen offen (Leistungsprüfer).
 **Offen (nächste Schritte):** Modelle aus Welle 11 statt Platzhalterwürfel (Block-Bauer liefert Fehlende), UL-Fenster, Kabelwerkzeug, Kamera-Vorschau im Fenster, Rezepte/Beute UL, Lampen/Türen der POIs an Netze (Lords Ja zu POI-Netzen offen).
