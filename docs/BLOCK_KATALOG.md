@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3816 Einträge:** 2357 Formen im Code, 1374 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 1189; geplant (Fehllisten, noch nicht gebaut): 88.
+**3956 Einträge:** 2357 Formen im Code, 1514 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 1249; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -17,6 +17,7 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Gastronomie | 620 | 0 |
 | Industrie/Fabrik | 314 | 0 |
 | Wohnhaus | 185 | 0 |
+| unzugeordnet | 148 | 0 |
 | Bauernhof | 140 | 0 |
 | Feuerwehr | 74 | 0 |
 | Kirche | 66 | 0 |
@@ -52,7 +53,6 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Verteidigung | 8 | 0 |
 | Allgemein | 8 | 0 |
 | Bahnübergang | 8 | 0 |
-| unzugeordnet | 8 | 0 |
 | Wasserwerk | 7 | 0 |
 | Firma | 7 | 0 |
 | Gasthof | 6 | 0 |
@@ -7441,7 +7441,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 
 ### unzugeordnet
 
-**Allgemein** (8)
+**Allgemein** (148)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -7453,6 +7453,146 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_schlauchturm_segment_3x3x4 | Schlauchturm Segment 3X3X4 | 3.12 x 4.0 x 3.16 m (B x H x T) | im Spiel |  |
 | ls_block_schlauchturm_segment_3x3x4_zerstoert | Schlauchturm Segment 3X3X4 Zerstoert | 3.12 x 4.0 x 3.16 m (B x H x T) | im Spiel |  |
 | ls_block_schornstein_klinker_1x3 | Schornstein Klinker 1X3 | 1.0 x 3.34 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ecke_1x1 | Wandset Beton Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ecke_1x1_beschaedigt | Wandset Beton Ecke 1X1 Beschaedigt | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ecke_1x1_verwittert | Wandset Beton Ecke 1X1 Verwittert | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ecke_1x1_zerstoert | Wandset Beton Ecke 1X1 Zerstoert | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ende_1x1 | Wandset Beton Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ende_1x1_beschaedigt | Wandset Beton Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ende_1x1_verwittert | Wandset Beton Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_ende_1x1_zerstoert | Wandset Beton Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_fenster_1x1 | Wandset Beton Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_fenster_1x1_beschaedigt | Wandset Beton Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_fenster_1x1_verwittert | Wandset Beton Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_fenster_1x1_zerstoert | Wandset Beton Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_sockel_1x1 | Wandset Beton Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_sockel_1x1_beschaedigt | Wandset Beton Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_sockel_1x1_verwittert | Wandset Beton Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_sockel_1x1_zerstoert | Wandset Beton Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_voll_1x1 | Wandset Beton Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_voll_1x1_beschaedigt | Wandset Beton Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_voll_1x1_verwittert | Wandset Beton Voll 1X1 Verwittert | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_beton_voll_1x1_zerstoert | Wandset Beton Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ecke_1x1 | Wandset Fliese Ecke 1X1 | 0.998 x 1.0 x 0.998 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ecke_1x1_beschaedigt | Wandset Fliese Ecke 1X1 Beschaedigt | 0.998 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ecke_1x1_verwittert | Wandset Fliese Ecke 1X1 Verwittert | 0.998 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ecke_1x1_zerstoert | Wandset Fliese Ecke 1X1 Zerstoert | 0.998 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ende_1x1 | Wandset Fliese Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ende_1x1_beschaedigt | Wandset Fliese Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ende_1x1_verwittert | Wandset Fliese Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_ende_1x1_zerstoert | Wandset Fliese Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_fenster_1x1 | Wandset Fliese Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_fenster_1x1_beschaedigt | Wandset Fliese Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_fenster_1x1_verwittert | Wandset Fliese Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_fenster_1x1_zerstoert | Wandset Fliese Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_sockel_1x1 | Wandset Fliese Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_sockel_1x1_beschaedigt | Wandset Fliese Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_sockel_1x1_verwittert | Wandset Fliese Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_sockel_1x1_zerstoert | Wandset Fliese Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_voll_1x1 | Wandset Fliese Voll 1X1 | 1.0 x 1.0 x 0.998 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_voll_1x1_beschaedigt | Wandset Fliese Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_voll_1x1_verwittert | Wandset Fliese Voll 1X1 Verwittert | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_fliese_voll_1x1_zerstoert | Wandset Fliese Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_holz_ecke_1x1 | Wandset Holz Ecke 1X1 | 1.013 x 1.001 x 1.013 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ecke_1x1_beschaedigt | Wandset Holz Ecke 1X1 Beschaedigt | 1.018 x 1.001 x 1.018 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ecke_1x1_verwittert | Wandset Holz Ecke 1X1 Verwittert | 1.017 x 1.001 x 1.017 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ecke_1x1_zerstoert | Wandset Holz Ecke 1X1 Zerstoert | 1.019 x 1.001 x 1.019 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ende_1x1 | Wandset Holz Ende 1X1 | 1.0 x 1.001 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ende_1x1_beschaedigt | Wandset Holz Ende 1X1 Beschaedigt | 1.0 x 1.001 x 1.017 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ende_1x1_verwittert | Wandset Holz Ende 1X1 Verwittert | 1.0 x 1.001 x 1.017 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_ende_1x1_zerstoert | Wandset Holz Ende 1X1 Zerstoert | 1.0 x 1.001 x 1.018 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_fenster_1x1 | Wandset Holz Fenster 1X1 | 1.0 x 1.001 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_fenster_1x1_beschaedigt | Wandset Holz Fenster 1X1 Beschaedigt | 1.0 x 1.001 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_fenster_1x1_verwittert | Wandset Holz Fenster 1X1 Verwittert | 1.0 x 1.001 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_fenster_1x1_zerstoert | Wandset Holz Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_sockel_1x1 | Wandset Holz Sockel 1X1 | 1.0 x 1.0 x 1.013 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_sockel_1x1_beschaedigt | Wandset Holz Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.018 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_sockel_1x1_verwittert | Wandset Holz Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.017 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_sockel_1x1_zerstoert | Wandset Holz Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.019 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_voll_1x1 | Wandset Holz Voll 1X1 | 1.0 x 1.001 x 1.013 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_voll_1x1_beschaedigt | Wandset Holz Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.018 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_voll_1x1_verwittert | Wandset Holz Voll 1X1 Verwittert | 1.0 x 1.001 x 1.017 m (B x H x T) | auf PC |  |
+| ls_block_wandset_holz_voll_1x1_zerstoert | Wandset Holz Voll 1X1 Zerstoert | 1.0 x 1.001 x 1.018 m (B x H x T) | auf PC |  |
+| ls_block_wandset_klinker_ecke_1x1 | Wandset Klinker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ecke_1x1_beschaedigt | Wandset Klinker Ecke 1X1 Beschaedigt | 1.003 x 1.0 x 1.003 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ecke_1x1_verwittert | Wandset Klinker Ecke 1X1 Verwittert | 1.002 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ecke_1x1_zerstoert | Wandset Klinker Ecke 1X1 Zerstoert | 1.004 x 1.0 x 1.003 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ende_1x1 | Wandset Klinker Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ende_1x1_beschaedigt | Wandset Klinker Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ende_1x1_verwittert | Wandset Klinker Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_ende_1x1_zerstoert | Wandset Klinker Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_fenster_1x1 | Wandset Klinker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_fenster_1x1_beschaedigt | Wandset Klinker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_fenster_1x1_verwittert | Wandset Klinker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_fenster_1x1_zerstoert | Wandset Klinker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_sockel_1x1 | Wandset Klinker Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_sockel_1x1_beschaedigt | Wandset Klinker Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_sockel_1x1_verwittert | Wandset Klinker Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_sockel_1x1_zerstoert | Wandset Klinker Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.004 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_voll_1x1 | Wandset Klinker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_voll_1x1_beschaedigt | Wandset Klinker Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.003 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_voll_1x1_verwittert | Wandset Klinker Voll 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_klinker_voll_1x1_zerstoert | Wandset Klinker Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.003 m (B x H x T) | im Spiel |  |
+| ls_block_wandset_putz_grau_ecke_1x1 | Wandset Putz Grau Ecke 1X1 | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ecke_1x1_beschaedigt | Wandset Putz Grau Ecke 1X1 Beschaedigt | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ecke_1x1_verwittert | Wandset Putz Grau Ecke 1X1 Verwittert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ecke_1x1_zerstoert | Wandset Putz Grau Ecke 1X1 Zerstoert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ende_1x1 | Wandset Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ende_1x1_beschaedigt | Wandset Putz Grau Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ende_1x1_verwittert | Wandset Putz Grau Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_ende_1x1_zerstoert | Wandset Putz Grau Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1 | Wandset Putz Grau Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1_beschaedigt | Wandset Putz Grau Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1_verwittert | Wandset Putz Grau Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_fenster_1x1_zerstoert | Wandset Putz Grau Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_sockel_1x1 | Wandset Putz Grau Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_sockel_1x1_beschaedigt | Wandset Putz Grau Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_sockel_1x1_verwittert | Wandset Putz Grau Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_sockel_1x1_zerstoert | Wandset Putz Grau Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_voll_1x1 | Wandset Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_voll_1x1_beschaedigt | Wandset Putz Grau Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_voll_1x1_verwittert | Wandset Putz Grau Voll 1X1 Verwittert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_grau_voll_1x1_zerstoert | Wandset Putz Grau Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ecke_1x1 | Wandset Putz Ocker Ecke 1X1 | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt | Wandset Putz Ocker Ecke 1X1 Beschaedigt | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ecke_1x1_verwittert | Wandset Putz Ocker Ecke 1X1 Verwittert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ecke_1x1_zerstoert | Wandset Putz Ocker Ecke 1X1 Zerstoert | 1.001 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ende_1x1 | Wandset Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ende_1x1_beschaedigt | Wandset Putz Ocker Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ende_1x1_verwittert | Wandset Putz Ocker Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_ende_1x1_zerstoert | Wandset Putz Ocker Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1 | Wandset Putz Ocker Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_beschaedigt | Wandset Putz Ocker Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_verwittert | Wandset Putz Ocker Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_fenster_1x1_zerstoert | Wandset Putz Ocker Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_sockel_1x1 | Wandset Putz Ocker Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt | Wandset Putz Ocker Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_sockel_1x1_verwittert | Wandset Putz Ocker Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_sockel_1x1_zerstoert | Wandset Putz Ocker Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_voll_1x1 | Wandset Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_voll_1x1_beschaedigt | Wandset Putz Ocker Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_voll_1x1_verwittert | Wandset Putz Ocker Voll 1X1 Verwittert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_putz_ocker_voll_1x1_zerstoert | Wandset Putz Ocker Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.001 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ecke_1x1 | Wandset Wellblech Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ecke_1x1_beschaedigt | Wandset Wellblech Ecke 1X1 Beschaedigt | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ecke_1x1_verwittert | Wandset Wellblech Ecke 1X1 Verwittert | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ecke_1x1_zerstoert | Wandset Wellblech Ecke 1X1 Zerstoert | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ende_1x1 | Wandset Wellblech Ende 1X1 | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ende_1x1_beschaedigt | Wandset Wellblech Ende 1X1 Beschaedigt | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ende_1x1_verwittert | Wandset Wellblech Ende 1X1 Verwittert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_ende_1x1_zerstoert | Wandset Wellblech Ende 1X1 Zerstoert | 1.0 x 1.0 x 1.015 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_fenster_1x1 | Wandset Wellblech Fenster 1X1 | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_fenster_1x1_beschaedigt | Wandset Wellblech Fenster 1X1 Beschaedigt | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_fenster_1x1_verwittert | Wandset Wellblech Fenster 1X1 Verwittert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_fenster_1x1_zerstoert | Wandset Wellblech Fenster 1X1 Zerstoert | 1.0 x 1.0 x 1.045 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_sockel_1x1 | Wandset Wellblech Sockel 1X1 | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_sockel_1x1_beschaedigt | Wandset Wellblech Sockel 1X1 Beschaedigt | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_sockel_1x1_verwittert | Wandset Wellblech Sockel 1X1 Verwittert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_sockel_1x1_zerstoert | Wandset Wellblech Sockel 1X1 Zerstoert | 1.0 x 1.0 x 1.002 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_voll_1x1 | Wandset Wellblech Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_voll_1x1_beschaedigt | Wandset Wellblech Voll 1X1 Beschaedigt | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_voll_1x1_verwittert | Wandset Wellblech Voll 1X1 Verwittert | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
+| ls_block_wandset_wellblech_voll_1x1_zerstoert | Wandset Wellblech Voll 1X1 Zerstoert | 1.0 x 1.0 x 1.0 m (B x H x T) | auf PC |  |
 
 ### Lore-Orte und Bau-Blätter
 
@@ -7505,7 +7645,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 
 | Art | gesamt | Formen (Code) | GLB |
 |---|---|---|---|
-| Allgemein | 16 | 0 | 16 |
+| Allgemein | 156 | 0 | 156 |
 | Ausstattung außen | 19 | 0 | 19 |
 | Ausstattung innen | 30 | 0 | 30 |
 | Außenanlage/Deko | 16 | 0 | 16 |

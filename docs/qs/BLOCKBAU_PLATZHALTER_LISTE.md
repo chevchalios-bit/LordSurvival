@@ -340,6 +340,6 @@ Regel ab jetzt: registriert und gepusht wird nur bei ehrlicher 9 oder 10, Zahl s
 | Familie | Generator | Note | Was fehlt für 9 | Stand |
 |---|---|---|---|---|
 | Wandsets Klinker, Beton, Fliese | p18_wandsets.py | 9 | – | registriert |
-| Wandsets Putz grau/ocker, Holz, Wellblech | p18_wandsets.py | 8,5 | Putz verwittert zu wolkig, Holz/Wellblech Rost zu glatt, Giebel/Tür-Form fehlt | registriert, Nacharbeit |
+| Wandsets Putz grau/ocker, Holz, Wellblech | p18_wandsets.py | 8,5 | Putz verwittert zu wolkig, Holz/Wellblech Rost zu glatt, Giebel/Tür-Form fehlt | zurückgezogen (zurueckgezogen_nicht_aaa), GLBs lokal |
 | Gleis (schotter, gerade, ende, weiche, übergang; Holz/Beton; 5 Zustände) | p19_gleis.py | gerade/ende/übergang 8,5; Weiche 7 | Weiche mit echter Zunge und Herzstück, mehr Schwellen (0,6 m Teilung), Befestigung/Laschen | lokal gebaut, NICHT registriert |
 | Boden (Asphalt, Pflaster, Schotter, Bordstein ×3, Gully; 5 Zustände) | p20_boden.py | 8 | Asphalt heil zu glatt (Kornrelief, Fahrbahnmarkierung), Bordstein abgesenkt ohne Rampe, Anschluss-Varianten | lokal gebaut, NICHT registriert |
