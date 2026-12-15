@@ -41,6 +41,24 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 Kein Inhalt aus 7 Days to Die außer den ROT markierten Teilen (nur privat, Lord 6.12.), kein Inhalt aus Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
 Umwandlung ins Spiel: `tools/zombies/import_zombies.gd` (15 Bilder/s, Texturen GPU-komprimiert, Normale oktaedrisch).
 
+## Werkzeuge (Lord 15.12. 08:52 „Ja“, Master-Nachtrag S20)
+
+Alle laufen nur im Entwicklungsbetrieb; nichts davon wird mit dem Spiel ausgeliefert, außer ausdrücklich genannt.
+
+| Datei(en) im Spiel | Inhalt | Quelle | Lizenz | Nennung Pflicht? | Stand |
+|---|---|---|---|---|---|
+| keine (Werkzeug) | RenderDoc, Grafik-Frameanalyse für Leistungsmessung | renderdoc.org / github.com/baldurk/renderdoc | MIT | nein (freiwillig) | 15.12.2026 |
+| keine (Werkzeug) | Tracy Profiler, Hauptfaden-/CPU-Profil (nur bei Bedarf, eigenes Template des Leistungsprüfers) | github.com/wolfpld/tracy | BSD-3-Clause | nein | 15.12.2026 |
+| Ergebnis-GLB (Möbel/POI), Werkzeug selbst nicht im Spiel | gltfpack / meshoptimizer, Netz- und Texturoptimierung (TA, nach Stufe 6 R2, mit Vorher/Nachher) | github.com/zeux/meshoptimizer | MIT | nein (bei Weitergabe Lizenztext beilegen, falls der Dekoder im Spiel liegt) | 15.12.2026 |
+| erzeugte Texturen (Block-Bauer), Werkzeug selbst nicht im Spiel | Material Maker, prozedurale Texturen | github.com/RodZill4/material-maker | MIT | nein | 15.12.2026 |
+| erzeugte Bildfolgen für das VFX-System, kein Laufzeit-Plugin | Effekseer-Editor, nur als Werkzeug | effekseer.github.io / github.com/effekseer/Effekseer | MIT | nein | 15.12.2026 |
+| keine (Werkzeug), Ergebnis-Texturen/-Netze eigen | OpenVAT (Blender-Addon, nur Werkzeug, nie im Spiel) | github.com/sharpen3d/OpenVAT (Lizenz vor Nutzung am Repo prüfen) | GPL (laut Lords Doc) | nein, Ergebnis nicht GPL-pflichtig, Prüfung bei Einsatz | geplant |
+| Godot eingebaut (kein Fremdcode) | TwoBoneIK3D, FABRIK3D, LookAt, SpringBoneSimulator3D | Godot Engine | MIT | nein | geplant |
+| später, noch nicht im Repo | FSR 2 (AMD FidelityFX), LimboAI, GodotSteam/Steamworks.NET, Shift Advanced Vehicle Physics, DLSS/XeSS über Streamline | jeweilige Projektseiten | je Projekt prüfen (FSR MIT, LimboAI MIT, GodotSteam MIT, Steamworks SDK Valve-Bedingungen, DLSS/Streamline NVIDIA-SDK-Bedingungen) | vor Einbau Zeile mit Version/Commit | vorgemerkt |
+| game/assets/moebel_muster/bett_doppel.glb, spiegel_blind.glb, waschbecken.glb | mit gltfpack 1.3.0 vereinfacht (tools/gltfpack/moebel_vereinfachen.py, -si 0.5 -se 0.002, ohne Quantisierung/Kompression, Bildverweise unverändert); Quelllizenz der Möbel unverändert (Abschnitt Musterhaus-Möbel) | github.com/zeux/meshoptimizer | MIT (Werkzeug) | nein | 15.12.2026 |
+
+Regeln: Erzeugte Dateien stehen mit ihrer eigenen Zeile in LIZENZEN.md (Werkzeug-Lizenz ersetzt keine Quelllizenz der Eingaben). Effekseer wird nicht als Plugin in Godot eingebunden. Terrain3D, Voxel Tools, Roh-Recast, Motion Matching sind abgelehnt (S20).
+
 ## Geplante Physik-Erweiterungen (Lord 6.12. 15:43, noch nicht im Repo)
 
 Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Master v18 04e. QS prüft jede Zeile vor der Übernahme. Jede Zeile bekommt beim Einbau Version/Commit, Herkunft und Lizenztext.
