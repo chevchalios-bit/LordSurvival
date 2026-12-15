@@ -9,6 +9,9 @@
 - Kap. 11: „Fahrrad, motorisierte Bodenfahrzeuge und Flugverkehr mit Einsteigen, Sitzen, Steuerung, Kamera, … abbilden.“ → Sitzen/Steuerung: Fäuste am Griff, Lenker/Lenkrad dreht sichtbar, Kurvenradius nach Tempo.
 - Kap. 11a: „Jedes Fahrzeug erhält eigene Masse, Schwerpunktlage, Radstand, … Lenkeinschlag“ → Einschlag je Fahrzeug, bei Tempo durch Haftung/Schräglage bzw. Kippgrenze begrenzt.
 
+## Quellenprüfung (Dauerregel Lord 15.12. 18:16)
+- Zuerst übersehen, dann auf Lords Hinweis 19:15 nachgeholt: 7 Days hat für jedes Fahrzeug die Handlage am Lenker (vehicles.xml IKHand*Position/Rotation am Lenker-Transform). Übernommen für Fahrrad (vehicleBicycle), Motorrad (vehicleMotorcycle) und Quad (vehicleMinibike, flacher Lenker) → VehicleDef.Hand7L/R, ROT in docs/LIZENZEN.md. Arme = Ego-Arme aus 7 Days (ego_7d_1zu1_v21, schon im Spiel). Auto: 7-Days-4x4-Werte vorhanden, Lenkrad-Hände bleiben vorerst bei der freien Griffsuche (PC-Bild gut).
+
 ## A – Funktion
 - RiderArms neu: dieselben Ego-Arme wie zu Fuß (ego_7d_1zu1_v21.glb: Haut, Ärmel, Finger). Fäuste aus FP_Bat_Hold Bild 0 (beide Hände geschlossen), Faustrahmen Waffe7R/L auf den Griff.
 - Zwei-Knochen-IK je Arm: 14 Rollwinkel um den Griff × Stielrichtung beidseitig × 5 Ellbogen-Schwenks (±40°), Unterarm-Pronation bis ±85°, gewählt wird das geradeste Handgelenk; Schulter schiebt bis 10 cm vor, wenn der Arm sonst nicht reicht (Faust-Rest wird praktisch verboten).
@@ -34,6 +37,9 @@ Je Bild 2 × 280 IK-Versuche (reine Vektorrechnung, keine Belegung), 6 Knochen g
 
 ## V – Vorher/Nachher
 Vorher: Lords PC-Bilder 14:19 (Quad/Motorrad, Blockarme, Hände schweben). Nachher: PC-Lauf beim Leistungsprüfer angefordert (Ego-Bilder 05_kurve_links_ego, 07_lenker_eingeschlagen_ego).
+
+## Stand 9ae2e3c (abends)
+Handlage aus 7 Days, Lenkerrohr dreht mit (Modellfehler behoben), Ärmel, Oberkörper dreht mit (+0,6 × Einschlag), Prüfung mit tools/fahrerbild (Cloud-Bilder). Handgelenke geradeaus 7–21°, Volleinschlag ≤ 62°, Fäuste 0,0 cm.
 
 ## Ehrliche Note
 **7/10** bis die Ego-Bilder vom PC geprüft sind – Messwerte gut, aber Optik (Daumenlage, Ärmel am Rand, Ellbogen) nur im Bild beurteilbar. Inneres Handgelenk bei Volleinschlag im Stand am Motorrad 52° (sichtbar geknickt) – Rest-Risiko.
