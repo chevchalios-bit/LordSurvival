@@ -618,6 +618,7 @@ public partial class Player : CharacterBody3D
     private static readonly System.Collections.Generic.Dictionary<string, Vfx.WoundType> _wundArt = new();
     private static Vfx.WoundType WoundOf(string name)
     {
+        name ??= "";
         if (!_wundArt.TryGetValue(name, out var w)) _wundArt[name] = w = System.Enum.TryParse<Vfx.WoundType>(name, out var p) ? p : Vfx.WoundType.Blunt;
         return w;
     }

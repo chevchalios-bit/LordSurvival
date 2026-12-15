@@ -36,3 +36,9 @@
 - Treffer-Pfad selbst, je Schritt gemessen: `HitKick` + `HitStop` + `OnMeleeHit` 0 B, `Sim.Hit` 48 B, `ZombieHit` ohne Effekte 0 B. Gefunden und behoben: `Enum.TryParse` für die Wundart (480 B je Treffer) → einmal je Waffe gelesen (`WoundOf`), danach 0 B. Rest (240 B) ist `Craft.WeaponOf`/`Inv.Wear`, bestand schon.
 - Nicht in der Cloud messbar: Blut/Gore-Strahlen (`VfxSystem` läuft headless nicht) und `IntersectRay` je Strahl (Godot-Dictionary). Das bleibt im PC-Lauf; der Faktor erhöht nur die Strahlenzahl (max. 8), nicht den Weg je Strahl.
 - Offen für den Eigentümer des Schwungs (Waffen/Animation): 0 B je Schwung (Clipstart ~10–21 KB), unabhängig von PR 94.
+
+## Nachtrag 15.12. 3: 0 B je Treffer (Code-QS)
+- Quellen im Treffer-Pfad einzeln gemessen: `Craft.Damage(Inv, Held)` 240 B und `Craft.WeaponOf` + `Inv.Wear` 240 B, beide über `Inventory.Best` (LINQ `OrderByDescending`). Jetzt Schleife mit gleicher Auswahl (beste Qualität, dann bester Zustand, bei Gleichstand das erste Stück). Alle übrigen Schritte (Noise, HitCone, WoundOf, ZombieHit/Zone, Sim.Hit, HitKick, HitStop, OnMeleeHit) 0 B.
+- Test „Treffer-Feedback über den echten Treffer-Pfad“ hält die Grenze ≤ 96 B je Treffer fest, gemessen 0 B. `WoundOf` ist gegen `null` abgesichert.
+- Volle Suite in der Cloud nach vollständigem Import: 261/261 grün.
+- Nicht in der Cloud messbar (headless ohne VfxSystem): Blut-/Gore-Strahlen, `IntersectRay`. Das bleibt im PC-Lauf mit `LS_MESS_TREFFER`.

@@ -621,9 +621,16 @@ public static class WaffenTest
             pl.Cam.GlobalPosition = new Vector3(0f, sim.Y[z] + 1.3f, 0f);
             pl.SwingHitForTest();
             bool melden = meldungen == 1, halt = pl.Rig != null && pl.Rig.StopRequests == stop0 + 1, ruck = pl.KickPitch != 0f;
+            // Bytes je Treffer (Ober-QS PR 94: 0 B je Treffer, Grenze 96 B): aufgewärmt, 5 Treffer, Zombie bleibt stehen
+            long bMax = 0;
+            for (int k = 0; k < 5; k++)
+            {
+                sim.Hp[z] = 1000f; sim.State[z] = Actors.ZState.Idle;
+                long b0 = GC.GetAllocatedBytesForCurrentThread(); pl.SwingHitForTest(); bMax = Math.Max(bMax, GC.GetAllocatedBytesForCurrentThread() - b0);
+            }
             // Treffergeräusch: Schlüssel liegt in der Bank
             var bank = new Audio.SoundBank(); bank.LoadFolder("waffen"); bool klang = bank.Count("nahkampf_treffer") >= 2 && bank.Pick("nahkampf_treffer") != null;
-            return (leer && melden && halt && ruck && klang, $"Fehlschlag still {leer}, Treffer: gemeldet {melden}, Haltemoment angefordert {halt}, Ruck {pl.KickPitch:0.000}, Klang nahkampf_treffer in Bank {klang}");
+            return (leer && melden && halt && ruck && klang && bMax <= 96, $"Bytes je Treffer max {bMax}, Fehlschlag still {leer}, Treffer: gemeldet {melden}, Haltemoment angefordert {halt}, Ruck {pl.KickPitch:0.000}, Klang nahkampf_treffer in Bank {klang}");
         }
         finally { host.RemoveChild(pl); pl.Free(); }
     }
