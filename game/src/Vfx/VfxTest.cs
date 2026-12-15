@@ -26,6 +26,7 @@ public static class VfxTest
         Try("VFX Einstellungen vfx.json", SettingsTest);
         Try("VFX Gore V3 Abtrennen und Platzhalter", SeverV3Test);
         Try("VFX Blut trocknet (matte Glanzkarten)", DryTest);
+        Try("VFX Wandbruch je Material und Energie", WandBruchTest);
         return res;
     }
 
@@ -140,5 +141,29 @@ public static class VfxTest
         bool all = VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodPoolOrm) && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodSplatOrm[0])
                    && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodRunOrm[0]) && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodDripOrm[0]);
         return (all && n >= 17, $"{n} matte Karten");
+    }
+
+    private static (bool, string) WandBruchTest()
+    {
+        var klein = VfxWandBruchSpec.Vorn(Surface.Brick, false, 1f, World.EinschlagArt.Schlag);
+        var gross = VfxWandBruchSpec.Vorn(Surface.Brick, false, 70f, World.EinschlagArt.Explosion);
+        bool skala = gross.Size > klein.Size * 1.8f && gross.Speed > klein.Speed && VfxWandBruchSpec.Skala(1f) < VfxWandBruchSpec.Skala(40f);
+        bool farben = klein.PuffColor.R > klein.PuffColor.B + 0.2f   // Ziegelstaub rötlich
+            && Math.Abs(VfxWandBruchSpec.Vorn(Surface.Concrete, false, 3f, World.EinschlagArt.Schlag).PuffColor.R - VfxWandBruchSpec.Vorn(Surface.Concrete, false, 3f, World.EinschlagArt.Schlag).PuffColor.B) < 0.08f;
+        bool stahl = VfxWandBruchSpec.Vorn(Surface.Concrete, true, 3f, World.EinschlagArt.Schlag).Sparks > 0f && VfxWandBruchSpec.Vorn(Surface.Metal, false, 3f, World.EinschlagArt.Schlag).Sparks >= 0.9f;
+        var vfx = new VfxSystem(null, new VfxSettings()); vfx.Build();
+        int nodes = CountNodes(vfx);
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        var r = new Core.Rng(3);
+        for (int k = 0; k < 2000; k++)
+        {
+            vfx.WandBruch(new Vector3(r.Range(-5, 5), 1, r.Range(-5, 5)), Vector3.Back, Vector3.Forward, (Surface)(k % 9), k % 7 == 0, k % 11 == 0 ? 70f : 1f, (World.EinschlagArt)(k % 3), k % 5 == 0, 0.1f);
+            vfx.Advance(0.004);
+        }
+        long alloc = GC.GetAllocatedBytesForCurrentThread() - before;
+        bool pool = CountNodes(vfx) == nodes && vfx.ActiveBursts <= new VfxSettings().MaxBursts && vfx.WandBruchCulled > 0;
+        int culled = vfx.WandBruchCulled;
+        vfx.Free();
+        return (skala && farben && stahl && pool, $"Größe klein→groß {klein.Size:0.00}→{gross.Size:0.00}, Ziegel rötlich, Beton grau, Stahlbeton/Blech Funken, 2.000 Brüche ohne neue Knoten, gedrosselt {culled}, {alloc / 2000} B je Bruch");
     }
 }

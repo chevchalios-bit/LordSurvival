@@ -1,0 +1,100 @@
+using System;
+using Godot;
+using LordSurvival.World;
+
+namespace LordSurvival.Vfx;
+
+/// <summary>
+/// Staub und Splitter beim dynamischen Wandbruch (Lord 15.12. 21:35; Master v19 Kap. 04d „Bruchflächen zeigen das Innenmaterial“
+/// und Kap. 04e VFX-Budget 0,3 ms CPU / 0,8 ms GPU). Nutzt nur die vorhandenen Burst-Pools: keine neuen Knoten je Treffer, 0 B je Treffer.
+/// Skalierung nach Energie (Zombieschlag 1, Vorschlaghammer 3, Dynamit 40, Rakete 70): Größe folgt der Kubikwurzel wie das Loch.
+/// Richtung: Eintrittsseite bekommt Abplatzer und Staub entlang der Wandnormale; die Rückseite nur bei Durchbruch.
+/// </summary>
+public static class VfxWandBruchSpec
+{
+    public static float Skala(float energie) => Mathf.Clamp(MathF.Cbrt(MathF.Max(0.01f, energie)) / MathF.Cbrt(70f), 0.2f, 1f);
+
+    /// <summary>Ausstoß der Eintrittsseite. bewehrt = Stahlbeton (Bewehrungsfunken, größere Brocken).</summary>
+    public static BurstSpec Vorn(Surface s, bool bewehrt, float energie, EinschlagArt art)
+    {
+        float k = Skala(energie);
+        var b = VfxCatalog.Break(s);
+        switch (s)
+        {
+            case Surface.Brick:   b.PuffColor = new Color(0.66f, 0.36f, 0.27f, 0.78f); b.ChunkColor = new Color(0.58f, 0.26f, 0.17f); break;   // rötlicher Ziegelstaub
+            case Surface.Concrete: b.PuffColor = new Color(0.62f, 0.62f, 0.60f, 0.80f); break;                                                  // grauer Betonstaub
+            case Surface.Wood:    b.Puff *= 0.35f; b.Chunks = Mathf.Min(1f, b.Chunks * 1.3f); b.PuffColor = new Color(0.60f, 0.50f, 0.38f, 0.40f); break;   // Späne, wenig Staub
+            case Surface.Metal:   b.Sparks = 1f; b.Chunks = Mathf.Max(b.Chunks, 0.25f); b.Puff *= 0.5f; break;                                  // Funken und Fetzen
+        }
+        if (bewehrt) { b.Chunks = Mathf.Min(1f, b.Chunks + 0.25f); b.Sparks = Mathf.Max(b.Sparks, 0.25f * k); b.ChunkColor = new Color(0.5f, 0.5f, 0.48f); b.Size *= 1.15f; }
+        b.Size *= 0.45f + 1.1f * k;
+        b.Chunks *= 0.35f + 0.65f * k; b.Puff = Mathf.Min(1f, b.Puff * (0.4f + 0.6f * k));
+        b.Speed *= 0.7f + 0.8f * k;
+        if (art == EinschlagArt.Explosion) { b.Speed *= 1.4f; b.Spread = 100f; b.Sparks = Mathf.Max(b.Sparks, 0.4f); }
+        else if (art == EinschlagArt.Projektil) { b.Spread = 40f; b.Puff *= 0.5f; b.Size *= 0.6f; }
+        return b;
+    }
+
+    /// <summary>Rückseite bei Durchbruch: Staub wird hinausgedrückt, wenig Brocken.</summary>
+    public static BurstSpec Hinten(in BurstSpec vorn)
+    {
+        var b = vorn;
+        b.Chunks *= 0.5f; b.Sparks *= 0.4f; b.Puff = Mathf.Min(1f, b.Puff * 1.1f); b.Spread = 70f; b.Speed *= 0.9f;
+        return b;
+    }
+}
+
+public partial class VfxSystem
+{
+    private OmniLight3D _wbFlash;
+    private float _wbFlashT;
+    private double _wbWindow; private int _wbCount;
+    public int WandBruchCulled { get; private set; }
+
+    /// <summary>
+    /// Ein Wandeinschlag. at = Trefferpunkt, normal = Wandnormale zur Eintrittsseite, dir = Schlag-/Flugrichtung in die Wand,
+    /// durch = Loch geht durch (nur dann Rückseite), schuttVolumen in m³ (mehr Schutt = mehr Brocken, höchstens ein Zusatzausstoß).
+    /// Kleine Treffer werden in der Hordennacht gedrosselt (höchstens 4 je halbe Sekunde), große nie.
+    /// </summary>
+    public void WandBruch(Vector3 at, Vector3 normal, Vector3 dir, Surface s, bool bewehrt, float energie, EinschlagArt art, bool durch, float schuttVolumen = 0f)
+    {
+        float k = VfxWandBruchSpec.Skala(energie);
+        if (k < 0.4f)
+        {
+            if (_now - _wbWindow > 0.5) { _wbWindow = _now; _wbCount = 0; }
+            if (++_wbCount > 4) { WandBruchCulled++; return; }
+        }
+        var n = normal.LengthSquared() > 0.01f ? normal.Normalized() : -dir.Normalized();
+        var vorn = VfxWandBruchSpec.Vorn(s, bewehrt, energie, art);
+        Fire(at + n * 0.1f, n, vorn);
+        if (k > 0.55f || schuttVolumen > 0.5f)   // zweiter Ausstoß: Brocken fallen nach unten ab
+        {
+            var low = vorn; low.Puff *= 0.4f; low.Sparks = 0f; low.Spread = 120f; low.Speed *= 0.6f;
+            Fire(at + n * 0.15f, (n * 0.5f + Vector3.Down * 0.5f).Normalized(), low);
+        }
+        if (durch)
+        {
+            var d = dir.LengthSquared() > 0.01f ? dir.Normalized() : -n;
+            Fire(at + d * (0.25f + 0.4f * k), d, VfxWandBruchSpec.Hinten(vorn));
+        }
+        if (art == EinschlagArt.Explosion) Flash(at + n * 0.5f, k);
+    }
+
+    private void Flash(Vector3 p, float k)
+    {
+        if (!IsInsideTree()) return;
+        if (_wbFlash == null)
+        {
+            _wbFlash = new OmniLight3D { Name = "WandBruchBlitz", ShadowEnabled = false, LightColor = new Color(1f, 0.78f, 0.45f), OmniRange = 12f, LightEnergy = 0f, TopLevel = true };
+            AddChild(_wbFlash);
+        }
+        _wbFlash.GlobalPosition = p; _wbFlash.OmniRange = 6f + 10f * k; _wbFlashT = 0.14f; _wbFlash.LightEnergy = 3f + 6f * k;
+    }
+
+    private void FlashStep(float dt)
+    {
+        if (_wbFlash == null || _wbFlashT <= 0f) return;
+        _wbFlashT -= dt;
+        _wbFlash.LightEnergy = _wbFlashT <= 0f ? 0f : _wbFlash.LightEnergy * 0.75f;
+    }
+}
