@@ -148,6 +148,7 @@ public partial class VfxSystem : Node3D
     /// </summary>
     public HitZone ZombieHit(int zi, Vector3 from, Vector3 dir, float damage, WoundType w = WoundType.Blunt)
     {
+        LordSurvival.Main.MessEreignis?.Invoke(w == WoundType.Explosion ? "erste_explosion" : "erster_treffer");   // nur Messstrecke (sonst null)
         if (Sim == null || zi < 0) return HitZone.Chest;
         float sc = Sim.Scale[zi];
         var feet = new Vector3(Sim.X[zi], Sim.Y[zi], Sim.Z[zi]);

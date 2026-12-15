@@ -50,6 +50,7 @@ public partial class Main
     /// <summary>Nach dem Weltaufbau: Weg bestimmen, Szene vorbereiten, an den Start setzen, Messung nach geladenem Gelände starten.</summary>
     private async void MessstreckeSetup()
     {
+        MessEreignis = MessEreignisMelden;
         var weg = MessWeg(_w, _messSzene, out float tempo);
         if (weg == null) { GD.PushError($"Messstrecke {_messSzene}: kein Weg gefunden (Weglänge unter {MinWegLaenge:0} m)"); GetTree().Quit(3); return; }
 
@@ -234,6 +235,7 @@ public partial class Main
     /// </summary>
     private void MessTick(double t)
     {
+        MessEreignisNach();
         if (_messSzene == "hordenstart")
         {
             if (!_messNachtGestartet && t >= 10)
@@ -256,6 +258,46 @@ public partial class Main
             _messGespeichert = true;
             SaveNow(false);
         }
+    }
+
+    /// <summary>
+    /// Leistungsprüfer-Plan 15.12. (Shader-Ruckeln beim ersten Auftauchen): Pipeline-Compilation-Zähler vor und kurz nach dem ersten Treffer,
+    /// der ersten Explosion und dem ersten Zombie-Tod, als Zeilen in messlaeufe.txt. Nur während einer Messstrecke gesetzt, sonst null (0 B im Normalbetrieb).
+    /// </summary>
+    internal static Action<string> MessEreignis;
+    private static readonly string[] MessEreignisNamen = { "erster_treffer", "erste_explosion", "erster_zombie_tod" };
+    private int _messEreignisMaske, _messNachFrames; private string _messNachName = "";
+    private const int MessNachBilder = 3;
+
+    /// <summary>Zählerstand der fünf Pipeline-Compilation-Monitore als Text (Draw und Specialization sind die Schritte, die erst beim ersten Zeichnen anfallen).</summary>
+    internal static string PipelineText(double canvas, double mesh, double surface, double draw, double spec)
+        => string.Format(System.Globalization.CultureInfo.InvariantCulture, "Canvas {0:0}, Mesh {1:0}, Surface {2:0}, Draw {3:0}, Specialization {4:0}", canvas, mesh, surface, draw, spec);
+
+    /// <summary>Ist das Ereignis neu? Setzt sein Bit in der Maske (Index in MessEreignisNamen), unbekannte Namen zählen nie.</summary>
+    internal static bool EreignisNeu(ref int maske, string name)
+    {
+        int k = Array.IndexOf(MessEreignisNamen, name);
+        if (k < 0 || (maske & (1 << k)) != 0) return false;
+        maske |= 1 << k; return true;
+    }
+
+    private string PipelineJetzt() => PipelineText(
+        Performance.GetMonitor(Performance.Monitor.PipelineCompilationsCanvas), Performance.GetMonitor(Performance.Monitor.PipelineCompilationsMesh),
+        Performance.GetMonitor(Performance.Monitor.PipelineCompilationsSurface), Performance.GetMonitor(Performance.Monitor.PipelineCompilationsDraw),
+        Performance.GetMonitor(Performance.Monitor.PipelineCompilationsSpecialization));
+
+    private void MessEreignisMelden(string name)
+    {
+        if (!_measuring || !EreignisNeu(ref _messEreignisMaske, name)) return;
+        WriteLog("messlaeufe.txt", $"{_measureName}: {name} vor: {PipelineJetzt()}\n", true);
+        _messNachFrames = MessNachBilder; _messNachName = name;
+    }
+
+    /// <summary>Je Bild während der Messung: ein Ereignis wird MessNachBilder Bilder später mit dem neuen Zählerstand nachgetragen.</summary>
+    private void MessEreignisNach()
+    {
+        if (_messNachFrames <= 0 || --_messNachFrames > 0) return;
+        WriteLog("messlaeufe.txt", $"{_measureName}: {_messNachName} nach {MessNachBilder} Bildern: {PipelineJetzt()}\n", true);
     }
 
     // Ruckler-Merkmale je Bild (Bitmaske, ohne Belegung). Gilt für den Zustand des vorigen Bildes, dessen Dauer jetzt gemessen wird.
