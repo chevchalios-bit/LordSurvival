@@ -22,5 +22,9 @@ Quelle: alle Bau-Blätter 01–78 und 49b. Regeln: alle Gebäude Vollblock; jede
 | 16 | **Ruinen-Zustände je Familie** (Dacheinbruch, Wandloch, Teileinsturz, Brandschaden) | alle Ruine-Zeilen | alle |
 | 17 | **Decals**: Öl, Rost, Moos, Graffiti, Risse, Parkmarkierung, Kiesweg, Streifen | MH-10, RC-11, VL-01 | alle |
 
+| 18 | **Boden-Familie**: Asphalt (Fahrbahn, Parkplatz, Hof; Risse, Flicken, Markierung, Öl, Schlaglöcher), Schotter (Spurrillen, Pfützen, Bewuchs), Pflaster/Kopfstein, Bordstein, Gully, Kantenübergänge zum Gelände | alle Blätter (Bilder v2) | alle |
+| 19 | **Ebenen-Familie**: Kellerwand/-decke, Kellertreppe, Lichtschacht, Kellerfenster, Kellertür, Tiefgaragen-Rampe, Aufzugschacht/-tür, Treppenhaus-Kern, Geschossdecke mit Treppenloch, Dachboden-Luke | alle mit Keller/OG | alle |
+| 20 | **Grundstücksränder**: Zaun/Mauer/Hecke-Ecken für L-, Eck-, Keil-, U-Formen, Hang-Stützmauer, Böschungsstufen | alle | alle |
+
 **Bauempfehlung (Reihenfolge):** 1, 2, 3, 5, 4, 7, 6, 14, 8, 17, danach Spezialfamilien 9–13, 15 in der Reihenfolge der Spielrelevanz (Bahnhof, Schule, Industrie, Wasser/Energie, Freizeit).
 **Offene Entscheide (Lord/POI-Designer):** BuildingKinds Station/Amt/Kino/Büro/Bad/Hotel/Campingplatz/Steinbruch/Wasserwerk/Flugplatz/Freizeitpark/Bergwerk/Vereinsheim; Gleis-Familie (Block statt Textur); Höhen Riesenrad 18 m (Block-Bauer: machbar, statisch rostig), Kühlturm 24 m, Mast 30–40, Silo 20–25, Förderturm 22 m (Machbarkeit melden).

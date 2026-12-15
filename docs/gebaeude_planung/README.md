@@ -64,3 +64,6 @@ Blätter 50–60 am 15.12. ~13:30 ergänzt. Nächste: 61–78.
 Blätter 61–69 am 15.12. ~14:00 ergänzt. Nächste: 70–78.
 
 Blätter 70–78 am 15.12. ~14:30 ergänzt: **alle 78 Lore-Pläne haben jetzt ein Bau-Blatt** (Ausnahmen: 05b/07b Teile von 05/07, Blatt 49b Haustypen). Nächste: Gesamt-Abgleich mit Block-Bauer-Katalog, gemeinsame Familienliste (FEHLLISTE_FAMILIEN.md).
+
+## Lord 15.12. 11:43 – Boden, Grundstücksformen, Ebenen
+Asphalt/Schotter überall wo sinnvoll, beliebige Grundstücksgrößen/-formen, Geschosse und Keller mit Treppen/Aufzug. Siehe FEHLLISTE_MASTER §9. Bilder v2: `bilder_v2/` (alle 80 Blätter mit Lageplan, Ebenen, Ansicht).
