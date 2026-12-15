@@ -31,3 +31,6 @@ VierradPhysikKern, QuadWerteUndModell, FahrzeugVerdrahtung (jetzt Motorrad + Qua
 
 ## Offen
 Schlamm/Spurrillen und Einsinken (Plan Schritt 5), Untergrund-Haftung aus Geländetextur (Untergrund-Funktion noch nicht an Main angebunden, Standard 0,3), Fahrer-Pose sichtbar für andere, Klang (Sound-Designer).
+
+## Suite 15.12. 13:15
+Volle Suite 276/276 bestanden (frischer Import), inkl. Verdrahtung Motorrad + Quad.
