@@ -121,6 +121,13 @@ public sealed partial class Structure
         f.EigeneFugen = true;
         var kind = p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
         foreach (var l in loecher) l.In(f);
+        // Bruchtiefe ab der Wandfläche (vorn oder hinten), nicht ab der Blockgrenze: keine hellen Randlinien an inneren Blockgrenzen
+        f.BruchTiefe = q =>
+        {
+            float t = float.MaxValue;
+            foreach (var l in loecher) { float z = l.R.Tiefe(q); t = MathF.Min(t, MathF.Min(z, l.R.Dicke - z)); }
+            return MathF.Max(0f, MathF.Min(t, -f.ShapeSdf(q) + 0.5f));
+        };
         // Gitter fein genug für einzelne Steine (Reihe 8,3 cm) bzw. Bretter
         f.MinFeature = MathF.Min(f.MinFeature, kind == Fracture.Break.Ziegel ? 0.13f : 0.16f);
         int end = Fracture.Carve(b, before, f, col, kind);
