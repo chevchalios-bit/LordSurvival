@@ -31,20 +31,24 @@ print("Wand Dreiecke", sum(len(p.vertices) - 2 for p in wand.data.polygons), flu
 bm_ = next((m for m in bpy.data.materials if m.name.startswith("ls_ziegelwand")), list(bpy.data.materials)[0]); print("Bruchmaterial", bm_.name)
 mk_ = bm_.copy(); mk_.name = "ls_bruchflaeche_ziegel"; bidx = len(wand.data.materials)
 wand.data.materials.append(mk_)
-# Trichter-Schneidkoerper: Kugel, Mitte vor der Wand (Blender -Y = vorn), vorn breit, hinten schmal; zwei Displace-Frequenzen
-cx = 2.5 + random.uniform(-0.6, 0.6); cz = 1.6 + random.uniform(-0.3, 0.3); R = 1.05 + 0.2 * random.random()
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=R, location=(cx, -0.75, cz)); cut = bpy.context.object
-cut.data.materials.append(mk_)
-cut.scale = (1.0 + 0.45 * random.random(), 2.6, 0.75 + 0.5 * random.random()); bpy.ops.object.transform_apply(scale=True)
-for k, (sz, st) in enumerate(((1.1, 0.6), (0.45, 0.32), (0.22, 0.2))):
-    t = bpy.data.textures.new(f"t{k}", "VORONOI" if k == 2 else "CLOUDS"); t.noise_scale = sz
-    if k < 2: t.noise_depth = 2
-    dm = cut.modifiers.new(f"d{k}", "DISPLACE"); dm.texture = t; dm.strength = st * (1 if k == 0 else 1); dm.mid_level = 0.5
-    bpy.ops.object.modifier_apply(modifier=dm.name)
-bpy.context.view_layer.objects.active = wand
-bo = wand.modifiers.new("b", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cut; bo.solver = "EXACT"; bo.use_self = True; bo.material_mode = "TRANSFER"
-bpy.ops.object.modifier_apply(modifier=bo.name)
-bpy.data.objects.remove(cut)
+# Trichter-Schneidkoerper: 3 ueberlappende, verformte Ellipsoide (vorn breit, hinten schmaler) -> unregelmaessige, nicht runde Kontur
+def schneide_koerper(cx, cz, R, sx, sz, seed):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=R, location=(cx, -0.75, cz)); cut = bpy.context.object
+    cut.data.materials.append(mk_)
+    cut.scale = (sx, 2.6, sz); bpy.ops.object.transform_apply(scale=True)
+    for k, (sz_, st) in enumerate(((1.1, 0.6), (0.45, 0.32), (0.22, 0.2))):
+        t = bpy.data.textures.new(f"t{seed}_{k}", "VORONOI" if k == 2 else "CLOUDS"); t.noise_scale = sz_ * (0.8 + 0.4 * random.random())
+        if k < 2: t.noise_depth = 2
+        dm = cut.modifiers.new(f"d{k}", "DISPLACE"); dm.texture = t; dm.strength = st; dm.mid_level = 0.5
+        bpy.ops.object.modifier_apply(modifier=dm.name)
+    return cut
+cx = 2.5 + random.uniform(-0.5, 0.5); cz = 1.7 + random.uniform(-0.3, 0.3)
+for n_, (dx, dz, R, sx, sz) in enumerate(((0, 0, 0.95, 1.1, 1.0), (random.uniform(0.5, 0.9) * random.choice((-1, 1)), random.uniform(-0.6, 0.7), 0.6, 1.0, 0.9), (random.uniform(-0.8, 0.8), random.choice((-1, 1)) * random.uniform(0.6, 0.9), 0.5, 1.2, 0.8))):
+    cut = schneide_koerper(cx + dx, cz + dz, R + 0.15 * random.random(), sx, sz, n_)
+    bpy.context.view_layer.objects.active = wand
+    bo = wand.modifiers.new("b", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cut; bo.solver = "EXACT"; bo.use_self = True; bo.material_mode = "TRANSFER"
+    bpy.ops.object.modifier_apply(modifier=bo.name)
+    bpy.data.objects.remove(cut)
 print("nach Boolean", len(wand.data.polygons), "Flaechen", flush=True)
 # Flaechen ohne UV/mit Cutter-Material (Material-Index der Boolean-Schnittflaeche = letzter Slot oder 0): Cube-Projektion auf Flaechen mit Nullflaeche
 me = wand.data; uv = me.uv_layers.active

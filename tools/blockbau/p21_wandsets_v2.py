@@ -68,8 +68,12 @@ def fbox(m, mats, x0, x1, y0, y1, z0, z1, col=False):
     if col: m.cols.append(("box", (x0, x1, y0, y1, z0, z1)))
 
 
+ZELLEN = bool(os.environ.get("LS_ZELLEN"))      # Kern je Zelle (Ziegel) statt zusammengefasst: Grundlage fuer den Hybrid-Bruch (Ziegel einzeln entfernbar)
+
+
 def runs(flags, edges):
     """flags je Zelle (True = kept) -> Liste (x0, x1) zusammenhaengender kept-Zellen."""
+    if ZELLEN: return [(edges[i], edges[i + 1]) for i, f in enumerate(flags) if f]
     out = []; s = None
     for i, f in enumerate(flags):
         if f and s is None: s = edges[i]

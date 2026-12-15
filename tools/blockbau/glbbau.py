@@ -46,9 +46,9 @@ class Mat:
         self.name, self.setname, self.tint, self.tag, self.metal, self.rough, self.alpha, self.uv, self.double = name, setname, tint, tag, metal, rough, alpha, uv, double
 
 class Mesh:
-    def __init__(self): self.prims = {}; self.cols = []   # prims: Mat -> dict
+    def __init__(self): self.prims = {}; self.cols = []; self._bid = 0; self._inbox = False   # prims: Mat -> dict
     def _p(self, mat):
-        return self.prims.setdefault(mat, dict(P=[], N=[], T=[], I=[]))
+        return self.prims.setdefault(mat, dict(P=[], N=[], T=[], I=[], C=[]))
     def tri(self, mat, a, b, c, hint=None, uvs=None):
         a, b, c = map(np.asarray, (a, b, c)); n = np.cross(b - a, c - a); l = np.linalg.norm(n)
         if l < 1e-12: return
@@ -66,6 +66,8 @@ class Mesh:
         return (float(u) * mat.uv, float(-v) * mat.uv)
     def _add(self, mat, ps, ns, uvs):
         d = self._p(mat); i = len(d["P"])
+        if not self._inbox: self._bid += 1
+        d.setdefault("C", []).extend([self._bid] * len(ps))
         d["P"].extend([tuple(map(float, p)) for p in ps]); d["N"].extend([tuple(map(float, n)) for n in ns]); d["T"].extend(uvs)
         for k in range(1, len(ps) - 1): d["I"].extend([i, i + k, i + k + 1])
     def poly(self, mat, pts, hint=None):
@@ -78,7 +80,11 @@ class Mesh:
         n = n / l
         if hint is not None and np.dot(n, hint) < 0: a, b, c, d = d, c, b, a; n = -n
         self._add(mat, [a, b, c, d], [n] * 4, [self._uv(mat, p, n) for p in (a, b, c, d)])
-    def box(self, mat, x0, x1, y0, y1, z0, z1, ch=0.006, col=True):
+    def box(self, *a, **k):
+        self._bid += 1; self._inbox = True
+        try: return self._box(*a, **k)
+        finally: self._inbox = False
+    def _box(self, mat, x0, x1, y0, y1, z0, z1, ch=0.006, col=True):
         """Quader mit Fase ch (m)."""
         lo = np.array([x0, y0, z0], float); hi = np.array([x1, y1, z1], float); bnd = [lo, hi]; self._fit = (lo, hi)
         c = min(ch, (hi - lo).min() / 2.5)
@@ -242,8 +248,8 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                     sd = ("p" if sg[k] else "n") + "xyz"[ax_[k]]
                     if mat.name.startswith(_BRUCH_MATS): sd = "bruch"
                     mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
-                    D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[]))
-                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2])
+                    D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[]))
+                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3)
             items = [(mt, sd, d) for (mt, sd), d in acc.items()]
         for mat, sd, d in items:
             P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)
@@ -256,7 +262,11 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                           metallicRoughnessTexture=dict(index=add_tex(o, tid + "_orm"))), normalTexture=dict(index=add_tex(n, tid + "_normal")), occlusionTexture=dict(index=add_tex(o, tid + "_orm")))
                 if mat.alpha is not None: mi["alphaMode"] = "BLEND"; mi["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, mat.alpha]
                 materials.append(mi); mi_i = mat_idx[mk_] = len(materials) - 1
-            out.append(dict(attributes=dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False)),
+            at_ = dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False))
+            if os.environ.get("LS_ZELLEN") and d.get("C") and len(d["C"]) == len(P):
+                t1 = np.zeros((len(P), 2), np.float32); t1[:, 0] = np.array(d["C"], np.float32)
+                at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # Teil-ID (Einzelziegel/Kernzelle) fuer den Hybrid-Bruch in Blender
+            out.append(dict(attributes=at_,
                             indices=add_acc(I, "SCALAR", 5125), material=mi_i, mode=4))
         return out
     def col_mesh(ms, nm, extra=None):
