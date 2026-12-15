@@ -1,0 +1,97 @@
+# FEHLLISTE MASTER (Gebäudeplaner, 15.12.2026)
+
+Auftrag Lord 15.12. 09:22–09:24: „Erst alles auf Blöcke/Assets setzen“ – der Gebäudeplaner prüft, was an Blöcken/Assets für **alle Lore-Gebäude** und für **sehr viele Privathäuser in sehr vielen Variationen** fehlt. Hausbau ruht, bis alles da ist. Regeln: eigene Blöcke vor Fab, Fab nur wo Eigenbau in AAA nicht machbar; Vollblock Werkstatt/Gewerbe/Nutzbauten; Lampe je Raum; Schild je Nicht-Privatgebäude.
+
+## 1. Methode und Stand
+- Quelle Soll: alle Bau-Blätter 01–13, 22, 23, 25, 32, 49 (269 Einträge mit konkreter ID) plus Typ-Analyse für die noch ungeplanten Lore-Gebäude und Privathäuser (Abschnitte 4 und 5).
+- Quelle Ist: `_neue_bloecke/LORDSURVIVAL_BLOCK_MASTERKATALOG.json` (Stand 15.12. ca. 09:20, 973 Einträge, davon 808 Baublöcke ls_block_*/bb_block_*). Der Block-Bauer hat seit Mittag der Fehllisten schon vieles geliefert (z. B. Vordächer 36, Theken 36, Grabsteine 33, Kirchenteile 18, Regale 18, Dachrinnen 15, Fallrohre 12, Preismast 4, Hallenleuchten 4).
+- Automatischer Abgleich: `ABGLEICH_KATALOG_15-12.md` (Zeile je Eintrag, Treffer, Status).
+- Ergebnis: **269 Einträge – 71 vorhanden, 105 teilweise (ähnlicher Block da, Variante/Zustand prüfen), 93 fehlen.** Treffer sind Schlüsselwort-Vergleiche; der Block-Bauer bestätigt vor Streichung.
+
+| Gebäude | vorhanden | teilweise | fehlt |
+|---|---:|---:|---:|
+| Autohaus Böhmer (12) | 1 | 4 | 4 |
+| Apotheke (23) | 1 | 4 | 6 |
+| Birkenhof (02) | 3 | 7 | 7 |
+| Bäckerei (03) | 6 | 4 | 5 |
+| Bank (25) | 0 | 6 | 3 |
+| Depot (08) | 1 | 7 | 4 |
+| Feuerwehr (04) | 5 | 7 | 7 |
+| Landgasthof (13) | 0 | 6 | 9 |
+| Krankenhaus (07) | 2 | 7 | 3 |
+| Kirche (05) | 1 | 5 | 3 |
+| Krause (22) | 0 | 2 | 1 |
+| Kolben & Co (22) | 0 | 2 | 2 |
+| Metzgerei (32) | 3 | 5 | 2 |
+| Reifen Bauer (22) | 0 | 2 | 2 |
+| Schuppen (49) | 0 | 0 | 1 |
+| Supermarkt (10) | 4 | 6 | 8 |
+| Landtank (01) Pflicht | 22 | 8 | 5 |
+| Wohnhaus (49) | 3 | 4 | 2 |
+| Werkstatt (06) Pflicht | 17 | 16 | 15 |
+| Zapfhaus (09) | 2 | 3 | 4 |
+
+## 2. Was nach Abgleich wirklich fehlt (Gebäude-Pflichtliste, nur Status „fehlt“)
+Vollständig in `ABGLEICH_KATALOG_15-12.md` (Filter „fehlt“). Prio A der Bau-Blätter bleibt Prio A. Hauptgruppen der Lücken:
+1. **Schilder/Embleme mit austauschbarer Textur** (Hofschild, Ausleger Bäckerei/Apotheke/Metzgerei, Wirtshausschild, Sperrgebiet-/Warnschilder, Feuerwehr-/Kolben-/Jakobsmuschel-Embleme, Notaufnahme-Leuchtschild, touristisches Braunschild, Gebäudenummern): **eine Schildfamilie** (Wand, Ausleger, Pfosten, Relief, Leuchtkasten) mit Textursatz je Gebäude. Prio A.
+2. **Innenausstattung als Blöcke** (Betten, Sofas, Küchen, Kicker, Kachelofen, Garderobe, Truckerlounge, Feldbett, Doppelstockbett, Tiefkühltruhe, Einkaufswagen, Obstkisten, Vitrinen, Teigmaschine, Kaffeemaschine, Café-Tische): sehr dünn belegt. Möbel laufen bisher als Einzelmodelle (Asset-Thread, `assets/KATALOG.md`), nicht als Blöcke. **Entscheid nötig (Lord):** Möbel weiter als Modelle im Möbelraster oder als ls_block-Familie? Planer-Empfehlung: Möbel bleiben Modelle (MultiMesh, Möbelraster), aber Eigenbau statt Fab, und die Blockfamilie deckt nur Wand-/Reihen-/Stationsteile ab.
+3. **Spezialgeräte** (Waschportal, Abgas-Absaugung, Kletterwand, Mehl-/Teigmaschinen, Röntgen/OP, Leichenkeller, Funk-/Leitstelle, Hofbackofen): Prio B, je Gebäudeart.
+4. **Markierungen/Decals** (Stellplätze, Zufahrten, Ölflecken): TA/VFX, keine Blöcke.
+5. **Ruinen-Varianten je Gebäude**: Zustand Zerstört/Völlig zerstört; Block-Bauer liefert `_zerbrochen/_umgekippt/_verbrannt`-Varianten (schon gelebte Praxis im Katalog), Planer fordert sie für jede neue Familie.
+
+## 3. Nicht verwendete, aber schon vorhandene Blöcke
+Für den Gebäude-Bauer: Zerstörungs-Varianten (`*_zerbrochen`, `*_umgekippt`, `*_verbrannt`) sind im Katalog bereits mitgeliefert; Bauer nutzt sie in Zustand Zerstört. Fremdmodelle (Fab/Sketchfab) werden nach Lords Regel nur noch mit Begründung verbaut.
+
+## 4. Noch nicht geplante Lore-Gebäude (14–78): Typ-Lücken nach Katalog-Schnell-Index
+Der Schnell-Index (Masterkatalog Abschn. 2) zeigt je Typ, was es gibt. Gebäudeplaner-Befund je Typ (fehlend, ohne Einzelplanung; Einzelblätter folgen im Sparmodus gebündelt):
+| Typ (Pläne) | Vorhanden | Fehlt (Prio A/B) |
+|---|---|---|
+| JVA, Amtsgericht, Kreishaus (27, 55, 69, 70) | Zellentüren, Gitterwand, Wachturm-Fenster, Richterbank, Amtsschalter, Aktenschrank, Stacheldrahtzaun, Schlagbaum | A: Wappen/Emblem, Wartebank, Aktenregal-Rollwagen, Gerichtssaal-Bank-Set, Zellenpritsche, Hofgang-Gitter, Besucherschleuse, Fahnenmasten, Amtsschilder; B: Metalldetektor-Rahmen, Wachhäuschen, Sirene |
+| Schule, Kita, Berufskolleg (67, 68) | Spindwand, Tafelwand, Schultisch/-stuhl, Dach-Oberlicht, Zaun/Tore | A: Pausenhof-Set (Bänke, Fahrradständer, Basketballkorb), Turnhalle (Matten, Reck, Basketballanlage, Bodenmarkierung), Kita-Kleinmöbel/Garderobe, Schulbus-Haltestelle, Klassenschilder; B: Chemiesaal/Werkstatt-Labor, Aula-Bühne, Mensa-Theke |
+| Bahnhof, RMB, Bahnübergang (18, 56) | Gleise (26), Bahnsteigkante, Schranken, Signal, Andreaskreuz, Telefonzelle | A: Bahnsteigdach (Stahl/Glas, Ecke/Ende), Fahrkartenautomat, Bahnhofsuhr, Anzeigetafel, Bänke, Unterführung/Treppe, Güterschuppen-Tor, Prellbock ✓; B: Fahrradständer, Gepäckwagen, Kiosk, Signalbrücke |
+| Post, Bank (59, 60, 61) | Briefkasten-Anlage, Paketstation, Schalter, Tresor, Geldautomat | A: Postschalter, Paketregal, Schließfach-Wand, Posthorn-Emblem; B: Postauto-Stellplatz |
+| Polizei, THR, Rettung (50, 52, 53) | Zellentüren, Panzerglas, Kontrollpunkt, Sandsack | A: Wachtresen, Waffenschrank-Reihe, Fahrzeughalle THR, Heli-Pad-Markierung, Blaulicht-Mast, Wappen-Schilder; B: Verhörraum-Set |
+| Praxen, Zahnarzt, Tierarzt (24) | Klinik-Trennwand, Jalousie | A: Behandlungsstuhl/-liege, Zahnarztstuhl + Lampe, Röntgen, Wartebank, Tresen, Schilder; B: Tierarzt-OP-Tisch, Käfigwand |
+| Wasser, Kraftwerk, Stadtwerke, Klärwerk (57, 58, 76) | Rohre, Schieber, Trafo, Gitterrost, Stahltreppe | A: Tankwand/Behälter (rund, 3 Größen), Klärbecken-Rand/Geländer, Kühlturm-Segment, Turbinenhalle-Kran, Hochspannungs-Mast/Isolatoren, Schaltwarte-Pult, Umspannwerk-Zaun; B: Leitungen/Kabeltrassen, Pumpe, Schlammsilo |
+| Landhandel, Silo, Hof (77, 44, 35) | Silo-Trichter, Laderampe, Hoftor | A: Siloturm-Segment (rund, hoch), Förderschnecke, Fahrzeugwaage, Getreidekasten, Futtersilo, Brennstoff-Lager (Tank, Kohle-Boxen), Agrarmaschinen-Halle-Tor; B: Saatgut-Regale |
+| Industrie, Fabrik, Gewerbepark, Hallen (28, 29, 42, 43, 45–48, 53) | Förderband, Rolltore, Rohre, Rinnen | A: Hallenbinder/-kran, Industriekamin, Lagertanks, Palettenregal hoch, Laderampen mit Dock-Leveler, Maschinensockel, Werkstatt-Kleinbetrieb-Sets (3D-Druck-Station, Fliesen-Ausstellung, Türen-Ausstellung, Fitnessgeräte, Logistik-Fördertechnik); B: Spänesilo, Schweißstraße |
+| Steinbruch, Bergwerk, Kalk/Basalt (45, 65, 66) | Loren-Schienen, Förderband, Käfigleiter | A: Brecher/Mühle, Förderturm (Schacht), Halde/Schüttkegel-Block, Silo, Sprengkammer-Tür; B: Seilbahn-Stütze |
+| Flugplatz (75) | Hangar-Schiebetor, Windsack-Mast | A: Tower-Aufbau, Tankwagen-Stand, Rollfeld-Befeuerung (aus), Hangar-Vorfeld-Markierung, Segelflugzeug-Halterung; B: Flugzeugmodelle (Modell, Fab nur wenn Eigenbau nicht AAA) |
+| Sport, Stadion, Therme, Camping, Hotels (74, 38–40, 62–64) | Kinosessel, Zauntore | A: Tribüne (Stufen, Sitzschalen), Flutlichtmast, Fußballtore/Spielfeldlinien, Umkleide-Reihen, Schwimmbecken-Rand/Treppe/Sprungturm, Rezeption, Hotelzimmer-Set, Zelt, Wohnwagen, Mobilheim A–E (Wandsets), Camping-Sanitär; B: Kegelbahn, Sauna |
+| Radio, TV, Zeitung (71, 72, 59) | Schallwand, Rollendruck, Funkmast | A: Regiepult, Kamera-Kran, On-Air-Leuchte, Mikrofonarm, Redaktions-Tische, Antennenschüssel-Gestell; B: Plakatwände |
+| Baumarkt, Möbelhaus, Elektromarkt, Gartencenter, Einkaufszentrum (15, 17, 19, 29, 30, 41) | Rolltore, Rampe | A: Hochregal Lager, Gartencenter-Regale/Pflanztische/Folientunnel, Möbel-Ausstellung (Küchen-/Schlafzimmer-Inseln), Elektro-Regalwand, Rolltreppe (Center), Kundenwagen, Parkdeck-Rampe; B: Brunnen, Aufzug |
+| Marktplatz, Gastro, Bar, Kino (31, 33, 13, 47) | Gasthof-Tresen, Kino, Markise | A: Marktstand, Brunnen (3×3), Laternen, Bänke, Pergola, Bar-Hocker, Zapfsäule Bar, Pizzaofen, Grillstation, Sitzgarnituren, Kinoleinwand, Popcornmaschine; B: Springbrunnen |
+| Kleinbetriebe Handwerk (43, 48) | Werkbank-Rollschrank, Rolltore | A: Schreinerei (Hobelbank, Sägen), Dachdecker-Lager (Gerüst ✓), Galabau/Gerüstbau-Hof (Rohrgerüste, Paletten), Tischler; B: Lackiererei-Kabine |
+| Friedhof, Kapelle, Denkmal (05b) | Grabsteine 33, Tor, Mauer | A: Kapelle/Leichenhalle-Teile, Urnenwand ✓, Wegkreuze; B: Gruft-Tür |
+| Bunker, Zivilschutz (54) | Bunkertüren 4, Luken, Panzerschott | A: Notstrom/Lüftungsaggregat, Etagenbetten, Druckschleuse, Warnschilder (Zivilschutz); B: Wasserfilter |
+| Bahnbetriebswerk, Lokschuppen (56) | Gleise | A: Drehscheibe, Lokschuppen-Tor, Wasserkran, Kohlenbunker; B: Rangierlok-Stand |
+| Wohnpark Sonnenhang, Mehrfamilienhaus (47) | Balkontüren, Müllbox, Briefkastenanlage | A: Balkon-Set (Platte, Geländer, Konsole, Trennwand), Treppenhaus-Tür, Klingelanlage, Wäschespinne, Spielplatz, Tiefgaragen-Rampe, Flachdach-Attika ✓; B: Aufzug |
+Alle diese Typen bekommen im Sparmodus gebündelt Einzelblätter (Mobilheimpark, Baumarkt, Army Surplus, Baustoffe, Bahnhof als nächste). Die Gruppierung oben ist die **Block-Bauer-Vorschau**, damit die Familien schon jetzt angelegt werden können.
+
+## 5. Privathäuser in sehr vielen Variationen (Baukasten-Bedarf)
+Lord 15.12.: „sehr viele Privathäuser in sehr vielen Variationen, gleiche Typen nicht nah beieinander“ (S15). Planung: Variation entsteht durch **Kombination** aus Hausgrundtyp × Dachform × Fassade × Anbau × Eingang × Farbpalette × Zustand × Garten, nicht durch Einzelmodelle.
+**Ziele (Mindestumfang, Planer-Vorschlag, Lord bestätigt/ändert):**
+| Dimension | Ziel | Stand im Katalog | Fehlt |
+|---|---:|---|---|
+| Grundrisstypen (sichtbar verschieden) | ≥ 24 | Plan 49: 5 Haus-Variationen | 19 weitere Typen: Bungalow, Einfamilienhaus Satteldach, Winkelhaus, Doppelhaus, Reihenhaus-Zeile, Reihenendhaus, Altbau Ziegel mit Anbau, Fertighaus 90er, Siedlungshaus 50er, Gründerzeit-Stadthaus, Villa, Fachwerkhaus, Blockhaus, Landhaus, Arbeiterhaus, Hofhaus, Mehrfamilienhaus 3–4 Geschosse, Wohnblock, Dachgeschoss-Haus (Kniestock), Split-Level am Hang |
+| Dachformen/Deckungen | ≥ 10 | Basis 334 Dachformen; Gaube 2 | Deckungs-Materialien als BMat/Textur: Ziegel rot/braun/anthrazit, Schiefer, Eternit, Bitumen, Wellblech, Reet, Schindel, Moosdach; Dachüberstände, Ortgang-Ecken (K1) |
+| Fassaden | ≥ 14 | BMat: Putz, Ziegel, Holz, Schindel, Tapete u. a. | Klinker, Riemchen, Stülpschalung ✓, Eternit-Schindel, Rauputz, Sichtbeton, Fachwerk-Set, Sockel-Varianten, 12 Putzfarben, Verfall-Stufen (Moos, Risse, Graffiti) |
+| Fenster/Türen-Stile | ≥ 12 je | Fenster 6 ✓ animiert, Haustür 1 | Haustüren in 8 Stilen (Holz, Glas, Stahl, Altbau mit Oberlicht, Landhaus), Fenster mit Sprossen/Rundbogen/Rahmenfarben, Fensterbank, Sturz, Rollladenkasten |
+| Anbauten | ≥ 12 | Erker 3, Gaube 2, Schornstein 1 | Veranda, Terrasse mit Pergola, Balkon (Platte/Geländer/Konsole), Vordach Haustür, Windfang, Carport, Garage ✓ (Tore), Wintergarten, Außentreppe, Kellerabgang, Anbau Pult, Schuppen-Anbau |
+| Haustechnik | – | Rinnen 15, Fallrohr 12, Klima ✓, Solar ✓ | Zählerkasten, Gasanschluss, Sat-Schüssel, Antenne, Regentonne, Blitzableiter (opt.) |
+| Garten/Umfeld | ≥ 20 Teile | Zaun-Sets 14, Zauntore ✓, Müllbox ✓ | Hecke (3 Formen), Beet, Hochbeet, Komposter, Gartenhaus, Schaukel, Sandkasten, Trampolin, Pool klein, Wäscheleine/-spinne, Gartenmöbel, Briefkasten ✓, Hausnummer |
+| Innenräume je Haus | 8 Raumarten × 3 Stile | Möbel 42 als Modelle (Katalog), Deko 109 | Küchenzeile (Unterschrank/Oberschrank/Eck/Spüle) im 1,00-Raster, Bad (Wanne, Dusche, WC ✓, Waschtisch ✓), Schlafzimmer (Bett, Schrank, Kommode), Wohnzimmer (Sofa, Sessel, TV, Regal), Kinderzimmer, Flur (Garderobe), Keller, Dachboden; Lampen je Raum (Stehlampe, Pendel, Tischlampe, Wandlampe) |
+| Wandbeläge/Böden | ≥ 8 / ≥ 8 | BMat Tapete, Vertäfelung, Fliesen ✓ | Tapetenmuster (6), Raufaser, Fliese Wand/Boden Varianten, Dielen, Parkett, Laminat, Teppich, PVC, Estrich |
+| Zustände | 3 | – | je Block `_zerbrochen/_umgekippt/_verbrannt/_ruine` |
+**Folge für den Block-Bauer:** Priorität nach Häufigkeit im Spiel: (1) Anbau-Familie (Veranda/Balkon/Terrasse/Vordach/Windfang/Carport), (2) Haustür- und Fensterstile, (3) Dachdeckungen/Fassaden als Material-Varianten (TA/Material, nur geringe Geometrie), (4) Garten-Set, (5) Küchen-/Bad-/Schlafzimmer-Reihenmöbel, (6) Lampenfamilie je Raum.
+**Folge für die Pläne:** Plan 49 wird um ≥ 19 Haustypen erweitert (Planer liefert Typentafel im nächsten Sparmodus-Schritt); Generator wählt Typ, Dach, Fassade, Palette per Seed; „gleiche Typen nicht nah beieinander“ (S15) mit Mindestabstand-Test je Typ.
+
+## 6. Reihenfolge für den Block-Bauer
+1. Schildfamilie (Textur austauschbar) – blockiert fast jedes Nicht-Privatgebäude.
+2. Anbau-Familie Privathaus (Veranda, Balkon, Terrasse, Vordach, Windfang, Carport) + Haustüren/Fensterstile.
+3. Vollblock-Wandsets Putz/Klinker/Holz/Wellblech/Fliese (Gewerbe + Nutzbauten).
+4. Lampenfamilie (Hallen, Pendel, Wand, Tisch, Stehlampe, Außen).
+5. Gebäudespezifisch nach den Fehllisten P1–P23 (Rest „fehlt“ und „teilweise“).
+6. Spezialgruppen der ungeplanten Typen (Abschnitt 4), beginnend mit Bahnhof, Schule, Industrie, Wasser/Energie.
+7. Möbel-Eigenbau statt Fab nach Entscheid in Abschnitt 2.
+Hausbau ruht, bis 1–5 fertig und im Spielkatalog angemeldet sind (Lord 15.12.).
