@@ -36,6 +36,10 @@ def main():
         z = re.findall(r"\d+(?:\.\d+)?", str(e.get("masse_m", "")).replace(",", "."))
         if len(z) < 3: fehlt.append(e["id"] + " (Maß?)"); continue
         teile[e["id"]] = {"pfad": "res://assets/neue_bloecke/" + d, "masse_m": [round(float(v), 3) for v in z[:3]]}
+        if e.get("braucht_strom"):
+            teile[e["id"]]["braucht_strom"] = True
+            if e.get("licht"): teile[e["id"]]["licht"] = e["licht"]; teile[e["id"]]["licht_zustand"] = e.get("licht_zustand", "intakt")
+            if e.get("strom_fallback"): teile[e["id"]]["strom_fallback"] = e["strom_fallback"]
     os.makedirs(os.path.dirname(os.path.abspath(a.ausgabe)), exist_ok=True)
     with open(a.ausgabe, "w", encoding="utf-8", newline="\n") as f:
         f.write('{\n "quelle": "_neue_bloecke/LORDSURVIVAL_BLOCK_MASTERKATALOG.json",\n "teile": {\n')

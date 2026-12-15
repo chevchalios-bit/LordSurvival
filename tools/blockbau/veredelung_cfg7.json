@@ -1,0 +1,240 @@
+[
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample\\freesupermarketpropssample_glb\\FreeSupermarketPropsSample-glb\\glb\\SM_SU_Carts_HandBasket_dirty.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample",
+  "id": "ls_block_einkaufskorb_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample\\freesupermarketpropssample_glb\\FreeSupermarketPropsSample-glb\\glb\\SM_SU_Checkout_CheckoutDivider_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample",
+  "id": "ls_block_kassen_trennbuegel_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample\\freesupermarketpropssample_glb\\FreeSupermarketPropsSample-glb\\glb\\SM_SU_Checkout_CardTerminalStand_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample",
+  "id": "ls_block_kartenterminal_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample\\freesupermarketpropssample_glb\\FreeSupermarketPropsSample-glb\\glb\\SM_SU_Signage_PriceCardStand_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Supermarket_Props_Sample",
+  "id": "ls_block_preisschild_staender_1x1",
+  "tris": 2500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Assembly_KanbanCart_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_kanban_wagen_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_MachineTools_PillarDrill_dirty.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_standbohrmaschine_fabrik_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Staff_WallTimeClock_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_stempeluhr_wand_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Workshop_AnvilOnStand_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_amboss_staender_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Storage_ToteDolly_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_kistenroller_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Structure_ColumnGuard_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_saeulenschutz_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Structure_CeilHighBayEnamel_dirty.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_hallenleuchte_emaille_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample\\freefactorypropssample_glb\\FreeFactoryPropsSample-glb\\glb\\SM_FY_Stock_WorkpiecePallet_dirty.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Factory_Props_Sample",
+  "id": "ls_block_werkstueckpalette_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler\\freeprisoncellsampler_glb\\FreePrisonCellSampler-glb\\glb\\SM_PJ_Cells_WallSteelBunk_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler",
+  "id": "ls_block_stahlpritsche_wand_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler\\freeprisoncellsampler_glb\\FreePrisonCellSampler-glb\\glb\\SM_PJ_Cells_ToiletSinkCombo_dirty.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler",
+  "id": "ls_block_wc_waschbecken_stahl_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler\\freeprisoncellsampler_glb\\FreePrisonCellSampler-glb\\glb\\SM_PJ_Cells_SolidCellDoor_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler",
+  "id": "ls_block_zellentuer_stahl_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler\\freeprisoncellsampler_glb\\FreePrisonCellSampler-glb\\glb\\SM_PJ_Cells_Mattress_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler",
+  "id": "ls_block_matratze_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler\\freeprisoncellsampler_glb\\FreePrisonCellSampler-glb\\glb\\SM_PJ_Cells_WallSteelMirror_dirty.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler",
+  "id": "ls_block_stahlspiegel_wand_1x1",
+  "tris": 1500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler\\freeprisoncellsampler_glb\\FreePrisonCellSampler-glb\\glb\\SM_PJ_Cells_CellStool_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Prison_Cell_Sampler",
+  "id": "ls_block_zellenhocker_1x1",
+  "tris": 2500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler\\freeclassroomsampler_glb\\FreeClassroomSampler-glb\\glb\\SM_SK_Classroom_StudentChair_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler",
+  "id": "ls_block_schuelerstuhl_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler\\freeclassroomsampler_glb\\FreeClassroomSampler-glb\\glb\\SM_SK_Classroom_StudentDesk_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler",
+  "id": "ls_block_schuelertisch_1x1",
+  "tris": 4500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler\\freeclassroomsampler_glb\\FreeClassroomSampler-glb\\glb\\SM_SK_Classroom_TeacherDesk_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler",
+  "id": "ls_block_lehrerpult_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler\\freeclassroomsampler_glb\\FreeClassroomSampler-glb\\glb\\SM_SK_Classroom_WallBlackboard_clean.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Free_Classroom_Sampler",
+  "id": "ls_block_wandtafel_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Electric_Generator\\electric_generator\\source\\Generator-model.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Electric_Generator",
+  "id": "ls_block_stromaggregat_gross_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Gas_Bottles_Set\\gas_bottles_set.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Gas_Bottles_Set",
+  "id": "ls_block_gasflaschen_set_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Fan_Heater\\fan_heater_radiator_glb\\fan_heater_radiator_electronic_free.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Fan_Heater",
+  "id": "ls_block_heizluefter_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Weathered_Electrical_Panel_Game_Ready_Asset\\electrical_panel.fbx",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Weathered_Electrical_Panel_Game_Ready_Asset",
+  "id": "ls_block_schaltkasten_verwittert_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Trash_Can\\trash_can_prop_free_agustin_honnun.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Trash_Can",
+  "id": "ls_block_muelltonne_pbr_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wheelbarrow_Industrial_Free_3d_Model\\wheelbarrow_gameready.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wheelbarrow_Industrial_Free_3d_Model",
+  "id": "ls_block_schubkarre_gameready_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Water_Heater_used\\water_heater_used.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Water_Heater_used",
+  "id": "ls_block_boiler_alt_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Vintage_Toolbox_Free\\vintage_toolbox_free.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Vintage_Toolbox_Free",
+  "id": "ls_block_werkzeugkasten_alt_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wood_Utility_Poles\\wood_utility_poles.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wood_Utility_Poles",
+  "id": "ls_block_strommast_holz_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wooden_Door_with_Ornate_Metal_Handle_Free_High_Detail_3D_Mod\\door_with_handle.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Wooden_Door_with_Ornate_Metal_Handle_Free_High_Detail_3D_Mod",
+  "id": "ls_block_tuer_holz_verziert_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Utilty_assets_Free\\schoolsportsfree_fbx\\SchoolSportsFree\\Models\\GLB\\TrophyCabinet.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Utilty_assets_Free",
+  "id": "ls_block_vitrine_pokale_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/fab_gratis/Warehouse_Storage\\Meshes\\Wooden_work\\SM_Wooden_bench.glb",
+  "tex_dir": "I:/LordSurvival/_quellen/texturen/fab_gratis/Warehouse_Storage",
+  "id": "ls_block_werkbank_lager_holz_1x1",
+  "tris": 5000,
+  "tex": 1024
+ }
+]

@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**3240 Einträge:** 2357 Formen im Code, 798 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 659; geplant (Fehllisten, noch nicht gebaut): 88.
+**3294 Einträge:** 2357 Formen im Code, 852 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 712; geplant (Fehllisten, noch nicht gebaut): 88.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -10,33 +10,36 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 
 | Gebäudetyp | GLB-Blöcke | geplant (Fehlliste) |
 |---|---|---|
-| Werkstatt | 293 | 59 |
-| Industrie/Fabrik | 292 | 0 |
+| Werkstatt | 310 | 59 |
+| Industrie/Fabrik | 306 | 0 |
 | Laden/Supermarkt | 278 | 0 |
-| Tankstelle | 270 | 29 |
-| Wohnhaus | 182 | 0 |
-| Büro | 140 | 0 |
+| Tankstelle | 277 | 29 |
+| Wohnhaus | 185 | 0 |
+| Büro | 146 | 0 |
+| Bauernhof | 136 | 0 |
 | Gastronomie | 134 | 0 |
-| Bauernhof | 128 | 0 |
-| Feuerwehr | 64 | 0 |
+| Feuerwehr | 70 | 0 |
 | Werbetafel | 44 | 0 |
+| Landgasthof | 44 | 0 |
+| Kirche | 38 | 0 |
+| Schule | 34 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
-| Kirche | 30 | 0 |
-| Schule | 29 | 0 |
+| Straße | 27 | 0 |
 | Bahnhof | 26 | 0 |
-| Landgasthof | 25 | 0 |
-| Straße | 24 | 0 |
+| Supermarkt | 23 | 0 |
+| Friedhof | 23 | 0 |
 | Militär | 21 | 0 |
 | Bunker | 20 | 0 |
-| Supermarkt | 19 | 0 |
 | Baustelle | 18 | 0 |
-| Friedhof | 15 | 0 |
+| Bäckerei | 16 | 0 |
 | Laden | 14 | 0 |
 | Gleis | 14 | 0 |
 | Industrie-Anschlussgleis | 13 | 0 |
 | Café/Bäckerei | 13 | 0 |
 | JVA | 12 | 0 |
+| Bundeswehr-Depot | 11 | 0 |
+| Café | 11 | 0 |
 | Polizei | 10 | 0 |
 | Klinik | 9 | 0 |
 | Kontrollpunkt | 9 | 0 |
@@ -50,7 +53,6 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Allgemein | 8 | 0 |
 | Bahnübergang | 8 | 0 |
 | unzugeordnet | 8 | 0 |
-| Bundeswehr-Depot | 8 | 0 |
 | Wasserwerk | 7 | 0 |
 | Firma | 7 | 0 |
 | Gasthof | 6 | 0 |
@@ -58,7 +60,8 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Depot | 6 | 0 |
 | Post | 6 | 0 |
 | Autohaus | 6 | 0 |
-| Bäckerei | 5 | 0 |
+| Gefängnis | 6 | 0 |
+| Polizeiwache | 6 | 0 |
 | Sportplatz | 5 | 0 |
 | Amtsgericht | 5 | 0 |
 | Radio/TV | 5 | 0 |
@@ -351,25 +354,33 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 |---|---|---|---|---|
 | ls_block_bodenluke_holz_1x1 | Bodenluke Holz 1×1 | Raster 1×1; 1.0 × 0.104 × 1.0 m (B × H × T) | im Spiel | ja |
 
-**Prop (Fab, nur lokal)** (15)
+**Prop (Fab, nur lokal)** (23)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abbruchhammer_1x1 | Abbruchhammer 1X1 | 0.631 x 1.094 x 0.165 m (B x H x T) | im Spiel |  |
 | ls_block_bewehrungsschere_1x1 | Bewehrungsschere 1X1 | 0.539 x 0.2 x 0.346 m (B x H x T) | im Spiel |  |
+| ls_block_bildstock_1x1 | Bildstock 1X1 | 1.089 x 3.31 x 1.089 m (B x H x T) | im Spiel |  |
+| ls_block_blumenkasten_rot_1x1 | Blumenkasten Rot 1X1 | 0.876 x 0.618 x 0.349 m (B x H x T) | im Spiel |  |
 | ls_block_bohrmaschine_1x1 | Bohrmaschine 1X1 | 0.271 x 0.251 x 0.091 m (B x H x T) | im Spiel |  |
 | ls_block_brotdose_1x1 | Brotdose 1X1 | 0.159 x 0.279 x 0.356 m (B x H x T) | im Spiel |  |
 | ls_block_farbeimer_1x1 | Farbeimer 1X1 | 0.407 x 0.364 x 0.442 m (B x H x T) | im Spiel |  |
 | ls_block_gasflasche_hoch_1x1 | Gasflasche Hoch 1X1 | 0.446 x 1.524 x 0.446 m (B x H x T) | im Spiel |  |
+| ls_block_hecke_200_1x1 | Hecke 200 1X1 | 2.154 x 1.714 x 0.899 m (B x H x T) | im Spiel |  |
+| ls_block_heuballen_rund_1x1 | Heuballen Rund 1X1 | 1.31 x 1.203 x 1.297 m (B x H x T) | im Spiel |  |
+| ls_block_holzstapel_1x1 | Holzstapel 1X1 | 1.118 x 1.151 x 0.372 m (B x H x T) | im Spiel |  |
 | ls_block_hubwagen_1x1 | Hubwagen 1X1 | 1.407 x 1.132 x 0.474 m (B x H x T) | im Spiel |  |
 | ls_block_leiter_alu_1x1 | Leiter Alu 1X1 | 0.621 x 1.898 x 0.172 m (B x H x T) | im Spiel |  |
 | ls_block_messstativ_1x1 | Messstativ 1X1 | 0.193 x 1.244 x 0.179 m (B x H x T) | im Spiel |  |
+| ls_block_milchkanne_1x1 | Milchkanne 1X1 | 0.265 x 0.59 x 0.328 m (B x H x T) | im Spiel |  |
 | ls_block_mischer_bau_1x1 | Mischer Bau 1X1 | 1.835 x 1.363 x 0.96 m (B x H x T) | im Spiel |  |
 | ls_block_propantank_bau_1x1 | Propantank Bau 1X1 | 0.289 x 0.459 x 0.289 m (B x H x T) | im Spiel |  |
 | ls_block_schubkarre_bau_1x1 | Schubkarre Bau 1X1 | 1.847 x 0.844 x 0.758 m (B x H x T) | im Spiel |  |
 | ls_block_schutzhelm_1x1 | Schutzhelm 1X1 | 0.224 x 0.176 x 0.287 m (B x H x T) | im Spiel |  |
 | ls_block_tisch_sperrholz_1x1 | Tisch Sperrholz 1X1 | 1.607 x 0.996 x 0.799 m (B x H x T) | im Spiel |  |
 | ls_block_trennschleifer_1x1 | Trennschleifer 1X1 | 0.906 x 0.475 x 0.318 m (B x H x T) | im Spiel |  |
+| ls_block_trog_holz_1x1 | Trog Holz 1X1 | 2.229 x 1.474 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_wandbank_180_1x1 | Wandbank 180 1X1 | 1.793 x 0.452 x 0.353 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (29)
 
@@ -581,12 +592,15 @@ Bau-Blätter: `docs/poi_plaene/08_bundeswehr_depot_kraehenau.md`, `docs/poi_plae
 | ls_block_betonzaun_sockel_gerade_2x1 | Betonzaun Sockel Gerade 2X1 | 2.02 x 2.506 x 0.3 m (B x H x T) | im Spiel |  |
 | ls_block_wachturm_holz_3x3x9 | Wachturm Holz 3X3X9 | 2.9 x 8.503 x 3.041 m (B x H x T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (4)
+**Prop (Fab, nur lokal)** (7)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_aktenschrank_gruen_1x1 | Aktenschrank Gruen 1X1 | 0.925 x 1.849 x 0.522 m (B x H x T) | im Spiel |  |
 | ls_block_etagenbett_1x1 | Etagenbett 1X1 | 2 x 1.67 x 1.494 m (B x H x T) | im Spiel |  |
+| ls_block_gepaeckscanner_1x1 | Gepaeckscanner 1X1 | 2.034 x 1.352 x 0.882 m (B x H x T) | im Spiel |  |
+| ls_block_pc_monitore_1x1 | Pc Monitore 1X1 | 2.027 x 0.489 x 0.228 m (B x H x T) | im Spiel |  |
+| ls_block_roehrenfernseher_scan_1x1 | Roehrenfernseher Scan 1X1 | 0.369 x 0.334 x 0.395 m (B x H x T) | im Spiel |  |
 | ls_block_spind_rostig_schluessel_1x1 | Spind Rostig Schluessel 1X1 | 0.736 x 1.794 x 0.666 m (B x H x T) | im Spiel |  |
 | ls_block_spind_schmutzig_1x1 | Spind Schmutzig 1X1 | 0.5 x 2.0 x 0.522 m (B x H x T) | im Spiel |  |
 
@@ -661,6 +675,22 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_laden_schaufenster_2x2 | Laden-Schaufenster 2×2 | Raster 2×2; 2.0 × 2.0 × 0.503 m (B × H × T) | im Spiel |  |
+
+**Prop (Fab, nur lokal)** (11)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_backofen_gross_rostig_1x1 | Backofen Gross Rostig 1X1 | 1.98 x 1.87 x 1.318 m (B x H x T) | im Spiel |  |
+| ls_block_diner_sitznische_1x1 | Diner Sitznische 1X1 | 1.537 x 1.078 x 0.692 m (B x H x T) | im Spiel |  |
+| ls_block_gelaender_diner_a_1x1 | Gelaender Diner A 1X1 | 0.147 x 1.027 x 2.057 m (B x H x T) | im Spiel |  |
+| ls_block_haengeleuchte_diner_1x1 | Haengeleuchte Diner 1X1 | 0.509 x 1.242 x 0.509 m (B x H x T) | im Spiel |  |
+| ls_block_herd_alt_a_1x1 | Herd Alt A 1X1 | 0.432 x 0.826 x 0.468 m (B x H x T) | im Spiel |  |
+| ls_block_herd_alt_b_1x1 | Herd Alt B 1X1 | 0.353 x 0.832 x 0.373 m (B x H x T) | im Spiel |  |
+| ls_block_kiste_tomaten_1x1 | Kiste Tomaten 1X1 | 0.425 x 0.13 x 0.325 m (B x H x T) | im Spiel |  |
+| ls_block_muelleimer_diner_1x1 | Muelleimer Diner 1X1 | 0.522 x 0.896 x 0.456 m (B x H x T) | im Spiel |  |
+| ls_block_schneidebrett_1x1 | Schneidebrett 1X1 | 0.5 x 0.015 x 0.3 m (B x H x T) | nur Box |  |
+| ls_block_teigtisch_edelstahl_1x1 | Teigtisch Edelstahl 1X1 | 1.2 x 0.9 x 0.7 m (B x H x T) | im Spiel |  |
+| ls_block_wasserkessel_retro_1x1 | Wasserkessel Retro 1X1 | 0.224 x 0.274 x 0.488 m (B x H x T) | im Spiel |  |
 
 **Zierleiste/Fassade** (2)
 
@@ -773,12 +803,18 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
 | ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (2)
+**Prop (Fab, nur lokal)** (8)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
+| ls_block_gepaeckscanner_1x1 | Gepaeckscanner 1X1 | 2.034 x 1.352 x 0.882 m (B x H x T) | im Spiel |  |
+| ls_block_heizluefter_1x1 | Heizluefter 1X1 | 0.335 x 0.479 x 0.111 m (B x H x T) | im Spiel |  |
 | ls_block_infusionsstaender_1x1 | Infusionsstaender 1X1 | 0.425 x 1.001 x 0.403 m (B x H x T) | im Spiel |  |
+| ls_block_muelltonne_pbr_1x1 | Muelltonne Pbr 1X1 | 1.059 x 0.376 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_pc_monitore_1x1 | Pc Monitore 1X1 | 2.027 x 0.489 x 0.228 m (B x H x T) | im Spiel |  |
+| ls_block_roehrenfernseher_scan_1x1 | Roehrenfernseher Scan 1X1 | 0.369 x 0.334 x 0.395 m (B x H x T) | im Spiel |  |
 | ls_block_toilette_1x1 | Toilette 1X1 | 0.37 x 0.702 x 0.642 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_lager_holz_1x1 | Werkbank Lager Holz 1X1 | 1.342 x 0.51 x 0.373 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (12)
 
@@ -870,6 +906,24 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_schild_fassade_wand_3x1_rot | Schild Fassade Wand 3X1 Rot | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
 | ls_block_schild_fassade_wand_3x1_weiss | Schild Fassade Wand 3X1 Weiss | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
 | ls_block_schild_fassade_wand_3x1_weiss_abgerissen | Schild Fassade Wand 3X1 Weiss Abgerissen | 3.0 x 0.257 x 0.779 m (B x H x T) | im Spiel |  |
+
+### Café
+
+**Prop (Fab, nur lokal)** (11)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_backofen_gross_rostig_1x1 | Backofen Gross Rostig 1X1 | 1.98 x 1.87 x 1.318 m (B x H x T) | im Spiel |  |
+| ls_block_diner_sitznische_1x1 | Diner Sitznische 1X1 | 1.537 x 1.078 x 0.692 m (B x H x T) | im Spiel |  |
+| ls_block_gelaender_diner_a_1x1 | Gelaender Diner A 1X1 | 0.147 x 1.027 x 2.057 m (B x H x T) | im Spiel |  |
+| ls_block_haengeleuchte_diner_1x1 | Haengeleuchte Diner 1X1 | 0.509 x 1.242 x 0.509 m (B x H x T) | im Spiel |  |
+| ls_block_herd_alt_a_1x1 | Herd Alt A 1X1 | 0.432 x 0.826 x 0.468 m (B x H x T) | im Spiel |  |
+| ls_block_herd_alt_b_1x1 | Herd Alt B 1X1 | 0.353 x 0.832 x 0.373 m (B x H x T) | im Spiel |  |
+| ls_block_kiste_tomaten_1x1 | Kiste Tomaten 1X1 | 0.425 x 0.13 x 0.325 m (B x H x T) | im Spiel |  |
+| ls_block_muelleimer_diner_1x1 | Muelleimer Diner 1X1 | 0.522 x 0.896 x 0.456 m (B x H x T) | im Spiel |  |
+| ls_block_schneidebrett_1x1 | Schneidebrett 1X1 | 0.5 x 0.015 x 0.3 m (B x H x T) | nur Box |  |
+| ls_block_teigtisch_edelstahl_1x1 | Teigtisch Edelstahl 1X1 | 1.2 x 0.9 x 0.7 m (B x H x T) | im Spiel |  |
+| ls_block_wasserkessel_retro_1x1 | Wasserkessel Retro 1X1 | 0.224 x 0.274 x 0.488 m (B x H x T) | im Spiel |  |
 
 ### Café/Bäckerei
 
@@ -1026,7 +1080,7 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 | ls_block_rolltor_3x3 | Industrie-Rolltor 3×3 m | Raster 3×3; 3.0 × 3.0 × 0.42 m (B × H × T) | im Spiel | ja |
 | ls_block_rolltor_5x4 | Lagerhallen-/Feuerwehr-Rolltor 5×4 m | Raster 5×4; 5.0 × 4.0 × 0.433 m (B × H × T) | im Spiel | ja |
 
-**Prop (Fab, nur lokal)** (21)
+**Prop (Fab, nur lokal)** (27)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -1038,12 +1092,17 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 | ls_block_etagenbett_1x1 | Etagenbett 1X1 | 2 x 1.67 x 1.494 m (B x H x T) | im Spiel |  |
 | ls_block_farbeimer_1x1 | Farbeimer 1X1 | 0.407 x 0.364 x 0.442 m (B x H x T) | im Spiel |  |
 | ls_block_gasflasche_hoch_1x1 | Gasflasche Hoch 1X1 | 0.446 x 1.524 x 0.446 m (B x H x T) | im Spiel |  |
+| ls_block_gepaeckscanner_1x1 | Gepaeckscanner 1X1 | 2.034 x 1.352 x 0.882 m (B x H x T) | im Spiel |  |
 | ls_block_hubwagen_1x1 | Hubwagen 1X1 | 1.407 x 1.132 x 0.474 m (B x H x T) | im Spiel |  |
 | ls_block_infusionsstaender_1x1 | Infusionsstaender 1X1 | 0.425 x 1.001 x 0.403 m (B x H x T) | im Spiel |  |
 | ls_block_leiter_alu_1x1 | Leiter Alu 1X1 | 0.621 x 1.898 x 0.172 m (B x H x T) | im Spiel |  |
 | ls_block_messstativ_1x1 | Messstativ 1X1 | 0.193 x 1.244 x 0.179 m (B x H x T) | im Spiel |  |
 | ls_block_mischer_bau_1x1 | Mischer Bau 1X1 | 1.835 x 1.363 x 0.96 m (B x H x T) | im Spiel |  |
+| ls_block_notausgang_schild_leucht_1x1 | Notausgang Schild Leucht 1X1 | 0.034 x 0.366 x 0.498 m (B x H x T) | im Spiel |  |
+| ls_block_pc_monitore_1x1 | Pc Monitore 1X1 | 2.027 x 0.489 x 0.228 m (B x H x T) | im Spiel |  |
 | ls_block_propantank_bau_1x1 | Propantank Bau 1X1 | 0.289 x 0.459 x 0.289 m (B x H x T) | im Spiel |  |
+| ls_block_roehrenfernseher_scan_1x1 | Roehrenfernseher Scan 1X1 | 0.369 x 0.334 x 0.395 m (B x H x T) | im Spiel |  |
+| ls_block_schottleuchte_rostig_1x1 | Schottleuchte Rostig 1X1 | 0.144 x 0.214 x 0.133 m (B x H x T) | im Spiel |  |
 | ls_block_schubkarre_bau_1x1 | Schubkarre Bau 1X1 | 1.847 x 0.844 x 0.758 m (B x H x T) | im Spiel |  |
 | ls_block_schutzhelm_1x1 | Schutzhelm 1X1 | 0.224 x 0.176 x 0.287 m (B x H x T) | im Spiel |  |
 | ls_block_spind_rostig_schluessel_1x1 | Spind Rostig Schluessel 1X1 | 0.736 x 1.794 x 0.666 m (B x H x T) | im Spiel |  |
@@ -1051,6 +1110,7 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 | ls_block_tisch_sperrholz_1x1 | Tisch Sperrholz 1X1 | 1.607 x 0.996 x 0.799 m (B x H x T) | im Spiel |  |
 | ls_block_toilette_1x1 | Toilette 1X1 | 0.37 x 0.702 x 0.642 m (B x H x T) | im Spiel |  |
 | ls_block_trennschleifer_1x1 | Trennschleifer 1X1 | 0.906 x 0.475 x 0.318 m (B x H x T) | im Spiel |  |
+| ls_block_warnleuchte_1x1 | Warnleuchte 1X1 | 0.187 x 0.317 x 0.096 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (11)
 
@@ -1147,6 +1207,19 @@ Bau-Blätter: `docs/poi_plaene/75_verkehrslandeplatz_rabenmark.md`
 | ls_block_grabstein_urnenwand_2x1 | Grabstein Urnenwand 2X1 | 2.0 x 2.0 x 0.5 m (B x H x T) | im Spiel |  |
 | ls_block_kirche_strebepfeiler_1x4 | Kirche Strebepfeiler 1X4 | 0.8 x 4.0 x 1.04 m (B x H x T) | im Spiel |  |
 | ls_block_kirchenbank_3x1 | Kirchenbank 3X1 | 3.02 x 0.98 x 0.94 m (B x H x T) | im Spiel |  |
+
+**Prop (Fab, nur lokal)** (8)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_bildstock_1x1 | Bildstock 1X1 | 1.089 x 3.31 x 1.089 m (B x H x T) | im Spiel |  |
+| ls_block_blumenkasten_rot_1x1 | Blumenkasten Rot 1X1 | 0.876 x 0.618 x 0.349 m (B x H x T) | im Spiel |  |
+| ls_block_hecke_200_1x1 | Hecke 200 1X1 | 2.154 x 1.714 x 0.899 m (B x H x T) | im Spiel |  |
+| ls_block_heuballen_rund_1x1 | Heuballen Rund 1X1 | 1.31 x 1.203 x 1.297 m (B x H x T) | im Spiel |  |
+| ls_block_holzstapel_1x1 | Holzstapel 1X1 | 1.118 x 1.151 x 0.372 m (B x H x T) | im Spiel |  |
+| ls_block_milchkanne_1x1 | Milchkanne 1X1 | 0.265 x 0.59 x 0.328 m (B x H x T) | im Spiel |  |
+| ls_block_trog_holz_1x1 | Trog Holz 1X1 | 2.229 x 1.474 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_wandbank_180_1x1 | Wandbank 180 1X1 | 1.793 x 0.452 x 0.353 m (B x H x T) | im Spiel |  |
 
 **Schild/Billboard** (1)
 
@@ -1411,6 +1484,19 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 | ls_block_kuehlraum_wand_ecke_1x3 | Kuehlraum Wand Ecke 1X3 | 1.02 x 3.0 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_kuehlraum_wand_gerade_1x3 | Kuehlraum Wand Gerade 1X3 | 1.01 x 3.0 x 0.1 m (B x H x T) | im Spiel |  |
 | ls_block_kuehlraum_wand_sockel_1x3 | Kuehlraum Wand Sockel 1X3 | 1.0 x 3.0 x 0.13 m (B x H x T) | im Spiel |  |
+
+### Gefängnis
+
+**Prop (Fab, nur lokal)** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_matratze_1x1 | Matratze 1X1 | 0.753 x 0.132 x 1.893 m (B x H x T) | im Spiel |  |
+| ls_block_stahlpritsche_wand_1x1 | Stahlpritsche Wand 1X1 | 1.98 x 0.377 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_stahlspiegel_wand_1x1 | Stahlspiegel Wand 1X1 | 0.305 x 0.457 x 0.02 m (B x H x T) | im Spiel |  |
+| ls_block_wc_waschbecken_stahl_1x1 | Wc Waschbecken Stahl 1X1 | 0.61 x 1.15 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_zellenhocker_1x1 | Zellenhocker 1X1 | 0.33 x 0.458 x 0.33 m (B x H x T) | im Spiel |  |
+| ls_block_zellentuer_stahl_1x1 | Zellentuer Stahl 1X1 | 1.1 x 2.2 x 0.262 m (B x H x T) | im Spiel |  |
 
 ### Gewerbepark
 
@@ -1687,25 +1773,39 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 | ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (15)
+**Prop (Fab, nur lokal)** (29)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abbruchhammer_1x1 | Abbruchhammer 1X1 | 0.631 x 1.094 x 0.165 m (B x H x T) | im Spiel |  |
+| ls_block_amboss_staender_1x1 | Amboss Staender 1X1 | 0.705 x 0.803 x 0.46 m (B x H x T) | im Spiel |  |
 | ls_block_bewehrungsschere_1x1 | Bewehrungsschere 1X1 | 0.539 x 0.2 x 0.346 m (B x H x T) | im Spiel |  |
 | ls_block_bohrmaschine_1x1 | Bohrmaschine 1X1 | 0.271 x 0.251 x 0.091 m (B x H x T) | im Spiel |  |
+| ls_block_boiler_alt_1x1 | Boiler Alt 1X1 | 0.668 x 1.582 x 0.78 m (B x H x T) | im Spiel |  |
 | ls_block_brotdose_1x1 | Brotdose 1X1 | 0.159 x 0.279 x 0.356 m (B x H x T) | im Spiel |  |
 | ls_block_farbeimer_1x1 | Farbeimer 1X1 | 0.407 x 0.364 x 0.442 m (B x H x T) | im Spiel |  |
 | ls_block_gasflasche_hoch_1x1 | Gasflasche Hoch 1X1 | 0.446 x 1.524 x 0.446 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_emaille_1x1 | Hallenleuchte Emaille 1X1 | 0.456 x 1.336 x 0.456 m (B x H x T) | im Spiel |  |
 | ls_block_hubwagen_1x1 | Hubwagen 1X1 | 1.407 x 1.132 x 0.474 m (B x H x T) | im Spiel |  |
+| ls_block_kanban_wagen_1x1 | Kanban Wagen 1X1 | 0.98 x 1.505 x 0.58 m (B x H x T) | im Spiel |  |
+| ls_block_kistenroller_1x1 | Kistenroller 1X1 | 0.63 x 1.574 x 0.437 m (B x H x T) | im Spiel |  |
 | ls_block_leiter_alu_1x1 | Leiter Alu 1X1 | 0.621 x 1.898 x 0.172 m (B x H x T) | im Spiel |  |
 | ls_block_messstativ_1x1 | Messstativ 1X1 | 0.193 x 1.244 x 0.179 m (B x H x T) | im Spiel |  |
 | ls_block_mischer_bau_1x1 | Mischer Bau 1X1 | 1.835 x 1.363 x 0.96 m (B x H x T) | im Spiel |  |
+| ls_block_notausgang_schild_leucht_1x1 | Notausgang Schild Leucht 1X1 | 0.034 x 0.366 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_propantank_bau_1x1 | Propantank Bau 1X1 | 0.289 x 0.459 x 0.289 m (B x H x T) | im Spiel |  |
+| ls_block_schaltkasten_verwittert_1x1 | Schaltkasten Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
+| ls_block_schottleuchte_rostig_1x1 | Schottleuchte Rostig 1X1 | 0.144 x 0.214 x 0.133 m (B x H x T) | im Spiel |  |
 | ls_block_schubkarre_bau_1x1 | Schubkarre Bau 1X1 | 1.847 x 0.844 x 0.758 m (B x H x T) | im Spiel |  |
 | ls_block_schutzhelm_1x1 | Schutzhelm 1X1 | 0.224 x 0.176 x 0.287 m (B x H x T) | im Spiel |  |
+| ls_block_standbohrmaschine_fabrik_1x1 | Standbohrmaschine Fabrik 1X1 | 0.4 x 1.725 x 0.78 m (B x H x T) | im Spiel |  |
+| ls_block_stempeluhr_wand_1x1 | Stempeluhr Wand 1X1 | 0.334 x 0.55 x 0.214 m (B x H x T) | im Spiel |  |
+| ls_block_stromaggregat_gross_1x1 | Stromaggregat Gross 1X1 | 0.838 x 1.192 x 1.261 m (B x H x T) | im Spiel |  |
 | ls_block_tisch_sperrholz_1x1 | Tisch Sperrholz 1X1 | 1.607 x 0.996 x 0.799 m (B x H x T) | im Spiel |  |
 | ls_block_trennschleifer_1x1 | Trennschleifer 1X1 | 0.906 x 0.475 x 0.318 m (B x H x T) | im Spiel |  |
+| ls_block_warnleuchte_1x1 | Warnleuchte 1X1 | 0.187 x 0.317 x 0.096 m (B x H x T) | im Spiel |  |
+| ls_block_werkstueckpalette_1x1 | Werkstueckpalette 1X1 | 0.641 x 0.301 x 0.641 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugkasten_alt_1x1 | Werkzeugkasten Alt 1X1 | 0.647 x 0.38 x 0.67 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (28)
 
@@ -2050,13 +2150,21 @@ Bau-Blätter: `docs/poi_plaene/05_kirche_st_jakob.md`
 | ls_block_kirche_portal_doppel_2x3 | Kirchen-Doppelportal 2×3 | Raster 2×3; 2.0 × 3.0 × 0.626 m (B × H × T) | im Spiel | ja |
 | ls_block_kirche_spitzbogen_fenster_2x3 | Kirchen-Spitzbogenfenster 2×3 | Raster 2×3; 2.0 × 3.067 × 0.58 m (B × H × T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (3)
+**Prop (Fab, nur lokal)** (11)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_barhocker_set_1x1 | Barhocker Set 1X1 | 2.359 x 0.753 x 0.377 m (B x H x T) | im Spiel |  |
+| ls_block_bildstock_1x1 | Bildstock 1X1 | 1.089 x 3.31 x 1.089 m (B x H x T) | im Spiel |  |
+| ls_block_blumenkasten_rot_1x1 | Blumenkasten Rot 1X1 | 0.876 x 0.618 x 0.349 m (B x H x T) | im Spiel |  |
+| ls_block_hecke_200_1x1 | Hecke 200 1X1 | 2.154 x 1.714 x 0.899 m (B x H x T) | im Spiel |  |
+| ls_block_heuballen_rund_1x1 | Heuballen Rund 1X1 | 1.31 x 1.203 x 1.297 m (B x H x T) | im Spiel |  |
+| ls_block_holzstapel_1x1 | Holzstapel 1X1 | 1.118 x 1.151 x 0.372 m (B x H x T) | im Spiel |  |
 | ls_block_klappsitz_theater_1x1 | Klappsitz Theater 1X1 | 0.708 x 0.82 x 0.489 m (B x H x T) | im Spiel |  |
+| ls_block_milchkanne_1x1 | Milchkanne 1X1 | 0.265 x 0.59 x 0.328 m (B x H x T) | im Spiel |  |
 | ls_block_regal_holz_schlicht_1x1 | Regal Holz Schlicht 1X1 | 0.833 x 1.849 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_trog_holz_1x1 | Trog Holz 1X1 | 2.229 x 1.474 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_wandbank_180_1x1 | Wandbank 180 1X1 | 1.793 x 0.452 x 0.353 m (B x H x T) | im Spiel |  |
 
 **Schild/Billboard** (1)
 
@@ -2651,13 +2759,32 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 ### Landgasthof
 
-**Prop (Fab, nur lokal)** (3)
+**Prop (Fab, nur lokal)** (22)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
+| ls_block_backofen_gross_rostig_1x1 | Backofen Gross Rostig 1X1 | 1.98 x 1.87 x 1.318 m (B x H x T) | im Spiel |  |
 | ls_block_barhocker_set_1x1 | Barhocker Set 1X1 | 2.359 x 0.753 x 0.377 m (B x H x T) | im Spiel |  |
+| ls_block_bildstock_1x1 | Bildstock 1X1 | 1.089 x 3.31 x 1.089 m (B x H x T) | im Spiel |  |
+| ls_block_blumenkasten_rot_1x1 | Blumenkasten Rot 1X1 | 0.876 x 0.618 x 0.349 m (B x H x T) | im Spiel |  |
+| ls_block_diner_sitznische_1x1 | Diner Sitznische 1X1 | 1.537 x 1.078 x 0.692 m (B x H x T) | im Spiel |  |
+| ls_block_gelaender_diner_a_1x1 | Gelaender Diner A 1X1 | 0.147 x 1.027 x 2.057 m (B x H x T) | im Spiel |  |
+| ls_block_haengeleuchte_diner_1x1 | Haengeleuchte Diner 1X1 | 0.509 x 1.242 x 0.509 m (B x H x T) | im Spiel |  |
+| ls_block_hecke_200_1x1 | Hecke 200 1X1 | 2.154 x 1.714 x 0.899 m (B x H x T) | im Spiel |  |
+| ls_block_herd_alt_a_1x1 | Herd Alt A 1X1 | 0.432 x 0.826 x 0.468 m (B x H x T) | im Spiel |  |
+| ls_block_herd_alt_b_1x1 | Herd Alt B 1X1 | 0.353 x 0.832 x 0.373 m (B x H x T) | im Spiel |  |
+| ls_block_heuballen_rund_1x1 | Heuballen Rund 1X1 | 1.31 x 1.203 x 1.297 m (B x H x T) | im Spiel |  |
+| ls_block_holzstapel_1x1 | Holzstapel 1X1 | 1.118 x 1.151 x 0.372 m (B x H x T) | im Spiel |  |
+| ls_block_kiste_tomaten_1x1 | Kiste Tomaten 1X1 | 0.425 x 0.13 x 0.325 m (B x H x T) | im Spiel |  |
 | ls_block_klappsitz_theater_1x1 | Klappsitz Theater 1X1 | 0.708 x 0.82 x 0.489 m (B x H x T) | im Spiel |  |
+| ls_block_milchkanne_1x1 | Milchkanne 1X1 | 0.265 x 0.59 x 0.328 m (B x H x T) | im Spiel |  |
+| ls_block_muelleimer_diner_1x1 | Muelleimer Diner 1X1 | 0.522 x 0.896 x 0.456 m (B x H x T) | im Spiel |  |
 | ls_block_regal_holz_schlicht_1x1 | Regal Holz Schlicht 1X1 | 0.833 x 1.849 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_schneidebrett_1x1 | Schneidebrett 1X1 | 0.5 x 0.015 x 0.3 m (B x H x T) | nur Box |  |
+| ls_block_teigtisch_edelstahl_1x1 | Teigtisch Edelstahl 1X1 | 1.2 x 0.9 x 0.7 m (B x H x T) | im Spiel |  |
+| ls_block_trog_holz_1x1 | Trog Holz 1X1 | 2.229 x 1.474 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_wandbank_180_1x1 | Wandbank 180 1X1 | 1.793 x 0.452 x 0.353 m (B x H x T) | im Spiel |  |
+| ls_block_wasserkessel_retro_1x1 | Wasserkessel Retro 1X1 | 0.224 x 0.274 x 0.488 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (22)
 
@@ -2819,6 +2946,21 @@ Bau-Blätter: `docs/poi_plaene/50_polizeiinspektion_rabenmark.md`
 | ls_block_kontrollpunkt_sperre_2x1 | Kontrollpunkt-Sperre (Beton/Stahl) 2×1 | Raster 2×1; 1.993 × 1.012 × 0.618 m (B × H × T) | im Spiel |  |
 | ls_block_sandsack_barrikade_2x1 | Sandsack-Barrikade 2×1 | Raster 2×1; 1.99 × 0.8 × 0.84 m (B × H × T) | im Spiel |  |
 
+### Polizeiwache
+
+Bau-Blätter: `docs/poi_plaene/50_polizeiinspektion_rabenmark.md`
+
+**Prop (Fab, nur lokal)** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_matratze_1x1 | Matratze 1X1 | 0.753 x 0.132 x 1.893 m (B x H x T) | im Spiel |  |
+| ls_block_stahlpritsche_wand_1x1 | Stahlpritsche Wand 1X1 | 1.98 x 0.377 x 0.76 m (B x H x T) | im Spiel |  |
+| ls_block_stahlspiegel_wand_1x1 | Stahlspiegel Wand 1X1 | 0.305 x 0.457 x 0.02 m (B x H x T) | im Spiel |  |
+| ls_block_wc_waschbecken_stahl_1x1 | Wc Waschbecken Stahl 1X1 | 0.61 x 1.15 x 0.75 m (B x H x T) | im Spiel |  |
+| ls_block_zellenhocker_1x1 | Zellenhocker 1X1 | 0.33 x 0.458 x 0.33 m (B x H x T) | im Spiel |  |
+| ls_block_zellentuer_stahl_1x1 | Zellentuer Stahl 1X1 | 1.1 x 2.2 x 0.262 m (B x H x T) | im Spiel |  |
+
 ### Post
 
 **Außenanlage/Deko** (2)
@@ -2971,7 +3113,7 @@ Bau-Blätter: `docs/poi_plaene/36_handel_kaltenbach_lindenau.md`, `docs/poi_plae
 | ls_block_schule_spindwand_2x2 | Schul-Spindwand (10 Spinde) 2×2 | Raster 2×2; 2.0 × 2.0 × 0.528 m (B × H × T) | im Spiel | ja |
 | ls_block_schule_tafelwand_3x2 | Klapp-Schultafel 3×2 | Raster 3×2; 1.54 × 2.0 × 0.165 m (B × H × T) | im Spiel | ja |
 
-**Prop (Fab, nur lokal)** (7)
+**Prop (Fab, nur lokal)** (12)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2979,9 +3121,14 @@ Bau-Blätter: `docs/poi_plaene/36_handel_kaltenbach_lindenau.md`, `docs/poi_plae
 | ls_block_barhocker_set_1x1 | Barhocker Set 1X1 | 2.359 x 0.753 x 0.377 m (B x H x T) | im Spiel |  |
 | ls_block_etagenbett_1x1 | Etagenbett 1X1 | 2 x 1.67 x 1.494 m (B x H x T) | im Spiel |  |
 | ls_block_klappsitz_theater_1x1 | Klappsitz Theater 1X1 | 0.708 x 0.82 x 0.489 m (B x H x T) | im Spiel |  |
+| ls_block_lehrerpult_1x1 | Lehrerpult 1X1 | 1.5 x 0.754 x 0.768 m (B x H x T) | im Spiel |  |
 | ls_block_regal_holz_schlicht_1x1 | Regal Holz Schlicht 1X1 | 0.833 x 1.849 x 0.417 m (B x H x T) | im Spiel |  |
+| ls_block_schuelerstuhl_1x1 | Schuelerstuhl 1X1 | 0.432 x 0.83 x 0.465 m (B x H x T) | im Spiel |  |
+| ls_block_schuelertisch_1x1 | Schuelertisch 1X1 | 0.6 x 0.74 x 0.45 m (B x H x T) | im Spiel |  |
 | ls_block_spind_rostig_schluessel_1x1 | Spind Rostig Schluessel 1X1 | 0.736 x 1.794 x 0.666 m (B x H x T) | im Spiel |  |
 | ls_block_spind_schmutzig_1x1 | Spind Schmutzig 1X1 | 0.5 x 2.0 x 0.522 m (B x H x T) | im Spiel |  |
+| ls_block_vitrine_pokale_1x1 | Vitrine Pokale 1X1 | 1.2 x 1.029 x 0.356 m (B x H x T) | im Spiel |  |
+| ls_block_wandtafel_1x1 | Wandtafel 1X1 | 3.656 x 1.331 x 0.084 m (B x H x T) | im Spiel |  |
 
 **Schild/Billboard** (1)
 
@@ -3305,12 +3452,15 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 |---|---|---|---|---|
 | ls_block_kanaldeckel_rahmen | Asphaltplatte mit Guss-Kanaldeckel | 1.0 × 1.003 × 1.0 m (B × H × T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (2)
+**Prop (Fab, nur lokal)** (5)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_ampel_einfach_1x1 | Ampel Einfach 1X1 | 0.887 x 5.102 x 0.797 m (B x H x T) | im Spiel |  |
+| ls_block_notausgang_schild_leucht_1x1 | Notausgang Schild Leucht 1X1 | 0.034 x 0.366 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_poller_pbr_1x1 | Poller Pbr 1X1 | 0.227 x 1.159 x 0.227 m (B x H x T) | im Spiel |  |
+| ls_block_schottleuchte_rostig_1x1 | Schottleuchte Rostig 1X1 | 0.144 x 0.214 x 0.133 m (B x H x T) | im Spiel |  |
+| ls_block_warnleuchte_1x1 | Warnleuchte 1X1 | 0.187 x 0.317 x 0.096 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (5)
 
@@ -3368,6 +3518,15 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | Raster 2×2; 2.0 × 2.0 × 0.822 m (B × H × T) | im Spiel | ja |
+
+**Prop (Fab, nur lokal)** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_einkaufskorb_1x1 | Einkaufskorb 1X1 | 0.446 x 0.374 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_kartenterminal_1x1 | Kartenterminal 1X1 | 0.12 x 0.345 x 0.137 m (B x H x T) | im Spiel |  |
+| ls_block_kassen_trennbuegel_1x1 | Kassen Trennbuegel 1X1 | 0.4 x 0.042 x 0.042 m (B x H x T) | im Spiel |  |
+| ls_block_preisschild_staender_1x1 | Preisschild Staender 1X1 | 0.298 x 1.459 x 0.298 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (5)
 
@@ -3629,12 +3788,19 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
 | ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (2)
+**Prop (Fab, nur lokal)** (9)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_ampel_einfach_1x1 | Ampel Einfach 1X1 | 0.887 x 5.102 x 0.797 m (B x H x T) | im Spiel |  |
+| ls_block_einkaufskorb_1x1 | Einkaufskorb 1X1 | 0.446 x 0.374 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_kartenterminal_1x1 | Kartenterminal 1X1 | 0.12 x 0.345 x 0.137 m (B x H x T) | im Spiel |  |
+| ls_block_kassen_trennbuegel_1x1 | Kassen Trennbuegel 1X1 | 0.4 x 0.042 x 0.042 m (B x H x T) | im Spiel |  |
+| ls_block_notausgang_schild_leucht_1x1 | Notausgang Schild Leucht 1X1 | 0.034 x 0.366 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_poller_pbr_1x1 | Poller Pbr 1X1 | 0.227 x 1.159 x 0.227 m (B x H x T) | im Spiel |  |
+| ls_block_preisschild_staender_1x1 | Preisschild Staender 1X1 | 0.298 x 1.459 x 0.298 m (B x H x T) | im Spiel |  |
+| ls_block_schottleuchte_rostig_1x1 | Schottleuchte Rostig 1X1 | 0.144 x 0.214 x 0.133 m (B x H x T) | im Spiel |  |
+| ls_block_warnleuchte_1x1 | Warnleuchte 1X1 | 0.187 x 0.317 x 0.096 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (22)
 
@@ -4153,27 +4319,44 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
 | ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
 
-**Prop (Fab, nur lokal)** (17)
+**Prop (Fab, nur lokal)** (34)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_abbruchhammer_1x1 | Abbruchhammer 1X1 | 0.631 x 1.094 x 0.165 m (B x H x T) | im Spiel |  |
+| ls_block_amboss_staender_1x1 | Amboss Staender 1X1 | 0.705 x 0.803 x 0.46 m (B x H x T) | im Spiel |  |
 | ls_block_ampel_einfach_1x1 | Ampel Einfach 1X1 | 0.887 x 5.102 x 0.797 m (B x H x T) | im Spiel |  |
 | ls_block_bewehrungsschere_1x1 | Bewehrungsschere 1X1 | 0.539 x 0.2 x 0.346 m (B x H x T) | im Spiel |  |
 | ls_block_bohrmaschine_1x1 | Bohrmaschine 1X1 | 0.271 x 0.251 x 0.091 m (B x H x T) | im Spiel |  |
+| ls_block_boiler_alt_1x1 | Boiler Alt 1X1 | 0.668 x 1.582 x 0.78 m (B x H x T) | im Spiel |  |
 | ls_block_brotdose_1x1 | Brotdose 1X1 | 0.159 x 0.279 x 0.356 m (B x H x T) | im Spiel |  |
 | ls_block_farbeimer_1x1 | Farbeimer 1X1 | 0.407 x 0.364 x 0.442 m (B x H x T) | im Spiel |  |
 | ls_block_gasflasche_hoch_1x1 | Gasflasche Hoch 1X1 | 0.446 x 1.524 x 0.446 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_emaille_1x1 | Hallenleuchte Emaille 1X1 | 0.456 x 1.336 x 0.456 m (B x H x T) | im Spiel |  |
+| ls_block_heizluefter_1x1 | Heizluefter 1X1 | 0.335 x 0.479 x 0.111 m (B x H x T) | im Spiel |  |
 | ls_block_hubwagen_1x1 | Hubwagen 1X1 | 1.407 x 1.132 x 0.474 m (B x H x T) | im Spiel |  |
+| ls_block_kanban_wagen_1x1 | Kanban Wagen 1X1 | 0.98 x 1.505 x 0.58 m (B x H x T) | im Spiel |  |
+| ls_block_kistenroller_1x1 | Kistenroller 1X1 | 0.63 x 1.574 x 0.437 m (B x H x T) | im Spiel |  |
 | ls_block_leiter_alu_1x1 | Leiter Alu 1X1 | 0.621 x 1.898 x 0.172 m (B x H x T) | im Spiel |  |
 | ls_block_messstativ_1x1 | Messstativ 1X1 | 0.193 x 1.244 x 0.179 m (B x H x T) | im Spiel |  |
 | ls_block_mischer_bau_1x1 | Mischer Bau 1X1 | 1.835 x 1.363 x 0.96 m (B x H x T) | im Spiel |  |
+| ls_block_muelltonne_pbr_1x1 | Muelltonne Pbr 1X1 | 1.059 x 0.376 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_notausgang_schild_leucht_1x1 | Notausgang Schild Leucht 1X1 | 0.034 x 0.366 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_poller_pbr_1x1 | Poller Pbr 1X1 | 0.227 x 1.159 x 0.227 m (B x H x T) | im Spiel |  |
 | ls_block_propantank_bau_1x1 | Propantank Bau 1X1 | 0.289 x 0.459 x 0.289 m (B x H x T) | im Spiel |  |
+| ls_block_schaltkasten_verwittert_1x1 | Schaltkasten Verwittert 1X1 | 0.342 x 0.77 x 0.203 m (B x H x T) | im Spiel |  |
+| ls_block_schottleuchte_rostig_1x1 | Schottleuchte Rostig 1X1 | 0.144 x 0.214 x 0.133 m (B x H x T) | im Spiel |  |
 | ls_block_schubkarre_bau_1x1 | Schubkarre Bau 1X1 | 1.847 x 0.844 x 0.758 m (B x H x T) | im Spiel |  |
 | ls_block_schutzhelm_1x1 | Schutzhelm 1X1 | 0.224 x 0.176 x 0.287 m (B x H x T) | im Spiel |  |
+| ls_block_standbohrmaschine_fabrik_1x1 | Standbohrmaschine Fabrik 1X1 | 0.4 x 1.725 x 0.78 m (B x H x T) | im Spiel |  |
+| ls_block_stempeluhr_wand_1x1 | Stempeluhr Wand 1X1 | 0.334 x 0.55 x 0.214 m (B x H x T) | im Spiel |  |
+| ls_block_stromaggregat_gross_1x1 | Stromaggregat Gross 1X1 | 0.838 x 1.192 x 1.261 m (B x H x T) | im Spiel |  |
 | ls_block_tisch_sperrholz_1x1 | Tisch Sperrholz 1X1 | 1.607 x 0.996 x 0.799 m (B x H x T) | im Spiel |  |
 | ls_block_trennschleifer_1x1 | Trennschleifer 1X1 | 0.906 x 0.475 x 0.318 m (B x H x T) | im Spiel |  |
+| ls_block_warnleuchte_1x1 | Warnleuchte 1X1 | 0.187 x 0.317 x 0.096 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_lager_holz_1x1 | Werkbank Lager Holz 1X1 | 1.342 x 0.51 x 0.373 m (B x H x T) | im Spiel |  |
+| ls_block_werkstueckpalette_1x1 | Werkstueckpalette 1X1 | 0.641 x 0.301 x 0.641 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugkasten_alt_1x1 | Werkzeugkasten Alt 1X1 | 0.647 x 0.38 x 0.67 m (B x H x T) | im Spiel |  |
 
 **Prop (veredelt)** (47)
 
@@ -4544,6 +4727,14 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |
 | ls_block_lichterkette_girlande_5x1_defekt | Lichterkette Girlande 5X1 Defekt | 5.024 x 0.691 x 0.12 m (B x H x T) | im Spiel |  |
 
+**Prop (Fab, nur lokal)** (3)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_heizluefter_1x1 | Heizluefter 1X1 | 0.335 x 0.479 x 0.111 m (B x H x T) | im Spiel |  |
+| ls_block_muelltonne_pbr_1x1 | Muelltonne Pbr 1X1 | 1.059 x 0.376 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_werkbank_lager_holz_1x1 | Werkbank Lager Holz 1X1 | 1.342 x 0.51 x 0.373 m (B x H x T) | im Spiel |  |
+
 **Prop (veredelt)** (30)
 
 | ID | Name | Maße | Status | anim. |
@@ -4772,7 +4963,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Möbel/Regal | 14 | 0 | 14 |
 | Möbel/Sitz | 4 | 0 | 4 |
 | Möbel/Theke | 39 | 0 | 39 |
-| Prop (Fab, nur lokal) | 26 | 0 | 26 |
+| Prop (Fab, nur lokal) | 80 | 0 | 80 |
 | Prop (veredelt) | 66 | 0 | 66 |
 | Ruine | 83 | 83 | 0 |
 | Schild/Billboard | 139 | 0 | 139 |

@@ -88,6 +88,32 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (errs.Count == 0, errs.Count == 0 ? $"{n} Modelle geprüft" : string.Join(" | ", errs.Take(6)) + $" ({errs.Count} Befunde)");
         });
+        Try("Neue Blöcke: Lampen haben Leucht-Marker ls_light und braucht_strom, Stahl-/Schwertore braucht_strom (Lord 15.12., Master S21)", () =>
+        {
+            var errs = new List<string>(); int nl = 0, nt = 0;
+            using var doc = System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString(DekoModelle.NeueBloeckeIndex));
+            var lampe = new System.Text.RegularExpressions.Regex("leuchte|lampe|laterne|lichterkette|lichtband|radleuchter|leuchtstoff");
+            var nein = new System.Text.RegularExpressions.Regex("schlicht|ampel");
+            var host = new Godot.Node3D();
+            try
+            {
+                foreach (var kv in doc.RootElement.GetProperty("teile").EnumerateObject())
+                {
+                    if (!lampe.IsMatch(kv.Name) || nein.IsMatch(kv.Name)) continue;
+                    nl++;
+                    bool bs = kv.Value.TryGetProperty("braucht_strom", out var b) && b.GetBoolean();
+                    if (!bs || !kv.Value.TryGetProperty("licht", out var li) || !li.TryGetProperty("reichweite_m", out _)) { errs.Add("Index " + kv.Name); continue; }
+                    if (!DekoModelle.IstVorhanden(kv.Name)) continue;
+                    var node = DekoModelle.PlaceId(host, kv.Name, Godot.Vector3.Zero, 0f);
+                    if (node == null || node.FindChild("ls_light", true, false) == null) errs.Add("kein ls_light " + kv.Name);
+                }
+                foreach (var kv in doc.RootElement.GetProperty("teile").EnumerateObject())
+                    if (kv.Name.Contains("rolltor_") && !kv.Name.Contains("kasten") || kv.Name.Contains("bunkertor") || kv.Name.Contains("hallentor_feuerwehr"))
+                    { nt++; if (!kv.Value.TryGetProperty("braucht_strom", out _)) errs.Add("Tor ohne braucht_strom " + kv.Name); }
+            }
+            finally { host.Free(); }
+            return (errs.Count == 0 && nl >= 20 && nt >= 5, errs.Count == 0 ? $"{nl} Lampen, {nt} Tore markiert" : string.Join(" | ", errs.Take(6)));
+        });
         Try("Neue Blöcke: Rolltore haben die Clips „open“ und „close“ (AnimationPlayer), Blatt bewegt sich zwischen Anfang und Ende", () =>
         {
             var errs = new List<string>(); int n = 0;

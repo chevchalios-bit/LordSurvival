@@ -352,12 +352,18 @@ def lichterkette(name, w, zust="intakt"):
 
 
 def laterne(name, zust="intakt"):
+    """Haengelaterne: Kappe, Eckpfosten, durchsichtiger verschmutzter Glaskorb mit sichtbarer Gluehbirne (Lord 15.12.)."""
     m = Mesh()
     m.tube(KABEL, (0, 2.6, 0), (0, 2.1, 0), 0.01, segs=6, col=False)
     m.box(ST_GRAU, -0.11, 0.11, 2.05, 2.1, -0.11, 0.11, ch=0.004, col=False)
     for sx in (-0.1, 0.1):
         for sz in (-0.1, 0.1): m.tube(ST_GRAU, (sx, 1.82, sz), (sx, 2.05, sz), 0.008, segs=5, col=False)
-    if zust == "intakt": m.box(GLAS, -0.1, 0.1, 1.84, 2.05, -0.1, 0.1, ch=0.0, col=False)
+    if zust == "intakt":
+        p2.birne(m, 0.0, 1.84, 0.0, h=0.14, r=0.04)
+        m.box(p2.GLAS_LAMPE, -0.1, 0.1, 1.84, 2.05, -0.1, 0.1, ch=0.0, col=False)
+    else:
+        m.tube(p2.FASSUNG, (0, 1.84, 0), (0, 1.875, 0), 0.017, segs=8, col=False)
+        for k, (x, z) in enumerate(((-0.1, -0.1), (0.1, 0.0))): m.box(p2.GLAS_LAMPE, x, x + 0.01, 1.9 + 0.05 * k, 2.0, z, z + 0.1, ch=0.0, col=False)
     m.box(ST_GRAU, -0.11, 0.11, 1.78, 1.84, -0.11, 0.11, ch=0.004, col=False)
     m.cols.append(("box", (-0.12, 0.12, 1.78, 2.6, -0.12, 0.12)))
     fertig(name, m)

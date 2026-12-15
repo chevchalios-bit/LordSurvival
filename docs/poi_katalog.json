@@ -17325,6 +17325,12 @@
         "tiefe": 0.522
       },
       {
+        "id": "ls_block_amboss_staender_1x1",
+        "breite": 0.705,
+        "hoehe": 0.803,
+        "tiefe": 0.46
+      },
+      {
         "id": "ls_block_ampel_einfach_1x1",
         "breite": 0.887,
         "hoehe": 5.102,
@@ -17427,6 +17433,12 @@
         "tiefe": 0.376
       },
       {
+        "id": "ls_block_backofen_gross_rostig_1x1",
+        "breite": 1.98,
+        "hoehe": 1.87,
+        "tiefe": 1.318
+      },
+      {
         "id": "ls_block_bahnuebergang_schranke_2m_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -17523,6 +17535,18 @@
         "tiefe": 0.346
       },
       {
+        "id": "ls_block_bildstock_1x1",
+        "breite": 1.089,
+        "hoehe": 3.31,
+        "tiefe": 1.089
+      },
+      {
+        "id": "ls_block_blumenkasten_rot_1x1",
+        "breite": 0.876,
+        "hoehe": 0.618,
+        "tiefe": 0.349
+      },
+      {
         "id": "ls_block_boden_falltuer_stahl_2x2",
         "breite": 2,
         "hoehe": 2,
@@ -17563,6 +17587,12 @@
         "breite": 0.271,
         "hoehe": 0.251,
         "tiefe": 0.091
+      },
+      {
+        "id": "ls_block_boiler_alt_1x1",
+        "breite": 0.668,
+        "hoehe": 1.582,
+        "tiefe": 0.78
       },
       {
         "id": "ls_block_boombox_1x1",
@@ -17763,6 +17793,12 @@
         "tiefe": 1.463
       },
       {
+        "id": "ls_block_diner_sitznische_1x1",
+        "breite": 1.537,
+        "hoehe": 1.078,
+        "tiefe": 0.692
+      },
+      {
         "id": "ls_block_diner_theke_chrom_ecke_1x1",
         "breite": 1.01,
         "hoehe": 1,
@@ -17827,6 +17863,12 @@
         "breite": 0.614,
         "hoehe": 0.351,
         "tiefe": 0.615
+      },
+      {
+        "id": "ls_block_einkaufskorb_1x1",
+        "breite": 0.446,
+        "hoehe": 0.374,
+        "tiefe": 0.375
       },
       {
         "id": "ls_block_elektroherd_1x1",
@@ -18195,6 +18237,12 @@
         "tiefe": 1.35
       },
       {
+        "id": "ls_block_gelaender_diner_a_1x1",
+        "breite": 0.147,
+        "hoehe": 1.027,
+        "tiefe": 2.057
+      },
+      {
         "id": "ls_block_gelaender_stahl_ecke_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -18211,6 +18259,12 @@
         "breite": 0.818,
         "hoehe": 0.577,
         "tiefe": 0.564
+      },
+      {
+        "id": "ls_block_gepaeckscanner_1x1",
+        "breite": 2.034,
+        "hoehe": 1.352,
+        "tiefe": 0.882
       },
       {
         "id": "ls_block_gericht_richterbank_3x2",
@@ -18405,6 +18459,18 @@
         "tiefe": 0.5
       },
       {
+        "id": "ls_block_haengeleuchte_diner_1x1",
+        "breite": 0.509,
+        "hoehe": 1.242,
+        "tiefe": 0.509
+      },
+      {
+        "id": "ls_block_hallenleuchte_emaille_1x1",
+        "breite": 0.456,
+        "hoehe": 1.336,
+        "tiefe": 0.456
+      },
+      {
         "id": "ls_block_hallenleuchte_haengend_1x1",
         "breite": 1.2,
         "hoehe": 0.425,
@@ -18465,6 +18531,36 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_hecke_200_1x1",
+        "breite": 2.154,
+        "hoehe": 1.714,
+        "tiefe": 0.899
+      },
+      {
+        "id": "ls_block_heizluefter_1x1",
+        "breite": 0.335,
+        "hoehe": 0.479,
+        "tiefe": 0.111
+      },
+      {
+        "id": "ls_block_herd_alt_a_1x1",
+        "breite": 0.432,
+        "hoehe": 0.826,
+        "tiefe": 0.468
+      },
+      {
+        "id": "ls_block_herd_alt_b_1x1",
+        "breite": 0.353,
+        "hoehe": 0.832,
+        "tiefe": 0.373
+      },
+      {
+        "id": "ls_block_heuballen_rund_1x1",
+        "breite": 1.31,
+        "hoehe": 1.203,
+        "tiefe": 1.297
+      },
+      {
         "id": "ls_block_hoftor_doppel_3x2",
         "breite": 3,
         "hoehe": 2,
@@ -18475,6 +18571,12 @@
         "breite": 2.95,
         "hoehe": 2.929,
         "tiefe": 0.097
+      },
+      {
+        "id": "ls_block_holzstapel_1x1",
+        "breite": 1.118,
+        "hoehe": 1.151,
+        "tiefe": 0.372
       },
       {
         "id": "ls_block_hubwagen_1x1",
@@ -18555,16 +18657,34 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_kanban_wagen_1x1",
+        "breite": 0.98,
+        "hoehe": 1.505,
+        "tiefe": 0.58
+      },
+      {
         "id": "ls_block_kanister_gruen_1x1",
         "breite": 0.36,
         "hoehe": 0.5,
         "tiefe": 0.171
       },
       {
+        "id": "ls_block_kartenterminal_1x1",
+        "breite": 0.12,
+        "hoehe": 0.345,
+        "tiefe": 0.137
+      },
+      {
         "id": "ls_block_kasse_register_1x1",
         "breite": 0.6,
         "hoehe": 0.621,
         "tiefe": 0.624
+      },
+      {
+        "id": "ls_block_kassen_trennbuegel_1x1",
+        "breite": 0.4,
+        "hoehe": 0.042,
+        "tiefe": 0.042
       },
       {
         "id": "ls_block_kellertuer_doppel",
@@ -18747,6 +18867,18 @@
         "tiefe": 0.624
       },
       {
+        "id": "ls_block_kiste_tomaten_1x1",
+        "breite": 0.425,
+        "hoehe": 0.13,
+        "tiefe": 0.325
+      },
+      {
+        "id": "ls_block_kistenroller_1x1",
+        "breite": 0.63,
+        "hoehe": 1.574,
+        "tiefe": 0.437
+      },
+      {
         "id": "ls_block_klappladen_doppel_2x1",
         "breite": 2,
         "hoehe": 1,
@@ -18895,6 +19027,12 @@
         "breite": 1,
         "hoehe": 0.992,
         "tiefe": 1
+      },
+      {
+        "id": "ls_block_lehrerpult_1x1",
+        "breite": 1.5,
+        "hoehe": 0.754,
+        "tiefe": 0.768
       },
       {
         "id": "ls_block_leiter_alu_1x1",
@@ -19059,6 +19197,12 @@
         "tiefe": 3
       },
       {
+        "id": "ls_block_matratze_1x1",
+        "breite": 0.753,
+        "hoehe": 0.132,
+        "tiefe": 1.893
+      },
+      {
         "id": "ls_block_messstativ_1x1",
         "breite": 0.193,
         "hoehe": 1.244,
@@ -19069,6 +19213,12 @@
         "breite": 1.074,
         "hoehe": 0.526,
         "tiefe": 0.746
+      },
+      {
+        "id": "ls_block_milchkanne_1x1",
+        "breite": 0.265,
+        "hoehe": 0.59,
+        "tiefe": 0.328
       },
       {
         "id": "ls_block_mischer_bau_1x1",
@@ -19083,10 +19233,22 @@
         "tiefe": 1.422
       },
       {
+        "id": "ls_block_muelleimer_diner_1x1",
+        "breite": 0.522,
+        "hoehe": 0.896,
+        "tiefe": 0.456
+      },
+      {
         "id": "ls_block_muelltonne_metall_1x1",
         "breite": 1.779,
         "hoehe": 0.906,
         "tiefe": 0.556
+      },
+      {
+        "id": "ls_block_muelltonne_pbr_1x1",
+        "breite": 1.059,
+        "hoehe": 0.376,
+        "tiefe": 0.28
       },
       {
         "id": "ls_block_muelltonnenbox_doppel_2x1",
@@ -19099,6 +19261,12 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_notausgang_schild_leucht_1x1",
+        "breite": 0.034,
+        "hoehe": 0.366,
+        "tiefe": 0.498
       },
       {
         "id": "ls_block_notleiter_rueckenschutz_1x2",
@@ -19135,6 +19303,12 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 0.52
+      },
+      {
+        "id": "ls_block_pc_monitore_1x1",
+        "breite": 2.027,
+        "hoehe": 0.489,
+        "tiefe": 0.228
       },
       {
         "id": "ls_block_pfeilfalle_wand_1x1",
@@ -19227,6 +19401,12 @@
         "tiefe": 5.014
       },
       {
+        "id": "ls_block_preisschild_staender_1x1",
+        "breite": 0.298,
+        "hoehe": 1.459,
+        "tiefe": 0.298
+      },
+      {
         "id": "ls_block_preisstele_blank_1x3",
         "breite": 1.04,
         "hoehe": 2.96,
@@ -19315,6 +19495,12 @@
         "breite": 1.674,
         "hoehe": 0.682,
         "tiefe": 2.394
+      },
+      {
+        "id": "ls_block_roehrenfernseher_scan_1x1",
+        "breite": 0.369,
+        "hoehe": 0.334,
+        "tiefe": 0.395
       },
       {
         "id": "ls_block_rohr_bogen",
@@ -19465,6 +19651,12 @@
         "breite": 2,
         "hoehe": 1,
         "tiefe": 2
+      },
+      {
+        "id": "ls_block_schaltkasten_verwittert_1x1",
+        "breite": 0.342,
+        "hoehe": 0.77,
+        "tiefe": 0.203
       },
       {
         "id": "ls_block_schaltschrank_verwittert_1x1",
@@ -19671,6 +19863,12 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_schottleuchte_rostig_1x1",
+        "breite": 0.144,
+        "hoehe": 0.214,
+        "tiefe": 0.133
+      },
+      {
         "id": "ls_block_schrank_metall_rostig_1x1",
         "breite": 0.676,
         "hoehe": 1.744,
@@ -19705,6 +19903,18 @@
         "breite": 0.747,
         "hoehe": 0.839,
         "tiefe": 1.589
+      },
+      {
+        "id": "ls_block_schuelerstuhl_1x1",
+        "breite": 0.432,
+        "hoehe": 0.83,
+        "tiefe": 0.465
+      },
+      {
+        "id": "ls_block_schuelertisch_1x1",
+        "breite": 0.6,
+        "hoehe": 0.74,
+        "tiefe": 0.45
       },
       {
         "id": "ls_block_schulbank_alt_1x1",
@@ -19845,6 +20055,12 @@
         "tiefe": 0.5
       },
       {
+        "id": "ls_block_stahlpritsche_wand_1x1",
+        "breite": 1.98,
+        "hoehe": 0.377,
+        "tiefe": 0.76
+      },
+      {
         "id": "ls_block_stahlregal_lager_1x2",
         "breite": 1,
         "hoehe": 2,
@@ -19861,6 +20077,12 @@
         "breite": 2.14,
         "hoehe": 1.324,
         "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_stahlspiegel_wand_1x1",
+        "breite": 0.305,
+        "hoehe": 0.457,
+        "tiefe": 0.02
       },
       {
         "id": "ls_block_stahlstuetze_ipe_1x3",
@@ -19977,10 +20199,22 @@
         "tiefe": 0.98
       },
       {
+        "id": "ls_block_standbohrmaschine_fabrik_1x1",
+        "breite": 0.4,
+        "hoehe": 1.725,
+        "tiefe": 0.78
+      },
+      {
         "id": "ls_block_standuhr_klein_1x1",
         "breite": 0.342,
         "hoehe": 0.16,
         "tiefe": 0.126
+      },
+      {
+        "id": "ls_block_stempeluhr_wand_1x1",
+        "breite": 0.334,
+        "hoehe": 0.55,
+        "tiefe": 0.214
       },
       {
         "id": "ls_block_strasse_bahnuebergang_rampe_1x1",
@@ -20007,6 +20241,12 @@
         "tiefe": 0.4
       },
       {
+        "id": "ls_block_stromaggregat_gross_1x1",
+        "breite": 0.838,
+        "hoehe": 1.192,
+        "tiefe": 1.261
+      },
+      {
         "id": "ls_block_studio_schallwand_2x2",
         "breite": 2,
         "hoehe": 2,
@@ -20029,6 +20269,12 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 1.195
+      },
+      {
+        "id": "ls_block_teigtisch_edelstahl_1x1",
+        "breite": 1.2,
+        "hoehe": 0.9,
+        "tiefe": 0.7
       },
       {
         "id": "ls_block_telefonzelle_rabenpost_1x2",
@@ -20301,6 +20547,12 @@
         "tiefe": 0.6
       },
       {
+        "id": "ls_block_trog_holz_1x1",
+        "breite": 2.229,
+        "hoehe": 1.474,
+        "tiefe": 0.674
+      },
+      {
         "id": "ls_block_truemmer_ziegel_1x1",
         "breite": 1.731,
         "hoehe": 0.089,
@@ -20323,6 +20575,12 @@
         "breite": 0.52,
         "hoehe": 1.12,
         "tiefe": 0.432
+      },
+      {
+        "id": "ls_block_vitrine_pokale_1x1",
+        "breite": 1.2,
+        "hoehe": 1.029,
+        "tiefe": 0.356
       },
       {
         "id": "ls_block_vordach_einbauleuchte_1x1",
@@ -20691,6 +20949,12 @@
         "tiefe": 1
       },
       {
+        "id": "ls_block_wandbank_180_1x1",
+        "breite": 1.793,
+        "hoehe": 0.452,
+        "tiefe": 0.353
+      },
+      {
         "id": "ls_block_wandleuchte_aussen_1x1",
         "breite": 0.26,
         "hoehe": 0.4,
@@ -20703,16 +20967,34 @@
         "tiefe": 0.151
       },
       {
+        "id": "ls_block_wandtafel_1x1",
+        "breite": 3.656,
+        "hoehe": 1.331,
+        "tiefe": 0.084
+      },
+      {
         "id": "ls_block_wanduhr_1x1",
         "breite": 0.32,
         "hoehe": 0.32,
         "tiefe": 0.047
       },
       {
+        "id": "ls_block_warnleuchte_1x1",
+        "breite": 0.187,
+        "hoehe": 0.317,
+        "tiefe": 0.096
+      },
+      {
         "id": "ls_block_wartungsklappe_wand_1x1",
         "breite": 1,
         "hoehe": 1,
         "tiefe": 1
+      },
+      {
+        "id": "ls_block_wasserkessel_retro_1x1",
+        "breite": 0.224,
+        "hoehe": 0.274,
+        "tiefe": 0.488
       },
       {
         "id": "ls_block_wasserkocher_alt_1x1",
@@ -20725,6 +21007,12 @@
         "breite": 2,
         "hoehe": 2,
         "tiefe": 2.03
+      },
+      {
+        "id": "ls_block_wc_waschbecken_stahl_1x1",
+        "breite": 0.61,
+        "hoehe": 1.15,
+        "tiefe": 0.75
       },
       {
         "id": "ls_block_wegweiser_gross_b47_2x3",
@@ -20757,6 +21045,12 @@
         "tiefe": 0.756
       },
       {
+        "id": "ls_block_werkbank_lager_holz_1x1",
+        "breite": 1.342,
+        "hoehe": 0.51,
+        "tiefe": 0.373
+      },
+      {
         "id": "ls_block_werkbank_rostig_1x1",
         "breite": 1.039,
         "hoehe": 0.825,
@@ -20767,6 +21061,18 @@
         "breite": 3,
         "hoehe": 2,
         "tiefe": 2.996
+      },
+      {
+        "id": "ls_block_werkstueckpalette_1x1",
+        "breite": 0.641,
+        "hoehe": 0.301,
+        "tiefe": 0.641
+      },
+      {
+        "id": "ls_block_werkzeugkasten_alt_1x1",
+        "breite": 0.647,
+        "hoehe": 0.38,
+        "tiefe": 0.67
       },
       {
         "id": "ls_block_werkzeugkasten_metall_1x1",
@@ -21015,10 +21321,22 @@
         "tiefe": 2.06
       },
       {
+        "id": "ls_block_zellenhocker_1x1",
+        "breite": 0.33,
+        "hoehe": 0.458,
+        "tiefe": 0.33
+      },
+      {
         "id": "ls_block_zellentuer",
         "breite": 1,
         "hoehe": 2,
         "tiefe": 0.209
+      },
+      {
+        "id": "ls_block_zellentuer_stahl_1x1",
+        "breite": 1.1,
+        "hoehe": 2.2,
+        "tiefe": 0.262
       },
       {
         "id": "ls_block_zugbruecke_base_3x3",

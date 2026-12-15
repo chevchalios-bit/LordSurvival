@@ -17,7 +17,7 @@ for p in sorted(glob.glob(os.path.join(src, "*.glb"))):
     sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.0; so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); so.rotation_euler = (math.radians(50), 0, math.radians(35))
     # Blender: glTF +Z (vorn) = Blender -Y; Kamera schraeg von vorn-rechts-oben
     cam = bpy.data.cameras.new("c"); cam.lens = 45; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co)
-    d = Vector((0.9, -1.1, 0.55)).normalized(); co.location = c + d * r * 1.9
+    d = Vector((0.9, -1.1, float(os.environ.get("LS_ELEV", "0.55")))).normalized(); co.location = c + d * r * 1.9
     co.rotation_euler = (c - co.location).to_track_quat("-Z", "Y").to_euler(); bpy.context.scene.camera = co
     sc = bpy.context.scene; sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = int(os.environ.get("LS_RES", "640"))
     sc.render.filepath = os.path.join(dst, os.path.basename(p)[:-4] + ".png"); sc.view_settings.view_transform = "Standard"
