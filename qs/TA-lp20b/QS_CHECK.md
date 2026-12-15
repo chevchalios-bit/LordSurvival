@@ -54,3 +54,10 @@ Nach dem Pull: `game/.godot/imported` löschen und neu importieren (`godot --hea
   Papier/Karton-Nahaufnahmen (p/q) 0,41/0,50. Echte 4×-Zooms (200×120 → 800×480, Nearest): Teppichmuster, Müllsack-Aufdruck, Zeitungsstapel, Einmachglas,
   Zeitungsspalten mit Text, Kartonpfeil – vorher/nachher gleich, kein Banding in Rauheit (BC1), keine Blockartefakte, Normal an Falten/Rundungen ohne Streifen.
 - Nicht gezeigt: Dosen (Datei heißt dose_heil_vNN, nicht aufgenommen), Schilder (keine im Deko-Satz). Tafeln: bilder/TA-lp20b-deko/gruppen_6_materialien.tar.
+
+## Nachtrag 15.12. (2) Schrift/Logos Müllsack, Dosen
+- Müllsack-Aufdruck („…ZIN“ im Bild): gehört zum Quellscan (Fotoscan eines gefüllten Müllsacks, Papier/Zeitschrift im Sack sichtbar), keine Marke und kein Logo,
+  schon in der Quelle (albedo 2048², Ausschnitt in dosen_muellsack.tar) unscharf und dunkel; die Kompression ändert daran nichts (Vorher/Nachher-Zoom gleich).
+  Kein Schutzzeichen erkennbar; Lizenzstand des Scans unverändert (docs/LIZENZEN.md Deko-Zeile).
+- Dosen: dose_heil_v01 / dose_eingedrueckt / dose_platt, gleiche Instanz, Drehung, Kamera, Sonne 16 Uhr, vorher = Original: mittlere Abweichung 0,30 Tonstufen,
+  0,5 % der Pixel > 16. 4×-Zoom Dose: Rundung, Öffnungsring und Glanz gleich, keine Streifen/Blockartefakte. Tafel: bilder/TA-lp20b-deko/dosen_muellsack.tar.
