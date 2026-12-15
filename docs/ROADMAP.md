@@ -5,7 +5,7 @@
 
 ## Ziel
 
-Stand 15.12. 18:52, nach Lords neuer Reihenfolge: 1) Block-Bauer hat Vorrang, alle Blöcke für Tankstelle und Werkstatt auf 9 von 10 bis Do 17.12.; 2) danach Musterhaus-Test mit dem Mega-Prompt und dann die Gebäude nach der Liste des Planers (Kette Planer → Block-Bauer → Gebäude-Bauer → Prüfer → Ober-QS); 3) Fahrzeuge, Sound und Endgrafik-Extras ruhen bis März. Fahrrad und Motorrad sind fertig. Das Grundgerüst steht weitgehend auf main; Lords Begehung am PC fehlt noch. Weiter gilt Lords Rangfolge Welt und POIs, dann Zombies und Spieler, dann Herstellen und Überleben, Qualitätsmaßstab 9–10 von 10.
+Stand 15.12. 18:52, nach Lords neuer Reihenfolge: 1) Block-Bauer hat Vorrang, alle Blöcke für Tankstelle und Werkstatt auf 9 von 10 (Richtwert Do 17.12., Qualität geht vor); 2) danach Musterhaus-Test mit dem Mega-Prompt und dann die Gebäude nach der Liste des Planers (Kette Planer → Block-Bauer → Gebäude-Bauer → Prüfer → Ober-QS); 3) Fahrzeuge, Sound und Endgrafik-Extras ruhen bis März. Fahrrad und Motorrad sind fertig. Das Grundgerüst steht weitgehend auf main; Lords Begehung am PC fehlt noch. Weiter gilt Lords Rangfolge Welt und POIs, dann Zombies und Spieler, dann Herstellen und Überleben, Qualitätsmaßstab 9–10 von 10.
 
 Die Kennungen R1–R32 gelten nur hier; die Aufgaben dahinter stehen mit Board-Nummern in `docs/BOARD.md`. Sicherheit: **sicher** = läuft schon und hängt an nichts Offenem, **wahrscheinlich** = hängt an QS-Runden oder einem anderen Thread, **wackelig** = hängt an mehreren Unbekannten (Assets, PC-Messung, Vorgänger).
 
@@ -23,7 +23,7 @@ Die Kennungen R1–R32 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | – | Stand & PC | R1 0.42 Fehler, nötige PRs (abgehakt) | 7.12. | 15.12. | sicher |
 | – | Stand & PC | R2b Weihnachtsstand messen | 16.12. | 22.12. | wahrscheinlich |
 | – | Stand & PC | R2c Abnahme Welt, Gebäude, Zombies | 22.2.2027 | 28.2.2027 | wahrscheinlich |
-| 1 | POIs aus Blöcken | R32a Blöcke Tankstelle + Werkstatt 9/10 | 15.12. | 17.12. | wahrscheinlich |
+| 1 | POIs aus Blöcken | R32a Blöcke Tankstelle + Werkstatt 9/10 (Richtwert) | 15.12. | 17.12. | wahrscheinlich |
 | 1 | POIs aus Blöcken | R32 Rest Block-Katalog (Fehlliste) | 18.12. | 10.1.2027 | wahrscheinlich |
 | 1 | POIs aus Blöcken | R8t Musterhaus-Test Mega-Prompt v1.3 | 18.12. | 22.12. | wahrscheinlich |
 | 1 | POIs aus Blöcken | R8 Gebäude nach Planer-Liste: Tankstelle, Werkstatt, Wohnhäuser | 21.12. | 17.1.2027 | wahrscheinlich |
@@ -199,14 +199,14 @@ T7: bewegtes Wasser mit Wellen und Kaustik, Strömung aus den Flüssen, Reaktion
 - Fertig, wenn: Bilder frei, Messung am PC.
 - Stand: [15.12. 18:52] Lord: ruht, nach Plan erst ab März. Endgrafik-Extras ruhen. Bis dahin nur, was schon auf main steht.
 
-### R32 Block-Katalog: erst alle Blöcke, dann Hausbau (Priorität 1 von Lord, 15.12. 18:52) (15.12.–10.1., Tankstelle + Werkstatt bis Do 17.12., wahrscheinlich)
+### R32 Block-Katalog: erst alle Blöcke, dann Hausbau (Priorität 1 von Lord, 15.12. 18:52) (15.12.–10.1.; Tankstelle + Werkstatt Richtwert Do 17.12. (Qualität geht vor), wahrscheinlich)
 
 Lords Regel 15.12. 10:22: Zuerst alle Blöcke, Decals und das glb:<name>-Format fertig, dann Hausbau (Musterhaus und Werkstatt ruhen bis dahin). Block-Bauer (Sonnet, PC-Vorrang) baut nach der Fehlliste des Planers; jede Blockfamilie mit 4–5 Geometrie-Varianten und mindestens 3 Zuständen, nach echten Fotoreferenzen, Qualitätstor 8/10. Eigene Blöcke vor Fab-Assets; Lampen mit Schirm und Birne. Gebäudekette danach: Planer (Opus) → Block-Bauer → Gebäude-Bauer (Mega-Prompt v1.4) → Prüfer → Ober-QS.
 
 - Hängt ab von: Planer-Abgleich (269 Wünsche: 71 da, 105 teils, 93 fehlen); Platz auf Lords PC; Texturfreigabe für Discord.
 - Zuständig: Gebäude-Planer, Block-Bauer, Asset-Thread, Ober-QS
 - Fertig, wenn: Fehlliste leer oder von Lord gestrichen; Blöcke im Katalog (BLOCK_KATALOG), Ober-QS-frei.
-- Stand: [15.12. 18:52] Lord setzt neu: 1) Block-Bauer hat Vorrang auf dem PC (auch vor Fahrzeug- und Grafikläufen); Ziel: alle Blöcke für Tankstelle und Werkstatt auf 9 von 10 bis Do 17.12. 2) Danach Musterhaus-Test mit Mega-Prompt v1.3 (Vorher/Nachher), dann Gebäude nach Planer-Liste. 3) Fahrzeuge, Sound, Endgrafik-Extras ruhen bis März. Rangfolge Welt/POIs > Zombies/Spieler > Herstellen gilt weiter. Stand: 261 neue Blöcke auf Branch claude/bloecke-katalog-anmeldung (noch nicht gemergt), Index 564 Teile, Katalog 3042; Planer-Abgleich 269 Wünsche: 71 da, 105 teils, 93 fehlen; Bau-Blätter 01–32 und 49 fertig. Mega-Prompt v1.4 liegt vor (Lord nannte v1.3, v1.4 ist der jüngere Stand). Das Datum Do 17.12. gilt nur für Tankstelle+Werkstatt, der Rest-Katalog eher Mitte Januar.
+- Stand: [15.12. 18:52] Lord setzt neu: 1) Block-Bauer hat Vorrang auf dem PC (auch vor Fahrzeug- und Grafikläufen); Ziel: alle Blöcke für Tankstelle und Werkstatt auf 9 von 10 bis Do 17.12. 2) Danach Musterhaus-Test mit Mega-Prompt v1.3 (Vorher/Nachher), dann Gebäude nach Planer-Liste. 3) Fahrzeuge, Sound, Endgrafik-Extras ruhen bis März. Rangfolge Welt/POIs > Zombies/Spieler > Herstellen gilt weiter. Stand: 261 neue Blöcke auf Branch claude/bloecke-katalog-anmeldung (noch nicht gemergt), Index 564 Teile, Katalog 3042; Planer-Abgleich 269 Wünsche: 71 da, 105 teils, 93 fehlen; Bau-Blätter 01–32 und 49 fertig. Mega-Prompt v1.4 liegt vor (Lord nannte v1.3, v1.4 ist der jüngere Stand). Das Datum Do 17.12. gilt nur für Tankstelle+Werkstatt, der Rest-Katalog eher Mitte Januar. [Lord 18:53] Do 17.12. ist nur Richtwert, Qualität geht vor, kein fester Termin.
 
 ### R30 V-Umbau nach Grundgerüst: alles aus Blöcken wie in 7 Days (28.12.–24.1., wackelig)
 
