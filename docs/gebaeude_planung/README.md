@@ -60,3 +60,5 @@ Blätter 33–40 am 15.12. ~12:30 ergänzt. Nächste: 41–48, 50–78.
 Blätter 41–48 am 15.12. ~13:00 ergänzt (Stand 49 Blätter inkl. 49b). Nächste: 50–78 (gebündelt).
 
 Blätter 50–60 am 15.12. ~13:30 ergänzt. Nächste: 61–78.
+
+Blätter 61–69 am 15.12. ~14:00 ergänzt. Nächste: 70–78.
