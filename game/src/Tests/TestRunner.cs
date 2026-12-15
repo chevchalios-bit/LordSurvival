@@ -76,6 +76,7 @@ public static partial class TestRunner
         Run(VfxAtlasWarm);
         Run(ObstaclePushOutCells);
         Run(FlowFieldTest);
+        Run(FlowFieldSampleBudget);
         Run(BodyPoolPolicyTest);
         Run(CorpseBodyLink);
         Run(BodyPoolLive);

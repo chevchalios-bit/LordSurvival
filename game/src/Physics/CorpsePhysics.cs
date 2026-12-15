@@ -126,6 +126,7 @@ public partial class CorpsePhysics : Node3D, ICorpseBodies
         away = away.LengthSquared() > 1e-4f ? away.Normalized().Rotated(a) : new Vector2(MathF.Cos(a), MathF.Sin(a));
         var imp = new Vector3(away.X * 2.2f, 1.4f + ((h >> 10) & 255) / 255f, away.Y * 2.2f) * Debris.Mass;
         var basis = new Basis(Vector3.Up, ((h >> 18) & 1023) / 1023f * MathF.Tau);
-        if (Debris.Spawn(at, basis, imp, dist, p.Id, Structure.MatFor(Structure.MatKey(p))) >= 0) DebrisSpawned++;
+        var look = Structure.Mats != null ? Structure.MatFor(Structure.MatKey(p)) : null;   // ohne Materialaufbau (Test) grau
+        if (Debris.Spawn(at, basis, imp, dist, p.Id, look) >= 0) DebrisSpawned++;
     }
 }

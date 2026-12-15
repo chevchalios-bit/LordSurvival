@@ -77,6 +77,28 @@ public static partial class TestRunner
         Check("Flussfeld: Zeitscheibe und 150 Abfragen je Takt unter 1 ms (Kap. 10d)", buildMs + qMs < 1.0 && f.Rebuilds > rb0, $"Aufbau {buildMs:0.000} ms/Takt, 150 Abfragen {qMs:0.000} ms, {f.Rebuilds - rb0} Neuaufbauten");
     }
 
+    /// <summary>Kap. 10d (Code-QS-Fund 15.12.): Weltabfragen je Takt gedeckelt, Zellen bleiben über Neuaufbauten im Zwischenspeicher.</summary>
+    private static void FlowFieldSampleBudget()
+    {
+        int calls = 0;
+        byte Count(int x, int z) { calls++; return x == 0 && z != 5 ? FlowField.Blocked : FlowField.Free; }
+        var f = new FlowField { Sampler = Count };
+        int maxPer = 0, updates = 0;
+        while (f.Rebuilds == 0 && updates < 2000) { int c0 = calls; f.Update(20.5f, 0.5f, 0.008f, 3000); maxPer = Math.Max(maxPer, calls - c0); updates++; }
+        int first = calls;
+        // gleiches Fenster, Ziel 5 m weiter: Neuaufbau ohne neue Weltabfragen
+        int r0 = f.Rebuilds, c1 = calls;
+        for (int k = 0; k < 2000 && f.Rebuilds == r0; k++) f.Update(25.5f, 0.5f, 0.008f, 3000);
+        int again = calls - c1;
+        // Hindernis geändert → frisch abfragen
+        f.MarkDirty(); int r1 = f.Rebuilds, c2 = calls;
+        for (int k = 0; k < 2000 && f.Rebuilds == r1; k++) f.Update(25.5f, 0.5f, 0.008f, 3000);
+        int dirty = calls - c2;
+        Check("Flussfeld: Weltabfragen je Takt gedeckelt (Deckel + 8 Nachbarn), Zwischenspeicher bei gleichem Fenster, frisch nach Änderung (10d)",
+            maxPer <= f.SampleBudget + 8 && f.Rebuilds >= 2 && again == 0 && dirty > first / 2,
+            $"erster Aufbau {first} Abfragen in {updates} Takten (max {maxPer} je Takt), zweiter {again}, nach Änderung {dirty}");
+    }
+
     /// <summary>Kap. 10f/04d: Körperpool nimmt nur die nächsten, hält die Obergrenze, schläfrige zuerst verdrängt.</summary>
     private static void BodyPoolPolicyTest()
     {

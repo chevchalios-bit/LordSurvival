@@ -75,7 +75,8 @@ public static partial class TestRunner
         Check("Leichenkörper: Stoß nach Wucht, Explosion gedeckelt", MathF.Abs(i1.X / 70f - 1.6f) < 0.01f && i1.Y > 0 && MathF.Abs(i9.Z / 70f - 7f) < 0.01f,
             string.Format(De, "Schlag {0:0.00} m/s, Explosion {1:0.00} m/s", i1.X / 70f, i9.Z / 70f));
 
-        // 0 B je Bild: Abgleich aller Leichen
+        // 0 B je Bild: Abgleich aller Leichen (vorher aufwärmen: Stufen-JIT belegt beim ersten Umkompilieren)
+        for (int k = 0; k < 300; k++) CorpsePhysics.Sync(sim.Corpses, sim.CorpseCount, fb, CorpsePhysics.CorpseHalfH);
         long a0 = GC.GetAllocatedBytesForCurrentThread();
         int s = 0;
         for (int k = 0; k < 2000; k++) s += CorpsePhysics.Sync(sim.Corpses, sim.CorpseCount, fb, CorpsePhysics.CorpseHalfH);
@@ -88,13 +89,15 @@ public static partial class TestRunner
     private static void BodyPoolLive()
     {
         if (Engine.GetMainLoop() is not SceneTree tree) { Check("Körperpool im Baum", false, "kein SceneTree"); return; }
+        // Wurzel ist beim Testlauf (Main._Ready) belegt → an die laufende Szene hängen (wie WaffenTest)
+        Node host = tree.CurrentScene ?? tree.Root.GetChild(tree.Root.GetChildCount() - 1);
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
         var player = new Node3D();
-        tree.Root.AddChild(player);
+        host.AddChild(player);
         var cp = CorpsePhysics.Create(sim, 2, 3);
         cp.Player = player;
-        tree.Root.AddChild(cp);
+        host.AddChild(cp);
         int a = cp.Take(0, 1, 0, 0, 0, new Vector2(1, 0));
         int b = cp.Take(1, 5, 0, 0, 0, Vector2.Zero);
         int far = cp.Take(2, 30, 0, 0, 0, Vector2.Zero);     // voll, weiter weg als alle → abgelehnt
@@ -116,7 +119,7 @@ public static partial class TestRunner
         for (int k = 0; k < 600; k++) { cp.Bodies.Tick(0.016f, Vector3.Zero); cp.Debris.Tick(0.016f, Vector3.Zero); CorpsePhysics.Sync(sim.Corpses, sim.CorpseCount, cp.Bodies, CorpsePhysics.CorpseHalfH); }
         long alloc = GC.GetAllocatedBytesForCurrentThread() - a0;
         long spawned = cp.DebrisSpawned;
-        tree.Root.RemoveChild(cp); tree.Root.RemoveChild(player);
+        host.RemoveChild(cp); host.RemoveChild(player);
         bool unhooked = Structure.Broken == null;
         cp.Free(); player.Free();
         Check("Körperpool im Baum: Obergrenze/Verdrängung, Schlaf, Freigabe, Brocken nur für feste Bauteile, Haken ab und an, 0 B je Takt (10f/04d)",

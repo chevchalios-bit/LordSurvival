@@ -1,6 +1,6 @@
 # QS_CHECK – Gegner-KI: Flussfeld der Horde (Stufe 1 von 3)
 
-Branch `claude/project-thread-7n404a`. Stand 15.12.2026. Nur Teil (3) des Auftrags; Ragdoll (1), Trümmer (2) und PC-Messung (4) folgen.
+Branch `claude/project-thread-n2mzkf` (= 7n404a + main 1b29852). Stand 15.12.2026 nachmittags. Teile (1) Leichen, (2) Trümmer, (3) Flussfeld im Code; (4) PC-Messung angemeldet.
 
 ## Master-Abgleich (v19)
 - Kap. 10 „Wahrnehmung“: „Wege nach Geländeänderungen neu bewerten.“ → Feld rechnet bei Block-Schaltung (`StaticGrid.Version`) und spätestens alle 2 s neu.
@@ -15,8 +15,21 @@ Nur Verfolger (Chase) draußen, Spieler draußen, LOD 0/1, nicht auf Brücken/Tr
 Ohne Engine (dotnet, Release, 192×192): Aufbau 0,038 ms/Takt, 150 Abfragen 0,013 ms/Takt, 0 B Belegung. Messung im Spiel (Hordennacht ≥ 100 Zombies, Release) **steht aus**, geht über den Leistungsprüfer auf Lords PC.
 
 ## V (Verifikation)
-Neuer Test `FlowFieldTest` (5 Prüfungen): Lücke in fester Wand, zerstörbare Wand durchbrochen, Wand öffnet nach Block-Schaltung, 0 B, Zeitbudget. Einzeln ohne Godot gelaufen: 5/5. `dotnet build` des Spiels: 0 Fehler. **Volle Suite (-- --test) und Rauchtest nicht gelaufen** (Cloud ohne Godot-Editor).
+Neuer Test `FlowFieldTest` (5 Prüfungen): Lücke in fester Wand, zerstörbare Wand durchbrochen, Wand öffnet nach Block-Schaltung, 0 B, Zeitbudget. Einzeln ohne Godot gelaufen: 5/5. `dotnet build` des Spiels: 0 Fehler. Volle Suite und Rauchtest: siehe Abschnitt V2 unten.
 
 ## Stufe 2 (Zwischenstand): Körperpool für Ragdoll-Puppen und Trümmer
 `game/src/Physics/BodyPool.cs`: fester Pool von Jolt-Körpern (Standard 8, einstellbar), nur die Nächsten (MaxDist 40 m), voll → fernster weicht, Schläfer zuerst; Körper ruht 1,5 s → eingefroren (Schlafmodus), nach 12 s frei. Master v19 Kap. 10f „Bei Tod geht die Figur vollständig in die Ragdoll über“, Kap. 10e/10d Obergrenze. Test `BodyPoolPolicyTest` (Auswahlregel) ohne Godot grün.
-**Offen:** Anschluss an Leichen-Darstellung (ZombieRenderer) und an Blockzerstörung ist NICHT verdrahtet; Pool im Spiel ungeprüft (kein Godot in der Cloud). Zombies sind VAT ohne Skelett: die Puppe trägt nur Lage/Neigung der Leiche; echte Gliedmaßen-Ragdoll (PhysicalBone3D) braucht Skelett-Modelle.
+## Stufe 3: Pool angeschlossen (ae6ac1a, 9025f3c)
+
+| Funktion | Master v19 (wörtlich) | Umsetzung | Test |
+| --- | --- | --- | --- |
+| Leichenkörper | 10f Reaktionen: „Bei Tod geht die Figur vollständig in die Ragdoll über.“ / Umsetzung: „Hindernisse, Treppen und Gelände wirken auf das Fallen ein.“ | `Physics/CorpsePhysics.cs`: ZombieSim.Kill holt einen Platz (`ICorpseBodies.Take`), Stoß = letzter Treffer (Richtung × Wucht, ≤ 7 m/s), sonst vom Angreifer weg. Flacher Kasten 0,55×0,34×1,7 m, Kippen gesperrt; `Sync` schreibt Lage/Richtung je Physiktakt in `Corpse`, VAT zeigt weiter Umfallen/Liegen. Ring-Überlauf, `Clear`, neu belegter Platz → Leiche bleibt an letzter Stelle (Corpse.Body = Platz+1, 0 = fest, auch für geladene Leichen). | `CorpseBodyLink` (4 Prüfungen, Attrappe) |
+| Obergrenze | 10f Leistung: „Volle Ragdoll-Physik nur für nahe Zombies, Startwert 32 gleichzeitig.“ | Einstellung „Leichen- und Trümmerphysik“ (Reiter Bild): aus/8/16/32 Leichen, Standard 32; nur ≤ 40 m; voll → fernster/schlafender weicht | `BodyPoolLive`, `BodyPoolPolicyTest` |
+| Trümmer-Brocken | 04d: „Keine Einzelkörper je Block.“ (Netze bleiben zusammengefasst) / 10e Einstellungen in Stufen | `Structure.Broken` (statisch, nur gebaute Strukturen): je zerbrochenes Bauteil ein Brocken 0,36×0,24×0,30 m im Material des Teils, vom Spieler weg; Teppich/Glas/Möbel/Schutt nicht; 0/8/16/24 Brocken, ruhen → frei nach 8 s. Liegender Schutt (AddRubble) unverändert. | `BodyPoolLive` |
+| Speicher | 10d/Liste P: 0 B je Bild | Pools vorab, `Sync`/`Tick` ohne Belegung | `CorpseBodyLink`, `BodyPoolLive` (0 B) |
+| Messlauf | 10d/10e, LEISTUNG L8 | `LS_MESS_KAMPF=1` mit `--messlauf blutmond`: alle 0,3 s nächsten Jäger ≤ 20 m erschlagen (Treffer + Tod, Ersatz bei 55 m), alle 0,5 s ein Bauteil ≤ 40 m zerbrechen; Logzeile „KAMPF Messung“ alle 10 s | PC-Lauf |
+
+**Grenzen:** Kasten-Puppe, keine Gliedmaßen (VAT ohne Skelett) → Plan Skelett/Real Limbs: https://claude.ai/artifact/B55t1dQ7suj4G8wTYcFmBu. Leichenlage folgt dem Physiktakt (120 Hz) ohne Zwischenbild-Glättung; bewegt sich nur ≤ 1,2 s nach dem Tod. Brocken-Material ohne Bruchkanten-Textur (Bild-QS nach PC-Bild).
+
+## P Leistung (vorher/nachher)
+Cloud (headless): Abgleich 2000× über 256 Leichen 0 B; Pool-Takt 600× 0 B. Vorher: keine Körper. Nachher ungemessen im Spiel → PC: `--messlauf blutmond --sekunden 120` je ohne/mit `LS_MESS_KAMPF=1`, Release, Bildzeiten p99, Regel R (kein Bild > 13,99 ms), Physikzeit, Bytes je Bild; Vergleich Einstellung hoch vs. aus.

@@ -37,6 +37,14 @@ public sealed class FlowField
     public int Recenter = 24;
     /// <summary>Höchstalter (s) bis zum Neuaufbau, damit zerstörte Blöcke ohne MarkDirty auch auftauchen.</summary>
     public float MaxAge = 2f;
+    /// <summary>Höchstens so viele Zellabfragen (Sampler, Welt-Hindernisse/Wasser) je Aufruf: die teure Hälfte des Aufbaus (Code-QS-Fund 15.12.: 3000 Abfragen je Takt = p99 3 ms; 300 ≈ +0,4 ms).</summary>
+    public int SampleBudget = 300;
+    /// <summary>Zellen-Zwischenspeicher bleibt über Neuaufbauten erhalten, solange Fenster und Hindernisse gleich sind; spätestens nach so vielen Sekunden frisch.</summary>
+    public float CacheMaxAge = 8f;
+    private float _cacheAge;
+    private bool _cellsDirty = true;
+    private int _cacheOx = int.MinValue, _cacheOz = int.MinValue;
+    private int _samples;
 
     public FlowField(int size = 192)
     {
@@ -47,7 +55,7 @@ public sealed class FlowField
     }
 
     /// <summary>Block zerstört/gebaut: Feld bei nächster Gelegenheit neu rechnen.</summary>
-    public void MarkDirty() => _dirty = true;
+    public void MarkDirty() { _dirty = true; _cellsDirty = true; }
 
     public bool Valid => _hasFront;
 
@@ -56,7 +64,7 @@ public sealed class FlowField
     /// </summary>
     public void Update(float tx, float tz, float dt, int budget = 3000)
     {
-        _age += dt;
+        _age += dt; _cacheAge += dt;
         int cx = (int)MathF.Floor(tx), cz = (int)MathF.Floor(tz);
         if (!_building)
         {
@@ -74,7 +82,12 @@ public sealed class FlowField
         else { _bx = cx - half; _bz = cz - half; }
         _tx = cx; _tz = cz;
         Array.Fill(_back, Inf);
-        Array.Clear(_cost);
+        // Zellen nur neu abfragen, wenn sich Fenster oder Hindernisse geändert haben (Zielzelle ist in Cost gesondert frei)
+        if (_cellsDirty || _bx != _cacheOx || _bz != _cacheOz || _cacheAge > CacheMaxAge)
+        {
+            Array.Clear(_cost);
+            _cacheOx = _bx; _cacheOz = _bz; _cacheAge = 0; _cellsDirty = false;
+        }
         _heapN = 0;
         int ti = (cz - _bz) * Size + (cx - _bx);
         _back[ti] = 0;
@@ -85,7 +98,8 @@ public sealed class FlowField
     private void Run(int budget)
     {
         int n = Size, done = 0;
-        while (_heapN > 0 && done < budget)
+        _samples = 0;
+        while (_heapN > 0 && done < budget && _samples < SampleBudget)
         {
             long top = Pop();
             int d = (int)(top >> 24), idx = (int)(top & 0xFFFFFF);
@@ -124,10 +138,14 @@ public sealed class FlowField
     private byte Cost(int lx, int lz, int idx)
     {
         byte c = _cost[idx];
-        if (c != 0) return c;
-        c = Sampler == null ? Free : Sampler(_bx + lx, _bz + lz);
-        if (idx == (_tz - _bz) * Size + (_tx - _bx)) c = Free;   // Zielzelle immer erreichbar
-        return _cost[idx] = c;
+        if (c == 0)
+        {
+            _samples++;
+            c = Sampler == null ? Free : Sampler(_bx + lx, _bz + lz);
+            _cost[idx] = c;
+        }
+        if (idx == (_tz - _bz) * Size + (_tx - _bx)) return Free;   // Zielzelle immer erreichbar (nicht zwischenspeichern: Ziel wandert)
+        return c;
     }
 
     private static readonly int[] Dx = { 1, -1, 0, 0, 1, 1, -1, -1 };
