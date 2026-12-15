@@ -15,6 +15,27 @@ public partial class Main
         WandBruch.Steine.LadenAusSpiel();
         _wandSchutt = new WandSchutt { Name = "WandSchutt" };
         _worldRoot.AddChild(_wandSchutt);
+        Structure.Eingeschlagen -= WandBruchVfx;
+        Structure.Eingeschlagen += WandBruchVfx;
+    }
+
+    /// <summary>Staub und Splitter je Baustoff (Lord 15.12. 22:34): Treffer-Ausstoß auf der Schlagseite, bei größerem Ausbruch eine Staubwolke mit Brocken,
+    /// nach Durchbruch auch auf der Gegenseite. Vorhandene Effekte des VFX-Systems (VfxCatalog.Impact/Break je Oberfläche).</summary>
+    private static void WandBruchVfx(Structure st, BruchErgebnis r)
+    {
+        var vfx = LordSurvival.Vfx.VfxSystem.I;
+        if (vfx == null || r.Treffer < 0) return;
+        var k = st.Pieces[r.Treffer];
+        var kind = k.Block >= 0 ? Fracture.BreakOf((BMat)k.Block) : Fracture.BreakOf(k.Mat);
+        var s = kind switch
+        {
+            Fracture.Break.Holz => LordSurvival.Vfx.Surface.Wood, Fracture.Break.Ziegel => LordSurvival.Vfx.Surface.Brick,
+            Fracture.Break.Metall => LordSurvival.Vfx.Surface.Metal, _ => LordSurvival.Vfx.Surface.Concrete,
+        };
+        float groesse = Mathf.Max(0.3f, Mathf.Pow(r.SchuttVolumen, 1f / 3f) * 1.6f);
+        vfx.Impact(r.E.Punkt, r.Normale, r.E.Richtung, s, Mathf.Clamp(0.3f + groesse, 0.3f, 1f));
+        if (r.SchuttVolumen > 0.01f || r.E.Art == EinschlagArt.Explosion) vfx.Break(r.E.Punkt + r.Normale * 0.3f, s, groesse);
+        if (r.Durch) vfx.Break(r.E.Punkt - r.Normale * 1.2f, s, groesse * 0.7f);
     }
 
     private void WandBruchSpeichern(SaveData d)
