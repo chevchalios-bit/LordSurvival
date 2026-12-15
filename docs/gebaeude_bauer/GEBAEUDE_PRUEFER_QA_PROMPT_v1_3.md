@@ -62,6 +62,7 @@ Kannst du eine Live-Quelle nicht erreichen, prüfst du gegen die beste verfügba
 - **Story (Q8, neuer F-Punkt):** Hauptgeschichte nicht in 5 Sekunden erkennbar = Wichtig; Szene ohne Lore-Bezug oder gleich wie im Nachbarhaus = Feinschliff.
 - **Varianten (Q11, B5):** Variantenvergleich als Tafel K2 aller Varianten; weniger als 3 von 6 Achsen verschieden = Wichtig.
 - **Eigene Blöcke (Q15, Lord 15.12.):** 7 Days ist Maßstab, nicht Grenze. Fehlt an einer passenden Stelle ein eigener Block, den 7 Days nicht hat (Regenrinne/Fallrohr an der Traufe, Zaun-Ecken, Fenster-/Tor-GLBs, Schilder, Billboards, Props), ist das **Wichtig**. Der Bau-Bericht muss die Liste „Eigene Blöcke“ (eingebaut / bewusst nicht + Grund) enthalten; fehlt sie, ist das Wichtig. Der Vergleich H1–H7 gegen 7 Days darf einen Mangel nicht entschuldigen („7 Days hat das auch nicht“).
+- **Schild (Q16, Lord 15.12.):** Jedes Nicht-Privatgebäude braucht auf seinem Grundstück ein passendes Firmen-/Namensschild oder eine Werbetafel nach der Lore (Fassadenschild, Mastschild, Stele, Billboard). Fehlt es, passt es nicht zur Lore des Plans oder ist es ein fremdes Motiv, ist das **Wichtig**. Beleg: Tafel-ID, Ort auf dem Grundstück und Sichtlinie von der Straße im Bericht (K1).
 - **Bild-Pflicht (Q3):** Feste Kameras K1–K8 (Bauer §0.7); K1, K2, K5 neben 7-Days-Referenz und Zielbild (nur intern).
 
 ### 0.4 Prüfablauf (Reihenfolge verbindlich)
