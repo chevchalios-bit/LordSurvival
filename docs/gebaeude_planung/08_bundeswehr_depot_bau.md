@@ -32,3 +32,6 @@ Rolltor 5×4 ✓/3×3 ✓, Bunkertüren ✓ (`bunker_tueren` 4), Bunkertor ✓, 
 | DP-15 | Fahrzeuge: Mil-Lkw ✓ roh (Sketchfab CC BY `militaer_lkw`, Wrack), Kübel/Pritsche – nur mit Modell | B (Modell) |
 | DP-16 | Ruine: durchbrochener Zaun, eingestürzte Halle (Tonnendach-Bögen), schiefer Wachturm, umgestürzter Mast | A |
 | DP-17 | BunkerTop (optional): `ls_block_bunker_zugang_schuppen_*`, `_lueftungsschacht_1x2`, Tür Stufe 3/4 ✓ | C (nur bei Zuteilung) |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

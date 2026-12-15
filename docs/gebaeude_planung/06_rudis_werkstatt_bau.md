@@ -85,3 +85,8 @@ Gilt zusätzlich zu den Basisblöcken (Dachrinne Basis-Code, siehe Block-Designe
 | Hausnummer | Büro-Wand | „5“ (Am Sportplatz 5) am Lore-Ort | Deko `Hausnummer` (Fab roh) |
 | Verbotsschild, Parkplatz-Schild (Kunden) | Hof | generisch | WS-16 |
 Alle Schilder verwittert, verblasst (S19 a, nichts leuchtet), in Zerstört schief/abgerissen, Völlig zerstört nur Pfosten.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.
+
+**Korrektur 15.12. 12:10 (Lord):** Hebebühne passte nicht in den 9×2-m-Streifen. Werkhalle jetzt 10×11 m mit zwei Hebebühnen (je 2,8×5,2 m plus Auto) im hinteren Teil, davor ≥ 3,8 m Rangierfläche hinter dem Rolltor 4×3, Reifenregal an der Rückwand, Werkbank an der Ostwand; Büro 5×8 mit Obergeschoss, Vordach 10×3. Siehe bilder_v3/06.png.

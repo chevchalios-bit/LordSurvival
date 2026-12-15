@@ -31,3 +31,6 @@ Hallen-Set (BM-03..05), Schaufenster, Rolltor, Regalfamilie (BM-06), Rinnen, Lü
 | BB-06 | `ls_block_freilager_ueberdachung_*`, `_zementmischer_1x1`, `_schubkarre_1x1`, `_leiterwand_1x2` | B |
 | BB-07 | Ruine je Betrieb | A |
 Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -40,3 +40,6 @@ Scheunentor 4×3/5×3 ✓ (Flügel), Stalltür 1×2 ✓, Hoftor 3×1/4×1 ✓ + 
 | BH-20 | `ls_block_obstbaum_stuetze_*`, Bank vorm Haus, `ls_block_wäscheleine_pfosten_1x1` | | C |
 | BH-21 | Ruine-Varianten: eingestürzte Scheune (Dach + Binder), Tor aus Angeln, Hofladen umgestürzt, Kaminruine | | A |
 | BH-22 | Vollblock-Sets Hofladen/Stall: Holz-Stülpschalung, Putz, Ziegelsockel (Ecken/T/Ende, Fenster-/Türblöcke) | | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

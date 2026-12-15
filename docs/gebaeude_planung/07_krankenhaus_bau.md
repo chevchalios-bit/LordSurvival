@@ -32,3 +32,6 @@ Automatik-Schiebetür 2×2 ✓, Doppeltür ✓, Innentür ✓, Sicherheits-/Bunk
 | KH-15 | `ls_block_krankenwagen_zufahrt_markierung` Decals, `_poller_*`, `_heli_pad_markierung_8x8` (nur Plan 52, Lore: Heli-Pad) | B |
 | KH-16 | Ruine: Dacheinbrüche, ausgebrannter Flügel (Ruß), Betonskelett, Schornsteinstumpf | A |
 | KH-17 | Streugut: Akten, Infusionsbeutel, Rollstuhl umgekippt, Zettel (Textfragmente nur Lore-Vokabular) | C |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

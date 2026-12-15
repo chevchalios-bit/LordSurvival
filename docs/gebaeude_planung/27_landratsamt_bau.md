@@ -29,3 +29,6 @@ Säulenportal-Set, Freitreppe breit, Risalit-Giebel, Mansard/Walm-Dach, Fahnenma
 | LA-08 | `ls_block_plakat_aufschwung_2030_*`, `_aushang_gesundheitsamt_1x1` (Lore-Wortlaut) | A |
 | LA-09 | Ruine: Dach/Wände teils offen, Fenster kaputt, Säulenportal eingestürzt | A |
 Archiv-/Büromöbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

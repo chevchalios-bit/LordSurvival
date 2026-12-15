@@ -41,3 +41,6 @@ Rinnen/Fallrohre + Regentonne, Terrassen-/Veranda-Geländer, Vorzelt-Block, Carp
 | MH-10 | `ls_block_decal_kiesweg_*`, `_moos_dach_*`, `_flechten_wand_*` | B |
 | MH-11 | Ruinen: Dacheinbruch Blech, Wandlöcher, umgestürztes Mobilheim (Zustände MH-02/03), Fundamentstreifen | A |
 Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -54,3 +54,19 @@ Alle Gebäude immer Vollblock (auch Kirche, Krankenhaus, Wohnhäuser). Möbel am
 Neue Blätter: 11 Waffen Falk, 14 Mobilheimpark, 15 Baumarkt, 16 Army Surplus, 17 Schröder Baustoffe, 18 Bahnhof, 49b Haustypen-Tafel (26 Typen, Variationsachsen). Offen: BuildingKind `Station` (POI-Designer), Gleis-Familie (Lords Entscheid).
 
 Blätter 19, 20, 21, 24, 26, 27, 28, 29, 30, 31 am 15.12. ~12:00 ergänzt (Vollgas). Stand: 33 Blätter. Nächste: 33–48, 50–78 (nach Typ gebündelt).
+
+Blätter 33–40 am 15.12. ~12:30 ergänzt. Nächste: 41–48, 50–78.
+
+Blätter 41–48 am 15.12. ~13:00 ergänzt (Stand 49 Blätter inkl. 49b). Nächste: 50–78 (gebündelt).
+
+Blätter 50–60 am 15.12. ~13:30 ergänzt. Nächste: 61–78.
+
+Blätter 61–69 am 15.12. ~14:00 ergänzt. Nächste: 70–78.
+
+Blätter 70–78 am 15.12. ~14:30 ergänzt: **alle 78 Lore-Pläne haben jetzt ein Bau-Blatt** (Ausnahmen: 05b/07b Teile von 05/07, Blatt 49b Haustypen). Nächste: Gesamt-Abgleich mit Block-Bauer-Katalog, gemeinsame Familienliste (FEHLLISTE_FAMILIEN.md).
+
+## Lord 15.12. 11:43 – Boden, Grundstücksformen, Ebenen
+Asphalt/Schotter überall wo sinnvoll, beliebige Grundstücksgrößen/-formen, Geschosse und Keller mit Treppen/Aufzug. Siehe FEHLLISTE_MASTER §9. Bilder v2: `bilder_v2/` (alle 80 Blätter mit Lageplan, Ebenen, Ansicht).
+
+- **Lord 15.12. 12:03 Maßprüfung:** Ausstattung muss real in die Fläche passen (Hebebühne mit Auto, Fahrzeug, Regal, Bett, Bänke). Gilt für alle Gebäude, Regeln und Richtwerte in `MASSPRUEFUNG.md`; jedes Bau-Blatt hat Abschnitt 6.
+- **Lord 15.12. 11:49–12:02:** keine Schuhkartons (gegliederte Baukörper, Dachlandschaft), Isometrie je Blatt, Asphalt/Kies/Pflaster und viel Grundstücks-Deko. Stand: bilder_v3 (6 Blätter), Rest noch bilder_v2.

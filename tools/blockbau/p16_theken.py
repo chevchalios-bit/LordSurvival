@@ -8,31 +8,49 @@ import p7_familien as p7
 import pbr_tex as T
 OUT = next((a for a in sys.argv[1:] if os.sep in a or "/" in a), r"I:\LordSurvival\_neue_bloecke\welle32_theken\glb")
 p7.OUT = OUT; os.makedirs(OUT, exist_ok=True)
+CC0 = "I:/LordSurvival/_quellen/texturen/ambientcg_cc0/entpackt/"
 BASIS = "I:/LordSurvival/_projektablage/assets/texturen/materialien_1k/"
 import json, io
 from PIL import Image
 _cache = {}
+TEXN = 512
 def foto(name, zust, tag, tint=None):
     """Echte Foto-PBR (Megascans/Fab, Lords Bibliothek, metrisch skaliert ueber uv_skala_je_meter). Verwittert = Foto + prozeduraler Overlay (Schmutzlaeufer, Bodendreck, Abdunklung)."""
     key = (name, zust, tint)
     if key in _cache: return _cache[key]
-    d = BASIS + name + "/"; j = json.load(open(d + "material.json", encoding="utf-8"))
-    al = Image.open(d + "albedo.jpg").convert("RGB"); nm = open(d + "normal_gl.jpg", "rb").read(); orm = Image.open(d + "orm.jpg").convert("RGB")
+    if name.startswith("cc0:"):   # ambientCG (CC0), lokal entpackt; Name "cc0:<ID>:<Kachelgroesse m>"
+        _, mid, msz = name.split(":"); d = CC0 + mid + "/" + mid + "_1K-JPG_"
+        al = Image.open(d + "Color.jpg").convert("RGB"); nm = Image.open(d + "NormalGL.jpg").convert("RGB")
+        ro = np.asarray(Image.open(d + "Roughness.jpg").convert("L"), np.float32)
+        ao = np.asarray(Image.open(d + "AmbientOcclusion.jpg").convert("L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
+        me = np.asarray(Image.open(d + "Metalness.jpg").convert("L"), np.float32) if os.path.exists(d + "Metalness.jpg") else np.zeros_like(ro)
+        orm = Image.fromarray(np.stack([ao, ro, me], -1).astype(np.uint8)); j = {"uv_skala_je_meter": [1.0 / float(msz)]}
+    else:
+        d = BASIS + name + "/"; j = json.load(open(d + "material.json", encoding="utf-8"))
+        al = Image.open(d + "albedo.jpg").convert("RGB"); nm = open(d + "normal_gl.jpg", "rb").read(); orm = Image.open(d + "orm.jpg").convert("RGB")
     if tint:   # Fotomaterial umfaerben: Luminanz bleibt (Fugen, Kratzer, Glasur), Farbe wird die Zielfarbe
         lum = np.asarray(al.convert("L"), np.float32) / 255.0; lum = np.clip((lum - lum.min()) / max(lum.max() - lum.min(), 1e-3), 0, 1) ** 0.8
         al = Image.fromarray(np.clip((0.35 + 0.65 * lum)[..., None] * np.array(tint, np.float32), 0, 255).astype(np.uint8))
     if zust == "verwittert":
-        n = al.size[0]; rng = np.random.default_rng(abs(hash(name)) % 1000); a = np.asarray(al, np.float32)
-        dirt = np.clip(T._runs(rng, n, 30) * 0.7 + T._gradient_bottom(n, 2.5) * 0.45, 0, 1)
-        rust = np.clip(T._runs(rng, n, 26) * 1.0, 0, 1) * (T._gradient_bottom(n, 1.2) + 0.2)
-        blot = T._noise(rng, n, 10) * 0.6 + T._noise(rng, n, 40) * 0.4
-        a = a * (0.62 + 0.5 * blot[..., None]) * (1 - dirt[..., None] * 0.8) * 0.85
+        a = np.asarray(al, np.float32); hh, ww = a.shape[:2]; n = max(hh, ww); rng = np.random.default_rng(abs(hash(name)) % 1000)
+        dirt = np.clip(T._runs(rng, n, 30) * 0.7 + T._gradient_bottom(n, 2.5) * 0.45, 0, 1)[:hh, :ww]
+        rust = (np.clip(T._runs(rng, n, 26) * 1.0, 0, 1) * (T._gradient_bottom(n, 1.2) + 0.2))[:hh, :ww]
+        blot = (T._noise(rng, n, 10) * 0.6 + T._noise(rng, n, 40) * 0.4)[:hh, :ww]
+        a = a * (0.5 + 0.65 * blot[..., None]) * (1 - dirt[..., None] * 1.0) * 0.8
         a = a * (1 - rust[..., None] * 0.5) + np.array([110, 62, 32], np.float32) * (rust * 0.5)[..., None]
         al = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         o = np.asarray(orm, np.float32); o[..., 1] = np.clip(o[..., 1] + dirt * 60, 0, 255); orm = Image.fromarray(o.astype(np.uint8))
-    def jpg(im): b = io.BytesIO(); im.save(b, "JPEG", quality=90); return b.getvalue()
-    m = Mat("ls_" + name + ("_t" if tint else "") + ("_v" if zust == "verwittert" else ""), name, custom=(jpg(al), nm, jpg(orm)), metal=1.0, rough=1.0, uv=float(j["uv_skala_je_meter"][0]))
+    def jpg(im):
+        if im.size[0] > TEXN: im = im.resize((TEXN, max(1, im.size[1] * TEXN // im.size[0])), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, "JPEG", quality=82); return b.getvalue()
+    m = Mat("ls_" + name + ("_t" if tint else "") + ("_v" if zust == "verwittert" else ""), name, custom=(jpg(al), nmj(nm), jpg(orm)), metal=1.0, rough=1.0, uv=float(j["uv_skala_je_meter"][0]))
     _cache[key] = m; return m
+def nmj(nm):
+    if isinstance(nm, bytes): return nm
+    return jpg_(nm)
+def jpg_(im):
+    if im.size[0] > TEXN: im = im.resize((TEXN, max(1, im.size[1] * TEXN // im.size[0])), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=85); return b.getvalue()
 def laminat(rgb, zust, seed=1, n=256):
     """Einfarbiges HPL/Laminat/Lack: Farbe + feine Aufrauhung; verwittert = verblasst, Griffzonen heller, Schmutzlaeufer. Keine Wolken."""
     key = ("laminat", rgb, zust)
@@ -41,7 +59,7 @@ def laminat(rgb, zust, seed=1, n=256):
     a = np.ones((n, n, 3), np.float32) * np.array(rgb, np.float32) * (0.985 + 0.03 * rng.random((n, n)))[..., None]
     if v:
         g = a.mean(axis=2, keepdims=True); a = a * 0.55 + g * 0.45; a = np.clip(a * 1.05 + 6, 0, 255)           # verblasst
-        fl = T._noise(rng, n, 6) * 0.5 + T._noise(rng, n, 24) * 0.5; dirt = np.clip(T._gradient_bottom(n, 3) * 0.6 + (fl - 0.5) * 0.5, 0, 1); a *= (1 - dirt[..., None] * 0.5)
+        fl = T._noise(rng, n, 30); dirt = np.clip(T._gradient_bottom(n, 3) * 0.7 + (fl - 0.5) * 0.18, 0, 1); a *= (1 - dirt[..., None] * 0.45)
     def jpg(arr): b = io.BytesIO(); Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(b, "JPEG", quality=92); return b.getvalue()
     nrm = np.zeros((n, n, 3), np.float32); nrm[..., 0] = 128; nrm[..., 1] = 128; nrm[..., 2] = 255
     orm = np.zeros((n, n, 3), np.float32); orm[..., 0] = 255; orm[..., 1] = (0.38 + (0.25 if v else 0.0)) * 255; orm[..., 2] = 0
@@ -51,10 +69,10 @@ def satz(zust):
     f = lambda n: foto(n, zust, n)
     return dict(
         l_anthrazit=laminat((64, 66, 70), zust, 1), l_weiss=laminat((226, 228, 226), zust, 2), l_graphit=laminat((78, 80, 84), zust, 3), l_creme=laminat((218, 208, 180), zust, 4), l_grau=laminat((150, 154, 156), zust, 5),
-        holz=f("holz_wooden_planks_ueynbafew"), holz_hell=f("holz_wood_planks_throbglfw"),
-        kunststein=foto("beton_smooth_concrete_pjtbc0", zust, "", (226, 214, 190)),
-        granit=f("fliesen_black_marble_tiles_tkogehsi"), marmor=f("fliesen_marble_tiles_tjemebuew"),
-        edel=f("metall_metal_sheet_tlbmdexn"), alu=foto("metall_forged_metal_tgtldcqaw", zust, "", (190, 192, 196)))
+        holz=foto("cc0:Wood089:0.45", zust, "", (176, 112, 66)), holz_hell=foto("cc0:WoodFloor064:1.0", zust, "", (205, 160, 105)),
+        kunststein=foto("cc0:Concrete034:2.0", zust, "", (222, 208, 182)),
+        granit=foto("cc0:Granite002A:1.0", zust, "", (60, 60, 66)), marmor=foto("cc0:Terrazzo013:1.0", zust, ""),
+        edel=foto("cc0:Metal009:0.3", zust, "", (222, 225, 229)), alu=foto("cc0:Metal009:0.3", zust, "", (200, 204, 210)))
 def stile(z):
     s = satz(z)
     return {"baeckerei_glas": dict(korpus=s["l_anthrazit"], platte=s["kunststein"], aufsatz="glas", hoehe=1.1),
@@ -63,7 +81,7 @@ def stile(z):
             "metzger_vitrine": dict(korpus=s["l_weiss"], platte=s["edel"], aufsatz="glas", hoehe=1.05),
             "kasse": dict(korpus=s["l_graphit"], platte=s["l_grau"], aufsatz="keiner", hoehe=1.0),
             "annahme": dict(korpus=s["l_anthrazit"], platte=s["holz_hell"], aufsatz="keiner", hoehe=1.1)}
-SCHR = foto("metall_forged_metal_tgtldcqaw", "heil", "")
+SCHR = foto("cc0:Metal009:0.3", "heil", "", (215, 218, 222))
 
 import p2_ausstattung as p2
 PREIS = Mat("ls_preisschild", "preis", custom=p2.flach_textur((236, 230, 196), ("1,20",), (30, 30, 30), (60, 60, 60), W=256, H=128, verwittert=True, seed=3), metal=0.0, rough=1.0)
@@ -106,11 +124,7 @@ def fertig(name, m, **kw):
     for st, d in p7.STILE.items():
         if st in name: h = d["hoehe"]
     if "klappe" in name: _orig_fertig(name, m, **kw); return
-    # Schraubenkoepfe (Halbkugel ~ kurze Rohre) entlang der Sockel-/Rahmenkante an der Vorderseite
     z0 = 0.72
-    for x in np.arange(lo[0] + 0.07, hi[0] - 0.05, 0.12)[:9]:
-        for y in (0.16, h - 0.1):
-            m.tube(SCHR, (x, y, z0 + 0.018), (x, y, z0 + 0.026), 0.006, segs=6, col=False)
     # Typenschild (Messing-Optik) rechts unten, Gravur durch Fasen angedeutet
     m.box(SCHR, hi[0] - 0.19, hi[0] - 0.05, 0.22, 0.27, z0 + 0.018, z0 + 0.021, ch=0.001, col=False)
     for dx in (0.01, 0.13):

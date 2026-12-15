@@ -47,3 +47,6 @@ Gasthof-Tresen mit Zapfanlage ✓, Brauerei-Fasslager ✓ + Sudkessel ✓ (Deko 
 | GH-16 | `ls_block_brunnen_dorfplatz_3x3` (Zielbild Z32, = BH-11-Variante) | B |
 | GH-17 | `ls_block_kegelbahn_1x8` (Deko Keller, optional), `ls_block_bierkeller_tuer_2x2` + Fasslager ✓ | C |
 | GH-18 | Ruine: eingestürzter Saal, zerbrochener Hirsch-Ausleger, Kaminruine, Biergarten-Zaun nieder | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

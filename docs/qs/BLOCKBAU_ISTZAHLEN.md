@@ -1,17 +1,18 @@
-# Block-Ist-Zahlen (Block-Bauer, Stand 15.12.2026 12:01)
+# Block-Ist-Zahlen (Block-Bauer, Stand 15.12.2026 13:19)
 
 Quelle: `LORDSURVIVAL_BLOCK_MASTERKATALOG.json` (nur aktive Baublöcke/Zäune/Schienen/Bunker, Status nicht zurückgezogen). Erzeugt von `tools/blockbau_istzahlen.py`.
 Zählung: **Blöcke** = Katalogeinträge (jede ID). **Basen** = verschiedene Grundblöcke (ID ohne Zustandssuffix, Größe, Variantenbuchstabe). **Zustände je Basis** = Mittelwert. „Dünn“ = Basen mit nur 1 Zustand (Nachrüstziel: mind. 3 Zustände, mind. 3 Geometrievarianten je häufiger Familie).
 
-Gesamt: **1189 aktive Blöcke**, 149 zurückgezogen (nicht AAA, durch Eigenbau/Fab ersetzt).
+Gesamt: **1329 aktive Blöcke**, 149 zurückgezogen (nicht AAA, durch Eigenbau/Fab ersetzt).
 
 | Familie | Blöcke | Basen | Ø Zustände/Basis | Basen nur 1 Zustand | häufigste Zustände |
 |---|---:|---:|---:|---:|---|
 | Theken/Gastro | 449 | 167 | 2.2 | 23 | heil 154, verwittert 144, beschaedigt 72, offen 66, zerbrochen 12, rostig 1 |
+| Dach/Fassade/Wand | 208 | 122 | 1.7 | 94 | heil 124, beschaedigt 28, verwittert 28, zerstoert 28 |
 | Sonstiges | 117 | 112 | 1.0 | 109 | heil 113, beschaedigt 1, zerbrochen 1, offen 1, zerstoert 1 |
 | Tueren | 108 | 58 | 1.8 | 20 | heil 58, verwittert 36, beschaedigt 12, offen 2 |
-| Dach/Fassade/Wand | 96 | 94 | 1.0 | 94 | heil 96 |
 | Vordach/Stuetzen | 56 | 40 | 1.2 | 32 | heil 47, beschaedigt 5, schief 3, zerbrochen 1 |
+| Fenster/Glas | 55 | 29 | 1.9 | 17 | heil 29, beschaedigt 7, verwittert 7, zerstoert 7, zerbrochen 3, loch 1 |
 | Industrie/Bau | 51 | 49 | 1.0 | 49 | heil 51 |
 | Props/Haushalt | 43 | 42 | 1.0 | 42 | heil 40, rostig 2, verwittert 1 |
 | Zaun/Mauer | 36 | 36 | 1.0 | 36 | heil 36 |
@@ -20,7 +21,6 @@ Gesamt: **1189 aktive Blöcke**, 149 zurückgezogen (nicht AAA, durch Eigenbau/F
 | Tankstelle/Werkstatt | 31 | 31 | 1.0 | 31 | heil 27, verwittert 3, rostig 1 |
 | Grabstein/Friedhof | 30 | 9 | 3.3 | 2 | dunkel 7, hell 7, moosig 7, zerstoert 7, heil 2 |
 | Leuchten/Lampen | 28 | 16 | 1.6 | 8 | heil 17, zerbrochen 7, defekt 2, abgehaengt 1, rostig 1 |
-| Fenster/Glas | 27 | 22 | 1.2 | 17 | heil 22, zerbrochen 3, loch 1, offen 1 |
 | Strasse/Stadt | 24 | 24 | 1.0 | 24 | heil 24 |
 | Kirche | 13 | 13 | 1.0 | 13 | heil 13 |
 | Natur/Garten | 8 | 8 | 1.0 | 8 | heil 8 |
@@ -30,12 +30,12 @@ Gesamt: **1189 aktive Blöcke**, 149 zurückgezogen (nicht AAA, durch Eigenbau/F
 
 | Zustand | Blöcke |
 |---|---:|
-| heil | 767 |
-| verwittert | 184 |
-| beschaedigt | 90 |
+| heil | 802 |
+| verwittert | 219 |
+| beschaedigt | 125 |
 | offen | 70 |
+| zerstoert | 43 |
 | zerbrochen | 24 |
-| zerstoert | 8 |
 | schief | 7 |
 | dunkel | 7 |
 | hell | 7 |
@@ -55,7 +55,7 @@ Gesamt: **1189 aktive Blöcke**, 149 zurückgezogen (nicht AAA, durch Eigenbau/F
 ## Dünne Familien (Nachrüstliste, je Basis nur 1 Zustand), Auszug
 
 - **Sonstiges**: 109 von 112 Basen einzeln, z. B. amboss_staender, amt_buergerschalter, arkade_pfeiler_klinker, arkade_pfeiler_putz, automat_getraenke, bodenluke_holz, bohrmaschine, boombox, brauerei_sudkessel, briefkasten_anlage
-- **Dach/Fassade/Wand**: 94 von 94 Basen einzeln, z. B. ablaufrinne_ecke, ablaufrinne_gerade, ablaufrinne_t, abschlussprofil_fassade, amt_aktenschrank_wand, attika_aussenecke, attika_ende_links, attika_ende_rechts, attika_gerade, attika_innenecke
+- **Dach/Fassade/Wand**: 94 von 122 Basen einzeln, z. B. ablaufrinne_ecke, ablaufrinne_gerade, ablaufrinne_t, abschlussprofil_fassade, amt_aktenschrank_wand, attika_aussenecke, attika_ende_links, attika_ende_rechts, attika_gerade, attika_innenecke
 - **Industrie/Bau**: 49 von 49 Basen einzeln, z. B. abbruchhammer, baustellen_geruest, baustellen_schuttrutsche, baustrom_verteiler, beton_anker, betonmischer, bewehrungsschere, bunker_luke_stahl, foerderband_segment, gleis_beton_bogen45
 - **Props/Haushalt**: 42 von 42 Basen einzeln, z. B. aktenschrank_gruen, bank_dorf, boiler_alt, eimer_holz, einkaufskorb, elektroherd, etagenbett, farbeimer, gericht_richterbank, herd_alt
 - **Zaun/Mauer**: 36 von 36 Basen einzeln, z. B. bahnuebergang_schranke_2m, bahnuebergang_schranke_3m, bahnuebergang_schranke_4m, betonzaun_sockel_ecke, betonzaun_sockel_ende, betonzaun_sockel_gerade, elektrozaun_pfosten, gelaender_stahl_ecke, gitterrost_steg, jva_gitterwand
@@ -65,7 +65,7 @@ Gesamt: **1189 aktive Blöcke**, 149 zurückgezogen (nicht AAA, durch Eigenbau/F
 
 ## Marke: je Blockstamm mind. 4 Geometrie-Varianten und 3 Zustände (Lord 15.12.)
 
-Blockstamm = erster Namensteil der Basis-ID (Varianten = verschiedene Basen mit diesem Stamm). Aktuell **275 von 278 Stämmen unter der Marke**.
+Blockstamm = erster Namensteil der Basis-ID (Varianten = verschiedene Basen mit diesem Stamm). Aktuell **275 von 279 Stämmen unter der Marke**.
 
 | Familie | Stämme | davon unter Marke | Beispiele (Stamm: Varianten/Zustände) |
 |---|---:|---:|---|
@@ -76,7 +76,7 @@ Blockstamm = erster Namensteil der Basis-ID (Varianten = verschiedene Basen mit 
 | Industrie/Bau | 20 | 20 | foerderband: 1/1, notleiter: 1/1, silo: 1/1, stahltreppe: 1/1, baustrom: 1/1 |
 | Tueren | 17 | 17 | tresortuer: 1/1, doppeltuer: 1/1, haustuer: 1/1, innentuer: 1/1, sicherheitstuer: 1/1 |
 | Leuchten/Lampen | 14 | 13 | laterne: 1/1, strassenlampe: 1/1, leuchtstofflampe: 1/1, haengeleuchte: 1/1, schottleuchte: 1/1 |
-| Fenster/Glas | 11 | 11 | fensterladen: 1/1, laden: 1/1, schaufenster: 1/1, oberlicht: 1/2, dachfenster: 1/2 |
+| Fenster/Glas | 12 | 11 | fensterladen: 1/1, laden: 1/1, schaufenster: 1/1, oberlicht: 1/2, dachfenster: 1/2 |
 | Strasse/Stadt | 11 | 11 | muelltonnenbox: 1/1, bushaltestelle: 1/1, muellcontainer: 1/1, parkschein: 1/1, telefonzelle: 1/1 |
 | Tore/Rolltore | 11 | 11 | scheunentor: 1/1, schiebetor: 1/1, feuerwehr: 1/1, bunkertor: 1/1, hallentor: 1/2 |
 | Zaun/Mauer | 11 | 11 | stacheldrahtrolle: 1/1, scherengitter: 1/1, gitterrost: 1/1, stacheldraht: 1/1, elektrozaun: 1/1 |

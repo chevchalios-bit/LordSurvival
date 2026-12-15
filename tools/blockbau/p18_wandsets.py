@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""P18 Vollblock-Wandsets (Familie 2): Klinker (einzeln geformte Steine mit Fuge), Putz grau/ocker (Zellen, Sockelband, Risse, Abplatzer mit Mauerwerk darunter),
+Beton (Schalungstafeln, Ankerloecher, Bewehrung bei Abplatzung), Holz (Stuelpschalung), Fliese (Einzelfliesen mit Fuge), Wellblech (Trapezprofil).
+Formen: voll, sockel, ende, ecke, fenster. Zustaende: heil, verwittert, beschaedigt (Fehlstellen, Risse, versetzte Teile), zerstoert (Durchbruch, echte Luecke in der Kollision).
+Block = 1 x 1 x 1 m, Aussenseite +Z, Ursprung unten Mitte. Aufruf: python p18_wandsets.py [ausgabeordner] [art ...]"""
+import sys, os, math, zlib
+import numpy as np
+from glbbau import Mesh, write_glb
+import p2_ausstattung as p2
+import cc0mat as C
+
+OUT = next((a for a in sys.argv[1:] if os.sep in a or "/" in a), r"I:\LordSurvival\_neue_bloecke\welle34_wandsets\glb")
+os.makedirs(OUT, exist_ok=True)
+ARTEN = [a for a in sys.argv[1:] if a.isalpha() or "_" in a and os.sep not in a and "/" not in a]
+LOG = []
+FORMEN = ["voll", "sockel", "ende", "ecke", "fenster"]
+ZUST = ["heil", "verwittert", "beschaedigt", "zerstoert"]
+ZC = 0.49      # Kernflaeche (Fugen/Mauergrund), Reliefschicht liegt davor bis 0.5
+FENSTER = (-0.28, 0.28, 0.22, 0.78)     # Oeffnung x0,x1,y0,y1
+
+
+def fertig(name, m):
+    r = write_glb(os.path.join(OUT, name + ".glb"), name, m); LOG.append(r)
+    print(r["name"], r["dreiecke"], "Dreiecke", round(r["bytes"] / 1e6, 2), "MB", flush=True)
+
+
+def rect_in(x, y, r): return r[0] <= x <= r[2] and r[1] <= y <= r[3]
+def hit(b, rects): return any(not (b[2] <= r[0] or b[0] >= r[2] or b[3] <= r[1] or b[1] >= r[3]) for r in rects)
+
+
+# ---------------- Oberflaechen (lokale Koordinaten: Flaeche +Z bei z=0.5, x -0.5..0.5, y 0..1) ----------------
+def klinker(m, M, rng, excl, amp, off0=0.0, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, versetzt=0, rot=False):
+    pitch = 1.0 / 11; bl = 0.24; gap = 0.01; bh = pitch - gap
+    for i in range(11):
+        by0 = i * pitch + gap / 2; by1 = by0 + bh
+        off = (0.125 if (i + int(off0 * 100)) % 2 else 0.0)
+        x = -0.5 - 0.25 + off
+        while x < 0.5:
+            bx0 = max(x, -0.5); bx1 = min(x + bl, 0.5); x += bl + gap
+            if bx1 - bx0 < 0.04: continue
+            b = (bx0, by0, bx1, by1)
+            if b[2] <= x0 or b[0] >= x1 or b[3] <= y0 or b[1] >= y1: continue
+            if hit(b, excl): continue
+            dz = amp * rng.random(); mt = M[int(rng.integers(len(M)))]
+            ch = 0.003
+            m.box(mt, bx0, bx1, by0 + rng.normal(0, 0.0006), by1, ZC - 0.012 + dz * 0.4, 0.5 - 0.002 + dz, ch=ch, col=False)
+
+
+def zellen(m, mt, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, n=8, z0=0.485, z1=0.5, dz=None, rng=None):
+    c = 1.0 / n
+    for i in range(n):
+        for j in range(n):
+            b = (-0.5 + i * c, j * c, -0.5 + (i + 1) * c, (j + 1) * c)
+            if b[2] <= x0 + 1e-6 or b[0] >= x1 - 1e-6 or b[3] <= y0 + 1e-6 or b[1] >= y1 - 1e-6: continue
+            if hit(b, excl): continue
+            m.box(mt, b[0], b[2], b[1], b[3], z0, z1 + (dz * rng.random() if dz else 0), ch=0.0, col=False)
+
+
+def riss(m, R, rng, x, y, laenge=0.5, ang=1.2, z=0.5):
+    """Zickzack-Riss aus schmalen Segmenten (dunkel, 3 mm breit, leicht eingelassen)."""
+    px, py = x, y; a = ang
+    for k in range(int(laenge / 0.07)):
+        a += rng.normal(0, 0.55); L = 0.07 * (0.7 + 0.6 * rng.random()); qx, qy = px + math.cos(a) * L, py + math.sin(a) * L
+        if not (-0.49 < qx < 0.49 and 0.02 < qy < 0.98): break
+        mk = m.mark(); m.box(R, -L / 2, L / 2, -0.0016, 0.0016, z - 0.003, z + 0.0004, ch=0.0, col=False)
+        m.xform(mk, p2.rot_z(a), ((px + qx) / 2, (py + qy) / 2, 0.0)); px, py = qx, qy
+
+
+def rost_flaechen(m, Rb, n=6, z=0.47):
+    for k in range(n):
+        x = -0.4 + k * 0.16; m.tube(Rb, (x, 0.05, z), (x, 0.95, z), 0.007, segs=6, col=False)
+    for k in range(n):
+        y = 0.1 + k * 0.16; m.tube(Rb, (-0.48, y, z + 0.015), (0.48, y, z + 0.015), 0.007, segs=6, col=False)
+
+
+# ---------------- Art-Definitionen ----------------
+def defs(art, zust):
+    v = "verwittert" if zust != "heil" else "heil"
+    s = 0.9 if zust in ("verwittert",) else 1.0
+    D = dict(R=C.flach((38, 33, 30), "ls_riss", 0.9), ROST=C.mat("Metal064" if False else "Concrete034", 2.0, v, (95, 60, 40), name="ls_rost_bewehrung"),
+             KERN=C.mat("Concrete034", 2.0, v, (128, 124, 116), name="ls_mauergrund_" + v), ZINK=C.mat("Metal009", 0.3, "heil", (170, 176, 182)))
+    if art == "klinker":
+        tints = [(150, 66, 44), (136, 56, 40), (160, 80, 56), (118, 50, 38), (170, 92, 62)]
+        D["M"] = [C.mat("Concrete034", 0.5, v, t, name="ls_klinker_%d_%s" % (k, v), strength=0.9, seed=k) for k, t in enumerate(tints)]
+    elif art in ("putz_grau", "putz_ocker"):
+        t = (206, 204, 198) if art == "putz_grau" else (214, 182, 128)
+        D["P"] = C.mat("Plaster001", 2.0, v, t, name="ls_%s_%s" % (art, v)); D["SOCKEL"] = C.mat("Concrete034", 2.0, v, (140, 138, 134), name="ls_putzsockel_" + v)
+        D["M"] = [C.mat("Concrete034", 0.5, v, t2, name="ls_unterbrick_%d" % k, seed=k) for k, t2 in enumerate([(140, 64, 44), (126, 56, 40), (152, 78, 54)])]
+    elif art == "beton":
+        D["P"] = C.mat("Concrete034", 2.0, v, (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)
+    elif art == "holz":
+        tints = [(158, 118, 80), (176, 134, 92), (138, 102, 70)]
+        D["M"] = [C.mat("Planks037A", 0.6, v, t, name="ls_schalung_%d_%s" % (k, v), seed=k) for k, t in enumerate(tints)]
+    elif art == "fliese":
+        tints = [(236, 234, 226), (228, 228, 220), (241, 239, 231)] if v == "heil" else [(190, 184, 166), (170, 164, 148), (200, 194, 176)]
+        D["M"] = [C.flach(t, "ls_fliese_%d_%s" % (k, v), rough=0.12 if v == "heil" else 0.45) for k, t in enumerate(tints)]
+        D["FUGE"] = C.flach((120, 116, 108), "ls_fuge", 0.9)
+    elif art == "wellblech":
+        D["P"] = C.mat("Metal027", 1.0, v, (122, 130, 126), name="ls_wellblech_" + v)
+    return D
+
+
+def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed=0):
+    """Reliefschicht der Aussenflaeche (ohne Kern); excl = Ausschnitte (Fenster, Durchbruch, Fehlstellen)."""
+    amp = {"heil": 0.002, "verwittert": 0.004, "beschaedigt": 0.005, "zerstoert": 0.006}[zust]
+    if art == "klinker":
+        klinker(m, D["M"], rng, excl, amp, off0=faceseed, x0=x0, x1=x1, y0=y0, y1=y1)
+    elif art in ("putz_grau", "putz_ocker"):
+        zellen(m, D["P"], excl, x0, x1, y0, y1, n=8, z0=ZC - 0.002, z1=0.5, dz=0.0006, rng=rng)
+        for k in range(2 if zust == "heil" else 4):
+            pass
+    elif art == "beton":
+        for i in range(2):
+            for j in range(2):
+                b = (-0.5 + i * 0.5 + 0.003, j * 0.5 + 0.003, -0.5 + (i + 1) * 0.5 - 0.003, (j + 1) * 0.5 - 0.003)
+                if b[2] <= x0 or b[0] >= x1 or b[3] <= y0 or b[1] >= y1 or hit(b, excl): continue
+                m.box(D["P"], b[0], b[2], b[1], b[3], ZC - 0.004, 0.5 - rng.random() * amp, ch=0.002, col=False)
+                for ax, ay in ((0.12, 0.12), (0.38, 0.12), (0.12, 0.38), (0.38, 0.38)):
+                    cx, cy = b[0] + ax - 0.003, b[1] + ay - 0.003
+                    if not hit((cx - .01, cy - .01, cx + .01, cy + .01), excl):
+                        m.tube(D["DUNKEL"], (cx, cy, 0.5 - amp * 0.0 - 0.0035), (cx, cy, 0.5 - 0.0005), 0.011, segs=10, col=False)
+    elif art == "holz":
+        for i in range(9):
+            yb = i * 0.105; yt = yb + 0.135
+            xs = [-0.5, 0.5]
+            if rng.random() < 0.7: c = -0.45 + 0.9 * rng.random(); xs = [-0.5, c - 0.002, c + 0.002, 0.5]
+            for a, b_ in zip(xs[::2], xs[1::2]) if len(xs) == 4 else [(xs[0], xs[1])]:
+                bb = (a, yb, b_, min(yt, 1.0))
+                if bb[2] <= x0 or bb[0] >= x1 or bb[3] <= y0 or bb[1] >= y1 or hit(bb, excl): continue
+                mk = m.mark(); mt = D["M"][int(rng.integers(len(D["M"])))]
+                m.box(mt, a, b_, 0.0, min(0.135, 1.0 - yb), 0.0, 0.016, ch=0.002, col=False)
+                m.xform(mk, p2.rot_x(0.07), (0.0, yb, ZC - 0.002 + (amp * rng.random() if zust != "heil" else 0)))
+    elif art == "fliese":
+        cw, chh = 0.2, 0.25
+        for i in range(5):
+            for j in range(4):
+                b = (-0.5 + i * cw + 0.003, j * chh + 0.003, -0.5 + (i + 1) * cw - 0.003, (j + 1) * chh - 0.003)
+                if b[2] <= x0 or b[0] >= x1 or b[3] <= y0 or b[1] >= y1 or hit(b, excl): continue
+                mt = D["M"][int(rng.integers(len(D["M"])))]
+                m.box(mt, b[0], b[2], b[1], b[3], ZC - 0.003, 0.5 - 0.0015 - (rng.random() * 0.002 if zust != "heil" else 0), ch=0.0015, col=False)
+    elif art == "wellblech":
+        pitch = 0.108
+        for k in range(-1, int(1.0 / pitch) + 1):
+            xa = -0.5 + k * pitch
+            prof = [(xa, ZC), (xa + 0.018, 0.5), (xa + 0.054, 0.5), (xa + 0.072, ZC), (xa + 0.108, ZC)]
+            for (p0, z0_), (p1, z1_) in zip(prof, prof[1:]):
+                if p1 <= -0.5 or p0 >= 0.5: continue
+                a0, a1 = max(p0, -0.5), min(p1, 0.5)
+                za = z0_ + (z1_ - z0_) * (a0 - p0) / max(p1 - p0, 1e-6); zb = z0_ + (z1_ - z0_) * (a1 - p0) / max(p1 - p0, 1e-6)
+                blk = sorted([(r[1], r[3]) for r in excl if not (a1 <= r[0] or a0 >= r[2])])
+                ys = [y0]; segs = []
+                cur = y0
+                for (b0, b1) in blk:
+                    if b0 > cur: segs.append((cur, min(b0, y1)))
+                    cur = max(cur, b1)
+                if cur < y1: segs.append((cur, y1))
+                for (ya, yb) in segs:
+                    if yb - ya < 0.01: continue
+                    m.quad(D["P"], (a0, ya, za), (a1, ya, zb), (a1, yb, zb), (a0, yb, za), hint=np.array([0, 0, 1.0]))
+
+
+# ---------------- Bloecke ----------------
+def block(art, form, zust):
+    name = f"ls_block_wandset_{art}_{form}_1x1" + ("" if zust == "heil" else "_" + zust)
+    rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
+    D = defs(art, zust); m = Mesh()
+    excl = []; core_rects = None
+    sock = form == "sockel"; y0 = 0.25 if sock else 0.0; y1 = 0.94 if form == "ende" else 1.0
+    if form == "fenster": excl.append(FENSTER)
+    # Fehlstellen / Durchbruch
+    breach = None
+    if zust == "beschaedigt":
+        for _ in range(3):
+            cx, cy = -0.35 + 0.7 * rng.random(), 0.15 + 0.7 * rng.random(); w = 0.1 + 0.12 * rng.random()
+            r = (cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2)
+            if form == "fenster" and hit(r, [(FENSTER[0] - 0.08, FENSTER[1] - 0.08, FENSTER[2] + 0.08, FENSTER[3] + 0.08)]): continue
+            excl.append(r)
+    elif zust == "zerstoert":
+        breach = (0.02, 0.12, 0.46, 0.64) if form != "fenster" else (FENSTER[0] - 0.12, FENSTER[2] - 0.1, FENSTER[1] + 0.12, FENSTER[3] + 0.12)
+        breach = tuple(breach); excl.append((breach[0] - 0.03, breach[1] - 0.03, breach[2] + 0.03, breach[3] + 0.03))
+        for _ in range(2):
+            cx, cy = -0.4 + 0.5 * rng.random(), 0.1 + 0.8 * rng.random(); excl.append((cx - 0.05, cy - 0.05, cx + 0.05, cy + 0.05))
+    holes = [r for r in excl]
+    # --- Kern mit Kollision (Luecken fuer Fenster/Durchbruch) ---
+    kz0, kz1 = -0.5, ZC
+    cutouts = []
+    if form == "fenster": cutouts.append(FENSTER)
+    if breach: cutouts.append(breach)
+    if form == "ecke" and False: pass
+    kx1 = ZC if form == "ecke" else 0.5
+    def kern_boxes():
+        if not cutouts: m.box(D["KERN"], -0.5, kx1, 0.0, 1.0 if form != "ende" else 0.94, kz0, kz1, ch=0.0); return
+        c = cutouts[0] if len(cutouts) == 1 else (min(r[0] for r in cutouts), min(r[1] for r in cutouts), max(r[2] for r in cutouts), max(r[3] for r in cutouts))
+        top = 1.0 if form != "ende" else 0.94
+        m.box(D["KERN"], -0.5, kx1, 0.0, max(c[1], 0.0), kz0, kz1, ch=0.0) if c[1] > 0.001 else None
+        m.box(D["KERN"], -0.5, kx1, c[3], top, kz0, kz1, ch=0.0) if c[3] < top - 0.001 else None
+        m.box(D["KERN"], -0.5, c[0], c[1], c[3], kz0, kz1, ch=0.0)
+        m.box(D["KERN"], c[2], kx1, c[1], c[3], kz0, kz1, ch=0.0)
+    kern_boxes()
+    if form == "ecke":    # zweite Reliefflaeche an der +X-Seite
+        pass
+    relief(m, art, zust, D, rng, holes, y0=y0, y1=y1)
+    # --- Sockel ---
+    if sock:
+        m.box(D["KERN"] if art not in ("putz_grau", "putz_ocker") else D["SOCKEL"], -0.5, 0.5, 0.0, 0.25, ZC - 0.002, 0.502, ch=0.0, col=False)
+    # --- Abschlussprofil ---
+    if form == "ende":
+        m.box(D["ZINK"], -0.5, 0.5, 0.94, 1.0, kz0, 0.51, ch=0.004, col=False)
+        m.box(D["ZINK"], -0.5, 0.5, 0.94, 0.955, 0.5, 0.515, ch=0.002, col=False)
+    # --- Fenster: Laibung, Sims ---
+    if form == "fenster":
+        x0, x1, w0, w1 = FENSTER
+        lb = D["KERN"]
+        m.box(lb, x0, x1, w0 - 0.002, w0 + 0.012, kz0, 0.5, ch=0.0, col=False)
+        m.box(lb, x0 - 0.012, x0 + 0.002, w0, w1, kz0, 0.5, ch=0.0, col=False); m.box(lb, x1 - 0.002, x1 + 0.012, w0, w1, kz0, 0.5, ch=0.0, col=False)
+        m.box(lb, x0, x1, w1 - 0.012, w1 + 0.002, kz0, 0.5, ch=0.0, col=False)
+        if art in ("putz_grau", "putz_ocker"):   # Fensterfasche (erhabene Putzeinfassung)
+            for fa, fb, fc, fd in ((x0 - 0.075, x0 - 0.012, w0 - 0.075, w1 + 0.075), (x1 + 0.012, x1 + 0.075, w0 - 0.075, w1 + 0.075), (x0 - 0.075, x1 + 0.075, w1 + 0.012, w1 + 0.075)):
+                m.box(D["P"], fa, fb, fc, fd, ZC - 0.002, 0.512, ch=0.003, col=False)
+        sims = D["ZINK"] if art in ("holz", "wellblech") else D["KERN"]
+        m.box(sims, x0 - 0.05, x1 + 0.05, w0 - 0.045, w0 - 0.002, 0.44, 0.545, ch=0.006, col=False)      # Fensterbank (ragt 4,5 cm vor)
+        if art == "klinker":   # Rollschicht als Sturz: stehende Steine
+            for k in range(6):
+                bx0 = x0 - 0.04 + k * ((x1 - x0 + 0.08) / 6)
+                m.box(D["M"][k % len(D["M"])], bx0 + 0.003, bx0 + (x1 - x0 + 0.08) / 6 - 0.003, w1 + 0.0, w1 + 0.1, ZC - 0.005, 0.502, ch=0.003, col=False)
+    # --- Risse / Abplatzer / Bewehrung ---
+    if zust in ("verwittert", "beschaedigt", "zerstoert") and art in ("putz_grau", "putz_ocker", "beton", "fliese", "holz", "klinker", "wellblech"):
+        nr = {"verwittert": 2, "beschaedigt": 4, "zerstoert": 3}[zust]
+        if art not in ("klinker",):
+            for _ in range(nr): riss(m, D["R"], rng, -0.4 + 0.8 * rng.random(), 0.1 + 0.8 * rng.random(), laenge=0.3 + 0.4 * rng.random(), ang=1.2 + rng.normal(0, 0.5), z=0.5 if art != "putz_grau" else 0.5)
+    if zust in ("beschaedigt", "zerstoert") and art in ("putz_grau", "putz_ocker"):
+        for r in (holes[1:] if zust == "zerstoert" else holes):    # unter den Abplatzern liegt Mauerwerk (nicht im Durchbruch)
+            klinker(m, D["M"], rng, [], 0.001, x0=r[0], x1=r[2], y0=r[1], y1=r[3])
+    if zust in ("beschaedigt", "zerstoert") and art == "beton":
+        for r in holes[:2]:
+            rost_flaechen(m, D["ROST"], n=5, z=ZC - 0.012)
+    if zust in ("beschaedigt", "zerstoert") and art == "holz":
+        for r in holes: m.box(D["M"][0], r[0] + 0.01, r[2] - 0.01, r[1] + 0.02, r[3] - 0.02, ZC - 0.012, ZC + 0.002, ch=0.0, col=False)   # Konterlattung/Unterschalung sichtbar
+    # --- Bruchstuecke im Durchbruch ---
+    if breach:
+        mat = D["M"][0] if "M" in D else (D["P"] if "P" in D else D["KERN"])
+        for k in range(5):
+            bx = breach[0] + (breach[2] - breach[0] - 0.1) * rng.random(); bw = 0.05 + 0.06 * rng.random(); bh = 0.03 + 0.04 * rng.random()
+            by = breach[1] if k < 3 else breach[3] - bh
+            m.box(mat, bx, bx + bw, by, by + bh, 0.2 + 0.25 * rng.random(), 0.48, ch=0.004, col=False)
+    if form == "ecke":
+        # Eckbereich: Reliefflaeche der +X-Seite (um 90 Grad gedreht angesetzt), Kern deckt die ganze Tiefe
+        mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((name + "x").encode()) & 0xFFFFFFF)
+        relief(m, art, zust, D, rng2, [], faceseed=1)
+        m.xform(mk, p2.rot_y(math.pi / 2), (0.0, 0.0, 0.0))
+    fertig(name, m)
+
+
+def main():
+    arten = [a for a in ("klinker", "putz_grau", "putz_ocker", "beton", "holz", "fliese", "wellblech") if not ARTEN or a in ARTEN]
+    for art in arten:
+        for form in FORMEN:
+            for z in ZUST:
+                block(art, form, z)
+    print(len(LOG), "Bloecke")
+
+
+if __name__ == "__main__":
+    main()

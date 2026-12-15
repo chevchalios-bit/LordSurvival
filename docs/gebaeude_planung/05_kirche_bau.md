@@ -31,3 +31,6 @@ Doppeltür 2×2 ✓ (Portal), Spitzbogen-Raster `remaster_spitzbogen_raster` ✓
 | KI-13 | Kirchplatz: `ls_block_kopfsteinpflaster_rand_*` (Randeinfassung), `_brunnen_platz` (= GH-16), `_bank_stein_2x1`, `_linde_baumscheibe` | B |
 | KI-14 | Notunterkunft-Variante: Zustand „Gemeindehaus als Notunterkunft“ Streugut-Set | B |
 | KI-15 | Ruine: Kirchenruine mit Friedhof (Z33): Mauerreste Spitzbogen, Turmstumpf, eingestürzter Dachstuhl (Holzbinder), Glasscherben-Decals | **A** |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

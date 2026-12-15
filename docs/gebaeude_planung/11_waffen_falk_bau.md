@@ -41,3 +41,6 @@ Schaufenster 2×2 ✓ + Gitter vor EG-Fenstern, Laden-Doppeltür ✓, Hoftür �
 | WJ-11 | Ruine: Vitrinen zerstört, Tresor aufgebrochen, Dacheinbruch Hoflager (Zustände von WJ-04..07) | A |
 | WJ-12 | Deko-Set: Geweihe, Trophäen, Jagdhörner, Fotos, WBK-Formulare | C |
 Möbel (Schreibtisch, Aktenschrank, Regale): Fab, lokal (Möbelraster).
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

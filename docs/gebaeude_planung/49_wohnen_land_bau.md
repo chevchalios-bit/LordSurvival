@@ -38,3 +38,6 @@ Wohnhaus: Diele, Küche, Wohnzimmer, jedes Schlaf-/Kinderzimmer, Bad, Flur je 1 
 | HT-01 | Hütte: `ls_block_blockhuette_stamm_*` (Rundstamm-Wand Ecke/T/Ende mit Fugenlehm), `_dach_schindel_steil_*`, `_veranda_*`, `_kamin_stein_1x2`, `_hochsitz_leiter_*`, `_angelsteg_2x4`, `_holzplatz_hackklotz_1x1`, `_raeucherhaken` | **A** |
 | HT-02 | Waldarbeiter-Unterstand: `ls_block_unterstand_pfosten_dach_*`, `_holzpolter_2x1`, `_kettensaege_deko`, `_sagebock_2x1` | B |
 | RUI-01 | Ruine-Varianten je Typ: eingestürzter First, verfallener Kamin, schiefe Veranda, Dachloch | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

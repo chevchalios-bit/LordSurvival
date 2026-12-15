@@ -32,3 +32,6 @@ Bürofenster-Familie, Messingschild-Halter, Schaufenster 2×2, Containertür, Ba
 | BU-05 | `ls_block_planschrank_2x1`, `_zeichentisch_2x1`, `_baumodell_tisch_1x1`, `_planrolle_deko_*` | B |
 | BU-06 | `ls_block_schalter_buero_klein_*`, `_aktenregal_wand_*`, `_besprechungsrunde_deko_*` (Möbel: Fab) | B |
 | BU-07 | Ruine: Decke eingebrochen, Galerie eingestürzt, Container aufgebrochen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

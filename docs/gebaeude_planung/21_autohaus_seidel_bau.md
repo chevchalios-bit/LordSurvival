@@ -31,3 +31,6 @@ Werkstatt-Rolltor 4×3 (P2), Schaufensterfront, Wimpelketten-Block, Preisstand, 
 | SE-05 | Verkaufsraum-Schiene: `_glasfront_*`, `_beratungstisch_*`, `_schluesselbrett_1x1` | B |
 | SE-06 | Ruine: Glasfront kaputt, Werkstattdach offen | A |
 Teilt Werkstatt-Ausstattung P5, Tore P2. Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

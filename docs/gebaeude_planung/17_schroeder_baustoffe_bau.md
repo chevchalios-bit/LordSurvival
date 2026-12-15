@@ -35,3 +35,6 @@ Stahlstützen/Binder, Kranbahn + Laufkatze + Haken, Fahrzeugwaage (Plattform + A
 | SB-08 | `ls_block_musterwand_baustoffe_2x2` (Ziegel/Platten), `_verkaufstheke_*` | B |
 | SB-09 | Ruine: Dach eingebrochen, Stapel umgestürzt, Kranträger verbogen, Stahlgerippe | A |
 Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

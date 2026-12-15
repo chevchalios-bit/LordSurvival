@@ -50,3 +50,6 @@ Doppeltür Laden 2×2 ✓, Schiebetür automatisch 2×2 ✓, Schaufenster 2×2 �
 | SM-20 | `ls_block_schild_oeffnungszeiten_tuer_1x1` (Mo–Sa 7–21 Uhr), `ls_block_schild_parken_*` (P6-Typ) | | A |
 | SM-21 | Ruine-Varianten: Dacheinbruch Halle (Deckenplatten + Stahlbinder), umgekippte Regalreihen, verbogene Schiebetür, Wandloch Anlieferung | | A |
 | SM-22 | Streugut: Taschen, Einkaufskörbe, Obst-Matsch Decal, verstreute Dosen (Deko-Set Müll, `deko-muell-sets`) | | C |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

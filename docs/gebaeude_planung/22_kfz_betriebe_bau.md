@@ -36,3 +36,6 @@ Rolltor 3×3/5×4 ✓, Schiebetor Werkstatt ✓, Sektional-/Schwingtor ✓, Stah
 | KR-04 | `ls_block_schrottplatz_zaun_hoch_*` (Wellblech 3 m, = WS-05 hoch), `_presse_kfz_2x3` (V3 Gehöft) | B |
 | BZ-01…n | Siehe TK-01–17 und TKx-01–25 (Benzinhof nutzt Landtank-V1-Satz) | |
 | KB-01 | Ruine-Varianten Kolben/Reifen/Krause: eingestürzte Halle, umgestürzte Reifenstapel (Stapel-Physik), verbogene Schranke | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

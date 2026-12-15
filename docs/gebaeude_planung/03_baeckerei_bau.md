@@ -55,3 +55,6 @@ Plan 03 Abs. 3 gilt; zusätzlich: Intakt – Backbleche mit Brötchen-Deko, Kaff
 
 ## 7. Offen
 Hoftor/Parkplatz klein bei V3; OG-Grundriss nach `8` (V1 außen 10×14 statt 9×13). Backofen-Block 1×1 mit 1×1 Feuerzelle abstimmen (Kamin-Regel).
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.
