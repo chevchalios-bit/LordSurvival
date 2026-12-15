@@ -30,3 +30,8 @@ Zusätzlich zu P1–P6: **P7 Werkstatt-Spezial** (WSx-01–36), **P8 Tankstellen
 ## Batch 2 (15.12.)
 23 Apotheke `23_apotheke_bau.md` (AP-01–15, P13) · 25 Bankfiliale `25_bankfiliale_bau.md` (BN-01–15, P14) · 32 Metzgerei `32_metzgerei_bau.md` (MZ-01–14, P15).
 Gemeinsame Familien (einmal bauen): Reihen-Theken-Modul (BK-03, AP-05, BN-04, MZ-03, TKx-06, SM-04, WSx-26), Ausleger-/Fassadenschild (WS-15 Basis), Isoliertür/Kühlraum (SM-13), Fassaden-Erker/Gaube (BK-11/AP-11), Fachwerk-Fassade (BK-12), Fliesen-Vollblock-Set (MZ-08), Kreide-Aufsteller (BK-02).
+
+## Batch 3 (15.12.)
+09 Zapfhaus Rasthof `09_zapfhaus_rasthof_bau.md` (ZP-01–15, P16, einmalig) · 13 Landgasthof Goldener Hirsch `13_landgasthof_bau.md` (GH-01–18, P17, einmalig).
+Neue Familien: Wegweiser-Straße (ZP-01), Diner-/Chrom-Theke (ZP-02), Duschkabine/Spind (ZP-05, = FW-08/WSx-23), Veranda/Fachwerk/Erker-Familie (BH-13, BK-11/12, GH-13/14, AP-11), Hirsch-/Wirtshausschild (GH-01, Ausleger-Schildfamilie), Lichtketten-/Hängeleuchten (GH-08, P3).
+Offen für Lord/POI-Designer: BuildingKind für Gasthof und Bank (Plan 13/25).
