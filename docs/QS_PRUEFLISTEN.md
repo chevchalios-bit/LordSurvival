@@ -242,3 +242,6 @@ Anlass: 107 animierte Blöcke, im Spiel spielt keiner seinen Clip ab; Tests prü
 2. Blockmaterialien: Holz, Ziegel, Blech, Beton, Stahlbeton. Putz/Fliese nur als Seiten-Texturen (Innenräume) wie bei 7 Days, keine eigenen Materialblöcke.
 3. Je Material Halb-, Viertel- und Bruchblöcke, damit Löcher/Schäden unordentlich und realistisch wirken (zu ordentliche Löcher = P1).
 4. Jedes Gebäude hat Verfallsstufen leicht/mittel/stark und halb zerfallen (Planer und Bauer liefern alle Stufen; fehlt eine = P1).
+
+## Leitziel Finale (S24, Lord 15.12. 22:04): Spielgefühl 1:1 wie 7 Days + Undead Legacy + Lords Änderungen
+- Jede Abgabe nennt im QS_CHECK, wie das Verhalten/Gefühl im Vergleich zum 7-Days-/UL-Original aussieht (Werte, Ablauf, Rückmeldung, Tempo). Sichtbare Abweichung ohne Lords Wunsch = P1 (zusammen mit Liste Z).
