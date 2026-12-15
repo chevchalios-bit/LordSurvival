@@ -6,9 +6,9 @@ src, dst = a[0], a[1]; os.makedirs(dst, exist_ok=True)
 for p in sorted(glob.glob(os.path.join(src, "*.glb"))):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=p)
-    objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.name.endswith("-col") and "-col" not in o.name]
+    objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and "col" not in o.name.lower().split("_mesh")[-1]]
     for o in bpy.context.scene.objects:
-        if o.type == "MESH" and "-col" in o.name: o.hide_render = True
+        if o.type == "MESH" and "col" in o.name.lower().split("_mesh")[-1]: o.hide_render = True
     pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts))); hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     c = (lo + hi) / 2; r = max((hi - lo).length, 0.5)
@@ -19,7 +19,7 @@ for p in sorted(glob.glob(os.path.join(src, "*.glb"))):
     cam = bpy.data.cameras.new("c"); cam.lens = 45; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co)
     d = Vector((0.9, -1.1, 0.55)).normalized(); co.location = c + d * r * 1.9
     co.rotation_euler = (c - co.location).to_track_quat("-Z", "Y").to_euler(); bpy.context.scene.camera = co
-    sc = bpy.context.scene; sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = 640
+    sc = bpy.context.scene; sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = int(os.environ.get("LS_RES", "640"))
     sc.render.filepath = os.path.join(dst, os.path.basename(p)[:-4] + ".png"); sc.view_settings.view_transform = "Standard"
     bpy.ops.render.render(write_still=True)
     print("OK", os.path.basename(p), flush=True)

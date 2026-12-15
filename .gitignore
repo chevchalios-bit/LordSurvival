@@ -54,3 +54,16 @@ game/assets/neue_bloecke/*.jpg
 game/assets/neue_bloecke/*.jpg.import
 game/assets/neue_bloecke/*.png.import
 game/assets/neue_bloecke/*.webp.import
+
+# Fab-Standard-Lizenz (nicht weitergeben): veredelte Bloecke nur lokal, nicht im Repo (docs/LIZENZEN.md)
+game/assets/neue_bloecke/ls_block_werkbank_rostig_1x1.glb*
+game/assets/neue_bloecke/ls_block_fass_rost_stahl_1x1.glb*
+game/assets/neue_bloecke/ls_block_gasflasche_1x1.glb*
+game/assets/neue_bloecke/ls_block_reifen_haufen_2x2.glb*
+game/assets/neue_bloecke/ls_block_zapfsaeule_verwittert_1x1.glb*
+game/assets/neue_bloecke/ls_block_schaltschrank_verwittert_1x1.glb*
+game/assets/neue_bloecke/ls_block_stahlkiste_genietet_1x1.glb*
+game/assets/neue_bloecke/ls_block_kiste_holz_militaer_1x1.glb*
+game/assets/neue_bloecke/ls_block_truhe_militaer_1x1.glb*
+game/assets/neue_bloecke/ls_block_schubkarre_industrie_1x1.glb*
+game/assets/neue_bloecke/ls_block_betonmischer_1x1.glb*

@@ -19,7 +19,7 @@ def main():
     eintraege = []
     def walk(x):
         if isinstance(x, dict):
-            if "id" in x and x.get("typ") in TYPEN: eintraege.append(x)
+            if "id" in x and x.get("typ") in TYPEN and not str(x.get("status", "")).startswith("zurueckgezogen"): eintraege.append(x)
             for v in x.values(): walk(v)
         elif isinstance(x, list):
             for v in x: walk(v)

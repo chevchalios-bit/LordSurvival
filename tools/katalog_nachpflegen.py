@@ -17,14 +17,25 @@ def glb_json(p):
 
 def bbox(g):
     mn = [1e9] * 3; mx = [-1e9] * 3
-    for m in g.get("meshes", []):
+    colm = {n.get("mesh") for n in g.get("nodes", []) if "mesh" in n and "col" in n.get("name", "").lower().split("_mesh")[-1]}
+    for mi, m in enumerate(g.get("meshes", [])):
+        if mi in colm: continue
         for pr in m.get("primitives", []):
             a = g["accessors"][pr["attributes"]["POSITION"]]
             for i in range(3):
                 mn[i] = min(mn[i], a["min"][i]); mx[i] = max(mx[i], a["max"][i])
     return mn, mx
 
+VEREDELT = set()
+
 def klassifiere(i):
+    if i in VEREDELT or i.startswith(("ls_block_kompressor_alt", "ls_block_werkzeugwagen_gruen", "ls_block_werkbank_rostig", "ls_block_fass_", "ls_block_kanister_gruen", "ls_block_reifen_alt", "ls_block_reifen_haufen")): return ("Veredelt Fab/PH", ["Werkstatt", "Tankstelle", "Industrie/Fabrik", "Bauernhof", "Laden/Supermarkt"], "AAA-Prop (Poly Haven CC0 / Fab)")
+    if "zapfsaeule" in i or "zapfinsel" in i or "waschanlage" in i or "domschacht" in i or "luftdruck" in i or "entlueftungsrohr" in i or "propan_tank" in i or "gasflaschen_rack" in i: return ("Tankstellen-Technik", ["Tankstelle"], "Zapfanlage/Tank")
+    if "automat" in i or "eistruhe" in i or "tiefkuehl" in i or "kuehltheke" in i or "zeitungsstaender" in i: return ("Möbel/Gerät", ["Tankstelle", "Laden/Supermarkt"], "Automat/Kühlgerät")
+    if i.startswith("ls_block_wc_"): return ("Ausstattung innen", ["Tankstelle", "Gastronomie", "Büro"], "WC")
+    if "notaus" in i or "feuerloescher" in i or "flutlicht" in i or "laterne_vordach" in i or "muelleimer" in i or "scheibenwaescher" in i or "sandbox" in i: return ("Ausstattung außen", ["Tankstelle", "Werkstatt"], "Zubehör")
+    if "kiosk_schiebefenster" in i or "stahltuer_lager" in i: return ("Fenster/Tür", ["Tankstelle", "Laden/Supermarkt"], "Kiosk/Lagertür")
+    if "schild_hinweis" in i: return ("Schild/Werbung", ["Tankstelle", "Werkstatt"], "Hinweisschild")
     if "regal_laden" in i: return ("Möbel/Regal", ["Laden/Supermarkt", "Tankstelle"], "Ladenregal")
     if "werkbank" in i or "werkzeugwagen" in i or "kompressor" in i: return ("Ausstattung innen", ["Werkstatt", "Industrie/Fabrik", "Bauernhof"], "Werkstattgerät")
     if "fass_" in i or "kanister" in i or "reifen" in i: return ("Streugut", ["Werkstatt", "Tankstelle", "Industrie/Fabrik", "Bauernhof"], "Fass/Kanister/Reifen")

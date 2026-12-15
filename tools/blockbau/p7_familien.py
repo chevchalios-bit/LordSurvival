@@ -61,9 +61,22 @@ STILE = {
 def theke(name, stil, form, zust="sauber"):
     s = STILE[stil]; h = s["hoehe"]; m = Mesh(); T = 0.7; gl = GLAS_PANZER if s["aufsatz"] == "panzer" else GLAS
     def gerade(x0, x1, ende_re=False, ende_li=False):
-        m.box(s["korpus"], x0, x1, 0.0, h - 0.05, 0.0, T, ch=0.008)
-        m.box(s["korpus"], x0, x1, 0.0, 0.1, T, T + 0.03, ch=0.004, col=False)           # Sockelblende
-        m.box(s["platte"], x0 - 0.01, x1 + 0.01, h - 0.05, h, -0.01, T + 0.06, ch=0.006)  # Arbeitsplatte
+        m.box(s["korpus"], x0, x1, 0.1, h - 0.05, 0.0, T, ch=0.008)
+        m.box(DICHT, x0 + 0.01, x1 - 0.01, 0.0, 0.1, 0.0, T - 0.06, ch=0.002)            # zurueckgesetzter Sockel (Fussraum)
+        m.box(HOLZ if s["korpus"] is not HOLZ else PUTZ_G, x0, x1, 0.1, 0.13, T - 0.005, T + 0.02, ch=0.004, col=False)   # Sockelleiste
+        rahmen = HOLZ if s["korpus"] is not HOLZ else PUTZ_G
+        n_f = max(1, int(round((x1 - x0) / 0.5)))
+        for k in range(n_f):                                                             # Fuellungen mit aufgesetztem Rahmen, Griffen
+            fx0 = x0 + 0.05 + k * (x1 - x0 - 0.1) / n_f; fx1 = x0 + 0.05 + (k + 1) * (x1 - x0 - 0.1) / n_f - 0.02
+            for (a0, a1, b0, b1) in ((fx0, fx1, 0.2, 0.235), (fx0, fx1, h - 0.14, h - 0.105), (fx0, fx0 + 0.035, 0.2, h - 0.105), (fx1 - 0.035, fx1, 0.2, h - 0.105)):
+                m.box(rahmen, a0, a1, b0, b1, T, T + 0.018, ch=0.003, col=False)
+            m.tube(CHROM, ((fx0 + fx1) / 2 - 0.06, h * 0.55, T + 0.03), ((fx0 + fx1) / 2 + 0.06, h * 0.55, T + 0.03), 0.009, segs=8, col=False)
+            for gx in ((fx0 + fx1) / 2 - 0.06, (fx0 + fx1) / 2 + 0.06): m.tube(CHROM, (gx, h * 0.55, T + 0.018), (gx, h * 0.55, T + 0.03), 0.007, segs=6, col=False)
+        m.box(rahmen, x0 - 0.005, x0 + 0.04, 0.1, h - 0.05, T - 0.005, T + 0.02, ch=0.003, col=False)   # Eckpfosten (Rahmenholz)
+        m.box(rahmen, x1 - 0.04, x1 + 0.005, 0.1, h - 0.05, T - 0.005, T + 0.02, ch=0.003, col=False)
+        m.box(s["platte"], x0 - 0.01, x1 + 0.01, h - 0.05, h, -0.01, T + 0.06, ch=0.012)  # Arbeitsplatte mit Fase
+        m.box(CHROM, x0 - 0.011, x1 + 0.011, h - 0.045, h - 0.03, T + 0.058, T + 0.062, ch=0.001, col=False)   # Kantenschutzleiste
+        m.box(DICHT, x0 + 0.02, x1 - 0.02, 0.3, 0.34, 0.0, 0.03, ch=0.0, col=False)
         a = s["aufsatz"]
         if a != "keiner" and zust == "sauber":
             top = {"glas": h + 0.42, "glas_niedrig": h + 0.3, "panzer": h + 0.55}[a]

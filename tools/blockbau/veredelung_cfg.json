@@ -1,0 +1,225 @@
+[
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/industrie_survival/old_military_compressor.glb",
+  "id": "ls_block_kompressor_alt_1x2",
+  "tris": 14000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/industrie_survival/tool_cart.glb",
+  "id": "ls_block_werkzeugwagen_gruen_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/werkbank_rostig.glb",
+  "id": "ls_block_werkbank_rostig_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/rostfass.glb",
+  "id": "ls_block_fass_rost_stahl_1x1",
+  "tris": 3500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/metal_jerrycan_green.glb",
+  "id": "ls_block_kanister_gruen_1x1",
+  "tris": 4500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/gasflasche.glb",
+  "id": "ls_block_gasflasche_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/reifenstapel.glb",
+  "id": "ls_block_reifen_haufen_2x2",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/hand_truck.glb",
+  "id": "ls_block_sackkarre_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/industrie_survival/portable_generator.glb",
+  "id": "ls_block_generator_tragbar_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/industrie_survival/portable_welding_cart.glb",
+  "id": "ls_block_schweisswagen_1x1",
+  "tris": 12000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/Barrel_01/Barrel_01_2k.gltf",
+  "id": "ls_block_fass_explosiv_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/Barrel_02/Barrel_02_2k.gltf",
+  "id": "ls_block_fass_stahl_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/old_tyre/old_tyre_2k.gltf",
+  "id": "ls_block_reifen_alt_1x1",
+  "tris": 3000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/metal_tool_chest/metal_tool_chest_2k.gltf",
+  "id": "ls_block_werkzeugkasten_metall_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/steel_frame_shelves_01/steel_frame_shelves_01_2k.gltf",
+  "id": "ls_block_regal_stahlrahmen_a_1x2",
+  "tris": 9000,
+  "tex": 1024,
+  "scale": 0.1
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/steel_frame_shelves_02/steel_frame_shelves_02_2k.gltf",
+  "id": "ls_block_regal_stahlrahmen_b_1x2",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/propane_tank/propane_tank_2k.gltf",
+  "id": "ls_block_propan_tank_alt_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/small_lpg_tank/small_lpg_tank_2k.gltf",
+  "id": "ls_block_gas_tank_klein_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/CashRegister_01/CashRegister_01_2k.gltf",
+  "id": "ls_block_kasse_register_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/metal_trash_can/metal_trash_can_2k.gltf",
+  "id": "ls_block_muelltonne_metall_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/zapfsaeule_verwittert.glb",
+  "id": "ls_block_zapfsaeule_verwittert_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/schaltschrank_verwittert.glb",
+  "id": "ls_block_schaltschrank_verwittert_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/stahl_frachtkiste.glb",
+  "id": "ls_block_stahlkiste_genietet_1x1",
+  "tris": 4500,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/holz_militaerkiste.glb",
+  "id": "ls_block_kiste_holz_militaer_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/militaer_truhe.glb",
+  "id": "ls_block_truhe_militaer_1x1",
+  "tris": 4000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/schubkarre_industrie.glb",
+  "id": "ls_block_schubkarre_industrie_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/fab_bibliothek/betonmischer.glb",
+  "id": "ls_block_betonmischer_1x1",
+  "tris": 8000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/welle2/glb/poly_haven/barrel_stove.glb",
+  "id": "ls_block_fassofen_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_realistische_props/glb/industrie_survival/exterior_aircon_unit.glb",
+  "id": "ls_block_klima_aussengeraet_doppel_2x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/security_light/security_light_2k.gltf",
+  "id": "ls_block_sicherheitsleuchte_wand_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/industrial_caged_sconce/industrial_caged_sconce_2k.gltf",
+  "id": "ls_block_kaefigleuchte_industrie_1x1",
+  "tris": 5000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/old_drill_press/old_drill_press_2k.gltf",
+  "id": "ls_block_saeulenbohrmaschine_1x1",
+  "tris": 9000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/utility_box_01/utility_box_01_2k.gltf",
+  "id": "ls_block_verteilerschrank_schmal_1x1",
+  "tris": 4400,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/utility_box_02/utility_box_02_2k.gltf",
+  "id": "ls_block_verteilerschrank_breit_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/concrete_road_barrier/concrete_road_barrier_2k.gltf",
+  "id": "ls_block_leitwand_beton_1x1",
+  "tris": 6000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/fire_hydrant/fire_hydrant_2k.gltf",
+  "id": "ls_block_hydrant_doppel_1x1",
+  "tris": 7000,
+  "tex": 1024
+ },
+ {
+  "src": "I:/LordSurvival/_quellen/texturen/polyhaven_cc0/metal_office_desk/metal_office_desk_2k.gltf",
+  "id": "ls_block_schreibtisch_metall_2x1",
+  "tris": 7000,
+  "tex": 1024
+ }
+]

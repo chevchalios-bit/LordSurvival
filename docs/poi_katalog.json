@@ -17370,19 +17370,19 @@
         "id": "ls_block_aufsteller_kreide_1x1",
         "breite": 0.6,
         "hoehe": 1.007,
-        "tiefe": 0.504
+        "tiefe": 0.474
       },
       {
         "id": "ls_block_aufsteller_kreide_1x1_leer",
         "breite": 0.6,
         "hoehe": 1.007,
-        "tiefe": 0.504
+        "tiefe": 0.474
       },
       {
         "id": "ls_block_aufsteller_kreide_1x1_umgefallen",
         "breite": 0.6,
-        "hoehe": 0.513,
-        "tiefe": 1.026
+        "hoehe": 0.47,
+        "tiefe": 1.003
       },
       {
         "id": "ls_block_bahnuebergang_schranke_2m_1x1",
@@ -17431,6 +17431,12 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 0.69
+      },
+      {
+        "id": "ls_block_betonmischer_1x1",
+        "breite": 0.854,
+        "hoehe": 1.004,
+        "tiefe": 0.495
       },
       {
         "id": "ls_block_boden_falltuer_stahl_2x2",
@@ -17643,30 +17649,6 @@
         "tiefe": 0.5
       },
       {
-        "id": "ls_block_diner_hocker_drehbar_1x1",
-        "breite": 0.4,
-        "hoehe": 0.68,
-        "tiefe": 0.4
-      },
-      {
-        "id": "ls_block_diner_hocker_drehbar_1x1_umgekippt",
-        "breite": 0.4,
-        "hoehe": 0.428,
-        "tiefe": 0.716
-      },
-      {
-        "id": "ls_block_diner_sitznische_bank_2x1",
-        "breite": 2,
-        "hoehe": 1.1,
-        "tiefe": 0.58
-      },
-      {
-        "id": "ls_block_diner_sitznische_bank_2x1_aufgeschlitzt",
-        "breite": 2,
-        "hoehe": 1.1,
-        "tiefe": 0.58
-      },
-      {
         "id": "ls_block_diner_theke_chrom_ecke_1x1",
         "breite": 1.01,
         "hoehe": 1,
@@ -17683,6 +17665,18 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 0.86
+      },
+      {
+        "id": "ls_block_domschacht_deckel_1x1",
+        "breite": 1,
+        "hoehe": 0.07,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_domschacht_deckel_1x1_offen",
+        "breite": 1.42,
+        "hoehe": 0.221,
+        "tiefe": 1.456
       },
       {
         "id": "ls_block_doppeltuer_laden_2x2",
@@ -17811,46 +17805,22 @@
         "tiefe": 0.498
       },
       {
-        "id": "ls_block_fass_blau_1x1",
-        "breite": 0.604,
-        "hoehe": 0.92,
-        "tiefe": 0.604
+        "id": "ls_block_fass_explosiv_1x1",
+        "breite": 0.563,
+        "hoehe": 0.88,
+        "tiefe": 0.563
       },
       {
-        "id": "ls_block_fass_blau_1x1_offen",
-        "breite": 0.604,
-        "hoehe": 0.895,
-        "tiefe": 0.604
+        "id": "ls_block_fass_rost_stahl_1x1",
+        "breite": 0.59,
+        "hoehe": 0.877,
+        "tiefe": 0.587
       },
       {
-        "id": "ls_block_fass_grau_1x1",
-        "breite": 0.604,
-        "hoehe": 0.92,
-        "tiefe": 0.604
-      },
-      {
-        "id": "ls_block_fass_rost_1x1",
-        "breite": 0.604,
-        "hoehe": 0.92,
-        "tiefe": 0.604
-      },
-      {
-        "id": "ls_block_fass_rost_1x1_umgekippt",
-        "breite": 0.92,
-        "hoehe": 0.604,
-        "tiefe": 0.604
-      },
-      {
-        "id": "ls_block_fass_rot_1x1",
-        "breite": 0.604,
-        "hoehe": 0.92,
-        "tiefe": 0.604
-      },
-      {
-        "id": "ls_block_fass_rot_1x1_umgekippt",
-        "breite": 0.92,
-        "hoehe": 0.604,
-        "tiefe": 0.604
+        "id": "ls_block_fass_stahl_1x1",
+        "breite": 0.488,
+        "hoehe": 0.88,
+        "tiefe": 0.485
       },
       {
         "id": "ls_block_fassade_abschlussprofil_blech_1x3",
@@ -17899,6 +17869,12 @@
         "breite": 1,
         "hoehe": 3.01,
         "tiefe": 0.328
+      },
+      {
+        "id": "ls_block_fassofen_1x1",
+        "breite": 0.593,
+        "hoehe": 0.856,
+        "tiefe": 0.593
       },
       {
         "id": "ls_block_fenster_dach_1x1",
@@ -18021,6 +17997,18 @@
         "tiefe": 3
       },
       {
+        "id": "ls_block_gas_tank_klein_1x1",
+        "breite": 0.411,
+        "hoehe": 0.642,
+        "tiefe": 0.409
+      },
+      {
+        "id": "ls_block_gasflasche_1x1",
+        "breite": 0.35,
+        "hoehe": 1.054,
+        "tiefe": 0.353
+      },
+      {
         "id": "ls_block_gasflaschenkaefig_3x2",
         "breite": 3.1,
         "hoehe": 2.03,
@@ -18067,6 +18055,12 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 1
+      },
+      {
+        "id": "ls_block_generator_tragbar_1x1",
+        "breite": 0.818,
+        "hoehe": 0.577,
+        "tiefe": 0.564
       },
       {
         "id": "ls_block_gericht_richterbank_3x2",
@@ -18220,7 +18214,7 @@
       },
       {
         "id": "ls_block_hallenleuchte_haengend_1x1_abgehaengt",
-        "breite": 1.25,
+        "breite": 1.248,
         "hoehe": 0.989,
         "tiefe": 0.146
       },
@@ -18238,8 +18232,8 @@
       },
       {
         "id": "ls_block_hausnummer_emaille_1x1_schief",
-        "breite": 0.36,
-        "hoehe": 0.327,
+        "breite": 0.357,
+        "hoehe": 0.324,
         "tiefe": 0.03
       },
       {
@@ -18253,6 +18247,12 @@
         "breite": 3,
         "hoehe": 2,
         "tiefe": 3.12
+      },
+      {
+        "id": "ls_block_hydrant_doppel_1x1",
+        "breite": 0.874,
+        "hoehe": 0.8,
+        "tiefe": 0.317
       },
       {
         "id": "ls_block_hydrant_oberflur_1x1",
@@ -18297,46 +18297,28 @@
         "tiefe": 0.945
       },
       {
+        "id": "ls_block_kaefigleuchte_industrie_1x1",
+        "breite": 1.21,
+        "hoehe": 0.917,
+        "tiefe": 0.401
+      },
+      {
         "id": "ls_block_kanaldeckel_rahmen",
         "breite": 1,
         "hoehe": 1.003,
         "tiefe": 1
       },
       {
-        "id": "ls_block_kanister_gelb_1x1",
-        "breite": 0.34,
-        "hoehe": 0.52,
-        "tiefe": 0.16
+        "id": "ls_block_kanister_gruen_1x1",
+        "breite": 0.36,
+        "hoehe": 0.5,
+        "tiefe": 0.171
       },
       {
-        "id": "ls_block_kanister_gelb_1x1_umgekippt",
-        "breite": 0.525,
-        "hoehe": 0.374,
-        "tiefe": 0.16
-      },
-      {
-        "id": "ls_block_kanister_oliv_1x1",
-        "breite": 0.34,
-        "hoehe": 0.52,
-        "tiefe": 0.16
-      },
-      {
-        "id": "ls_block_kanister_oliv_1x1_umgekippt",
-        "breite": 0.525,
-        "hoehe": 0.374,
-        "tiefe": 0.16
-      },
-      {
-        "id": "ls_block_kanister_rot_1x1",
-        "breite": 0.34,
-        "hoehe": 0.52,
-        "tiefe": 0.16
-      },
-      {
-        "id": "ls_block_kanister_rot_1x1_umgekippt",
-        "breite": 0.525,
-        "hoehe": 0.374,
-        "tiefe": 0.16
+        "id": "ls_block_kasse_register_1x1",
+        "breite": 0.6,
+        "hoehe": 0.621,
+        "tiefe": 0.624
       },
       {
         "id": "ls_block_kellertuer_doppel",
@@ -18385,6 +18367,18 @@
         "breite": 2,
         "hoehe": 1,
         "tiefe": 2.01
+      },
+      {
+        "id": "ls_block_kiosk_schiebefenster_2x1",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 0.35
+      },
+      {
+        "id": "ls_block_kiosk_schiebefenster_2x1_offen",
+        "breite": 2,
+        "hoehe": 1,
+        "tiefe": 0.35
       },
       {
         "id": "ls_block_kirche_altar_3x2",
@@ -18483,6 +18477,12 @@
         "tiefe": 0.7
       },
       {
+        "id": "ls_block_kiste_holz_militaer_1x1",
+        "breite": 0.68,
+        "hoehe": 0.256,
+        "tiefe": 0.624
+      },
+      {
         "id": "ls_block_klappladen_doppel_2x1",
         "breite": 2,
         "hoehe": 1,
@@ -18493,6 +18493,12 @@
         "breite": 1,
         "hoehe": 1,
         "tiefe": 1.032
+      },
+      {
+        "id": "ls_block_klima_aussengeraet_doppel_2x1",
+        "breite": 1.8,
+        "hoehe": 0.928,
+        "tiefe": 0.374
       },
       {
         "id": "ls_block_klingenfalle_3x1",
@@ -18507,16 +18513,10 @@
         "tiefe": 2
       },
       {
-        "id": "ls_block_kompressor_1x1",
-        "breite": 0.9,
-        "hoehe": 0.784,
-        "tiefe": 0.528
-      },
-      {
-        "id": "ls_block_kompressor_1x1_umgekippt",
-        "breite": 0.835,
-        "hoehe": 0.903,
-        "tiefe": 0.528
+        "id": "ls_block_kompressor_alt_1x2",
+        "breite": 0.598,
+        "hoehe": 1.181,
+        "tiefe": 1.674
       },
       {
         "id": "ls_block_kontrollpunkt_schlagbaum_3x2",
@@ -18580,15 +18580,15 @@
       },
       {
         "id": "ls_block_laterne_haengend_1x1",
-        "breite": 0.24,
+        "breite": 0.22,
         "hoehe": 0.82,
-        "tiefe": 0.24
+        "tiefe": 0.22
       },
       {
         "id": "ls_block_laterne_haengend_1x1_zerbrochen",
-        "breite": 0.24,
+        "breite": 0.22,
         "hoehe": 0.82,
-        "tiefe": 0.24
+        "tiefe": 0.22
       },
       {
         "id": "ls_block_laufsteg_durchstieg",
@@ -18609,28 +18609,34 @@
         "tiefe": 0.358
       },
       {
+        "id": "ls_block_leitwand_beton_1x1",
+        "breite": 1.545,
+        "hoehe": 0.832,
+        "tiefe": 0.639
+      },
+      {
         "id": "ls_block_lichterkette_girlande_3x1",
         "breite": 3.024,
-        "hoehe": 0.546,
-        "tiefe": 0.15
+        "hoehe": 0.456,
+        "tiefe": 0.12
       },
       {
         "id": "ls_block_lichterkette_girlande_3x1_defekt",
         "breite": 3.024,
-        "hoehe": 0.546,
-        "tiefe": 0.15
+        "hoehe": 0.456,
+        "tiefe": 0.12
       },
       {
         "id": "ls_block_lichterkette_girlande_5x1",
         "breite": 5.024,
-        "hoehe": 0.781,
-        "tiefe": 0.15
+        "hoehe": 0.691,
+        "tiefe": 0.12
       },
       {
         "id": "ls_block_lichterkette_girlande_5x1_defekt",
         "breite": 5.024,
-        "hoehe": 0.781,
-        "tiefe": 0.15
+        "hoehe": 0.691,
+        "tiefe": 0.12
       },
       {
         "id": "ls_block_lorenschiene_gerade_1x1",
@@ -18741,6 +18747,12 @@
         "tiefe": 1.422
       },
       {
+        "id": "ls_block_muelltonne_metall_1x1",
+        "breite": 1.779,
+        "hoehe": 0.906,
+        "tiefe": 0.556
+      },
+      {
         "id": "ls_block_muelltonnenbox_doppel_2x1",
         "breite": 2,
         "hoehe": 1,
@@ -18814,8 +18826,8 @@
       },
       {
         "id": "ls_block_poller_rotweiss_1x1_schief",
-        "breite": 0.444,
-        "hoehe": 0.93,
+        "breite": 0.443,
+        "hoehe": 0.929,
         "tiefe": 0.24
       },
       {
@@ -18844,15 +18856,15 @@
       },
       {
         "id": "ls_block_preismast_landtank_1x5_schief",
-        "breite": 1.54,
-        "hoehe": 5.074,
+        "breite": 1.539,
+        "hoehe": 5.073,
         "tiefe": 0.5
       },
       {
         "id": "ls_block_preismast_landtank_1x5_umgekippt",
         "breite": 1.3,
         "hoehe": 0.742,
-        "tiefe": 5.015
+        "tiefe": 5.014
       },
       {
         "id": "ls_block_preisstele_blank_1x3",
@@ -18868,9 +18880,15 @@
       },
       {
         "id": "ls_block_preisstele_landtank_1x3_beschaedigt",
-        "breite": 1.261,
-        "hoehe": 3.052,
+        "breite": 1.26,
+        "hoehe": 3.051,
         "tiefe": 0.437
+      },
+      {
+        "id": "ls_block_propan_tank_alt_1x1",
+        "breite": 0.337,
+        "hoehe": 0.554,
+        "tiefe": 0.337
       },
       {
         "id": "ls_block_radstopper_beton_2x1",
@@ -18885,118 +18903,28 @@
         "tiefe": 0.2
       },
       {
-        "id": "ls_block_regal_laden_doppelt_1x2",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.9
+        "id": "ls_block_regal_stahlrahmen_a_1x2",
+        "breite": 1.097,
+        "hoehe": 2.141,
+        "tiefe": 0.502
       },
       {
-        "id": "ls_block_regal_laden_doppelt_1x2_dosen",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.9
+        "id": "ls_block_regal_stahlrahmen_b_1x2",
+        "breite": 0.593,
+        "hoehe": 2.142,
+        "tiefe": 0.502
       },
       {
-        "id": "ls_block_regal_laden_doppelt_1x2_flaschen",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.9
+        "id": "ls_block_reifen_alt_1x1",
+        "breite": 0.6,
+        "hoehe": 0.6,
+        "tiefe": 0.165
       },
       {
-        "id": "ls_block_regal_laden_doppelt_1x2_gepluendert",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.9
-      },
-      {
-        "id": "ls_block_regal_laden_doppelt_1x2_kartons",
-        "breite": 1.101,
-        "hoehe": 2,
-        "tiefe": 0.9
-      },
-      {
-        "id": "ls_block_regal_laden_ende_1x2",
-        "breite": 1.02,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_ende_1x2_dosen",
-        "breite": 1.02,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_ende_1x2_flaschen",
-        "breite": 1.02,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_gerade_1x2",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_gerade_1x2_dosen",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_gerade_1x2_flaschen",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_gerade_1x2_gepluendert",
-        "breite": 1,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_gerade_1x2_kartons",
-        "breite": 1.101,
-        "hoehe": 2,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_regal_laden_gerade_1x2_umgekippt",
-        "breite": 2.066,
-        "hoehe": 1.139,
-        "tiefe": 0.5
-      },
-      {
-        "id": "ls_block_reifen_stapel1_1x1",
-        "breite": 0.74,
-        "hoehe": 0.2,
-        "tiefe": 0.74
-      },
-      {
-        "id": "ls_block_reifen_stapel3_1x1",
-        "breite": 0.74,
-        "hoehe": 0.58,
-        "tiefe": 0.74
-      },
-      {
-        "id": "ls_block_reifen_stapel3_1x1_schief",
-        "breite": 0.84,
-        "hoehe": 0.715,
-        "tiefe": 0.74
-      },
-      {
-        "id": "ls_block_reifen_stapel5_1x1",
-        "breite": 0.74,
-        "hoehe": 0.96,
-        "tiefe": 0.74
-      },
-      {
-        "id": "ls_block_reifen_stehend_1x1",
-        "breite": 0.74,
-        "hoehe": 0.74,
-        "tiefe": 0.2
+        "id": "ls_block_reifen_haufen_2x2",
+        "breite": 1.674,
+        "hoehe": 0.682,
+        "tiefe": 2.394
       },
       {
         "id": "ls_block_rohr_bogen",
@@ -19068,7 +18996,7 @@
         "id": "ls_block_rolltor_4x3_ausgerissen",
         "breite": 4.424,
         "hoehe": 3,
-        "tiefe": 3.379
+        "tiefe": 3.378
       },
       {
         "id": "ls_block_rolltor_4x3_halboffen",
@@ -19113,6 +19041,12 @@
         "tiefe": 0.375
       },
       {
+        "id": "ls_block_sackkarre_1x1",
+        "breite": 0.593,
+        "hoehe": 1.404,
+        "tiefe": 0.693
+      },
+      {
         "id": "ls_block_saegewerk_gatter_3x2",
         "breite": 3,
         "hoehe": 2,
@@ -19125,6 +19059,12 @@
         "tiefe": 2.16
       },
       {
+        "id": "ls_block_saeulenbohrmaschine_1x1",
+        "breite": 0.527,
+        "hoehe": 1.05,
+        "tiefe": 0.609
+      },
+      {
         "id": "ls_block_sandsack_barrikade_2x1",
         "breite": 2,
         "hoehe": 1,
@@ -19135,6 +19075,12 @@
         "breite": 2,
         "hoehe": 1,
         "tiefe": 2
+      },
+      {
+        "id": "ls_block_schaltschrank_verwittert_1x1",
+        "breite": 0.342,
+        "hoehe": 0.77,
+        "tiefe": 0.203
       },
       {
         "id": "ls_block_schaufenster_ecke_1x2",
@@ -19193,8 +19139,8 @@
       {
         "id": "ls_block_schild_fassade_ausleger_2x1_rot_schief",
         "breite": 0.08,
-        "hoehe": 0.856,
-        "tiefe": 1.114
+        "hoehe": 0.855,
+        "tiefe": 1.113
       },
       {
         "id": "ls_block_schild_fassade_ausleger_2x1_weiss",
@@ -19210,8 +19156,8 @@
       },
       {
         "id": "ls_block_schild_fassade_wand_3x1_blau_schief",
-        "breite": 3.078,
-        "hoehe": 1.182,
+        "breite": 3.076,
+        "hoehe": 1.18,
         "tiefe": 0.06
       },
       {
@@ -19241,8 +19187,44 @@
       {
         "id": "ls_block_schild_fassade_wand_3x1_weiss_abgerissen",
         "breite": 3,
-        "hoehe": 0.262,
-        "tiefe": 0.784
+        "hoehe": 0.257,
+        "tiefe": 0.779
+      },
+      {
+        "id": "ls_block_schild_hinweis_24h_1x1",
+        "breite": 0.5,
+        "hoehe": 1,
+        "tiefe": 0.102
+      },
+      {
+        "id": "ls_block_schild_hinweis_ausfahrt_1x1",
+        "breite": 0.5,
+        "hoehe": 1,
+        "tiefe": 0.102
+      },
+      {
+        "id": "ls_block_schild_hinweis_einfahrt_1x1",
+        "breite": 0.5,
+        "hoehe": 1,
+        "tiefe": 0.102
+      },
+      {
+        "id": "ls_block_schild_hinweis_hausnummer_1x1",
+        "breite": 0.5,
+        "hoehe": 1,
+        "tiefe": 0.102
+      },
+      {
+        "id": "ls_block_schild_hinweis_motor_aus_1x1",
+        "breite": 0.5,
+        "hoehe": 1,
+        "tiefe": 0.102
+      },
+      {
+        "id": "ls_block_schild_hinweis_rauchen_verboten_1x1",
+        "breite": 0.5,
+        "hoehe": 1,
+        "tiefe": 0.102
       },
       {
         "id": "ls_block_schild_hof_1x1_blau",
@@ -19258,8 +19240,8 @@
       },
       {
         "id": "ls_block_schild_hof_1x1_gelb_schief",
-        "breite": 0.66,
-        "hoehe": 1.002,
+        "breite": 0.658,
+        "hoehe": 1,
         "tiefe": 0.11
       },
       {
@@ -19293,6 +19275,18 @@
         "tiefe": 0.56
       },
       {
+        "id": "ls_block_schreibtisch_metall_2x1",
+        "breite": 2,
+        "hoehe": 0.788,
+        "tiefe": 0.947
+      },
+      {
+        "id": "ls_block_schubkarre_industrie_1x1",
+        "breite": 0.747,
+        "hoehe": 0.839,
+        "tiefe": 1.589
+      },
+      {
         "id": "ls_block_schule_spindwand_2x2",
         "breite": 2,
         "hoehe": 2,
@@ -19313,7 +19307,7 @@
       {
         "id": "ls_block_schweisstisch_2x1_umgekippt",
         "breite": 1.585,
-        "hoehe": 2.019,
+        "hoehe": 2.018,
         "tiefe": 1.02
       },
       {
@@ -19321,6 +19315,18 @@
         "breite": 2.01,
         "hoehe": 1.5,
         "tiefe": 1.02
+      },
+      {
+        "id": "ls_block_schweisswagen_1x1",
+        "breite": 0.838,
+        "hoehe": 1.563,
+        "tiefe": 0.654
+      },
+      {
+        "id": "ls_block_sicherheitsleuchte_wand_1x1",
+        "breite": 0.323,
+        "hoehe": 0.531,
+        "tiefe": 0.417
       },
       {
         "id": "ls_block_sicherheitstuer_bunker_1x2",
@@ -19359,30 +19365,6 @@
         "tiefe": 1.047
       },
       {
-        "id": "ls_block_spind_reihe_grau_3x2",
-        "breite": 1.2,
-        "hoehe": 1.8,
-        "tiefe": 0.525
-      },
-      {
-        "id": "ls_block_spind_reihe_grau_3x2_umgekippt",
-        "breite": 1.2,
-        "hoehe": 0.631,
-        "tiefe": 1.831
-      },
-      {
-        "id": "ls_block_spind_reihe_gruen_3x2",
-        "breite": 1.2,
-        "hoehe": 1.8,
-        "tiefe": 0.525
-      },
-      {
-        "id": "ls_block_spind_reihe_gruen_3x2_aufgebrochen",
-        "breite": 1.2,
-        "hoehe": 1.8,
-        "tiefe": 0.87
-      },
-      {
         "id": "ls_block_sprengmine_boden_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -19407,6 +19389,12 @@
         "tiefe": 1.02
       },
       {
+        "id": "ls_block_stahlkiste_genietet_1x1",
+        "breite": 0.785,
+        "hoehe": 0.451,
+        "tiefe": 0.5
+      },
+      {
         "id": "ls_block_stahlregal_lager_1x2",
         "breite": 1,
         "hoehe": 2,
@@ -19420,8 +19408,8 @@
       },
       {
         "id": "ls_block_stahlregal_lager_1x2_umgekippt",
-        "breite": 2.141,
-        "hoehe": 1.325,
+        "breite": 2.14,
+        "hoehe": 1.324,
         "tiefe": 0.6
       },
       {
@@ -19433,14 +19421,14 @@
       {
         "id": "ls_block_stahlstuetze_ipe_1x3_abgeknickt",
         "breite": 0.28,
-        "hoehe": 1.611,
-        "tiefe": 1.365
+        "hoehe": 1.61,
+        "tiefe": 1.363
       },
       {
         "id": "ls_block_stahlstuetze_ipe_1x3_schief",
         "breite": 0.28,
-        "hoehe": 3.02,
-        "tiefe": 0.605
+        "hoehe": 3.019,
+        "tiefe": 0.604
       },
       {
         "id": "ls_block_stahlstuetze_kopf_gabel_1x1",
@@ -19469,8 +19457,8 @@
       {
         "id": "ls_block_stahlstuetze_rohr_1x3_abgeknickt",
         "breite": 0.28,
-        "hoehe": 1.619,
-        "tiefe": 1.365
+        "hoehe": 1.612,
+        "tiefe": 1.363
       },
       {
         "id": "ls_block_stahlstuetze_rohr_1x3_rost",
@@ -19481,8 +19469,8 @@
       {
         "id": "ls_block_stahlstuetze_rohr_1x3_schief",
         "breite": 0.28,
-        "hoehe": 3.02,
-        "tiefe": 0.605
+        "hoehe": 3.019,
+        "tiefe": 0.604
       },
       {
         "id": "ls_block_stahlstuetze_rohr_gabel_1x3",
@@ -19506,13 +19494,13 @@
         "id": "ls_block_stahlstuetze_rund_1x3_abgeknickt",
         "breite": 0.28,
         "hoehe": 1.617,
-        "tiefe": 1.365
+        "tiefe": 1.363
       },
       {
         "id": "ls_block_stahlstuetze_rund_1x3_schief",
         "breite": 0.28,
-        "hoehe": 3.02,
-        "tiefe": 0.605
+        "hoehe": 3.019,
+        "tiefe": 0.604
       },
       {
         "id": "ls_block_stahltreppe_industrie_1x1",
@@ -19525,6 +19513,18 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 1.01
+      },
+      {
+        "id": "ls_block_stahltuer_lager_1x2",
+        "breite": 1.2,
+        "hoehe": 2.1,
+        "tiefe": 0.55
+      },
+      {
+        "id": "ls_block_stahltuer_lager_1x2_offen",
+        "breite": 1.2,
+        "hoehe": 2.1,
+        "tiefe": 0.98
       },
       {
         "id": "ls_block_strasse_bahnuebergang_rampe_1x1",
@@ -19564,27 +19564,27 @@
       },
       {
         "id": "ls_block_theke_annahme_ecke_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.1,
         "tiefe": 1.01
       },
       {
         "id": "ls_block_theke_annahme_ende_1x1",
-        "breite": 1.05,
+        "breite": 1.051,
         "hoehe": 1.1,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_annahme_gerade_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.1,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_annahme_gerade_1x1_zerbrochen",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.1,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_annahme_klappe_1x1",
@@ -19600,27 +19600,27 @@
       },
       {
         "id": "ls_block_theke_apotheke_hv_ecke_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.32,
         "tiefe": 1.01
       },
       {
         "id": "ls_block_theke_apotheke_hv_ende_1x1",
-        "breite": 1.05,
+        "breite": 1.051,
         "hoehe": 1.32,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_apotheke_hv_gerade_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.32,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.42,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_apotheke_hv_klappe_1x1",
@@ -19636,27 +19636,27 @@
       },
       {
         "id": "ls_block_theke_baeckerei_glas_ecke_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.54,
         "tiefe": 1.01
       },
       {
         "id": "ls_block_theke_baeckerei_glas_ende_1x1",
-        "breite": 1.05,
+        "breite": 1.051,
         "hoehe": 1.54,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_baeckerei_glas_gerade_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.54,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.52,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_baeckerei_glas_klappe_1x1",
@@ -19672,27 +19672,27 @@
       },
       {
         "id": "ls_block_theke_bank_panzerglas_ecke_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.62,
         "tiefe": 1.01
       },
       {
         "id": "ls_block_theke_bank_panzerglas_ende_1x1",
-        "breite": 1.05,
+        "breite": 1.051,
         "hoehe": 1.62,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_bank_panzerglas_gerade_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.62,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.47,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_bank_panzerglas_klappe_1x1",
@@ -19708,27 +19708,27 @@
       },
       {
         "id": "ls_block_theke_kasse_ecke_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1,
         "tiefe": 1.01
       },
       {
         "id": "ls_block_theke_kasse_ende_1x1",
-        "breite": 1.05,
+        "breite": 1.051,
         "hoehe": 1,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_kasse_gerade_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_kasse_gerade_1x1_zerbrochen",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_kasse_klappe_1x1",
@@ -19744,27 +19744,27 @@
       },
       {
         "id": "ls_block_theke_metzger_vitrine_ecke_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.49,
         "tiefe": 1.01
       },
       {
         "id": "ls_block_theke_metzger_vitrine_ende_1x1",
-        "breite": 1.05,
+        "breite": 1.051,
         "hoehe": 1.49,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_metzger_vitrine_gerade_1x1",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.49,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen",
-        "breite": 1.02,
+        "breite": 1.022,
         "hoehe": 1.47,
-        "tiefe": 0.77
+        "tiefe": 0.772
       },
       {
         "id": "ls_block_theke_metzger_vitrine_klappe_1x1",
@@ -19795,6 +19795,24 @@
         "breite": 1,
         "hoehe": 2,
         "tiefe": 0.6
+      },
+      {
+        "id": "ls_block_truhe_militaer_1x1",
+        "breite": 0.619,
+        "hoehe": 0.413,
+        "tiefe": 0.416
+      },
+      {
+        "id": "ls_block_verteilerschrank_breit_1x1",
+        "breite": 0.92,
+        "hoehe": 1.12,
+        "tiefe": 0.432
+      },
+      {
+        "id": "ls_block_verteilerschrank_schmal_1x1",
+        "breite": 0.52,
+        "hoehe": 1.12,
+        "tiefe": 0.432
       },
       {
         "id": "ls_block_vordach_einbauleuchte_1x1",
@@ -19841,8 +19859,8 @@
       {
         "id": "ls_block_vordach_stahl_blende_3x1_beschaedigt",
         "breite": 3,
-        "hoehe": 0.754,
-        "tiefe": 0.821
+        "hoehe": 0.753,
+        "tiefe": 0.819
       },
       {
         "id": "ls_block_vordach_stahl_blende_ecke_1x1_links",
@@ -19954,9 +19972,9 @@
       },
       {
         "id": "ls_block_vordach_wellblech_gerade_1x1_truemmer",
-        "breite": 1.713,
-        "hoehe": 0.692,
-        "tiefe": 1.051
+        "breite": 1.711,
+        "hoehe": 0.69,
+        "tiefe": 1.048
       },
       {
         "id": "ls_block_vordach_wellblech_gerade_2x1",
@@ -19978,9 +19996,9 @@
       },
       {
         "id": "ls_block_vordach_wellblech_gerade_3x1_truemmer",
-        "breite": 2.624,
-        "hoehe": 0.692,
-        "tiefe": 1.051
+        "breite": 2.622,
+        "hoehe": 0.69,
+        "tiefe": 1.048
       },
       {
         "id": "ls_block_vordach_wellblech_gerade_4x1",
@@ -20157,18 +20175,6 @@
         "tiefe": 0.151
       },
       {
-        "id": "ls_block_wandleuchte_haus_laterne_1x1",
-        "breite": 0.16,
-        "hoehe": 0.3,
-        "tiefe": 0.28
-      },
-      {
-        "id": "ls_block_wandleuchte_haus_laterne_1x1_zerbrochen",
-        "breite": 0.16,
-        "hoehe": 0.3,
-        "tiefe": 0.28
-      },
-      {
         "id": "ls_block_wartungsklappe_wand_1x1",
         "breite": 1,
         "hoehe": 1,
@@ -20188,15 +20194,15 @@
       },
       {
         "id": "ls_block_wegweiser_gross_b47_2x3_schief",
-        "breite": 2.162,
-        "hoehe": 3.325,
+        "breite": 2.161,
+        "hoehe": 3.324,
         "tiefe": 0.15
       },
       {
         "id": "ls_block_wegweiser_gross_b47_2x3_umgeknickt",
         "breite": 2,
-        "hoehe": 0.66,
-        "tiefe": 3.17
+        "hoehe": 0.657,
+        "tiefe": 3.169
       },
       {
         "id": "ls_block_wegweiser_gross_b47_pfosten_1x3",
@@ -20205,22 +20211,10 @@
         "tiefe": 0.3
       },
       {
-        "id": "ls_block_werkbank_2x1",
-        "breite": 2,
-        "hoehe": 1.5,
-        "tiefe": 0.75
-      },
-      {
-        "id": "ls_block_werkbank_2x1_umgekippt",
-        "breite": 2,
-        "hoehe": 0.779,
-        "tiefe": 1.495
-      },
-      {
-        "id": "ls_block_werkbank_2x1_verbrannt",
-        "breite": 2,
-        "hoehe": 1.5,
-        "tiefe": 0.75
+        "id": "ls_block_werkbank_rostig_1x1",
+        "breite": 1.039,
+        "hoehe": 0.825,
+        "tiefe": 0.748
       },
       {
         "id": "ls_block_werkstatt_hebebuehne_3x2",
@@ -20229,16 +20223,16 @@
         "tiefe": 2.996
       },
       {
-        "id": "ls_block_werkzeugwagen_1x1",
-        "breite": 0.74,
-        "hoehe": 0.88,
-        "tiefe": 0.485
+        "id": "ls_block_werkzeugkasten_metall_1x1",
+        "breite": 0.685,
+        "hoehe": 0.652,
+        "tiefe": 0.407
       },
       {
-        "id": "ls_block_werkzeugwagen_1x1_umgekippt",
-        "breite": 0.927,
-        "hoehe": 0.773,
-        "tiefe": 0.485
+        "id": "ls_block_werkzeugwagen_gruen_1x1",
+        "breite": 1.272,
+        "hoehe": 0.967,
+        "tiefe": 0.754
       },
       {
         "id": "ls_block_werkzeugwand_2x2",
@@ -20254,9 +20248,33 @@
       },
       {
         "id": "ls_block_werkzeugwand_2x2_heruntergerissen",
-        "breite": 2.714,
-        "hoehe": 2.714,
+        "breite": 2.71,
+        "hoehe": 2.71,
         "tiefe": 0.056
+      },
+      {
+        "id": "ls_block_zapfinsel_sockel_2x1",
+        "breite": 2,
+        "hoehe": 0.2,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zapfinsel_sockel_2x1_ecke",
+        "breite": 2,
+        "hoehe": 0.2,
+        "tiefe": 2
+      },
+      {
+        "id": "ls_block_zapfinsel_sockel_2x1_ende",
+        "breite": 2,
+        "hoehe": 0.55,
+        "tiefe": 1
+      },
+      {
+        "id": "ls_block_zapfsaeule_verwittert_1x1",
+        "breite": 0.561,
+        "hoehe": 1.224,
+        "tiefe": 0.406
       },
       {
         "id": "ls_block_zaun_hof_metall_ecke_1x2",
@@ -20375,38 +20393,38 @@
       {
         "id": "ls_block_zaun_wellblech_ecke_2x2",
         "breite": 2.08,
-        "hoehe": 2.111,
+        "hoehe": 2.1,
         "tiefe": 2.04
       },
       {
         "id": "ls_block_zaun_wellblech_ende_2x2",
         "breite": 2.24,
-        "hoehe": 2.111,
+        "hoehe": 2.1,
         "tiefe": 1.04
       },
       {
         "id": "ls_block_zaun_wellblech_gerade_2x2",
         "breite": 2.08,
-        "hoehe": 2.111,
+        "hoehe": 2.1,
         "tiefe": 0.095
       },
       {
         "id": "ls_block_zaun_wellblech_gerade_2x2_flickwerk",
         "breite": 2.08,
-        "hoehe": 2.111,
+        "hoehe": 2.1,
         "tiefe": 0.115
       },
       {
         "id": "ls_block_zaun_wellblech_gerade_2x2_luecke",
         "breite": 2.08,
-        "hoehe": 2.111,
+        "hoehe": 2.1,
         "tiefe": 0.095
       },
       {
         "id": "ls_block_zaun_wellblech_gerade_2x2_umgekippt",
         "breite": 2.08,
-        "hoehe": 0.332,
-        "tiefe": 2.104
+        "hoehe": 0.331,
+        "tiefe": 2.094
       },
       {
         "id": "ls_block_zauntor_holz_1x1",
