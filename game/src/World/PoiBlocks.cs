@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using LordSurvival.Core;
+using LordSurvival.Render;
 
 namespace LordSurvival.World;
 
@@ -1280,10 +1281,8 @@ public static partial class PoiBlocks
                 var mf = set[2..].Split(':'); string file = mf[0];
                 float kx = mf.Length > 1 ? Mathf.DegToRad(float.Parse(mf[1], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
                 float kz = mf.Length > 2 ? Mathf.DegToRad(float.Parse(mf[2], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
-                var mod = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
-                mod.Position = pos; mod.Rotation = new Vector3(kx, MathF.Atan2(dir.X, dir.Y), kz); mod.Name = file;
-                foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).VisibilityRangeEnd = 40f;   // Innenleben ab 40 m aus (Liste P)
-                st.Root.AddChild(mod);
+                // LP-20: erst in Hausnähe laden (MoebelNachlader), sonst liegen alle Möbeltexturen der Stadt im VRAM
+                MoebelNachlader.Anmelden(st.Root, file, new Transform3D(Basis.FromEuler(new Vector3(kx, MathF.Atan2(dir.X, dir.Y), kz)), pos));
                 float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" or "tischlampe_buero" => 0.45f, _ => float.NaN };
                 if (!float.IsNaN(ly))
                     st.Root.AddChild(new OmniLight3D
