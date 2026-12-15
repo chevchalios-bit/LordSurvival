@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `tools/block_katalog.py`, nicht von Hand ändern. Quellen siehe Skript-Kopf.
 
-**2824 Einträge:** 2357 Formen im Code, 382 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 346; geplant (Fehllisten, noch nicht gebaut): 126.
+**2999 Einträge:** 2357 Formen im Code, 557 GLB-Blöcke, 85 Werbetafeln; im Spielkatalog (`dm:`) angemeldet: 521; geplant (Fehllisten, noch nicht gebaut): 115.
 
 ## 1. Nach Gebäudetyp (Hauptgliederung)
 
@@ -10,18 +10,19 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 
 | Gebäudetyp | GLB-Blöcke | geplant (Fehlliste) |
 |---|---|---|
-| Industrie/Fabrik | 137 | 0 |
-| Wohnhaus | 89 | 0 |
-| Laden/Supermarkt | 84 | 0 |
-| Werkstatt | 72 | 69 |
-| Tankstelle | 57 | 57 |
+| Laden/Supermarkt | 225 | 0 |
+| Industrie/Fabrik | 214 | 0 |
+| Werkstatt | 179 | 60 |
+| Wohnhaus | 148 | 0 |
+| Tankstelle | 139 | 55 |
+| Gastronomie | 128 | 0 |
+| Büro | 117 | 0 |
+| Bauernhof | 46 | 0 |
 | Werbetafel | 44 | 0 |
-| Bauernhof | 40 | 0 |
 | Stahlbau | 33 | 0 |
 | Spielerbasis | 30 | 0 |
-| Gastronomie | 30 | 0 |
 | Bahnhof | 26 | 0 |
-| Büro | 25 | 0 |
+| Feuerwehr | 24 | 0 |
 | Schule | 22 | 0 |
 | Militär | 21 | 0 |
 | Bunker | 20 | 0 |
@@ -32,7 +33,6 @@ Je Gebäudetyp nach Art des Blocks unterteilt. Die **Formen im Code** (2357) pas
 | Industrie-Anschlussgleis | 13 | 0 |
 | Supermarkt | 12 | 0 |
 | JVA | 12 | 0 |
-| Feuerwehr | 10 | 0 |
 | Polizei | 10 | 0 |
 | Klinik | 9 | 0 |
 | Kontrollpunkt | 9 | 0 |
@@ -321,6 +321,17 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/09_zapfhaus_ra
 |---|---|---|---|---|
 | ls_block_silo_trichter_2x2 | Silo-Trichter 2×2 | Raster 2×2; 1.806 × 2.0 × 1.806 m (B × H × T) | im Spiel |  |
 
+**Zaun** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.111 x 2.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.111 x 1.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.111 x 0.115 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.332 x 2.104 m (B x H x T) | im Spiel |  |
+
 **Zaun/Sperre** (6)
 
 | ID | Name | Maße | Status | anim. |
@@ -484,7 +495,7 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 
 ### Büro
 
-**Dach/Entwässerung** (6)
+**Dach/Entwässerung** (13)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -494,6 +505,13 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_attika_gerade_1x1 | Attika Gerade 1X1 | 1.0 x 0.587 x 0.388 m (B x H x T) | im Spiel |  |
 | ls_block_attika_gerade_b_1x1 | Attika Gerade B 1X1 | 1.0 x 0.587 x 0.388 m (B x H x T) | im Spiel |  |
 | ls_block_attika_innenecke_1x1 | Attika Innenecke 1X1 | 0.738 x 0.587 x 0.694 m (B x H x T) | im Spiel |  |
+| ls_block_dachfenster_velux_1x1 | Dachfenster Velux 1X1 | 0.78 x 0.07 x 1.16 m (B x H x T) | im Spiel |  |
+| ls_block_dachfenster_velux_1x1_zerbrochen | Dachfenster Velux 1X1 Zerbrochen | 0.78 x 0.07 x 1.16 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_putz | Erker Fenster 3X1 Putz | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_ziegel | Erker Fenster 3X1 Ziegel | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_ziegel_zerbrochen | Erker Fenster 3X1 Ziegel Zerbrochen | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_gaube_satteldach_1x1 | Gaube Satteldach 1X1 | 1.6 x 1.75 x 1.4 m (B x H x T) | im Spiel |  |
+| ls_block_gaube_schlepp_1x1 | Gaube Schlepp 1X1 | 2.0 x 1.25 x 1.35 m (B x H x T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (8)
 
@@ -516,6 +534,50 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_innentuer_holz_1x2 | Holz-Innentür 1×2 | Raster 1×2; 1.0 × 2.055 × 0.175 m (B × H × T) | im Spiel | ja |
 | ls_block_klinik_trennwand_glas_2x2 | Klinik-Glastrennwand mit Doppeltür 2×2 | Raster 2×2; 2.0 × 2.0 × 0.12 m (B × H × T) | im Spiel | ja |
 
+**Möbel/Theke** (39)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.02 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.05 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.02 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.05 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.02 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.02 x 1.42 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.02 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.05 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.02 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.02 x 1.52 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.02 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.05 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.02 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.02 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.05 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.02 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.05 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.02 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+
 **Schild/Billboard** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -528,7 +590,41 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 |---|---|---|---|---|
 | ls_block_klima_aussengeraet_1x1 | Klima-Außengerät 1×1 | Raster 1×1; 1.032 × 0.875 × 0.545 m (B × H × T) | im Spiel |  |
 
-**Zierleiste/Fassade** (6)
+**Wand/Boden Vollblock** (29)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_boden_vollblock_beton_1x1 | Boden Vollblock Beton 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_gruen_1x1 | Boden Vollblock Fliese Gruen 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_weiss_1x1 | Boden Vollblock Fliese Weiss 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_holz_1x1 | Boden Vollblock Holz 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fliese_wand_vollblock_sockel_1x1 | Fliese Wand Vollblock Sockel 1X1 | 1.0 x 1.0 x 0.52 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ecke_1x1 | Wand Vollblock Beton Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ende_1x1 | Wand Vollblock Beton Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_voll_1x1 | Wand Vollblock Beton Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ecke_1x1 | Wand Vollblock Fliese Gruen Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ende_1x1 | Wand Vollblock Fliese Gruen Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_voll_1x1 | Wand Vollblock Fliese Gruen Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ecke_1x1 | Wand Vollblock Fliese Weiss Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ende_1x1 | Wand Vollblock Fliese Weiss Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_voll_1x1 | Wand Vollblock Fliese Weiss Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ecke_1x1 | Wand Vollblock Holz Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ende_1x1 | Wand Vollblock Holz Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_voll_1x1 | Wand Vollblock Holz Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ecke_1x1 | Wand Vollblock Kalk Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ende_1x1 | Wand Vollblock Kalk Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_voll_1x1 | Wand Vollblock Kalk Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ecke_1x1 | Wand Vollblock Klinker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ende_1x1 | Wand Vollblock Klinker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_voll_1x1 | Wand Vollblock Klinker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ecke_1x1 | Wand Vollblock Putz Grau Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ende_1x1 | Wand Vollblock Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_voll_1x1 | Wand Vollblock Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ecke_1x1 | Wand Vollblock Putz Ocker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ende_1x1 | Wand Vollblock Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_voll_1x1 | Wand Vollblock Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+
+**Zierleiste/Fassade** (23)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -538,6 +634,23 @@ Bau-Blätter: `docs/poi_plaene/54_krisenstab_sammelpunkte_bunker.md`
 | ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ecke_1x3 | Fassade Fachwerk Ecke 1X3 | 1.05 x 3.01 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ende_1x3 | Fassade Fachwerk Ende 1X3 | 1.06 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_fenster_1x3 | Fassade Fachwerk Fenster 1X3 | 1.0 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_gerade_1x3 | Fassade Fachwerk Gerade 1X3 | 1.0 x 3.01 x 0.328 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_blau | Schild Fassade Ausleger 2X1 Blau | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gelb | Schild Fassade Ausleger 2X1 Gelb | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gruen | Schild Fassade Ausleger 2X1 Gruen | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot | Schild Fassade Ausleger 2X1 Rot | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot_schief | Schild Fassade Ausleger 2X1 Rot Schief | 0.08 x 0.856 x 1.114 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_weiss | Schild Fassade Ausleger 2X1 Weiss | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau | Schild Fassade Wand 3X1 Blau | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau_schief | Schild Fassade Wand 3X1 Blau Schief | 3.078 x 1.182 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gelb | Schild Fassade Wand 3X1 Gelb | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gruen | Schild Fassade Wand 3X1 Gruen | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_rot | Schild Fassade Wand 3X1 Rot | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss | Schild Fassade Wand 3X1 Weiss | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss_abgerissen | Schild Fassade Wand 3X1 Weiss Abgerissen | 3.0 x 0.262 x 0.784 m (B x H x T) | im Spiel |  |
 
 ### Campingplatz
 
@@ -617,6 +730,17 @@ Bau-Blätter: `docs/poi_plaene/08_bundeswehr_depot_kraehenau.md`, `docs/poi_plae
 
 Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kreisfeuerwehr_hauptwache_kaltenbach.md`
 
+**Ausstattung innen** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2_aufgebrochen | Spind Reihe Gruen 3X2 Aufgebrochen | 1.2 x 1.8 x 0.87 m (B x H x T) | im Spiel |  |
+
 **Außenanlage/Deko** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -650,6 +774,19 @@ Bau-Blätter: `docs/poi_plaene/04_feuerwehr_lindenau.md`, `docs/poi_plaene/51_kr
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | bb_57_feuerwehr_rabenmark_emblem | Emblem: Kreisfeuerwehr Rabenmark | Textur 512×512 px (PNG, transparent), kein 3D-Block | auf PC |  |
+
+**Tor/Tür** (8)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_rolltor_4x3 | Rolltor 4X3 | 4.18 x 3.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_4x3_ausgerissen | Rolltor 4X3 Ausgerissen | 4.424 x 3.0 x 3.379 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_4x3_halboffen | Rolltor 4X3 Halboffen | 4.356 x 4.461 x 0.175 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_7x4 | Rolltor 7X4 | 7.18 x 4.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_kasten_3x1 | Rolltor Kasten 3X1 | 3.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
 
 **Zierleiste/Fassade** (1)
 
@@ -785,13 +922,26 @@ Bau-Blätter: `docs/poi_plaene/75_verkehrslandeplatz_rabenmark.md`
 
 Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_landgasthof_goldener_hirsch.md`, `docs/poi_plaene/31_marktplatz_kaltenbach.md`, `docs/poi_plaene/49_generische_gebaeude_wohnen_land.md`, `docs/poi_plaene/62_waldhotel_zur_alten_eiche.md`
 
-**Dach/Entwässerung** (29)
+**Ausstattung innen** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2_aufgebrochen | Spind Reihe Gruen 3X2 Aufgebrochen | 1.2 x 1.8 x 0.87 m (B x H x T) | im Spiel |  |
+
+**Dach/Entwässerung** (31)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ecke_1x1 | Vordach Stahl Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
@@ -800,8 +950,8 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
@@ -824,6 +974,126 @@ Bau-Blätter: `docs/poi_plaene/03_baeckerei_mueller.md`, `docs/poi_plaene/13_lan
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_schaufenster_ecke_1x2 | Schaufenster Ecke 1X2 | 0.72 x 1.906 x 0.58 m (B x H x T) | im Spiel |  |
+
+**Licht** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.24 x 0.82 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.24 x 0.82 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.546 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_3x1_defekt | Lichterkette Girlande 3X1 Defekt | 3.024 x 0.546 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_5x1_defekt | Lichterkette Girlande 5X1 Defekt | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
+
+**Möbel/Sitz** (4)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_diner_hocker_drehbar_1x1 | Diner Hocker Drehbar 1X1 | 0.4 x 0.68 x 0.4 m (B x H x T) | im Spiel |  |
+| ls_block_diner_hocker_drehbar_1x1_umgekippt | Diner Hocker Drehbar 1X1 Umgekippt | 0.4 x 0.428 x 0.716 m (B x H x T) | im Spiel |  |
+| ls_block_diner_sitznische_bank_2x1 | Diner Sitznische Bank 2X1 | 2.0 x 1.1 x 0.58 m (B x H x T) | im Spiel |  |
+| ls_block_diner_sitznische_bank_2x1_aufgeschlitzt | Diner Sitznische Bank 2X1 Aufgeschlitzt | 2.0 x 1.1 x 0.58 m (B x H x T) | im Spiel |  |
+
+**Möbel/Theke** (39)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.02 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.05 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.02 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.05 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.02 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.02 x 1.42 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.02 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.05 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.02 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.02 x 1.52 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.02 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.05 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.02 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.02 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.05 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.02 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.05 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.02 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+
+**Schild/Werbung** (7)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_aufsteller_kreide_1x1 | Aufsteller Kreide 1X1 | 0.6 x 1.007 x 0.504 m (B x H x T) | im Spiel |  |
+| ls_block_aufsteller_kreide_1x1_leer | Aufsteller Kreide 1X1 Leer | 0.6 x 1.007 x 0.504 m (B x H x T) | im Spiel |  |
+| ls_block_aufsteller_kreide_1x1_umgefallen | Aufsteller Kreide 1X1 Umgefallen | 0.6 x 0.513 x 1.026 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3 | Wegweiser Gross B47 2X3 | 2.0 x 3.2 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3_schief | Wegweiser Gross B47 2X3 Schief | 2.162 x 3.325 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3_umgeknickt | Wegweiser Gross B47 2X3 Umgeknickt | 2.0 x 0.66 x 3.17 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_pfosten_1x3 | Wegweiser Gross B47 Pfosten 1X3 | 0.3 x 3.2 x 0.3 m (B x H x T) | im Spiel |  |
+
+**Wand/Boden Vollblock** (29)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_boden_vollblock_beton_1x1 | Boden Vollblock Beton 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_gruen_1x1 | Boden Vollblock Fliese Gruen 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_weiss_1x1 | Boden Vollblock Fliese Weiss 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_holz_1x1 | Boden Vollblock Holz 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fliese_wand_vollblock_sockel_1x1 | Fliese Wand Vollblock Sockel 1X1 | 1.0 x 1.0 x 0.52 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ecke_1x1 | Wand Vollblock Beton Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ende_1x1 | Wand Vollblock Beton Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_voll_1x1 | Wand Vollblock Beton Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ecke_1x1 | Wand Vollblock Fliese Gruen Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ende_1x1 | Wand Vollblock Fliese Gruen Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_voll_1x1 | Wand Vollblock Fliese Gruen Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ecke_1x1 | Wand Vollblock Fliese Weiss Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ende_1x1 | Wand Vollblock Fliese Weiss Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_voll_1x1 | Wand Vollblock Fliese Weiss Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ecke_1x1 | Wand Vollblock Holz Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ende_1x1 | Wand Vollblock Holz Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_voll_1x1 | Wand Vollblock Holz Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ecke_1x1 | Wand Vollblock Kalk Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ende_1x1 | Wand Vollblock Kalk Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_voll_1x1 | Wand Vollblock Kalk Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ecke_1x1 | Wand Vollblock Klinker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ende_1x1 | Wand Vollblock Klinker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_voll_1x1 | Wand Vollblock Klinker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ecke_1x1 | Wand Vollblock Putz Grau Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ende_1x1 | Wand Vollblock Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_voll_1x1 | Wand Vollblock Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ecke_1x1 | Wand Vollblock Putz Ocker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ende_1x1 | Wand Vollblock Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_voll_1x1 | Wand Vollblock Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+
+**Wand/Tür** (5)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_kuehlraum_tuer_2x2 | Kuehlraum Tuer 2X2 | 2.0 x 2.1 x 0.23 m (B x H x T) | im Spiel | ja |
+| ls_block_kuehlraum_tuer_2x2_offen | Kuehlraum Tuer 2X2 Offen | 2.0 x 2.1 x 1.721 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_ecke_1x3 | Kuehlraum Wand Ecke 1X3 | 1.02 x 3.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_gerade_1x3 | Kuehlraum Wand Gerade 1X3 | 1.01 x 3.0 x 0.1 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_sockel_1x3 | Kuehlraum Wand Sockel 1X3 | 1.0 x 3.0 x 0.13 m (B x H x T) | im Spiel |  |
 
 ### Gewerbepark
 
@@ -943,6 +1213,40 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 
 Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_plaene/46_nordchem_kaltenbach.md`, `docs/poi_plaene/78_autohaus_rabenmark_kfz_pruefstelle.md`
 
+**Ausstattung außen** (7)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.444 x 0.93 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+
+**Ausstattung innen** (17)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_oberlicht_lichtband_2x1 | Oberlicht Lichtband 2X1 | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_oberlicht_lichtband_2x1_loch | Oberlicht Lichtband 2X1 Loch | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.019 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2_aufgebrochen | Spind Reihe Gruen 3X2 Aufgebrochen | 1.2 x 1.8 x 0.87 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.141 x 1.325 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.714 x 2.714 x 0.056 m (B x H x T) | im Spiel |  |
+
 **Außenanlage/Deko** (3)
 
 | ID | Name | Maße | Status | anim. |
@@ -1048,6 +1352,16 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_gitterrost_steg_1x1 | Gitterrost-Steg mit Geländer 1×1 | Raster 1×1; 1.04 × 1.121 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_stahltreppe_industrie_1x1 | Industrie-Stahltreppe 1×1 (steigt 2 m) | Raster 1×1; 0.912 × 2.035 × 1.03 m (B × H × T) | im Spiel |  |
 
+**Licht** (5)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.25 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+
 **Schild/Billboard** (18)
 
 | ID | Name | Maße | Status | anim. |
@@ -1078,7 +1392,7 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.22 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
@@ -1087,9 +1401,9 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.617 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
 
 **Technik/Rohre** (14)
 
@@ -1109,6 +1423,74 @@ Bau-Blätter: `docs/poi_plaene/17_schroeder_baustoffe_aschendorf.md`, `docs/poi_
 | ls_block_rohr_t_stueck | Rohr-T-Stück, 3 Flansche | 1.0 × 0.725 × 0.45 m (B × H × T) | im Spiel |  |
 | ls_block_trafo_schaltanlage_1x2 | Trafo-/Schaltanlage 1×2 | Raster 1×2; 0.96 × 1.978 × 0.875 m (B × H × T) | im Spiel |  |
 | ls_block_wartungsklappe_wand_1x1 | Wand-Wartungsklappe 1×1 | Raster 1×1; 1 × 1 × 0.98 m (B × H × T) | im Spiel | ja |
+
+**Tor/Tür** (8)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_rolltor_4x3 | Rolltor 4X3 | 4.18 x 3.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_4x3_ausgerissen | Rolltor 4X3 Ausgerissen | 4.424 x 3.0 x 3.379 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_4x3_halboffen | Rolltor 4X3 Halboffen | 4.356 x 4.461 x 0.175 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_7x4 | Rolltor 7X4 | 7.18 x 4.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_kasten_3x1 | Rolltor Kasten 3X1 | 3.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+
+**Wand/Boden Vollblock** (29)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_boden_vollblock_beton_1x1 | Boden Vollblock Beton 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_gruen_1x1 | Boden Vollblock Fliese Gruen 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_weiss_1x1 | Boden Vollblock Fliese Weiss 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_holz_1x1 | Boden Vollblock Holz 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fliese_wand_vollblock_sockel_1x1 | Fliese Wand Vollblock Sockel 1X1 | 1.0 x 1.0 x 0.52 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ecke_1x1 | Wand Vollblock Beton Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ende_1x1 | Wand Vollblock Beton Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_voll_1x1 | Wand Vollblock Beton Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ecke_1x1 | Wand Vollblock Fliese Gruen Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ende_1x1 | Wand Vollblock Fliese Gruen Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_voll_1x1 | Wand Vollblock Fliese Gruen Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ecke_1x1 | Wand Vollblock Fliese Weiss Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ende_1x1 | Wand Vollblock Fliese Weiss Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_voll_1x1 | Wand Vollblock Fliese Weiss Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ecke_1x1 | Wand Vollblock Holz Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ende_1x1 | Wand Vollblock Holz Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_voll_1x1 | Wand Vollblock Holz Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ecke_1x1 | Wand Vollblock Kalk Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ende_1x1 | Wand Vollblock Kalk Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_voll_1x1 | Wand Vollblock Kalk Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ecke_1x1 | Wand Vollblock Klinker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ende_1x1 | Wand Vollblock Klinker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_voll_1x1 | Wand Vollblock Klinker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ecke_1x1 | Wand Vollblock Putz Grau Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ende_1x1 | Wand Vollblock Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_voll_1x1 | Wand Vollblock Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ecke_1x1 | Wand Vollblock Putz Ocker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ende_1x1 | Wand Vollblock Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_voll_1x1 | Wand Vollblock Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+
+**Wand/Tür** (5)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_kuehlraum_tuer_2x2 | Kuehlraum Tuer 2X2 | 2.0 x 2.1 x 0.23 m (B x H x T) | im Spiel | ja |
+| ls_block_kuehlraum_tuer_2x2_offen | Kuehlraum Tuer 2X2 Offen | 2.0 x 2.1 x 1.721 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_ecke_1x3 | Kuehlraum Wand Ecke 1X3 | 1.02 x 3.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_gerade_1x3 | Kuehlraum Wand Gerade 1X3 | 1.01 x 3.0 x 0.1 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_sockel_1x3 | Kuehlraum Wand Sockel 1X3 | 1.0 x 3.0 x 0.13 m (B x H x T) | im Spiel |  |
+
+**Zaun** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.111 x 2.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.111 x 1.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.111 x 0.115 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.332 x 2.104 m (B x H x T) | im Spiel |  |
 
 **Zaun/Sperre** (14)
 
@@ -1430,7 +1812,22 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 
 Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_nah_birkenheim.md`
 
-**Dach/Entwässerung** (62)
+**Ausstattung außen** (10)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_gasflaschenkaefig_3x2 | Gasflaschenkaefig 3X2 | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_gasflaschenkaefig_3x2_aufgebrochen | Gasflaschenkaefig 3X2 Aufgebrochen | 3.1 x 2.03 x 1.6 m (B x H x T) | im Spiel |  |
+| ls_block_gasflaschenkaefig_3x2_leer | Gasflaschenkaefig 3X2 Leer | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.444 x 0.93 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+
+**Dach/Entwässerung** (71)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -1440,6 +1837,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_attika_gerade_1x1 | Attika Gerade 1X1 | 1.0 x 0.587 x 0.388 m (B x H x T) | im Spiel |  |
 | ls_block_attika_gerade_b_1x1 | Attika Gerade B 1X1 | 1.0 x 0.587 x 0.388 m (B x H x T) | im Spiel |  |
 | ls_block_attika_innenecke_1x1 | Attika Innenecke 1X1 | 0.738 x 0.587 x 0.694 m (B x H x T) | im Spiel |  |
+| ls_block_dachfenster_velux_1x1 | Dachfenster Velux 1X1 | 0.78 x 0.07 x 1.16 m (B x H x T) | im Spiel |  |
+| ls_block_dachfenster_velux_1x1_zerbrochen | Dachfenster Velux 1X1 Zerbrochen | 0.78 x 0.07 x 1.16 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_halbrund_aussenecke_1x1 | Dachrinne Halbrund Aussenecke 1X1 | 0.687 x 0.524 x 0.687 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_halbrund_bestand_ablauf_1x1 | Dachrinne Halbrund Bestand Ablauf 1X1 | 1.0 x 0.524 x 0.195 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_halbrund_bestand_ende_halb_1x1 | Dachrinne Halbrund Bestand Ende Halb 1X1 | 0.52 x 0.524 x 0.195 m (B x H x T) | im Spiel |  |
@@ -1455,6 +1854,9 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_dachrinne_kasten_bestand_traufe_2_1x1 | Dachrinne Kasten Bestand Traufe 2 1X1 | 1.0 x 0.145 x 0.15 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_rund_bestand_gross_1x1 | Dachrinne Rund Bestand Gross 1X1 | 1.0 x 0.502 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_rund_bestand_klein_1x1 | Dachrinne Rund Bestand Klein 1X1 | 1.0 x 0.252 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_putz | Erker Fenster 3X1 Putz | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_ziegel | Erker Fenster 3X1 Ziegel | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_ziegel_zerbrochen | Erker Fenster 3X1 Ziegel Zerbrochen | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_auslauf_duennwand_1x1 | Fallrohr Auslauf Duennwand 1X1 | 0.42 x 1.029 x 0.356 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_auslauf_vollwand_1x1 | Fallrohr Auslauf Vollwand 1X1 | 0.42 x 1.029 x 0.495 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_bodeneinlauf_dn110_1x1 | Fallrohr Bodeneinlauf Dn110 1X1 | 0.122 x 1 x 0.122 m (B x H x T) | im Spiel |  |
@@ -1467,9 +1869,13 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_fallrohr_knie_kastenrinne_1x1 | Fallrohr Knie Kastenrinne 1X1 | 0.098 x 1.015 x 0.959 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_knie_vollwand_1x1 | Fallrohr Knie Vollwand 1X1 | 0.098 x 1.015 x 0.639 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_revision_vollwand_1x1 | Fallrohr Revision Vollwand 1X1 | 0.432 x 1.095 x 0.498 m (B x H x T) | im Spiel |  |
+| ls_block_gaube_satteldach_1x1 | Gaube Satteldach 1X1 | 1.6 x 1.75 x 1.4 m (B x H x T) | im Spiel |  |
+| ls_block_gaube_schlepp_1x1 | Gaube Schlepp 1X1 | 2.0 x 1.25 x 1.35 m (B x H x T) | im Spiel |  |
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_ecke_1x1 | Vordach Stahl Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
@@ -1478,8 +1884,8 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
@@ -1503,6 +1909,84 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 |---|---|---|---|---|
 | ls_block_schaufenster_ecke_1x2 | Schaufenster Ecke 1X2 | 0.72 x 1.906 x 0.58 m (B x H x T) | im Spiel |  |
 
+**Licht** (11)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.25 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.24 x 0.82 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.24 x 0.82 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.546 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_3x1_defekt | Lichterkette Girlande 3X1 Defekt | 3.024 x 0.546 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_5x1_defekt | Lichterkette Girlande 5X1 Defekt | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+
+**Möbel/Theke** (39)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.02 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.05 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.02 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.05 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.02 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.02 x 1.42 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.02 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.05 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.02 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.02 x 1.52 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.02 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.05 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.02 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.02 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.05 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.02 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.05 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.02 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+
+**Schild/Werbung** (13)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_aufsteller_kreide_1x1 | Aufsteller Kreide 1X1 | 0.6 x 1.007 x 0.504 m (B x H x T) | im Spiel |  |
+| ls_block_aufsteller_kreide_1x1_leer | Aufsteller Kreide 1X1 Leer | 0.6 x 1.007 x 0.504 m (B x H x T) | im Spiel |  |
+| ls_block_aufsteller_kreide_1x1_umgefallen | Aufsteller Kreide 1X1 Umgefallen | 0.6 x 0.513 x 1.026 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_blau | Schild Hof 1X1 Blau | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gelb | Schild Hof 1X1 Gelb | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gelb_schief | Schild Hof 1X1 Gelb Schief | 0.66 x 1.002 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gruen | Schild Hof 1X1 Gruen | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_rot | Schild Hof 1X1 Rot | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_weiss | Schild Hof 1X1 Weiss | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3 | Wegweiser Gross B47 2X3 | 2.0 x 3.2 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3_schief | Wegweiser Gross B47 2X3 Schief | 2.162 x 3.325 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3_umgeknickt | Wegweiser Gross B47 2X3 Umgeknickt | 2.0 x 0.66 x 3.17 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_pfosten_1x3 | Wegweiser Gross B47 Pfosten 1X3 | 0.3 x 3.2 x 0.3 m (B x H x T) | im Spiel |  |
+
 **Stütze/Träger** (15)
 
 | ID | Name | Maße | Status | anim. |
@@ -1510,7 +1994,7 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.22 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
@@ -1519,11 +2003,68 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.617 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
 
-**Zierleiste/Fassade** (6)
+**Tor/Tür** (8)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_rolltor_4x3 | Rolltor 4X3 | 4.18 x 3.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_4x3_ausgerissen | Rolltor 4X3 Ausgerissen | 4.424 x 3.0 x 3.379 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_4x3_halboffen | Rolltor 4X3 Halboffen | 4.356 x 4.461 x 0.175 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_7x4 | Rolltor 7X4 | 7.18 x 4.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_kasten_3x1 | Rolltor Kasten 3X1 | 3.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+
+**Wand/Boden Vollblock** (29)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_boden_vollblock_beton_1x1 | Boden Vollblock Beton 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_gruen_1x1 | Boden Vollblock Fliese Gruen 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_weiss_1x1 | Boden Vollblock Fliese Weiss 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_holz_1x1 | Boden Vollblock Holz 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fliese_wand_vollblock_sockel_1x1 | Fliese Wand Vollblock Sockel 1X1 | 1.0 x 1.0 x 0.52 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ecke_1x1 | Wand Vollblock Beton Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ende_1x1 | Wand Vollblock Beton Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_voll_1x1 | Wand Vollblock Beton Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ecke_1x1 | Wand Vollblock Fliese Gruen Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ende_1x1 | Wand Vollblock Fliese Gruen Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_voll_1x1 | Wand Vollblock Fliese Gruen Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ecke_1x1 | Wand Vollblock Fliese Weiss Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ende_1x1 | Wand Vollblock Fliese Weiss Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_voll_1x1 | Wand Vollblock Fliese Weiss Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ecke_1x1 | Wand Vollblock Holz Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ende_1x1 | Wand Vollblock Holz Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_voll_1x1 | Wand Vollblock Holz Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ecke_1x1 | Wand Vollblock Kalk Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ende_1x1 | Wand Vollblock Kalk Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_voll_1x1 | Wand Vollblock Kalk Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ecke_1x1 | Wand Vollblock Klinker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ende_1x1 | Wand Vollblock Klinker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_voll_1x1 | Wand Vollblock Klinker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ecke_1x1 | Wand Vollblock Putz Grau Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ende_1x1 | Wand Vollblock Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_voll_1x1 | Wand Vollblock Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ecke_1x1 | Wand Vollblock Putz Ocker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ende_1x1 | Wand Vollblock Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_voll_1x1 | Wand Vollblock Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+
+**Wand/Tür** (5)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_kuehlraum_tuer_2x2 | Kuehlraum Tuer 2X2 | 2.0 x 2.1 x 0.23 m (B x H x T) | im Spiel | ja |
+| ls_block_kuehlraum_tuer_2x2_offen | Kuehlraum Tuer 2X2 Offen | 2.0 x 2.1 x 1.721 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_ecke_1x3 | Kuehlraum Wand Ecke 1X3 | 1.02 x 3.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_gerade_1x3 | Kuehlraum Wand Gerade 1X3 | 1.01 x 3.0 x 0.1 m (B x H x T) | im Spiel |  |
+| ls_block_kuehlraum_wand_sockel_1x3 | Kuehlraum Wand Sockel 1X3 | 1.0 x 3.0 x 0.13 m (B x H x T) | im Spiel |  |
+
+**Zierleiste/Fassade** (23)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -1533,6 +2074,23 @@ Bau-Blätter: `docs/poi_plaene/02_birkenhof.md`, `docs/poi_plaene/10_frisch_und_
 | ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ecke_1x3 | Fassade Fachwerk Ecke 1X3 | 1.05 x 3.01 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ende_1x3 | Fassade Fachwerk Ende 1X3 | 1.06 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_fenster_1x3 | Fassade Fachwerk Fenster 1X3 | 1.0 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_gerade_1x3 | Fassade Fachwerk Gerade 1X3 | 1.0 x 3.01 x 0.328 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_blau | Schild Fassade Ausleger 2X1 Blau | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gelb | Schild Fassade Ausleger 2X1 Gelb | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gruen | Schild Fassade Ausleger 2X1 Gruen | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot | Schild Fassade Ausleger 2X1 Rot | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot_schief | Schild Fassade Ausleger 2X1 Rot Schief | 0.08 x 0.856 x 1.114 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_weiss | Schild Fassade Ausleger 2X1 Weiss | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau | Schild Fassade Wand 3X1 Blau | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau_schief | Schild Fassade Wand 3X1 Blau Schief | 3.078 x 1.182 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gelb | Schild Fassade Wand 3X1 Gelb | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gruen | Schild Fassade Wand 3X1 Gruen | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_rot | Schild Fassade Wand 3X1 Rot | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss | Schild Fassade Wand 3X1 Weiss | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss_abgerissen | Schild Fassade Wand 3X1 Weiss Abgerissen | 3.0 x 0.262 x 0.784 m (B x H x T) | im Spiel |  |
 
 ### Lager
 
@@ -2241,6 +2799,21 @@ Bau-Blätter: `docs/poi_plaene/35_landhandel_und_brennstoffe.md`, `docs/poi_plae
 
 Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus_rasthof_b47.md`, `docs/poi_plaene/20_autohof_kraemer.md`
 
+**Ausstattung außen** (10)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_gasflaschenkaefig_3x2 | Gasflaschenkaefig 3X2 | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_gasflaschenkaefig_3x2_aufgebrochen | Gasflaschenkaefig 3X2 Aufgebrochen | 3.1 x 2.03 x 1.6 m (B x H x T) | im Spiel |  |
+| ls_block_gasflaschenkaefig_3x2_leer | Gasflaschenkaefig 3X2 Leer | 3.1 x 2.03 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.444 x 0.93 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+
 **Außenanlage/Deko** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -2255,13 +2828,15 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_ablaufrinne_gerade | Beton-Bodenplatte mit Entwässerungsrinne (gerade) | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_ablaufrinne_t | Ablaufrinne T-Abzweig | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 
-**Dach/Entwässerung** (35)
+**Dach/Entwässerung** (37)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_blende_1x1 | Vordach Stahl Blende 1X1 | 1.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
@@ -2276,8 +2851,8 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
@@ -2302,6 +2877,85 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_supermarkt_kuehlregal_2x2 | Supermarkt-Kühlregal 2×2 | Raster 2×2; 2.0 × 2.0 × 0.822 m (B × H × T) | im Spiel | ja |
 | ls_block_werkstatt_hebebuehne_3x2 | Werkstatt-Hebebühne 3×2 | Raster 3×2; 2.996 × 2.0 × 1.83 m (B × H × T) | im Spiel | ja |
 
+**Licht** (5)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.25 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+
+**Möbel/Theke** (39)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.02 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.05 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.02 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.05 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.02 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.02 x 1.42 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.02 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.05 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.02 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.02 x 1.52 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.02 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.05 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.02 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.02 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.05 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.02 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.05 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.02 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+
+**Schild/Werbung** (20)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_aufsteller_kreide_1x1 | Aufsteller Kreide 1X1 | 0.6 x 1.007 x 0.504 m (B x H x T) | im Spiel |  |
+| ls_block_aufsteller_kreide_1x1_leer | Aufsteller Kreide 1X1 Leer | 0.6 x 1.007 x 0.504 m (B x H x T) | im Spiel |  |
+| ls_block_aufsteller_kreide_1x1_umgefallen | Aufsteller Kreide 1X1 Umgefallen | 0.6 x 0.513 x 1.026 m (B x H x T) | im Spiel |  |
+| ls_block_preismast_blank_1x5 | Preismast Blank 1X5 | 1.3 x 5.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_preismast_landtank_1x5 | Preismast Landtank 1X5 | 1.3 x 5.0 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_preismast_landtank_1x5_schief | Preismast Landtank 1X5 Schief | 1.54 x 5.074 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_preismast_landtank_1x5_umgekippt | Preismast Landtank 1X5 Umgekippt | 1.3 x 0.742 x 5.015 m (B x H x T) | im Spiel |  |
+| ls_block_preisstele_blank_1x3 | Preisstele Blank 1X3 | 1.04 x 2.96 x 0.4 m (B x H x T) | im Spiel |  |
+| ls_block_preisstele_landtank_1x3 | Preisstele Landtank 1X3 | 1.04 x 2.96 x 0.4 m (B x H x T) | im Spiel |  |
+| ls_block_preisstele_landtank_1x3_beschaedigt | Preisstele Landtank 1X3 Beschaedigt | 1.261 x 3.052 x 0.437 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_blau | Schild Hof 1X1 Blau | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gelb | Schild Hof 1X1 Gelb | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gelb_schief | Schild Hof 1X1 Gelb Schief | 0.66 x 1.002 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gruen | Schild Hof 1X1 Gruen | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_rot | Schild Hof 1X1 Rot | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_weiss | Schild Hof 1X1 Weiss | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3 | Wegweiser Gross B47 2X3 | 2.0 x 3.2 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3_schief | Wegweiser Gross B47 2X3 Schief | 2.162 x 3.325 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_2x3_umgeknickt | Wegweiser Gross B47 2X3 Umgeknickt | 2.0 x 0.66 x 3.17 m (B x H x T) | im Spiel |  |
+| ls_block_wegweiser_gross_b47_pfosten_1x3 | Wegweiser Gross B47 Pfosten 1X3 | 0.3 x 3.2 x 0.3 m (B x H x T) | im Spiel |  |
+
 **Stütze/Träger** (15)
 
 | ID | Name | Maße | Status | anim. |
@@ -2309,7 +2963,7 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.22 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
@@ -2318,9 +2972,20 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 | ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.617 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+
+**Zaun** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.111 x 2.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.111 x 1.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.111 x 0.115 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.332 x 2.104 m (B x H x T) | im Spiel |  |
 
 **Zierleiste/Fassade** (1)
 
@@ -2328,16 +2993,14 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 |---|---|---|---|---|
 | ls_block_geldautomat_wand_1x2 | Wand-Geldautomat 1×2 | Raster 1×2; 1.0 × 2.0 × 0.65 m (B × H × T) | im Spiel |  |
 
-**Geplant, noch nicht gebaut** (57)
+**Geplant, noch nicht gebaut** (55)
 
 | ID (Vorschlag) | Nr | Prio |
 |---|---|---|
 | ls_block_preismast_1x5 | TK-01 | A |
 | ls_block_preisstele_1x3 | TK-01 | A |
 | ls_block_vordach_blende_3x1 | TK-02 | A (W14 #3–5  |
-| ls_block_vordach_einbauleuchte_1x1 | TK-03 | A (Lampenpfl |
 | ls_block_waschanlage_portal_5x4 | TK-04 | B (nur V1) |
-| ls_block_gasflaschenkaefig_3x2 | TK-05 | A |
 | ls_block_poller_stahl_1x1 | TK-06 | B |
 | ls_block_prellbock_zapfinsel_2x1 | TK-06 | B |
 | ls_block_domschacht_deckel_1x1 | TK-07 | C |
@@ -2534,6 +3197,40 @@ Bau-Blätter: `docs/poi_plaene/01_landtank_24h.md`, `docs/poi_plaene/09_zapfhaus
 
 Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_betriebe.md`
 
+**Ausstattung außen** (7)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_poller_gelb_1x1 | Poller Gelb 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1 | Poller Rotweiss 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_schief | Poller Rotweiss 1X1 Schief | 0.444 x 0.93 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_rotweiss_1x1_umgefahren | Poller Rotweiss 1X1 Umgefahren | 0.927 x 0.308 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_poller_verzinkt_1x1 | Poller Verzinkt 1X1 | 0.24 x 0.91 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_radstopper_beton_2x1 | Radstopper Beton 2X1 | 1.8 x 0.135 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_rammschutz_buegel_1x1 | Rammschutz Buegel 1X1 | 1.2 x 0.79 x 0.2 m (B x H x T) | im Spiel |  |
+
+**Ausstattung innen** (17)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_duschkabine_1x1 | Duschkabine 1X1 | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_duschkabine_1x1_zerbrochen | Duschkabine 1X1 Zerbrochen | 1.0 x 2.1 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_oberlicht_lichtband_2x1 | Oberlicht Lichtband 2X1 | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_oberlicht_lichtband_2x1_loch | Oberlicht Lichtband 2X1 Loch | 2.06 x 0.07 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1 | Schweisstisch 2X1 | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1_umgekippt | Schweisstisch 2X1 Umgekippt | 1.585 x 2.019 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_schweisstisch_2x1_verbrannt | Schweisstisch 2X1 Verbrannt | 2.01 x 1.5 x 1.02 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2 | Spind Reihe Grau 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_grau_3x2_umgekippt | Spind Reihe Grau 3X2 Umgekippt | 1.2 x 0.631 x 1.831 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2 | Spind Reihe Gruen 3X2 | 1.2 x 1.8 x 0.525 m (B x H x T) | im Spiel |  |
+| ls_block_spind_reihe_gruen_3x2_aufgebrochen | Spind Reihe Gruen 3X2 Aufgebrochen | 1.2 x 1.8 x 0.87 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2 | Stahlregal Lager 1X2 | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2_teile | Stahlregal Lager 1X2 Teile | 1.0 x 2.0 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_stahlregal_lager_1x2_umgekippt | Stahlregal Lager 1X2 Umgekippt | 2.141 x 1.325 x 0.6 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2 | Werkzeugwand 2X2 | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2_halb_leer | Werkzeugwand 2X2 Halb Leer | 2.0 x 2.0 x 0.056 m (B x H x T) | im Spiel |  |
+| ls_block_werkzeugwand_2x2_heruntergerissen | Werkzeugwand 2X2 Heruntergerissen | 2.714 x 2.714 x 0.056 m (B x H x T) | im Spiel |  |
+
 **Außenanlage/Deko** (1)
 
 | ID | Name | Maße | Status | anim. |
@@ -2548,13 +3245,15 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_ablaufrinne_gerade | Beton-Bodenplatte mit Entwässerungsrinne (gerade) | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 | ls_block_ablaufrinne_t | Ablaufrinne T-Abzweig | 1.0 × 1.002 × 1.0 m (B × H × T) | im Spiel |  |
 
-**Dach/Entwässerung** (35)
+**Dach/Entwässerung** (37)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_markise_ecke_1x1 | Markise Ecke 1X1 | 1.0 x 1.004 x 0.644 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_ende_1x1 | Markise Ende 1X1 | 1.04 x 0.944 x 0.684 m (B x H x T) | im Spiel | ja |
 | ls_block_markise_gerade_2x1 | Markise Gerade 2X1 | 2.04 x 1.035 x 0.674 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1 | Vordach Einbauleuchte 1X1 | 0.28 x 0.045 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_einbauleuchte_1x1_zerbrochen | Vordach Einbauleuchte 1X1 Zerbrochen | 0.28 x 0.154 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_ecke_1x1 | Vordach Glas Ecke 1X1 | 1.1 x 1.076 x 0.81 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_glas_gerade_3x1 | Vordach Glas Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_blende_1x1 | Vordach Stahl Blende 1X1 | 1.0 x 0.39 x 0.062 m (B x H x T) | im Spiel |  |
@@ -2569,8 +3268,8 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_vordach_stahl_ende_1x1_rechts | Vordach Stahl Ende 1X1 Rechts | 1.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_stahl_gerade_3x1 | Vordach Stahl Gerade 3X1 | 3.0 x 1.076 x 0.804 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_blaugrau_gerade_3x1 | Vordach Wellblech Blaugrau Gerade 3X1 | 3.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
-| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.92 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_links | Vordach Wellblech Ecke Aussen 1X1 Links | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
+| ls_block_vordach_wellblech_ecke_aussen_1x1_rechts | Vordach Wellblech Ecke Aussen 1X1 Rechts | 1.0 x 0.885 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_links | Vordach Wellblech Ecke Innen 1X1 Links | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ecke_innen_1x1_rechts | Vordach Wellblech Ecke Innen 1X1 Rechts | 1.0 x 0.235 x 1.001 m (B x H x T) | im Spiel |  |
 | ls_block_vordach_wellblech_ende_1x1_links | Vordach Wellblech Ende 1X1 Links | 1.0 x 0.23 x 1.001 m (B x H x T) | im Spiel |  |
@@ -2605,11 +3304,76 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 |---|---|---|---|---|
 | ls_block_werkstatt_hebebuehne_3x2 | Werkstatt-Hebebühne 3×2 | Raster 3×2; 2.996 × 2.0 × 1.83 m (B × H × T) | im Spiel | ja |
 
+**Licht** (5)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_hallenleuchte_haengend_1x1 | Hallenleuchte Haengend 1X1 | 1.2 x 0.425 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_abgehaengt | Hallenleuchte Haengend 1X1 Abgehaengt | 1.25 x 0.989 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_hallenleuchte_haengend_1x1_zerbrochen | Hallenleuchte Haengend 1X1 Zerbrochen | 1.2 x 0.512 x 0.146 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1 | Wandleuchte Aussen 1X1 | 0.26 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+| ls_block_wandleuchte_aussen_1x1_zerbrochen | Wandleuchte Aussen 1X1 Zerbrochen | 0.265 x 0.4 x 0.151 m (B x H x T) | im Spiel |  |
+
+**Möbel/Theke** (39)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_diner_theke_chrom_ecke_1x1 | Diner Theke Chrom Ecke 1X1 | 1.01 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_ende_1x1 | Diner Theke Chrom Ende 1X1 | 1.03 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_diner_theke_chrom_gerade_1x1 | Diner Theke Chrom Gerade 1X1 | 1.0 x 1.0 x 0.86 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ecke_1x1 | Theke Annahme Ecke 1X1 | 1.02 x 1.1 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_ende_1x1 | Theke Annahme Ende 1X1 | 1.05 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1 | Theke Annahme Gerade 1X1 | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_gerade_1x1_zerbrochen | Theke Annahme Gerade 1X1 Zerbrochen | 1.02 x 1.1 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1 | Theke Annahme Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_annahme_klappe_1x1_offen | Theke Annahme Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ecke_1x1 | Theke Apotheke Hv Ecke 1X1 | 1.02 x 1.32 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_ende_1x1 | Theke Apotheke Hv Ende 1X1 | 1.05 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1 | Theke Apotheke Hv Gerade 1X1 | 1.02 x 1.32 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_gerade_1x1_zerbrochen | Theke Apotheke Hv Gerade 1X1 Zerbrochen | 1.02 x 1.42 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1 | Theke Apotheke Hv Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_apotheke_hv_klappe_1x1_offen | Theke Apotheke Hv Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ecke_1x1 | Theke Baeckerei Glas Ecke 1X1 | 1.02 x 1.54 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_ende_1x1 | Theke Baeckerei Glas Ende 1X1 | 1.05 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1 | Theke Baeckerei Glas Gerade 1X1 | 1.02 x 1.54 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_gerade_1x1_zerbrochen | Theke Baeckerei Glas Gerade 1X1 Zerbrochen | 1.02 x 1.52 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1 | Theke Baeckerei Glas Klappe 1X1 | 1.02 x 1.825 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_baeckerei_glas_klappe_1x1_offen | Theke Baeckerei Glas Klappe 1X1 Offen | 1.02 x 1.506 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ecke_1x1 | Theke Bank Panzerglas Ecke 1X1 | 1.02 x 1.62 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_ende_1x1 | Theke Bank Panzerglas Ende 1X1 | 1.05 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1 | Theke Bank Panzerglas Gerade 1X1 | 1.02 x 1.62 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_gerade_1x1_zerbrochen | Theke Bank Panzerglas Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1 | Theke Bank Panzerglas Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_bank_panzerglas_klappe_1x1_offen | Theke Bank Panzerglas Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ecke_1x1 | Theke Kasse Ecke 1X1 | 1.02 x 1.0 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_ende_1x1 | Theke Kasse Ende 1X1 | 1.05 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1 | Theke Kasse Gerade 1X1 | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_gerade_1x1_zerbrochen | Theke Kasse Gerade 1X1 Zerbrochen | 1.02 x 1.0 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1 | Theke Kasse Klappe 1X1 | 1.02 x 1.725 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_kasse_klappe_1x1_offen | Theke Kasse Klappe 1X1 Offen | 1.02 x 1.406 x 0.782 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ecke_1x1 | Theke Metzger Vitrine Ecke 1X1 | 1.02 x 1.49 x 1.01 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_ende_1x1 | Theke Metzger Vitrine Ende 1X1 | 1.05 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1 | Theke Metzger Vitrine Gerade 1X1 | 1.02 x 1.49 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_gerade_1x1_zerbrochen | Theke Metzger Vitrine Gerade 1X1 Zerbrochen | 1.02 x 1.47 x 0.77 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1 | Theke Metzger Vitrine Klappe 1X1 | 1.02 x 1.775 x 0.805 m (B x H x T) | im Spiel |  |
+| ls_block_theke_metzger_vitrine_klappe_1x1_offen | Theke Metzger Vitrine Klappe 1X1 Offen | 1.02 x 1.456 x 0.782 m (B x H x T) | im Spiel |  |
+
 **Schild/Billboard** (1)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | bb_85_autohaus_kfz_pruefstelle_emblem | Emblem: Autohaus Rabenmark & KFZ-Prüfstelle | Textur 512×512 px (PNG, transparent), kein 3D-Block | nur Box |  |
+
+**Schild/Werbung** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_schild_hof_1x1_blau | Schild Hof 1X1 Blau | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gelb | Schild Hof 1X1 Gelb | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gelb_schief | Schild Hof 1X1 Gelb Schief | 0.66 x 1.002 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_gruen | Schild Hof 1X1 Gruen | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_rot | Schild Hof 1X1 Rot | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
+| ls_block_schild_hof_1x1_weiss | Schild Hof 1X1 Weiss | 0.6 x 1.0 x 0.11 m (B x H x T) | im Spiel |  |
 
 **Stütze/Träger** (15)
 
@@ -2618,7 +3382,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_stahlstuetze_ipe_1x3 | Stahlstuetze Ipe 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_abgeknickt | Stahlstuetze Ipe 1X3 Abgeknickt | 0.28 x 1.611 x 1.365 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_ipe_1x3_schief | Stahlstuetze Ipe 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.244 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_kopf_gabel_1x1 | Stahlstuetze Kopf Gabel 1X1 | 0.22 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_konsole_1x1 | Stahlstuetze Kopf Konsole 1X1 | 0.2 x 0.08 x 0.72 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_kopf_platte_1x1 | Stahlstuetze Kopf Platte 1X1 | 0.2 x 0.07 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_1x3 | Stahlstuetze Rohr 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
@@ -2627,9 +3391,33 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_stahlstuetze_rohr_1x3_schief | Stahlstuetze Rohr 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_gabel_1x3 | Stahlstuetze Rohr Gabel 1X3 | 0.28 x 3.128 x 0.28 m (B x H x T) | im Spiel |  |
 | ls_block_stahlstuetze_rohr_konsole_1x3 | Stahlstuetze Rohr Konsole 1X3 | 0.28 x 3.048 x 0.76 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.086 x 0.28 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.69 x 1.377 m (B x H x T) | im Spiel |  |
-| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.077 x 0.605 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3 | Stahlstuetze Rund 1X3 | 0.28 x 3.0 x 0.28 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_abgeknickt | Stahlstuetze Rund 1X3 Abgeknickt | 0.28 x 1.617 x 1.365 m (B x H x T) | im Spiel |  |
+| ls_block_stahlstuetze_rund_1x3_schief | Stahlstuetze Rund 1X3 Schief | 0.28 x 3.02 x 0.605 m (B x H x T) | im Spiel |  |
+
+**Tor/Tür** (8)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_rolltor_4x3 | Rolltor 4X3 | 4.18 x 3.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_4x3_ausgerissen | Rolltor 4X3 Ausgerissen | 4.424 x 3.0 x 3.379 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_4x3_halboffen | Rolltor 4X3 Halboffen | 4.356 x 4.461 x 0.175 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_7x4 | Rolltor 7X4 | 7.18 x 4.0 x 0.175 m (B x H x T) | im Spiel | ja |
+| ls_block_rolltor_kasten_3x1 | Rolltor Kasten 3X1 | 3.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_4x1 | Rolltor Kasten 4X1 | 4.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_5x1 | Rolltor Kasten 5X1 | 5.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+| ls_block_rolltor_kasten_7x1 | Rolltor Kasten 7X1 | 7.22 x 0.62 x 0.375 m (B x H x T) | im Spiel |  |
+
+**Zaun** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_zaun_wellblech_ecke_2x2 | Zaun Wellblech Ecke 2X2 | 2.08 x 2.111 x 2.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_ende_2x2 | Zaun Wellblech Ende 2X2 | 2.24 x 2.111 x 1.04 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2 | Zaun Wellblech Gerade 2X2 | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_flickwerk | Zaun Wellblech Gerade 2X2 Flickwerk | 2.08 x 2.111 x 0.115 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_luecke | Zaun Wellblech Gerade 2X2 Luecke | 2.08 x 2.111 x 0.095 m (B x H x T) | im Spiel |  |
+| ls_block_zaun_wellblech_gerade_2x2_umgekippt | Zaun Wellblech Gerade 2X2 Umgekippt | 2.08 x 0.332 x 2.104 m (B x H x T) | im Spiel |  |
 
 **Zaun/Sperre** (4)
 
@@ -2640,7 +3428,7 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_zaun_hof_metall_ende_1x2 | Hof-Metallzaun 2 m Ende | Raster 1×2; 1 × 1.9 × 0.19 m (B × H × T) | im Spiel |  |
 | ls_block_zaun_hof_metall_gerade_1x2 | Hof-Metallzaun 2 m gerade | Raster 1×2; 1 × 1.9 × 0.19 m (B × H × T) | im Spiel |  |
 
-**Zierleiste/Fassade** (6)
+**Zierleiste/Fassade** (23)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2650,21 +3438,29 @@ Bau-Blätter: `docs/poi_plaene/06_rudis_werkstatt.md`, `docs/poi_plaene/22_kfz_b
 | ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ecke_1x3 | Fassade Fachwerk Ecke 1X3 | 1.05 x 3.01 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ende_1x3 | Fassade Fachwerk Ende 1X3 | 1.06 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_fenster_1x3 | Fassade Fachwerk Fenster 1X3 | 1.0 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_gerade_1x3 | Fassade Fachwerk Gerade 1X3 | 1.0 x 3.01 x 0.328 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_blau | Schild Fassade Ausleger 2X1 Blau | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gelb | Schild Fassade Ausleger 2X1 Gelb | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gruen | Schild Fassade Ausleger 2X1 Gruen | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot | Schild Fassade Ausleger 2X1 Rot | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot_schief | Schild Fassade Ausleger 2X1 Rot Schief | 0.08 x 0.856 x 1.114 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_weiss | Schild Fassade Ausleger 2X1 Weiss | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau | Schild Fassade Wand 3X1 Blau | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau_schief | Schild Fassade Wand 3X1 Blau Schief | 3.078 x 1.182 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gelb | Schild Fassade Wand 3X1 Gelb | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gruen | Schild Fassade Wand 3X1 Gruen | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_rot | Schild Fassade Wand 3X1 Rot | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss | Schild Fassade Wand 3X1 Weiss | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss_abgerissen | Schild Fassade Wand 3X1 Weiss Abgerissen | 3.0 x 0.262 x 0.784 m (B x H x T) | im Spiel |  |
 
-**Geplant, noch nicht gebaut** (69)
+**Geplant, noch nicht gebaut** (60)
 
 | ID (Vorschlag) | Nr | Prio |
 |---|---|---|
 | ls_block_vordach_stahl_stuetze_1x3 | WS-02 | A |
-| ls_block_rolltor_4x3 | WS-03 | A (Katalog h |
-| ls_block_rolltor_kasten_3x1 | WS-04 | B |
-| ls_block_zaun_wellblech_gerade_2x2 | WS-05 | A |
-| ls_block_oberlicht_lichtband_2x1 | WS-06 | B |
-| ls_block_werkzeugwand_2x2 | WS-08 | B (`Tool_Sto |
-| ls_block_schweisstisch_2x1 | WS-09 | B |
-| ls_block_hallenleuchte_haengend_1x1 | WS-10 | A (Lord 15.1 |
-| ls_block_wandleuchte_aussen_1x1 | WS-11 | B |
-| ls_block_stahlregal_lager_1x2 | WS-12 | A (`steel_fr |
 | ls_block_seecontainer_6x2 | WS-14 | C |
 | ls_block_schild_fassade_ausleger_2x1 | WS-15 | A |
 | ls_block_schild_hof_1x1 | WS-16 | B |
@@ -2737,7 +3533,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_muellcontainer_gross_2x1 | Großer Müllcontainer 2×1 | Raster 2×1; 1.422 × 1.419 × 1.196 m (B × H × T) | im Spiel | ja |
 | ls_block_muelltonnenbox_doppel_2x1 | Doppel-Mülltonnenbox 2×1 | Raster 2×1; 2.01 × 1 × 0.95 m (B × H × T) | im Spiel | ja |
 
-**Dach/Entwässerung** (36)
+**Dach/Entwässerung** (43)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2748,6 +3544,8 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_attika_gerade_b_1x1 | Attika Gerade B 1X1 | 1.0 x 0.587 x 0.388 m (B x H x T) | im Spiel |  |
 | ls_block_attika_innenecke_1x1 | Attika Innenecke 1X1 | 0.738 x 0.587 x 0.694 m (B x H x T) | im Spiel |  |
 | ls_block_dach_solarpanel_2x1 | Dach-Solarpanel 2×1 | Raster 2×1; 2.04 × 0.801 × 0.96 m (B × H × T) | im Spiel |  |
+| ls_block_dachfenster_velux_1x1 | Dachfenster Velux 1X1 | 0.78 x 0.07 x 1.16 m (B x H x T) | im Spiel |  |
+| ls_block_dachfenster_velux_1x1_zerbrochen | Dachfenster Velux 1X1 Zerbrochen | 0.78 x 0.07 x 1.16 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_halbrund_aussenecke_1x1 | Dachrinne Halbrund Aussenecke 1X1 | 0.687 x 0.524 x 0.687 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_halbrund_bestand_ablauf_1x1 | Dachrinne Halbrund Bestand Ablauf 1X1 | 1.0 x 0.524 x 0.195 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_halbrund_bestand_ende_halb_1x1 | Dachrinne Halbrund Bestand Ende Halb 1X1 | 0.52 x 0.524 x 0.195 m (B x H x T) | im Spiel |  |
@@ -2763,6 +3561,9 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_dachrinne_kasten_bestand_traufe_2_1x1 | Dachrinne Kasten Bestand Traufe 2 1X1 | 1.0 x 0.145 x 0.15 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_rund_bestand_gross_1x1 | Dachrinne Rund Bestand Gross 1X1 | 1.0 x 0.502 x 1.0 m (B x H x T) | im Spiel |  |
 | ls_block_dachrinne_rund_bestand_klein_1x1 | Dachrinne Rund Bestand Klein 1X1 | 1.0 x 0.252 x 0.5 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_putz | Erker Fenster 3X1 Putz | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_ziegel | Erker Fenster 3X1 Ziegel | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
+| ls_block_erker_fenster_3x1_ziegel_zerbrochen | Erker Fenster 3X1 Ziegel Zerbrochen | 3.1 x 2.25 x 0.815 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_auslauf_duennwand_1x1 | Fallrohr Auslauf Duennwand 1X1 | 0.42 x 1.029 x 0.356 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_auslauf_vollwand_1x1 | Fallrohr Auslauf Vollwand 1X1 | 0.42 x 1.029 x 0.495 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_bodeneinlauf_dn110_1x1 | Fallrohr Bodeneinlauf Dn110 1X1 | 0.122 x 1 x 0.122 m (B x H x T) | im Spiel |  |
@@ -2776,6 +3577,8 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_fallrohr_knie_vollwand_1x1 | Fallrohr Knie Vollwand 1X1 | 0.098 x 1.015 x 0.639 m (B x H x T) | im Spiel |  |
 | ls_block_fallrohr_revision_vollwand_1x1 | Fallrohr Revision Vollwand 1X1 | 0.432 x 1.095 x 0.498 m (B x H x T) | im Spiel |  |
 | ls_block_fenster_dach_1x1 | Dachfenster 1×1 | Raster 1×1; 1 × 1.02 × 0.15 m (B × H × T) | im Spiel | ja |
+| ls_block_gaube_satteldach_1x1 | Gaube Satteldach 1X1 | 1.6 x 1.75 x 1.4 m (B x H x T) | im Spiel |  |
+| ls_block_gaube_schlepp_1x1 | Gaube Schlepp 1X1 | 2.0 x 1.25 x 1.35 m (B x H x T) | im Spiel |  |
 | ls_block_giebelfeld_holz | Fachwerk-Giebelfeld (Halbgiebel) | 1.0 × 1.0 × 0.165 m (B × H × T) | im Spiel |  |
 
 **Fenster/Tür/Tor** (19)
@@ -2810,12 +3613,57 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_innentuer_holz_1x2 | Holz-Innentür 1×2 | Raster 1×2; 1.0 × 2.055 × 0.175 m (B × H × T) | im Spiel | ja |
 | ls_block_kellertuer_holz_1x2 | Holz-Kellertür 1×2 | Raster 1×2; 1.0 × 2.0 × 0.22 m (B × H × T) | im Spiel | ja |
 
+**Licht** (6)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_laterne_haengend_1x1 | Laterne Haengend 1X1 | 0.24 x 0.82 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_laterne_haengend_1x1_zerbrochen | Laterne Haengend 1X1 Zerbrochen | 0.24 x 0.82 x 0.24 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_3x1 | Lichterkette Girlande 3X1 | 3.024 x 0.546 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_3x1_defekt | Lichterkette Girlande 3X1 Defekt | 3.024 x 0.546 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_5x1 | Lichterkette Girlande 5X1 | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
+| ls_block_lichterkette_girlande_5x1_defekt | Lichterkette Girlande 5X1 Defekt | 5.024 x 0.781 x 0.15 m (B x H x T) | im Spiel |  |
+
 **Technik/Rohre** (2)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
 | ls_block_klima_aussengeraet_1x1 | Klima-Außengerät 1×1 | Raster 1×1; 1.032 × 0.875 × 0.545 m (B × H × T) | im Spiel |  |
 | ls_block_wartungsklappe_wand_1x1 | Wand-Wartungsklappe 1×1 | Raster 1×1; 1 × 1 × 0.98 m (B × H × T) | im Spiel | ja |
+
+**Wand/Boden Vollblock** (29)
+
+| ID | Name | Maße | Status | anim. |
+|---|---|---|---|---|
+| ls_block_boden_vollblock_beton_1x1 | Boden Vollblock Beton 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_gruen_1x1 | Boden Vollblock Fliese Gruen 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_fliese_weiss_1x1 | Boden Vollblock Fliese Weiss 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_boden_vollblock_holz_1x1 | Boden Vollblock Holz 1X1 | 1.0 x 0.05 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fliese_wand_vollblock_sockel_1x1 | Fliese Wand Vollblock Sockel 1X1 | 1.0 x 1.0 x 0.52 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ecke_1x1 | Wand Vollblock Beton Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_ende_1x1 | Wand Vollblock Beton Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_beton_voll_1x1 | Wand Vollblock Beton Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ecke_1x1 | Wand Vollblock Fliese Gruen Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_ende_1x1 | Wand Vollblock Fliese Gruen Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_gruen_voll_1x1 | Wand Vollblock Fliese Gruen Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ecke_1x1 | Wand Vollblock Fliese Weiss Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_ende_1x1 | Wand Vollblock Fliese Weiss Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_fliese_weiss_voll_1x1 | Wand Vollblock Fliese Weiss Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ecke_1x1 | Wand Vollblock Holz Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_ende_1x1 | Wand Vollblock Holz Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_holz_voll_1x1 | Wand Vollblock Holz Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ecke_1x1 | Wand Vollblock Kalk Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_ende_1x1 | Wand Vollblock Kalk Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_kalk_voll_1x1 | Wand Vollblock Kalk Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ecke_1x1 | Wand Vollblock Klinker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_ende_1x1 | Wand Vollblock Klinker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_klinker_voll_1x1 | Wand Vollblock Klinker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ecke_1x1 | Wand Vollblock Putz Grau Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_ende_1x1 | Wand Vollblock Putz Grau Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_grau_voll_1x1 | Wand Vollblock Putz Grau Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ecke_1x1 | Wand Vollblock Putz Ocker Ecke 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_ende_1x1 | Wand Vollblock Putz Ocker Ende 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_wand_vollblock_putz_ocker_voll_1x1 | Wand Vollblock Putz Ocker Voll 1X1 | 1.0 x 1.0 x 1.0 m (B x H x T) | im Spiel |  |
 
 **Zaun/Sperre** (17)
 
@@ -2839,7 +3687,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_zauntor_metall_1x1 | Zauntor Metall 1×1 | Raster 1×1; 1.06 × 1 × 0.16 m (B × H × T) | im Spiel | ja |
 | ls_block_zauntor_metall_2x1 | Zauntor Metall 2×1 | Raster 2×1; 2.06 × 1 × 0.16 m (B × H × T) | im Spiel | ja |
 
-**Zierleiste/Fassade** (9)
+**Zierleiste/Fassade** (26)
 
 | ID | Name | Maße | Status | anim. |
 |---|---|---|---|---|
@@ -2851,7 +3699,24 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_fassade_abschlussprofil_blech_1x3_abgeloest | Fassade Abschlussprofil Blech 1X3 Abgeloest | 1.146 x 3.0 x 0.855 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1 | Fassade Abschlussprofil Blech 3X1 | 3.0 x 0.18 x 0.2 m (B x H x T) | im Spiel |  |
 | ls_block_fassade_abschlussprofil_blech_3x1_abgerissen | Fassade Abschlussprofil Blech 3X1 Abgerissen | 3.0 x 0.442 x 0.345 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ecke_1x3 | Fassade Fachwerk Ecke 1X3 | 1.05 x 3.01 x 1.0 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_ende_1x3 | Fassade Fachwerk Ende 1X3 | 1.06 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_fenster_1x3 | Fassade Fachwerk Fenster 1X3 | 1.0 x 3.01 x 0.35 m (B x H x T) | im Spiel |  |
+| ls_block_fassade_fachwerk_gerade_1x3 | Fassade Fachwerk Gerade 1X3 | 1.0 x 3.01 x 0.328 m (B x H x T) | im Spiel |  |
 | ls_block_notleiter_rueckenschutz_1x2 | Notleiter mit Rückenschutz 1×2 | Raster 1×2; 0.741 × 2.0 × 0.943 m (B × H × T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_blau | Schild Fassade Ausleger 2X1 Blau | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gelb | Schild Fassade Ausleger 2X1 Gelb | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_gruen | Schild Fassade Ausleger 2X1 Gruen | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot | Schild Fassade Ausleger 2X1 Rot | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_rot_schief | Schild Fassade Ausleger 2X1 Rot Schief | 0.08 x 0.856 x 1.114 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_ausleger_2x1_weiss | Schild Fassade Ausleger 2X1 Weiss | 0.08 x 0.8 x 1.05 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau | Schild Fassade Wand 3X1 Blau | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_blau_schief | Schild Fassade Wand 3X1 Blau Schief | 3.078 x 1.182 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gelb | Schild Fassade Wand 3X1 Gelb | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_gruen | Schild Fassade Wand 3X1 Gruen | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_rot | Schild Fassade Wand 3X1 Rot | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss | Schild Fassade Wand 3X1 Weiss | 3.0 x 0.8 x 0.06 m (B x H x T) | im Spiel |  |
+| ls_block_schild_fassade_wand_3x1_weiss_abgerissen | Schild Fassade Wand 3X1 Weiss Abgerissen | 3.0 x 0.262 x 0.784 m (B x H x T) | im Spiel |  |
 
 ### Zeitung
 
@@ -2919,23 +3784,33 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | Art | gesamt | Formen (Code) | GLB |
 |---|---|---|---|
 | Allgemein | 8 | 0 | 8 |
+| Ausstattung außen | 10 | 0 | 10 |
+| Ausstattung innen | 17 | 0 | 17 |
 | Außenanlage/Deko | 16 | 0 | 16 |
 | Bau/Ausstattung | 210 | 208 | 2 |
 | Boden/Entwässerung | 4 | 0 | 4 |
-| Dach/Entwässerung | 427 | 334 | 93 |
+| Dach/Entwässerung | 436 | 334 | 102 |
 | Dach/Rampe | 399 | 399 | 0 |
 | Fenster/Tür | 154 | 154 | 0 |
 | Fenster/Tür/Tor | 44 | 0 | 44 |
 | Innenausstattung | 24 | 0 | 24 |
+| Licht | 11 | 0 | 11 |
+| Möbel/Sitz | 4 | 0 | 4 |
+| Möbel/Theke | 39 | 0 | 39 |
 | Ruine | 83 | 83 | 0 |
 | Schild/Billboard | 139 | 0 | 139 |
+| Schild/Werbung | 20 | 0 | 20 |
 | Straße/Gleis | 28 | 0 | 28 |
 | Stütze/Träger | 137 | 122 | 15 |
 | Technik/Rohre | 241 | 222 | 19 |
+| Tor/Tür | 8 | 0 | 8 |
 | Treppe/Steg | 97 | 97 | 0 |
+| Wand/Boden Vollblock | 29 | 0 | 29 |
+| Wand/Tür | 5 | 0 | 5 |
 | Wand/Voll | 477 | 477 | 0 |
+| Zaun | 6 | 0 | 6 |
 | Zaun/Sperre | 131 | 83 | 48 |
-| Zierleiste/Fassade | 205 | 178 | 27 |
+| Zierleiste/Fassade | 222 | 178 | 44 |
 
 - **Bau/Ausstattung**: Formen im Code: Bau 208 (Schlüssel in `docs/poi_katalog.json`).
 - **Dach/Entwässerung**: Formen im Code: Dach 334 (Schlüssel in `docs/poi_katalog.json`).
@@ -3048,9 +3923,7 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_preismast_1x5 | TK-01 | 1×5 / 1×3 | A | FEHLLISTE_01_landtank |
 | ls_block_preisstele_1x3 | TK-01 | 1×5 / 1×3 | A | FEHLLISTE_01_landtank |
 | ls_block_vordach_blende_3x1 | TK-02 | 3×0,3 | A (W14 #3–5  | FEHLLISTE_01_landtank |
-| ls_block_vordach_einbauleuchte_1x1 | TK-03 | 1×0,1 | A (Lampenpfl | FEHLLISTE_01_landtank |
 | ls_block_waschanlage_portal_5x4 | TK-04 | 5×4×1 | B (nur V1) | FEHLLISTE_01_landtank |
-| ls_block_gasflaschenkaefig_3x2 | TK-05 | 3×2×2 | A | FEHLLISTE_01_landtank |
 | ls_block_poller_stahl_1x1 | TK-06 | 0,2×1 Poller, Beton-Prellbock | B | FEHLLISTE_01_landtank |
 | ls_block_prellbock_zapfinsel_2x1 | TK-06 | 0,2×1 Poller, Beton-Prellbock | B | FEHLLISTE_01_landtank |
 | ls_block_domschacht_deckel_1x1 | TK-07 | 1×0,02×1 | C | FEHLLISTE_01_landtank |
@@ -3103,15 +3976,6 @@ Bau-Blätter: `docs/poi_plaene/47_wohnpark_sonnenhang.md`, `docs/poi_plaene/49_g
 | ls_block_schornstein_klein_1x2 | TKx-23 |  | Dach | FEHLLISTE_01_landtank |
 | ls_block_kiosk_schiebefenster_2x1 | TKx-24 | 2×1 | V4/V3 24-h-L | FEHLLISTE_01_landtank |
 | ls_block_vordach_stahl_stuetze_1x3 | WS-02 | 1×3 (Stützenhöhe 3 licht) | A | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_rolltor_4x3 | WS-03 | 4×3 | A (Katalog h | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_rolltor_kasten_3x1 | WS-04 | Breite wie Tor | B | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_zaun_wellblech_gerade_2x2 | WS-05 | 2 m, H 2 | A | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_oberlicht_lichtband_2x1 | WS-06 | 2×0,3×1 liegend, aneinanderreihbar | B | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_werkzeugwand_2x2 | WS-08 | 2×2×0,1 (an Wand) | B (`Tool_Sto | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_schweisstisch_2x1 | WS-09 | 2×1×0,9 | B | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_hallenleuchte_haengend_1x1 | WS-10 | Länge 1,2 an Kette, Käfig/Wanne | A (Lord 15.1 | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_wandleuchte_aussen_1x1 | WS-11 | 1×1 | B | FEHLLISTE_06_rudis_werkstatt |
-| ls_block_stahlregal_lager_1x2 | WS-12 | 1×2×0,6 (H 2) | A (`steel_fr | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_seecontainer_6x2 | WS-14 | 6×2,6×2,4 | C | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_schild_fassade_ausleger_2x1 | WS-15 | 2×0,6 / 3×0,8 | A | FEHLLISTE_06_rudis_werkstatt |
 | ls_block_schild_hof_1x1 | WS-16 | 0,6×0,8 am Pfosten | B | FEHLLISTE_06_rudis_werkstatt |

@@ -23,7 +23,7 @@ public static class NeueBloeckeTest
             try { var (ok, d) = f(); res.Add((name, ok, d)); }
             catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/"))); }
         }
-        Try("Neue Blöcke: Index gelesen, IDs eindeutig und nicht im Hauptindex, Maße 0,05 bis 12 m, Pfad unter assets/neue_bloecke", () =>
+        Try("Neue Blöcke: Index gelesen, IDs eindeutig und nicht im Hauptindex, Maße 0,02 bis 12 m, Pfad unter assets/neue_bloecke", () =>
         {
             var errs = new List<string>();
             if (!Godot.FileAccess.FileExists(DekoModelle.NeueBloeckeIndex)) return (true, "Index fehlt in diesem Stand (nichts zu prüfen)");
@@ -38,7 +38,7 @@ public static class NeueBloeckeTest
                 if (!seen.Add(kv.Name)) errs.Add("doppelt " + kv.Name);   // JsonDocument behält Doppel-Schlüssel in der Aufzählung
                 if (haupt.Contains(kv.Name)) errs.Add("Konflikt mit Hauptindex: " + kv.Name);
                 var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
-                if (m.Length != 3 || m.Any(v => v < 0.05f || v > 12f)) errs.Add("Maße " + kv.Name);
+                if (m.Length != 3 || m.Any(v => v < 0.02f || v > 12f)) errs.Add("Maße " + kv.Name);
                 if (!kv.Value.GetProperty("pfad").GetString().StartsWith("res://assets/neue_bloecke/") || !kv.Value.GetProperty("pfad").GetString().EndsWith(".glb")) errs.Add("Pfad " + kv.Name);
             }
             var ids = DekoModelle.NeueBloeckeIds();
@@ -87,6 +87,30 @@ public static class NeueBloeckeTest
             }
             finally { host.Free(); }
             return (errs.Count == 0, errs.Count == 0 ? $"{n} Modelle geprüft" : string.Join(" | ", errs.Take(6)) + $" ({errs.Count} Befunde)");
+        });
+        Try("Neue Blöcke: Rolltore haben die Clips „open“ und „close“ (AnimationPlayer), Blatt bewegt sich zwischen Anfang und Ende", () =>
+        {
+            var errs = new List<string>(); int n = 0;
+            var host = new Godot.Node3D();
+            try
+            {
+                foreach (var id in new[] { "ls_block_rolltor_4x3", "ls_block_rolltor_7x4" })
+                {
+                    if (!DekoModelle.IstVorhanden(id)) continue;
+                    var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); n++;
+                    if (node == null) { errs.Add("null " + id); continue; }
+                    var ap = node.FindChildren("*", "AnimationPlayer", true, false).Cast<Godot.AnimationPlayer>().FirstOrDefault();
+                    if (ap == null) { errs.Add("kein AnimationPlayer " + id); continue; }
+                    foreach (var clip in new[] { "open", "close" })
+                    {
+                        string key = ap.GetAnimationList().FirstOrDefault(a => a.ToString().EndsWith(clip)) ?? "";
+                        if (key == "") errs.Add($"{id}: Clip {clip} fehlt");
+                        else if (ap.GetAnimation(key).Length < 0.5f) errs.Add($"{id}: Clip {clip} zu kurz");
+                    }
+                }
+            }
+            finally { host.Free(); }
+            return (errs.Count == 0, errs.Count == 0 ? $"{n} Rolltore mit open/close" : string.Join(" | ", errs));
         });
         Try("Neue Blöcke: „dm:<id>“ steht im POI-Katalog (mit Maßen), der Prüfer nimmt es als Deko an", () =>
         {

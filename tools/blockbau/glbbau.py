@@ -41,7 +41,8 @@ def material_set(setname, tint=None, size=1024, tag=""):
     return r
 
 class Mat:
-    def __init__(self, name, setname, tint=None, tag="", metal=1.0, rough=1.0, alpha=None, uv=1.0, double=False):
+    def __init__(self, name, setname, tint=None, tag="", metal=1.0, rough=1.0, alpha=None, uv=1.0, double=False, custom=None):
+        self.fit = False; self.custom = custom   # (albedo_jpg, normal_jpg, orm_jpg) fuer selbst erzeugte Texturen (Schilder)
         self.name, self.setname, self.tint, self.tag, self.metal, self.rough, self.alpha, self.uv, self.double = name, setname, tint, tag, metal, rough, alpha, uv, double
 
 class Mesh:
@@ -55,6 +56,12 @@ class Mesh:
         if hint is not None and np.dot(n, hint) < 0: b, c = c, b; n = -n; uvs = None if uvs is None else [uvs[0], uvs[2], uvs[1]]
         self._add(mat, [a, b, c], [n] * 3, uvs or [self._uv(mat, p, n) for p in (a, b, c)])
     def _uv(self, mat, p, n):
+        if getattr(mat, "fit", False) and getattr(self, "_fit", None) is not None:
+            lo, hi = self._fit; ax = int(np.argmax(np.abs(n)))
+            u_ax, v_ax = [(2, 1), (0, 1), (0, 1)][ax]
+            u = (p[u_ax] - lo[u_ax]) / max(hi[u_ax] - lo[u_ax], 1e-6); v = 1 - (p[v_ax] - lo[v_ax]) / max(hi[v_ax] - lo[v_ax], 1e-6)
+            if (ax == 0 and n[0] > 0) or (ax == 2 and n[2] < 0): u = 1 - u
+            return (float(u), float(v))
         ax = int(np.argmax(np.abs(n))); u, v = [(p[1], p[2]), (p[0], p[2]), (p[0], p[1])][ax]
         return (float(u) * mat.uv, float(-v) * mat.uv)
     def _add(self, mat, ps, ns, uvs):
@@ -73,7 +80,7 @@ class Mesh:
         self._add(mat, [a, b, c, d], [n] * 4, [self._uv(mat, p, n) for p in (a, b, c, d)])
     def box(self, mat, x0, x1, y0, y1, z0, z1, ch=0.006, col=True):
         """Quader mit Fase ch (m)."""
-        lo = np.array([x0, y0, z0], float); hi = np.array([x1, y1, z1], float); bnd = [lo, hi]
+        lo = np.array([x0, y0, z0], float); hi = np.array([x1, y1, z1], float); bnd = [lo, hi]; self._fit = (lo, hi)
         c = min(ch, (hi - lo).min() / 2.5)
         def face_pts(a, s):   # inset-Rechteck der Flaeche (Achse a, Seite s)
             o = [k for k in range(3) if k != a]; pts = []
@@ -143,7 +150,7 @@ class Mesh:
             for pc, ring, dd in ((p0, ring0, -d), (p1, ring1, d)):
                 for k in range(segs): self.tri(mat, pc, ring[k], ring[k + 1], hint=dd)
         if col:
-            lo = np.minimum(p0, p1) - r; hi = np.maximum(p0, p1) + r; self.cols.append(("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])))
+            pad = r * np.sqrt(np.clip(1 - d * d, 0, 1)); lo = np.minimum(p0, p1) - pad; hi = np.maximum(p0, p1) + pad; self.cols.append(("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])))
     def mark(self):
         return ({m: len(d["P"]) for m, d in self.prims.items()}, len(self.cols))
     def xform(self, mk, R=None, t=(0, 0, 0)):
@@ -199,7 +206,7 @@ def _pad(b, f=b"\0"):
     while len(b) % 4: b += f
     return b
 
-def write_glb(path, name, mesh, extra_col=None):
+def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None):
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
     buf = bytearray(); views = []; accs = []; images = []; textures = []; materials = []; prims = []
     def add_view(data, target=None):
@@ -216,34 +223,54 @@ def write_glb(path, name, mesh, extra_col=None):
     img_idx = {}
     def add_tex(data, key):
         if key in img_idx: return img_idx[key]
-        v = add_view(data); images.append(dict(bufferView=v, mimeType="image/jpeg", name=key)); textures.append(dict(source=len(images) - 1, sampler=0))
+        v = add_view(data); images.append(dict(bufferView=v, mimeType="image/jpeg", name="t" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + key.rsplit("_", 1)[-1][:1])); textures.append(dict(source=len(images) - 1, sampler=0))
         img_idx[key] = len(textures) - 1; return img_idx[key]
-    for mat, d in mesh.prims.items():
-        P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)
-        a, n, o = material_set(mat.setname, mat.tint, tag=mat.tag)
-        tid = f"{mat.setname}_{mat.tint}_{mat.tag}"
-        mi = dict(name=mat.name, doubleSided=True if mat.double else False, pbrMetallicRoughness=dict(baseColorTexture=dict(index=add_tex(a, tid + "_albedo")), metallicFactor=mat.metal, roughnessFactor=mat.rough,
-                  metallicRoughnessTexture=dict(index=add_tex(o, tid + "_orm"))), normalTexture=dict(index=add_tex(n, tid + "_normal")), occlusionTexture=dict(index=add_tex(o, tid + "_orm")))
-        materials.append(mi)
-        prims.append(dict(attributes=dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False)),
-                          indices=add_acc(I, "SCALAR", 5125), material=len(materials) - 1, mode=4))
+    def build_prims(ms):
+        out = []
+        for mat, d in ms.prims.items():
+            P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)
+            if mat in mat_idx: mi_i = mat_idx[mat]
+            else:
+                a, n, o = mat.custom if mat.custom else material_set(mat.setname, mat.tint, tag=mat.tag)
+                tid = f"{mat.name}_{mat.setname}_{mat.tint}_{mat.tag}"
+                mi = dict(name=mat.name, doubleSided=True if mat.double else False, pbrMetallicRoughness=dict(baseColorTexture=dict(index=add_tex(a, tid + "_albedo")), metallicFactor=mat.metal, roughnessFactor=mat.rough,
+                          metallicRoughnessTexture=dict(index=add_tex(o, tid + "_orm"))), normalTexture=dict(index=add_tex(n, tid + "_normal")), occlusionTexture=dict(index=add_tex(o, tid + "_orm")))
+                if mat.alpha is not None: mi["alphaMode"] = "BLEND"; mi["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, mat.alpha]
+                materials.append(mi); mi_i = mat_idx[mat] = len(materials) - 1
+            out.append(dict(attributes=dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False)),
+                            indices=add_acc(I, "SCALAR", 5125), material=mi_i, mode=4))
+        return out
+    def col_mesh(ms, nm, extra=None):
+        cP, cI = [], []
+        for kind, (x0, x1, y0, y1, z0, z1) in ms.cols + (extra or []):
+            base = len(cP)
+            cP.extend([(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
+            for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+                cI.extend([base + f[0], base + f[1], base + f[2], base + f[0], base + f[2], base + f[3]])
+        if not cP: return None
+        return dict(name=nm, primitives=[dict(attributes=dict(POSITION=add_acc(np.array(cP, np.float32), "VEC3", 5126)), indices=add_acc(np.array(cI, np.uint32), "SCALAR", 5125), mode=4)])
+    mat_idx = {}
+    prims = build_prims(mesh)
     meshes = [dict(name=name + "_mesh", primitives=prims)]
-    # Kollision: Quader als Dreiecke (nur Aussenflaechen), ein Mesh
-    cP, cI = [], []
-    for kind, (x0, x1, y0, y1, z0, z1) in mesh.cols + (extra_col or []):
-        base = len(cP)
-        cs = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
-        cP.extend(cs)
-        for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
-            cI.extend([base + f[0], base + f[1], base + f[2], base + f[0], base + f[2], base + f[3]])
-    nodes = [dict(name=name, children=[1, 2]), dict(name=name + "_mesh", mesh=0)]
-    if cP:
-        cPa = np.array(cP, np.float32); cIa = np.array(cI, np.uint32)
-        meshes.append(dict(name=name + "-col", primitives=[dict(attributes=dict(POSITION=add_acc(cPa, "VEC3", 5126)), indices=add_acc(cIa, "SCALAR", 5125), mode=4)]))
-        nodes.append(dict(name=name + "-col", mesh=1))
-    else: nodes[0]["children"] = [1]
+    nodes = [dict(name=name, children=[1])]; nodes.append(dict(name=name + "_mesh", mesh=0))
+    cm = col_mesh(mesh, name + "-col", extra_col)
+    if cm: meshes.append(cm); nodes[0]["children"].append(len(nodes)); nodes.append(dict(name=name + "-col", mesh=len(meshes) - 1))
+    for pn, pm in (parts or {}).items():
+        meshes.append(dict(name=pn + "_mesh", primitives=build_prims(pm))); pi = len(nodes)
+        nodes[0]["children"].append(pi); nodes.append(dict(name=pn, children=[pi + 1], translation=[0, 0, 0])); nodes.append(dict(name=pn + "_mesh", mesh=len(meshes) - 1))
+        pc = col_mesh(pm, pn + "-col")
+        if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + "-col", mesh=len(meshes) - 1))
+    animations = []
+    for an in (anims or []):
+        ni = [i for i, n in enumerate(nodes) if n["name"] == an["node"]][0]
+        tin = add_acc(np.array(an["times"], np.float32).reshape(-1, 1)[:, 0], "SCALAR", 5126, False)
+        accs[tin]["min"] = [float(min(an["times"]))]; accs[tin]["max"] = [float(max(an["times"]))]
+        views[accs[tin]["bufferView"]].pop("target", None)
+        tout = add_acc(np.array(an["values"], np.float32), "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
+        animations.append(dict(name=an["name"], samplers=[dict(input=tin, output=tout, interpolation="LINEAR")], channels=[dict(sampler=0, target=dict(node=ni, path="translation"))]))
     g = dict(asset=dict(version="2.0", generator="LordSurvival Block-Bauer (glbbau.py)"), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, meshes=meshes, materials=materials,
              textures=textures, images=images, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(buf))])
+    if animations: g["animations"] = animations
     js = _pad(json.dumps(g, separators=(",", ":")).encode(), b" "); bn = _pad(bytes(buf))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
