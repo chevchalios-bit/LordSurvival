@@ -101,10 +101,22 @@ public partial class Player : CharacterBody3D
     {
         if (Cam == null || !IsInsideTree()) return;
         var o = IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated().Origin : GlobalPosition;
-        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + AugeHoch * _eyeY);
+        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + AugeHoch * _eyeY + AugeVor);
     }
 
     /// <summary>Richtung der Augenhöhe: im Auto entlang der Fahrzeug-Hochachse (Kopf bleibt bei Schräglage über dem Sitz), sonst senkrecht.</summary>
+    /// <summary>Kopf beim Fahren nach vorn gebeugt (VehicleDef.AugeVor, waagerecht in Fahrtrichtung).</summary>
+    private Vector3 AugeVor
+    {
+        get
+        {
+            if (Riding is not Vehicles.Vehicle v || v.Def.AugeVor == 0f) return Vector3.Zero;
+            var b = v.IsPhysicsInterpolatedAndEnabled() ? v.GetGlobalTransformInterpolated().Basis : v.GlobalTransform.Basis;
+            var f = new Vector3(-b.Z.X, 0f, -b.Z.Z);
+            return f.LengthSquared() > 1e-6f ? f.Normalized() * v.Def.AugeVor : Vector3.Zero;
+        }
+    }
+
     private Vector3 AugeHoch => Riding is Vehicles.Vehicle v && v.Vierrad ? v.GlobalTransform.Basis.Y.Normalized() : Vector3.Up;
 
     public override void _Process(double delta) => UpdateCam();

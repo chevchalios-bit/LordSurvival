@@ -32,12 +32,14 @@ public sealed record VehicleDef
     public float Kurbel;
     /// <summary>Sitz: Fußpunkt der Figur relativ zum Fahrzeugursprung (x seitlich, y hoch, z vorn = −Z) und Augenhöhe darüber.</summary>
     public float SitzZ, SitzY, Auge;
+    /// <summary>Augen vor dem Sitzpunkt (m, waagerecht in Fahrtrichtung): Oberkörper nach vorn gebeugt, Kopf über dem Tank/Lenker.</summary>
+    public float AugeVor;
     /// <summary>Sitz seitlich (m, negativ = links; Pkw: Fahrer links).</summary>
     public float SitzX;
     /// <summary>Lenker/Lenkrad dreht sich um Radeinschlag × Faktor (Quad 1,4; Pkw-Lenkrad mehr, aber begrenzt, damit die Hände am Kranz bleiben).</summary>
     public float LenkradFaktor = 1.4f;
-    /// <summary>Verschiebung der Ego-Arm-Wurzel zum Auge (m, Kamera-Raum). Standard: Schultergelenke ±17 cm, 18 cm unter und 12 cm vor dem Auge (Zweirad nach vorn gebeugt); Auto 0 = aufrecht (3 cm vor, 17 cm unter dem Auge).</summary>
-    public Godot.Vector3 Oberkoerper = new(0f, -0.006f, -0.092f);
+    /// <summary>Verschiebung der Ego-Arm-Wurzel zum Auge (m, Kamera-Raum). Schultern liegen hinter/unter dem Auge, sonst sieht man das offene Ende der Sichtmodell-Arme (PC-Bild 15.12. 16:43). Standard: Schultergelenke ±17 cm, 20 cm unter, 2 cm hinter dem Auge; Auto 0 (17 cm unter, 3 cm vor).</summary>
+    public Godot.Vector3 Oberkoerper = new(0f, -0.03f, 0.05f);
     /// <summary>Lenkrad: bis zu diesem Winkel (Grad) drehen die Hände mit, darüber gleitet der Kranz durch die Hände (Schiebe-Ziehe-Lenken).</summary>
     public float HandMitdrehen = 90f;
     /// <summary>Ausdauer je Sekunde beim Sprinttreten (zusätzlich zum Sprintverbrauch von Survival).</summary>
@@ -82,7 +84,7 @@ public sealed record VehicleDef
         Beschleunigung = 3.2f, Bremsen = 6.5f, Rollen = 0.35f,
         LenkMax = 32f, LenkRate = 140f, NeigungMax = 28f,
         Kurbel = 0.45f,
-        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.64f,   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
+        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.56f, AugeVor = 0.20f,   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
         SprintAusdauer = 4f,
         Laerm = 4f, LaermSprint = 9f,
         Stauraum = 10, Haltbarkeit = 700f, Treibstoff = false,
@@ -103,7 +105,7 @@ public sealed record VehicleDef
         Beschleunigung = 5.5f, Bremsen = 8.0f, Rollen = 0.6f,
         LenkMax = 30f, LenkRate = 120f, NeigungMax = 42f,
         Kurbel = 0f,
-        SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.62f,   // Sattel hinter der Mitte, aufrechte Enduro-Haltung
+        SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.58f, AugeVor = 0.18f,   // Sattel hinter der Mitte, aufrechte Enduro-Haltung
         SprintAusdauer = 0f,
         Laerm = 25f, LaermSprint = 40f,   // Motor: Zombies hören es weit (7 Days: Fahrzeuge locken an)
         Stauraum = 6, Haltbarkeit = 1500f, Treibstoff = true,
@@ -130,7 +132,7 @@ public sealed record VehicleDef
         LenkMax = 32f, LenkRate = 110f, NeigungMax = 0f, LenkradFaktor = 1f,   // Lenker direkt auf der Lenksäule
         ReifenBreite = 0.25f, Bodenfreiheit = 0.25f, Federweg = 0.10f, Daempfung = 0.38f, Haftung = 1.05f, LeistungKW = 15f, Zugkraft = 3600f, CwA = 0.9f, Stabi = 0.6f, Allrad = false,
         BoxBreite = 1.0f, BoxHoehe = 0.75f, KastenLaenge = 2.05f, KastenUnten = 0.34f,
-        SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f,
+        SitzZ = 0.22f, SitzY = 0f, Auge = 1.47f, AugeVor = 0.20f,
         SprintAusdauer = 0f, Laerm = 30f, LaermSprint = 45f,
         Stauraum = 12, Haltbarkeit = 2000f, Treibstoff = true, TankLiter = 15f, Verbrauch = 6f,
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },

@@ -153,7 +153,7 @@ public partial class RiderArms : Node3D
             var fwd = new Vector3(-yb.Z.X, 0f, -yb.Z.Z);
             // Oberkörper sitzt am Sitz und folgt dem Fahrzeug, nicht dem Blick (Kopf schaut frei); im Auto nickt/rollt er mit dem Aufbau
             var auge = cam.GlobalPosition;
-            if (vv != null) auge = _korr * vv.SeatFoot + (vv.Vierrad ? yb.Y : Vector3.Up) * vv.Def.Auge;
+            if (vv != null) auge = _korr * vv.SeatFoot + (vv.Vierrad ? yb.Y : Vector3.Up) * vv.Def.Auge + (fwd.LengthSquared() > 1e-6f ? fwd.Normalized() * vv.Def.AugeVor : Vector3.Zero);
             if (vv != null && vv.Vierrad) GlobalTransform = new Transform3D(yb, auge);
             else if (fwd.LengthSquared() > 1e-6f) GlobalTransform = new Transform3D(new Basis(Vector3.Up, MathF.Atan2(-fwd.X, -fwd.Z)), auge);
         }
