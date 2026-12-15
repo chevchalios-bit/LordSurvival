@@ -358,6 +358,7 @@ public static class Art
             m.SetShaderParameter("orm_oben", GD.Load<Texture2D>(t + "orm.jpg"));
             m.SetShaderParameter("uv_oben_je_meter", new Vector2(1f / d.TopSizeM, 1f / d.TopSizeM));
         }
+        if (LordSurvival.Env.EnvController.Aus("verwitterung")) m.SetShaderParameter("verwitterung", 0f);   // Stufe 6 Messschalter
         Weathered.Add(m);
         return m;
     }

@@ -210,6 +210,7 @@ public partial class SpielVorschau : Node3D
         if (_a.TryGetValue("raum", out var rl) && Enum.TryParse<BMat>(rl[^1], true, out var rm))
         {
             var st = new Structure(9, "Raum", 11);
+            if (_a.ContainsKey("aussen")) st.HausTag = Structure.HausHash(new Vector3(0.5f, 0, 0.5f));   // Stufe 6: als Haus markieren → Außenflächen/Wetterspuren
             // --sockel <Baustoff>: unterste Wandreihe aus einem zweiten Baustoff (z. B. Vertäfelung unter Tapete)
             sbyte sockel = _a.TryGetValue("sockel", out var sk) && Enum.TryParse<BMat>(sk[^1], true, out var skm) ? (sbyte)skm : (sbyte)rm;
             void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = y == 0 ? sockel : (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände

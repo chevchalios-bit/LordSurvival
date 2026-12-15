@@ -322,6 +322,7 @@ public sealed class Structure
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
+        AussenFlaechen aussen = null;   // Stufe 6: außen/innen je Fläche (CUSTOM0.r), erst bei der ersten Hausfläche aufgebaut
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
@@ -342,7 +343,7 @@ public sealed class Structure
                     if (!res.TryGetValue(tkey, out var tb)) res[tkey] = tb = new MeshBuilder();
                     int tstart = tb.Count;
                     Blocks.Mesh(tb, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), tf);
-                    if (p.Haus != 0) { b.Custom0(start, 0, p.Haus, 0, 0); tb.Custom0(tstart, 0, p.Haus, 0, 0); }
+                    if (p.Haus != 0) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); aussen.Markiere(tb, tstart, p.Haus); }
                     continue;
                 }
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
@@ -369,7 +370,7 @@ public sealed class Structure
                     ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
                 }
             }
-            if (p.Haus != 0) b.Custom0(start, 0, p.Haus, 0, 0);
+            if (p.Haus != 0) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); }
         }
         return res;
     }
