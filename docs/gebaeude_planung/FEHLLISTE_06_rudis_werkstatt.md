@@ -58,3 +58,45 @@ Prio A, die den Start des Bauers blockieren: WS-01, WS-02, WS-03, WS-05, WS-10, 
 |---|---|---|---|---|---|
 | WS-15 | `ls_block_schild_fassade_ausleger_2x1` und `_wand_3x1` (Textur austauschbar je Gebäude) | 2×0,6 / 3×0,8 | Blech/Holz-Firmenschild, Rahmen mit Schrauben, Rost, matt (S19 a) | intakt, schief (eine Kette), abgerissen | **A** |
 | WS-16 | `ls_block_schild_hof_1x1` (Hofschild/Öffnungszeiten/Verbot/Parken, 6 Varianten per Textur) | 0,6×0,8 am Pfosten | Stahlpfosten + Emailleschild verblasst | intakt, verbogen, umgekippt | B |
+
+## Erweiterung großzügig (Lord 15.12.: „nicht an Blöcken geizen“)
+Alle Einträge Prio B, wenn nicht anders vermerkt. Jeder Block mit Varianten sauber/verwittert/beschädigt (Material-Varianten per Textur, wo möglich, spart Geometrie).
+| Nr | Block | Maß | Zweck / Variationen |
+|---|---|---|---|
+| WSx-01 | `ls_block_hebebuehne_zweisaeulen_3x2` Zusatzvarianten: unten, halb hoch, ganz oben | 3×2 (✓ Basis, Stellungen fehlen) | Fahrzeug auf Bühne in 3 Höhen; animiert E |
+| WSx-02 | `ls_block_hebebuehne_scherenbuehne_3x2` (Unterflur/Schere) | 3×2×0,3 | V2/V4, Plan nennt Bühne oder Grube |
+| WSx-03 | `ls_block_wagenheber_rollwagenheber_1x1` + Unterstellbock | 1×1 | Streugut/Boden |
+| WSx-04 | `ls_block_motorkran_werkstattkran_1x2` (Motorheber) | 1×2×2 | Halle, Oldtimer-Motor |
+| WSx-05 | `ls_block_reifenmontiermaschine_1x1`, `ls_block_wuchtmaschine_1x1` | 1×1 | Reifenservice (Plan Teilelager) |
+| WSx-06 | `ls_block_werkbank_holz_alt_2x1`, `_stahl_2x1`, `_ecke_2x2` | 2×1 | 3 Werkbank-Typen, V3 Holz, V5 Stahl |
+| WSx-07 | `ls_block_werkzeugschrank_rollbar_1x1`, `ls_block_werkzeugwagen_offen_1x1` | 1×1 | Schubladen offen/zu |
+| WSx-08 | `ls_block_teileregal_schubladen_1x2`, `ls_block_teileregal_offen_2x2`, `ls_block_regal_ecke_1x1` | Raster | Teilelager: Schrauben, Filter, Zündkerzen (Lore Kolben & Co. Karton) |
+| WSx-09 | `ls_block_batterie_lader_1x1`, `ls_block_oelwechsel_auffangwanne_1x1`, `ls_block_oelfass_pumpe_1x1` | 1×1 | Betrieb |
+| WSx-10 | `ls_block_schlauchtrommel_druckluft_1x1`, `ls_block_kompressor_stehend_1x1` (Modell siehe WM-07) | 1×1 | Druckluft |
+| WSx-11 | `ls_block_absauganlage_auspuff_rohr_1x1` (Deckenschiene, Schlauch) | 1×1 | Abgas-Absaugung über Bühne |
+| WSx-12 | `ls_block_abwasser_oelabscheider_deckel_1x1` | 1×1 | Boden |
+| WSx-13 | `ls_block_halle_stahlbinder_1x1`, `ls_block_halle_kranbahn_1x6` + Laufkatze | 1×… | Hallenträger sichtbar V1/V3; Kranbahn V2 |
+| WSx-14 | `ls_block_tor_nebentuer_in_tor_1x2` (Schlupftür im Rolltor) | 1×2 | Tor-Variante |
+| WSx-15 | `ls_block_scheunentor_5x3` Holz-Variante mit Beschlag/Zarge | 5×3 | V3 (Basis ✓ Öffnung, Optik/Anim prüfen) |
+| WSx-16 | `ls_block_garagentor_holz_flueg_el_4x3` (Flügeltor) | 4×3 | V4 Hinterhof, V2 |
+| WSx-17 | `ls_block_fenster_werkstatt_stahlsprossen_2x1`, `ls_block_fenster_glasbaustein_1x1`, `ls_block_fenster_oberlicht_halle_3x1` | 2×1 / 1×1 | Hallenfenster Stahlsprossen, Glasbaustein V2 |
+| WSx-18 | `ls_block_dachluke_aufstieg_1x1` + `ls_block_leiter_dach_1x4` + Kaefigleiter ✓ | 1×1 | Dachluke (Plan 06 Abs. 5 Zugang) |
+| WSx-19 | `ls_block_schornstein_stahlrohr_1x3`, `ls_block_dachentlueftung_firsthaube_2x1` | | Ofen/Abgas, V2 Ziegelhalle |
+| WSx-20 | `ls_block_regentonne_1x1`, `ls_block_fallrohr_auslauf_regentonne` | 1×1 | Fallrohr-Abschluss |
+| WSx-21 | `ls_block_stromkasten_zaehler_1x1`, `ls_block_sicherungskasten_innen_1x1`, `ls_block_verteiler_baustrom_1x2` ✓ | | Haustechnik |
+| WSx-22 | `ls_block_heizung_gasstrahler_1x1`, `ls_block_heizkoerper_alt_1x1`, `ls_block_kuehlwasser_verteiler` | | Beheizung |
+| WSx-23 | `ls_block_umkleide_spind_1x2` (verbeult), `ls_block_bank_umkleide_2x1` | Raster 1,2,1 | Personalraum |
+| WSx-24 | `ls_block_kaffeeecke_theke_2x1`, `ls_block_waschbecken_werkstatt_1x1` (Handwaschbecken mit Seifenspender) | 1×1 | Büro/Halle |
+| WSx-25 | `ls_block_tuev_plakette_tafel_1x1`, `ls_block_regal_zeitschriften_1x1` | | Annahme/Büro |
+| WSx-26 | `ls_block_theke_annahme_gerade_2x1`, `_ecke_1x1`, `_ende_1x1` | 1,00 breit Reihe | Annahmetresen |
+| WSx-27 | `ls_block_oldtimer_stellplatz_markierung` (Bodenblock Decal Linien) | Decal | Boden |
+| WSx-28 | `ls_block_wellblech_wand_vollblock_1x3`, `_ecke`, `_ende`, `_t` (Vollblock-Wandset Wellblech) | 1×3 | V3/V5 Fassade in Vollblock; passend zu `q_r8` Außenwand-Familie |
+| WSx-29 | `ls_block_fassade_ziegel_vollblock_*` Verblend-Varianten sauber/rußig/ausgeblüht (BMat-Varianten statt Geometrie) | | V2 |
+| WSx-30 | `ls_block_sockel_beton_*`, `ls_block_klinker_sockel_*` (S23 f Klinkersockel) | | alle |
+| WSx-31 | `ls_block_rampe_halleneinfahrt_3x1` (Anfahrkeil, Bordstein abgesenkt) | 3×0,2×1 | Tor-Zufahrt |
+| WSx-32 | `ls_block_bordstein_absenkung_1x1`, `ls_block_gehweg_platte_1x1` (Vorhof-Details) | Boden | nur wenn Textur nicht reicht (S7: Straßen bleiben Textur) |
+| WSx-33 | `ls_block_hoftor_schiebe_4x2` (Schiebetor Zaun), `ls_block_zaun_pfosten_beton_1x2` | | V5 Hoftor |
+| WSx-34 | `ls_block_paletten_stapel_1x1`, `_2x1`, `ls_block_schrott_haufen_2x1` (Blech, Stoßfänger, Felgen) als echte PBR-Blöcke | | Hof-Streugut V1–V5 |
+| WSx-35 | `ls_block_altreifen_stapel_1x1` Varianten (2/4/6 Reifen, umgekippt) | 1×1 | Hof |
+| WSx-36 | `ls_block_ruinen_*`: Ruine-/Zerstört-Varianten der obigen (eingestürzter Binder, abgerissener Kran, verbogene Bühne) | | Zustände Zerstört/Völlig zerstört |
+Hinweis: WSx-28/29/30 sind Vollblock-Pflicht (S23 a) und nehmen den Platz der verworfenen ¼-m-Wände ein.

@@ -14,3 +14,6 @@ Reihenfolge: A zuerst. Paketzuschnitt vorgeschlagen, damit jedes Paket in einem 
 | Decals/Texturen (TA) | Ölflecken, Werkstattboden rau, Innenputz glatter | A/B | WD-01–04 |
 
 Hinweis an Block-Bauer: Alle IDs Vorschläge; bitte mit Katalogschlüsseln abgleichen (`PoiKatalog`/`LORDSURVIVAL_BLOCK_MASTERKATALOG.json`) und nach Fertigstellung im **Spielkatalog anmelden** (bisher keiner der 196+ `ls_block` im Spielkatalog, SET_LUECKEN S1).
+
+## Erweiterung großzügig (Lord 15.12.)
+Zusätzlich zu P1–P6: **P7 Werkstatt-Spezial** (WSx-01–36), **P8 Tankstellen-Spezial** (TKx-01–25). Vorschlag Reihenfolge: P1–P3, P6 → P4/P5 → P7/P8. Block-Bauer darf zusammenlegen (z. B. Textur-Varianten statt eigener Geometrie), nicht streichen; Streichung nur mit Begründung im QS_CHECK.

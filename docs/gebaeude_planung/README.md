@@ -26,3 +26,6 @@ Unsere eigenen Blöcke, die 7 Days nicht hat (Regenrinnen, Fallrohre, animierte 
 
 ## Regel „Schild/Billboard auf jedem Nicht-Privatgebäude“ (Lord 15.12. 06:28)
 Jedes **nicht private** Gebäude (Gewerbe, Tankstelle, Werkstatt, Amt, Klinik, Hof mit Verkauf usw.) bekommt auf seinem Grundstück ein passendes Schild oder Billboard nach der Lore (Tafel bb_xx, falls die Lore eine nennt; sonst generisches Schild im Lore-Stil, Name nach Master S19 c). Jedes Bau-Blatt führt dazu den Abschnitt „Schilder und Billboards“ (Art, Ort auf dem Grundstück, Motiv, Gerüst). Fehlende Schildblöcke stehen in der Fehlliste (Paket P6). Wohnhäuser bleiben ohne Schild (nur Hausnummer).
+
+## Regel „Nicht an Blöcken geizen“ (Lord 15.12. 06:41)
+Jedes Gebäude bekommt alle Blöcke, die es glaubwürdig und detailreich machen, inklusive Varianten (je Block mind. 2–3 Optik-Varianten: sauber, verwittert, beschädigt) und gebäudetypischer Spezialblöcke. Im Zweifel steht ein Block mehr auf der Fehlliste. Die Fehllisten enthalten dafür den Abschnitt „Erweiterung großzügig“ (Nummern WSx-/TKx-). Der Block-Bauer entscheidet über Zusammenlegen, nicht über Streichen.
