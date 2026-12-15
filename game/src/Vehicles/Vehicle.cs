@@ -96,7 +96,7 @@ public partial class Vehicle : CharacterBody3D
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
         _lean.AddChild(_model);
-        _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung"); _crank = Find("Kurbel");
+        _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung") ?? Find("Lenkrad"); _crank = Find("Kurbel");
         _pedL = Find("Pedal_L"); _pedR = Find("Pedal_R"); _stand = Find("Staender");
         GripL = Find("Griff_L"); GripR = Find("Griff_R");
         if (_wheelF != null) _wheelF0 = _wheelF.Transform; if (_wheelR != null) _wheelR0 = _wheelR.Transform;
@@ -219,7 +219,7 @@ public partial class Vehicle : CharacterBody3D
     }
 
     /// <summary>Fußpunkt der Figur auf dem Sattel (Welt).</summary>
-    public Vector3 SeatFoot => GlobalTransform * new Vector3(0, Def.SitzY, Def.SitzZ);
+    public Vector3 SeatFoot => GlobalTransform * new Vector3(Def.SitzX, Def.SitzY, Def.SitzZ);
 
     // ------------------------------------------------------------------ Takt
 

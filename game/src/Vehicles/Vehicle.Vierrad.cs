@@ -112,9 +112,9 @@ public partial class Vehicle
 
         // Lenkung wie beim Zweirad (Tasten oder Blickrichtung), Einschlag bei Tempo kleiner
         float max = Mathf.DegToRad(d.LenkMax);
-        // Lenkhilfe: Einschlag so begrenzen, dass die Querbeschleunigung bei voller Lenkung ~0,75 g bleibt (unter der Kippgrenze
-        // Spur/2 ÷ Schwerpunkthöhe); Kippen bleibt möglich an Hängen, Kanten und Sprüngen
-        float ayMax = 0.5f * TwoWheelSim.G;
+        // Lenkhilfe: Einschlag so begrenzen, dass die Querbeschleunigung bei voller Lenkung 60 % der Kippgrenze (Spur/2 ÷ Schwerpunkthöhe)
+        // bleibt, höchstens 0,8 g (Quad 0,5 g, Geländewagen 0,66 g); Kippen bleibt möglich an Hängen, Kanten und Sprüngen
+        float ayMax = MathF.Min(0.8f, 0.6f * d.Spur * 0.5f / d.Schwerpunkt) * TwoWheelSim.G;
         float limit = MathF.Min(max, MathF.Atan(ayMax * d.Radstand / MathF.Max(1f, vLaengs * vLaengs)));
         float yaw = MathF.Atan2(-fwd.X, -fwd.Z);
         float want = 0f;
@@ -232,7 +232,7 @@ public partial class Vehicle
             float dy = d.Federweg - r.Einfederung;   // Ruhelage = halber Weg
             r.Knoten.Transform = new Transform3D(r.Knoten0.Basis * new Basis(Vector3.Up, r.Einschlag) * new Basis(Vector3.Right, -r.Drehung), r.Knoten0.Origin + Vector3.Down * dy);
         }
-        if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, Sim.Steer * 1.4f), Vector3.Zero);
+        if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, Sim.Steer * d.LenkradFaktor), Vector3.Zero);
         Sim.WheelAngle = _raeder[2].Drehung;
         _bump = MathF.Max(0f, _bump - dt * 3f);
     }

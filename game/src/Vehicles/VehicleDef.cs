@@ -32,6 +32,10 @@ public sealed record VehicleDef
     public float Kurbel;
     /// <summary>Sitz: Fußpunkt der Figur relativ zum Fahrzeugursprung (x seitlich, y hoch, z vorn = −Z) und Augenhöhe darüber.</summary>
     public float SitzZ, SitzY, Auge;
+    /// <summary>Sitz seitlich (m, negativ = links; Pkw: Fahrer links).</summary>
+    public float SitzX;
+    /// <summary>Lenker/Lenkrad dreht sich um Radeinschlag × Faktor (Quad 1,4; Pkw-Lenkrad mehr, aber begrenzt, damit die Hände am Kranz bleiben).</summary>
+    public float LenkradFaktor = 1.4f;
     /// <summary>Ausdauer je Sekunde beim Sprinttreten (zusätzlich zum Sprintverbrauch von Survival).</summary>
     public float SprintAusdauer;
     public float Laerm, LaermSprint;
@@ -127,5 +131,26 @@ public sealed record VehicleDef
         Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E absteigen.",
     };
 
-    public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad, [Quad.Id] = Quad };
+    /// <summary>Geländewagen (Lord 15.12. „erstes Auto“, Plan Fahrzeugphysik Schritt 4). Modell nach einem kleinen sowjetischen Allradler
+    /// (Sketchfab CC BY 4.0, Marke entfernt). Reale Werte der Klasse: ~1150 kg, Radstand 2,15 m, Spur 1,37 m, 16-Zoll-Räder, 59 kW,
+    /// permanenter Allrad mit Untersetzung (hohe Zugkraft), Tank 42 L, ~10 L/100 km. Master v19 Kap. 11h: Geländewagen = geländegängig,
+    /// mittlerer Stauraum, durstig. Vorbild 7 Days (4×4: schnell, viel Stauraum, Benzin).</summary>
+    public static readonly VehicleDef Gelaendewagen = new()
+    {
+        Id = "gelaendewagen", Name = "Geländewagen", Klasse = VehicleClass.Gelaendewagen, Passform = "gelaendewagen",
+        Modell = "res://assets/fahrzeuge/gelaendewagen/gelaendewagen.glb",
+        Raeder = 4, MasseKg = 1150f, Radstand = 2.152f, Spur = 1.374f, Radradius = 0.351f, Schwerpunkt = 0.62f,
+        Tempo = 15f, TempoSprint = 25f, TempoRueck = 4f,
+        Beschleunigung = 3f, Bremsen = 8f, Rollen = 0.5f,
+        LenkMax = 35f, LenkRate = 90f, NeigungMax = 0f, LenkradFaktor = 4f,
+        Federweg = 0.12f, Daempfung = 0.4f, Haftung = 1.0f, LeistungKW = 59f, Zugkraft = 9000f, CwA = 1.15f, Stabi = 0.6f, Allrad = true,
+        BoxBreite = 1.66f, BoxHoehe = 1.15f, KastenLaenge = 3.55f, KastenUnten = 0.40f,
+        SitzX = -0.386f, SitzZ = 0.30f, SitzY = 0f, Auge = 1.40f,   // Augen über der Hüfte an der Lehne, ~0,55 m hinter dem Lenkrad
+        SprintAusdauer = 0f, Laerm = 35f, LaermSprint = 55f,
+        Stauraum = 40, Haltbarkeit = 4000f, Treibstoff = true, TankLiter = 42f, Verbrauch = 10f,
+        Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
+        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E aussteigen.",
+    };
+
+    public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad, [Quad.Id] = Quad, [Gelaendewagen.Id] = Gelaendewagen };
 }

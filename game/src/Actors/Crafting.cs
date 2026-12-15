@@ -112,6 +112,12 @@ public static class Craft
         new("fahrradkette", "Fahrradkette", StationKind.Schmiede, new[] { ("schrott", 2), ("holzkohle", 1) }, ("fahrradkette", 1), 20, null, "Fahrzeuge"),
         // Motorrad (Master v19 Kap. 11h/11i; Vorbild 7 Days: Rahmen, Lenker, 2 Räder, Motor, Batterie an der Werkbank)
         new("motorrad", "Motorrad", StationKind.Werkbank, new[] { ("motorradrahmen", 1), ("motorradlenker", 1), ("motorradrad", 2), ("motorradmotor", 1), ("batterie", 1), ("schrott", 5) }, ("motorrad", 1), 60, null, "Fahrzeuge"),
+        // Geländewagen (Lord 15.12. erstes Auto; Vorbild 7 Days 4×4: Fahrgestell, Zubehör, 4 Räder, Motor, Batterie an der Werkbank)
+        new("gelaendewagen", "Geländewagen", StationKind.Werkbank, new[] { ("fahrgestell_4x4", 1), ("autozubehoer", 1), ("autorad", 4), ("automotor", 1), ("batterie", 1) }, ("gelaendewagen", 1), 180, null, "Fahrzeuge"),
+        new("fahrgestell_4x4", "Fahrgestell 4×4", StationKind.Schmiede, new[] { ("rohr", 14), ("blech", 12), ("schrott", 20), ("holzkohle", 6) }, ("fahrgestell_4x4", 1), 240, null, "Fahrzeuge"),
+        new("autozubehoer", "Autozubehör", StationKind.Werkbank, new[] { ("blech", 4), ("stoff", 6), ("schrott", 8), ("sicherung", 2) }, ("autozubehoer", 1), 90, null, "Fahrzeuge"),
+        new("autorad", "Autorad", StationKind.Schmiede, new[] { ("blech", 3), ("schrott", 6), ("stoff", 4) }, ("autorad", 1), 50, null, "Fahrzeuge"),
+        new("automotor", "Automotor", StationKind.Werkbank, new[] { ("schrott", 30), ("rohr", 4), ("blech", 8), ("sicherung", 2) }, ("automotor", 1), 200, null, "Fahrzeuge"),
         // Quad (Lord 15.12., erstes Vierrad): Motor, Lenker und Batterie wie beim Motorrad, eigener Rahmen und vier Räder
         new("quad", "Quad", StationKind.Werkbank, new[] { ("quadrahmen", 1), ("motorradlenker", 1), ("quadrad", 4), ("motorradmotor", 1), ("batterie", 1), ("schrott", 8) }, ("quad", 1), 90, null, "Fahrzeuge"),
         new("quadrahmen", "Quadrahmen", StationKind.Schmiede, new[] { ("rohr", 9), ("blech", 5), ("schrott", 8), ("holzkohle", 3) }, ("quadrahmen", 1), 120, null, "Fahrzeuge"),

@@ -51,7 +51,7 @@ public static partial class TestRunner
         bool werte = q.Raeder == 4 && q.Klasse == VehicleClass.Quad && q.MasseKg > m.MasseKg * 2f && q.Stauraum > m.Stauraum && q.Treibstoff
             && q.Spur > 0.6f && q.TempoSprint > m.TempoSprint && q.Schwerpunkt < q.Spur && VehicleDef.All.ContainsKey("quad");
         // Kippgrenze statisch (Spur/2 ÷ Schwerpunkt) liegt über der Querbeschleunigung der Lenkhilfe (0,5 g)
-        bool kipp = q.Spur * 0.5f / q.Schwerpunkt > 0.5f * 1.3f;
+        bool kipp = q.Spur * 0.5f / q.Schwerpunkt > 0.5f * 1.3f && MathF.Min(0.8f, 0.6f * q.Spur * 0.5f / q.Schwerpunkt) <= 0.51f;
         var ids = new[] { "quad", "quadrahmen", "quadrad" };
         bool items = ids.All(i => Inventory.Defs.ContainsKey(i) && LordSurvival.World.Trade.Value.ContainsKey(i) && Craft.All.Any(r => r.Out.id == i)) && Player.Usable.Contains("quad");
         var rq = Craft.All.First(r => r.Out.id == "quad");
@@ -80,5 +80,45 @@ public static partial class TestRunner
         var v = new Vehicle(); v.Init(q); v.Teile.Remove("batterie"); bool teile = !v.Fahrbereit && v.Motor && MathF.Abs(v.Benzin - q.TankLiter * 0.5f) < 1e-3f; v.Free();
         Check("Quad: Werte, Kippgrenze, Gegenstände/Rezept, Modellknoten und Maße, Teile", werte && kipp && items && rezept && modell && teile,
             $"Werte {werte}, Kipp {kipp} ({q.Spur * 0.5f / q.Schwerpunkt:0.00} g), Gegenstände {items}, Rezept {rezept}, Modell {modell} ({knoten}), Teile {teile}");
+    }
+}
+
+public static partial class TestRunner
+{
+    // Lord 15.12. „erstes Auto“; Master v19 Kap. 11h (Geländewagen), 11i (Teile); Lord-Regel: keine Marken/Logos
+    private static void GelaendewagenWerteUndModell()
+    {
+        var g = VehicleDef.Gelaendewagen; var q = VehicleDef.Quad;
+        bool werte = g.Raeder == 4 && g.Allrad && g.Klasse == VehicleClass.Gelaendewagen && g.MasseKg > q.MasseKg * 3f && g.Stauraum > q.Stauraum
+            && g.Treibstoff && g.SitzX < -0.2f && g.Spur * 0.5f / g.Schwerpunkt > 1.0f && VehicleDef.All.ContainsKey("gelaendewagen");
+        var ids = new[] { "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor" };
+        bool items = ids.All(i => Inventory.Defs.ContainsKey(i) && LordSurvival.World.Trade.Value.ContainsKey(i) && Craft.All.Any(r => r.Out.id == i)) && Player.Usable.Contains("gelaendewagen");
+        var rg = Craft.All.First(r => r.Out.id == "gelaendewagen");
+        bool rezept = rg.Station == StationKind.Werkbank && rg.In.Any(x => x.id == "autorad" && x.n == 4) && rg.In.Any(x => x.id == "automotor") && rg.In.Any(x => x.id == "batterie");
+        bool modell = false; string info = "Modell fehlt";
+        if (ResourceLoader.Exists(g.Modell))
+        {
+            var n = GD.Load<PackedScene>(g.Modell).Instantiate<Node3D>();
+            var namen = new[] { "Rad_VL", "Rad_VR", "Rad_HL", "Rad_HR", "Lenkrad", "Griff_L", "Griff_R", "Sitz" };
+            var fehlt = namen.Where(x => n.FindChild(x, true, false) == null).ToList();
+            Vector3 P(string x) { var o = (Node3D)n.FindChild(x, true, false); var t = o.Transform; for (var p = o.GetParent() as Node3D; p != null && p != n; p = p.GetParent() as Node3D) t = p.Transform * t; return t.Origin; }
+            // Marke entfernt: keine Knoten/Bilder mit Markennamen, kein Emblem/Kennzeichen
+            var alle = n.FindChildren("*", "", true, false).Select(x => x.Name.ToString().ToLowerInvariant()).ToList();
+            bool marke = !alle.Any(x => x.Contains("niva") || x.Contains("lada") || x.Contains("badge") || x.Contains("number_plate"))
+                && !System.IO.Directory.GetFiles(ProjectSettings.GlobalizePath("res://assets/fahrzeuge/gelaendewagen")).Any(f => f.ToLowerInvariant().Contains("niva"));
+            if (fehlt.Count == 0)
+            {
+                float rs = P("Rad_VL").DistanceTo(P("Rad_HL")), spur = P("Rad_VL").DistanceTo(P("Rad_VR")), rr = P("Rad_VL").Y;
+                var lr = P("Lenkrad"); var sitz = P("Sitz");
+                bool fahrer = lr.X < -0.2f && sitz.X < -0.2f && lr.Z < sitz.Z;   // links vorn
+                modell = MathF.Abs(rs - g.Radstand) < 0.03f && MathF.Abs(spur - g.Spur) < 0.03f && MathF.Abs(rr - g.Radradius) < 0.02f && fahrer && marke
+                    && MathF.Abs(sitz.X - g.SitzX) < 0.05f;
+                info = $"Radstand {rs:0.000}, Spur {spur:0.000}, Radradius {rr:0.000}, Fahrer links {fahrer}, Sitz x {sitz.X:0.00}, ohne Marke {marke}";
+            }
+            else info = "fehlend: " + string.Join(",", fehlt);
+            n.Free();
+        }
+        Check("Geländewagen: Werte (Allrad, Masse, Kippgrenze), Gegenstände/Rezept, Modell (Maße, Fahrer links, ohne Marke)", werte && items && rezept && modell,
+            $"Werte {werte}, Gegenstände {items}, Rezept {rezept}, Modell {modell} ({info})");
     }
 }

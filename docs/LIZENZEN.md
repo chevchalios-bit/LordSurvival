@@ -101,6 +101,7 @@ Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (
 | Teil (glb) | Werk | Urheber | Lizenz | Quelle |
 |---|---|---|---|---|
 | quad/quad.glb | Quad Bike 3d | Tech developers (Deepu.Dra) | CC BY 4.0 – Namensnennung: „This work is based on "Quad Bike 3d" by Tech developers licensed under CC-BY-4.0“ | https://sketchfab.com/3d-models/quad-bike-3d-aa9d465112c8419a832f204e0d97fa52 |
+| gelaendewagen/gelaendewagen.glb | Lada Niva (Marke im Spiel entfernt: Emblem, Kennzeichen, Reifen- und Mattenschrift) | Greg McKechnie | CC BY 4.0 – Namensnennung: „This work is based on "Lada Niva" by Greg McKechnie licensed under CC-BY-4.0“ | https://sketchfab.com/3d-models/lada-niva-26ebf5872bce4ff4ad2baee41882d6b2 |
 | fahrrad/fahrrad.glb | Vintage Roadster Bicycle | EmberAssets | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
 | motorrad/motorrad.glb | Post Apocalyptic Motorcycle | Fab-Gratisinhalt | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
 

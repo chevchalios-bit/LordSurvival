@@ -161,7 +161,8 @@ public partial class Main : Node3D
         if (args.Contains("--smoke")) RunSmoke();
         if (args.Contains("--fahrradprobe")) RunFahrradprobe();
         else if (args.Contains("--motorradprobe")) RunFahrradprobe("motorrad");
-        else if (args.Contains("--quadprobe")) RunFahrradprobe("quad");   // Vierrad (Vehicles/Vehicle.Vierrad.cs)   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
+        else if (args.Contains("--quadprobe")) RunFahrradprobe("quad");
+        else if (args.Contains("--gelaendewagenprobe")) RunFahrradprobe("gelaendewagen");   // Vierrad (Vehicles/Vehicle.Vierrad.cs)   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
         if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--messlauf")) MessstreckeStart(args);
         else if (args.Contains("--pflichttest"))
