@@ -51,3 +51,7 @@ Waffenhandling (Schussklang mit Hall je Umgebung, Mechanik, Hülsen), Umgebung f
 - Waffen-Designer: Zeitmarken der Nachladeklänge je Waffe an die Regie-Clips binden (jetzt feste Anteile 0 / 45 / 72 / 88 %).
 - Schlamm-/Federungs-/Aufprallklänge, Fahrzeughupe, Seilwinde, Autos: folgen mit Vierrad-Physik.
 - Generator-/Strom-Klänge: Game-Designer-Thread.
+
+## Nachtrag Testlauf (15.12., Cloud, frischer Import)
+- Volle Suite: **289 bestanden, 0 fehlgeschlagen** (`-- --test`), darunter 6 neue Klangtests (Motorrad Gänge, Anlassen/leer/Stottern/Aus, Fahrrad, Reifen + 0 B je Takt über 20.000 Takte, Hall/Hülsen, Dateien je ≥ 8 Varianten).
+- Rauchtest (`-- --smoke`) nicht gelaufen: kein Welt-/POI-Eingriff. Klangeinbau in `Main` (AudioHub) betrifft nur Nicht-Testläufe, bitte im PC-Release-Lauf beim Leistungsprüfer mitmessen.
