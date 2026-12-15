@@ -17,7 +17,8 @@ Methode: alle GLB in `game/assets`, `_neue_bloecke` (PC-Originale) und `E:\…\_
 | Geschütztürme (Welle 11: SMG, Schrot) | 2 | nur open, close | nein | nein | **6** | **kein Yaw/Pitch-Aufbau (`Base_Static`/`Turret_Yaw`/`Turret_Pitch`), kein `ls_muzzle`, kein `ls_camera`, kein spin**; Gatling-Turm fehlt komplett |
 | Fallen (Klingenfalle 3×1, Pfeilfalle) | 2 | Klinge: open, close, **spin**; Pfeil: open, close | nein | nein | 7 | Clips `aus/ein/ausgeloest` laut Spec, Treffer-/Strom-Logik |
 | Schießscharte Panzer | 1 | open, close | nein | nein | 7 | – |
-| Fallen ohne Animation: Spikes Holz/Metall/Stahl, Sprengmine, Natodraht, Stacheldraht, Elektrozaun-Pfosten | 7 | keine | – | nein | 7 (statisch) | Elektrozaun braucht Leitung/`ls_power_port`; Mine: Auslöse-Clip; Flammenwerfer-Falle, Stachelplatte (animiert), Druckplatte, Stolperdraht: **fehlen** |
+| Statische Sperren: Spikes Holz/Metall/Stahl, Sprengmine, Natodraht, Stacheldraht, Elektrozaun-Pfosten | 7 | keine nötig (Lord 15.12.: müssen sich nicht bewegen) | – | – | 8 (statisch) | **keine Lücke.** Nur Zustände heil/beschädigt/zerstört; Mine: Explosion als Spieleffekt, kein Clip; Elektrozaun: Anschluss `ls_power_port` |
+| Fallen mit Bewegung (Flammenwerfer, Stachelplatte, Druckplatte, Stolperdraht) | 0 | – | – | nein | – | fehlen, kommen nach Tankstelle/Werkstatt |
 | Windräder | 4 Größen (lokal, E:) | **keine** | – | nein | – | Rotor spin fehlt (Rotor liegt als eigener Teil im Fab-Modell, Animation noch nicht gebaut) |
 | Generatoren an/aus | 7 Stufen (lokal) | **keine** | – | nein | – | Clips an/aus, Vibration, Rauch |
 | Solar/Verteiler/Batterien | lokal | keine | – | nein | – | Batterien fehlen (Eigenbau) |
