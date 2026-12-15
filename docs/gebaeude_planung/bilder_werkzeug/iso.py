@@ -51,6 +51,7 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
     while nt<34 and tries<400:
         tries+=1; x=rnd.uniform(gx0+1,gx1-1); y=rnd.uniform(gy0+1,gy1-1)
         if not free(x,y,2.5): continue
+        if fx0<x<fx1+7 and fy0-2<y<fy1+7: continue
         kind=rnd.choice(['d','d','c','b']); h=rnd.uniform(4.5,8.5) if kind!='b' else rnd.uniform(5,7)
         items.append(('t'+kind,nt,x-0.6,y-0.6,x+0.6,y+0.6,0,h)); nt+=1
     nb=0;tries=0
