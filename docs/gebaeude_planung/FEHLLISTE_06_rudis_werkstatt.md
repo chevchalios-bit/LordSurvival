@@ -18,7 +18,7 @@ Prio A = Gebäude-Bauer kann ohne nicht starten. B = vor Abnahme nötig. C = Auf
 | WS-10 | `ls_block_hallenleuchte_haengend_1x1` | Länge 1,2 an Kette, Käfig/Wanne | Leuchtstoffwanne alt, Käfig, leuchtet gedeckt (Emission ≤ niedrig, S19 a) | intakt, flackernd, abgehängt/zerbrochen | Lampenpflicht Halle (3–4 je Halle) | **A** (Lord 15.12. Lampe je Raum) |
 | WS-11 | `ls_block_wandleuchte_aussen_1x1` (Bulkhead/Käfig) | 1×1 | Käfig-Wandleuchte, Aluminium | intakt, zerbrochen | Außenleuchten Tor/Büro (Fab-Bulkhead roh, Prüfung durch Verteiler) | B |
 | WS-12 | `ls_block_stahlregal_lager_1x2` (Reihenmöbel 1,00 breit) | 1×2×0,6 (H 2) | Lochregal Stahl, Fachböden, Teile-Kartons optional | intakt, umgekippt, leer | Teilelager (Raster: Ladenregal 1×2×2 hoch) | **A** (`steel_frame_shelves` CC0 roh vorhanden → Umwandlung genügt, wenn 1,00 breit) |
-| WS-13 | `ls_block_container_buerowand_*` (Modul) | 3×1×… | Bürocontainer-Wandmodul mit Fenster/Tür, Blech (V5) | intakt, verbeult | V5 „Büro im Container-Look“; Alternative: Basisblöcke BMat.Blech mit Fensterblock → Bauer darf selbst bauen, dann entfällt WS-13 | C |
+| WS-13 | `ls_block_container_buerowand_*` (Modul) | 3×1×… | Bürocontainer-Wandmodul (Blech, nur Wand/Aussparung; Fenster und Tür als eigene Blöcke eingesetzt, Lord 15.12. 20:06) (V5) | intakt, verbeult | V5 „Büro im Container-Look“; Alternative: Basisblöcke BMat.Blech mit Fensterblock → Bauer darf selbst bauen, dann entfällt WS-13 | C |
 | WS-14 | `ls_block_seecontainer_6x2` (Lager V5/Hof) | 6×2,6×2,4 | Frachtcontainer, Rost, Doppeltür animiert | intakt, offen, umgekippt | V5, Hof | C |
 
 ## Modelle / Props (Asset-Verteiler, nicht Block-Bauer; hier nur zur Übersicht)

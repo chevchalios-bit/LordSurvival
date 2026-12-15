@@ -5,12 +5,12 @@ Quelle: alle Bau-Blätter 01–78 und 49b. Regeln: alle Gebäude Vollblock; jede
 | Rang | Familie | Enthält (Beispiel-IDs) | Genutzt in Blättern |
 |---|---|---|---|
 | 1 | **Schildfamilie** (Textur austauschbar): Ausleger, Fassadenschild, Pylon (Preis/Mietflächen), Wegweiser, Warn-/Gefahrschilder, Aushänge, Emblem-Rahmen 2×2, Messing, Emaille, Hausnummern, Leuchtreklame an/aus | WS/TK-Schilder, BM-01/02, AS-01, KE-01, MP-01/02, PX-01, BU-01, LA-01, FL-01 … | fast alle |
-| 2 | **Vollblock-Wandsets** Putz, Klinker/Ziegel, Holz, Wellblech, Fliese, Beton, Sandstein, Glas/Alu je Wand/Ecke/Fenster/Tür/Sockel/Giebel | HT-A01, BM-03, MH-02, MW-*, MP-10, AG-02 | alle |
+| 2 | **Vollblock-Wandsets** Putz, Klinker/Ziegel, Holz, Wellblech, Fliese, Beton, Sandstein, Glas/Alu je Wand/Ecke/Sockel/Giebel (Öffnungen nur als Aussparung; Fenster und Türen sind EIGENE Blöcke, keine Wandblöcke mit Öffnung) /Giebel | HT-A01, BM-03, MH-02, MW-*, MP-10, AG-02 | alle |
 | 3 | **Dach-Familien** Satteldach, Walm, Mansard, Pult, Flach/Attika, Tonne, Sheddach; Gauben, Kamine | HT-A02, MH-03, BK-12 | alle |
 | 4 | **Hallen-Set**: Stahlstütze, Binder (6–30 m), Pfette, Oberlichtband, Tore (Sektional/Roll/Schiebe, Clips), Rampe | BM-03/04/05, SB-06, VL-02, GP-* | 11 Blätter |
 | 5 | **Lampenfamilie**: Hallen-, Pendel-, Wand-, Tisch-, Steh-, Decken-, Außen-, Flutlicht-, Straßen-, Notlicht; Schirm klar/verschmutzt, Birne sichtbar | P3, HT-A11, AS-09, KS-02 | alle |
 | 6 | **Anbau-Familie**: Veranda, Balkon, Terrasse, Vordach, Windfang, Carport, Wintergarten, Außentreppe, Erker | WH-03/04/07, HT-A04, MH-04 | Privat, Gewerbe |
-| 7 | **Tür-/Fenster-Stile** (animiert, Clips open/close) ≥6 je | HT-A03, GG-03 | alle |
+| 7 | **Tür-/Fenster-Stile als eigene Blöcke** (Lord 15.12. 20:06: nie Wandform „Fenster“/„Tür“; Rahmen+Glas bzw. Türblatt je eigener Block) (animiert, Clips open/close) ≥6 je | HT-A03, GG-03 | alle |
 | 8 | **Regal/Lager-Familie** Industrie, Palette, Kantholz, Ziegel, Zement, Stahl, Futtersack, Kisten (3 Füllgrade) | BM-06, SB-02, KE-05 | 12 Blätter |
 | 9 | **Silo/Tank/Rohr**: Getreidesilo, Pellets, Tankzylinder, Rohrleitung, Faulturm, Kühlturm, Kessel | KE-02/04, NC-02/03, EV-02, WK-03 | 8 Blätter |
 | 10 | **Gittermast/Funk**: Segment, Plattform, Antenne, Schüssel | FK-02, RA-02, TV-02 | 5 |

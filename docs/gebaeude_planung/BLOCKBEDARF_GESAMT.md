@@ -19,6 +19,8 @@ Ruinen-/Zustandszeilen kommen in 76 von 78 Blättern vor (Familie 16 in `FEHLLIS
 
 Die Reihenfolge der gemeinsamen Familien (Schild, Wandsets, Dach, Hallen, Lampen, Anbau, Tür/Fenster, Regal, Theke, …) bleibt wie in `FEHLLISTE_FAMILIEN.md`; hier nur die neu gezählte Häufigkeit.
 
+**Feste Regel (Lord 15.12. 20:06): Fenster und Türen sind eigene Blöcke, nie Wandblöcke mit Öffnung.** Wände werden ohne Fenster-/Türform angefordert (nur Wand, Ecke, Sockel, Giebel, Aussparung); Fenster (Rahmen, Glas, Läden, Sprossen, Stile, Zustände) und Türen (Blatt, Rahmen, Zustände offen/zu/kaputt) stehen als eigene Familien, ebenso Tore. Keine Wandform „fenster“ mehr anfordern.
+
 ## Teil B – NEU seit FEHLLISTE_FAMILIEN (Lord 11:43–12:03, Mega-Prompt Q2/Q5)
 
 | Prio | Familie | Formteile / Maße [Plan] | Zustände / Varianten | Gebäude |

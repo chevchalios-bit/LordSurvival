@@ -72,3 +72,5 @@ Asphalt/Schotter überall wo sinnvoll, beliebige Grundstücksgrößen/-formen, G
 - **Lord 15.12. 11:49–12:02:** keine Schuhkartons (gegliederte Baukörper, Dachlandschaft), Isometrie je Blatt, Asphalt/Kies/Pflaster und viel Grundstücks-Deko. Stand: bilder_v3 (6 Blätter), Rest noch bilder_v2.
 
 - **Lord 15.12. 20:43 Markenfarben:** frei wählbar, nur Lursch's 3D Druck (bb_48, Blatt 28) = Grün.
+
+- **Lord 15.12. 20:06 FEST:** Fenster und Türen sind eigene Blöcke, nie Wandblöcke mit Öffnung. In Bau-Blättern, Blockbedarf und Mega-Prompt-Hinweisen so führen.
