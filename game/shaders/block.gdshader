@@ -58,6 +58,7 @@ varying vec3 wpos;
 varying vec3 wnrm;
 varying flat float haus_id;   // CUSTOM0.g vom Mesher (Block-Designer): Haus-Hash 1–255 je POI-Gruppe, 0 = keine Gruppe (eigene Bauten)
 varying float sockel_h;   // Stufe 6: CUSTOM0.b × 25,5 = Höhe über dem Gelände am Haus in m (FloorY)
+varying float kante_d;   // Stufe 6: CUSTOM0.a × 25,5 = Abstand unter der nächsten Abtropfkante in m (≥ 25,4 = keine)
 varying flat float aussen;   // Stufe 6: CUSTOM0.r = 1 Außenfläche (AussenFlaechen.cs), 0 innen/unbekannt
 uniform float verwitterung : hint_range(0.0, 1.0) = 1.0;   // Stufe 6 Wetterspuren außen (Grafikmenü/LS_AUS=verwitterung)
 varying vec2 bruch;   // UV2 vom Netz: x = 1 frische Bruchfläche (Fracture.cs), y = Tiefe im Krater
@@ -69,6 +70,7 @@ void vertex() {
 	haus_id = haus_fest > 0.5 ? haus_fest : floor(CUSTOM0.g * 255.0 + 0.5);   // Netze ohne CUSTOM0 (Box) liefern keinen verlässlichen Wert
 	aussen = haus_fest > 0.5 ? 0.0 : step(0.5, CUSTOM0.r);
 	sockel_h = CUSTOM0.b * 25.5;
+	kante_d = CUSTOM0.a * 25.5;
 }
 
 vec2 hash2(vec2 p) {
@@ -400,7 +402,11 @@ void fragment() {
 		float lauf = smoothstep(0.6, 0.82, vnoise(vec2(a * 7.0, 1.3))) * (0.6 + 0.4 * vnoise(vec2(a * 23.0, wpos.y * 1.5)));
 		float laenge = 0.25 + 0.75 * vnoise(vec2(a * 7.0, 9.1));                 // wie weit die Spur nach unten reicht (Anteil Geschoss)
 		float yg = fract(wpos.y / 3.0);                                          // 0 Geschossfuß, 1 Geschosskante
-		lauf *= smoothstep(1.0 - laenge, 1.0, yg) * (1.0 - smoothstep(0.985, 1.0, yg) * 0.5);
+		// außen: Läufer setzen unter der echten Abtropfkante an (Fensterbank, Traufe, Gesims; AussenFlaechen.KanteOben) und
+		// laufen 0,5–2,7 m aus; ohne Kante (innen/unbekannt) wie bisher unter der Geschosskante
+		float laufK = (1.0 - smoothstep(0.3, 0.5 + laenge * 2.2, kante_d)) * smoothstep(0.0, 0.04, kante_d);
+		float laufG = smoothstep(1.0 - laenge, 1.0, yg) * (1.0 - smoothstep(0.985, 1.0, yg) * 0.5);
+		lauf *= kante_d < 25.0 ? laufK : laufG;
 		float streak = mix(lauf, 0.06, smoothstep(0.08, 0.25, fwidth(a * 7.0)));
 		// Läufer nur auf Außenflächen (Stufe 6, AussenFlaechen.cs → CUSTOM0.r); innen lasen sie sich als Vorhang (Lords PC-Fund 0.40)
 		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)

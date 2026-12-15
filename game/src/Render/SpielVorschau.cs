@@ -171,6 +171,7 @@ public partial class SpielVorschau : Node3D
                 int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
                 float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Clamp((int)F("stufe", 0), 0, 4)];
                 var st = new Structure(9, "Vorschau", 11);
+                if (_a.ContainsKey("aussen")) st.HausTag = Structure.HausHash(new Vector3(0.5f, 0, 0.5f));   // Stufe 6: Wand als Hausfläche (Wetterspuren außen)
                 for (int x = 0; x < bw; x++) for (int y = 0; y < bh; y++)
                 {
                     int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)bm, C = new Vector3(x - bw / 2f + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
@@ -213,7 +214,8 @@ public partial class SpielVorschau : Node3D
             if (_a.ContainsKey("aussen")) st.HausTag = Structure.HausHash(new Vector3(0.5f, 0, 0.5f));   // Stufe 6: als Haus markieren → Außenflächen/Wetterspuren
             // --sockel <Baustoff>: unterste Wandreihe aus einem zweiten Baustoff (z. B. Vertäfelung unter Tapete)
             sbyte sockel = _a.TryGetValue("sockel", out var sk) && Enum.TryParse<BMat>(sk[^1], true, out var skm) ? (sbyte)skm : (sbyte)rm;
-            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = y == 0 ? sockel : (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
+            float kel = F("keller", 0f);   // Stufe 6: --keller 1 = alles 1 Block tiefer (Sockel im Hang/Keller), Gelände bleibt bei 0
+            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = y == 0 ? sockel : (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f - kel, z + 0.5f), S = Vector3.One, FloorY = MathF.Min(0f, y + 0.1f - kel), MaxHp = 1000f });   // 10 cm über dem Gelände; FloorY wie PoiBlocks min(Zelle, Gelände)
             for (int x = -4; x <= 3; x++) for (int z = -3; z <= 3; z++)
             {
                 B(x, -1, z); B(x, 3, z);                                   // Boden und Decke
