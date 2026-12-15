@@ -33,22 +33,36 @@ def foto(name, zust, tag, tint=None):
     def jpg(im): b = io.BytesIO(); im.save(b, "JPEG", quality=90); return b.getvalue()
     m = Mat("ls_" + name + ("_t" if tint else "") + ("_v" if zust == "verwittert" else ""), name, custom=(jpg(al), nm, jpg(orm)), metal=1.0, rough=1.0, uv=float(j["uv_skala_je_meter"][0]))
     _cache[key] = m; return m
+def laminat(rgb, zust, seed=1, n=256):
+    """Einfarbiges HPL/Laminat/Lack: Farbe + feine Aufrauhung; verwittert = verblasst, Griffzonen heller, Schmutzlaeufer. Keine Wolken."""
+    key = ("laminat", rgb, zust)
+    if key in _cache: return _cache[key]
+    rng = np.random.default_rng(seed); v = zust == "verwittert"
+    a = np.ones((n, n, 3), np.float32) * np.array(rgb, np.float32) * (0.985 + 0.03 * rng.random((n, n)))[..., None]
+    if v:
+        g = a.mean(axis=2, keepdims=True); a = a * 0.55 + g * 0.45; a = np.clip(a * 1.05 + 6, 0, 255)           # verblasst
+        fl = T._noise(rng, n, 6) * 0.5 + T._noise(rng, n, 24) * 0.5; dirt = np.clip(T._gradient_bottom(n, 3) * 0.6 + (fl - 0.5) * 0.5, 0, 1); a *= (1 - dirt[..., None] * 0.5)
+    def jpg(arr): b = io.BytesIO(); Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(b, "JPEG", quality=92); return b.getvalue()
+    nrm = np.zeros((n, n, 3), np.float32); nrm[..., 0] = 128; nrm[..., 1] = 128; nrm[..., 2] = 255
+    orm = np.zeros((n, n, 3), np.float32); orm[..., 0] = 255; orm[..., 1] = (0.38 + (0.25 if v else 0.0)) * 255; orm[..., 2] = 0
+    m = Mat("ls_laminat_%d_%d_%d%s" % (*rgb, "_v" if v else ""), "laminat", custom=(jpg(a), jpg(nrm), jpg(orm)), metal=1.0, rough=1.0, uv=1.0)
+    _cache[key] = m; return m
 def satz(zust):
     f = lambda n: foto(n, zust, n)
     return dict(
-        fliese_beige=foto("fliesen_shiny_worn_shower_tiles_tbskcjdr", zust, "", (236, 224, 190)), fliese_weiss=foto("fliesen_shiny_worn_shower_tiles_tbskcjdr", zust, "", (240, 242, 240)),
-        klinker=f("ziegel_brick_wall_worn_sexkaitb"), holz=f("holz_wooden_planks_ueynbafew"), holz_hell=f("holz_wood_planks_throbglfw"),
-        beton=f("beton_precast_concrete_wall_vdqhbg0"), blech=f("fliesen_grey_tiles_ub5ocfvfw"),
-        edel=f("metall_metal_sheet_tlbmdexn"), terrazzo=f("fliesen_arabescato_marble_tiles_uismeddl"), marmor=f("fliesen_marble_tiles_tjemebuew"),
-        rahmen_weiss=f("holz_wood_planks_throbglfw"), rahmen_stahl=f("metall_metal_sheet_tlbmdexn"))
+        l_anthrazit=laminat((64, 66, 70), zust, 1), l_weiss=laminat((226, 228, 226), zust, 2), l_graphit=laminat((78, 80, 84), zust, 3), l_creme=laminat((218, 208, 180), zust, 4), l_grau=laminat((150, 154, 156), zust, 5),
+        holz=f("holz_wooden_planks_ueynbafew"), holz_hell=f("holz_wood_planks_throbglfw"),
+        kunststein=foto("beton_smooth_concrete_pjtbc0", zust, "", (226, 214, 190)),
+        granit=f("fliesen_black_marble_tiles_tkogehsi"), marmor=f("fliesen_marble_tiles_tjemebuew"),
+        edel=f("metall_metal_sheet_tlbmdexn"), alu=foto("metall_forged_metal_tgtldcqaw", zust, "", (190, 192, 196)))
 def stile(z):
     s = satz(z)
-    return {"baeckerei_glas": dict(korpus=s["fliese_beige"], platte=s["terrazzo"], aufsatz="glas", hoehe=1.1),
-            "apotheke_hv": dict(korpus=s["holz"], platte=s["marmor"], aufsatz="glas_niedrig", hoehe=1.0),
-            "bank_panzerglas": dict(korpus=s["blech"], platte=s["holz_hell"], aufsatz="panzer", hoehe=1.05),
-            "metzger_vitrine": dict(korpus=s["fliese_weiss"], platte=s["edel"], aufsatz="glas", hoehe=1.05),
-            "kasse": dict(korpus=s["klinker"], platte=s["holz"], aufsatz="keiner", hoehe=1.0),
-            "annahme": dict(korpus=s["beton"], platte=s["edel"], aufsatz="keiner", hoehe=1.1)}
+    return {"baeckerei_glas": dict(korpus=s["l_anthrazit"], platte=s["kunststein"], aufsatz="glas", hoehe=1.1),
+            "apotheke_hv": dict(korpus=s["holz"], platte=s["holz_hell"], aufsatz="glas_niedrig", hoehe=1.0),
+            "bank_panzerglas": dict(korpus=s["l_weiss"], platte=s["granit"], aufsatz="panzer", hoehe=1.05),
+            "metzger_vitrine": dict(korpus=s["l_weiss"], platte=s["edel"], aufsatz="glas", hoehe=1.05),
+            "kasse": dict(korpus=s["l_graphit"], platte=s["l_grau"], aufsatz="keiner", hoehe=1.0),
+            "annahme": dict(korpus=s["l_anthrazit"], platte=s["holz_hell"], aufsatz="keiner", hoehe=1.1)}
 SCHR = foto("metall_forged_metal_tgtldcqaw", "heil", "")
 
 import p2_ausstattung as p2
@@ -109,7 +123,7 @@ def fertig(name, m, **kw):
     _details(name, m, lo, hi, h)
     _orig_fertig(name, m, **kw)
 p7.fertig = fertig
-RAHMEN = {"baeckerei_glas": "rahmen_weiss", "apotheke_hv": "holz_hell", "bank_panzerglas": "rahmen_stahl", "metzger_vitrine": "edel", "kasse": "holz", "annahme": "rahmen_stahl"}
+RAHMEN = {"baeckerei_glas": "alu", "apotheke_hv": "alu", "bank_panzerglas": "alu", "metzger_vitrine": "edel", "kasse": "alu", "annahme": "edel"}
 def bauen(zust, suf):
     p7.STILE.clear(); p7.STILE.update(stile(zust)); sat = satz(zust)
     for stil in p7.STILE:
