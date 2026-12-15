@@ -1,0 +1,7 @@
+# Texturen für Innenräume (Putz, Fliese, Teppich ...) – Struktur nach 7 Days to Die
+Lord 15.12. 22:18: Putz/Fliese usw. eher nur als **Texturen für später bzw. Innenräume**, keine Wandset-Familien. Struktur nur gelesen (Data\\Config\\painting.xml, nur Zählung/Namen, nichts übernommen).
+
+- 7DtD hat **156 Mal-Texturen** („paints“, id + name `txName_...`), die auf beliebige Blockflächen gemalt werden. Der Block bleibt gleich, nur das Material der Fläche wechselt.
+- Gruppen (Beispiele): Putz/Wand (Plaster, Drywall creme/baseboard/ceiling, Adobe tan/peach/white/trim, Concrete wall), Fliese (Tile_floor1/2/5, Tile_industrial, Flagstone, Brick pavers), Teppich (Carpet1/2/6, Rug01), Holz innen (Woodfloor01, wood_floor_polished, Wood_painted1-3, Barnwood, Wood_old, WoodPaneling_burnt), Verkleidung außen (Siding blue/green/white/yellow/tan, Shingles), Metall (Metal_plate_wall, Taupe_metal, Corrugated_metal, Wrought_iron), Möbelflächen (Cabinet*, Fridge, bookcase).
+- Umsetzung für uns: **Material-Sets** (Albedo/Normal/ORM, gleiche Dichte wie Wandsets, `game/assets/material_defs/<name>.json`), keine eigenen Blöcke; Planer wählt je Raum/Seite ein Set (Seiten-Slots der Wandsets tragen es). Eigene Texturen aus CC0 (ambientCG/Poly Haven), nichts 1:1.
+- Umfang Start: Putz ×4 (weiß, creme, grau, schmutzig), Fliese ×4 (Bad, Küche, Industrie, Flur), Teppich ×3, Holzboden ×3, Tapete ×3; je 3 Zustände (heil/verschmutzt/verfallen). Priorität nach den Außenwänden.
