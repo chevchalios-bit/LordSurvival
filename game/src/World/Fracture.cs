@@ -678,7 +678,16 @@ public static class Fracture
         // Abgefallenes Material (Halt/Zacken/dünne Reste) hinterlässt Flächen mitten im Beton entlang des Rechengitters:
         // Bild-QS 0.42 „Bruchfläche stufig wie Voxel“. Diese Punkte sind Bruch und werden geglättet (Nachbarmittel, Rand fest).
         var fallen = new bool[verts.Count];
-        for (int i = 0; i < verts.Count; i++) fallen[i] = f.Craters.Count > 0 && f.Sdf(verts[i]) < -0.01f;
+        // nur, wo wirklich Gitterpunkte abgefallen sind: Kantenpunkte der heilen Form liegen vor dem Einrasten bis ~h/2 innen
+        // und galten sonst als „abgefallen“ → Rillen entlang aller Blockkanten (Wandbruch 15.12., Beton-Nahbild)
+        bool NebenAbfall(Vector3 q)
+        {
+            var g = (q - f.GridO) / f.GridH;
+            int x0 = Math.Clamp((int)MathF.Floor(g.X), 0, f.GX - 2), y0 = Math.Clamp((int)MathF.Floor(g.Y), 0, f.GY - 2), z0 = Math.Clamp((int)MathF.Floor(g.Z), 0, f.GZ - 2);
+            for (int k = 0; k < 8; k++) if (f.Grid[((z0 + (k >> 2)) * f.GY + y0 + ((k >> 1) & 1)) * f.GX + x0 + (k & 1)]) return true;
+            return false;
+        }
+        for (int i = 0; i < verts.Count; i++) fallen[i] = f.Craters.Count > 0 && f.Sdf(verts[i]) < -0.01f && (!f.EigeneFugen || NebenAbfall(verts[i]));
         if (fallen.Contains(true))
         {
             var nb = new List<int>[verts.Count];

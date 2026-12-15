@@ -127,7 +127,7 @@ public sealed partial class Structure
     // ------------------------------------------------------------------ Netz und Kollision
 
     /// <summary>Netz eines Teils mit Löchern (Netz-Task): Krater aller Einschläge ins Bruchfeld, Vernetzung wie die Schadensstufen.</summary>
-    private static void LochNetz(MeshBuilder b, int before, Piece p, Fracture.Field f, IReadOnlyList<Piece> pieces, Color col)
+    internal static void LochNetz(MeshBuilder b, int before, Piece p, Fracture.Field f, IReadOnlyList<Piece> pieces, Color col)
     {
         var loecher = p.Loecher;
         f.Held = HeldSides(p, pieces);
@@ -139,10 +139,13 @@ public sealed partial class Structure
         {
             float t = float.MaxValue;
             foreach (var l in loecher) { float z = l.R.Tiefe(q); t = MathF.Min(t, MathF.Min(z, l.R.Dicke - z)); }
-            return MathF.Max(0f, MathF.Min(t, -f.ShapeSdf(q) + 0.5f));
+            // Shader dunkelt mit UV2.y ab (1 = ganz dunkel): tiefe Trichter sonst schwarz, Verschattung macht die Umgebungsverdeckung
+            return MathF.Min(0.45f, 0.6f * MathF.Max(0f, MathF.Min(t, -f.ShapeSdf(q) + 0.5f)));
         };
         // Gitter fein genug für einzelne Steine (Reihe 8,3 cm) bzw. Bretter
         f.MinFeature = MathF.Min(f.MinFeature, kind == Fracture.Break.Ziegel ? 0.13f : 0.16f);
+        // Der Schaden IST das Loch: keine Schadensstufe des Shaders (Kantenabplatzer an jeder Blockgrenze → Rillen im Raster)
+        col.A = 1f;
         int end = Fracture.Carve(b, before, f, col, kind);
         var kol = new Vector3[end - before];
         b.V.CopyTo(before, kol, 0, kol.Length);
