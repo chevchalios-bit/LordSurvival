@@ -1,0 +1,4 @@
+Vorschau a0 (SpielVorschau, Spiel-Licht/Himmel/Post wie Main, Qualität Hoch, Forward+)
+Zeit 10,5 Uhr, Wetter klar, Boden gelaende, FOV 80
+Hülle Mitte (5.75, 3.9625053, 0.049987793), Größe (39.5, 11.325005, 30); Abstände nah 50,7 m, mittel 126,7 m, fern 304,0 m
+Inhalt: LordSurvival.World.PoiVorschau

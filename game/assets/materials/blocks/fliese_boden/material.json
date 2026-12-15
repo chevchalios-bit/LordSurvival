@@ -1,0 +1,8 @@
+{
+ "name": "fliese_boden",
+ "quelle": "Fab (gratis) Materials_CeramicTiles Tiles_09",
+ "lizenz": "Fab Standard License, Nutzung in Spielen erlaubt, Weitergabe der Rohdateien nicht",
+ "flaeche_m": [1.2, 1.2],
+ "normal": "aus Paket, als OpenGL verwendet",
+ "hinweis": "v17 Tankstelle WC; Wand entsaettigt/aufgehellt (cremeweiss), ORM = AO/Rauheit/0"
+}

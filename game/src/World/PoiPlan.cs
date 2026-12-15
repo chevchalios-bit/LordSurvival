@@ -35,7 +35,7 @@ public sealed partial class WorldGen
             {
                 var b = s.Buildings[bi];
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x6A55)));
+                if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b, Cfg.AtLeast("ls-gen-3.1"), new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x6A55)));
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(this, b.Kind)) continue;
                 PoiBlocks.KindPlan plan = null;
@@ -79,15 +79,17 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Tankstelle: das Grundstück wird zu Verkaufsraum (hinten) und Vordach mit Zapfsäulen (zur Tür hin).</summary>
-    private static void ShapeGasStation(Building b, Rng r)
+    private static void ShapeGasStation(Building b, bool gross, Rng r)
     {
         // ScatterHouses legt das Grundstück fest (Größe je Art); der Verkaufsraum steht an der Rückseite
         bool alongX = b.DoorSide is 0 or 2;
         var lot = b.Size;
         b.Lot = new Rect2(b.Center - lot / 2, lot);
         // Varianten (Ober-/Bild-QS R4 P1-2, Master 01d): Verkaufsraum 8, 9 oder 10 m breit, mit Werkstatt (Garage 6 × 4 m, Tor zur Front) seitlich
-        int kw = new[] { 8, 9, 10 }[r.Int(0, 3)];
-        var kiosk = alongX ? new Vector2(kw, 6) : new Vector2(6, kw);
+        // ab ls-gen-3.1 (v7, Lord 12.12.: Verkaufsraum wie Pass-N-Gas statt 7 × 9): Kassenhaus 14–16 × 12 m, innen 12–14 × 10 Zellen
+        int kw = gross ? new[] { 14, 15, 16 }[r.Int(0, 3)] : new[] { 8, 9, 10 }[r.Int(0, 3)];
+        int kd = gross ? 12 : 6;
+        var kiosk = alongX ? new Vector2(kw, kd) : new Vector2(kd, kw);
         float widthLot = alongX ? lot.X : lot.Y;
         if (r.Chance(0.5) && widthLot >= kw + 5)
         {

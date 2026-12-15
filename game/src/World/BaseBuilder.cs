@@ -8,7 +8,7 @@ namespace LordSurvival.World;
 
 /// <summary>Blockform: 0–13 feste Namen, alle weiteren Werte sind Kennungen aus dem Blockkatalog (World.Blocks, BlockFamilies).</summary>
 public enum BShape : ushort { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Kaminoeffnung, Schornstein }
-public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung, HolzGestrichen, Schindel }   // Tapete/Vertäfelung: Innenwände, HolzGestrichen (Stülpschalung)/Schindel (Bitumen): Außen (Musterhaus 8.12.), hinten angehängt (Spielstände)
+public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung, HolzGestrichen, Schindel, FlieseWand, FlieseBoden }   // Tapete/Vertäfelung: Innenwände, HolzGestrichen (Stülpschalung)/Schindel (Bitumen): Außen (Musterhaus 8.12.), hinten angehängt (Spielstände)
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
 public sealed class BuildRec

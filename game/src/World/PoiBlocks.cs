@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -77,6 +77,8 @@ public static partial class PoiBlocks
         /// Leer = Bauart füllt es noch nicht (TA liest dann aus Cells).</summary>
         public readonly List<Fassade> Fassaden = new();
         public bool Door = true;
+        /// <summary>Haupteingang als gerahmte Glastür (Alurahmen, getönte Scheibe, Quergriff) statt Holzblatt (Tankstelle v10).</summary>
+        public bool GlassDoor;
         /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
         /// (b.Furniture, b.Crates) und ApplyState; TrimPlinth und Settle laufen weiter.</summary>
         public bool OwnState;
@@ -277,7 +279,7 @@ public static partial class PoiBlocks
     /// Wo außen etwas anschließt (Veranda, Stufe, Anbauboden), bleibt der volle Block.</summary>
     internal static void TrimPlinth(Plan p)
     {
-        var cols = p.Cells.Where(kv => kv.Key.y == p.Yg && kv.Value.Part is Part.Wand or Part.Ecke or Part.Fensterbank).Select(kv => (kv.Key.x, kv.Key.z)).ToHashSet();
+        var cols = p.Cells.Where(kv => kv.Key.y == p.Yg && kv.Value.Part is Part.Wand or Part.Ecke or Part.Fensterbank && kv.Value.Shape != BShape.Block).Select(kv => (kv.Key.x, kv.Key.z)).ToHashSet();
         foreach (var (k, cell) in p.Cells.Where(kv => kv.Value.Part == Part.Fundament && kv.Value.Shape == BShape.Block && kv.Key.y < p.Yg).Select(kv => (kv.Key, kv.Value)).ToList())
         {
             if (!cols.Contains((k.x, k.z))) continue;
@@ -1156,7 +1158,7 @@ public static partial class PoiBlocks
             if (_verkleidung.TryGetValue(key, out var gemerkt)) return gemerkt;
             var d = (ShaderMaterial)vm.Duplicate();
             _verkleidung[key] = d;
-            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            if (c.R >= 0) d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));   // v12 Tankstelle: Tönung < 0 = Blocktönung wie die Wandzelle
             d.SetShaderParameter("haus_fest", (float)haus);
             return d;
         }
@@ -1294,6 +1296,77 @@ public static partial class PoiBlocks
                         Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file.StartsWith("tischlampe") ? 0.4f : 0.9f) : 0f,
                         OmniRange = file.StartsWith("tischlampe") ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
                     });
+                continue;
+            }
+            if (set.StartsWith("text:"))
+            {
+                // Lesbare Schrift (Tankstelle 12.12.: Preise, Name): "text:r:g:b:pixel:font:hell|TEXT" ("\\n" = Zeilenumbruch), Fußpunkt = Mitte der Schrift,
+                // Lesefläche (+Z) zeigt nach dir. hell=1: selbstleuchtend (beleuchtete Tafel), sonst schattiert wie Farbe auf Blech
+                int bar = set.IndexOf('|'); var f = set[5..bar].Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+                st.Root.AddChild(new Label3D
+                {
+                    Text = set[(bar + 1)..].Replace("\\n", "\n"), Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0),
+                    Modulate = new Color(F(0), F(1), F(2)), PixelSize = F(3), FontSize = (int)F(4), OutlineSize = 0, DoubleSided = false,
+                    Shaded = !(f.Length > 5 && f[5] == "1"), AlphaCut = Label3D.AlphaCutMode.Discard, VisibilityRangeEnd = 140f, Name = "Schrift",
+                });
+                continue;
+            }
+            if (set.StartsWith("fab:"))
+            {
+                static Vector3? FabKollision(string n, Vector3 size) => n is "leuchte" or "ws_licht" or "ws_rolltor" or "kolben_r18_rolltor" or "kolben_fab_tuerrahmen_r18" or "kolben_r19_tueranschlag" or "ws_buehne" or "ws_hebebuehne" or "plakat" or "preisschild" or "terminal" or "trenner" or "korb" or "korb_alt"
+                    || size.Y < 0.45f ? null : new Vector3(MathF.Max(size.X, 0.1f), size.Y, MathF.Max(size.Z, 0.1f));
+                // Fab-Modell (game/assets/fab_ts, Tankstelle 12.12.): "fab:<datei>[:skala]", Fußpunkt unten mittig = pos (nach der Hülle
+                // ausgerichtet, die Fab-Dateien haben verschiedene Ursprünge), Vorderseite +Z nach dir; Kleinteile ohne Kollision, ab 40 m aus
+                var ff = set[4..].Split(':'); string fp = $"res://assets/fab_ts/{ff[0]}.glb";
+                if (!ResourceLoader.Exists(fp)) continue;
+                var fps = GD.Load<PackedScene>(fp); var mod = fps?.Instantiate<Node3D>();   // v9: kaputtes Modell bricht den POI-Bau nie ab
+                if (mod == null) { GD.PushWarning("fab: Modell nicht ladbar: " + fp); continue; }
+                var hull = FabHuelle(mod);
+                // Skala: Zahl = Faktor, "h1.9" = Zielhöhe in m, "w1.2" = größte Grundseite in m (Fab-Dateien haben verschiedene Einheiten)
+                float sc = 1f;
+                if (ff.Length > 1)
+                {
+                    string a1 = ff[1]; float Tv(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
+                    if (a1.StartsWith('h')) sc = Tv(a1[1..]) / MathF.Max(hull.Size.Y, 0.001f);
+                    else if (a1.StartsWith('w')) sc = Tv(a1[1..]) / MathF.Max(MathF.Max(hull.Size.X, hull.Size.Z), 0.001f);
+                    else sc = Tv(a1);
+                }
+                bool oben = ff.Contains("top");   // ":top" (v8): pos = Oberkante der Hülle (Deckenleuchten bündig an der Decke)
+                bool orig = ff.Contains("orig");   // v14 ":orig": Modell-Ursprung = pos (Kolben-R18/R19-Zarge, -Anschlag, -Rolltor: Ursprung unten mittig auf der Wandachse)
+                var off = orig ? Vector3.Zero : new Vector3(-(hull.Position.X + hull.Size.X / 2), oben ? -(hull.Position.Y + hull.Size.Y) : -hull.Position.Y, -(hull.Position.Z + hull.Size.Z / 2));
+                var holder = new Node3D { Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0), Scale = Vector3.One * sc, Name = ff[0] };
+                mod.Position = off; holder.AddChild(mod);
+                float vr = ff[0] is "zapfsaeule" or "automat" or "tonne" ? 120f : 40f;
+                foreach (var gi in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)gi).VisibilityRangeEnd = vr;
+                st.Root.AddChild(holder);
+                // v9 ":offen": Modell mit Clip „open“ (3DAssets.dev Rolltor) im geöffneten Endzustand
+                if (ff.Contains("offen"))
+                    foreach (var an in mod.FindChildren("*", "AnimationPlayer", true, false))
+                    {
+                        var ap = (AnimationPlayer)an;
+                        var nm = ap.GetAnimationList().FirstOrDefault(a => a.ToLowerInvariant().Contains("open"));
+                        if (nm == null) continue;
+                        var anim = ap.GetAnimation(nm); anim.LoopMode = Animation.LoopModeEnum.None;
+                        ap.Play(nm); ap.Seek(anim.Length, true); ap.Pause();
+                    }
+                // v12 ":ohnesockel" (Tankstelle, Rolltor): Betonschwelle des Moduls (4 m breit, ragte neben der 3-m-Öffnung als weiße Streifen heraus) aus
+                if (ff.Contains("ohnesockel"))
+                    foreach (var sn in mod.FindChildren("*module_0", "Node3D", true, false)) ((Node3D)sn).Visible = false;
+                // Kollision nach Modell-Hülle (v7, Lord: nicht durch Zapfsäulen, Regale, Automaten, Kühler laufen); Deckenleuchten, Plakate, Kleinwaren ohne
+                if (FabKollision(ff[0], hull.Size * sc) is Vector3 cs)
+                {
+                    var body = new StaticBody3D { Position = pos, Rotation = holder.Rotation, Name = ff[0] + "_Kollision" };
+                    body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = cs }, Position = new Vector3(0, cs.Y / 2, 0) });
+                    st.Root.AddChild(body);
+                }
+                continue;
+            }
+            if (set.StartsWith("asphalt:"))
+            {
+                // Bodenbelag dem Gelände folgend (Tankstelle 12.12., Lord: Asphalt unter Gebäude, Zapfsäulen und Zufahrten): "asphalt:x0:z0:x1:z1[:gehweg]",
+                // kein Block, keine Kollision (FreeSlabEdges unberührt), 3 cm über dem Gelände; das Gras spart GrassField.Density über Tankstelle.Paved aus
+                var f = set.Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+                st.Root.AddChild(AsphaltDecke(w, new Rect2(F(1), F(2), F(3) - F(1), F(4) - F(2)), f.Length > 5 ? f[5] : "", b.Footprint));
                 continue;
             }
             if (set.StartsWith("dm:"))
@@ -1449,12 +1522,24 @@ public static partial class PoiBlocks
             var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
             const float dw = 1.0f, dh = 2.0f;
             var hinge = new Vector3(door.Pos.X, floor + (dh - 0.05f) / 2, door.Pos.Y) - axis * (dw / 2 - 0.03f);
-            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((dw - 0.06f) / 2, 0, 0), new Vector3(dw - 0.08f, dh - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
+            var leaf = p.GlassDoor ? GlasTuer(iw, st.Root, hinge, alongX ? 0 : -MathF.PI / 2, dw, dh)
+                : iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((dw - 0.06f) / 2, 0, 0), new Vector3(dw - 0.08f, dh - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
             leaf.Tag = b.HouseId;
             int side = b.DoorSide;
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
+            if (p.GlassDoor) leaf.OpenYaw = -leaf.OpenYaw;   // v12 Tankstelle: Glastür schwenkt nach innen in den Laden statt schräg vor die Fassade
             // fluchtartig verlassen: Haustür steht offen (Ausgangszustand, siehe Interactable.Initial)
             if (p.State == PoiState.Intakt && System.Environment.GetEnvironmentVariable("LS_TUER_ZU") != "1") { leaf.Initial = 1; iw.SetState(leaf, 1); }   // LS_TUER_ZU nur Vorschau (Gegenlichtbild Anschlag)
+        }
+        // v14 Tankstelle: Kolben-R18-Türblatt (Door Pack Free, verwittert) statt Brett, wenn die Kolben-Zarge gesetzt ist
+        PackedScene kolbenBlatt = p.Deko.Any(q => q.set.StartsWith("fab:kolben_fab_tuerrahmen_r18")) && ResourceLoader.Exists("res://assets/fab_ts/kolben_fab_tuerblatt_r18.glb")
+            ? GD.Load<PackedScene>("res://assets/fab_ts/kolben_fab_tuerblatt_r18.glb") : null;
+        void KolbenBlatt(Interactable lf)
+        {
+            foreach (var old in lf.Body.GetChildren()) if (old is MeshInstance3D mi) { mi.Visible = false; mi.QueueFree(); }
+            var vis = kolbenBlatt.Instantiate<Node3D>(); vis.Name = "Tuerblatt_Kolben_R18";
+            foreach (var gm in vis.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)gm).VisibilityRangeEnd = 55f;
+            lf.Body.AddChild(vis);
         }
         // weitere Türblätter der angemeldeten Arten (Plan.Leaves)
         foreach (var (lpos, lout, ly, lopen) in p.Leaves)
@@ -1462,7 +1547,8 @@ public static partial class PoiBlocks
             bool alongX = MathF.Abs(lout.Y) > 0.5f;
             var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
             var hinge = new Vector3(lpos.X, ly + (2.0f - 0.05f) / 2, lpos.Y) - axis * (1.0f / 2 - 0.03f);
-            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood, batch: kolbenBlatt == null ? tuerBild : null);
+            if (kolbenBlatt != null) KolbenBlatt(leaf);
             leaf.Tag = b.HouseId;
             leaf.OpenYaw = lout.X + lout.Y < 0 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;   // wie die Haustür: öffnet nach innen
             if (lopen) { leaf.Initial = 1; iw.SetState(leaf, 1); }
@@ -1485,5 +1571,90 @@ public static partial class PoiBlocks
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);
         st.HausTag = 0;
         return p;
+    }
+
+    private static StandardMaterial3D _glasScheibe, _glasAlu, _glasGriff;
+
+    /// <summary>Gerahmte Glastür (Tankstelle v10): Scheibe als getönte, durchsichtige Fläche, dunkler Alurahmen (Pfosten, Querholme, hoher Sockelholm),
+    /// Quergriff beidseitig auf zwei Haltern. Kollision und Drehpunkt wie das Holzblatt (Angel links), alles hängt am Körper der Tür.</summary>
+    private static Interactable GlasTuer(InteractWorld iw, Node parent, Vector3 hinge, float yaw, float dw, float dh)
+    {
+        _glasScheibe ??= new StandardMaterial3D
+        {
+            AlbedoColor = new Color(0.58f, 0.74f, 0.80f, 0.20f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.04f, Metallic = 0.2f,
+            CullMode = BaseMaterial3D.CullModeEnum.Disabled, ShadingMode = BaseMaterial3D.ShadingModeEnum.PerPixel,
+        };
+        _glasAlu ??= new StandardMaterial3D { AlbedoColor = new Color(0.11f, 0.12f, 0.13f), Roughness = 0.42f, Metallic = 0.85f };
+        _glasGriff ??= new StandardMaterial3D { AlbedoColor = new Color(0.72f, 0.74f, 0.76f), Roughness = 0.28f, Metallic = 1.0f };
+        var size = new Vector3(dw - 0.08f, dh - 0.08f, 0.06f);
+        var leaf = iw.Create(parent, IKind.Door, hinge, yaw, new Vector3((dw - 0.06f) / 2, 0, 0), size, _glasScheibe);
+        const float f = 0.07f, t = 0.075f;
+        void Bar(Vector3 pos, Vector3 sz, Material m) => leaf.Body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = sz, Material = m }, Position = pos, VisibilityRangeEnd = 110f });
+        Bar(new Vector3(-size.X / 2 + f / 2, 0, 0), new Vector3(f, size.Y, t), _glasAlu);
+        Bar(new Vector3(size.X / 2 - f / 2, 0, 0), new Vector3(f, size.Y, t), _glasAlu);
+        Bar(new Vector3(0, size.Y / 2 - f / 2, 0), new Vector3(size.X, f, t), _glasAlu);
+        Bar(new Vector3(0, -size.Y / 2 + 0.11f, 0), new Vector3(size.X, 0.22f, t), _glasAlu);
+        Bar(new Vector3(0, -size.Y * 0.08f, 0), new Vector3(size.X - 2 * f, 0.045f, 0.05f), _glasAlu);   // Querholm auf Griffhöhe
+        foreach (float sg in new[] { -1f, 1f })
+        {
+            leaf.Body.AddChild(new MeshInstance3D
+            {
+                Mesh = new CylinderMesh { TopRadius = 0.017f, BottomRadius = 0.017f, Height = 0.64f, RadialSegments = 10, Material = _glasGriff },
+                Position = new Vector3(0, -size.Y * 0.08f, sg * 0.1f), Rotation = new Vector3(0, 0, MathF.PI / 2), VisibilityRangeEnd = 60f,
+            });
+            foreach (float px in new[] { -0.27f, 0.27f })
+                Bar(new Vector3(px, -size.Y * 0.08f, sg * 0.065f), new Vector3(0.03f, 0.03f, 0.07f), _glasGriff);
+        }
+        return leaf;
+    }
+
+    /// <summary>Hülle aller Meshes eines Fab-Modells im Modellraum (für den Fußpunkt unten mittig).</summary>
+    private static Aabb FabHuelle(Node3D mod)
+    {
+        Aabb? box = null;
+        void Walk(Node n, Transform3D t)
+        {
+            var tt = n is Node3D n3 ? t * n3.Transform : t;
+            if (n is MeshInstance3D mi && mi.Mesh != null) { var a = tt * mi.Mesh.GetAabb(); box = box is Aabb bb ? bb.Merge(a) : a; }
+            foreach (var ch in n.GetChildren()) Walk(ch, tt);
+        }
+        foreach (var ch in mod.GetChildren()) Walk(ch, Transform3D.Identity);
+        return box ?? new Aabb(Vector3.Zero, Vector3.Zero);
+    }
+
+    private static StandardMaterial3D _asphaltMat, _gehwegMat;
+    /// <summary>Asphalt/Gehweg als Netz über dem Gelände (Raster 0,5 m), Aussparung unter dem Gebäude.</summary>
+    private static MeshInstance3D AsphaltDecke(WorldGen w, Rect2 r, string art, Rect2 skip)
+    {
+        bool geh = art == "gehweg";
+        float lift = geh ? 0.06f : 0.03f, step = 0.5f;
+        int nx = Math.Max(1, (int)MathF.Ceiling(r.Size.X / step)), nz = Math.Max(1, (int)MathF.Ceiling(r.Size.Y / step));
+        float dx = r.Size.X / nx, dz = r.Size.Y / nz;
+        var s = new SurfaceTool(); s.Begin(Mesh.PrimitiveType.Triangles);
+        var inner = skip.Grow(-0.35f);
+        Vector3 V(float x, float z) => new(x, w.Height(x, z) + lift, z);
+        Vector3 N(float x, float z) => new Vector3(w.Height(x - 0.3f, z) - w.Height(x + 0.3f, z), 0.6f, w.Height(x, z - 0.3f) - w.Height(x, z + 0.3f)).Normalized();
+        void P(float x, float z) { s.SetNormal(N(x, z)); s.SetUV(new Vector2(x, z) / 3.5f); s.AddVertex(V(x, z)); }
+        for (int i = 0; i < nx; i++)
+            for (int j = 0; j < nz; j++)
+            {
+                float x0 = r.Position.X + i * dx, z0 = r.Position.Y + j * dz, x1 = x0 + dx, z1 = z0 + dz;
+                if (skip.Size != Vector2.Zero && inner.HasPoint(new Vector2((x0 + x1) / 2, (z0 + z1) / 2))) continue;
+                P(x0, z0); P(x1, z0); P(x1, z1);
+                P(x0, z0); P(x1, z1); P(x0, z1);
+            }
+        ref var mat = ref geh ? ref _gehwegMat : ref _asphaltMat;
+        mat ??= new StandardMaterial3D
+        {
+            AlbedoColor = geh ? new Color(0.62f, 0.6f, 0.56f) : new Color(0.2f, 0.2f, 0.205f), Roughness = geh ? 0.9f : 0.94f,
+            AlbedoTexture = new NoiseTexture2D
+            {
+                Width = 256, Height = 256, Seamless = true,
+                Noise = new FastNoiseLite { NoiseType = FastNoiseLite.NoiseTypeEnum.Cellular, Frequency = geh ? 0.05f : 0.12f, FractalOctaves = 3 },
+                ColorRamp = new Gradient { Colors = new[] { new Color(0.72f, 0.72f, 0.72f), new Color(1f, 1f, 1f) }, Offsets = new[] { 0f, 1f } },
+            },
+            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+        };
+        return new MeshInstance3D { Mesh = s.Commit(), MaterialOverride = mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Name = geh ? "Gehweg" : "Asphalt", VisibilityRangeEnd = 160f };
     }
 }

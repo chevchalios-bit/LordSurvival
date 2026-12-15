@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -113,7 +113,7 @@ public partial class PoiVorschau : Node3D
             for (int i = 0; i < mm.InstanceCount; i++)
             {
                 var t = mm.GetInstanceTransform(i); var l = inv * (mmi.GlobalTransform * t.Origin);
-                if (w.RoadMask(l.X, l.Z) > 0.02f || w.DirtMask(l.X, l.Z) > 0.08f) { mm.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(Vector3.Zero), t.Origin)); weg++; }
+                if (w.RoadMask(l.X, l.Z) > 0.02f || w.DirtMask(l.X, l.Z) > 0.08f || Tankstelle.Paved(w, l.X, l.Z)) { mm.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(Vector3.One * 0.0001f), t.Origin)); weg++; }
             }
         }
         GD.Print($"PoiVorschau Straßendecke: {weg} Grashalme auf Straße/Erdweg ausgeblendet (wie TerrainManager)");
@@ -239,6 +239,7 @@ public partial class PoiVorschau : Node3D
         }
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
         if (muster && !hang) { root.AddChild(StrassenDecke(w, pick.b.Footprint.Grow(45f), p.Yg - Sockel + 0.004f)); var rt = root; GetTree().ProcessFrame += () => GrasWeg(w, rt); }
+        else if (kind == BuildingKind.GasStation) { var rt = root; GetTree().ProcessFrame += () => GrasWeg(w, rt); }   // Tankstelle: kein Gras auf Asphalt/Zufahrten (12.12.)
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
         var door = pick.b.Openings.FirstOrDefault(o => o.Door);

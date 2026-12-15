@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -14,13 +14,13 @@ namespace LordSurvival.World;
 /// und Markierung als Decal (Liste V). Drei Bauformen: 0 Flachdach-Kiosk mit Schaufensterfront und großem Vordach, 1 alte Dorftankstelle
 /// mit Satteldach und kleinem Vordach, 2 Kiosk mit Werkstattbox (Tor 3 × 3). Vorbild: Tankstellen in 7 Days, realistischer, nichts nachgebaut.
 /// </summary>
-internal static class Tankstelle
+internal static partial class Tankstelle
 {
     public const int Storey = 4;
-    public static int FormOf(Building b) => Seeded(b, 0x7A4C).Int(0, 3);
+    public static int FormOf(Building b) => FormOverride ?? Seeded(b, 0x7A4C).Int(0, 3);
     public static string FormName(int f) => f switch { 0 => "Kiosk Flachdach", 1 => "Dorftankstelle Satteldach", _ => "Kiosk mit Werkstattbox" };
 
-    internal static void Plan(WorldGen w, Settlement s, Building b, Rng r) { b.Height = Storey; b.GarageSide = -1; b.AnnexSide = -1; b.Porch = 0; }
+    internal static void Plan(WorldGen w, Settlement s, Building b, Rng r) { b.Name = NameOf(b); b.Height = Storey; b.GarageSide = -1; b.AnnexSide = -1; b.Porch = 0; }
     internal static void Openings(Building b, Rng r) { var g = FromBuilding(b); Layout(g); PublishOpenings(g); }
 
     /// <summary>Torzellen (Werkstattbox), für Prüfungen.</summary>
@@ -42,7 +42,7 @@ internal static class Tankstelle
         int lo = Lo(g, F), hi = Hi(g, F), wdt = hi - lo;
         // Seitenraum (Lager/WC bzw. Werkstattbox) an einer Schmalseite, Trennwand quer zur Front
         bool low = lr.Chance(0.5);
-        int sideW = form == 2 ? 4 : 3;
+        int sideW = form == 2 ? (wdt >= 13 ? 6 : 4) : 3;   // v9: Werkstattbox 5 Zellen licht (Hebebühne 4,2 m)
         int cut = low ? lo + sideW : hi - sideW;
         int sLo = low ? lo + 1 : cut + 1, sHi = low ? cut - 1 : hi - 1;   // Seitenraum (Zellen an der Front)
         int vLo = low ? cut + 1 : lo + 1, vHi = low ? hi - 1 : cut - 1;   // Verkaufsraum
@@ -62,6 +62,14 @@ internal static class Tankstelle
             // Lager/WC: Fenster zur Seite, Hintertür
             int sd = low ? (F is 0 or 1 ? (F + 3) % 4 : (F + 1) % 4) : (F is 0 or 1 ? (F + 1) % 4 : (F + 3) % 4);
             int mid = (Lo(g, sd) + Hi(g, sd)) / 2;
+            // v14 (Lord t50u): Lager mit eigenem Zugang – Außentür in der Seitenwand, 2. Zelle hinter der Front (das WC behält nur die Tür zum Verkaufsraum)
+            int ZelleU((int x, int z) c) { for (int u = Lo(g, sd) + 1; u < Hi(g, sd); u++) if (WallCell(g, sd, u) == c) return u; return -1; }
+            int lu = ZelleU(Inward(g, F, low ? lo : hi, 2));
+            if (lu > 0)
+            {
+                Set(g, sd, lu, Op.Tuer);
+                if (Math.Abs(mid - lu) <= 1) { int wu = ZelleU(Inward(g, F, low ? lo : hi, 5)); if (wu > 0) mid = wu; }
+            }
             Set(g, sd, mid, Op.Fenster);
         }
         int back = Math.Clamp((vLo + vHi) / 2, Lo(g, B) + 1, Hi(g, B) - 1);
@@ -83,12 +91,21 @@ internal static class Tankstelle
         g.Roof = info.Form == 1 ? BMat.Holz : BMat.Beton; g.Ceil = BMat.Stahlbeton;
         PublishOpenings(g);
         b.Furniture.Clear(); b.Crates.Clear();
+        g.Voll = true;   // v13 (Lord 12.12. t45u): alle Wände aus vollen 1×1×1-Blöcken
         Shell(g);
+        // v13: Schwelle unter Tor/Türen im Bodenmaterial (kein Ziegelstreifen vom Außensockel in der Durchfahrt)
+        foreach (var ((sd, su), op) in g.Spec)
+        {
+            if (op is not (Op.Tor or Op.Tuer)) continue;
+            var (sx, sz) = WallCell(g, sd, su);
+            if (p.Cells.TryGetValue((sx, g.Yg - 1, sz), out var sc) && sc.Part == PoiBlocks.Part.Fundament) { sc.Mat = g.Floor; p.Cells[(sx, g.Yg - 1, sz)] = sc; }
+        }
         if (info.Form == 1)
         {
             PoiBlocks.GableRoof(p, g.Top, g.Mats, false);
             Columns(g, g.Ceil);
             Sign(g, F, Lo(g, F) + 1, Hi(g, F) - 1, Mat.Facade, Mat.Plaster, g.Yg + 2.55f);
+            KioskName(g, info, g.Yg + 2.55f);
         }
         else
         {
@@ -96,8 +113,10 @@ internal static class Tankstelle
             Columns(g, g.Ceil);
             Cornice(g, F, g.Top + 1, true);
             Sign(g, F, Lo(g, F) + 1, Hi(g, F) - 1, Mat.Facade, Mat.Plaster, g.Top + 0.6f);
+            KioskName(g, info, g.Top + 0.6f);
         }
-        if (!ForeCourt(g, info) && info.Form != 1) Awning(g, F, Lo(g, F) + 1, Hi(g, F) - 1);   // ohne Vorplatz: Vordach am Kassenhaus
+        var court = ForeCourt(g, info);
+        if (court == null && info.Form != 1) Awning(g, F, Lo(g, F) + 1, Hi(g, F) - 1);   // ohne Vorplatz: Vordach am Kassenhaus
         Steps(g);
         Leaves(g);
         Wreck(g);
@@ -105,17 +124,53 @@ internal static class Tankstelle
         Litter(g, Strip(b, (F + 2) % 4, 2f), 0.15f);
         var R2 = g.R; g.R = lr;
         Interior(g, info);
+        InteriorPlus(g, info);
+        V9Tueren(g, info);       // v9: Innentüren mit Blatt und Zarge
+        // Kassenbereich, Körbe, Fab-Waren, Kunden-WC (TankstelleAusbau.cs)
         g.R = R2;
+        Details(g, info, court);   // Preisstele, Vordachblende, Poller, Zubehör (TankstelleDetails.cs)
+        FabAussen(g, info);
+        Pave(g);                    // Asphalt, Zufahrten, Gehweg (TankstelleAusbau.cs)
+        Grund(g, info);             // Hof, Mauer, Stellplätze, Lieferzone, Automat, Propan (TankstelleGrund.cs)
         Unsterile(g, false);
+        V8Aufraeumen(g);           // v8: keine Hängelampen/Bodenbeläge aus Dress im Kassenhaus
+        p.Litter.RemoveAll(q => b.Footprint.HasPoint(new Vector2(q.Item1.X, q.Item1.Z)) && q.Item3 != "Markierung" && MathF.Min(q.Item2.X, MathF.Min(q.Item2.Y, q.Item2.Z)) >= 0.05f && MathF.Max(q.Item2.X, MathF.Max(q.Item2.Y, q.Item2.Z)) <= 0.45f);   // keine Farbklötzchen im Shop (Lord 12.12. v6)
+        FabAussenV6(g, info, court);
+        FabKasse(g);
+        V15Details(g, info);   // v15 (Lord t52u): mehr Details innen und außen, nur fertige Modelle
+        V16Innen(g, info);     // v16: Innenraum dichter (Laden-Fluchtspuren, Werkstatt-Wände, Lager)
+        V16Details(g, info);   // v16 (Lord t54u/t55u): Fassade, neue Blöcke welle1, Hof
+        // Liste S10 ohne Block-Regal (Regale sind jetzt Fab-Modelle): ein umgestürztes Regal auf zwei freien Bodenzellen
+        if (!g.Ruine && !p.Props.Any(t => t.name == "Regal umgekippt"))
+        {
+            // v11b (Lord 12.12.): nur im Verkaufsraum – im schmalen Lager/WC-Seitenraum lag es quer hinter der Tür im Durchgang
+            var dcV = Inward(g, b.DoorSide, info.Door, 1); int vk = RoomAt(g, dcV.x, dcV.z);
+            bool Vk(int x, int z) => RoomAt(g, x, z) == vk;
+            bool done = false;
+            for (int x = g.X0 + 1; x < g.X1 - 1 && !done; x++)
+                for (int z = g.Z0 + 1; z < g.Z1 && !done; z++)
+                    if (RegalOk(p, x, z) && Vk(x, z) && Vk(x + 1, z) && Free(g, x, z) && Free(g, x + 1, z))
+                    {
+                        p.Props.Add((new Vector3(x + 1f, g.Yg + 0.22f, z + 0.5f), new Vector3(1.9f, 0.4f, 0.95f), "Regal umgekippt", Mat.Wood));
+                        g.Used.Add((x, z)); g.Used.Add((x + 1, z)); done = true;
+                    }
+                    else if (RegalOk(p, x, z) && Vk(x, z) && Vk(x, z + 1) && Free(g, x, z) && Free(g, x, z + 1) && z + 1 < g.Z1)
+                    {
+                        p.Props.Add((new Vector3(x + 0.5f, g.Yg + 0.22f, z + 1f), new Vector3(0.95f, 0.4f, 1.9f), "Regal umgekippt", Mat.Wood));
+                        g.Used.Add((x, z)); g.Used.Add((x, z + 1)); done = true;
+                    }
+        }
+        p.Litter.RemoveAll(q => q.name is "Teppich" or "Fliesen" && q.m == Mat.Carpet);   // kein Wohnzimmerteppich im Tankstellenshop (Lord 12.12.)
+        V9Aufraeumen(g);   // v9: keine roten Klötzchen, Ruine S17
     }
 
     /// <summary>Vorplatz im Grundstück vor dem Kassenhaus: keine Platte (Liste V). Vordach aus Stahlstützen (eigener Fundamentblock je Stütze,
     /// bündig im Gelände) und Blechplatten auf 5 Blöcken (4,5 m lichte Höhe für Lkw), Blende rundum; Zapfinseln aus Halbblöcken mit
     /// Zapfsäulen aus Teilen; Markierung (Haltelinien) als Decal ohne Kollision. Zerstört/Ruine: Vordachplatten fehlen teils (ApplyState).</summary>
-    private static bool ForeCourt(Bau g, Info info)
+    private static Court ForeCourt(Bau g, Info info)
     {
         var b = g.B; var p = g.P;
-        if (b.Lot.Size == Vector2.Zero) return false;
+        if (b.Lot.Size == Vector2.Zero) return null;
         int lx0 = (int)MathF.Round(b.Lot.Position.X - 0.5f), lz0 = (int)MathF.Round(b.Lot.Position.Y - 0.5f);
         int lx1 = lx0 + (int)b.Lot.Size.X - 1, lz1 = lz0 + (int)b.Lot.Size.Y - 1;
         int fx0 = lx0, fz0 = lz0, fx1 = lx1, fz1 = lz1;
@@ -126,7 +181,7 @@ internal static class Tankstelle
             case 1: fx0 = p.X1 + 2; break;
             default: fx1 = p.X0 - 2; break;
         }
-        if (fx1 - fx0 < 4 || fz1 - fz0 < 4) return false;
+        if (fx1 - fx0 < 4 || fz1 - fz0 < 4) return null;
         bool alongX = AlongX(b.DoorSide);
         // Vordach: Dorftankstelle klein (über zwei Inseln), sonst über den ganzen Vorplatz mit 1 m Rand
         int cx0 = fx0 + 1, cx1 = fx1 - 1, cz0 = fz0 + 1, cz1 = fz1 - 1;
@@ -155,6 +210,7 @@ internal static class Tankstelle
         // Zapfinseln quer zur Front, je Insel 3 Halbblöcke auf Fundament und eine Zapfsäule
         int len = alongX ? cx1 - cx0 : cz1 - cz0;
         int islands = Math.Clamp((len - 2) / 4, 1, 3);
+        var isl = new List<(int x, int z)>();
         int mid = alongX ? (cz0 + cz1) / 2 : (cx0 + cx1) / 2;
         for (int i = 0; i < islands; i++)
         {
@@ -166,9 +222,11 @@ internal static class Tankstelle
                 if (!p.Cells.ContainsKey((x, g.Yg - 1, z))) { PoiBlocks.Put(p, x, g.Yg - 1, z, BShape.Block, BMat.Beton, 0, PoiBlocks.Part.Fundament); PoiBlocks.Column(g.W, p, x, g.Yg - 1, z, BMat.Beton); }
                 PoiBlocks.Put(p, x, g.Yg, z, BShape.Halbblock, BMat.Beton, 0, PoiBlocks.Part.Insel);
             }
+            isl.Add(alongX ? (a, mid) : (mid, a));
             var pc = alongX ? new Vector3(a + 0.5f, g.Yg + 0.5f, mid + 0.5f) : new Vector3(mid + 0.5f, g.Yg + 0.5f, a + 0.5f);
             if (g.Ruine && g.R.Chance(0.5)) continue;   // Säule abgerissen
-            foreach (var (c, sz, mat) in PoiBlocks.PumpParts(pc, alongX)) p.Props.Add((c, sz, "Zapfsäule", mat));
+            // Fab-Zapfsäule (Urban Gas Station Pump, 12.12. v6) statt Block-Teilen, Anzeige zur Fahrspur
+            p.Deko.Add((new Vector3(pc.X, g.Yg + 0.5f, pc.Z), alongX ? new Vector2(1, 0) : new Vector2(0, 1), "fab:zapfsaeule:h1.85"));
             // Zapfpistole/Schlauch am Boden (Flucht), Ölflecken
             if (!g.Intakt || g.R.Chance(0.4))
                 p.Litter.Add((pc + new Vector3(alongX ? 0.2f : 0.9f, -0.48f, alongX ? 0.9f : 0.2f), new Vector3(0.6f, 0.03f, 0.05f), "Schlauch", Mat.Roof));
@@ -189,50 +247,21 @@ internal static class Tankstelle
         // Wrack-Anker am Vorplatz (Deko-/Welt-Modul füllt): ein Pkw an einer Insel
         var wa = alongX ? new Vector3(cx0 + 2.5f, 0, mid + 2.5f) : new Vector3(mid + 2.5f, 0, cz0 + 2.5f);
         p.Deko.Add((new Vector3(wa.X, g.W.Height(wa.X, wa.Z), wa.Z), OutV(b.DoorSide), "wrack_pkw"));
-        return true;
+        return new Court(fx0, fz0, fx1, fz1, cx0, cz0, cx1, cz1, roofY, alongX, posts, isl);
     }
 
     /// <summary>Verkaufsraum wie im Vorbild: Kassentresen an der Tür mit Kasse, Wandregale mit Waren (Proviant, Öl, Karten), Kühlschrankreihe
     /// an der Rückwand, Zeitungs-/Kleinregal; Seitenraum Lager mit Regal und Kisten bzw. WC; Werkstattbox mit Werkbank, Reifen, Ölfass.</summary>
     private static void Interior(Bau g, Info info)
     {
-        var b = g.B; int F = b.DoorSide, B = (F + 2) % 4;
+        // Verkaufsraum (Kassenbereich, Kühlwand, Regale, Gondel): InteriorPlus in TankstelleAusbau.cs; hier nur der Seitenraum (Kunden-WC bzw. Werkstattbox)
+        var b = g.B; int F = b.DoorSide;
         var dc = Inward(g, F, info.Door, 1);
         int verkauf = RoomAt(g, dc.x, dc.z);
-        bool InV(int x, int z) => RoomAt(g, x, z) == verkauf;
-        int lo = Lo(g, F), hi = Hi(g, F), D = Depth(g, F);
-        // Tresen 2 Zellen neben der Tür, zur Raummitte, Kasse auf dem ersten
-        int dir = info.BoxLow ? 1 : -1, placed = 0;
-        for (int k = 2; k <= 3; k++)
-        {
-            var c = Inward(g, F, info.Door + dir * 2, k);
-            if (!InV(c.x, c.z) || !Keeps(g)) continue;
-            if (Fixture(g, c.x, c.z, "tresen", BMat.Holz, Out(F)) && placed++ == 0) Register(g, c.x, c.z, !g.Intakt || g.R.Chance(0.6));
-        }
-        // Wandregale an der Rückwand (Verkaufsraum), Kühlschrankreihe an der Seite der Trennwand gegenüber
-        for (int u = lo + 1; u < hi; u++)
-        {
-            var c = Inward(g, F, u, D - 1);
-            if (!InV(c.x, c.z) || !Free(g, c.x, c.z) || g.Keep.Contains(c)) continue;
-            var bk = Out(B);
-            if ((u + D) % 3 == 0 && ModelAtWall(g, "kuehlschrank_alt", c.x, c.z, bk, 0.74f, true)) continue;
-            if (Keeps(g) && Fixture(g, c.x, c.z, "rb_3", BMat.Holz, bk, 2)) Goods(g, c.x, c.z, bk, 2, FoodMats);
-        }
-        // Wandregale an der Außenseitenwand des Verkaufsraums (Öl, Karten, Proviant)
-        int outer = info.BoxLow ? (AlongX(F) ? 1 : 2) : (AlongX(F) ? 3 : 0);
-        ShelfRow(g, outer, Lo(g, outer) + 1, Hi(g, outer) - 1, 2, "rb_3", BMat.Holz, FoodMats);
-        // Mittelregal (Gondel) wenn Platz
-        for (int u = lo + 2; u < hi - 1; u++)
-        {
-            var c = Inward(g, F, u, D / 2 + 1);
-            if (!InV(c.x, c.z) || !Free(g, c.x, c.z) || g.Keep.Contains(c) || Math.Abs(u - info.Door) < 2) continue;
-            if (Keeps(g) && Fixture(g, c.x, c.z, "rb_3", BMat.Holz, Out(F), 1)) Goods(g, c.x, c.z, Out(F), 1, FoodMats);
-        }
-        Flight(g, 6, FoodMats, verkauf);
-        if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InV(x, z) && AtWall(g, x, z)) is (int, int) kc) Crate(g, kc.Item1, kc.Item2, "laden");
         // Seitenraum
         int side = 1 - verkauf;
         bool InS(int x, int z) => RoomAt(g, x, z) == side;
+        if (info.Form == 2) { WerkstattBox(g, info); return; }   // v9: 3DAssets.dev-Werkstatt, Rolltor vor der Hebebühne
         if (info.Form == 2)
         {
             if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InS(x, z) && AtWall(g, x, z) && !g.Keep.Contains((x, z))) is (int, int) wb)
@@ -241,16 +270,6 @@ internal static class Tankstelle
             { Werkstatt.TiresAt(g, new Vector2(tc.Item1 + 0.5f, tc.Item2 + 0.5f), g.R.Int(2, 5)); g.Used.Add(tc); }
             if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InS(x, z) && AtWall(g, x, z) && !g.Keep.Contains((x, z))) is (int, int) ac) Crate(g, ac.Item1, ac.Item2, "autowerkstatt");
         }
-        else
-        {
-            // Lager: Regal, Kisten; WC in der vorderen Ecke
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InS(x, z) && AtWall(g, x, z) && !g.Keep.Contains((x, z))) is (int, int) wc)
-                if (!ModelAtWall(g, "wc", wc.Item1, wc.Item2, Laden.WallDir(g, wc.Item1, wc.Item2), 0.71f)) g.Used.Add(wc);
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InS(x, z) && AtWall(g, x, z) && !g.Keep.Contains((x, z))) is (int, int) ws)
-                ModelAtWall(g, "waschtisch", ws.Item1, ws.Item2, Laden.WallDir(g, ws.Item1, ws.Item2), 0.5f);
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InS(x, z) && AtWall(g, x, z) && !g.Keep.Contains((x, z))) is (int, int) rc && Keeps(g))
-            { var bk = Laden.WallDir(g, rc.Item1, rc.Item2); if (Fixture(g, rc.Item1, rc.Item2, "rb_3", BMat.Holz, bk, 2)) Goods(g, rc.Item1, rc.Item2, bk, 2, new[] { Mat.Wood, Mat.Steel }); }
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InS(x, z) && AtWall(g, x, z) && !g.Keep.Contains((x, z))) is (int, int) lc) Crate(g, lc.Item1, lc.Item2, "lager");
-        }
     }
 }
+

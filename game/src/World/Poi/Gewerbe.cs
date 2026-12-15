@@ -39,6 +39,10 @@ internal static class Gewerbe
         public bool Ruine => P.State == PoiState.Ruine;
         public (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) Mats => (Wall, Corner, Inner, Ceil, Roof, Found, Floor);
         public int Top => Yg + H;
+        /// <summary>Tankstelle (Lord 12.12. t45u): Außen- und Innenwände aus vollen 1×1×1-Blöcken statt ¼-m-Wand auf Zellmitte.</summary>
+        public bool Voll;
+        /// <summary>Abstand Zellmitte → Wandfläche der Nachbarzelle: alt 0,375 m in die dünne Wand, bei Vollblöcken genau an der Zellgrenze (−0,36).</summary>
+        public float Rand(float alt) => Voll ? alt - 0.36f : alt;
     }
 
     public static Bau Start(WorldGen w, Building b, PoiBlocks.Plan p, Rng r)
@@ -159,6 +163,7 @@ internal static class Gewerbe
         var winFrame = PoiBlocks.WindowFrame;
         int shopId = Blocks.Find(g.ShopFrame);
         var shop = shopId >= 0 ? (BShape)shopId : winFrame;
+        var wMid = g.Voll ? BShape.Block : PoiBlocks.WallMid; var wEck = g.Voll ? BShape.Block : PoiBlocks.WallCorner; var wInnen = g.Voll ? BShape.Block : BShape.Wand;
         for (int dy = 0; dy < g.H; dy++)
         {
             int y = g.Yg + dy;
@@ -166,7 +171,7 @@ internal static class Gewerbe
             foreach (var (x, z) in new[] { (g.X0, g.Z0), (g.X1, g.Z0), (g.X1, g.Z1), (g.X0, g.Z1) })
             {
                 int cr = x == g.X0 ? (z == g.Z0 ? 0 : 3) : (z == g.Z0 ? 1 : 2);
-                PoiBlocks.Put(p, x, y, z, PoiBlocks.WallCorner, g.Corner, cr, PoiBlocks.Part.Ecke);
+                PoiBlocks.Put(p, x, y, z, wEck, g.Corner, g.Voll ? 0 : cr, PoiBlocks.Part.Ecke);
             }
             for (int side = 0; side < 4; side++)
             {
@@ -178,23 +183,23 @@ internal static class Gewerbe
                     {
                         case Op.Frei: break;
                         case Op.Tuer:
-                            if (dy >= 2) PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Wand);
+                            if (dy >= 2) PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Wand);
                             break;
                         case Op.Tor:
-                            if (dy >= g.GateH) PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Wand);   // Sturz aus ganzen Blöcken
+                            if (dy >= g.GateH) PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Wand);   // Sturz aus ganzen Blöcken
                             break;
                         case Op.Fenster:
-                            if (dy == 0) PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Fensterbank);
+                            if (dy == 0) PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Fensterbank);
                             else if (dy == 1) PoiBlocks.Put(p, x, y, z, winFrame, BMat.Holz, rot, PoiBlocks.Part.Fenster);
-                            else PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Wand);
+                            else PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Wand);
                             break;
                         case Op.Schau:
-                            if (dy == 0) PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Fensterbank);
+                            if (dy == 0) PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Fensterbank);
                             else if (dy <= g.ShopRows) PoiBlocks.Put(p, x, y, z, shop, BMat.Holz, rot, PoiBlocks.Part.Fenster);
-                            else PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Wand);
+                            else PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Wand);
                             break;
                         default:
-                            PoiBlocks.Put(p, x, y, z, PoiBlocks.WallMid, g.Wall, rot, PoiBlocks.Part.Wand);
+                            PoiBlocks.Put(p, x, y, z, wMid, g.Wall, g.Voll ? 0 : rot, PoiBlocks.Part.Wand);
                             break;
                     }
                 }
@@ -212,8 +217,8 @@ internal static class Gewerbe
             for (int dy = 0; dy < g.H; dy++)
             {
                 int y = g.Yg + dy;
-                if (b.CutX) for (int z = g.Z0 + 1; z < g.Z1; z++) { if (z == door && dy < 2) continue; PoiBlocks.Put(p, cut, y, z, BShape.Wand, g.Inner, 1, PoiBlocks.Part.Innenwand); }
-                else for (int x = g.X0 + 1; x < g.X1; x++) { if (x == door && dy < 2) continue; PoiBlocks.Put(p, x, y, cut, BShape.Wand, g.Inner, 0, PoiBlocks.Part.Innenwand); }
+                if (b.CutX) for (int z = g.Z0 + 1; z < g.Z1; z++) { if (z == door && dy < 2) continue; PoiBlocks.Put(p, cut, y, z, wInnen, g.Inner, g.Voll ? 0 : 1, PoiBlocks.Part.Innenwand); }
+                else for (int x = g.X0 + 1; x < g.X1; x++) { if (x == door && dy < 2) continue; PoiBlocks.Put(p, x, y, cut, wInnen, g.Inner, 0, PoiBlocks.Part.Innenwand); }
             }
             for (int i = (b.CutX ? g.Z0 : g.X0) + 1; i < (b.CutX ? g.Z1 : g.X1); i++) g.Used.Add(b.CutX ? (cut, i) : (i, cut));
         }
@@ -331,9 +336,9 @@ internal static class Gewerbe
     {
         var o = OutV(side); var along = AlongX(side) ? new Vector2(1, 0) : new Vector2(0, 1);
         var c0 = WallCell(g, side, u0); var c1 = WallCell(g, side, u1);
-        var mid = (new Vector2(c0.x + 0.5f, c0.z + 0.5f) + new Vector2(c1.x + 0.5f, c1.z + 0.5f)) / 2 + o * 0.17f;
+        var mid = (new Vector2(c0.x + 0.5f, c0.z + 0.5f) + new Vector2(c1.x + 0.5f, c1.z + 0.5f)) / 2 + o * (g.Voll ? 0.545f : 0.17f);
         float len = (u1 - u0 + 1) - 0.2f, y = yc > 0 ? yc : g.Top - 0.5f;
-        if (yc >= g.Top) mid += o * 0.4f;   // vor der Attika (voller Block) statt vor der ¼-m-Wand
+        if (yc >= g.Top && !g.Voll) mid += o * 0.4f;   // vor der Attika (voller Block) statt vor der ¼-m-Wand
         Vector3 S(float l, float h, float t) => AlongX(side) ? new Vector3(l, h, t) : new Vector3(t, h, l);
         if (g.B.State == PoiState.Ruine)
         {
@@ -562,7 +567,7 @@ internal static class Gewerbe
         if (!g.P.Cells.TryGetValue((x + back.x, g.Yg, z + back.z), out var wc) || wc.Part is not (PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Fensterbank or PoiBlocks.Part.Innenwand)) return false;
         if (tall && g.P.Cells.TryGetValue((x + back.x, g.Yg + 1, z + back.z), out var w1) && w1.Part == PoiBlocks.Part.Fenster) return false;   // hohes Möbel nie vor ein Fenster (S-Stellung)
         var bv = new Vector2(back.x, back.z);
-        var at = new Vector2(x + 0.5f, z + 0.5f) + bv * (0.855f - depth / 2);
+        var at = new Vector2(x + 0.5f, z + 0.5f) + bv * (g.Rand(0.855f) - depth / 2);
         if (!Model(g, file, new Vector3(at.X, g.Yg, at.Y), -bv)) return false;
         g.Used.Add((x, z));
         return true;
@@ -762,6 +767,7 @@ internal static class Gewerbe
         p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
         p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
         PoiBlocks.ApplyState(b, p, r);
+        if (b.Kind == BuildingKind.GasStation) Tankstelle.NachZustand(p, b);   // v10: keine roten Taschen/Kleidung im Shop
         PoiBlocks.Settle(p);
         // keine Grundplatte (Nachtrag H, gemeinsame Prüfung FreeSlabEdges): Betonkanten auf Bodenhöhe, die mehr als 0,2 m (Bordstein) über dem Gelände
         // stehen (Vorplatz, Rampe, Parkplatz, Sockelrand am Hang), werden gemauerte Stützkante (PlinthMat) wie bei den Wohnhäusern
@@ -777,6 +783,7 @@ internal static class Gewerbe
                 c.Mat = PoiBlocks.PlinthMat; p.Cells[k] = c; break;
             }
         }
+        // v13 (Lord 12.12. t45u): Tankstelle aus vollen 1×1×1-Blöcken – keine Flicken (WandSchluss/BodenAbschluss/Innenhaut) mehr nötig
         Sleepers(b, p, r);
         WallCover(b, p);
         Technik(w, b, p);
@@ -823,7 +830,8 @@ internal static class Gewerbe
         var g = FromBuilding(b); g.P = p; g.W = w; g.X0 = p.X0; g.Z0 = p.Z0; g.X1 = p.X1; g.Z1 = p.Z1; g.Yg = p.Yg;
         var lr = Seeded(b, 0x7EC4);
         int F = b.DoorSide, top = p.Yg + (int)MathF.Round(b.Height);
-        bool Glatt(int x, int y, int z) => p.Cells.TryGetValue((x, y, z), out var c) && c.Part == PoiBlocks.Part.Wand && c.Shape == PoiBlocks.WallMid;
+        bool voll = b.Kind == BuildingKind.GasStation;   // v15: Tankstelle aus Vollblöcken – Haustechnik an der Außenfläche (Zellgrenze)
+        bool Glatt(int x, int y, int z) => p.Cells.TryGetValue((x, y, z), out var c) && c.Part == PoiBlocks.Part.Wand && (c.Shape == PoiBlocks.WallMid || voll && c.Shape == BShape.Block);
         var belegt = new HashSet<(int, int)>();
         bool Setze(string file, int side, int u, float y, float halbeTiefe, int rows)
         {
@@ -832,7 +840,7 @@ internal static class Gewerbe
             int y0 = (int)MathF.Floor(y);
             for (int k = 0; k < rows; k++) if (!Glatt(c.x, y0 + k, c.z)) return false;
             var n = OutV(side);
-            var at = new Vector2(c.x + 0.5f, c.z + 0.5f) + n * (0.125f + halbeTiefe + 0.005f);
+            var at = new Vector2(c.x + 0.5f, c.z + 0.5f) + n * ((voll ? 0.5f : 0.125f) + halbeTiefe + 0.005f);
             p.Deko.Add((new Vector3(at.X, y, at.Y), n, "m:" + file));
             belegt.Add(c); belegt.Add(WallCell(g, side, u - 1)); belegt.Add(WallCell(g, side, u + 1));
             return true;
@@ -1021,10 +1029,11 @@ internal static class Gewerbe
         for (int k = 0; k <= cuts.Length; k++)
         {
             var kind = k < b.RoomKinds.Length ? b.RoomKinds[k] : RoomKind.Laden;
-            if (kind is RoomKind.Lager && b.Kind != BuildingKind.RestStop || kind is RoomKind.Werkstatt or RoomKind.Halle) continue;
+            if ((kind is RoomKind.Lager && b.Kind != BuildingKind.RestStop || kind is RoomKind.Werkstatt or RoomKind.Halle) && b.Kind != BuildingKind.GasStation) continue;   // v13: Tankstelle – WC/Lager/Werkstatt einheitlich verputzt (keine Beton/Putz-Mischung an den Vollblockwänden)
             if (b.Kind == BuildingKind.Supermarket && kind != RoomKind.Laden) continue;
             int wa = k == 0 ? lo : cuts[k - 1], we = k == cuts.Length ? hi : cuts[k];   // Wandzellen an den Enden (entlang der Schnittachse)
-            float a0 = wa + 0.625f, a1 = we + 0.375f, o0 = olo + 0.625f, o1 = ohi + 0.375f;
+            float vr = b.Kind == BuildingKind.GasStation ? 0.375f : 0f;   // v13: Tankstelle Vollblock-Wände, Fläche an der Zellgrenze
+            float a0 = wa + 0.625f + vr, a1 = we + 0.375f - vr, o0 = olo + 0.625f + vr, o1 = ohi + 0.375f - vr;
             int rid = 1 + k + (int)(Seeded(b, 0x7A9E).Next() * 5) * 3;
             // Seiten: (entlang x?, Wandzelle-Linie, Flächenlage, Richtung nach innen, von, bis) in Weltkoordinaten
             var seiten = new List<(bool alongX, int wand, float fest, float innen, float u0, float u1)>();
@@ -1037,6 +1046,12 @@ internal static class Gewerbe
             {
                 seiten.Add((true, wa, a0, 1f, o0, o1)); seiten.Add((true, we, a1, -1f, o0, o1));
                 seiten.Add((false, olo, o0, 1f, a0, a1)); seiten.Add((false, ohi, o1, -1f, a0, a1));
+            }
+            if (b.Kind == BuildingKind.GasStation)   // v16: Bodenbelag je Raum als 4-mm-Fläche (Laden helle Platten, WC/Lager hell, Werkstatt dunkler Beton)
+            {
+                var (fs, fc2) = kind switch { RoomKind.Werkstatt or RoomKind.Halle => ("Beton", (0.55f, 0.55f, 0.56f)), RoomKind.Lager => ("Stahlbeton", (1.7f, 1.72f, 1.75f)), _ => ("Stahlbeton", (1.45f, 1.42f, 1.36f)) };
+                float fx0 = cx ? a0 : o0, fx1 = cx ? a1 : o1, fz0 = cx ? o0 : a0, fz1 = cx ? o1 : a1;
+                p.Deko.Add((new Vector3((fx0 + fx1) / 2, p.Yg + 0.005f, (fz0 + fz1) / 2), new Vector2(0, 1), FormattableString.Invariant($"farbe:{fc2.Item1:0.000}:{fc2.Item2:0.000}:{fc2.Item3:0.000}:0.80:{fx1 - fx0:0.000}:0.004:{fz1 - fz0:0.000}:bmat_{fs}_{rid}")));
             }
             foreach (var (alongX, wand, fest, innen, u0, u1) in seiten)
                 for (int dy = 0; dy < H; dy++)
@@ -1051,6 +1066,13 @@ internal static class Gewerbe
                         case RoomKind.Wohnen or RoomKind.Schlafen: (stoff, c) = ("Tapete", (1f, 1f, 1f)); break;
                         default: (stoff, c) = dorf && dy == 0 ? ("Vertaefelung", (1f, 1f, 1f)) : ("Putz", farbe); break;
                     }
+                    if (b.Kind == BuildingKind.GasStation)   // v16 (Lord t55u): Wandbelag je Raum – Laden hell gestrichen, WC/Lager heller Plattenbelag unten, Werkstatt Klinker + Beton
+                        (stoff, c) = kind switch
+                        {
+                            RoomKind.Werkstatt or RoomKind.Halle => dy == 0 ? ("Ziegel", (1f, 1f, 1f)) : ("Stahlbeton", (1.25f, 1.25f, 1.27f)),
+                            RoomKind.Lager => ("Putz", (2.0f, 2.0f, 2.0f)),
+                            _ => dy == 0 ? ("Stahlbeton", (1.55f, 1.5f, 1.42f)) : ("Putz", (2.1f, 2.06f, 1.96f)),
+                        };
                     float start = 0; bool offen = false;
                     void Emit(float end)
                     {

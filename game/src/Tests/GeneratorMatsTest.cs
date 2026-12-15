@@ -9,7 +9,7 @@ namespace LordSurvival.Tests;
 /// Spieler-Baustoffliste (Formenmenü, Materialwechsel) und Herstellungsrezepte dürfen sie nicht enthalten, bis der Game Designer Rezepte nach Undead Legacy festlegt.</summary>
 public static class GeneratorMatsTest
 {
-    static readonly BMat[] GenOnly = { BMat.Tapete, BMat.Vertaefelung, BMat.HolzGestrichen, BMat.Schindel };
+    static readonly BMat[] GenOnly = { BMat.Tapete, BMat.Vertaefelung, BMat.HolzGestrichen, BMat.Schindel, BMat.FlieseWand, BMat.FlieseBoden };
 
     public static List<(string name, bool ok, string detail)> Run()
     {

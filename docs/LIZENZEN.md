@@ -94,3 +94,62 @@ Privatprojekt, Namensnennung nach CC BY 4.0:
 | bett_doppel | Bed with a bed cover | Helindu.Art | CC BY 4.0 (vorsorglich, Fab gratis) | Fab/Sketchfab |
 
 Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch, k_* (Old Worn Furniture Pack); fernseher_roehre (CRT TV). Eigenes Modell: kuehlschrank_alt (Asset-Thread).
+
+
+## Tankstelle (game/assets/fab_ts, Stand v7 12.12.2026)
+
+Namensnennung nach CC BY 4.0 (Sketchfab-Downloads, Liste in `_quellen/texturen/sketchfab_ccby/LIZENZEN_sketchfab.md`):
+
+| Teil (glb) | Werk | Urheber | Lizenz | Quelle |
+|---|---|---|---|---|
+| regal_chips | Supermarket Potato Chips Shelf Asset | Rendevr | CC BY 4.0 | https://sketchfab.com/3d-models/supermarket-potato-chips-shelf-asset-4e4ccc3074f0474bbfa23611c46a4029 |
+| regal_drinks | Supermarket Drinks Shelf Asset | Rendevr | CC BY 4.0 | https://sketchfab.com/3d-models/supermarket-drinks-shelf-asset-4f22309bf38e4941a3ea2237ac886acb |
+
+CC0 (Poly Haven, keine Namensnennung nötig): tonne (Metal Trash Can, polyhaven.com/a/metal_trash_can). v8: nur die saubere Tonne samt Griffen (ohne Rost-Tonne und ohne die daneben liegenden Deckel), Texturen 1024 px, 0,55 MB.
+
+Fab gratis (Fab-Standardlizenz, nur im Projekt, nicht weitergeben): zapfsaeule (Urban Gas Station Pump Metal Weathered), automat (Drink vending machine), leuchte (Fluorescent Ceiling Lamp), kasse, terminal, trenner, korb, korb_alt, preisschild, plakat, gurken, joghurt, kaffee, marmelade, muesli, reis, zucker (Free Supermarket Props Sample) sowie die übrigen Megascans-/Fab-Props im Ordner (besen, betonsperre, eimer, fass, fass_kaputt, gasflasche, gastank, kanister, leiter, muellhaufen, oeldose, rad, reifenstapel, schubkarre).
+
+
+## Car Repair Garage and MOT Workshop — 3DAssets.dev (CC0 1.0)
+
+- Quelle: https://3dassets.dev/packs/car-repair-garage-and-mot-workshop (CC0 1.0 Universal, keine Namensnennung nötig)
+- Dateien in `game/assets/fab_ts/`: ws_buehne (Two post vehicle lift), ws_rolltor (Roller shutter door module), ws_werkbank (Workbench with engineer's vice), ws_wagen (Rolling tool chest), ws_trolley (Two shelf tool trolley), ws_kompressor (Belt drive air compressor), ws_reifen (Tyre changer), ws_wuchten (Wheel balancer), ws_oelfass (Waste oil drum), ws_oelwagen (Wheeled waste oil drainer), ws_regal (Parts shelving bay, stocked), ws_licht (Twin tube ceiling light bar)
+- Verwendung: Tankstelle v9, Werkstattbox (Bauform 2) und Lager
+
+## Two-Post Car Lift — tevy (CC0 1.0)
+
+- Quelle: https://tevy.dev/models/two-post-lift (Two-Post Car Lift, CC0 1.0 Universal, keine Namensnennung nötig)
+- Datei in `game/assets/fab_ts/`: ws_hebebuehne.glb (Texturen eingebettet; ws_hebebuehne_*.png entpackt der Godot-Import)
+- Verwendung: Tankstelle v11, Werkstattbox (Bauform 2) – Zwei-Säulen-Hebebühne gerade vor dem Rolltor (ersetzt ws_buehne)
+
+
+## Tankstelle v14 (12.12.2026): Kolben-Türen und -Rolltor aus _dot_werkstatt_20261212 (R18/R19)
+
+| Datei (game/assets/fab_ts/) | Herkunft | Lizenz |
+|---|---|---|
+| kolben_fab_tuerrahmen_r18.glb, kolben_fab_tuerblatt_r18.glb (+ extrahierte Texturen *_DoorFrame-01_*, *_Door-01_*) | Door Pack Free (Fab, Gratis-Angebot), Modelle Door-01 / DoorFrame-01; Quelle lokal I:\LordSurvival\_quellen\texturen\fab_gratis\Door_Pack_Free; Patina-Textur aus _dot_werkstatt_20261212\Einrichtung_R18_Quellen\tuer_patina.py (Kolben & Co. R18) | Fab Standard License (kostenlose Fab-Inhalte, Nutzung in Spielen erlaubt, keine Weitergabe der Rohdateien). Lizenztext/Listing-Link lag in _dot_werkstatt_20261212 NICHT bei – vor Release nachtragen. |
+| kolben_r19_tueranschlag.glb (+ *_Tuerfalz_gealtertes_Metall_wear.png) | Eigenbau Kolben & Co. R19 (Blender, Kolben_Tueranschlaege_R19.py) | Projekt-eigenes Asset |
+| kolben_r18_rolltor.glb (+ *_wear.png) | Kolben & Co. R18 (Kolben_Einrichtung_R18.py): eigene Materialien/Rahmen auf Basis von Einrichtung_R18_Quellen\rolltor.glb (Knoten "shutter/blue", "shutter/charcoal" – vermutlich 3DAssets.dev "Car Repair Garage and MOT Workshop", CC0, wie ws_rolltor) | CC0-Basis (Herkunft von rolltor.glb vor Release bestätigen) + Projekt-Bearbeitung |
+
+Übernahme: tools/v14/kolben_uebernahme.py (nur ASCII-Namen für Material/Bild/Knoten, Texturen im GLB eingebettet, keine externen URIs).
+
+
+## v15 (12.12.2026) – Lüftungsblöcke aus _neue_bloecke
+
+- `game/assets/fab_ts/ls_block_lueftung_gerade.glb`, `ls_block_lueftung_bogen.glb`, `ls_block_lueftung_ende.glb`: übernommen aus `I:\LordSurvival\_neue_bloecke\welle1_industrie_strasse` (projekteigene Blöcke, Welle 1). Im Quellordner liegt kein Lizenznachweis; NB_W1_IMPORT.txt enthält nur das Importprotokoll. Herkunft der Texturen bitte noch bestätigen.
+
+
+
+## v16 (12.12.2026) – weitere neue Blöcke und Werbemotive
+
+- `game/assets/fab_ts/ls_block_{ablaufrinne_ecke,ablaufrinne_gerade,ablaufrinne_t,kaefigleiter_ausstieg,kanaldeckel_rahmen,kragarm_konsole,leitplanke_bogen,leitplanke_ende,rohr_bogen,rohr_flansch,rohr_kappe,rohr_t_stueck,schranke_sockel,stacheldrahtrolle}.glb`: aus `I:\LordSurvival\_neue_bloecke\welle1_industrie_strasse\glb` (projekteigene Blöcke Welle 1; im Quellordner kein Lizenznachweis, nur NB_W1_IMPORT.txt).
+- `game/assets/fab_ts/bb_block_kaefigleiter.glb`: aus `I:\LordSurvival\_realistische_props\game\assets\billboards\gestelle_bloecke\bloecke` (projekteigen, Lizenz dort nicht dokumentiert).
+- `game/assets/fab_ts/bb_26_landtank_24h.glb`, `bb_27_zapfhaus_rasthof.glb`, `bb_01_kolben_co.glb`: Werbemotive aus `I:\LordSurvival\_billboards\export\werbung` (projekteigene Motive).
+- Herkunft/Lizenz der Texturen bitte bestätigen.
+
+
+
+## v17 (12.12.2026) – WC-Fliesen
+
+- `game/assets/materials/blocks/fliese_wand/` (aus Tiles_06, entsättigt/aufgehellt) und `fliese_boden/` (Tiles_09): aus `I:\LordSurvival\_quellen\texturen\fab_gratis\Materials_CeramicTiles` (Fab, gratis; Fab Standard License – Nutzung im Spiel erlaubt, keine Weitergabe der Rohdateien). Auf 1024 px verkleinert, ORM = AO/Rauheit/0.
+

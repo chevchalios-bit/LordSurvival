@@ -110,6 +110,7 @@ public static partial class TestRunner
         Run(FractureMeshTest);
         Run(PoiBlocksTest);
         Run(PoiGewerbeTest);
+        Run(PoiTankstelleTest);
 
         Run(BrickBondTest);
         Run(RebarTest);

@@ -1,0 +1,50 @@
+﻿
+| bestanden | Gewerbe aus Blöcken (Laden: Dorfladen, Bäckerei, Apotheke; Werkstatt; Raststätte; Supermarkt; 3 
+Zustände, ≥ 3 Varianten) | 411 Gebäude, gut erhalten 182 (Fluchtspuren 182), max. 4725 Zellen; Varianten: Apotheke: 
+26; Baeckerei: 19; Dorfladen: 17; Workshop: 44; RestStop: 8; Supermarket: 12; GasStation: 7 |
+| bestanden | Tankstelle: Ausstattung (Preisstele, Vordachblende, Poller, Vorbau), 3 Zustände, nichts schwebt | 45 
+Tankstellen in 6 Seeds, 15 gut erhalten mit Stele, Vorbau-Arten 5–7, Teile: Abzieher, Anfahrschutz, Antenne, Brett 
+vernagelt, Bretter, Dose, Eimer, Eisschild, Eistruhe, Entlüftung, Fass, Feuerlöscher, Gaskäfig, Gesims, Holzstapel, 
+Kanister, Kanisterstapel, Kasse, Kiste, Kleidung, Koffer, Lampe, Lüfter, Lüfterhaube, Lüftersockel, Luftstation, 
+Mauer, Muellsack, Muelltonne, Muelltonne umgekippt, Müllcontainer, Mülleimer, Palette, Papier, Poller, Preisstele, 
+Pylone, Regal umgekippt, Reifen, Reifenstapel, Schild, Stuhl, Tuerzarge, Vordachblende, Zeitungsständer |
+| bestanden | Klang: Regenstufen gleichleistungs überblendet | Leistung Regen 0,2–0,85: 0,86–1,00 (Ziel 0,7–1,3), 
+trocken 0,00 |
+| bestanden | Klang: innen Außenwetter −18 dB, Dachregen an | Außenregen innen -18,0 dB, Blechdach innen 0,71, außen 
+0,00 |
+| bestanden | Klang: Donner nach Entfernung und Laufzeit d/343 | 500 m nah, 2 km mittel, 5 km fern (innen −6 dB), 
+innen nah → gedämpft; 1715 m → 5,00 s |
+| bestanden | Klang: Schrittschlüssel nach Tempo | schritt_kies_schleichen -8 dB, schritt_kies_gehen, 
+schritt_kies_rennen +3 dB |
+| bestanden | Klang: Varianten ohne Wiederholung, fehlender Schlüssel still | 400 Ziehungen: 0 direkte Wiederholungen, 
+4/4 Varianten genutzt, fehlender Schlüssel still |
+| bestanden | Klang: Blitzhelligkeit nach Entfernung | 300 m 1,00, 2 km 0,79, 9 km 0,25 |
+| bestanden | Klang: Atmo je Biom, Tag/Nacht, Regen, drinnen | Tag Vögel, Nacht Insekten, Brand ohne Leben, Regen 
+Vögel 0,15, Keller innen Außen -17,6 dB |
+| bestanden | Klang: Grundgerüst Zombie/Treffer/Tür je ≥8 Varianten | 10 Schlüssel je ≥8 Dateien |
+| bestanden | Klang: Ereignisschlüssel ohne Belegung | 10.000 × Zombie/Tür/Schuss-Schlüssel + Pick: 0 B |
+| bestanden | Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände) | 9 Bauplätze in 3 
+Seeds, 684 Felder, Fußspalt max 0 cm, Eckspalt max 0 cm, offene Enden 0 |
+| bestanden | Musterhaus §12: Kamin/Anbauten verdecken keine Fenster/Türen (Zelle davor + Ladenzone frei) | 9 Häuser 
+frei |
+| bestanden | Musterhaus: Grundstück eben (Lord 10.12., Höhenunterschied ≤ 2 cm) | max 0,0 cm |
+| bestanden | Musterhaus Statik: alle Innenwände überstehen Settle (keine Lücke durch Spannweite) | 657 
+Innenwandzellen in 9 Häusern, weggefallen 0 |
+| bestanden | Musterhaus Dachrinnen geschlossen (Rinnenenden, 4 Fallrohre bis unten, S-Anschluss) | 9 von 9 Häusern 
+vollständig, Auslauf max 40 cm über Gelände |
+| bestanden | Musterhaus Haustechnik an der Wand (Spalt ≤ 1 cm, Zählerkasten Unterkante ≥ 1,5 m) | 18 Geräte in 9 
+Häusern, Wandspalt max 0,5 cm, Zählerkasten Unterkante min 1,50 m über Gelände |
+| bestanden | Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle) | 9 von 9 frei |
+| bestanden | Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße 
+(S-Straße, Vorschau-Bauplatz) | Vorschau-Bauplatz H8/Weiler Birkenhausen: Einfahrt vor dem Zaun 19,1 m, Haustürweg vor 
+dem Tor 14,2 m. Hinweis (Auflage Welteinbau mit LotAccess, Stadtplaner ae1fe3fd): 9 von 9 Bauplätzen mit Anschluss |
+| bestanden | Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1) | Fass Achteck True, Kleinkram ohne 
+Kollision True, gedrehtes Teil True |
+| bestanden | Assets: Pfade ≤ 150 Zeichen (auch entpackte glb-Texturen) | 5567 Pfade, längster 133 
+(res://assets/fab_ts/terminal_T_SM_SU_Checkout_CardTerminalStand_clean_Metallic-T_SM_SU_Che) |
+| bestanden | Generator-Baustoffe nicht im Formenmenü | Spieler-Baustoffe Holz, Blech, Beton, Ziegel, Putz, Stahl, 
+Stahlbeton; verboten darin: keine |
+| bestanden | Generator-Baustoffe ohne Herstellungsrezept | 146 Rezepte geprüft, mit 
+Tapete/Vertäfelung/Stülpschalung/Schindel: keine |
+
+

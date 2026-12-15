@@ -141,6 +141,7 @@ public partial class GrassField : Node3D
         var bm = w.Biomes;
         if (bm == null && w.Height(x, z) > 140f) return 0;
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
+        if (Tankstelle.Paved(w, x, z)) return 0;   // Asphalt der Tankstelle samt Zufahrten (12.12.)
         float f = weg ? WegGras : 1f - dirt * 1.6f;
         f *= 1f - ForestShade * w.Forest(x, z);   // Optik T3: unter geschlossenem Buchendach kaum Gras (Referenzwald), vorher 0,6
         if (bm != null)

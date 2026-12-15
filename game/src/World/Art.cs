@@ -296,6 +296,9 @@ public static class Art
         // Bitumenschindeln für Dachformen (Schindeln nur auf Flächen mit Neigung nach oben, Stirnseiten bleiben Naturholz)
         new("holz_natur", 2.0f, 1, MirrorU: false, Dirt: 0.2f, Tone: 0.04f, Stains: 0.08f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: 0.18f, Clapboard: 1f, FugeMin: 0.07f),
         new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.1f, Tone: 0.04f, Stains: 0.05f, Inner: new Color(0.30f, 0.27f, 0.24f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f, Shingle: 1f, FugeMin: 0.07f),
+        // v17 Tankstelle (Lord t57u): echte Keramikfliesen fürs WC – Wand cremeweiß 15-cm-Raster, Boden dunkle Sechseckfliesen (Fab Materials_CeramicTiles)
+        new("fliese_wand", 1.2f, 1, MirrorU: false, Dirt: 0.12f, Tone: 0.02f, Stains: 0.06f, Gloss: 1.3f, Inner: new Color(0.62f, 0.60f, 0.57f)),
+        new("fliese_boden", 1.0f, 1, MirrorU: false, Dirt: 0.25f, Tone: 0.03f, Stains: 0.1f, Inner: new Color(0.30f, 0.30f, 0.30f)),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 

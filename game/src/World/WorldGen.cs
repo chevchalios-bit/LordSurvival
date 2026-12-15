@@ -36,6 +36,8 @@ public sealed class Building
     /// <summary>Zombie-Art passend zur POI-Art (Roadmap R28, nach dem Grundgerüst): z. B. „polizist“, „feuerwehr“, „arzt“, „patient“, „soldat“, „bauer“,
     /// „arbeiter“, „camper“; leer = Allerweltszombie. Setzt der Entwurf der Art (PlanKinds), Spawn baut die Gegner-KI.</summary>
     public string ZombieArt = "";
+    /// <summary>Eigenname des POI (Tankstelle 12.12.: Lord „das POI braucht einen Namen“), leer = keiner.</summary>
+    public string Name = "";
     public int Porch, AnnexSide = -1;
     /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
     public int GarageSide = -1;
@@ -812,7 +814,7 @@ public sealed partial class WorldGen
             bool blocky = PoiBlocks.Handles(this, b.Kind);
             // Tankstelle: ganzer Vorplatz bündig mit dem Beton (Bau/Welt-QS R4: Vorplatzkante stand als Platte über dem Gras)
             bool yard = blocky && b.Kind == BuildingKind.GasStation && b.Lot.Size != Vector2.Zero;
-            if (yard) fp = b.Lot.Merge(fp);
+            if (yard) fp = (Cfg.AtLeast("ls-gen-3.1") ? Tankstelle.Yard(this, b) : b.Lot).Merge(fp);   // Hof samt Parkspur bündig (Lord 12.12.: Asphalt bis zur Mauer)
             float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
             int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
@@ -1139,7 +1141,7 @@ public sealed partial class WorldGen
                 BuildingKind.Shed => new Vector2(r.Range(4, 6), r.Range(3.5f, 5)),
                 BuildingKind.Workshop or BuildingKind.FireStation => new Vector2(r.Range(11, 15), r.Range(9, 12)),
                 BuildingKind.Hut => new Vector2(5.5f, 4.5f),
-                BuildingKind.GasStation => new Vector2(14, 14),
+                BuildingKind.GasStation => Cfg.AtLeast("ls-gen-3.1") ? new Vector2(24, 28) : new Vector2(14, 14),   // v7 (Lord 12.12.): Grundstück wie Pass-N-Gas, Vorplatz mit 2–3 Inseln
                 _ => new Vector2(r.Range(7.5f, 11.5f), r.Range(7.5f, 11f)),
             };
             if (r.Chance(0.5)) size = new Vector2(size.Y, size.X);

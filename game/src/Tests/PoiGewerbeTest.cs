@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -118,7 +118,7 @@ public static partial class TestRunner
                         if (windows > 0 && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: Fenster ohne Rahmen");
                         // fluchtartig verlassen und eingerichtet
                         int mess = p.Props.Count(q => q.name is "Kleidung" or "Papier" or "Tasche" or "Koffer" or "Korb" or "Ware");
-                        int fixtures = p.Cells.Values.Count(c => c.Part == PoiBlocks.Part.Insel);
+                        int fixtures = p.Cells.Values.Count(c => c.Part == PoiBlocks.Part.Insel) + 2 * p.Deko.Count(d => d.set.StartsWith("fab:regal_"));   // Fab-Regale (Tankstelle v6) zählen wie zwei Regalzellen
                         if (mess >= 3) flight++; else problems.Add($"{id}: kaum Spuren der Flucht ({mess})");
                         if (fixtures < 6) problems.Add($"{id}: kaum Einbauten ({fixtures})");
                         if (p.ExtraCrates.Count == 0) problems.Add($"{id}: keine Kiste");
@@ -154,7 +154,7 @@ public static partial class TestRunner
                     {
                         string f = set[2..].Split(':')[0];
                         var cell = ((int)MathF.Floor(dp.X), (int)MathF.Floor(dp.Z));
-                        if (f is "klima_wand" or "klima_wand_rost" or "zaehlerkasten" or "sat_schuessel")
+                        if (f is "klima_wand" or "klima_wand_rost" or "zaehlerkasten" or "sat_schuessel" or "spiegel_blind")   // Spiegel hängt an der Wand (Tankstelle v8 Kunden-WC)
                         {
                             var wc = ((int)MathF.Floor(dp.X - dd.X * 0.5f), (int)MathF.Floor(dp.Y + 0.05f), (int)MathF.Floor(dp.Z - dd.Y * 0.5f));
                             if (!p.Cells.ContainsKey(wc)) { problems.Add($"{id}: {f} ohne Wand bei {dp.X:0.0},{dp.Y:0.0},{dp.Z:0.0}"); break; }
