@@ -50,3 +50,12 @@ Branch `claude/fahrrad` (gleicher Fahrzeug-Code wie das Fahrrad). Auftrag Lord 1
 - Volle Suite headless: 270/271, einziger Fehler „JPEG ohne Fremd-Metadaten“ (Blender schreibt ICC-APP2 in Basisfarb-JPEGs der Fahrzeug-glb).
   Behoben mit `tools/fahrzeuge/glb_jpeg_strip.py` (ohne Neukodierung, jetzt fest in beiden Bauskripten), Extrakte neu importiert;
   der Fehlertest (Waffen/Assets-Gruppe) und die Modelltests danach grün. Hash-Tests alter Seeds unverändert.
+
+## Nachtrag 15.12. 12:20 – Tank-Aufkleber (Lord: „beide bitte als jeweils eigenen Aufkleber erstellen, den man herstellen und ins Motorrad einbauen kann“)
+- Master v19 Kap. 11i (Teile/Ausbau am Fahrzeug): Aufkleber ist ein herstellbares Anbauteil; Werkbank (Stoff + Holzkohle, Rabenmark + Schrott).
+- Gegenstände `aufkleber_rabe`, `aufkleber_rabenmark`; Benutzen aus dem Gürtel beim Blick auf das Motorrad klebt auf, alter wird abgekratzt; Fahrrad lehnt ab; beim Einpacken reißt er ab (Meldung).
+- Technik: Oberflächen-Override der Tank-Basisfarbe, Material je (Original, Aufkleber) geteilt, keine Kopie je Fahrzeug. Gespeichert in VehicleState.Aufkleber.
+- Texturen game/assets/fahrzeuge/motorrad/aufkleber/ (2K, ohne ICC), Erzeugung tools/fahrzeuge/tank_aufkleber.py (+ tank_motive_basis.py).
+- Test MotorradAufkleber bestanden; Gruppen Motorrad/Fahrrad/Fahrzeug/Waffen/Seating 47/47; Motorradprobe Cloud: „Aufkleber anbringen: ok“, „Aufkleber nach Laden: ok“, sonst unverändert alles ok.
+- Leistung: keine Laufzeitkosten außer einer zusätzlichen 2K-Textur je benutztem Aufkleber (≈ 2,7 MB VRAM komprimiert).
+- Offen: Spielbild auf Lords PC (Release).

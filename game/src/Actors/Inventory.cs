@@ -87,6 +87,8 @@ public sealed class Inventory
         ["motorradlenker"] = new("motorradlenker", "Motorradlenker", 3.0f, "Fahrzeugteil (Passform Motorrad), mit Bremsen"),
         ["motorradrad"] = new("motorradrad", "Motorradrad", 8.0f, "Fahrzeugteil (Passform Motorrad), Rad mit Stollenreifen"),
         ["motorradmotor"] = new("motorradmotor", "Motorradmotor", 25.0f, "Fahrzeugteil (Passform Motorrad), Einzylinder mit Getriebe"),
+        ["aufkleber_rabe"] = new("aufkleber_rabe", "Tankaufkleber Rabe", 0.05f, "Handgemalter Rabe vor blassem Mond, für den Motorradtank. Benutzen, während man auf das Motorrad schaut."),
+        ["aufkleber_rabenmark"] = new("aufkleber_rabenmark", "Tankaufkleber Rabenmark Rider", 0.05f, "Club-Abzeichen „Rabenmark Rider“ mit Rabenschädel, 1987. Benutzen, während man auf das Motorrad schaut."),
         ["batterie"] = new("batterie", "Batterie", 4.0f, "Fahrzeugteil (Motorrad, später Pkw)"),
         ["benzin"] = new("benzin", "Benzin", 0.75f, "1 Liter; Motorrad tankt beim Aufsteigen"),
     };

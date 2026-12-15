@@ -113,6 +113,15 @@ public partial class Main
         _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
         await FpFrames(2);
         FpLine(LookVehicle() == v ? "Blick auf Fahrzeug: ok" : "FEHLER Blick trifft das Fahrzeug nicht");
+        if (v.Def.Aufkleber.Count > 0)
+        {
+            // Tank-Aufkleber (Lord 15.12.): Gegenstand benutzen, während man auf das Motorrad schaut (Gürtel-Weg Player.Use)
+            _player.Inv.Add("aufkleber_rabenmark", 1);
+            _player.Use("aufkleber_rabenmark");
+            FpLine(v.Aufkleber == "aufkleber_rabenmark" && _player.Inv.Count("aufkleber_rabenmark") == 0 && v.TankAlbedo() == v.Def.Aufkleber["aufkleber_rabenmark"]
+                ? "Aufkleber anbringen (Rabenmark Rider): ok" : $"FEHLER Aufkleber anbringen ({v.Aufkleber}, {v.TankAlbedo()})");
+            await FpOutside(v, "01b_aufkleber_aussen", 1.4f, 0.6f, 1.9f);
+        }
         await FpE(0f);
         await FpTicks(10);
         FpLine(_player.Riding == v ? "Aufsteigen (E über Eingabe): ok" : "FEHLER Aufsteigen über E");
@@ -203,6 +212,7 @@ public partial class Main
         await FpTicks(30);
         FpLine(_vehicles.Count == saved.Count ? $"Speichern/Laden: {saved.Count} Fahrzeug(e) ok" : "FEHLER Speichern/Laden");
         v = _vehicles[^1];
+        if (v.Def.Aufkleber.Count > 0) FpLine(v.Aufkleber == "aufkleber_rabenmark" && v.TankAlbedo() == v.Def.Aufkleber["aufkleber_rabenmark"] ? "Aufkleber nach Laden: ok" : "FEHLER Aufkleber nach Laden");
         if (v.Zustand < v.Def.Haltbarkeit)
         {
             // beschädigt (Stöße auf der Strecke): Aufheben muss abgelehnt werden, danach repariert aufheben

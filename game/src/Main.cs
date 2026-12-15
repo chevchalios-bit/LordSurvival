@@ -2034,6 +2034,7 @@ public partial class Main : Node3D
         _worldRoot.AddChild(_player);
         _vehicles.Clear(); _riderArms = null; _vehHold = null; _starterBike = load?.Data == null;   // Fahrzeuge hingen an der alten Welt
         _player.OnPlace = PlaceVehicle;
+        _player.OnSticker = ApplySticker;
         // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
         // Neue Welt nach Laden/Neustart: das Effektsystem der alten Welt ist erst am Bildende frei (QueueFree) → nicht wiederverwenden (sonst ohne Effekte)
         if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I) || !_worldRoot.IsAncestorOf(LordSurvival.Vfx.VfxSystem.I))

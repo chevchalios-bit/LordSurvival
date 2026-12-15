@@ -69,6 +69,29 @@ public static partial class TestRunner
     }
 
     // Master v19 Kap. 11 („Einsteigen, Sitzen, Steuerung …“): Modell mit beweglichen Teilen; Lenkung trägt Vorderrad und Griffe.
+    // Lord 15.12.: „beide bitte als jeweils eigenen Aufkleber erstellen, den man herstellen und ins Motorrad einbauen kann“ (Master v19 Kap. 11i Teile/Ausbau)
+    private static void MotorradAufkleber()
+    {
+        var d = VehicleDef.Motorrad; var ids = new[] { "aufkleber_rabe", "aufkleber_rabenmark" };
+        bool defs = ids.All(i => Inventory.Defs.ContainsKey(i) && Player.Usable.Contains(i) && LordSurvival.World.Trade.Value.ContainsKey(i)
+            && Craft.All.Any(r => r.Out.id == i && r.Station == StationKind.Werkbank) && d.Aufkleber.TryGetValue(i, out var p) && ResourceLoader.Exists(p));
+        var v = new Vehicle(); v.Init(d); v._Ready();
+        string ohne = v.TankAlbedo();
+        bool rabe = v.SetzeAufkleber("aufkleber_rabe") && v.TankAlbedo() == d.Aufkleber["aufkleber_rabe"];
+        bool mark = v.SetzeAufkleber("aufkleber_rabenmark") && v.TankAlbedo() == d.Aufkleber["aufkleber_rabenmark"];
+        // zweites Motorrad teilt das Material (kein Kopieren je Fahrzeug)
+        var w = new Vehicle(); w.Init(d); w.SetzeAufkleber("aufkleber_rabenmark"); w._Ready(); bool spaet = w.TankAlbedo() == d.Aufkleber["aufkleber_rabenmark"]; w.Free();
+        bool ab = v.SetzeAufkleber(null) && v.TankAlbedo() == ohne && ohne != null && ohne.Contains(d.AufkleberZiel);
+        var f = new Vehicle(); f.Init(VehicleDef.Fahrrad); bool fahrradNein = !f.SetzeAufkleber("aufkleber_rabe") && f.Aufkleber == null; f.Free();
+        v.Free();
+        var st = new VehicleState { Aufkleber = "aufkleber_rabe" };
+        var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var j = System.Text.Json.JsonSerializer.Deserialize<VehicleState>(System.Text.Json.JsonSerializer.Serialize(st, o), o);
+        bool save = j?.Aufkleber == "aufkleber_rabe";
+        Check("Motorrad: Tank-Aufkleber Rabe/Rabenmark (Herstellen, Anbringen, Wechseln, Speichern)", defs && rabe && mark && spaet && ab && fahrradNein && save,
+            $"Gegenstände/Rezepte/Texturen {defs}, Rabe {rabe}, Rabenmark {mark}, nach Laden {spaet}, ab {ab} ({ohne}), Fahrrad lehnt ab {fahrradNein}, Speichern {save}");
+    }
+
     private static void MotorradModell()
     {
         var d = VehicleDef.Motorrad;

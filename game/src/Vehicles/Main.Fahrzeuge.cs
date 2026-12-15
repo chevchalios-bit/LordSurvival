@@ -16,6 +16,8 @@ public sealed class VehicleState
     /// <summary>Benzin im Tank (Liter); −1 = alter Stand ohne Wert (Standardfüllung).</summary>
     public float Benzin = -1f;
     public List<string> Teile;
+    /// <summary>Tank-Aufkleber (Gegenstands-Id) oder null.</summary>
+    public string Aufkleber;
 }
 
 /// <summary>
@@ -125,11 +127,26 @@ public partial class Main
             return;
         }
         _player.Inv.Add(v.Def.Id, 1);
+        // Aufkleber lässt sich nicht unbeschädigt ablösen: geht beim Einpacken verloren (Gegenstand trägt keinen Zustand)
+        if (v.Aufkleber != null) _hud.Message($"Aufkleber „{Inventory.Defs[v.Aufkleber].Name}“ beim Einpacken abgerissen.", _now);
         // Benzin bleibt nicht im Gegenstand: volle Liter zurück ins Gepäck (wie Abzapfen)
         if (v.Motor && (int)v.Benzin > 0) _player.Inv.Add("benzin", (int)v.Benzin);
         _vehicles.Remove(v);
         v.QueueFree();
         _hud.Message($"{v.Def.Name} aufgehoben.", _now);
+    }
+
+    /// <summary>Gürtel/Rucksack: Tank-Aufkleber auf das Fahrzeug im Blick kleben (Lord 15.12.). true = Gegenstand verbraucht.</summary>
+    private bool ApplySticker(string id)
+    {
+        var v = _player.Riding ?? LookVehicle();
+        if (v == null) { _hud.Message("Auf ein Motorrad schauen, um den Aufkleber anzubringen.", _now); return false; }
+        if (!v.Def.Aufkleber.ContainsKey(id)) { _hud.Message($"Passt nicht auf {v.Def.Name}.", _now); return false; }
+        if (v.Aufkleber == id) { _hud.Message("Dieser Aufkleber klebt schon drauf.", _now); return false; }
+        string alt = v.Aufkleber;
+        v.SetzeAufkleber(id);
+        _hud.Message(alt == null ? $"{Inventory.Defs[id].Name} auf den Tank geklebt." : $"Alten Aufkleber abgekratzt, {Inventory.Defs[id].Name} aufgeklebt.", _now);
+        return true;
     }
 
     /// <summary>Gürtel/Rucksack: Fahrzeug 2 m vor der Figur aufstellen (frei und auf Boden), Blickrichtung quer.</summary>
@@ -189,7 +206,7 @@ public partial class Main
         {
             if (!GodotObject.IsInstanceValid(v)) continue;
             var p = v.GlobalPosition;
-            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Benzin = v.Benzin, Teile = new List<string>(v.Teile) });
+            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Benzin = v.Benzin, Teile = new List<string>(v.Teile), Aufkleber = v.Aufkleber });
         }
         return l;
     }
@@ -206,6 +223,7 @@ public partial class Main
             v.Schmutz = s.Schmutz;
             if (s.Benzin >= 0f) v.Benzin = MathF.Min(s.Benzin, def.TankLiter);
             if (s.Teile != null) { v.Teile.Clear(); foreach (var t in s.Teile) v.Teile.Add(t); }
+            if (s.Aufkleber != null) v.SetzeAufkleber(s.Aufkleber);
         }
     }
 

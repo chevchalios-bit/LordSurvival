@@ -39,6 +39,10 @@ public partial class Vehicle : CharacterBody3D
     /// <summary>Benzin im Tank (Liter, nur Fahrzeuge mit Treibstoff). Ohne Benzin kein Antrieb, nur Rollen und Schieben.</summary>
     public float Benzin;
     public bool Motor => Def.Treibstoff;
+    /// <summary>Angebrachter Tank-Aufkleber (Gegenstands-Id) oder null (Lord 15.12.).</summary>
+    public string Aufkleber { get; private set; }
+    // je Def und Aufkleber ein geteiltes Material (nicht je Fahrzeug kopieren)
+    private static readonly System.Collections.Generic.Dictionary<(Material, string), Material> _aufkleberMat = new();
 
     private Node3D _model, _lean, _wheelF, _wheelR, _steer, _crank, _pedL, _pedR, _stand;
     private Transform3D _wheelF0, _wheelR0, _steer0, _crank0, _pedL0, _pedR0, _stand0;
@@ -103,7 +107,48 @@ public partial class Vehicle : CharacterBody3D
         foreach (var n in _model.FindChildren("*", "GeometryInstance3D", true, false))
             if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = 120f; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled; }
         _parkLean = Mathf.DegToRad(StandLeanDeg);
+        if (Aufkleber != null) ZeigeAufkleber();
         Pose(0f);
+    }
+
+    /// <summary>Aufkleber anbringen (null = ohne). Ein alter Aufkleber wird dabei abgekratzt. false, wenn das Fahrzeug ihn nicht trägt.</summary>
+    public bool SetzeAufkleber(string id)
+    {
+        if (id != null && !Def.Aufkleber.ContainsKey(id)) return false;
+        Aufkleber = id;
+        if (_model != null) ZeigeAufkleber();
+        return true;
+    }
+
+    /// <summary>Basisfarbe des Tanks auf allen Flächen tauschen, deren Albedo die Zieltextur ist (Oberflächen-Override, Modell bleibt geteilt).</summary>
+    private void ZeigeAufkleber()
+    {
+        Texture2D tex = Aufkleber != null && Def.Aufkleber.TryGetValue(Aufkleber, out var pfad) && ResourceLoader.Exists(pfad) ? GD.Load<Texture2D>(pfad) : null;
+        foreach (var n in _model.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            if (n is not MeshInstance3D mi || mi.Mesh == null) continue;
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+            {
+                if (mi.Mesh.SurfaceGetMaterial(s) is not BaseMaterial3D orig || orig.AlbedoTexture?.ResourcePath?.Contains(Def.AufkleberZiel) != true) continue;
+                if (tex == null) { mi.SetSurfaceOverrideMaterial(s, null); continue; }
+                if (!_aufkleberMat.TryGetValue((orig, Aufkleber), out var m))
+                {
+                    var neu = (BaseMaterial3D)orig.Duplicate(); neu.AlbedoTexture = tex; _aufkleberMat[(orig, Aufkleber)] = m = neu;
+                }
+                mi.SetSurfaceOverrideMaterial(s, m);
+            }
+        }
+    }
+
+    /// <summary>Für Tests: Albedo-Pfad der Tankfläche, wie sie gerade gezeigt wird.</summary>
+    internal string TankAlbedo()
+    {
+        foreach (var n in _model.FindChildren("*", "MeshInstance3D", true, false))
+            if (n is MeshInstance3D mi && mi.Mesh != null)
+                for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+                    if (mi.Mesh.SurfaceGetMaterial(s) is BaseMaterial3D o && o.AlbedoTexture?.ResourcePath?.Contains(Def.AufkleberZiel) == true)
+                        return (mi.GetSurfaceOverrideMaterial(s) as BaseMaterial3D ?? o).AlbedoTexture.ResourcePath;
+        return null;
     }
 
     private Node3D Find(string name) => _model.FindChild(name, true, false) as Node3D;

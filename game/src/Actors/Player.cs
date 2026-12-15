@@ -55,6 +55,8 @@ public partial class Player : CharacterBody3D
     public Vehicles.Vehicle Riding;
     /// <summary>Gegenstand aus dem Gürtel aufstellen (Fahrrad), von Main gesetzt. true = aufgestellt.</summary>
     public Func<string, bool> OnPlace;
+    /// <summary>Tank-Aufkleber anbringen (Main), true = verbraucht.</summary>
+    public Func<string, bool> OnSticker;
     public bool Climbing => _climbing;
     public float Yaw => Rotation.Y;
     public float Pitch => _pitch;
@@ -750,7 +752,7 @@ public partial class Player : CharacterBody3D
             }
     }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad", "aufkleber_rabe", "aufkleber_rabenmark" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -773,6 +775,10 @@ public partial class Player : CharacterBody3D
             case "fahrrad":
             case "motorrad":
                 if (Inv.Count(id) > 0 && OnPlace != null && OnPlace(id)) Inv.Take(id);
+                break;
+            case "aufkleber_rabe":
+            case "aufkleber_rabenmark":
+                if (Inv.Count(id) > 0 && OnSticker != null && OnSticker(id)) Inv.Take(id);
                 break;
             case "eintopf":
                 if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + Survival.Nutrition["eintopf"].food); Surv.Water = MathF.Min(100, Surv.Water + Survival.Nutrition["eintopf"].water); Surv.Add(EffectType.WellFed, Survival.WellFedSeconds, "Eintopf", 1); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15, satt."); }

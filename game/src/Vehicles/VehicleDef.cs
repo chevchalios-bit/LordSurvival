@@ -46,6 +46,10 @@ public sealed record VehicleDef
     public float StaenderKlapp = -100f;
     /// <summary>Hinweis beim Aufsteigen (Steuerung).</summary>
     public string Steuerung = "";
+    /// <summary>Tank-Aufkleber (Lord 15.12.): Gegenstand → Basisfarbe mit Motiv. Ersetzt die Textur <see cref="AufkleberZiel"/> am Modell.</summary>
+    public System.Collections.Generic.Dictionary<string, string> Aufkleber = new();
+    /// <summary>Name der Basisfarb-Textur des Tanks (Teil des Ressourcenpfads), die ein Aufkleber ersetzt.</summary>
+    public string AufkleberZiel = "";
     /// <summary>Pflichtteile (11i): ohne sie fährt das Fahrzeug nicht.</summary>
     public string[] Pflichtteile = Array.Empty<string>();
 
@@ -90,6 +94,8 @@ public sealed record VehicleDef
         // Master v19 Kap. 11i (Motor, Batterie, Reifen, Bremsen, Lenkung, Tank); luftgekühlt ohne Kühler, Getriebe im Motorblock;
         // Zündung mit Schlüssel/Kurzschluss und Kleinteile folgen mit dem Fahrzeugmenü
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
+        Aufkleber = new() { ["aufkleber_rabe"] = "res://assets/fahrzeuge/motorrad/aufkleber/tank_rabe.jpg", ["aufkleber_rabenmark"] = "res://assets/fahrzeuge/motorrad/aufkleber/tank_rabenmark.jpg" },
+        AufkleberZiel = "motorrad_m01_basecolor",
         Steuerung = "W Gas, S bremsen, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E absteigen.",
     };
 

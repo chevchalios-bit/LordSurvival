@@ -117,6 +117,9 @@ public static class Craft
         new("motorradrad", "Motorradrad", StationKind.Schmiede, new[] { ("blech", 2), ("schrott", 4), ("stoff", 2) }, ("motorradrad", 1), 40, null, "Fahrzeuge"),
         new("motorradmotor", "Motorradmotor", StationKind.Werkbank, new[] { ("schrott", 15), ("rohr", 2), ("blech", 4), ("sicherung", 1) }, ("motorradmotor", 1), 120, null, "Fahrzeuge"),
         new("batterie", "Batterie", StationKind.Werkbank, new[] { ("blech", 1), ("schrott", 3), ("sicherung", 1) }, ("batterie", 1), 30, null, "Fahrzeuge"),
+        // Tank-Aufkleber (Lord 15.12.): Stoff als Träger, Holzkohle als schwarze Farbe; Rabenmark-Abzeichen mit Messing-Schrott für die Goldfarbe
+        new("aufkleber_rabe", "Tankaufkleber Rabe", StationKind.Werkbank, new[] { ("stoff", 1), ("holzkohle", 1) }, ("aufkleber_rabe", 1), 10, null, "Fahrzeuge"),
+        new("aufkleber_rabenmark", "Tankaufkleber Rabenmark Rider", StationKind.Werkbank, new[] { ("stoff", 1), ("holzkohle", 1), ("schrott", 1) }, ("aufkleber_rabenmark", 1), 15, null, "Fahrzeuge"),
         // Benzin: Übergang bis Ölschiefer/Erdöl als Rohstoff kommt (Chemiestation, kleine Menge)
         new("benzin", "Benzin", StationKind.Chemie, new[] { ("holzkohle", 3), ("wasser", 1) }, ("benzin", 2), 30, null, "Fahrzeuge"),
         new("kochtopf", "Kochtopf", StationKind.Schmiede, new[] { ("blech", 1), ("schrott", 1) }, ("kochtopf", 1), 20, null, "Zubehör"),

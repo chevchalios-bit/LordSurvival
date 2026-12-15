@@ -35,7 +35,7 @@ public static class UiItems
             "holz" or "stoff" or "schrott" or "stein" or "lehm" or "brett" or "blech" or "naegel" or "zement" or "betonmischung" or "moertel" or "ziegel" or "holzkohle" or "laborbesteck" => "Rohstoff",
             "kochtopf" => "Zubehör",
             "fahrrad" or "fahrradrahmen" or "fahrradlenker" or "fahrradrad" or "fahrradkette"
-                or "motorrad" or "motorradrahmen" or "motorradlenker" or "motorradrad" or "motorradmotor" or "batterie" or "benzin" => "Fahrzeug",
+                or "motorrad" or "motorradrahmen" or "motorradlenker" or "motorradrad" or "motorradmotor" or "batterie" or "benzin" or "aufkleber_rabe" or "aufkleber_rabenmark" => "Fahrzeug",
             _ => "Sonstiges",
         };
     }
