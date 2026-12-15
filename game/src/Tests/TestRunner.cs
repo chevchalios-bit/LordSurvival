@@ -106,6 +106,14 @@ public static partial class TestRunner
         Run(HausKennungTest);
         Run(VorbildHpTest);
         Run(SeatingTest);
+        Run(FahrradFahrmodell);
+        Run(FahrradTeileUndRezept);
+        Run(MotorradFahrwerte);
+        Run(MotorradBenzinUndTeile);
+        Run(MotorradModell);
+        Run(MotorradAufkleber);
+        Run(FahrzeugVerdrahtung);
+        Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);

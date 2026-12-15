@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.Vehicles;
+
+namespace LordSurvival;
+
+/// <summary>Gespeicherter Zustand eines Fahrzeugs (Master v19 Kap. 11: „Begleiter und tragbare Fahrzeuge separat persistieren“).</summary>
+public sealed class VehicleState
+{
+    public string Def = "fahrrad";
+    public float X, Y, Z, Yaw;
+    public float Zustand = -1f;
+    public float Schmutz;
+    /// <summary>Benzin im Tank (Liter); −1 = alter Stand ohne Wert (Standardfüllung).</summary>
+    public float Benzin = -1f;
+    public List<string> Teile;
+    /// <summary>Tank-Aufkleber (Gegenstands-Id) oder null.</summary>
+    public string Aufkleber;
+}
+
+/// <summary>
+/// Fahrzeuge im Spiel (Master v19 Kap. 11, 11a, 11h): Aufsteigen/Absteigen mit E, Aufheben durch Halten von E (wie im Vorbild),
+/// Aufstellen aus dem Gürtel, Speichern/Laden, Fundrad am Startort. Fahrlogik in <see cref="Vehicle"/>, Arme in <see cref="RiderArms"/>.
+/// </summary>
+public partial class Main
+{
+    private readonly List<Vehicle> _vehicles = new();
+    private RiderArms _riderArms;
+    private Vehicle _vehHold; private float _vehHoldT;
+    /// <summary>Neue Welt: Fundrad aufstellen, sobald die Figur am Start auf festem Boden steht (Gelände-Kollision geladen).</summary>
+    private bool _starterBike;
+    /// <summary>Halten von E so lange (s) hebt das Fahrrad auf, kürzer steigt man auf.</summary>
+    public const float VehiclePickupHold = 0.6f;
+
+    internal IReadOnlyList<Vehicle> Vehicles => _vehicles;
+
+    internal Vehicle SpawnVehicle(VehicleDef def, Vector3 pos, float yaw)
+    {
+        var v = Vehicle.Create(def, pos, yaw);
+        v.Message = m => _hud?.Message(m, _now);
+        _worldRoot.AddChild(v);
+        _vehicles.Add(v);
+        return v;
+    }
+
+    private void ClearVehicles()
+    {
+        if (_player?.Riding != null) DismountVehicle();
+        foreach (var v in _vehicles) if (GodotObject.IsInstanceValid(v)) v.QueueFree();
+        _vehicles.Clear();
+    }
+
+    /// <summary>Fahrzeug im Blick (bis 2,6 m), sonst null.</summary>
+    private Vehicle LookVehicle()
+    {
+        if (_player?.Cam == null) return null;
+        var from = _player.Cam.GlobalPosition;
+        var r = Ray(from, from - _player.Cam.GlobalTransform.Basis.Z * 2.6f);
+        return r.Count > 0 && r["collider"].AsGodotObject() is Vehicle v ? v : null;
+    }
+
+    /// <summary>E gedrückt (BeginSearch): absteigen, oder Halten beginnen (kurz = aufsteigen, lang = aufheben). true = verbraucht.</summary>
+    private bool VehicleBegin()
+    {
+        if (_player.Riding != null) { DismountVehicle(); return true; }
+        var v = LookVehicle();
+        if (v == null) return false;
+        _vehHold = v; _vehHoldT = 0f;
+        return true;
+    }
+
+    /// <summary>Jedes Bild: Halten von E auswerten, Arme auf den Lenker legen.</summary>
+    private void VehicleFrame(float dt)
+    {
+        if (_starterBike && _player.IsOnFloor()) { _starterBike = false; SpawnStarterBike(_player.GlobalPosition); }
+        if (_vehHold != null)
+        {
+            if (!GodotObject.IsInstanceValid(_vehHold) || _player.Riding != null) _vehHold = null;
+            else if (Input.IsActionPressed(Core.SN.S("interagieren")))
+            {
+                _vehHoldT += dt;
+                if (_vehHoldT >= VehiclePickupHold) { PickupVehicle(_vehHold); _vehHold = null; }
+            }
+            else { MountVehicle(_vehHold); _vehHold = null; }
+        }
+        if (_player?.Riding is Vehicle r && _riderArms != null) _riderArms.Grip(r.GripL, r.GripR, r);
+    }
+
+    private void MountVehicle(Vehicle v)
+    {
+        if (!v.CanMount(_player, out var why)) { _hud.Message(why, _now); return; }
+        if (_seats.Seated) return;
+        if (v.Motor && v.Tanken(_player.Inv) is int l && l > 0) _hud.Message($"{l} L Benzin getankt ({v.Benzin:0}/{v.Def.TankLiter:0} L).", _now);
+        else if (v.Motor && v.Benzin <= 0f) _hud.Message($"{v.Def.Name}: Tank leer, kein Benzin dabei.", _now);
+        v.Mount(_player);
+        _player.Riding = v;
+        RayExclude.Add(v.GetRid());
+        _player.Rig.Visible = false;
+        _riderArms ??= new RiderArms { Name = "FahrerArme" };
+        if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
+        _riderArms.Visible = true;
+        if (!v.Motor || v.Benzin > 0f) _hud.Message($"{v.Def.Name}: {v.Def.Steuerung}", _now, 6);
+    }
+
+    private void DismountVehicle()
+    {
+        var v = _player.Riding;
+        if (v == null) return;
+        var foot = v.Dismount();
+        _player.Riding = null;
+        RayExclude.Remove(v.GetRid());
+        _player.GlobalPosition = foot;
+        _player.Velocity = Vector3.Zero;
+        _player.Rig.Visible = true;
+        if (_riderArms != null) _riderArms.Visible = false;
+    }
+
+    private void PickupVehicle(Vehicle v)
+    {
+        if (v.Rider != null) return;
+        if (v.Zustand < v.Def.Haltbarkeit * 0.999f || v.FehlendeTeile() != null)
+        {
+            // Zustand geht beim Aufheben nicht verloren: nur heile, vollständige Räder als Gegenstand (Zustand je Stück folgt mit 11i)
+            _hud.Message($"{v.Def.Name} ist beschädigt und lässt sich nicht einpacken.", _now);
+            return;
+        }
+        _player.Inv.Add(v.Def.Id, 1);
+        // Aufkleber lässt sich nicht unbeschädigt ablösen: geht beim Einpacken verloren (Gegenstand trägt keinen Zustand)
+        if (v.Aufkleber != null) _hud.Message($"Aufkleber „{Inventory.Defs[v.Aufkleber].Name}“ beim Einpacken abgerissen.", _now);
+        // Benzin bleibt nicht im Gegenstand: volle Liter zurück ins Gepäck (wie Abzapfen)
+        if (v.Motor && (int)v.Benzin > 0) _player.Inv.Add("benzin", (int)v.Benzin);
+        _vehicles.Remove(v);
+        v.QueueFree();
+        _hud.Message($"{v.Def.Name} aufgehoben.", _now);
+    }
+
+    /// <summary>Gürtel/Rucksack: Tank-Aufkleber auf das Fahrzeug im Blick kleben (Lord 15.12.). true = Gegenstand verbraucht.</summary>
+    private bool ApplySticker(string id)
+    {
+        var v = _player.Riding ?? LookVehicle();
+        if (v == null) { _hud.Message("Auf ein Motorrad schauen, um den Aufkleber anzubringen.", _now); return false; }
+        if (!v.Def.Aufkleber.ContainsKey(id)) { _hud.Message($"Passt nicht auf {v.Def.Name}.", _now); return false; }
+        if (v.Aufkleber == id) { _hud.Message("Dieser Aufkleber klebt schon drauf.", _now); return false; }
+        string alt = v.Aufkleber;
+        v.SetzeAufkleber(id);
+        _hud.Message(alt == null ? $"{Inventory.Defs[id].Name} auf den Tank geklebt." : $"Alten Aufkleber abgekratzt, {Inventory.Defs[id].Name} aufgeklebt.", _now);
+        return true;
+    }
+
+    /// <summary>Gürtel/Rucksack: Fahrzeug 2 m vor der Figur aufstellen (frei und auf Boden), Blickrichtung quer.</summary>
+    private bool PlaceVehicle(string id)
+    {
+        if (!VehicleDef.All.TryGetValue(id, out var def)) return false;
+        if (_player.Riding != null) return false;
+        var cam = _player.Cam;
+        var fwd = -cam.GlobalTransform.Basis.Z; fwd.Y = 0;
+        if (fwd.LengthSquared() < 1e-4f) fwd = Vector3.Forward;
+        fwd = fwd.Normalized();
+        var at = _player.GlobalPosition + fwd * 2f;
+        var hit = Ray(at + Vector3.Up * 2f, at + Vector3.Down * 4f);
+        if (hit.Count == 0) { _hud.Message("Kein Boden zum Abstellen.", _now); return false; }
+        var p = (Vector3)hit["position"] + Vector3.Up * 0.05f;
+        // quer zum Blick abstellen (wie man ein Rad hinstellt)
+        float yaw = MathF.Atan2(-fwd.X, -fwd.Z) + MathF.PI / 2f;
+        var v = SpawnVehicle(def, p, yaw);
+        if (v.TestMove(v.GlobalTransform, Vector3.Up * 0.01f)) { _vehicles.Remove(v); v.QueueFree(); _hud.Message("Kein Platz zum Abstellen.", _now); return false; }
+        _hud.Message($"{def.Name} abgestellt. E aufsteigen, E halten aufheben.", _now);
+        return true;
+    }
+
+    /// <summary>Hinweiszeile beim Blick auf ein Fahrzeug bzw. beim Fahren. Text wird nur neu gebaut, wenn sich eine angezeigte
+    /// ganze Zahl ändert (Code-QS 15.12.: 0 B je Bild, LEISTUNG.md).</summary>
+    private string VehiclePrompt()
+    {
+        if (_player.Riding is Vehicle r)
+        {
+            int kmh = (int)MathF.Round(MathF.Abs(r.Sim.Speed) * 3.6f), pct = (int)MathF.Round(r.Zustand / r.Def.Haltbarkeit * 100f), tank = (int)MathF.Round(r.Benzin * 10f);
+            int key = HashCode.Combine(1, r.GetInstanceId(), kmh, pct, tank);
+            if (key != _vpKey || _vpText == null)
+            {
+                _vpKey = key;
+                _vpText = $"E: Absteigen · {kmh} km/h · Zustand {pct} %" + (r.Motor ? $" · Tank {tank / 10f:0.0}/{r.Def.TankLiter:0} L" : "");
+            }
+            return _vpText;
+        }
+        var v = LookVehicle();
+        if (v == null) return null;
+        int hold = _vehHold == v && _vehHoldT > 0.1f ? (int)(MathF.Min(1f, _vehHoldT / VehiclePickupHold) * 100f) : -1;
+        int t10 = (int)MathF.Round(v.Benzin * 10f);
+        bool tankt = v.Motor && v.Benzin < v.Def.TankLiter - 1f && _player.Inv.Count("benzin") > 0;
+        int k2 = HashCode.Combine(2, v.GetInstanceId(), hold, v.Fahrbereit, t10, tankt, v.FehlendeTeile() is null);
+        if (k2 == _vpKey && _vpText != null) return _vpText;
+        _vpKey = k2;
+        if (hold >= 0) return _vpText = $"{v.Def.Name} aufheben … {hold} %";
+        string tank2 = v.Motor ? $" · Tank {t10 / 10f:0.0}/{v.Def.TankLiter:0} L" + (tankt ? " (tankt beim Aufsteigen)" : "") : "";
+        return _vpText = v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben{tank2}" : $"{v.Def.Name}: nicht fahrbereit (es fehlt {Vehicle.Teil(v.FehlendeTeile() ?? "")}){tank2}";
+    }
+    private int _vpKey; private string _vpText;
+
+    private List<VehicleState> ExportVehicles()
+    {
+        var l = new List<VehicleState>();
+        foreach (var v in _vehicles)
+        {
+            if (!GodotObject.IsInstanceValid(v)) continue;
+            var p = v.GlobalPosition;
+            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Benzin = v.Benzin, Teile = new List<string>(v.Teile), Aufkleber = v.Aufkleber });
+        }
+        return l;
+    }
+
+    private void RestoreVehicles(List<VehicleState> list)
+    {
+        ClearVehicles();
+        if (list == null) return;
+        foreach (var s in list)
+        {
+            if (!VehicleDef.All.TryGetValue(s.Def ?? "", out var def)) continue;
+            var v = SpawnVehicle(def, new Vector3(s.X, s.Y + 0.05f, s.Z), s.Yaw);
+            if (s.Zustand >= 0) v.Zustand = s.Zustand;
+            v.Schmutz = s.Schmutz;
+            if (s.Benzin >= 0f) v.Benzin = MathF.Min(s.Benzin, def.TankLiter);
+            if (s.Teile != null) { v.Teile.Clear(); foreach (var t in s.Teile) v.Teile.Add(t); }
+            if (s.Aufkleber != null) v.SetzeAufkleber(s.Aufkleber);
+        }
+    }
+
+    /// <summary>Neue Welt: ein fahrbereites Fundrad am Startort (Master v19 Kap. 11h: „Fahrzeuge stehen in der Welt als Wrack, als unvollständiger
+    /// Fund oder selten fahrbereit“). Lage fest aus dem Startpunkt, kein Einfluss auf die Weltgenerierung.</summary>
+    private void SpawnStarterBike(Vector3 start)
+    {
+        foreach (var off in new[] { new Vector3(3.0f, 0, -2.0f), new Vector3(-3.0f, 0, -2.0f), new Vector3(2.5f, 0, 3.0f), new Vector3(-2.5f, 0, 3.0f) })
+        {
+            var p = start + off;
+            var hit = Ray(p + Vector3.Up * 3f, p + Vector3.Down * 8f);
+            if (hit.Count == 0) continue;
+            p = (Vector3)hit["position"] + Vector3.Up * 0.05f;
+            var v = SpawnVehicle(VehicleDef.Fahrrad, p, 0.6f);
+            if (!v.TestMove(v.GlobalTransform, Vector3.Up * 0.01f)) return;
+            _vehicles.Remove(v); v.QueueFree();
+        }
+    }
+}
