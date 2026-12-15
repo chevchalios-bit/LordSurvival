@@ -29,3 +29,7 @@ Jedes **nicht private** Gebäude (Gewerbe, Tankstelle, Werkstatt, Amt, Klinik, H
 
 ## Regel „Nicht an Blöcken geizen“ (Lord 15.12. 06:41)
 Jedes Gebäude bekommt alle Blöcke, die es glaubwürdig und detailreich machen, inklusive Varianten (je Block mind. 2–3 Optik-Varianten: sauber, verwittert, beschädigt) und gebäudetypischer Spezialblöcke. Im Zweifel steht ein Block mehr auf der Fehlliste. Die Fehllisten enthalten dafür den Abschnitt „Erweiterung großzügig“ (Nummern WSx-/TKx-). Der Block-Bauer entscheidet über Zusammenlegen, nicht über Streichen.
+
+## Entscheidungen Lord 15.12. 08:07 („Alles ja“)
+1. **Vollblock auch für Scheunen und Nutzbauten** (Scheune, Stall, Schuppen, Hofladen); Wohnhäuser und Hütten bleiben Musterhaus-Bauweise.
+2. **Gasthof (Plan 13) und Bank (Plan 25) bekommen eigene Gebäudearten** (`BuildingKind`-Vergabe nur durch den POI-Designer, nur anhängen): Auftrag an POI-Designer.
