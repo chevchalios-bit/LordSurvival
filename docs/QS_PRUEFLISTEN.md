@@ -226,3 +226,9 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 
 ## Liste L – Lampen (S21, Lord 15.12.)
 - Jede Lampe/Leuchte: Schirm durchsichtig und leicht verschmutzt, Birne/Röhre sichtbar, leuchtet, Strom-Zustand als Datenfeld. Nahbild + Nachtbild. Verstoß = P1. Zeile im QS_CHECK mit Zitat S21.
+
+## Liste W – Spielnachweis (Pflicht ab 15.12. 19:24 Berlin, Lord: „Ja das muss natürlich alles jemand checken“)
+Anlass: 107 animierte Blöcke, im Spiel spielt keiner seinen Clip ab; Tests prüften nur Dateien.
+- Jede Abgabe weist die Funktion IM SPIEL nach (Tür öffnet, Turm dreht/schießt, Lampe leuchtet, Block steht im Katalog und ist platzierbar, Klang kommt aus dem echten Hub, Fahrzeug fährt über Main), nicht nur „Datei/Clip/Test auf Hilfsfunktion vorhanden“.
+- QS_CHECK trägt die Zeile „Spielnachweis“: Weg (Test über den echten Pfad oder Spielbild/Probe), Gegenprobe (Verdrahtung entfernt → rot).
+- Fehlt der Spielnachweis = P1, keine Endfreigabe. Bildsicht allein reicht nicht, wenn nur ein Vorschauszenen-Bild vorliegt (Release-Spielbild nötig).
