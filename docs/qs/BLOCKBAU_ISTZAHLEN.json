@@ -1,19 +1,57 @@
 {
- "stand": "15.12.2026 10:34",
- "aktiv": 743,
- "zurueckgezogen": 109,
+ "stand": "15.12.2026 12:01",
+ "aktiv": 1189,
+ "zurueckgezogen": 149,
  "nur_billboards_emblems": 121,
  "familien": {
-  "Sonstiges": {
-   "bloecke": 120,
-   "basen": 114,
-   "zustaende_je_basis": 1.04,
-   "basen_nur_ein_zustand": 110,
+  "Theken/Gastro": {
+   "bloecke": 449,
+   "basen": 167,
+   "zustaende_je_basis": 2.22,
+   "basen_nur_ein_zustand": 23,
    "zustaende": {
-    "heil": 115,
+    "heil": 154,
+    "verwittert": 144,
+    "beschaedigt": 72,
+    "offen": 66,
+    "zerbrochen": 12,
+    "rostig": 1
+   },
+   "duenne_basen": [
+    "backofen_gross",
+    "barhocker_set",
+    "diner_sitznische",
+    "gelaender_diner",
+    "kuehlraum_wand_ecke",
+    "kuehlraum_wand_gerade",
+    "kuehlraum_wand_sockel",
+    "muelleimer_diner",
+    "supermarkt_kuehlregal",
+    "theke_annahme_ecke_aussen",
+    "theke_annahme_ecke_innen",
+    "theke_apotheke_hv_ecke_aussen",
+    "theke_apotheke_hv_ecke_innen",
+    "theke_baeckerei_glas_ecke_aussen",
+    "theke_baeckerei_glas_ecke_innen",
+    "theke_bank_panzerglas_ecke_aussen",
+    "theke_bank_panzerglas_ecke_innen",
+    "theke_kasse_ecke_aussen",
+    "theke_kasse_ecke_innen",
+    "theke_metzger_vitrine_ecke_aussen",
+    "theke_metzger_vitrine_ecke_innen",
+    "vitrine_pokale",
+    "zellenhocker"
+   ]
+  },
+  "Sonstiges": {
+   "bloecke": 117,
+   "basen": 112,
+   "zustaende_je_basis": 1.03,
+   "basen_nur_ein_zustand": 109,
+   "zustaende": {
+    "heil": 113,
     "beschaedigt": 1,
     "zerbrochen": 1,
-    "schief": 1,
     "offen": 1,
     "zerstoert": 1
    },
@@ -93,7 +131,6 @@
     "panzer_schiessscharte",
     "panzerglas_rahmen",
     "pflanzkasten",
-    "rammschutz_buegel",
     "rollladen",
     "rollladen_sicherheit",
     "sackkarre",
@@ -130,14 +167,47 @@
     "zapfinsel_sockel_ende"
    ]
   },
-  "Dach/Fassade/Wand": {
-   "bloecke": 99,
-   "basen": 97,
-   "zustaende_je_basis": 1.0,
-   "basen_nur_ein_zustand": 97,
+  "Tueren": {
+   "bloecke": 108,
+   "basen": 58,
+   "zustaende_je_basis": 1.76,
+   "basen_nur_ein_zustand": 20,
    "zustaende": {
-    "heil": 98,
-    "leer": 1
+    "heil": 58,
+    "verwittert": 36,
+    "beschaedigt": 12,
+    "offen": 2
+   },
+   "duenne_basen": [
+    "balkontuer_doppel",
+    "balkontuer_glas",
+    "boden_falltuer_stahl",
+    "bunkertuer_doppel",
+    "doppeltuer_laden",
+    "glasfassade_showroom_tuer",
+    "haustuer_holz",
+    "innentuer_holz",
+    "jva_sicherheitstuer",
+    "kellertuer_doppel",
+    "kellertuer_holz",
+    "polizei_zellentuer",
+    "rollladen_tuer",
+    "schiebetuer_automatik",
+    "sicherheitstuer_bunker",
+    "stahltuer_industrie",
+    "tresor_schliessfach",
+    "tresortuer",
+    "zellentuer",
+    "zellentuer_stahl"
+   ]
+  },
+  "Dach/Fassade/Wand": {
+   "bloecke": 96,
+   "basen": 94,
+   "zustaende_je_basis": 1.0,
+   "basen_nur_ein_zustand": 94,
+   "zustaende": {
+    "heil": 96
    },
    "duenne_basen": [
     "ablaufrinne_ecke",
@@ -233,10 +303,7 @@
     "wandbank_180",
     "wandtafel",
     "wanduhr",
-    "wartungsklappe_wand",
-    "werkzeugwand",
-    "werkzeugwand_halb",
-    "werkzeugwand_heruntergerissen"
+    "wartungsklappe_wand"
    ]
   },
   "Vordach/Stuetzen": {
@@ -286,13 +353,12 @@
    ]
   },
   "Industrie/Bau": {
-   "bloecke": 55,
-   "basen": 52,
-   "zustaende_je_basis": 1.02,
-   "basen_nur_ein_zustand": 51,
+   "bloecke": 51,
+   "basen": 49,
+   "zustaende_je_basis": 1.0,
+   "basen_nur_ein_zustand": 49,
    "zustaende": {
-    "heil": 54,
-    "umgekippt": 1
+    "heil": 51
    },
    "duenne_basen": [
     "abbruchhammer",
@@ -314,7 +380,6 @@
     "leiter_holz",
     "mischer_bau",
     "notleiter_rueckenschutz",
-    "radstopper_beton",
     "regal_stahlrahmen",
     "rohr_bogen",
     "rohr_flansch",
@@ -331,7 +396,6 @@
     "stahl_strebe",
     "stahl_strebe_z",
     "stahlkiste_genietet",
-    "stahlregal_lager_teile",
     "stahltreppe_industrie",
     "tafel_stahl_ecke_ol",
     "tafel_stahl_ecke_or",
@@ -348,112 +412,14 @@
     "werkstueckpalette"
    ]
   },
-  "Theken/Gastro": {
-   "bloecke": 50,
-   "basen": 38,
-   "zustaende_je_basis": 1.32,
-   "basen_nur_ein_zustand": 26,
-   "zustaende": {
-    "heil": 37,
-    "zerbrochen": 6,
-    "offen": 6,
-    "rostig": 1
-   },
-   "duenne_basen": [
-    "backofen_gross",
-    "barhocker_set",
-    "diner_sitznische",
-    "diner_theke_chrom_ecke",
-    "diner_theke_chrom_ende",
-    "diner_theke_chrom_gerade",
-    "gelaender_diner",
-    "kuehlraum_wand_ecke",
-    "kuehlraum_wand_gerade",
-    "kuehlraum_wand_sockel",
-    "muelleimer_diner",
-    "supermarkt_kuehlregal",
-    "theke_annahme_ecke",
-    "theke_annahme_ende",
-    "theke_apotheke_hv_ecke",
-    "theke_apotheke_hv_ende",
-    "theke_baeckerei_glas_ecke",
-    "theke_baeckerei_glas_ende",
-    "theke_bank_panzerglas_ecke",
-    "theke_bank_panzerglas_ende",
-    "theke_kasse_ecke",
-    "theke_kasse_ende",
-    "theke_metzger_vitrine_ecke",
-    "theke_metzger_vitrine_ende",
-    "vitrine_pokale",
-    "zellenhocker"
-   ]
-  },
-  "Zaun/Mauer": {
-   "bloecke": 47,
-   "basen": 45,
-   "zustaende_je_basis": 1.04,
-   "basen_nur_ein_zustand": 43,
-   "zustaende": {
-    "heil": 45,
-    "schief": 1,
-    "umgekippt": 1
-   },
-   "duenne_basen": [
-    "bahnuebergang_schranke_2m",
-    "bahnuebergang_schranke_3m",
-    "bahnuebergang_schranke_4m",
-    "betonzaun_sockel_ecke",
-    "betonzaun_sockel_ende",
-    "betonzaun_sockel_gerade",
-    "elektrozaun_pfosten",
-    "gelaender_stahl_ecke",
-    "gitterrost_steg",
-    "jva_gitterwand",
-    "poller_gelb",
-    "poller_pbr",
-    "poller_rotweiss_umgefahren",
-    "poller_verzinkt",
-    "scherengitter",
-    "schranke_komplett",
-    "schranke_sockel",
-    "stacheldraht_spanischer_reiter",
-    "stacheldrahtrolle",
-    "stacheldrahtzaun",
-    "zaun_hof_metall_ecke",
-    "zaun_hof_metall_ende",
-    "zaun_hof_metall_gerade",
-    "zaun_holz_ecke",
-    "zaun_holz_ende",
-    "zaun_holz_gerade",
-    "zaun_industrie_2m_ecke",
-    "zaun_industrie_2m_ende",
-    "zaun_industrie_stacheldraht_ecke",
-    "zaun_industrie_stacheldraht_gerade",
-    "zaun_maschendraht_ecke",
-    "zaun_maschendraht_ende",
-    "zaun_maschendraht_gerade",
-    "zaun_metall_ecke",
-    "zaun_metall_ende",
-    "zaun_metall_gerade",
-    "zaun_metall_hof_2m_ecke",
-    "zaun_metall_hof_2m_ende",
-    "zaun_uebergang_1m_2m",
-    "zaun_wellblech_ecke",
-    "zaun_wellblech_ende",
-    "zaun_wellblech_gerade_flickwerk",
-    "zaun_wellblech_gerade_luecke"
-   ]
-  },
   "Props/Haushalt": {
-   "bloecke": 46,
-   "basen": 43,
-   "zustaende_je_basis": 1.05,
+   "bloecke": 43,
+   "basen": 42,
+   "zustaende_je_basis": 1.0,
    "basen_nur_ein_zustand": 42,
    "zustaende": {
-    "heil": 41,
+    "heil": 40,
     "rostig": 2,
-    "umgekippt": 1,
-    "verbrannt": 1,
     "verwittert": 1
    },
    "duenne_basen": [
@@ -501,16 +467,61 @@
     "verteilerschrank_schmal"
    ]
   },
-  "Schilder/Embleme": {
-   "bloecke": 44,
-   "basen": 34,
-   "zustaende_je_basis": 1.29,
-   "basen_nur_ein_zustand": 27,
+  "Zaun/Mauer": {
+   "bloecke": 36,
+   "basen": 36,
+   "zustaende_je_basis": 1.0,
+   "basen_nur_ein_zustand": 36,
    "zustaende": {
-    "heil": 34,
-    "schief": 5,
-    "umgekippt": 1,
-    "beschaedigt": 1,
+    "heil": 36
+   },
+   "duenne_basen": [
+    "bahnuebergang_schranke_2m",
+    "bahnuebergang_schranke_3m",
+    "bahnuebergang_schranke_4m",
+    "betonzaun_sockel_ecke",
+    "betonzaun_sockel_ende",
+    "betonzaun_sockel_gerade",
+    "elektrozaun_pfosten",
+    "gelaender_stahl_ecke",
+    "gitterrost_steg",
+    "jva_gitterwand",
+    "poller_pbr",
+    "scherengitter",
+    "schranke_komplett",
+    "schranke_sockel",
+    "stacheldraht_spanischer_reiter",
+    "stacheldrahtrolle",
+    "stacheldrahtzaun",
+    "zaun_hof_metall_ecke",
+    "zaun_hof_metall_ende",
+    "zaun_hof_metall_gerade",
+    "zaun_holz_ecke",
+    "zaun_holz_ende",
+    "zaun_holz_gerade",
+    "zaun_industrie_2m_ecke",
+    "zaun_industrie_2m_ende",
+    "zaun_industrie_stacheldraht_ecke",
+    "zaun_industrie_stacheldraht_gerade",
+    "zaun_maschendraht_ecke",
+    "zaun_maschendraht_ende",
+    "zaun_maschendraht_gerade",
+    "zaun_metall_ecke",
+    "zaun_metall_ende",
+    "zaun_metall_gerade",
+    "zaun_metall_hof_2m_ecke",
+    "zaun_metall_hof_2m_ende",
+    "zaun_uebergang_1m_2m"
+   ]
+  },
+  "Schilder/Embleme": {
+   "bloecke": 36,
+   "basen": 29,
+   "zustaende_je_basis": 1.24,
+   "basen_nur_ein_zustand": 24,
+   "zustaende": {
+    "heil": 29,
+    "schief": 4,
     "leer": 1,
     "umgefallen": 1,
     "umgeknickt": 1
@@ -518,9 +529,7 @@
    "duenne_basen": [
     "aushangkasten",
     "notausgang_schild_leucht",
-    "preismast_blank",
     "preisschild_staender",
-    "preisstele_blank",
     "pylon_autohaus",
     "pylon_supermarkt",
     "schild_fassade_ausleger_blau",
@@ -535,7 +544,6 @@
     "schild_hinweis_24h",
     "schild_hinweis_ausfahrt",
     "schild_hinweis_einfahrt",
-    "schild_hinweis_hausnummer",
     "schild_hinweis_motor_aus",
     "schild_hinweis_rauchen_verboten",
     "schild_hof_blau",
@@ -545,16 +553,43 @@
     "wegweiser_gross_b47_pfosten"
    ]
   },
-  "Tankstelle/Werkstatt": {
-   "bloecke": 34,
-   "basen": 32,
-   "zustaende_je_basis": 1.06,
-   "basen_nur_ein_zustand": 31,
+  "Tore/Rolltore": {
+   "bloecke": 32,
+   "basen": 17,
+   "zustaende_je_basis": 1.18,
+   "basen_nur_ein_zustand": 15,
    "zustaende": {
     "heil": 28,
+    "verklemmt": 2,
+    "ausgerissen": 1,
+    "halboffen": 1
+   },
+   "duenne_basen": [
+    "bunkertor_doppel",
+    "feuerwehr_hallentor",
+    "flugplatz_hangar_schiebetor",
+    "garagentor_schwingtor",
+    "garagentor_sektional",
+    "hoftor_doppel",
+    "hoftor_eisen",
+    "rolltor_kasten",
+    "scheunentor_doppel",
+    "schiebetor_werkstatt",
+    "zauntor_holz",
+    "zauntor_maschendraht",
+    "zauntor_metall",
+    "zugbruecke_base",
+    "zugbruecke_rahmen"
+   ]
+  },
+  "Tankstelle/Werkstatt": {
+   "bloecke": 31,
+   "basen": 31,
+   "zustaende_je_basis": 1.0,
+   "basen_nur_ein_zustand": 31,
+   "zustaende": {
+    "heil": 27,
     "verwittert": 3,
-    "aufgebrochen": 1,
-    "leer": 1,
     "rostig": 1
    },
    "duenne_basen": [
@@ -591,58 +626,6 @@
     "zapfsaeule"
    ]
   },
-  "Tore/Rolltore": {
-   "bloecke": 32,
-   "basen": 17,
-   "zustaende_je_basis": 1.18,
-   "basen_nur_ein_zustand": 15,
-   "zustaende": {
-    "heil": 28,
-    "verklemmt": 2,
-    "ausgerissen": 1,
-    "halboffen": 1
-   },
-   "duenne_basen": [
-    "bunkertor_doppel",
-    "feuerwehr_hallentor",
-    "flugplatz_hangar_schiebetor",
-    "garagentor_schwingtor",
-    "garagentor_sektional",
-    "hoftor_doppel",
-    "hoftor_eisen",
-    "rolltor_kasten",
-    "scheunentor_doppel",
-    "schiebetor_werkstatt",
-    "zauntor_holz",
-    "zauntor_maschendraht",
-    "zauntor_metall",
-    "zugbruecke_base",
-    "zugbruecke_rahmen"
-   ]
-  },
-  "Leuchten/Lampen": {
-   "bloecke": 30,
-   "basen": 17,
-   "zustaende_je_basis": 1.59,
-   "basen_nur_ein_zustand": 8,
-   "zustaende": {
-    "heil": 18,
-    "zerbrochen": 8,
-    "defekt": 2,
-    "abgehaengt": 1,
-    "rostig": 1
-   },
-   "duenne_basen": [
-    "haengeleuchte_diner",
-    "hallenleuchte_emaille",
-    "laterne_holz",
-    "leuchtstofflampe_decke",
-    "schottleuchte",
-    "strassenlampe",
-    "warnleuchte",
-    "wartungssteg_lampe"
-   ]
-  },
   "Grabstein/Friedhof": {
    "bloecke": 30,
    "basen": 9,
@@ -658,6 +641,29 @@
    "duenne_basen": [
     "friedhof_mauer_zaun",
     "friedhof_tor_doppel"
+   ]
+  },
+  "Leuchten/Lampen": {
+   "bloecke": 28,
+   "basen": 16,
+   "zustaende_je_basis": 1.56,
+   "basen_nur_ein_zustand": 8,
+   "zustaende": {
+    "heil": 17,
+    "zerbrochen": 7,
+    "defekt": 2,
+    "abgehaengt": 1,
+    "rostig": 1
+   },
+   "duenne_basen": [
+    "haengeleuchte_diner",
+    "hallenleuchte_emaille",
+    "laterne_holz",
+    "leuchtstofflampe_decke",
+    "schottleuchte",
+    "strassenlampe",
+    "warnleuchte",
+    "wartungssteg_lampe"
    ]
   },
   "Fenster/Glas": {
@@ -689,38 +695,6 @@
     "kirche_spitzbogen_fenster",
     "laden_schaufenster",
     "schaufenster_ecke"
-   ]
-  },
-  "Tueren": {
-   "bloecke": 24,
-   "basen": 22,
-   "zustaende_je_basis": 1.09,
-   "basen_nur_ein_zustand": 20,
-   "zustaende": {
-    "heil": 22,
-    "offen": 2
-   },
-   "duenne_basen": [
-    "balkontuer_doppel",
-    "balkontuer_glas",
-    "boden_falltuer_stahl",
-    "bunkertuer_doppel",
-    "doppeltuer_laden",
-    "glasfassade_showroom_tuer",
-    "haustuer_holz",
-    "innentuer_holz",
-    "jva_sicherheitstuer",
-    "kellertuer_doppel",
-    "kellertuer_holz",
-    "polizei_zellentuer",
-    "rollladen_tuer",
-    "schiebetuer_automatik",
-    "sicherheitstuer_bunker",
-    "stahltuer_industrie",
-    "tresor_schliessfach",
-    "tresortuer",
-    "zellentuer",
-    "zellentuer_stahl"
    ]
   },
   "Strasse/Stadt": {
@@ -813,29 +787,50 @@
    "duenne_basen": []
   }
  },
+ "marke_stamm": {
+  "stamm_gesamt": 278,
+  "unter_marke": 275
+ },
+ "unter_marke_familien": {
+  "Dach/Fassade/Wand": 25,
+  "Fenster/Glas": 11,
+  "Sonstiges": 71,
+  "Tankstelle/Werkstatt": 23,
+  "Tueren": 17,
+  "Industrie/Bau": 20,
+  "Strasse/Stadt": 11,
+  "Props/Haushalt": 31,
+  "Kirche": 2,
+  "Leuchten/Lampen": 13,
+  "Tore/Rolltore": 11,
+  "Natur/Garten": 8,
+  "Vordach/Stuetzen": 3,
+  "Zaun/Mauer": 11,
+  "Theken/Gastro": 9,
+  "Grabstein/Friedhof": 1,
+  "Schilder/Embleme": 7,
+  "Kurbel/Tor-Technik": 1
+ },
  "zustaende_gesamt": {
-  "heil": 638,
-  "zerbrochen": 19,
-  "schief": 10,
-  "offen": 10,
+  "heil": 767,
+  "verwittert": 184,
+  "beschaedigt": 90,
+  "offen": 70,
+  "zerbrochen": 24,
   "zerstoert": 8,
-  "beschaedigt": 7,
+  "schief": 7,
   "dunkel": 7,
   "hell": 7,
   "moosig": 7,
   "rostig": 5,
-  "umgekippt": 4,
-  "verwittert": 4,
-  "leer": 3,
   "verklemmt": 2,
   "defekt": 2,
   "verbogen": 2,
   "loch": 1,
   "ausgerissen": 1,
   "halboffen": 1,
-  "aufgebrochen": 1,
   "abgehaengt": 1,
-  "verbrannt": 1,
+  "leer": 1,
   "umgefallen": 1,
   "umgeknickt": 1
  }

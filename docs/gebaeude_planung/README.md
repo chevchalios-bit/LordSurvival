@@ -46,3 +46,11 @@ Stand 15.12. 09:35: BuildingKind für die Doppelungen angelegt (POI-Designer, g9
 
 ## Lord 15.12. 09:25 – Varianten und Zustände
 „Nicht an Blöcken geizen, gerne mehrere Varianten von einem Block in verschiedenen Zuständen.“ Umgesetzt als Zustands-Matrix (heil, verwittert, beschädigt, zerstört, je Art umgekippt/verbrannt/überwuchert) mit mind. 3 Geometrie-Varianten je häufiger Familie, siehe `FEHLLISTE_MASTER.md` Abschnitt 7. Gilt für alle Fehllisten.
+
+## Lord 15.12. 09:30 – Immer Vollblock, Möbel bevorzugt Fab
+Alle Gebäude immer Vollblock (auch Kirche, Krankenhaus, Wohnhäuser). Möbel am liebsten Fab (Modelle, nur lokal). Siehe `FEHLLISTE_MASTER.md` Abschnitt 8.
+
+## Stand 15.12. ~11:30 (Vollgas)
+Neue Blätter: 11 Waffen Falk, 14 Mobilheimpark, 15 Baumarkt, 16 Army Surplus, 17 Schröder Baustoffe, 18 Bahnhof, 49b Haustypen-Tafel (26 Typen, Variationsachsen). Offen: BuildingKind `Station` (POI-Designer), Gleis-Familie (Lords Entscheid).
+
+Blätter 19, 20, 21, 24, 26, 27, 28, 29, 30, 31 am 15.12. ~12:00 ergänzt (Vollgas). Stand: 33 Blätter. Nächste: 33–48, 50–78 (nach Typ gebündelt).

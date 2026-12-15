@@ -43,6 +43,22 @@ def main():
     L += ["", "## Dünne Familien (Nachrüstliste, je Basis nur 1 Zustand), Auszug", ""]
     for f, d in sorted(out["familien"].items(), key=lambda kv: -kv[1]["basen_nur_ein_zustand"])[:8]:
         L.append("- **%s**: %d von %d Basen einzeln, z. B. %s" % (f, d["basen_nur_ein_zustand"], d["basen"], ", ".join(d["duenne_basen"][:10])))
+    # Marke (Lord 15.12.): je Blockstamm mind. 4 Geometrie-Varianten und mind. 3 Zustaende
+    ST = collections.defaultdict(lambda: dict(fam="", basen=set(), z=set()))
+    for f, d in F.items():
+        for b, zz in d["basen"].items():
+            stamm = b.split("_")[0]; ST[stamm]["fam"] = f; ST[stamm]["basen"].add(b); ST[stamm]["z"] |= zz
+    unter = {k: v for k, v in ST.items() if len(v["basen"]) < 4 or len(v["z"]) < 3}
+    out["marke_stamm"] = dict(stamm_gesamt=len(ST), unter_marke=len(unter))
+    L += ["", "## Marke: je Blockstamm mind. 4 Geometrie-Varianten und 3 Zustände (Lord 15.12.)", "",
+          "Blockstamm = erster Namensteil der Basis-ID (Varianten = verschiedene Basen mit diesem Stamm). Aktuell **%d von %d Stämmen unter der Marke**." % (len(unter), len(ST)), "",
+          "| Familie | Stämme | davon unter Marke | Beispiele (Stamm: Varianten/Zustände) |", "|---|---:|---:|---|"]
+    byf = collections.defaultdict(list)
+    for k, v in ST.items(): byf[v["fam"]].append((k, v))
+    for f, lst in sorted(byf.items(), key=lambda kv: -sum(1 for k, v in kv[1] if len(v["basen"]) < 4 or len(v["z"]) < 3)):
+        u = [(k, v) for k, v in lst if len(v["basen"]) < 4 or len(v["z"]) < 3]
+        L.append("| %s | %d | %d | %s |" % (f, len(lst), len(u), ", ".join("%s: %d/%d" % (k, len(v["basen"]), len(v["z"])) for k, v in sorted(u, key=lambda kv: (len(kv[1]["basen"]), len(kv[1]["z"])))[:5])))
+    out["unter_marke_familien"] = {f: sum(1 for k, v in lst if len(v["basen"]) < 4 or len(v["z"]) < 3) for f, lst in byf.items()}
     out["zustaende_gesamt"] = dict(zs.most_common())
     open(os.path.join(HIER, "..", "docs", "qs", "BLOCKBAU_ISTZAHLEN.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
     json.dump(out, open(os.path.join(HIER, "..", "docs", "qs", "BLOCKBAU_ISTZAHLEN.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
