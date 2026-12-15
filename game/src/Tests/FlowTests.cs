@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using LordSurvival.Core;
+using LordSurvival.Physics;
 
 namespace LordSurvival.Tests;
 
@@ -74,5 +75,18 @@ public static partial class TestRunner
         for (int k = 0; k < 2000; k++) for (int q = 0; q < 150; q++) if (f.TryDir(-25f + q * 0.3f, 2f + (k % 7), out _, out _)) hits++;
         double qMs = sw.Elapsed.TotalMilliseconds / 2000;
         Check("Flussfeld: Zeitscheibe und 150 Abfragen je Takt unter 1 ms (Kap. 10d)", buildMs + qMs < 1.0 && f.Rebuilds > rb0, $"Aufbau {buildMs:0.000} ms/Takt, 150 Abfragen {qMs:0.000} ms, {f.Rebuilds - rb0} Neuaufbauten");
+    }
+
+    /// <summary>Kap. 10f/04d: Körperpool nimmt nur die nächsten, hält die Obergrenze, schläfrige zuerst verdrängt.</summary>
+    private static void BodyPoolPolicyTest()
+    {
+        bool[] busy = new bool[4], sl = new bool[4]; float[] d = new float[4];
+        int a = PoolPolicy.Pick(busy, d, sl, 10f);
+        for (int i = 0; i < 4; i++) { busy[i] = true; d[i] = 5f + i * 5f; }   // 5,10,15,20
+        int far = PoolPolicy.Pick(busy, d, sl, 8f);        // voll: der entfernteste (20 m) weicht
+        int none = PoolPolicy.Pick(busy, d, sl, 30f);      // neuer ist der fernste: abgelehnt
+        sl[1] = true;
+        int sleepy = PoolPolicy.Pick(busy, d, sl, 8f);     // Schläfer zuerst
+        Check("Körperpool: frei → Platz, voll → fernster weicht, neuer Fernster abgelehnt, Schläfer zuerst", a == 0 && far == 3 && none == -1 && sleepy == 1, $"{a} {far} {none} {sleepy}");
     }
 }

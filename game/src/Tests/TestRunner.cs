@@ -75,6 +75,7 @@ public static partial class TestRunner
         Run(VfxAtlasWarm);
         Run(ObstaclePushOutCells);
         Run(FlowFieldTest);
+        Run(BodyPoolPolicyTest);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);

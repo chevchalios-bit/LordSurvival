@@ -16,3 +16,7 @@ Ohne Engine (dotnet, Release, 192×192): Aufbau 0,038 ms/Takt, 150 Abfragen 0,01
 
 ## V (Verifikation)
 Neuer Test `FlowFieldTest` (5 Prüfungen): Lücke in fester Wand, zerstörbare Wand durchbrochen, Wand öffnet nach Block-Schaltung, 0 B, Zeitbudget. Einzeln ohne Godot gelaufen: 5/5. `dotnet build` des Spiels: 0 Fehler. **Volle Suite (-- --test) und Rauchtest nicht gelaufen** (Cloud ohne Godot-Editor).
+
+## Stufe 2 (Zwischenstand): Körperpool für Ragdoll-Puppen und Trümmer
+`game/src/Physics/BodyPool.cs`: fester Pool von Jolt-Körpern (Standard 8, einstellbar), nur die Nächsten (MaxDist 40 m), voll → fernster weicht, Schläfer zuerst; Körper ruht 1,5 s → eingefroren (Schlafmodus), nach 12 s frei. Master v19 Kap. 10f „Bei Tod geht die Figur vollständig in die Ragdoll über“, Kap. 10e/10d Obergrenze. Test `BodyPoolPolicyTest` (Auswahlregel) ohne Godot grün.
+**Offen:** Anschluss an Leichen-Darstellung (ZombieRenderer) und an Blockzerstörung ist NICHT verdrahtet; Pool im Spiel ungeprüft (kein Godot in der Cloud). Zombies sind VAT ohne Skelett: die Puppe trägt nur Lage/Neigung der Leiche; echte Gliedmaßen-Ragdoll (PhysicalBone3D) braucht Skelett-Modelle.
