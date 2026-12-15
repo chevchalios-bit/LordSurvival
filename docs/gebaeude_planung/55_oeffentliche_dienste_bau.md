@@ -23,3 +23,6 @@ Bussteigdach-Set (= BF-03), Haltestellenmast, Fahrplankasten, Streusalz-Silo (KE
 | OD-03 | `ls_block_presscontainer_*`, `_altglas_iglu_*`, `_wertstoff_container_*` (5 Farben), `_sperrmuell_haufen_*`, `_annahme_haeuschen_*` | **A** |
 | OD-04 | `ls_block_streusalz_haufen_*`, `_salzsilo_*`, `_verkehrsschild_lager_*`, `_streufahrzeug_deko_*` (Modell) | B |
 | OD-05 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -25,3 +25,6 @@ Drehkreuz, Kassenhaus, Karussell-Set (Plattform, Dach, Pferde, Stangen), Riesenr
 | FL-05 | Wasserbahn: `_wasserbahn_rinne_*`, `_boot_*`, `_becken_*` (leer/Brackwasser) | B |
 | FL-06 | `ls_block_imbissbude_4x4_*`, `_maskottchen_statue_2x2x4` (Motiv [Offen]), `_lampenkette_*`, `_ballonstand_*`, `_schiessbude_deko_*` | B |
 | FL-07 | Ruinen: Karussell eingestürzt, Riesenrad geneigt, Zaunbruch | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

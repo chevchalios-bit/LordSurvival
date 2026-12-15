@@ -22,3 +22,6 @@ Schüssel-Set (3×3), Scheinwerfer-Gitter, Kulissen-Wand, Kamera-Deko, Studio-Vo
 | TV-02 | `ls_block_parabolschuessel_3x3_*` (Boden, Dach; 3 Zustände), `_scheinwerfer_gitter_*`, `_scheinwerfer_*`, `_kulisse_wand_*`, `_nachrichten_pult_*`, `_greenscreen_*` | A |
 | TV-03 | `ls_block_schnittplatz_*`, `_kamera_stativ_*`, `_kabel_trommel_studio_*` (Fab/Deko) | B |
 | TV-04 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

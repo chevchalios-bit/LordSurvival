@@ -23,3 +23,6 @@ Hangartor-Set (große Spannweite, Schiebetor), Windsack, Tower-Aufbau, Pistenlic
 | VL-03 | `ls_block_windsack_mast_*` (3 Zustände), `_tower_aufbau_*`, `_pistenlicht_*`, `_rollweg_decal_*`, `_avgas_saeule_*` | A |
 | VL-04 | `ls_block_flugzeug_unterstand_*`, `_segelflug_winde_deko_*`, `_flugzeug_bremsklotz_*` (Flugzeuge: Modelle nach Freigabe) | B |
 | VL-05 | Ruinen: Hangar eingestürzt | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -25,3 +25,6 @@ Schulfassade-Vollblock, Flurtür-Set (Clips), Treppenhaus-Set (HT-A07), Spinde, 
 | SC-S05 | `ls_block_mensa_ausgabe_theke_*` (Reihe 1,00), `_mensa_tisch_bank_*`, `_tablett_*` | B |
 | SC-S06 | `ls_block_werkstatt_hobelbank_*`, `_drehbank_*`, `_schweisstisch_*` (Berufskolleg; GP-05 teilen) | B |
 | SC-S07 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

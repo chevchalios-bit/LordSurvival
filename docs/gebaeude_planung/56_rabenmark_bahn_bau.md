@@ -22,3 +22,6 @@ Bahnsteig-/Dach-Set (BF-03/04), Gleis-Familie (BF-05), Wartehäuschen Holz/Ziege
 | RM-02 | `ls_block_wartehaeuschen_holz_*`, `_ziegel_*`, `_inseldach_*` (3 Zustände) | A |
 | RM-03 | `ls_block_verladerampe_*`, `_gueterschuppen_wand_*`, `_gleis_*` (BF-05), `_bahnuebergang_*`, `_fussgaengerueberweg_gleis_*` | A |
 | RM-04 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

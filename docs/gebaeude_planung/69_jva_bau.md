@@ -24,3 +24,6 @@ Zellen-Set (PO-02), Gittertüren, Mauer-Vollblock mit Zinnen, Wachturm-Set, Stac
 | JV-04 | `ls_block_hafthaus_wand_vollblock_*`, `_zellentuer_gitter_*` (PO-02), `_gang_gitter_*`, `_aufsicht_station_*`, `_zellenfenster_gitter_*` | **A** |
 | JV-05 | `ls_block_freistunde_hof_*`, `_wäscherei_maschine_*`, `_kuechen_grossgeraet_*`, `_krankenstation_*` | B |
 | JV-06 | Ruinen: Mauer durchbrochen, Turm eingestürzt | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -23,3 +23,6 @@ Tribüne-Set (Stufen, Sitze, Dach), Flutlicht (VE-02), Zaun, Turnhallen-Set (SC-
 | TS-03 | `ls_block_laufbahn_decal_*`, `_flutlichtmast_*` (VE-02), `_kassenhaus_stadion_*` | B |
 | TS-04 | `ls_block_kreishalle_wand_vollblock_*`, `_hallen_tribuene_*`, `_handballtor_*`, `_hallenboden_*` | A |
 | TS-05 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

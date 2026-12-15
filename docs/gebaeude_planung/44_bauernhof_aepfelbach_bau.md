@@ -23,3 +23,6 @@ Rinnen/Regentonne, Scheunentor, Hofladen-Stand, Obstkisten, Mostpresse, Leiter, 
 | AB-A03 | `ls_block_streuobst_baum_*` (Deko-Baum-Varianten, Stütze, Zaun) – ggf. Welt/Vegetation | B |
 | AB-A04 | Ruinen (Mosterei, Scheune) | A |
 Rest über BH-*/SC-*/WH-*.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

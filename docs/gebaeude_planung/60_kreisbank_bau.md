@@ -22,3 +22,6 @@ Tresortür (BN-*), Schalterglas, Geldautomat-Block, Eckturm-Set, Rundbogen-Set, 
 | KB-02 | Tresor/Schalter/Automat aus Blatt 25 (BN-01..15) wiederverwenden, nur Farbe Tannengrün/Gold per Material | A |
 | KB-03 | `ls_block_eckturm_*`, `_rundbogen_portal_*`, `_glasfassade_90er_*` | B |
 | KB-04 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

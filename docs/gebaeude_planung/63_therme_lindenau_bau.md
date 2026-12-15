@@ -23,3 +23,6 @@ Beckenset (FB-02), Rutsche-Segmente, Rutschenturm, Sauna-Set (GG-08), Kegelbahn-
 | TH-04 | `ls_block_kegelbahn_bahn_1x6`, `_kegel_pins_*`, `_kugelruecklauf_*`, `_kegel_anzeige_*` | A |
 | TH-05 | `ls_block_therme_glasfront_*`, `_hallenbad_decke_*`, `_beckenrand_fliese_*` (FB-02 teilen) | A |
 | TH-06 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

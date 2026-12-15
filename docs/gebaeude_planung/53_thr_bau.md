@@ -21,3 +21,6 @@ Hallentore (Clips), Sandsack-Stapel (AS-04), Pumpen-/Aggregat-Deko, Deich-Modell
 | TH-01 | `ls_block_emblem_thr_2x2`, `_schild_thr_*` | **A** |
 | TH-02 | `ls_block_sandsack_stapel_*`, `_deich_modell_*`, `_pumpe_*`, `_notstrom_aggregat_*`, `_schlauch_rolle_*` | A |
 | TH-03 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

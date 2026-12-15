@@ -24,3 +24,6 @@ Kühlturm-Set (Mantel-Segment, Boden, Dampf-Deko), Trafo (Groß/Klein), Portal-M
 | EV-04 | `ls_block_turbine_deko_*`, `_generator_deko_*`, `_kessel_*` (NC-02), `_leitstand_pult_*` | B |
 | EV-05 | `ls_block_hochspannung_mast_*` (Gitter, Linie, Abspannung) mit Welt-Strommasten abgleichen | A |
 | EV-06 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

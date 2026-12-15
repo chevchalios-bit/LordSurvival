@@ -23,7 +23,7 @@ def norm(b):
         for f in b.get('feats',[]):
             f=list(f); 
             k=f[0]
-            if k in('canopy','porch','erker','roofbox','dormer'): f[1]-=mx; f[2]-=my
+            if k in('canopy','porch','erker','roofbox','dormer','equip'): f[1]-=mx; f[2]-=my
             elif k in('chimney','helipad'): f[1]-=mx; f[2]-=my
             nf.append(tuple(f))
         b['feats']=nf
@@ -60,7 +60,13 @@ def draw_level(g,b,ox,oy,sc,L,lamp=True,labels=True):
         elif z<=L<z+v['fl']: rl=v['r'] if L==z else v.get('o',v['r'])
         else: rl=None
         if not rl: continue
-        for n,x,y,w,h in pack(prs(rl),v['x'],v['y'],v['w'],v['h']):
+        names=prs(rl)
+        for _ in range(8):
+            rr=pack(names,v['x'],v['y'],v['w'],v['h'])
+            bad=[r for r in rr if not r[0].startswith('Treppe') and (min(r[3],r[4])<2.5 or r[3]*r[4]<6)]
+            if not bad or len(names)<=1: break
+            names=sorted(names,key=lambda r:r[1]); names=[(names[0][0]+' / '+names[1][0],names[0][1]+names[1][1])]+names[2:] if len(names)>1 else names
+        for n,x,y,w,h in rr:
             X=ox+x*sc;Y=oy+y*sc
             g.rectangle([X,Y,X+w*sc,Y+h*sc],outline=(165,155,145))
             if n.startswith('Treppe'):
@@ -102,6 +108,12 @@ def draw_level(g,b,ox,oy,sc,L,lamp=True,labels=True):
         if s in 'NS': yy=y+(1 if s=='S' else 0); P=[(ox+x*sc,oy+yy*sc),(ox+(x+w)*sc,oy+yy*sc)]
         else: xx=x+(1 if s=='E' else 0); P=[(ox+xx*sc,oy+y*sc),(ox+xx*sc,oy+(y+w)*sc)]
         g.line(P,fill=col,width=max(4,sc//3))
+    for f in b.get('feats',[]):
+        if f[0]=='equip' and f[6]==L:
+            _,x,y,w,h,lab,_l=f[:7]; X=ox+x*sc;Y=oy+y*sc
+            col=(190,150,90) if 'Auto' in lab or 'LKW' in lab else (150,160,175)
+            g.rectangle([X,Y,X+w*sc,Y+h*sc],fill=col,outline=(70,70,80),width=2)
+            g.text((X+w*sc/2,Y+h*sc/2),lab,fill=(30,30,30),font=F(max(7,fs-2),True),anchor='mm',align='center')
     # canopies/porches/chimneys
     for f in b.get('feats',[]):
         if f[0] in('canopy','porch') and L==0:

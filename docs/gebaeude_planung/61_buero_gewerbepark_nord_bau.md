@@ -23,3 +23,6 @@ Hallen-Set, Bürofassade Vollblock, Flachdach-Attika, Foyer-Set, Briefkastenanla
 | BN-N03 | Ruinen | B |
 
 Hallen/Pylon/Büro aus Blättern 28, 42 wiederverwenden.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

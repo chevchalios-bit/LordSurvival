@@ -22,3 +22,6 @@ Showroom-Glasfront (Blatt 12 AB-*), Werkstatt-P5, Rolltore (P2), Prüfgrube-Set,
 | AR-02 | Blöcke aus Blatt 12 (AB-01..14), 22 (KZ/RB/KR), P5 wiederverwenden | A |
 | AR-03 | `ls_block_pruefgrube_*`, `_bremsenpruefstand_*`, `_abgas_messgeraet_*`, `_plaketten_schalter_*` | B |
 | AR-04 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

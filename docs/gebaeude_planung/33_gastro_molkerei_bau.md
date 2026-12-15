@@ -28,3 +28,6 @@ Schiebeluke/Drive-in-Fenster, Containerlook-Wandset, Pavillon-Vordach, Terrassen
 | GR-04 | `ls_block_doenerspiess_deko_1x1`, `_grill_theke_*`, `_stehtisch_1x1`, `_biergarten_garnitur_*` | B |
 | GR-05 | Molkerei: `_milchtank_rampe_*`, `_kaesekessel_2x2`, `_kaeseregal_*`, `_milchkannen_stapel_*`, `_kuehllager_tuer_*`, `_hofverkauf_stand_*` | A |
 | GR-06 | Ruinen je Betrieb | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -24,3 +24,6 @@ Hallen-Set (BM-03..05), Rohbau-Set (Stützen, Deckenplatten, Bewehrung), Kran (T
 | GP-04 | `ls_block_abrissbirne_*`, `_schutt_haufen_*` (Beton/Ziegel/gemischt), `_schuttcontainer_*`, `_abbruchbagger_deko_*` (Modell) | A |
 | GP-05 | `ls_block_schweissplatz_*`, `_stahltraeger_lager_*`, `_muster_tor_*`, `_muster_treppe_stahl_*`, `_gasflaschenwagen_*` | B |
 | GP-06 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

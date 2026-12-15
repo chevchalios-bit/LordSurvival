@@ -21,3 +21,6 @@ Fachwerk/Holz (BK-12), Biergarten-Set, Lichterketten, Zimmertür-Set (FB-04), Ri
 | WE-01 | `ls_block_emblem_eichenblatt_2x2`, `_ausleger_waldhotel_1x1`, `_biergarten_schild_*` | **A** |
 | WE-02 | GH-*-Blöcke (Blatt 13) wiederverwenden; `ls_block_lichterkette_*` (3 Zustände), `_biergarten_garnitur_*` | B |
 | WE-03 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -32,3 +32,6 @@ Blockhaus-Set (HT-01), Hochsitz, Zwinger, Stahlgitter-Mast-Set (Segment, Plattfo
 | FK-05 | Baustelle: `_bauwagen_*`, `_absperrbake_*`, `_kegel_*`, `_schotter_haufen_*`, `_asphalt_fraese_*`, `_baustellenampel_*` | A |
 | FK-06 | Wolfsberg Innen: Vitrine/Regal (WJ-04/05), Werkbank (WJ-07) teilen | B |
 | FK-07 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -36,3 +36,6 @@ Hallenwand/Binder/Tore (BM-03..05), Oberlichtband, Rampenkante, Rinnen/Fallrohre
 | GG-08 | Fitness-Set: `_hantelbank_1x2`, `_kurzhantel_regal_1x1`, `_laufband_1x2`, `_crosstrainer_1x2`, `_multistation_2x2`, `_kursraum_spiegel_wand_*`, `_matten_stapel_*`, `_sauna_ofen_1x1`, `_sauna_bank_holz_*`, `_sauna_wand_holz_vollblock_*`, `_spind_reihe_*` (Fab-Geräte als Alternative) | A |
 | GG-09 | Ruine je Halle: Dach offen, Wandlöcher, Stahlgerippe | A |
 Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

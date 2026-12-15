@@ -22,3 +22,6 @@ Silo-Set (KE-02), Fahrzeugwaage (SB-03), Auffangschacht, Förderschnecke, Elevat
 | LH-02 | `ls_block_silo_getreide_*` aus KE-02 (Höhe 20–25: mehrere Segmente), `_foerderschnecke_*`, `_elevator_turm_*`, `_auffangschacht_*`, `_getreide_haufen_*` | **A** |
 | LH-03 | Hallen (BM-03/04), Waage (SB-03) | A |
 | LH-04 | Ruinen: Silo geplatzt/gekippt | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

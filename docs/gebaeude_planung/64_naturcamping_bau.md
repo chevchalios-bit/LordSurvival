@@ -21,3 +21,6 @@ Holzsteg (CK-02), Feuerstelle (CK-03), Zelte (CK-03), Anschlusssäulen (MH-07), 
 | NA-01 | `ls_block_schild_naturcamping_*` (Austauschtextur), `_holzbank_kreis_*`, `_angelplatz_*` | A |
 | NA-02 | Rest aus Blatt 40 (CK-*) und 14 (MH-*) | B |
 | NA-03 | Ruinen | C |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

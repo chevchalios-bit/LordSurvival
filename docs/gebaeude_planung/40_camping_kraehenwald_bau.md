@@ -23,3 +23,6 @@ Holzsteg-Set (Steg, Geländer, Poller), Rezeption-Theke, Sanitärkabinen (MH-06)
 | CK-03 | `ls_block_schranke_einfahrt_*` (Clip), `_rezeption_kiosk_*`, `_feuerstelle_ring_*`, `_holzstapel_*`, `_zelt_*` (3 Typen, zerrissen) | B |
 | CK-04 | `ls_block_wohnmobil_vorzelt_*`, `_campingstuhl_*`, `_tisch_klapp_*` (Deko) | C |
 | CK-05 | Ruinen / Sanitär verfallen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

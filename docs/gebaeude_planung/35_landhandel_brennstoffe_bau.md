@@ -31,3 +31,6 @@ Hallen-Set (BM-03..05), Silo-Set, Gaskäfig (Gitter + Tor), Tankbehälter, Pelle
 | KE-05 | `ls_block_futtersack_stapel_*`, `_saatgut_regal_2x1`, `_duenger_palette_*`, `_gartenbedarf_regal_*` | B |
 | KE-06 | `ls_block_landtechnik_grube_2x4`, `_werkstattkran_*`, `_traktorreifen_stapel_*`, `_ersatzteil_regal_*` | B |
 | KE-07 | Ruinen: Silo gekippt, Hallendach offen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

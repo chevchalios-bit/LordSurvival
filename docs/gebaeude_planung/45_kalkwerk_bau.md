@@ -23,3 +23,6 @@ Förderband-Set, Brecher, Trichter, Silo (KE-02), Fahrzeugwaage (SB-03), Schotte
 | KW-03 | `ls_block_schotter_haufen_*` (3 Körnungen, Kalk weiß), `_kalkstein_block_*`, `_bruchwand_decal_*` | A |
 | KW-04 | `ls_block_stahlgeruest_*`, `_treppe_stahl_aussen_*`, `_laufsteg_*` | B |
 | KW-05 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

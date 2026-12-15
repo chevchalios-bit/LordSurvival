@@ -24,3 +24,6 @@ Sektionaltore 4×4/5×4 (Clips), Schlauchturm-Set, Hydrant/Wasserentnahme, Übun
 | FW-H04 | Ruinen: Tor verbogen, Halle offen | A |
 
 Rest über Blatt 04 (FW-01..22).
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

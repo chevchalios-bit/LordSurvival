@@ -42,7 +42,18 @@ def prs(lst):
         n,a=s.split(':'); o.append((n,float(a)))
     return o
 def level_rooms(b,lvl,iw,ih):
-    names=prs(b['ke_'] if lvl=='ke' else b[lvl]) ; stair=(iw>=8 and ih>=7 and (b['fl']>1 or b['ke']))
+    names0=prs(b['ke_'] if lvl=='ke' else b[lvl])
+    names=list(names0)
+    for _ in range(8):
+        rr=level_rooms0(b,lvl,iw,ih,names)
+        bad=[r for r in rr if not r[0].startswith('Treppe') and (min(r[3],r[4])<2.5 or r[3]*r[4]<6)]
+        if not bad or len(names)<=2: return rr
+        names=sorted(names,key=lambda r:r[1])
+        a,c=names[0],names[1]
+        names=[(a[0]+' / '+c[0],a[1]+c[1])]+names[2:]
+    return rr
+def level_rooms0(b,lvl,iw,ih,names):
+    stair=(iw>=8 and ih>=7 and (b['fl']>1 or b['ke']))
     rects=[]
     if stair:
         sw,sh=3,4; rects.append(('Treppe/Lift',iw-sw,0,sw,sh))

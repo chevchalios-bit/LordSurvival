@@ -24,3 +24,6 @@ Zellentür/Gittertür (Clips), Gittermaterial, Schranke, Funkmast-Aufsatz, Fahrz
 | PO-04 | `ls_block_schranke_hof_*` (Clip), `_zaun_hof_hoch_*`, `_poller_*`, `_blaulicht_leuchte_*` | B |
 | PO-05 | `ls_block_antenne_dach_*`, `_funkmast_wache_*` | B |
 | PO-06 | Ruinen: Zellen aufgebrochen, Halle eingestürzt | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

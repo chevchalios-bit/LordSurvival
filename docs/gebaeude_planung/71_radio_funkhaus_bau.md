@@ -22,3 +22,6 @@ Gittermast (FK-02), Antennenträger, Abspannseile, Glasscheibe Regie, Schallschu
 | RA-02 | `ls_block_sendemast_gitter_*` (30–40 Höhe: Segmente aus FK-02, Abspannung, Warnleuchten) | **A** |
 | RA-03 | `ls_block_studio_mischpult_2x1`, `_mikrofon_arm_*`, `_regie_scheibe_*`, `_plattenspieler_*`, `_musikarchiv_regal_*`, `_sendetechnik_rack_*` | A |
 | RA-04 | Ruinen: Mast gebrochen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

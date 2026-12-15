@@ -27,3 +27,6 @@ Hallen-Set (BM-03..05), Glasverbinder-Set, Rolltreppe (RC-05), Ausstellungs-Sock
 | MW-05 | `ls_block_kundendienst_theke_*`, `_lieferwagen_rampe_*`, `_montage_werkbank_*` | B |
 | MW-06 | Ruine: Dach/Geschossdecke eingestürzt, Rolltreppe verschüttet | A |
 Fab-Möbel: Wohnzimmer, Schlafzimmer, Küche, Kinder, Büro, Garten in je 3 Stilen (Liste an Asset-Verteiler).
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

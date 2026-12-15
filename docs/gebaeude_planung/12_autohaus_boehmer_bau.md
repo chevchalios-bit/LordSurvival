@@ -36,3 +36,6 @@ Rolltor 3×3/5×4 ✓, Werkstatt-Schiebetor ✓, Sektional-/Schwingtor ✓, Schi
 | AB-12 | `ls_block_autohaus_vordach_stahl_6x2` (P1 Variante breit) | A |
 | AB-13 | Fahrzeuge: **Showroom-/Gebrauchtwagen-Modelle fehlen** (Limousine, Kombi, Kleinwagen, Pickup ✓ roh) → Fab/Fremd nur mit Begründung AAA-Eigenbau nicht machbar | A (Modell) |
 | AB-14 | Ruine: Glasfront zerbrochen (Scherben-Decal + Rahmenreste), eingestürzte Werkstattdecke, umgestürzter Pylon | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

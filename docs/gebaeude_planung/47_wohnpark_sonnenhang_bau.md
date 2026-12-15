@@ -23,3 +23,6 @@ Rohbau-Set (GP-02), Bauzaun/Baucontainer (BU-04), Gerüst-Set (Rohrgerüst, Plan
 | SO-03 | `ls_block_bordstein_*`, `_gehweg_platten_*`, `_wendehammer_*`, `_strassenlaterne_*` (aus), `_hausanschluss_baugrube_*` | A |
 | SO-04 | Haustyp-Sets aus 49b (Rohbau-Zustand je Typ: Mauerwerk, Decke, offenes Dach) | A |
 | SO-05 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -44,3 +44,6 @@ Zapfsäule 1×2 ✓ (nur Nachbar-Tankstelle), Laden-Doppeltür ✓, Schiebetür 
 | ZP-13 | `ls_block_jukebox_1x1`, `ls_block_flipper_1x2` (Deko-Modelle) | C |
 | ZP-14 | Ruine: Lounge-Dach eingestürzt, Pylon umgestürzt, Küche ausgebrannt (Ruß-Decal), Vordach am Boden | A |
 | ZP-15 | Fahrzeuge: Sattelzug ✓ roh (`Semi_Truck_Gameready`), Pkw-Wracks (nur mit Modell), Lkw-Anhänger | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

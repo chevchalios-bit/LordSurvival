@@ -21,3 +21,6 @@ Förderband/Brecher (KW-02), Schotterhaufen (KW-03), Silo (KE-02), Waage (SB-03)
 | BW-01 | `ls_block_schild_basaltwerk_*`, `_kipper_einfahrt_*` | A |
 | BW-02 | `ls_block_basalt_haufen_*` (Basalt dunkel, Sand, Kies), `_basalt_saeulen_*`, `_kipper_verladerampe_*` | A |
 | BW-03 | Rest aus Blatt 45 (KW-*) | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

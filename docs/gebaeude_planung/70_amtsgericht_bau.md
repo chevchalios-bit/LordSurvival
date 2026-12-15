@@ -23,3 +23,6 @@ Säulenportal-Set (LA-03), Sandstein-Vollblock, Freitreppe, Dreiecksgiebel, Geri
 | AG-03 | `ls_block_richterbank_3x1`, `_zeugenstand_*`, `_zuschauerbank_reihe_*`, `_anklagebank_*`, `_gerichts_wappen_wand_*` | A |
 | AG-04 | `ls_block_waage_justitia_relief_2x2`, `_aktenwagen_*`, `_akten_regal_hoch_*` | B |
 | AG-05 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

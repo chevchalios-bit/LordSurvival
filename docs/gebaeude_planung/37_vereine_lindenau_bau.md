@@ -23,3 +23,6 @@ Flutlichtmast, Tribünenbank, Fahnenmast, Pokalvitrine, Zaun Sportplatz, Tor, Ba
 | VE-03 | `ls_block_pokalvitrine_1x2`, `_scheibenwand_deko_*`, `_schiessstand_bahn_deko_*` (keine Waffen), `_vereinsfahne_*` | B |
 | VE-04 | `ls_block_schulungsraum_tafel_*`, `_stuhlreihe_*`, `_verkehrsschild_lehr_*` | B |
 | VE-05 | Ruinen / Sammelstelle-Zustand (Zelte, Absperrband, Feldbetten = BF-08) | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

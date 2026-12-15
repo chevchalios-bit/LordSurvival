@@ -24,3 +24,6 @@ Beckenrand/Beckenwand, Sprungturm, Leiter, Rutsche, Umkleidekabine, Spinde, Zimm
 | FB-04 | `ls_block_hotel_zimmertuer_1x2` (Clip, 3 Nummern per Textur), `_rezeption_theke_*`, `_aufzug_hotel_2x2`, `_kronleuchter_*`, `_gepaeckwagen_*` | A |
 | FB-05 | `ls_block_tagungssaal_buehne_*`, `_stuhlreihe_*`, `_beamer_wand_*`, `_terrasse_wald_*` | B |
 | FB-06 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

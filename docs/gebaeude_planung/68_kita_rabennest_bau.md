@@ -23,3 +23,6 @@ Kindermöbel-Blöcke (Fab niedrig), niedrige Fenster, Spielgeräte (Rutsche, Sch
 | KT-03 | `ls_block_garderobe_niedrig_*`, `_kindertisch_*`, `_kinderstuhl_*`, `_kinderbett_*`, `_wickeltisch_*` (Fab/Block, ½ Block hoch) | B |
 | KT-04 | `ls_block_kita_fenster_niedrig_*`, `_zaun_kita_geschlossen_*` | B |
 | KT-05 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

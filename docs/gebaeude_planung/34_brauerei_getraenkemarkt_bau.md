@@ -24,3 +24,6 @@ Ziegel-Vollblock-Set mit Rundbogen/Gesims/Sockel, Schornstein-Set (4×4), Kupfer
 | BR-04 | `ls_block_pfand_automat_1x1`, `_kistenregal_hoch_*`, `_lastenaufzug_2x2` | B |
 | BR-05 | `ls_block_ausschank_theke_*` (Fass-Zapf, Reihe 1,00), `_stammtisch_*` | B |
 | BR-06 | Ruinen: Schornstein gestürzt, Sudhaus offen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

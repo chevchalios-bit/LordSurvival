@@ -22,3 +22,6 @@ Depot-Familie (DP-*), Bunkertür (KS-02), Schranke (KS-03), Stacheldraht (AS-06)
 | DE-02 | Wachhaus/Schranke/Bunker aus Blättern 08/54 wiederverwenden; `ls_block_kugelfang_wall_*`, `_schiessbahn_markierung_*`, `_zielscheibe_*` (3 Zustände) | A |
 | DE-03 | `ls_block_unterkunft_wand_vollblock_oliv_*`, `_stube_bett_doppelstock_*` (Fab), `_spind_militaer_*`, `_appellplatz_decal_*` | A |
 | DE-04 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -22,3 +22,6 @@ Gerüst-Set (SO-02), rot-weiße Plane (Block, 3 Zustände), Pflastersteinpalette
 | GB-02 | `ls_block_geruest_stapel_*` (Rohre, Böden, Stützen; geordnet/umgestürzt), `_plane_rot_weiss_*` (3 Zustände) | A |
 | GB-03 | `ls_block_pflaster_palette_*` (3 Steinsorten), `_ruettelplatte_deko_1x1`, `_anzuchttisch_*`, `_heckenscheren_wand_*` | B |
 | GB-04 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

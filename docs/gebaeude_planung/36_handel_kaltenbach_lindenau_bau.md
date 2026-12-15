@@ -23,3 +23,6 @@ Supermarkt-Set (SM-*), Gewächshaus (Glas/Alu, 3 Zustände), Pflanztisch, Erdsil
 | GC-01 | `ls_block_gewaechshaus_glas_*` (Wand, Dach, Tür; intakt/zerbrochen/überwuchert), `_pflanztisch_2x1`, `_topf_regal_*`, `_erdsack_stapel_*`, `_erdsilo_*` | **A** |
 | GC-02 | `ls_block_baumschule_feld_decal_*`, `_jungbaum_reihe_*` (Deko), `_giesskanne_*`, `_schlauchtrommel_*` | B |
 | GC-03 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

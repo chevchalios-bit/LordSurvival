@@ -22,3 +22,6 @@ Schließfach-Wand (Reihe), Paketregal, Sortierregal, Briefkasten-Familie 5×, La
 | PA-02 | `ls_block_briefkasten_post_standsaeule_1x1`, `_wand_1x1`, `_doppel_1x1`, `_holzpfosten_1x1`, `_haltestelle_1x1` (je 4 Zustände: heil/verbeult/verrostet/umgestürzt) | **A** |
 | PA-03 | `ls_block_schliessfach_wand_*`, `_paketregal_*`, `_sortierregal_*`, `_paketwaage_*`, `_posthof_rampe_*` | A |
 | PA-04 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -23,3 +23,6 @@ Solarpanel-Set (Dach), Wärmepumpe außen, Kabeltrommel, Dachziegel-Stapel, Holz
 | HW-03 | `ls_block_dachziegel_stapel_*`, `_dachlatten_stapel_*`, `_balken_lager_*`, `_abbund_bock_*`, `_dachstuhl_muster_*`, `_geruest_teile_*` | A |
 | HW-04 | `ls_block_hausgeraete_ausstellung_*` (Waschmaschine, Herd, Kühlschrank Reihe), `_ladentheke_klein_*` | B |
 | HW-05 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -52,3 +52,6 @@ Rolltor 3×3/5×4 ✓ (Halle, je Variante 1–2), Hallentor Feuerwehr 3×3/4×4/
 | FW-20 | `ls_block_stellplatz_markierung_halle` (Gelb-Schwarz-Streifen, Boden Decal) | Decal | B |
 | FW-21 | `ls_block_fassade_klinker_*` (Vollblock, Ziegelrot, Ecken/T/Ende), `_putz_*`, `_sockel_*` | | **A** (Vollblock-Pflicht) |
 | FW-22 | `ls_block_dach_flach_attika_*` (✓ `dach_attika_k1`), `ls_block_oberlicht_lichtband_2x1` (WS-06) | | Halle Flachdach |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

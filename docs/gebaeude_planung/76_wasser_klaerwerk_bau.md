@@ -23,3 +23,6 @@ Beckenwand-Vollblock, Rundbecken-Segmente, Steg-Set, Geländer 1,0, Faulturm-Zyl
 | WK-03 | `ls_block_faulturm_zylinder_*` (3 Zustände), `_wasserturm_*`, `_hochbehaelter_*`, `_filterbecken_*` | A |
 | WK-04 | `ls_block_steg_gitterrost_*`, `_pumpe_gross_*`, `_schieber_*`, `_rechen_*`, `_chlor_tank_*` | B |
 | WK-05 | Ruinen | B |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

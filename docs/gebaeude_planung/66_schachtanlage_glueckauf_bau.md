@@ -23,3 +23,6 @@ Förderturm-Set (Seilscheibe, Gerüst, Schachtdeckel), Grubenwagen, Schienen-Set
 | GL-03 | `ls_block_grubenwagen_*` (Kipp-/Hunt; auch entgleist), `_grubenschiene_*`, `_stollen_ausbau_holz_*` (3 Zustände), `_stollen_mundloch_*`, `_grubenlampe_*` | A |
 | GL-04 | `ls_block_kaue_korb_decke_*`, `_waschkaue_*`, `_halde_haufen_*` | B |
 | GL-05 | Ruinen | A |
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

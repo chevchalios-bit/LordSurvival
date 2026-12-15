@@ -43,3 +43,6 @@ Schaufenster 2×2 ✓, Laden-Doppeltür 2×2 ✓, Scherengitter ✓/Sicherheits-
 
 ## 6. Zustände
 Plan 23. Zusätzlich: Intakt — Notdienst-Licht aus (nichts leuchtet), Rezepte auf Tresen; Zerstört — Schubladenwand gekippt, Glas; Völlig zerstört — Schildrest (Leuchtkasten am Boden).
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

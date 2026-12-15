@@ -40,3 +40,6 @@ Rinnen/Fallrohre, Bahnsteigdach-Set, Bahnhofsuhr, Laternenfamilie (Bahnsteig, Vo
 | BF-10 | `ls_block_decal_graffiti_bahnhof_*` | B |
 | BF-11 | Ruine: Bahnsteigdach teils eingestürzt, Wandlöcher, Zelte zerrissen | A |
 **Offen für POI-Designer:** BuildingKind `Station`. Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.

@@ -38,3 +38,6 @@ Ausleger-/Fassadenschild-Familie (austauschbare Textur), Markisen ✓, Schaufens
 | MP-10 | Fassaden-Altstadt: Putz/Klinker/Fachwerk-Wandset, Erker, Gesimse, Dachgauben (= HT-A01/04) | A |
 | MP-11 | Ruine je Haus: Dach/Wände offen, Schaufenster zerstört | A |
 Möbel: Fab, lokal.
+
+## 6. Maßprüfung Ausstattung
+Ausstattung und Stellflächen nach `MASSPRUEFUNG.md` geprüft (Lord 15.12. 12:03). Pro Raum Maßmarker (Fahrzeug, Hebebühne, Regal, Bett, Bänke …) und Rangierfläche einplanen; Räume < 2,5 m Kantenlänge zusammenlegen. Offene Punkte hier als [Offen] eintragen.
