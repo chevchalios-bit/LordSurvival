@@ -50,3 +50,18 @@ Hauptfaden: nur Kollision anhängen + Upload; Analyse/Netz im Task. Liste P am P
 
 ## Offen
 - Wirkung auf Ziegel/Stahl und großer Wand noch dezent (bewusst, Bild-QS entscheidet), Moos/Nässe, Decal-Satz, CUSTOM0-Kanäle mit Belag-Plan abstimmen (Code-QS P2).
+
+# Runde 2b (Bild-QS P1: Ziegel, Stahl, große Wand nicht sichtbar)
+
+## A – Änderungen (nur block.gdshader)
+- Läufer und Sockel mischen jetzt zur Schmutzfarbe (entsättigt grau-braun, dunkel) statt nur zu multiplizieren: auf rotem, kräftig gemustertem Ziegel und dunklem Stahl wird die Spur so sichtbar.
+- Neu: breite, wolkige Schmutzfahne 0,6–1,4 m unter jeder Abtropfkante (CUSTOM0.a), zusätzlich zu den schmalen Läufern.
+- Stahl/Blech (`metall` > 0,2): Läufer und Sockel als Rostfahnen (rotbraun), dort Metall gesenkt und Rauheit 0,85.
+- Spritzwasserzone 0,2 → 0,7–0,95 m, kräftiger (Faktor ~0,45 + Erdton).
+- Holz/Putz (R2a FREI) werden dadurch ebenfalls etwas kräftiger: Holz-Gegenbild in r2b/.
+
+## V – Bilder
+bilder/TA-endgrafik/stufe6/r2b/: st6_r2b_tafel.jpg (je Zeile links vorher LS_AUS=verwitterung, rechts nachher, 1×-Ausschnitt): Ziegelhaus, Stahlhaus, Ziegelwand 10×4, Holz; Einzelbilder w_*_an/aus_aussen.png (Kamera aussen:-8,2,-9:0,1.4,1, Wand aussen:-3,1.8,-9:0,1.8,0,5). Shaderfehler 0.
+
+## P – Leistung
++ 3 vnoise, 2 mix je Wandpixel außen, keine Texturabfrage. Liste P am PC (A/B LS_AUS=verwitterung) bleibt angemeldet.
