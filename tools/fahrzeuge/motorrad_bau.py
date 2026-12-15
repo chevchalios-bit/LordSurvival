@@ -162,4 +162,6 @@ print('DREIECKE', tris)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True,
                           export_image_format='JPEG', export_jpeg_quality=90)
+from glb_jpeg_strip import fix as jpeg_strip
+jpeg_strip(OUT)   # Blender schreibt ICC-Profile in JPEGs (Asset-Test: keine Fremd-Metadaten)
 print('OK', OUT)

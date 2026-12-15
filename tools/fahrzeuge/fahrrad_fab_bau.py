@@ -15,6 +15,7 @@ import sys, os, math, tempfile
 import bpy
 from mathutils import Vector, Matrix
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 BLEND, TEXDIR, OUT = sys.argv[-3], sys.argv[-2], sys.argv[-1]
 TEX = 2048
@@ -110,4 +111,6 @@ print('DREIECKE', tris)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_animations=False, export_morph=False,
                           export_image_format='JPEG', export_jpeg_quality=90)
+from glb_jpeg_strip import fix as jpeg_strip
+jpeg_strip(OUT)   # Blender schreibt ICC-Profile in JPEGs (Asset-Test: keine Fremd-Metadaten)
 print('OK', OUT)

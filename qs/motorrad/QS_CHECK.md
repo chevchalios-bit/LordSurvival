@@ -45,3 +45,8 @@ Branch `claude/fahrrad` (gleicher Fahrzeug-Code wie das Fahrrad). Auftrag Lord 1
 - M: Radstand 1,48 m, Rad Ø 0,71 m, Lenker 1,35 m, Augen 1,62 m, Spieler 1,80 m.
 - P: 22.555 Dreiecke, Godot-LODs, ab 120 m ausgeblendet; Fahrmodell 0 B je Takt (gleicher Code wie Fahrrad); Release-Messung offen.
 - V: Lord > UL > 7 Days; UL-Motorradrezept nicht gefunden → 7-Days-Aufbau, eigene Zahlen. Gewicht als Gegenstand 40 kg (wie Vorbild tragbar, echt ~120 kg).
+
+## Volle Suite 15.12.
+- Volle Suite headless: 270/271, einziger Fehler „JPEG ohne Fremd-Metadaten“ (Blender schreibt ICC-APP2 in Basisfarb-JPEGs der Fahrzeug-glb).
+  Behoben mit `tools/fahrzeuge/glb_jpeg_strip.py` (ohne Neukodierung, jetzt fest in beiden Bauskripten), Extrakte neu importiert;
+  der Fehlertest (Waffen/Assets-Gruppe) und die Modelltests danach grün. Hash-Tests alter Seeds unverändert.
