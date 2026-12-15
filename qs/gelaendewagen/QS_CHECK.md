@@ -29,3 +29,9 @@ GelaendewagenWerteUndModell (Maße, Fahrer links, ohne Marke), FahrzeugVerdrahtu
 
 ## Offen
 Türen öffnen, Beifahrer, Scheinwerfer (Strom), Schlamm/Spurrillen (Plan Schritt 5), Untergrund-Haftung aus Geländetextur.
+
+
+## Ehrliche Bewertung (Lord-Regel 15.12. 12:09: Mindestmaß 9–10 von 10)
+
+**7/10** – Fährt mit Allrad, Federung, Bremsen und Lenkrad, Marke vollständig entfernt, Probe bestanden. Fehlt für 9: Türen öffnen, Scheinwerfer (Strom), Schaden, Klang, Bildprüfung auf Lords PC; Hände 2,9 cm am Lenkrad (Ziel ≤ 1 cm); Innenraum unverändert aus dem Modell (Lord: erstmal egal).
+Abgabe gilt deshalb als Zwischenstand, nicht als 9–10-Abgabe.

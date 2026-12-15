@@ -34,3 +34,9 @@ Schlamm/Spurrillen und Einsinken (Plan Schritt 5), Untergrund-Haftung aus Gelän
 
 ## Suite 15.12. 13:15
 Volle Suite 276/276 bestanden (frischer Import), inkl. Verdrahtung Motorrad + Quad.
+
+
+## Ehrliche Bewertung (Lord-Regel 15.12. 12:09: Mindestmaß 9–10 von 10)
+
+**8/10** – Vierrad-Physik mit Jolt (Federn, Reifen, Reibungskreis, Allrad, Kippen/Aufrichten), Hände 0 cm, Probe bestanden. Fehlt für 9: Bildprüfung auf Lords PC, Klang, Schmutz-Shader; Schlamm/Spurrillen folgen (in Arbeit).
+Abgabe gilt deshalb als Zwischenstand, nicht als 9–10-Abgabe.
