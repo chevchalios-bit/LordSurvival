@@ -49,3 +49,18 @@ Siehe `FEHLLISTE_01_landtank.md`. Vorhanden (S23 g): Rolltor 3×3, Werkstatt-Sch
 1. [Offen, Lord] S23 i: Kasten-Teile (Preisstele, Poller, Vordachblende, Zapfsäule, Kasse, Schild, „Regal umgekippt“) durch echte 3D-Modelle ersetzen und `PoiTankstelleTest` anpassen? Planer-Empfehlung: **ja** (Anti-Low-Poly S23 b).
 2. [Offen] Lizenzbestätigung Welle-1-Blöcke (`docs/LIZENZEN.md`).
 3. Branch `claude/tankstelle-lord` (v17) ist nur lokal – vor Variantenbau sichern (Thread cmsg_…CDDqt9y… „Sichern“, Lord 15.12.).
+
+## 9. Eigene Blöcke (Pflicht-Einsatz, Lord 15.12.)
+| Eigener Block | Wo | Richtwert |
+|---|---|---|
+| Dachrinnen + Fallrohre | Shop-Traufe, Lager-Pultdach, Waschhalle; Vordach-Rinne am Ende der Module | alle Traufen, ≥2 Fallrohre je Baukörper |
+| Ablaufrinne `ablaufrinne_*` | unter dem Vordach, Waschhallen-Ein-/Ausfahrt | 8–14 m |
+| Tankstellen-Zapfsäule 1×2 | Insel | 2–6 |
+| Animierte Tore: Rolltor 3×3, Sektional-/Schwingtor 3×2, Schiebetor Werkstatt 3×3, Stahltür 1×2, Laden-Doppeltür 2×2, automatische Schiebetür 2×2 (Variante mit Kiosk) | Eingang, Waschhalle, Werkstattbox, Lager | je Variante 3–4 |
+| Markise 3×1 / Laden-Schaufenster 2×2 / Sicherheits-Rollladen | Shopfront | 1–2 / 2–4 / 1–2 |
+| Vordach Stahl/Wellblech (neu, TK-02) + Einbauleuchte | Zapfinseln, Eingang | je Variante ≥1 |
+| Müllcontainer, Klima, Solar, Lüftung | Außen/Dach | 1 / 1–2 / jedes 4. / 1 |
+| Zaun: Maschendraht + Zauntor, Hof-Metallzaun, Holzzaun (V3) | Gasflaschenkäfig-Umfeld, Grundstücksrand | mit Lücken |
+| Leitplanke/Straßenlaterne Peitsche, Parkschein-/Bus-Möbel nicht (kein Lore-Bezug) | Straßenrand | 1–2 Laternen |
+| Gerüst v_doppelt + Tafelteile bb_26 | an der Straße (L312) | 1 |
+| Kanaldeckel, Gitterrost | Vorplatz | je 1–2 |

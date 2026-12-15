@@ -20,3 +20,6 @@ Der Planer liefert je Gebäude ein **Bau-Blatt** und eine **Fehlliste** (Blöcke
 - Master S19 b/c (einmalig vs. wiederholbar, 4–5 Variationen, nie identisch nebeneinander), S19 f (7-Days-Raster als Richtschnur, begründete Abweichung erlaubt), S23 b/c (keine Low-Poly-/Kasten-Platzhalter, keine sinnfreie Deko).
 - Lore wird nicht erfunden. Kennzeichnung: **[Lore]** belegt, **[Plan]** abgeleitet, **[Offen]** Entscheidung nötig. Namen der Lore nur am Lore-Ort.
 - Status-Spalte in Fehllisten: **Katalog ✓** = laut Masterkatalog/KATALOG.md vorhanden; **Roh** = Quelle liegt auf dem PC, noch nicht umgewandelt; **fehlt** = neu zu bauen. „Nicht verifiziert“ = Planer konnte die Datei nur über Katalogtext, nicht im Spielstand prüfen (Asset-Verteiler gegenprüfen).
+
+## Regel „Eigene Blöcke aktiv nutzen“ (Lord 15.12. 06:26)
+Unsere eigenen Blöcke, die 7 Days nicht hat (Regenrinnen, Fallrohre, animierte GLB-Tore/-Fenster, Billboards/Gerüstblöcke, Schilder, Zäune, Vordächer, Lüftung, Klima, Solar, Ablaufrinnen usw.), werden in **jedem** Bau-Blatt aktiv eingeplant, wo sie passen. Jedes Bau-Blatt führt dazu den Abschnitt „Eigene Blöcke (Pflicht-Einsatz)“ mit Stückzahl-Richtwert je Variante. Der Bauer darf sie nicht weglassen, ohne Begründung im QS_CHECK.

@@ -59,3 +59,19 @@ Umfeldring (Altreifen, Teile, Kanister), Zaun mit Lücken, Zuweg, vernagelte Fen
 3. [Offen] Traktor-/Oldtimer-Modell (Asset-Suche), Hebebühne mit Fahrzeug.
 4. Namen: bb_45-Tafel „Rudi“ nur am Lore-Ort.
 5. Master-Abgleich laut Mega-Prompt-Lückenliste: Plan-Datei vor Tier/Dramaturgie lesen; Bildpflicht (Grundrisse je Geschoss, Spielbilder vorher/nachher, 7-Days-Vergleich mit Werkstatt-POIs aus `poi/referenz_7days/AUSWERTUNG_7DAYS_POIS.md` – nicht vom Planer ausgewertet).
+
+## 9. Eigene Blöcke (Pflicht-Einsatz, Lord 15.12.)
+Gilt zusätzlich zu den Basisblöcken (Dachrinne Basis-Code, siehe Block-Designer-Plan). Richtwert je Gebäude:
+| Eigener Block | Wo | Richtwert |
+|---|---|---|
+| Dachrinnen (gerade/Ecke/Ende) + Fallrohr (gerade/Knie/Auslauf) | Traufe Halle, Büro, Anbau; Fallrohr endet ≤2 cm über Boden oder in Regentonne | rund um alle Traufen, ≥2 Fallrohre je Baukörper |
+| Ablaufrinne (gerade/Ecke/T) `ablaufrinne_*` | Hallentor-Vorzone, Hof | 6–12 m |
+| Animierte Tore/Türen: Rolltor, Schiebetor, Sektionaltor, Stahltür | Halle, Lager | je Variante 1–2 Tore + 2 Türen |
+| Sicherheits-Rollladen 2×2 | Büro-/Lagerfenster | 1–2 |
+| Vordach Wellblech/Stahl (neu, WS-01/02) | V5 Hauptdach, V3 Anbau, Bürotür | je Variante ≥1 |
+| Lüftung gerade/Bogen/Ende, Dach-Oberlicht-Klappe, Lichtband | Dach/Halle | 1–3 Lüfter, Oberlicht |
+| Klima-Außengerät, Solarpanel (jedes 4. Haus), Zähler-/Gaskasten | Außenwand/Dach | Klima 1–2 |
+| Hof-Metallzaun 2 m, Hoftor 3×2, Maschendraht-Zauntor | Grundstücksrand | umlaufend mit Lücken |
+| Gerüst + Tafelteile (bb_45 Holz) | Straße vor dem Lot | 1 |
+| Kanaldeckel, Müllcontainer, Wartungsklappe, Gitterrost-Steg (Grubenabdeckung) | Hof/Halle | je 1–2 |
+| Fliese Wand/Boden (WC) | WC | 1 Raum |
