@@ -69,6 +69,7 @@ public sealed class SaveData
     public int Kills;
     public PlayerXp Xp;              // R-X1 Erfahrung/Stufe (fehlt in alten Ständen → aus Kills nachgerechnet)
     public BloodMoonState BloodMoon;
+    public LordSurvival.Power.PowerWorld.State Power;   // Strom, Fallen, Geschütze (Kap. 11 Netz, 10g; fehlt in alten Ständen = leeres Netz)
     public List<BackpackRec> Backpacks = new();
     public string WeatherTarget;
     public string WarningText;
@@ -95,6 +96,8 @@ public sealed class SaveData
     public StationState Hand;
     public List<BuildRec> Builds = new();
     public List<StationState> Stations = new();
+    /// <summary>Fahrzeuge in der Welt (Master v19 Kap. 11, ab Fahrrad 15.12.); fehlt in alten Ständen = keine.</summary>
+    public List<VehicleState> Vehicles = new();
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;

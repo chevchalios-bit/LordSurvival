@@ -1,0 +1,84 @@
+using System;
+using System.Linq;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.Vehicles;
+
+namespace LordSurvival.Tests;
+
+/// <summary>Prüfungen Vierrad-Physik und Quad (Plan „Fahrzeugphysik à la SnowRunner“ Schritt 3; Master v19 Kap. 11a, 11h, 11i).</summary>
+public static partial class TestRunner
+{
+    // Master v19 Kap. 11a: „Jedes Fahrzeug erhält eigene Masse, Schwerpunktlage, Radstand, Antrieb, Lenkeinschlag und Bremsleistung.“
+    private static void VierradPhysikKern()
+    {
+        var d = VehicleDef.Quad; float m = d.MasseKg + 80f, g = TwoWheelSim.G;
+        // Feder: in Ruhe (halber Federweg, ohne Tempo) trägt jedes Rad ein Viertel; Dämpfer wirkt gegen Bewegung; Anschlag; nie Zug
+        float ruhe = VierradPhysik.Radlast(d, m, d.Federweg, 0f);
+        bool feder = MathF.Abs(ruhe - m * g / 4f) < 1f && VierradPhysik.Radlast(d, m, d.Federweg, 0.5f) > ruhe && VierradPhysik.Radlast(d, m, 0.001f, -2f) == 0f
+            && VierradPhysik.Radlast(d, m, 2f * d.Federweg, 0f) > 2.2f * ruhe;
+        float hz = MathF.Sqrt(VierradPhysik.Federrate(d, m) / (m / 4f)) / (2f * MathF.PI);
+        bool frequenz = hz > 1.0f && hz < 2.5f;   // Pkw/ATV 1–2 Hz
+        // Reifen: Seitenkraft gegen das Quergleiten, Maximum bei ~8°, darüber Rutschen; im Stand begrenzt (kein Zittern)
+        float fz = 1000f;
+        float f2 = VierradPhysik.Seitenkraft(10f, 10f * MathF.Tan(0.035f), fz, 1f, 90f, 1f / 120f);
+        float f8 = VierradPhysik.Seitenkraft(10f, 10f * MathF.Tan(0.14f), fz, 1f, 90f, 1f / 120f);
+        float f30 = VierradPhysik.Seitenkraft(10f, 10f * MathF.Tan(0.5f), fz, 1f, 90f, 1f / 120f);
+        float fStand = VierradPhysik.Seitenkraft(0f, 0.01f, fz, 1f, 90f, 1f / 120f);
+        bool reifen = f2 < 0 && f8 < f2 && MathF.Abs(f8 + fz) < 5f && MathF.Abs(f30) < MathF.Abs(f8) && MathF.Abs(f30) >= 0.85f * fz - 1f
+            && MathF.Abs(fStand) <= 0.01f * 90f * 120f * 0.8f + 1e-3f && VierradPhysik.Seitenkraft(10f, -1f, fz, 1f, 90f, 1f / 120f) > 0;
+        // Reibungskreis: Bremsen + Lenken teilen die Haftung
+        float fl = 900f, fq = -900f; float k = VierradPhysik.Reibungskreis(ref fl, ref fq, fz, 1f);
+        bool kreis = k < 1f && MathF.Abs(MathF.Sqrt(fl * fl + fq * fq) - fz) < 0.5f;
+        // Antrieb: Leistungsgrenze, Regler bei Höchsttempo, Vollgas schneller
+        bool antrieb = VierradPhysik.Antrieb(d, 1f, 0f, false) == d.Zugkraft && VierradPhysik.Antrieb(d, 1f, d.Tempo + 0.1f, false) == 0f
+            && VierradPhysik.Antrieb(d, 1f, d.Tempo + 0.1f, true) > 0f && MathF.Abs(VierradPhysik.Antrieb(d, 1f, 10f, true) - d.LeistungKW * 100f) < 1f
+            && VierradPhysik.Antrieb(d, 0f, 5f, false) == 0f;
+        // Ackermann: kurveninneres Rad schlägt stärker ein
+        var (l, r) = VierradPhysik.Ackermann(0.3f, d.Radstand, d.Spur);
+        var (l2, r2) = VierradPhysik.Ackermann(-0.3f, d.Radstand, d.Spur);
+        bool acker = l > 0.3f && r < 0.3f && r > 0f && MathF.Abs(r2 + l) < 1e-4f && MathF.Abs(l2 + r) < 1e-4f && VierradPhysik.Ackermann(0f, 1.4f, 0.8f) == (0f, 0f);
+        // Untergrund: Schlamm nass deutlich weniger Haftung als Asphalt trocken
+        bool grund = VierradPhysik.Untergrund(1f, 0f, 0f) == 1f && VierradPhysik.Untergrund(1f, 1f, 1f) < 0.5f && VierradPhysik.Untergrund(1f, 0.5f, 0f) < 1f;
+        Check("Vierrad-Physik: Feder/Dämpfer, Reifen (Schräglauf, Reibungskreis), Antrieb, Ackermann, Untergrund", feder && frequenz && reifen && kreis && antrieb && acker && grund,
+            $"Feder {feder} ({ruhe:0} N in Ruhe, {hz:0.00} Hz), Reifen {reifen} (2° {f2:0} N, 8° {f8:0} N, 30° {f30:0} N, Stand {fStand:0.0} N), Kreis {kreis}, Antrieb {antrieb}, Ackermann {acker} ({Mathf.RadToDeg(l):0.0}°/{Mathf.RadToDeg(r):0.0}°), Untergrund {grund}");
+    }
+
+    // Master v19 Kap. 11h: Klassen unterscheiden sich spürbar; 11i: Pflichtteile; Herstellen wie Motorrad an der Werkbank
+    private static void QuadWerteUndModell()
+    {
+        var q = VehicleDef.Quad; var m = VehicleDef.Motorrad;
+        bool werte = q.Raeder == 4 && q.Klasse == VehicleClass.Quad && q.MasseKg > m.MasseKg * 2f && q.Stauraum > m.Stauraum && q.Treibstoff
+            && q.Spur > 0.6f && q.TempoSprint > m.TempoSprint && q.Schwerpunkt < q.Spur && VehicleDef.All.ContainsKey("quad");
+        // Kippgrenze statisch (Spur/2 ÷ Schwerpunkt) liegt über der Querbeschleunigung der Lenkhilfe (0,5 g)
+        bool kipp = q.Spur * 0.5f / q.Schwerpunkt > 0.5f * 1.3f;
+        var ids = new[] { "quad", "quadrahmen", "quadrad" };
+        bool items = ids.All(i => Inventory.Defs.ContainsKey(i) && LordSurvival.World.Trade.Value.ContainsKey(i) && Craft.All.Any(r => r.Out.id == i)) && Player.Usable.Contains("quad");
+        var rq = Craft.All.First(r => r.Out.id == "quad");
+        bool rezept = rq.Station == StationKind.Werkbank && rq.In.Any(x => x.id == "quadrad" && x.n == 4) && rq.In.Any(x => x.id == "motorradmotor");
+        bool glb = ResourceLoader.Exists(q.Modell);
+        string knoten = "Modell fehlt";
+        bool modell = false;
+        if (glb)
+        {
+            var n = GD.Load<PackedScene>(q.Modell).Instantiate<Node3D>();
+            var namen = new[] { "Rad_VL", "Rad_VR", "Rad_HL", "Rad_HR", "Lenkung", "Griff_L", "Griff_R", "Sitz" };
+            var fehlt = namen.Where(x => n.FindChild(x, true, false) == null).ToList();
+            Vector3 P(string x) { var o = (Node3D)n.FindChild(x, true, false); var t = o.Transform; for (var p = o.GetParent() as Node3D; p != null && p != n; p = p.GetParent() as Node3D) t = p.Transform * t; return t.Origin; }
+            if (fehlt.Count == 0)
+            {
+                float rs = P("Rad_VL").DistanceTo(P("Rad_HL")), spur = P("Rad_VL").DistanceTo(P("Rad_VR")), rr = P("Rad_VL").Y;
+                bool vorn = P("Rad_VL").Z < P("Rad_HL").Z && P("Rad_VL").X < P("Rad_VR").X;   // vorn −Z, links −X
+                bool griffe = ((Node3D)n.FindChild("Lenkung", true, false)).FindChild("Griff_L", true, false) != null;
+                modell = MathF.Abs(rs - q.Radstand) < 0.03f && MathF.Abs(spur - q.Spur) < 0.03f && MathF.Abs(rr - q.Radradius) < 0.02f && vorn && griffe;
+                knoten = $"Radstand {rs:0.000}, Spur {spur:0.000}, Radradius {rr:0.000}, vorn/links {vorn}, Griffe an Lenkung {griffe}";
+            }
+            else knoten = "fehlend: " + string.Join(",", fehlt);
+            n.Free();
+        }
+        // Teile: Pflichtteile wie Motorrad, Fahrzeug ohne Batterie fährt nicht
+        var v = new Vehicle(); v.Init(q); v.Teile.Remove("batterie"); bool teile = !v.Fahrbereit && v.Motor && MathF.Abs(v.Benzin - q.TankLiter * 0.5f) < 1e-3f; v.Free();
+        Check("Quad: Werte, Kippgrenze, Gegenstände/Rezept, Modellknoten und Maße, Teile", werte && kipp && items && rezept && modell && teile,
+            $"Werte {werte}, Kipp {kipp} ({q.Spur * 0.5f / q.Schwerpunkt:0.00} g), Gegenstände {items}, Rezept {rezept}, Modell {modell} ({knoten}), Teile {teile}");
+    }
+}

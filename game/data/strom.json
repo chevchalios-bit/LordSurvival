@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "quelle": "Undead Legacy 2.7 Config (blocks.xml, recipes.xml, Custom/blocks_doors.xml, gelesen 15.12.2026 auf Lords PC, nur lesen); fehlende UL-Werte aus 7 Days to Die (markiert vd7); Windkurve aus Lords Mod zz_UL_WindStrom (Lord > UL).",
+  "takt_hz": 10,
+  "leitung": { "max_laenge_m": 14, "quelle": "vd7: Elektrozaun 14 Blöcke zwischen Pfosten; Kabel allgemein wie Relais-Abstand" },
+  "prioritaet": { "tuer": 0, "licht": 1, "sensor": 1, "schalter": 0, "relais": 0, "geschuetz": 2, "falle": 2, "station": 3, "geraet": 3 },
+
+  "erzeuger": [
+    { "id": "generator_benzin_1", "name": "Benzingenerator Stufe 1", "art": "generator", "leistung_w": 200, "tank_max": 10, "verbrauch_je_s_voll": 0.0005, "ul": "ulmGeneratorGasoline_1", "station": "werkbank_1" },
+    { "id": "generator_benzin_2", "name": "Benzingenerator Stufe 2", "art": "generator", "leistung_w": 300, "tank_max": 25, "verbrauch_je_s_voll": 0.00125, "ul": "ulmGeneratorGasoline_2", "station": "werkbank_1" },
+    { "id": "generator_benzin_2b", "name": "Benzingenerator Stufe 2 (stark)", "art": "generator", "leistung_w": 500, "tank_max": 20, "verbrauch_je_s_voll": 0.001, "ul": "ulmGeneratorGasoline_2b", "station": "werkbank_2" },
+    { "id": "generator_benzin_3", "name": "Benzingenerator Stufe 3", "art": "generator", "leistung_w": 1000, "tank_max": 100, "verbrauch_je_s_voll": 0.005, "ul": "ulmGeneratorGasoline_3", "station": "werkbank_2" },
+    { "id": "generator_benzin_4", "name": "Benzingenerator Stufe 4", "art": "generator", "leistung_w": 2000, "tank_max": 100, "verbrauch_je_s_voll": 0.005, "ul": "ulmGeneratorGasoline_4", "station": "werkbank_2" },
+    { "id": "generator_benzin_5", "name": "Benzingenerator Stufe 5", "art": "generator", "leistung_w": 4000, "tank_max": 200, "verbrauch_je_s_voll": 0.01, "ul": "ulmGeneratorGasoline_5", "station": "werkbank_3" },
+    { "id": "generator_benzin_6", "name": "Benzingenerator Stufe 6", "art": "generator", "leistung_w": 5000, "tank_max": 250, "verbrauch_je_s_voll": 0.0125, "ul": "ulmGeneratorGasoline_6", "station": "werkbank_3" },
+    { "id": "generator_benzin_7", "name": "Industriegenerator", "art": "generator", "leistung_w": 10000, "tank_max": 500, "verbrauch_je_s_voll": 0.025, "ul": "ulmGeneratorGasoline_7", "station": "werkbank_3" },
+    { "id": "solar_schrott", "name": "Schrott-Solarmodul", "art": "solar", "leistung_w": 25, "ul": "ulmGeneratorSolarScrap", "station": "werkbank_3" },
+    { "id": "solar_klein", "name": "Solarmodul klein", "art": "solar", "leistung_w": 25, "ul": "ulmGeneratorSolarSmall", "station": "werkbank_3" },
+    { "id": "solar_mittel", "name": "Solarmodul mittel", "art": "solar", "leistung_w": 50, "ul": "ulmGeneratorSolarMedium", "station": "werkbank_3" },
+    { "id": "solar_gross", "name": "Solarmodul groß", "art": "solar", "leistung_w": 100, "ul": "ulmGeneratorSolarLarge", "station": "werkbank_3" },
+    { "id": "solar_xl", "name": "Solarfeld", "art": "solar", "leistung_w": 300, "ul": "ulmGeneratorSolarXL", "station": "werkbank_3" },
+    { "id": "wind_klein", "name": "Windrad klein", "art": "wind", "leistung_w": 5, "ul": "ulmGeneratorWindSmall", "station": "werkbank_1" },
+    { "id": "wind_mittel", "name": "Windrad mittel", "art": "wind", "leistung_w": 10, "ul": "ulmGeneratorWindMedium", "station": "werkbank_1" },
+    { "id": "wind_gross", "name": "Windrad groß", "art": "wind", "leistung_w": 25, "ul": "ulmGeneratorWindLarge", "station": "werkbank_2" },
+    { "id": "wind_xl", "name": "Windkraftanlage", "art": "wind", "leistung_w": 50, "ul": "ulmGeneratorWindXL", "station": "werkbank_3" }
+  ],
+
+  "batterien": [
+    { "id": "batterie_auto", "name": "Autobatterie-Speicher", "ausgang_w": 250, "kapazitaet_wmin": 33000, "lade_rate": 0.1, "entlade_rate": 0.1, "ul": "ulmGeneratorBatteryCar", "station": "werkbank_1" },
+    { "id": "batterie_block", "name": "Batterieblock", "ausgang_w": 750, "kapazitaet_wmin": 100000, "lade_rate": 0.1, "entlade_rate": 0.1, "ul": "ulmGeneratorBatterySingle", "station": "werkbank_2" },
+    { "id": "batterie_cluster", "name": "Batteriespeicher-Schrank", "ausgang_w": 2500, "kapazitaet_wmin": 600000, "lade_rate": 0.1, "entlade_rate": 0.1, "ul": "ulmGeneratorBatteryCluster", "station": "werkbank_3", "mehrblock": [1, 2, 2] }
+  ],
+
+  "wind": {
+    "quelle": "Lords Mod zz_UL_WindStrom 1.0.0 (Leistung ~ Wind hoch 3, Sturmabschaltung, Höhenbonus)",
+    "kurve": [[0, 0], [5, 0], [10, 0.01], [20, 0.12], [25, 0.24], [30, 0.42], [35, 0.67], [40, 1.0], [65, 1.0]],
+    "sturm_aus": 65, "sturm_wieder_an": 55,
+    "hoehe_bonus_ab_m": 61, "hoehe_bonus_voll_m": 122, "hoehe_bonus_max": 0.3
+  },
+
+  "verbraucher": [
+    { "id": "licht", "name": "Lampe (jede mit braucht_strom)", "art": "licht", "bedarf_w": 5, "ul": "ulmLight*Player RequiredPower 5" },
+    { "id": "strassenlampe", "name": "Straßenlaterne", "art": "licht", "bedarf_w": 5, "ul": "ulmStreetLight01Player" },
+    { "id": "scheinwerfer", "name": "Scheinwerfer", "art": "licht", "bedarf_w": 60, "ul": "ulmSpotlightScrapPlayer" },
+    { "id": "tuer_strom", "name": "Stromtür/-tor (Stahl, schwer)", "art": "tuer", "bedarf_w": 5, "ul": "ULM_PoweredDoor RequiredPower 5 (Custom/blocks_doors.xml)" },
+    { "id": "schalter", "name": "Schalter", "art": "schalter", "bedarf_w": 0, "ul": "switch (vd7 1 W, UL ohne Bedarf)" },
+    { "id": "relais", "name": "Kabelrelais", "art": "relais", "bedarf_w": 0, "ul": "ulmElectricWireRelay" },
+    { "id": "zeitschaltung", "name": "Zeitschaltrelais", "art": "zeit", "bedarf_w": 1, "ul": "electrictimerrelay (vd7 1 W)" },
+    { "id": "bewegungsmelder", "name": "Bewegungsmelder", "art": "sensor", "bedarf_w": 5, "reichweite_m": 10, "kegel_grad": 90, "ul": "motionsensor (vd7 5 W)" },
+    { "id": "druckplatte", "name": "Druckplatte", "art": "sensor", "bedarf_w": 2, "ul": "pressureplate (vd7 2 W)" },
+    { "id": "stolperdraht", "name": "Stolperdraht", "art": "sensor", "bedarf_w": 3, "ul": "tripwirepost (vd7 3 W)" },
+    { "id": "terminal", "name": "Stromterminal (Netzanzeige)", "art": "geraet", "bedarf_w": 10, "ul": "ulmElectricTerminal" },
+    { "id": "ladestation", "name": "Ladestation", "art": "station", "bedarf_w": 50, "ul": "ulmStationItemChargerPowered" },
+    { "id": "e_herd", "name": "Elektroherd", "art": "station", "bedarf_w": 500, "ul": "ulmStationStoveRetroPowered" },
+    { "id": "tischsaege", "name": "Tischsäge", "art": "station", "bedarf_w": 200, "ul": "ulmStationTableSawPowered" },
+    { "id": "betonmischer_strom", "name": "Betonmischer elektrisch", "art": "station", "bedarf_w": 120, "ul": "ulmStationCementMixerPowered" },
+    { "id": "recycler", "name": "Recycler", "art": "station", "bedarf_w": 120, "ul": "ulmStationRecycler_1" },
+    { "id": "klimageraet", "name": "Klimagerät/Heizlüfter", "art": "geraet", "bedarf_w": 100, "ul": "ulmAirConditionerPowered" },
+    { "id": "wasser_kondensator", "name": "Wasserkondensator", "art": "geraet", "bedarf_w": 50, "ul": "ulmCollectorWaterCondenserPowered" },
+    { "id": "pflanzenlampe", "name": "Pflanzenlampe", "art": "geraet", "bedarf_w": 25, "ul": "ulmPlantGrowLightPowered" },
+    { "id": "fernseher", "name": "Röhrenfernseher", "art": "geraet", "bedarf_w": 60, "ul": "ulmTvCRTPlayer" }
+  ],
+
+  "fallen": [
+    { "id": "klingenfalle_1", "name": "Klingenfalle", "art": "klinge", "bedarf_w": 20, "schaden": 20, "schaden_erhalten": 4, "hp": 2500, "radius_m": 1.4, "intervall_s": 0.5, "ul": "bladeTrap (vd7 20 W, Werte Stufe 1 aus UL-Stufe 2 abgeleitet)", "modell": "ls_block_klingenfalle_3x1" },
+    { "id": "klingenfalle_2", "name": "Klingenfalle verstärkt", "art": "klinge", "bedarf_w": 50, "schaden": 23, "schaden_erhalten": 4, "hp": 5000, "radius_m": 1.4, "intervall_s": 0.5, "ul": "ulmBladeTrap2", "modell": "ls_block_klingenfalle_3x1" },
+    { "id": "klingenfalle_3", "name": "Klingenfalle Panzerstahl", "art": "klinge", "bedarf_w": 100, "schaden": 26, "schaden_erhalten": 4, "hp": 10000, "radius_m": 1.4, "intervall_s": 0.5, "ul": "ulmBladeTrap3", "modell": "ls_block_klingenfalle_3x1" },
+    { "id": "elektrozaun_1", "name": "Elektrozaunpfosten", "art": "zaun", "bedarf_w": 5, "schaden": 6, "schock_s": 4, "immun_s": 1.5, "schaden_erhalten": 1, "hp": 200, "aus_unter_hp": 50, "spannweite_m": 14, "breite_m": 0.5, "ul": "electricfencepost (vd7)", "modell": "ls_block_elektrozaun_pfosten_1x2" },
+    { "id": "elektrozaun_2", "name": "Elektrozaunpfosten verstärkt", "art": "zaun", "bedarf_w": 5, "schaden": 6, "schock_s": 4, "immun_s": 1.5, "schaden_erhalten": 0.5, "hp": 2500, "aus_unter_hp": 50, "spannweite_m": 14, "breite_m": 0.5, "ul": "ulmElectricFencePost2", "modell": "ls_block_elektrozaun_pfosten_1x2" },
+    { "id": "elektrozaun_3", "name": "Elektrozaunpfosten Stahl", "art": "zaun", "bedarf_w": 5, "schaden": 6, "schock_s": 4, "immun_s": 1.5, "schaden_erhalten": 0.5, "hp": 5000, "aus_unter_hp": 50, "spannweite_m": 14, "breite_m": 0.5, "ul": "ulmElectricFencePost3", "modell": "ls_block_elektrozaun_pfosten_1x2" },
+    { "id": "stachelfalle_strom", "name": "Ausfahrende Stachelplatte", "art": "stacheln", "bedarf_w": 10, "schaden": 15, "schaden_erhalten": 10, "hp": 5000, "radius_m": 0.7, "ausloese_m": 6, "intervall_s": 1.0, "ul": "ulmTrapSpikesPowered" },
+    { "id": "flammenfalle", "name": "Flammenwerfer-Falle", "art": "flamme", "bedarf_w": 25, "schaden": 8, "brand_s": 5, "schaden_erhalten": 2, "hp": 1500, "reichweite_m": 4, "kegel_grad": 30, "intervall_s": 0.25, "munition": ["benzin"], "schuss_je_einheit": 40, "ul": "ulmTrapFlamethrowerPowered (Brennstoff: Annahme Benzin, im UL-Code prüfen)" },
+    { "id": "pfeilfalle", "name": "Wand-Pfeilfalle", "art": "pfeil", "bedarf_w": 10, "schaden": 15, "schaden_erhalten": 1, "hp": 1000, "reichweite_m": 12, "kegel_grad": 10, "intervall_s": 1.0, "munition": ["munition_pfeil_eisen"], "slots": 3, "slot_max": 250, "ul": "dartTrap (vd7 10 W, Ballistik 1)", "modell": "ls_block_pfeilfalle_wand_1x1" },
+    { "id": "mine_druck", "name": "Druckplattenmine", "art": "mine", "bedarf_w": 0, "schaden": 300, "radius_m": 3, "block_schaden": 400, "hp": 50, "ul": "landmine (vd7)", "modell": "ls_block_sprengmine_boden_1x1" }
+  ],
+
+  "geschuetze": [
+    { "id": "geschuetz_smg", "name": "MP-Geschützturm", "bedarf_w": 25, "reichweite_m": 30, "gier_grad": 60, "neigung_grad": 45, "drehung_grad_s": 22.5,
+      "schaden_ziel": 22, "schaden_block": 1, "streuung_grad": 2.6, "schuss_je_salve": 15, "salve_abstand_s": 0.1, "abkuehlen_s": 1.5, "nachlauf_s": 0.4, "einschlafen_s": 10, "aufwachen_s": 0.5,
+      "munition": ["munition_9x18", "munition_9x19", "munition_9x19_ap"], "slots": 3, "slot_max": 300, "hp": 1000, "station": "ballistik_2",
+      "ul": "autoTurret (UL-Rezept Ballistik 2; Reichweite/Schaden/Slots vd7-Wiki, Takt wie ulmGatlingTurret)", "modell": "ls_block_geschuetzturm_smg_1x1" },
+    { "id": "geschuetz_schrot", "name": "Schrot-Geschützturm", "bedarf_w": 25, "reichweite_m": 15, "gier_grad": 60, "neigung_grad": 40, "drehung_grad_s": 22.5,
+      "schaden_ziel": 9, "schaden_block": 1, "streuung_grad": 8, "schrot_je_schuss": 8, "schuss_je_salve": 1, "salve_abstand_s": 1.0, "abkuehlen_s": 1.0, "nachlauf_s": 0.4, "einschlafen_s": 10, "aufwachen_s": 0.5,
+      "munition": ["munition_schrot", "munition_schrot_flintenlaufgeschoss"], "slots": 3, "slot_max": 150, "hp": 1000, "station": "ballistik_2",
+      "ul": "shotgunTurret (UL-Rezept Ballistik 2; Reichweite/Schaden/Slots vd7-Wiki)", "modell": "ls_block_geschuetzturm_schrot_1x1" },
+    { "id": "geschuetz_gatling", "name": "Gatling-Geschützturm", "bedarf_w": 30, "reichweite_m": 30, "gier_grad": 90, "neigung_grad": 90, "drehung_grad_s": 22.5,
+      "schaden_ziel": 40, "schaden_block": 1, "streuung_grad": 2.6, "schuss_je_salve": 60, "salve_abstand_s": 0.1, "abkuehlen_s": 2, "nachlauf_s": 0.4, "einschlafen_s": 10, "aufwachen_s": 0.5,
+      "kopf_bonus": 3, "munition": ["munition_556", "munition_556_ap"], "slots": 3, "slot_max": 300, "hp": 2500, "station": "ballistik_2",
+      "ul": "ulmGatlingTurret (alle Werte UL blocks.xml)" }
+  ],
+
+  "tueren": {
+    "regel": "Lord 15.12.: alle Türen/Tore aus Stahl oder sehr dick/schwer brauchen Strom. Ohne Strom: Handkurbel, wenn der Block strom_fallback=handkurbel hat, sonst verschlossen. Holz-/Leichttüren ohne Strom.",
+    "bedarf_w": 5,
+    "motor_s_je_meter": 0.6,
+    "schnittstelle": "docs/qs/TOR_KURBEL_SCHNITTSTELLE.md (Block-Bauer): braucht_strom, strom_fallback, ls_crank_mount, umdrehungen_gesamt"
+  },
+
+  "geschuetz_ziele_standard": { "selbst": false, "verbuendete": false, "fremde": false, "gegner": true, "tiere": false }
+}

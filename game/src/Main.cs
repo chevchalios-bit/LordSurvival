@@ -29,6 +29,7 @@ public partial class Main : Node3D
     private HordeDirector _hordes;
     private Population _pop;
     private ZombieRenderer _zr;
+    private LordSurvival.Physics.CorpsePhysics _corpsePhys;
     private Player _player;
     private SaveSystem _saves;
     private readonly WorldClock _clock = new();
@@ -127,6 +128,9 @@ public partial class Main : Node3D
             return pid >= 0 ? LordSurvival.Vfx.VfxCatalog.FromMat(st.Pieces[pid].Mat) : null;
         };
         var args = OS.GetCmdlineUserArgs();
+        // Klang (Sound-Designer 15.12.): AudioHub war noch nirgends im Spiel eingehängt, ohne ihn bleiben Schuss, Fahrzeuge, Hülsen und UI stumm.
+        // Nicht im Testlauf (Dummy-Treiber, Messläufe wie bisher) und mit --ohne-klang abschaltbar.
+        if (!args.Contains("--test") && !args.Contains("--ohne-klang") && LordSurvival.Audio.AudioHub.Instance == null) AddChild(new LordSurvival.Audio.AudioHub { Name = "AudioHub" });
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         LoadBalance(args.Contains("--test"));
@@ -161,6 +165,9 @@ public partial class Main : Node3D
         GetTree().AutoAcceptQuit = false;
         TestwerkzeugeStart(args);   // Fehlerwache, Ladezeiten, Debug-Menü, --testwelt/--nachtlauf/--ladezeit (src/Testwerkzeuge/)
         if (args.Contains("--smoke")) RunSmoke();
+        if (args.Contains("--fahrradprobe")) RunFahrradprobe();
+        else if (args.Contains("--motorradprobe")) RunFahrradprobe("motorrad");
+        else if (args.Contains("--quadprobe")) RunFahrradprobe("quad");   // Vierrad (Vehicles/Vehicle.Vierrad.cs)   // Master v19 Kap. 11a (Vehicles/Main.Fahrradprobe.cs)
         if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--messlauf")) MessstreckeStart(args);
         else if (args.Contains("--pflichttest"))
@@ -2021,7 +2028,7 @@ public partial class Main : Node3D
         _houseDoor = new Interactable[_w.Houses.Count];
         foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
-        _sim.OnDied += i => { _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
+        _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
@@ -2032,6 +2039,21 @@ public partial class Main : Node3D
 
         _player = new Player { Sim = _sim };
         _worldRoot.AddChild(_player);
+        _vehicles.Clear(); _riderArms = null; _vehHold = null; _starterBike = load?.Data == null;   // Fahrzeuge hingen an der alten Welt
+        _player.OnPlace = PlaceVehicle;
+        _player.OnSticker = ApplySticker;
+        // Leichen- und Trümmerphysik (Master v19 Kap. 10f/04d): feste Pools, Größe nach Einstellung, gilt ab Laden der Welt
+        {
+            var gs = LordSurvival.UI.Menu.GameSettings.Current;
+            int kp = Math.Clamp(gs.Koerperphysik, 0, LordSurvival.UI.Menu.GameSettings.KoerperLeichen.Length - 1);
+            int nl = LordSurvival.UI.Menu.GameSettings.KoerperLeichen[kp], nt = LordSurvival.UI.Menu.GameSettings.KoerperTruemmer[kp];
+            if (nl > 0 || nt > 0)
+            {
+                _corpsePhys = LordSurvival.Physics.CorpsePhysics.Create(_sim, nl, nt);
+                _corpsePhys.Player = _player;
+                _worldRoot.AddChild(_corpsePhys);
+            }
+        }
         // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
         // Neue Welt nach Laden/Neustart: das Effektsystem der alten Welt ist erst am Bildende frei (QueueFree) → nicht wiederverwenden (sonst ohne Effekte)
         if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I) || !_worldRoot.IsAncestorOf(LordSurvival.Vfx.VfxSystem.I))
@@ -2140,15 +2162,18 @@ public partial class Main : Node3D
         var fwd = cam != null ? -cam.GlobalBasis.Z : Vector3.Forward;
         var at = (cam?.GlobalPosition ?? p) + fwd * 3f;
         LordSurvival.Vfx.VfxSystem.I?.WarmUp(at, fwd);
+        var baumProbe = LordSurvival.World.TreeModels.PipelineProbe(at);   // Stufe 5: Birken-/Impostor-Pipelines im Ladebild
+        AddChild(baumProbe);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);   // Pipelines und Atlas im Ladebild anlegen
         LordSurvival.Vfx.VfxSystem.I?.WarmClear();   // Probewolken weg, bevor gespielt wird
+        baumProbe.QueueFree();
         PreloadVfxMs = swv.Elapsed.TotalMilliseconds;
         PreloadMs = sw.Elapsed.TotalMilliseconds; PreloadChunks = _terrain.LoadedChunks;
         var sg = Stopwatch.StartNew();
         GC.Collect(2, GCCollectionMode.Forced, true, true);
         GC.WaitForPendingFinalizers();
         PreloadGcMs = sg.Elapsed.TotalMilliseconds;
-        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Effekte vorgewärmt in {PreloadVfxMs:0} ms ({LordSurvival.Vfx.VfxSystem.I?.AtlasAnchored ?? 0} Bluttexturen im Atlas), Speicherbereinigung {PreloadGcMs:0} ms");
+        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Effekte vorgewärmt in {PreloadVfxMs:0} ms (Bäume {LordSurvival.World.TreeModels.VorwaermMs:0} ms, {LordSurvival.Vfx.VfxSystem.I?.AtlasAnchored ?? 0} Bluttexturen im Atlas), Speicherbereinigung {PreloadGcMs:0} ms");
     }
 
     private void SetupStressTest()
@@ -2388,6 +2413,7 @@ public partial class Main : Node3D
         LordSurvival.Core.AllocProbe.Frame();
         _frames.Add(delta * 1000.0);
         _seats.Update(_player);   // Aufstehen bei Bewegung (M2-28)
+        VehicleFrame(dt);   // Fahrrad: E halten, Arme am Lenker (Master v19 Kap. 11)
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
         if (_measuring || _wacheAn) { long rfT0 = Stopwatch.GetTimestamp(); _frameFlags = RucklerFlags(g0, g1, g2, delta * 1000.0); WacheRfTicks += Stopwatch.GetTimestamp() - rfT0; }   // auch für automatische Fehlerberichte (Ruckler-Merkmale), Kosten gemessen (Ober-QS P1-2)
         if (_measuring && !_messAnlauf && delta * 1000.0 > FrameStats.BudgetMs)
@@ -2568,6 +2594,7 @@ public partial class Main : Node3D
 
     private void BeginSearch()
     {
+        if (VehicleBegin()) return;   // Fahrrad auf-/absteigen, aufheben (Master v19 Kap. 11, Vehicles/Main.Fahrzeuge.cs)
         int id = LookContainer(out var lookAt);
         if (_seats.Use(_player, _w, id, lookAt)) return;   // Hinsetzen/Aufstehen (M2-28)
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
@@ -2595,6 +2622,7 @@ public partial class Main : Node3D
             }
             return "Durchsuchen …";
         }
+        if (VehiclePrompt() is string vp) return vp;
         if (look == -2) return "E: Rucksack aufnehmen";
         if (look == -3) return Prompt(_lookInteract);
         if (look >= 0) return _boxes.Prompt(look, _looted.Contains(look));
@@ -2799,7 +2827,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Vehicles = ExportVehicles(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
@@ -2897,6 +2925,7 @@ public partial class Main : Node3D
         Craft.PurgeRemoved(_hand, _player.Inv); foreach (var st0 in _stations) Craft.PurgeRemoved(st0);   // R-C1: entfernte Rezepte (z. B. „braten“) erstatten
         _bed = d.Bed >= 0 && d.Bed < _stations.Count && !_stations[d.Bed].Removed && _stations[d.Bed].Kind == StationKind.Schlafplatz ? d.Bed : -1;
         for (int i = 0; i < _stations.Count; i++) if (!_stations[i].Removed) BuildStation(i);
+        RestoreVehicles(d.Vehicles);
         if (d.SpawnX != 0 || d.SpawnZ != 0) _spawn = new Vector2(d.SpawnX, d.SpawnZ);
 
         _hordes.Hordes.Clear();

@@ -26,6 +26,13 @@ public partial class EnvController : Node3D
         public static readonly StringName top_color = "top_color";
         public static readonly StringName wetness = "wetness";
         public static readonly StringName wind_strength = "wind_strength";
+        public static readonly StringName cloud_layers = "cloud_layers";
+        public static readonly StringName sun_low = "sun_low";
+        public static readonly StringName density = "density";
+        public static readonly StringName ground_y = "ground_y";
+        public static readonly StringName cam_pos = "cam_pos";
+        public static readonly StringName detail = "detail";
+        public static readonly StringName albedo_col = "albedo_col";
     }
 
     public WorldEnvironment WorldEnv;
@@ -53,6 +60,12 @@ public partial class EnvController : Node3D
     /// <summary>Aktuelles Umgebungslicht (Energie/Farbe), für örtliche Hohlraum-Proben (Render/HohlraumLicht), damit sie nachts mit abdunkeln.</summary>
     public static float AmbientJetzt = 1f;
     public static Color AmbientFarbeJetzt = new(0.5f, 0.5f, 0.5f);
+    // Endgrafik (Master v19 04a/04b, Nachtrag M): Stufen aus dem Grafikmenü, beim Ändern neu angewendet
+    private FogVolume _schwaden;
+    private ShaderMaterial _schwadenMat;
+    private ImageTexture3D _lut;
+    private int _grade = -1, _wolken = -1, _schwadenStufe = -1;
+    public bool Farbabstimmung => _grade > 0;
     public float AmbientFill = 4.3f;   // 3,4 → 4,3: Bodenschatten auf dunklem Laub 30 % → ≥ 35 % (QS-P2 Licht v2: auf dunklem Boden nachmessen)   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
 
     public void Init(ulong seed, double nowHours, ShaderMaterial terrainMat)
@@ -98,6 +111,7 @@ public partial class EnvController : Node3D
         if (Aus("ssr")) Env.SsrEnabled = false;
         WorldEnv = new WorldEnvironment { Environment = Env };
         AddChild(WorldEnv);
+        EndgrafikAnwenden();
 
         Sun = new DirectionalLight3D
         {
@@ -165,6 +179,8 @@ public partial class EnvController : Node3D
     }
     /// <summary>true, wenn dieser Teil per LS_AUS bzw. LS_GRAFIK=...,-teil abgeschaltet ist.</summary>
     public static bool Aus(string teil) => _aus.Contains(teil);
+    /// <summary>Nur für Tests: Teil wie mit LS_AUS ab- (true) oder wieder anschalten.</summary>
+    internal static void SetzeAusFuerTest(string teil, bool aus) { if (aus) _aus.Add(teil); else _aus.Remove(teil); }
     private readonly List<OmniLight3D> _maxLichter = new();
     private float _maxLichtT;
 
@@ -215,6 +231,47 @@ public partial class EnvController : Node3D
             var l = _maxLichter[i];
             l.GlobalPosition = camPos + new Vector3(MathF.Cos(a) * r, 1.5f + (i % 3), MathF.Sin(a) * r);
             l.LightEnergy = 2.2f * (0.8f + 0.2f * MathF.Sin(_maxLichtT * (7f + i) + i));   // Flackern wie Feuer
+        }
+    }
+
+    /// <summary>
+    /// Endgrafik-Stufen aus dem Grafikmenü anwenden (nur wenn sich etwas geändert hat; je Bild drei int-Vergleiche, 0 B).
+    /// Farbabstimmung: AgX-Tonkurve + Farb-LUT (Z4) + Sonnenfarbe nach Kelvin (Z1) + kühle Schatten (Z2).
+    /// Wolken: geschichtet (Schleierwolken, warme Unterseiten, Z3). Schwaden: FogVolume mit Rauschdichte (04b Wetter).
+    /// </summary>
+    internal void EndgrafikAnwenden()
+    {
+        var gs = LordSurvival.UI.Menu.GameSettings.Current;
+        int grade = Aus("agx") ? 0 : Math.Clamp(gs.Farbabstimmung, 0, 1);
+        int wolken = Aus("wolkenschicht") ? 0 : Math.Clamp(gs.Wolken, 0, 1);
+        int schw = Aus("schwaden") || Aus("nebel") ? 0 : Math.Clamp(gs.Schwaden, 0, 2);
+        if (grade != _grade)
+        {
+            _grade = grade;
+            Env.TonemapMode = grade > 0 || OS.GetEnvironment("LS_AGX") == "1" || (GrafikMax && !Aus("agx")) ? Godot.Environment.ToneMapper.Agx : Godot.Environment.ToneMapper.Aces;
+            bool lut = grade > 0 && !Aus("farblut");
+            if (lut) _lut ??= Endgrafik.LutTextur();
+            Env.AdjustmentColorCorrection = lut ? _lut : null;
+            Env.AdjustmentSaturation = lut ? 1f : 0.92f;   // die LUT entsättigt selbst (0,93 + Grün)
+        }
+        if (wolken != _wolken)
+        {
+            _wolken = wolken;
+            SkyMat.SetShaderParameter(SP.cloud_layers, (float)wolken);
+        }
+        if (schw != _schwadenStufe)
+        {
+            _schwadenStufe = schw;
+            if (schw > 0 && _schwaden == null)
+            {
+                _schwaden = Endgrafik.SchwadenErzeugen(out _schwadenMat);
+                AddChild(_schwaden);
+            }
+            if (_schwaden != null)
+            {
+                _schwaden.Visible = schw > 0;
+                _schwadenMat.SetShaderParameter(SP.detail, schw);
+            }
         }
     }
 
@@ -288,7 +345,7 @@ public partial class EnvController : Node3D
         Sun.LookAtFromPosition(Vector3.Zero, -dir, MathF.Abs(dir.Y) > 0.99f ? Vector3.Forward : Vector3.Up);
         float day = Daylight;
         float low = 1f - Math.Clamp(elev / 0.35f, 0, 1);
-        var sunCol = new Color(1f, 0.96f - 0.25f * low, 0.9f - 0.45f * low);
+        var sunCol = Farbabstimmung ? Endgrafik.SonnenFarbe(elev) : new Color(1f, 0.96f - 0.25f * low, 0.9f - 0.45f * low);   // Z1: 3300 K am Horizont, 5600 K hoch
         if (moon)
         {
             // Blutmond (Beta-Hinweis: Bild fast schwarz): roter, deutlich hellerer Mond, damit Gegner sichtbar bleiben
@@ -304,7 +361,10 @@ public partial class EnvController : Node3D
 
         // Himmel: Farben nach Tageszeit und Bewölkung (nur alle 0,5 s, die Radiance-Map wird schrittweise erneuert)
         var top = new Color(0.20f, 0.36f, 0.62f).Lerp(new Color(0.42f, 0.45f, 0.48f), Cloud);
-        var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(new Color(0.85f, 0.55f, 0.35f), low * day * (1 - Cloud)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
+        if (Farbabstimmung) top = Endgrafik.AbendZenit(top, elev, day, Cloud);   // Z3: oben grau statt Blau+Orange = Mauve
+        // Z1/Z3 mit Farbabstimmung: Abendhorizont goldener (Orange statt Rosa) und kräftiger
+        var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(Farbabstimmung ? new Color(0.98f, 0.62f, 0.28f) : new Color(0.85f, 0.55f, 0.35f),
+                Farbabstimmung ? Endgrafik.AbendHorizont(elev, day, Cloud) : Math.Clamp(low * day * (1 - Cloud), 0f, 1f)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
         var night = new Color(0.010f, 0.014f, 0.025f).Lerp(new Color(0.33f, 0.07f, 0.05f), BloodTint);   // gedämpftes Dunkelrot (04a: keine Bonbonfarben)
         hor = hor.Lerp(new Color(0.75f, 0.22f, 0.12f), BloodTint * 0.6f);
         _skyT -= dt;
@@ -315,10 +375,12 @@ public partial class EnvController : Node3D
             SkyMat.SetShaderParameter(SP.horizon_color, night.Lerp(hor, day));
             SkyMat.SetShaderParameter(SP.ground_color, night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
             SkyMat.SetShaderParameter(SP.sun_tint, sunCol);
-            SkyMat.SetShaderParameter(SP.cloud_cover, Cloud);
+            // Z3: mit geschichteten Wolken auch bei klarem Wetter Wolken am Himmel (nur Optik; Sonnenlicht folgt weiter Cloud)
+            SkyMat.SetShaderParameter(SP.cloud_cover, _wolken > 0 ? MathF.Max(Cloud, 0.3f) : Cloud);
             SkyMat.SetShaderParameter(SP.rain, RainAmt);
             SkyMat.SetShaderParameter(SP.daylight, day);
             SkyMat.SetShaderParameter(SP.energy, 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
+            SkyMat.SetShaderParameter(SP.sun_low, moon ? 0f : low);
         }
 
         // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
@@ -335,11 +397,23 @@ public partial class EnvController : Node3D
         Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt + 0.0016f * Mist;
         Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt + 0.025f * Mist;
         Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
+        EndgrafikAnwenden();
+        if (_schwaden != null && _schwaden.Visible)
+        {
+            float gy = camPos.Y - 1.7f;
+            _schwaden.GlobalPosition = new Vector3(camPos.X, gy + 10f, camPos.Z);
+            _schwadenMat.SetShaderParameter(SP.density, Endgrafik.SchwadenDichte(Mist, FogAmt, RainAmt, moon ? 0f : low, day, _schwadenStufe));
+            _schwadenMat.SetShaderParameter(SP.ground_y, gy);
+            _schwadenMat.SetShaderParameter(SP.cam_pos, camPos);
+            // Schwaden nehmen die Himmels-/Horizontfarbe an (abends warm, nachts dunkel), nicht reines Weiß
+            _schwadenMat.SetShaderParameter(SP.albedo_col, Env.VolumetricFogAlbedo.Lerp(hor, 0.25f * day));
+        }
 
         // weiche Belichtungsanpassung beim Betreten von Häusern (Kapitel 04b)
         IndoorFactor = Mathf.Lerp(IndoorFactor, indoors ? 1f : 0f, Math.Clamp(dt * 1.4f, 0, 1));
         float baseExp = 0.95f + (1 - day) * 0.55f;
-        Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor);
+        // AgX ohne den inneren 1,8-Faktor von ACES: gleiche Bildhelligkeit erst mit ×1,25 (Vorschau 11.12.: Mittel −20 %)
+        Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor) * (Farbabstimmung ? 1.25f : 1f);
         // Drinnen fällt kein blaues Himmelslicht von allen Seiten ein (Lords PC-Fund 0.40: Innenräume blaugrau):
         // Himmelsanteil des Umgebungslichts senken, Rest neutral warm (Licht, das über Wände und Boden hereinkommt),
         // Himmelsspiegelung auf Böden und Wänden aus.
@@ -347,7 +421,11 @@ public partial class EnvController : Node3D
         // (Richtung, Farbe), halb Füllicht aus Himmel + vom besonnten Boden zurückgeworfenem Licht (QS-Prüfmaß: Schattenseiten
         // von Objekten und Bodenschatten ≥ 35 % der Sonnenseite). Drinnen fast nur neutrales Restlicht (kein Blaustich).
         var bounce = new Color(0.50f, 0.50f, 0.42f) * sunCol;                       // Wiese/Erde besonnt, leicht warm-grün
-        var fill = night.Lerp(top.Lerp(hor, 0.5f), day).Lerp(bounce, 0.5f * day);
+        // Z2 (Schatten kühl, nie schwarz): mit Farbabstimmung trägt mehr Himmelsblau die Schatten, der warme Bodenabprall
+        // nimmt bei tiefer Sonne ab (weniger besonnte Fläche). Helligkeit bleibt über AmbientFill gleich (Prüfregel ≥ 35 %).
+        var fill = Farbabstimmung
+            ? night.Lerp(top.Lerp(hor, 0.35f), day).Lerp(bounce, 0.5f * day * (1f - 0.5f * low))
+            : night.Lerp(top.Lerp(hor, 0.5f), day).Lerp(bounce, 0.5f * day);
         fill = fill.Lerp(new Color(0.48f, 0.47f, 0.45f) * (0.25f + 0.75f * day), IndoorFactor);
         Env.AmbientLightSkyContribution = Mathf.Lerp(0.5f, 0.15f, IndoorFactor);
         Env.AmbientLightColor = fill;

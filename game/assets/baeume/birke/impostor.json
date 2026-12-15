@@ -1,0 +1,45 @@
+{
+ "ansichten": 8,
+ "baeume": {
+  "birke_01": {
+   "zeile": 0,
+   "breite_m": 14.799088,
+   "hoehe_m": 22.198631
+  },
+  "birke_02": {
+   "zeile": 1,
+   "breite_m": 13.592404,
+   "hoehe_m": 20.388607
+  },
+  "birke_03": {
+   "zeile": 2,
+   "breite_m": 15.910411,
+   "hoehe_m": 23.865616
+  },
+  "birke_04": {
+   "zeile": 3,
+   "breite_m": 19.839094,
+   "hoehe_m": 29.758642
+  },
+  "birke_05": {
+   "zeile": 4,
+   "breite_m": 17.216347,
+   "hoehe_m": 25.82452
+  },
+  "birke_06": {
+   "zeile": 5,
+   "breite_m": 21.090849,
+   "hoehe_m": 31.636272
+  },
+  "birke_07": {
+   "zeile": 6,
+   "breite_m": 18.991146,
+   "hoehe_m": 28.48672
+  },
+  "birke_08": {
+   "zeile": 7,
+   "breite_m": 12.761052,
+   "hoehe_m": 19.141579
+  }
+ }
+}

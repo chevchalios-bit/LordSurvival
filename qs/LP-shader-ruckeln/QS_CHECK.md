@@ -1,0 +1,12 @@
+# QS_CHECK – Shader-Ruckeln beim ersten Auftauchen (Messzeile + Shader Baker)
+- **A (Auftrag):** Lord „Ja“ (über Ober-QS 15.12.): Leistungsprüfer-Plan gegen Shader-Ruckeln beim ersten Treffer/Explosion/Zombie-Tod. (1) Messzeile der Pipeline-Compilation-Monitore, (2) Shader Baker im Export-Preset.
+- **G (Grund):** Pipelines werden erst beim ersten Zeichnen gebaut; die Messstrecke zählte sie nur als Merkmal „shader“ je Bild, ohne Zuordnung zum Auslöser.
+- **M (Maßnahme):**
+  - `Main.MessEreignis` (statischer Hook, nur in `MessstreckeSetup` gesetzt, sonst `null`). Aufrufer: `VfxSystem.ZombieHit` (erster_treffer, bei `WoundType.Explosion` erste_explosion) und `OnDied` (erster_zombie_tod). Jedes Ereignis schreibt einmal „vor“ (Zähler Canvas/Mesh/Surface/Draw/Specialization) in `user://logs/messlaeufe.txt` und drei Bilder später „nach“.
+  - `export_presets.cfg`: `shader_baker/enabled=true` im Preset „Windows Desktop“ (Godot 4.5+).
+  - Test `MessstreckeShaderEreignis` (Zeilenformat, Ereignisse nur einmal, Hook im Normalbetrieb null).
+- **P (Leistung, Liste P):** Normalbetrieb: ein `null`-Vergleich je Treffer/Tod, 0 B. Messbetrieb: je Ereignis zwei Zeilen, nur dreimal je Lauf. Shader Baker wirkt nur im Export (Ladezeit und Exportdauer steigen, Laufzeit sinkt). **Vom Leistungsprüfer im Tageslauf zu messen:** Ladezeit Release vor/nach, erster Treffer/Tod ≤ 13,99 ms, Zeilen „vor/nach“ in messlaeufe.txt. Erwartung: „Draw“/„Specialization“ ändern sich nach dem Treffer nicht mehr.
+- **V (Vergleich):** kein Bild (reine Messung/Export), kein Optikeffekt.
+- **Master-Abgleich (Liste Z):** Kapitel 10d/10e, Nachtrag J (Master v19, Zeile 1723): „Keine Nachladeruckler oder Freezes, vor allem in der Hordennacht.“ Prüfregel R: kein Bild über 13,99 ms.
+- **Risiko Shader Baker:** Export dauert länger; Cloud kann nicht exportieren (keine Vorlagen), daher Nachweis erst auf Lords PC im Release-Tageslauf. Bei Exportfehler: Zeile in `export_presets.cfg` entfernen.
+- **Schrift/Logos, Maße:** entfällt.
