@@ -96,7 +96,8 @@ public static class PoiKatalog
             ["poiNamen"] = Strings(namen),
             ["teile"] = teile,
             ["moebel"] = Strings(moebel),
-            ["setArten"] = Strings(new[] { "m:<moebel>[:kippX:kippZ]", "dm:<teil-id>", "farbe:", "busch", "unkraut", "erde", "handlauf", "efeu_wand[:breite]", "baum_laub", "wrack_pkw", "moos_dach" }),
+            ["glbBloecke"] = Strings(PoiGlb.Namen()),
+            ["setArten"] = Strings(new[] { "m:<moebel>[:kippX:kippZ]", "dm:<teil-id>", "glb:<name>[:grad[:auto|intakt|beschaedigt|zerstoert|fehlt]]", "farbe:", "busch", "unkraut", "erde", "handlauf", "efeu_wand[:breite]", "baum_laub", "wrack_pkw", "moos_dach" }),
         };
     }
 

@@ -107,6 +107,7 @@ public partial class PoiEditorScene : Node3D
             var deko = PoiKatalog.Erzeugen()["deko"]!.AsObject();
             foreach (var m in deko["moebel"]!.AsArray()) _dekoSets.Add("m:" + (string)m);
             foreach (var t in deko["teile"]!.AsArray()) _dekoSets.Add("dm:" + (string)t!["id"]);
+            foreach (var g in PoiGlb.Namen()) _dekoSets.Add(PoiGlb.Vorsilbe + g);   // eigene GLB-Blöcke (Q15–Q17), Drehung/Zustand über das Feld „eigenes Deko-Set“
         }
         catch (Exception e) { GD.PushWarning("POI-Editor: Deko-Katalog: " + e.Message); }
         S.DekoSet = _dekoSets[0];

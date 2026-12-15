@@ -29,7 +29,7 @@ public sealed class ValidationReport
 public static class PoiPrefabValidator
 {
     /// <summary>Bekannte Deko-Arten (Vorsilben). "m:" Möbelmodell und "dm:" Deko-Einzelteil nehmen jedes neue Modell/Teil automatisch an; unbekannte Arten sind nur eine Warnung.</summary>
-    public static readonly string[] DekoPrefixes = { "m:", "dm:", "farbe:", "busch", "unkraut", "erde", "handlauf", "efeu_wand", "baum_laub", "wrack_pkw", "moos_dach" };
+    public static readonly string[] DekoPrefixes = { "m:", "dm:", "glb:", "farbe:", "busch", "unkraut", "erde", "handlauf", "efeu_wand", "baum_laub", "wrack_pkw", "moos_dach" };
 
     public static ValidationReport PruefenDatei(string path)
     {
@@ -140,6 +140,11 @@ public static class PoiPrefabValidator
         {
             Pos($"deko[{k}]", d.X, d.Y, d.Z);
             if (string.IsNullOrEmpty(d.Set)) err.Add($"deko[{k}]: set fehlt");
+            else if (d.Set.StartsWith(PoiGlb.Vorsilbe, StringComparison.Ordinal))
+            {
+                if (!PoiGlb.TryParse(d.Set, out var ge, out var glbFehler)) err.Add($"deko[{k}]: {glbFehler}");
+                else if (PoiGlb.Find(ge.Name) == null) err.Add($"deko[{k}]: GLB-Block '{ge.Name}' nicht gefunden (gesucht in {string.Join(", ", PoiGlb.Dirs)})");
+            }
             else if (!DekoPrefixes.Any(pre => d.Set.StartsWith(pre, StringComparison.Ordinal))) warn.Add($"deko[{k}]: set '{d.Set}' ist keine bekannte Deko-Art ({string.Join(", ", DekoPrefixes)})");
             k++;
         }

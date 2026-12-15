@@ -33,6 +33,41 @@ public static class PoiPrefabTest
             bool ok = PoiPrefab.MaxWidth >= 161 && PoiPrefab.MaxDepth >= 161 && PoiPrefab.MaxHeight >= 108 && PoiPrefab.MaxBelow >= 16;
             return (ok, $"{PoiPrefab.MaxWidth} × {PoiPrefab.MaxDepth} × {PoiPrefab.MaxHeight}, unter {PoiPrefab.MaxBelow}");
         });
+        Try("POI-Prefab: glb:<name>[:grad[:zustand]] – Lesen, Prüfen, Hin- und Rückweg, Zustand", () =>
+        {
+            var errs = new List<string>();
+            // Aufbau
+            foreach (var (s, ok) in new[] { ("glb:kommode_1", true), ("glb:kommode_1:90", true), ("glb:kommode_1:-45.5:zerstoert", true), ("glb:kommode_1::fehlt", true), ("glb:", false), ("glb:a b", false),
+                ("glb:x:abc", false), ("glb:x:400", false), ("glb:x:0:kaputt", false), ("glb:x:0:intakt:zuviel", false) })
+                if (PoiGlb.TryParse(s, out _, out _) != ok) errs.Add($"{s}: Lesen {(ok ? "abgelehnt" : "angenommen")}");
+            if (PoiGlb.TryParse("glb:kommode_1:90:zerstoert", out var e1, out _) && (e1.Name != "kommode_1" || e1.Grad != 90 || e1.Zustand != "zerstoert")) errs.Add("Felder falsch gelesen");
+            // Zustand: auto folgt dem POI-Zustand, Kippung wächst mit der Beschädigung, intakt/fehlt gerade
+            if (PoiGlb.Wirksam("auto", PoiState.Intakt) != "intakt" || PoiGlb.Wirksam("auto", PoiState.Zerstoert) != "beschaedigt" || PoiGlb.Wirksam("auto", PoiState.Ruine) != "zerstoert" || PoiGlb.Wirksam("fehlt", PoiState.Intakt) != "fehlt")
+                errs.Add("Zustand auto falsch");
+            var k0 = PoiGlb.Kippung("intakt", Vector3.Zero); var k1 = PoiGlb.Kippung("beschaedigt", new Vector3(1, 0, 1)); var k2 = PoiGlb.Kippung("zerstoert", new Vector3(1, 0, 1));
+            if (k0 != (0, 0, 0) || MathF.Abs(k2.kippX) <= MathF.Abs(k1.kippX) || k2.runter <= k1.runter || k1.runter <= 0) errs.Add($"Kippung: {k0} {k1} {k2}");
+            // Prüfer: bekanntes Modell ok, unbekanntes und falsche Schreibweise Fehler
+            string blk = Blocks.Keys[(int)BShape.Block];
+            PoiPrefab Mini(string set) { var pf = PoiPrefab.FromJson(MiniJson(blk)); pf.Deko = new List<PoiPrefab.DecoEntry> { new() { X = 1, Y = 0, Z = 1, Nz = 1, Set = set } }; return pf; }
+            string vorh = PoiGlb.Namen().FirstOrDefault();
+            if (vorh == null) errs.Add("kein GLB-Modell in den Suchordnern (Import fehlt?)");
+            else
+            {
+                var ok = PoiPrefabValidator.Pruefen(Mini($"glb:{vorh}:90:zerstoert"));
+                if (!ok.Ok) errs.Add("bekanntes Modell abgelehnt: " + ok);
+                if (PoiGlb.Find(vorh) == null) errs.Add("Find findet vorhandenes Modell nicht");
+                // Hin- und Rückweg: Prefab → Plan → Prefab behält den Eintrag
+                var plan = Mini($"glb:{vorh}:90:zerstoert").TryToPlan(new List<string>());
+                var back = PoiPrefab.FromPlan(plan);
+                if (back.Deko == null || back.Deko.Count != 1 || back.Deko[0].Set != $"glb:{vorh}:90:zerstoert") errs.Add("Hin- und Rückweg verliert den glb-Eintrag");
+            }
+            foreach (var (set, needle) in new[] { ("glb:gibt_es_nicht_xyz", "gibt_es_nicht_xyz"), ("glb:x:abc", "Drehung"), ("glb:x:0:kaputt", "Zustand"), ("glb:a b", "ungültig") })
+            {
+                var r = PoiPrefabValidator.Pruefen(Mini(set));
+                if (r.Ok || !r.Fehler.Any(x => x.Contains(needle))) errs.Add($"{set}: nicht abgelehnt ({r})");
+            }
+            return (errs.Count == 0, errs.Count == 0 ? $"Aufbau, Zustand, Kippung, Prüfer, Hin- und Rückweg ok ({PoiGlb.Namen().Count} Modelle auffindbar)" : string.Join("; ", errs));
+        });
         var plans = new List<(string label, PoiBlocks.Plan p, int door)>();
         Try("POI-Prefab: Entwürfe für den Hin- und Rückweg (Musterhaus, Bauernhaus)", () =>
         {
