@@ -12,7 +12,7 @@ def put(form, zust, i, j, ox=0.0, dy=0.0, rot=0.0):
         if o.parent is None:
             o.rotation_mode = "XYZ"; o.rotation_euler[2] += rot
             o.location = o.location + Vector((ox + i, dy, j))
-V = "verwittert"
+V = "heil"
 def p(form, i, j, z=V, ox=0.0, dy=0.0, rot=0.0): put(form, z, i, j, ox, dy, rot)
 # A: Aussenecke (x -3..0, Seitenwand y 1..3 um +90 Grad), Krone oben
 for j in range(3):
@@ -20,7 +20,7 @@ for j in range(3):
     p("ecke", 0, j)
     for k in (1, 2, 3): p("voll", 0, j, V, 0.0, k, math.pi / 2)
 for i in (-3, -2, -1): p("krone", i, 3)
-p("krone", 0, 3)
+p("krone_ecke", 0, 3)
 for k in (1, 2, 3): p("krone", 0, 3, V, 0.0, k, math.pi / 2)
 # B: Innenecke (Wand A x 5..8 an y=0, Wand B zeigt zum Betrachter, y -1..-3, um -90 Grad), Krone oben
 OX = 6.0

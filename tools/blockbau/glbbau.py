@@ -63,7 +63,11 @@ class Mesh:
             if (ax == 0 and n[0] > 0) or (ax == 2 and n[2] < 0): u = 1 - u
             return (float(u), float(v))
         ax = int(np.argmax(np.abs(n))); u, v = [(p[2], p[1]), (p[0], p[2]), (p[0], p[1])][ax]      # x-Flaechen: u entlang Tiefe, v Hoehe -> Lagen waagerecht (Bild-QS 15.12.)
-        return (float(u) * mat.uv * getattr(mat, "uxs", 1.0), float(-v) * mat.uv)
+        if getattr(mat, "brick", False) and getattr(self, "_inbox", False) and getattr(self, "_fit", None) is not None:      # Einzelziegel: UV 0..1 ueber den eigenen Stein (Laenge 0,24, Hoehe 0,0733), Teilstuecke zeigen den passenden Ausschnitt
+            lo = self._fit[0]; hz = (2, 0, 0)[ax] if ax != 1 else 0     # horizontale Achse der Flaeche
+            if ax == 1: return (float(p[0] - lo[0]) / 0.24, float(p[2] - lo[2]) / 0.0733)
+            return (float(p[hz] - lo[hz]) / 0.24, float(1.0 - (p[1] - lo[1]) / 0.0733))
+        return (float(u) * mat.uv * getattr(mat, "uxs", 1.0), float(-v) * (getattr(mat, "uvv", None) or mat.uv))
     def _add(self, mat, ps, ns, uvs):
         d = self._p(mat); i = len(d["P"])
         if not self._inbox: self._bid += 1

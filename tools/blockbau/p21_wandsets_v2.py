@@ -14,7 +14,7 @@ import glbbau
 glbbau.SEITEN[0] = True
 ZC = 0.484; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
-FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
+FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "krone_ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
 TEILE = ["halb_unten", "halb_oben", "halb_links", "halb_rechts", "viertel_ul", "viertel_ur", "viertel_ol", "viertel_or"]          # Halb-/Viertelbloecke (Lord 15.12. 21:07)
 BRUCH = ["bruch_o_100_050", "bruch_o_050_100", "bruch_o_075_025", "bruch_o_025_075", "bruch_o_100_025", "bruch_o_025_100", "bruch_o_050_050", "bruch_o_075_075",
          "bruch_s_l_025_050", "bruch_s_l_050_025", "bruch_s_r_025_050", "bruch_s_r_050_025",
@@ -125,7 +125,7 @@ def schnitt_mats(D, art):
 
 def XPD(form, x1, kx1, D):
     """Aussenecke: Stirnflaeche an der Ecke bekommt Moertelfarbe statt Schnittmaterial (Fugen im Relief sonst braun)."""
-    return {"xp": D["KERN"]} if form == "ecke" and x1 >= kx1 - 1e-6 else {}
+    return {"xp": D["KERN"]} if form in ("ecke", "krone_ecke") and x1 >= kx1 - 1e-6 else {}
 
 
 def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
@@ -134,7 +134,7 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
     if ZELLEN:      # Hybrid-Bruch: Kernzellen = Hintermauerwerk-Ziegel, Ziegelinneres porös ohne Fugenzeichnung (Metallic 0, rau)
         kf = [C.flach(c, "ls_ziegelkern_%d" % i, 0.92, 0.0) for i, c in enumerate(((112, 64, 52), (98, 58, 48), (124, 74, 58), (88, 54, 46), (132, 118, 104)))]
         _kr = np.random.default_rng(7)
-    kx1 = ZC if form == "ecke" else 0.5
+    kx1 = ZC if form in ("ecke", "krone_ecke") else 0.5
     for (a, b, xe) in grid_rows(art, y1):
         ym = (a + b) / 2
         cellsT = []; cellsF = []
@@ -624,7 +624,7 @@ def block(art, form, zust):
         else:   # Rahmen ausgerissen: Fensterbank abgebrochen, Rahmenreste schief
             mk = m.mark(); m.box(sims, x0 - 0.05, x1 * 0.2, w0 - 0.045, w0 - 0.002, 0.44, 0.545, ch=0.006, col=False)
             m.xform(mk, p2.rot_z(-0.12), (0.0, 0.03, 0.0))
-    if form == "ecke":
+    if form in ("ecke", "krone_ecke"):
         mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((name + "x").encode()) & 0xFFFFFFF)
         if art == "klinker":
             ECK[0] = True; klinker_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, 0.0, 1.0); ECK[0] = False
@@ -653,11 +653,12 @@ def block(art, form, zust):
                     prism_n(m, mt, pg, -0.5, 0.512, ch=0.0, col=False)
                 a_ += pitch
     # Mauerkrone: Abdeckung mit Ueberstand/Tropfkante vorn (Klinker, flache Oberseite)
-    if art == "klinker" and (form == "krone" or form.startswith(("halb_", "viertel_"))) and not form.startswith("bruch"):
+    if art == "klinker" and (form in ("krone", "krone_ecke") or form.startswith(("halb_", "viertel_"))) and not form.startswith("bruch"):
         yt = REG[0][3]
         if form == "ecke": pass
-        m.box(D["KRONE"], -0.5, 0.5, yt - 0.03, yt, -0.5, 0.514, ch=0.007, col=False)
-        m.box(D["KERN"], -0.5, 0.5, yt - 0.034, yt - 0.03, -0.5, 0.49, ch=0.0, col=False)
+        xe = 0.514 if form == "krone_ecke" else 0.5       # Eckkrone: Ueberstand auch an der Stirnseite
+        m.box(D["KRONE"], -0.5, xe, yt - 0.03, yt, -0.5, 0.514, ch=0.007, col=False)
+        m.box(D["KERN"], -0.5, xe - 0.01, yt - 0.034, yt - 0.03, -0.5, 0.49, ch=0.0, col=False)
     P.fertig(name, m)
 
 

@@ -61,8 +61,34 @@ def flach(rgb, name, rough=0.8, metal=0.0, n=32):
     _cache[key] = m; return m
 
 
+
+def ziegel_steine(mid="Bricks097", n=8):
+    """Einzelne ganze Ziegel (Binder/Laeufer) aus ambientCG-Wand finden: Maske per Saettigung, Komponenten mit Seitenverhaeltnis ~4:1, ohne Mortar-/Kritzel-/Ziffernreste (helle Pixel im Stein). Liefert Boxen (x,y,w,h)."""
+    from scipy import ndimage as ndi
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"
+    im = np.asarray(Image.open(d + "Color.jpg").convert("RGB"), np.float32)
+    mx, mn = im.max(2), im.min(2); sat = (mx - mn) / np.maximum(mx, 1); lum = im.mean(2)
+    mask = ndi.binary_opening(sat > 0.34, iterations=2)
+    lab, k = ndi.label(mask); out = []
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop; w, h = x1 - x0, y1 - y0
+        if y0 < 3 or x0 < 3 or y1 > im.shape[0] - 3 or x1 > im.shape[1] - 3: continue
+        if not (88 <= w <= 135 and 22 <= h <= 32): continue
+        m = lab[sl] == i
+        if m.mean() < 0.80: continue
+        inner = (m & ndi.binary_erosion(m, iterations=3)); reg = im[sl]; L = lum[sl]
+        pix = L[inner]
+        if inner.sum() < 800: continue
+        hell = float((pix > np.percentile(pix, 50) + 60).mean()); sd = float(pix.std())     # Kritzel/Ziffern/Flechten: helle Ausreisser
+        if hell > 0.006 or sd > 38: continue
+        out.append((sd + 100 * hell, (x0 + 3, y0 + 3, w - 6, h - 6)))
+    out.sort(key=lambda t: t[0]); return [b for _, b in out[:n]]
+
 def ziegel_crops(mid, n=6, fenster=(88, 36), seed=0):
     """Findet n moeglichst fugenfreie Ziegelflaechen in einer ambientCG-Mauertextur (hohe Saettigung, geringe Streuung) -> Liste Boxen (x,y,w,h)."""
+    if mid == "Bricks097" and fenster == (60, 20):          # Klinker: echte Einzelziegel statt Flaechenausschnitte (Bild-QS 15.12. 23:32)
+        st = ziegel_steine(mid, max(n, 8))
+        if len(st) >= 6: return st
     d = ROOT + mid + "/" + mid + "_1K-JPG_"
     im = np.asarray(Image.open(d + "Color.jpg").convert("RGB"), np.float32)
     mx, mn = im.max(2), im.min(2); sat = (mx - mn) / np.maximum(mx, 1)
@@ -83,8 +109,11 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     """Mat aus einem Ausschnitt der ambientCG-Textur (eine einzelne Ziegelflaeche). Der Ausschnitt belegt 256x256 (kante_m x kante_m), die Flaeche (Ziegel 0,24 x 0,09 m) nutzt die untere linke Haelfte."""
     key = ("crop", mid, box, name, kante_m, tint, zust)
     if key in _cache: return _cache[key]
-    d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box; x, y, w, h = x + 10, y + 6, w - 20, h - 12
+    d = ROOT + mid + "/" + mid + "_1K-JPG_"; x, y, w, h = box
+    stein = ("ziegel" in name or "klinker" in name) and w >= 60 and w / h > 2.5      # Einzelziegel: Textur = ein ganzer Stein 256 x 80 (0,24 x 0,0733 m), UV je Stein von 0..1
+    if not stein: x, y, w, h = x + 10, y + 6, w - 20, h - 12
     def cut(f, mode):
+        if stein: return Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 80), Image.LANCZOS)
         im = Image.open(d + f).convert(mode).crop((x, y, x + w, y + h)).resize((256, 108), Image.LANCZOS)
         full = Image.new(mode, (256, 256)); fl = im.transpose(Image.FLIP_TOP_BOTTOM)
         for k in range(3): full.paste(im if k % 2 == 0 else fl, (0, k * 108))
@@ -106,6 +135,7 @@ def crop_mat(mid, box, name, kante_m=0.24, tint=None, zust="heil"):
     ao = np.asarray(cut("AmbientOcclusion.jpg", "L"), np.float32) if os.path.exists(d + "AmbientOcclusion.jpg") else np.full_like(ro, 255)
     orm = Image.fromarray(np.stack([ao, ro, np.zeros_like(ro)], -1).astype(np.uint8))
     m = Mat(name, name, custom=(_jpg(Image.fromarray(a.astype(np.uint8)), 90), _jpg(nm, 90), _jpg(orm, 90)), metal=1.0, rough=1.0, uv=1.0 / kante_m)
+    m.brick = stein; m.uvv = 1.0 / 0.0733 if stein else None
     _cache[key] = m; return m
 
 

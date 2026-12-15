@@ -20,7 +20,7 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
         ok = e1p > 0.02
         if ok.any():
             d = e1t[ok] / e1p[ok]; med = float(np.median(d))
-            if med > 6 or med < 0.05: probs.append(f"{mn}: UV-Dichte {med:.2f}/m auffaellig")
+            if med > 15 or med < 0.05: probs.append(f"{mn}: UV-Dichte {med:.2f}/m auffaellig")
     # Texeldichte je Flaeche in U und V (Lord/Koordinator 15.12. 21:51): Fassadenflaechen (x/z-Normale) eines Materials muessen gleiche U- und V-Dichte haben (+-2 %), Seitenflaechen duerfen nicht gestreckt sein
     dprobs = []; dens = {}
     skip_d = any(z in os.path.basename(f) for z in ("schutt", "giebel"))      # Schuttstuecke zufaellig gedreht, Giebel-Rollschicht diagonal: keine Fassadenraster
@@ -78,6 +78,22 @@ for f in sorted(glob.glob(os.path.join(src, "*.glb"))):
         if sum(ws) > 0.5:
             w = np.array(ws); l = np.array(lums); mu = float((w * l).sum() / w.sum()); sd = float(np.sqrt((w * (l - mu) ** 2).sum() / w.sum()))
             farb[os.path.basename(f)] = (mu, sd)
+    # UV-Spannweite je Stein (Lord 15.12. 23:32): Steinflaeche (0,24 x 0,0733 m) belegt die volle Steintextur 0..1 -> du/dh = 1/0,24 und dv/dy = 1/0,0733 (+-10 %), sonst gestauchte/gestreifte Steine
+    if "klinker" in os.path.basename(f) and "schutt" not in os.path.basename(f):
+        nb = 0; nt = 0
+        for pr in mesh["primitives"]:
+            if "klinker2_" not in g["materials"][pr["material"]]["name"]: continue
+            P = acc(g, bn, pr["attributes"]["POSITION"]); N = acc(g, bn, pr["attributes"]["NORMAL"]); T = acc(g, bn, pr["attributes"]["TEXCOORD_0"]); I = acc(g, bn, pr["indices"]).reshape(-1, 3)
+            for t in I:
+                n_ = N[t[0]]
+                if max(abs(n_[0]), abs(n_[2])) < 0.9: continue
+                q = P[t]; uv = T[t]; ax = 0 if abs(n_[0]) > abs(n_[2]) else 2; hz = 2 - ax
+                dh = float(q[:, hz].max() - q[:, hz].min()); dy = float(q[:, 1].max() - q[:, 1].min())
+                if dh < 0.05 or dy < 0.04: continue
+                nt += 1; du = float(uv[:, 0].max() - uv[:, 0].min()); dv = float(uv[:, 1].max() - uv[:, 1].min())
+                if abs(du / dh * 0.24 - 1) > 0.10 or abs(dv / dy * 0.0733 - 1) > 0.10: nb += 1
+        if nt and nb / nt > 0.05:
+            probs.append(f"Klinker: UV-Spannweite je Stein falsch an {nb}/{nt} Steindreiecken (Soll du/dh=1/0,24, dv/dy=1/0,0733 +-10 %)"); dich_bad += 1
     # PBR-Vollstaendigkeit (Lord 15.12. 22:10): je texturiertem Slot Albedo + Normal (normalTexture) + ORM (metallicRoughnessTexture); reine Farbmaterialien (Moertel, Anker) zaehlen als Faktormaterial
     pbr_fehl = []
     for pr in mesh["primitives"]:

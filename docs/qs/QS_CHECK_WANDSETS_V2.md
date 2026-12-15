@@ -69,3 +69,10 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - Ursache: glbbau.write_glb legte alle Nicht-pz-Flaechen der Ziegel in einen gemeinsamen Slot (Drawcall-Sparen) -> die Sichtflaeche der Eck-Stirnseite (px) bekam durchgehend Stein 0. Fix: Stein-Sichtflaechen (px, Flaeche > 0,0025 m2, an x >= 0,494) behalten ihr eigenes Material; Kantenflaechen bleiben gemeinsam.
 - uv_pruefung.py: Farbvergleich Steinmix (Albedo-Mittel/Streuung je Block gegen Median je Zustand). Toleranzen weichen von der Vorgabe ab: Mittel +-75 % statt +-8 % (Zufallsmix schwankt je Block 25..63, +-8 % waere statistisch nicht haltbar), Streuung >= 70 % (heil) bzw. 45 % (verfallen). Ergebnis: 168 Bloecke ab 0,5 m2 Stein, 1 ausserhalb (kleiner Giebelspitzenblock, wenig Steine). Gegenprobe mit der Fehlerfassung nicht gefahren.
 - Tafel nah/fern neu; Eckblock zeigt jetzt den vollen Steinmix. Selbstnote 8,5.
+
+## Nachtrag v4 (15.12. 23:50) – Texturfehler laut Lord (Rating zurück auf 7)
+- Streifen: Klinker-Material jetzt je Einzelziegel (ambientCG Bricks097, ganze Steine per Maske, 256×80 px, UV 0..1 über 0,24×0,0733 m). Steinpool filtert helle Ausreißer (Kritzel, Ziffern, Flechten).
+- Alte Gesamttextur: fehlende Eckkrone (Slot SCHNITT) → neue Form `krone_ecke` (Überstand auch an der Stirnseite, Kronenmaterial).
+- uv_pruefung: Spannweite UV je Steindreieck gegen 1/0,24 und 1/0,0733 (±10 %), >5 % Abweichung = rot. 251 Blöcke: nur ende_v3_zerstoert rot (unregistriert).
+- Bilder: bilder_wandsets_v3/klinker_400prozent.jpg, klinker_ecke_fern_v4.png.
+- Offen: dunkle Kopfstein-Fasen (klein), Registrierung/Discord erst nach neuer Note.
