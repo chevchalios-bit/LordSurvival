@@ -106,3 +106,5 @@ Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (
 | motorrad/motorrad.glb | Post Apocalyptic Motorcycle | Fab-Gratisinhalt | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
 
 Tank-Aufkleber (motorrad/aufkleber/) und Bauskripte tools/fahrzeuge/ sind eigene Arbeit.
+
+Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfahren (Strahlentest für verdeckte Flächen, Höhenschnitt-Vergleich) angelehnt an arthur-pedro/blender-object-bundle (MIT), Code neu geschrieben, nichts kopiert. Grün, keine Nennungspflicht.
