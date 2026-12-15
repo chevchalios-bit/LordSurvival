@@ -217,6 +217,17 @@ public partial class PoiVorschau : Node3D
         // LS_POI_SCHNITT=<Zellen über dem Erdgeschossboden>: Grundrissbild, alles ab dieser Höhe weg (1 = EG bis 1 m, 4 = OG bis 1 m)
         if (float.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_SCHNITT"), System.Globalization.CultureInfo.InvariantCulture, out float schnitt))
             PoiBlocks.SchnittY = (int)MathF.Round(pick.b.GroundY) + schnitt;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
+        // LS_POI_GLB="glb:<name>[:grad[:zustand]]@dx,dz;…": glb-Blöcke als Spielnachweis (dx/dz ab Gebäudemitte, Höhe = Erdgeschossboden)
+        var glbEnv = System.Environment.GetEnvironmentVariable("LS_POI_GLB");
+        if (!string.IsNullOrEmpty(glbEnv))
+        {
+            PoiBlocks.TestDeko = new();
+            foreach (var e in glbEnv.Split(';', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var ab = e.Split('@'); var xy = ab[1].Split(',');
+                PoiBlocks.TestDeko.Add((new Vector3(pick.b.Center.X + float.Parse(xy[0], System.Globalization.CultureInfo.InvariantCulture), (int)MathF.Round(pick.b.GroundY) + 0.5f, pick.b.Center.Y + float.Parse(xy[1], System.Globalization.CultureInfo.InvariantCulture)), new Vector2(0, 1), ab[0]));
+            }
+        }
         var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
             new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
         var (sEnd, sGap) = PoiBlocks.StairCheck(w, p);
