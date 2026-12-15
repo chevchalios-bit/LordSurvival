@@ -30,3 +30,6 @@ Methode: alle GLB in `game/assets`, `_neue_bloecke` (PC-Originale) und `E:\…\_
 - Animierte Familien sind **fast alle nur als Datei vorhanden**: kein Spielcode spielt open/close ab, nur Dateitests für 8 Blöcke. Die 98 Original-Blöcke liegen außerhalb des Spielprojekts.
 - **Größte Lücke:** Geschütze (kein Yaw/Pitch, keine Mündung/Kamera), Windräder (kein Spin), Generatoren (kein an/aus), Fallen mit Strom, Elektrozaun.
 - **Vorschlag Reihenfolge:** (1) Spiel-Anbindung Tore/Türen durch Gebäude-Bauer/Spielcode klären (Verteiler), (2) Geschütz-Neubau nach Spezifikation Abschnitt 8 (Gatling, SMG, Schrot mit Yaw/Pitch, `ls_muzzle`, `ls_camera`), (3) Windrad spin + Generator an/aus, (4) Fallen-Clips aus/ein/ausgeloest, (5) Zustandsvarianten. Zuerst nur, was Tankstelle/Werkstatt braucht (Rolltor 4×3, Hallentor, Türen) – das ist schon vorhanden.
+
+## Dateiprüfung der Clips (15.12. 19:20)
+Alle 103 animierten Blöcke (ls_block/bb_block) auf Dauer, Kanäle und Keyframes in der glTF-Datei geprüft: **100 in Ordnung**, **3 auffällig**: `ls_block_markise_ecke_1x1`, `ls_block_markise_ende_1x1`, `ls_block_markise_gerade_2x1` (open/close haben Dauer 0 s und nur 1 Kanal, also keine sichtbare Bewegung). Maßnahme: Markisen-Clips neu bauen (Teil der Vordach/Markise-Nacharbeit). Weiterhin nicht geprüft: Abspielen in Godot, Kollision während der Bewegung, Spielanbindung.
