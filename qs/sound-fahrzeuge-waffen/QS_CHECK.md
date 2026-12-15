@@ -55,3 +55,10 @@ Waffenhandling (Schussklang mit Hall je Umgebung, Mechanik, Hülsen), Umgebung f
 ## Nachtrag Testlauf (15.12., Cloud, frischer Import)
 - Volle Suite: **289 bestanden, 0 fehlgeschlagen** (`-- --test`), darunter 6 neue Klangtests (Motorrad Gänge, Anlassen/leer/Stottern/Aus, Fahrrad, Reifen + 0 B je Takt über 20.000 Takte, Hall/Hülsen, Dateien je ≥ 8 Varianten).
 - Rauchtest (`-- --smoke`) nicht gelaufen: kein Welt-/POI-Eingriff. Klangeinbau in `Main` (AudioHub) betrifft nur Nicht-Testläufe, bitte im PC-Release-Lauf beim Leistungsprüfer mitmessen.
+
+## Nachtrag Code-QS-Runde 2 (15.12.)
+- P1 (1): `origin/main` (Quad/Geländewagen) eingemergt, Konflikte in `Vehicle.cs` (Klang vor dem Vierrad-Return) und `docs/LIZENZEN.md` aufgelöst, keine History umgeschrieben.
+- P1 (2): `LastInput = inp` steht jetzt vor dem Vierrad-Zweig; `VehicleAudio` nutzt `AmBoden` (Vierrad: Räder am Boden). Quad nutzt die Motorrad-Schichten, Gangtempi nach `TempoSprint/14` gestreckt (Motorrad unverändert 1,0). Master Kap. 11h „Quad: zwischen Motorrad und Pkw“ – ein Einzylinder-ATV-Motor passt zu den Motorrad-Schichten, ein eigenes Modell folgt mit Pkw/Geländewagen (Vierzylinder).
+- P1 (3): neue Verdrahtungstests mit echtem Hub im Baum: Schuss über `Player.AttackForTest` löst Trocken- und Hall-Stimme und wartende Hülse aus (vorher 0/0/0); Motorrad und Quad mit `InputOverride` Gas 1 → Drehzahl > 2000, Schichtsumme > 0,9. **Gegenprobe rot** bestätigt (LastInput hinter den Vierrad-Zweig → Quad-Test fehlgeschlagen).
+- Lizenz: die Probe mit dem echten Leerlauf (dklon, CC BY-SA 3.0) ist wieder aus dem Paket und dem Code entfernt; Quellen bleiben nur lokal in `_quellen\sounds\auswahl_netz`.
+- Volle Suite nach main-Merge: **314 bestanden, 0 fehlgeschlagen**.

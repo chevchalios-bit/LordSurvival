@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace LordSurvival.Vehicles;
 
 /// <summary>Fahrzeugklassen nach Master v19 Kap. 11h („Fahrrad: leise, ohne Treibstoff, wenig Stauraum. Motorrad: schnell und wendig …“).</summary>
-public enum VehicleClass : byte { Fahrrad, Motorrad, Kleinwagen, Limousine, Kombi, Pickup, Gelaendewagen, Lkw }
+public enum VehicleClass : byte { Fahrrad, Motorrad, Kleinwagen, Limousine, Kombi, Pickup, Gelaendewagen, Lkw, Quad }   // neue Klassen hinten anhängen
 
 /// <summary>
 /// Fahrwerte und Teile einer Fahrzeugart (Master v19 Kap. 11a: „Jedes Fahrzeug erhält eigene Masse, Schwerpunktlage, Radstand,
@@ -50,6 +50,14 @@ public sealed record VehicleDef
     public System.Collections.Generic.Dictionary<string, string> Aufkleber = new();
     /// <summary>Name der Basisfarb-Textur des Tanks (Teil des Ressourcenpfads), die ein Aufkleber ersetzt.</summary>
     public string AufkleberZiel = "";
+    /// <summary>Räder: 2 = Einspurmodell (<see cref="TwoWheelSim"/>), 4 = Rad-Physik mit Starrkörper (<see cref="VierradPhysik"/>).</summary>
+    public int Raeder = 2;
+    /// <summary>Vierrad: Spurweite (m), Federweg je Richtung (m, Ruhelage = Mitte), Dämpfungsmaß ζ, Reifenhaftung trocken,
+    /// Motorleistung (kW) und größte Zugkraft (N), Allrad, Luftwiderstand c_w·A (m²), Stabilisator (Anteil der Federrate).</summary>
+    public float Spur, Federweg = 0.1f, Daempfung = 0.35f, Haftung = 1.0f, LeistungKW, Zugkraft, CwA = 0.8f, Stabi = 0.5f;
+    public bool Allrad;
+    /// <summary>Vierrad: Fahrgestell-Quader (Breite, Höhe, Länge, Unterkante über dem Boden).</summary>
+    public float KastenLaenge, KastenUnten = 0.32f;
     /// <summary>Pflichtteile (11i): ohne sie fährt das Fahrzeug nicht.</summary>
     public string[] Pflichtteile = Array.Empty<string>();
 
@@ -99,5 +107,25 @@ public sealed record VehicleDef
         Steuerung = "W Gas, S bremsen, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E absteigen.",
     };
 
-    public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad };
+    /// <summary>Quad (Lord 15.12., Plan Fahrzeugphysik Schritt 3: erstes Vierrad). Reale Werte eines 300er-Arbeits-ATV: ~280 kg, Radstand 1,45 m,
+    /// Spur 0,75 m (Radmitten), 25-Zoll-Reifen, ~15 kW, Hinterradantrieb, 15 L Tank, ~6 L/100 km. Master v19 Kap. 11h: zwischen Motorrad
+    /// (wendig, wenig Stauraum) und Pkw: geländegängig, mehr Stauraum (Gepäckträger), kippt nicht wie ein Zweirad, aber bei Tempo in Kurven.</summary>
+    public static readonly VehicleDef Quad = new()
+    {
+        Id = "quad", Name = "Quad", Klasse = VehicleClass.Quad, Passform = "quad",
+        Modell = "res://assets/fahrzeuge/quad/quad.glb",
+        Raeder = 4, MasseKg = 280f, Radstand = 1.445f, Spur = 0.75f, Radradius = 0.296f, Schwerpunkt = 0.45f,   // Motor und Getriebe sitzen tief
+        Tempo = 12f, TempoSprint = 18f, TempoRueck = 3f,
+        Beschleunigung = 4f, Bremsen = 7.5f, Rollen = 0.4f,
+        LenkMax = 32f, LenkRate = 110f, NeigungMax = 0f,
+        Federweg = 0.10f, Daempfung = 0.38f, Haftung = 1.05f, LeistungKW = 15f, Zugkraft = 3600f, CwA = 0.9f, Stabi = 0.6f, Allrad = false,
+        BoxBreite = 1.0f, BoxHoehe = 0.75f, KastenLaenge = 2.05f, KastenUnten = 0.34f,
+        SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f,
+        SprintAusdauer = 0f, Laerm = 30f, LaermSprint = 45f,
+        Stauraum = 12, Haltbarkeit = 2000f, Treibstoff = true, TankLiter = 15f, Verbrauch = 6f,
+        Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
+        Steuerung = "W Gas, S bremsen/rückwärts, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E absteigen.",
+    };
+
+    public static readonly Dictionary<string, VehicleDef> All = new() { [Fahrrad.Id] = Fahrrad, [Motorrad.Id] = Motorrad, [Quad.Id] = Quad };
 }

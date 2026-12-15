@@ -112,6 +112,8 @@ public static partial class TestRunner
         Run(MotorradBenzinUndTeile);
         Run(MotorradModell);
         Run(MotorradAufkleber);
+        Run(VierradPhysikKern);
+        Run(QuadWerteUndModell);
         Run(FahrzeugVerdrahtung);
         Run(FahrradSpeichernUndModell);
         Run(FireplaceTest);
@@ -180,6 +182,8 @@ public static partial class TestRunner
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in VerwitterungTest.Run()) Check(n, ok, d);   // Stufe 6 Endgrafik: Außenflächen für Wetterspuren (TA)
+        foreach (var (n, ok, d) in LordSurvival.Power.StromTest.Run()) Check(n, ok, d);   // Strom, Fallen, Geschütze (Game Designer, Kap. 11/10g, Lord 15.12.)
         foreach (var (n, ok, d) in BaumScanTest.Run()) Check(n, ok, d);   // Stufe 5 Endgrafik: Scan-Birken + Impostor (TA)
         foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in MusterhausTest.Run()) Check(n, ok, d);   // Musterhaus R1f: Zaun, Brennzelle, Straße (Lord 9.12.)
@@ -2820,7 +2824,15 @@ public static partial class TestRunner
             if (mb.C0.Count > mb.Count * 4) problems.Add($"CUSTOM0 {mb.C0.Count} Byte für {mb.Count} Punkte");
             while (mb.C0.Count < mb.Count * 4) mb.C0.Add(0);   // wie Commit: fehlende Punkte = 0
             int withH = 0, zero = 0, other = 0;
-            for (int i = 0; i < mb.C0.Count / 4; i++) { byte g = mb.C0[i * 4 + 1]; if (g == h) withH++; else if (g == 0) zero++; else other++; if (mb.C0[i * 4] != 0 || mb.C0[i * 4 + 2] != 0 || mb.C0[i * 4 + 3] != 0) other++; }
+            for (int i = 0; i < mb.C0.Count / 4; i++)
+            {
+                byte g = mb.C0[i * 4 + 1]; if (g == h) withH++; else if (g == 0) zero++; else other++;
+                // Stufe 6 (TA 15.12., VerwitterungTest): Hausflächen tragen r = außen (0/255), b = Höhe über Gelände, a = Abstand unter
+                // der Abtropfkante; Flächen ohne Haus bleiben in allen Nebenkanälen 0
+                byte r = mb.C0[i * 4];
+                if (g == 0 && (r != 0 || mb.C0[i * 4 + 2] != 0 || mb.C0[i * 4 + 3] != 0)) other++;
+                if (g == h && r != 0 && r != 255) other++;
+            }
             if (withH != 36 || zero != 36 || other != 0) problems.Add($"Punkte mit Kennung {withH}, ohne {zero}, falsch {other} (erwartet 36/36/0)");
         }
         // Kennung fest je Lage und gestreut

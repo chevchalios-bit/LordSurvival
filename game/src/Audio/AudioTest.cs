@@ -30,6 +30,8 @@ public static class AudioTest
         Try("Klang Fahrzeug: Reifen nach Untergrund, 0 B je Takt", ReifenUndAlloc);
         Try("Klang Waffen: Hall je Umgebung, Hülsenfläche und -art", HallUndHuelsen);
         Try("Klang Fahrzeug/Hülsen: Dateien je ≥8 Varianten, Schleifen", FahrzeugDateien);
+        Try("Klang Verdrahtung: Schuss löst Trocken, Hall und Hülse aus (echter Hub)", SchussVerdrahtung);
+        Try("Klang Verdrahtung: Motorrad und Quad geben Gas → Motorschicht, Fahrzeug trägt Klangknoten", FahrzeugVerdrahtung);
         return res;
     }
 
@@ -286,5 +288,65 @@ public static class AudioTest
         foreach (var k in new[] { "fahrzeug_reifen_asphalt_loop", "fahrzeug_reifen_kies_loop", "fahrzeug_reifen_erde_loop", "fahrzeug_reifen_schlamm_loop", "fahrrad_kette_loop", "fahrrad_freilauf_loop", "fahrzeug_bremse_loop" })
             if (!ResourceLoader.Exists($"{SoundBank.Root}fahrzeuge/{k}.ogg")) fehlt.Add(k);
         return (fehlt.Count == 0, fehlt.Count == 0 ? "8 Einzelklänge × 8 + 15 Hülsenarten × 8 + 12 Schleifen vorhanden" : "fehlt: " + string.Join(", ", fehlt));
+    }
+
+    static Node TestHost()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        return tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+    }
+
+    static (bool, string) SchussVerdrahtung()
+    {
+        var host = TestHost(); if (host == null) return (false, "kein Szenenbaum");
+        AudioBuses.Ensure();
+        var hub = new AudioHub { Name = "TestAudioHub" };
+        var pl = new Actors.Player { Name = "KlangTestSpieler" }; pl.Message = _ => { };
+        host.AddChild(hub); host.AddChild(pl);
+        try
+        {
+            hub.Bank.LoadFolder("waffen");   // synchron, der Hintergrundlader ist im Test nicht abgewartet
+            pl.Frozen = true; pl.GlobalPosition = Vector3.Zero; pl.SetLook(0f, 0f);
+            pl.Inv.Add("makarov_pm", 1); pl.Quick[pl.ActiveSlot] = "makarov_pm"; pl.Rounds["makarov_pm"] = 8;
+            var vor = hub.Stimmen(); int wartVor = hub.Wartend;
+            pl.AttackForTest(zielen: true);
+            var nach = hub.Stimmen(); int wart = hub.Wartend;
+            // Leerklick: Magazin leer → Handling "leer" spielt
+            pl.Rounds["makarov_pm"] = 0; var handVor = hub.Stimmen(); pl.AttackForTest(zielen: true);
+            bool ok = vor.trocken == 0 && vor.hall == 0 && wartVor == 0 && nach.trocken == 1 && nach.hall == 1 && wart == 1;
+            return (ok, $"vorher trocken {vor.trocken}/Hall {vor.hall}/wartend {wartVor}; nach dem Schuss trocken {nach.trocken}, Hall {nach.hall}, Hülse wartet {wart}");
+        }
+        finally { host.RemoveChild(pl); pl.Free(); host.RemoveChild(hub); hub.Free(); }
+    }
+
+    static (bool, string) FahrzeugVerdrahtung()
+    {
+        var host = TestHost(); if (host == null) return (false, "kein Szenenbaum");
+        AudioBuses.Ensure();
+        var hub = new AudioHub { Name = "TestAudioHub2" }; host.AddChild(hub);
+        var pl = new Actors.Player { Name = "KlangTestFahrer" }; pl.Message = _ => { }; host.AddChild(pl); pl.Frozen = true;
+        var res = new System.Text.StringBuilder(); bool ok = true;
+        try
+        {
+            foreach (var def in new[] { Vehicles.VehicleDef.Motorrad, Vehicles.VehicleDef.Quad })
+            {
+                var v = Vehicles.Vehicle.Create(def, new Vector3(30f, 0f, 30f), 0f); host.AddChild(v);
+                try
+                {
+                    bool knoten = v.Klang != null && v.Klang.Model != null;
+                    v.InputOverride = () => new Vehicles.DriveInput { Gas = 1f, BlickYaw = float.NaN, Kraft = true };
+                    v.Mount(pl);
+                    for (int i = 0; i < 160; i++) { v.Tick(0.02f); v.Klang._Process(0.02); }   // 3,2 s: Anlassen (1,9 s) vorbei, Gas liegt an
+                    bool gas = v.LastInput.Gas > 0.9f;
+                    float summe = 0f; foreach (var g in v.Klang.Model.MotorGain) summe += g;
+                    bool laeuft = v.Klang.Model.Phase == VehicleSoundModel.Zustand.Laeuft && summe > 0.9f && v.Klang.Model.Rpm > 2000f;
+                    ok &= knoten && gas && laeuft;
+                    res.Append($"{def.Name}: Knoten {knoten}, LastInput.Gas {v.LastInput.Gas:0.0}, Drehzahl {v.Klang.Model.Rpm:0}, Schichtsumme {summe:0.00}; ");
+                }
+                finally { host.RemoveChild(v); v.Free(); }
+            }
+        }
+        finally { host.RemoveChild(pl); pl.Free(); host.RemoveChild(hub); hub.Free(); }
+        return (ok, res.ToString());
     }
 }

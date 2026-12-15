@@ -16,9 +16,6 @@ public partial class VehicleAudio : Node3D
     static readonly string[] RollKeys = { "fahrzeug_reifen_asphalt_loop", "fahrzeug_reifen_kies_loop", "fahrzeug_reifen_erde_loop", "fahrzeug_reifen_schlamm_loop" };
     static readonly string[] EreignisKeys = { null, "motorrad_anlassen", "motorrad_anlassen_leer", "motorrad_aus", "motorrad_stottern", "motorrad_schalten" };
     public const float MinDb = -60f;
-    /// <summary>Probe (Lord 15.12.): echter Leerlauf (OpenGameArt dklon, CC-BY-SA 3.0) statt der Synthese-Schicht 1400. Start mit <c>-- --echter-leerlauf</c>.</summary>
-    public static readonly bool EchterLeerlauf = System.Array.Exists(OS.GetCmdlineUserArgs(), a => a == "--echter-leerlauf");
-    const string EchtKey = "motorrad_motor_echt_1400_loop";
 
     public VehicleSoundModel Model { get; private set; }
     Vehicle _v;
@@ -61,7 +58,7 @@ public partial class VehicleAudio : Node3D
         bool aktiv = _v.Rider != null || beweg || Model.Phase != VehicleSoundModel.Zustand.Aus;
         if (!aktiv) { Ruhe(); return; }
         _in.Speed = _v.Sim.Speed; _in.Gas = _v.LastInput.Gas; _in.Handbremse = _v.LastInput.Handbremse; _in.Pedaling = _v.Sim.Pedaling;
-        _in.Fahrer = _v.Rider != null; _in.Boden = _v.IsOnFloor(); _in.Fahrbereit = _v.Fahrbereit; _in.Benzin = _v.Benzin;
+        _in.Fahrer = _v.Rider != null; _in.Boden = _v.AmBoden; _in.Fahrbereit = _v.Fahrbereit; _in.Benzin = _v.Benzin;
         _in.Weich = _v.Untergrund?.Invoke(_v.GlobalPosition) ?? 0.5f; _in.Naesse = _v.Naesse;
         Model.Update(_in, (float)delta);
         Anwenden();
@@ -74,7 +71,7 @@ public partial class VehicleAudio : Node3D
         if (_motor != null)
         {
             for (int i = 0; i < _motor.Length; i++)
-                Setze(_motor[i], i == 0 && EchterLeerlauf ? EchtKey : MotorKeys[i], bank, m.MotorGain[i] * m.MotorLaut, m.MotorPitch, 0f);
+                Setze(_motor[i], MotorKeys[i], bank, m.MotorGain[i] * m.MotorLaut, m.MotorPitch, 0f);
         }
         for (int i = 0; i < _roll.Length; i++) Setze(_roll[i], RollKeys[i], bank, m.RollGain[i], m.RollPitch, -2f);
         if (_kette != null) Setze(_kette, KetteKey, bank, m.KetteGain, m.FahrradPitch, 0f);

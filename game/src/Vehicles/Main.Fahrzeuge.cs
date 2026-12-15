@@ -58,7 +58,9 @@ public partial class Main
         if (_player?.Cam == null) return null;
         var from = _player.Cam.GlobalPosition;
         var r = Ray(from, from - _player.Cam.GlobalTransform.Basis.Z * 2.6f);
-        return r.Count > 0 && r["collider"].AsGodotObject() is Vehicle v ? v : null;
+        if (r.Count == 0) return null;
+        var o = r["collider"].AsGodotObject();
+        return o is Vehicle v ? v : o is RigidBody3D fg && fg.GetParent() is Vehicle v4 && v4.Fahrgestell == fg ? v4 : null;
     }
 
     /// <summary>E gedrückt (BeginSearch): absteigen, oder Halten beginnen (kurz = aufsteigen, lang = aufheben). true = verbraucht.</summary>
@@ -90,13 +92,14 @@ public partial class Main
 
     private void MountVehicle(Vehicle v)
     {
+        if (v.Umgekippt) { v.Aufrichten(); _hud.Message($"{v.Def.Name} wieder aufgestellt.", _now); return; }
         if (!v.CanMount(_player, out var why)) { _hud.Message(why, _now); return; }
         if (_seats.Seated) return;
         if (v.Motor && v.Tanken(_player.Inv) is int l && l > 0) _hud.Message($"{l} L Benzin getankt ({v.Benzin:0}/{v.Def.TankLiter:0} L).", _now);
         else if (v.Motor && v.Benzin <= 0f) _hud.Message($"{v.Def.Name}: Tank leer, kein Benzin dabei.", _now);
         v.Mount(_player);
         _player.Riding = v;
-        RayExclude.Add(v.GetRid());
+        RayExclude.Add(v.Koerper.GetRid());
         _player.Rig.Visible = false;
         _riderArms ??= new RiderArms { Name = "FahrerArme" };
         if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
@@ -110,7 +113,7 @@ public partial class Main
         if (v == null) return;
         var foot = v.Dismount();
         _player.Riding = null;
-        RayExclude.Remove(v.GetRid());
+        RayExclude.Remove(v.Koerper.GetRid());
         _player.GlobalPosition = foot;
         _player.Velocity = Vector3.Zero;
         _player.Rig.Visible = true;
@@ -165,7 +168,7 @@ public partial class Main
         // quer zum Blick abstellen (wie man ein Rad hinstellt)
         float yaw = MathF.Atan2(-fwd.X, -fwd.Z) + MathF.PI / 2f;
         var v = SpawnVehicle(def, p, yaw);
-        if (v.TestMove(v.GlobalTransform, Vector3.Up * 0.01f)) { _vehicles.Remove(v); v.QueueFree(); _hud.Message("Kein Platz zum Abstellen.", _now); return false; }
+        if (v.Blockiert()) { _vehicles.Remove(v); v.QueueFree(); _hud.Message("Kein Platz zum Abstellen.", _now); return false; }
         _hud.Message($"{def.Name} abgestellt. E aufsteigen, E halten aufheben.", _now);
         return true;
     }
@@ -190,9 +193,10 @@ public partial class Main
         int hold = _vehHold == v && _vehHoldT > 0.1f ? (int)(MathF.Min(1f, _vehHoldT / VehiclePickupHold) * 100f) : -1;
         int t10 = (int)MathF.Round(v.Benzin * 10f);
         bool tankt = v.Motor && v.Benzin < v.Def.TankLiter - 1f && _player.Inv.Count("benzin") > 0;
-        int k2 = HashCode.Combine(2, v.GetInstanceId(), hold, v.Fahrbereit, t10, tankt, v.FehlendeTeile() is null);
+        int k2 = HashCode.Combine(2, v.GetInstanceId(), hold, v.Fahrbereit, t10, tankt, v.FehlendeTeile() is null, v.Umgekippt);
         if (k2 == _vpKey && _vpText != null) return _vpText;
         _vpKey = k2;
+        if (v.Umgekippt && hold < 0) return _vpText = $"E: {v.Def.Name} aufrichten · E halten: aufheben";
         if (hold >= 0) return _vpText = $"{v.Def.Name} aufheben … {hold} %";
         string tank2 = v.Motor ? $" · Tank {t10 / 10f:0.0}/{v.Def.TankLiter:0} L" + (tankt ? " (tankt beim Aufsteigen)" : "") : "";
         return _vpText = v.Fahrbereit ? $"E: Aufsteigen ({v.Def.Name}) · E halten: aufheben{tank2}" : $"{v.Def.Name}: nicht fahrbereit (es fehlt {Vehicle.Teil(v.FehlendeTeile() ?? "")}){tank2}";
@@ -238,7 +242,7 @@ public partial class Main
             if (hit.Count == 0) continue;
             p = (Vector3)hit["position"] + Vector3.Up * 0.05f;
             var v = SpawnVehicle(VehicleDef.Fahrrad, p, 0.6f);
-            if (!v.TestMove(v.GlobalTransform, Vector3.Up * 0.01f)) return;
+            if (!v.Blockiert()) return;
             _vehicles.Remove(v); v.QueueFree();
         }
     }

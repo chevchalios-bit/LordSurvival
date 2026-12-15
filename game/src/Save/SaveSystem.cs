@@ -69,6 +69,7 @@ public sealed class SaveData
     public int Kills;
     public PlayerXp Xp;              // R-X1 Erfahrung/Stufe (fehlt in alten Ständen → aus Kills nachgerechnet)
     public BloodMoonState BloodMoon;
+    public LordSurvival.Power.PowerWorld.State Power;   // Strom, Fallen, Geschütze (Kap. 11 Netz, 10g; fehlt in alten Ständen = leeres Netz)
     public List<BackpackRec> Backpacks = new();
     public string WeatherTarget;
     public string WarningText;

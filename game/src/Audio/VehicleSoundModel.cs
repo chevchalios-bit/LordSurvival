@@ -43,6 +43,8 @@ public sealed class VehicleSoundModel
 
     readonly VehicleDef _def;
     readonly bool _motor;
+    /// <summary>Gangtempi sind für das Motorrad (Sprint 14 m/s) gemessen; andere Motorfahrzeuge (Quad 18 m/s) strecken sie nach ihrem Sprinttempo.</summary>
+    readonly float _skala;
     public Zustand Phase { get; private set; } = Zustand.Aus;
     public int Gang { get; private set; } = 1;
     public float Rpm { get; private set; }
@@ -60,7 +62,7 @@ public sealed class VehicleSoundModel
     public float KetteGain, FreilaufGain, BremseGain, FahrradPitch = 1f, BremsePitch = 1f;
     public FahrzeugEreignis Ereignis;
 
-    public VehicleSoundModel(VehicleDef def) { _def = def; _motor = def.Treibstoff; }
+    public VehicleSoundModel(VehicleDef def) { _def = def; _motor = def.Treibstoff; _skala = def.TempoSprint > 1f ? def.TempoSprint / 14f : 1f; }
 
     /// <summary>Gang aus Tempo und Drehzahlfenster; Schaltung ist nach SchaltSperre wieder möglich.</summary>
     public static int GangFuer(float speed, int aktuell)
@@ -132,12 +134,13 @@ public sealed class VehicleSoundModel
 
         // Gang und Drehzahl
         _schaltT = MathF.Max(0f, _schaltT - dt);
-        int neu = GangFuer(e.Speed, Gang);
+        float vs = e.Speed / _skala;
+        int neu = GangFuer(vs, Gang);
         if (neu != Gang && _schaltT <= 0f && v > 0.5f) { Gang = neu; _schaltT = SchaltSperre; Ereignis = FahrzeugEreignis.Schalten; }
         float gas = MathF.Max(0f, e.Gas);
         float ziel;
-        if (v < 1.0f) ziel = Leerlauf + gas * 3600f;                       // Kupplung schleift beim Anfahren, Gas hebt die Drehzahl
-        else ziel = RpmFuer(e.Speed, Gang) + (gas > 0.05f ? 0f : 0f);
+        if (v < 1.0f * _skala) ziel = Leerlauf + gas * 3600f;                       // Kupplung schleift beim Anfahren, Gas hebt die Drehzahl
+        else ziel = RpmFuer(vs, Gang) + (gas > 0.05f ? 0f : 0f);
         if (_schaltT > SchaltSperre * 0.4f) ziel = MathF.Max(Leerlauf, ziel * 0.72f);   // Drehzahllücke beim Kuppeln
         ziel = MathF.Min(ziel, Hoechstdrehzahl);
         // erste Ordnung: steigt träge, fällt etwas langsamer als sie steigt (Schwungmasse)

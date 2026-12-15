@@ -786,7 +786,7 @@ public partial class Player : CharacterBody3D
             }
     }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad", "aufkleber_rabe", "aufkleber_rabenmark" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad", "quad", "aufkleber_rabe", "aufkleber_rabenmark" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -808,6 +808,7 @@ public partial class Player : CharacterBody3D
         {
             case "fahrrad":
             case "motorrad":
+            case "quad":
                 if (Inv.Count(id) > 0 && OnPlace != null && OnPlace(id)) Inv.Take(id);
                 break;
             case "aufkleber_rabe":

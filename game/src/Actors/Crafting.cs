@@ -112,6 +112,10 @@ public static class Craft
         new("fahrradkette", "Fahrradkette", StationKind.Schmiede, new[] { ("schrott", 2), ("holzkohle", 1) }, ("fahrradkette", 1), 20, null, "Fahrzeuge"),
         // Motorrad (Master v19 Kap. 11h/11i; Vorbild 7 Days: Rahmen, Lenker, 2 Räder, Motor, Batterie an der Werkbank)
         new("motorrad", "Motorrad", StationKind.Werkbank, new[] { ("motorradrahmen", 1), ("motorradlenker", 1), ("motorradrad", 2), ("motorradmotor", 1), ("batterie", 1), ("schrott", 5) }, ("motorrad", 1), 60, null, "Fahrzeuge"),
+        // Quad (Lord 15.12., erstes Vierrad): Motor, Lenker und Batterie wie beim Motorrad, eigener Rahmen und vier Räder
+        new("quad", "Quad", StationKind.Werkbank, new[] { ("quadrahmen", 1), ("motorradlenker", 1), ("quadrad", 4), ("motorradmotor", 1), ("batterie", 1), ("schrott", 8) }, ("quad", 1), 90, null, "Fahrzeuge"),
+        new("quadrahmen", "Quadrahmen", StationKind.Schmiede, new[] { ("rohr", 9), ("blech", 5), ("schrott", 8), ("holzkohle", 3) }, ("quadrahmen", 1), 120, null, "Fahrzeuge"),
+        new("quadrad", "Quadrad", StationKind.Schmiede, new[] { ("blech", 2), ("schrott", 5), ("stoff", 3) }, ("quadrad", 1), 45, null, "Fahrzeuge"),
         new("motorradrahmen", "Motorradrahmen", StationKind.Schmiede, new[] { ("rohr", 6), ("blech", 3), ("schrott", 6), ("holzkohle", 2) }, ("motorradrahmen", 1), 90, null, "Fahrzeuge"),
         new("motorradlenker", "Motorradlenker", StationKind.Schmiede, new[] { ("rohr", 2), ("schrott", 2), ("stoff", 1) }, ("motorradlenker", 1), 30, null, "Fahrzeuge"),
         new("motorradrad", "Motorradrad", StationKind.Schmiede, new[] { ("blech", 2), ("schrott", 4), ("stoff", 2) }, ("motorradrad", 1), 40, null, "Fahrzeuge"),

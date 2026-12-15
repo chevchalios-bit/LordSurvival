@@ -238,6 +238,15 @@ public partial class AudioHub : Node
             _later[i] = _later[--_laterN]; _later[_laterN] = default;
         }
     }
+    /// <summary>Test: wie viele Stimmen des Schusses (trocken, Hall) und der Hülsen gerade spielen.</summary>
+    internal (int trocken, int hall, int huelse) Stimmen()
+    {
+        int a = 0, b = 0, c = 0;
+        foreach (var p in _shot) if (p.Playing) a++;
+        foreach (var p in _shotWet) if (p.Playing) b++;
+        foreach (var p in _casing) if (p.Playing) c++;
+        return (a, b, c);
+    }
     /// <summary>Anzahl wartender verzögerter Klänge (Test).</summary>
     public int Wartend => _laterN;
 

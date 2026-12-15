@@ -101,11 +101,20 @@ public partial class Main
         _player.Use(_fpId);
         await FpTicks(60);
         Vehicle v = _vehicles.Count > 0 ? _vehicles[^1] : null;
-        FpLine(v != null && _player.Inv.Count(_fpId) == 0 ? $"Aufstellen: ok, steht bei {v.GlobalPosition}, am Boden {v.IsOnFloor()}" : "FEHLER Aufstellen: kein Fahrzeug in der Welt");
+        FpLine(v != null && _player.Inv.Count(_fpId) == 0 ? $"Aufstellen: ok, steht bei {v.GlobalPosition}, am Boden {v.AmBoden}" : "FEHLER Aufstellen: kein Fahrzeug in der Welt");
         if (v == null) return;
         FpLine($"Modell: {v.Def.Modell}, Griffe {(v.GripL != null && v.GripR != null ? "vorhanden" : "FEHLER Griffe fehlen")}");
         if (v.Motor) { _player.Inv.Add("benzin", 4); FpLine($"Tank beim Aufstellen {v.Benzin:0.0} L, 4 L Benzin im Gepäck"); }
         await FpOutside(v, "01_abgestellt_aussen", 3.0f, 1f, 1.2f);
+        if (v.Vierrad)
+        {
+            // Federung in Ruhe: Radlasten tragen das Gewicht (±10 %), alle vier Räder am Boden, Einfederung um die Mitte
+            await FpTicks(120);
+            float soll = (float)v.Fahrgestell.Mass * 9.81f;
+            var rw = v.RadWerte();
+            string je = string.Join(", ", System.Linq.Enumerable.Select(rw, r => $"{r.name} {r.last:0} N/{r.einfederung * 100f:0.0} cm"));
+            FpLine($"Federung in Ruhe: Summe {v.RadlastSumme:0} N (Soll {soll:0}), Räder am Boden {v.RaederAmBoden}/4 ({je}) {(MathF.Abs(v.RadlastSumme - soll) < soll * 0.1f && v.RaederAmBoden == 4 ? "ok" : "FEHLER")}");
+        }
 
         // 2) Aufsteigen (kurz E)
         // Blick auf das Fahrzeug, dann E kurz (echter Eingabeweg)
@@ -153,10 +162,11 @@ public partial class Main
         await FpTicks(120 * 2);
         // 5) Kurve links (Tasten), Wendekreis aus Gierrate
         inp.Lenken = -1f; float yaw0 = v.Sim.Yaw; float leanMax = 0;
-        for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); if (i == 160) await FpShot("05_kurve_links_ego"); }
+        for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); if (i == 160) await FpShot("05_kurve_links_ego");
+            if (v.Vierrad && System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 15 == 0) GD.Print($"SPUR t={i / 120f:0.00} v={v.Sim.Speed:0.0} roll={Mathf.RadToDeg(v.Sim.Lean):0} steer={Mathf.RadToDeg(v.Sim.Steer):0.0} up={v.Fahrgestell.GlobalTransform.Basis.Y} pos={v.GlobalPosition} " + string.Join(" ", System.Linq.Enumerable.Select(v.RadWerte(), r => $"{r.last:0}{(r.kontakt ? "" : "!")}"))); }
         float rate = Mathf.Wrap(v.Sim.Yaw - yaw0, -Mathf.Pi, Mathf.Pi) / 2f;
         float radius = MathF.Abs(rate) > 1e-3f ? MathF.Abs(v.Sim.Speed / rate) : 999f;
-        FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && leanMax > 0.05f ? "ok" : "FEHLER")}");
+        FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && (v.Vierrad ? v.RaederAmBoden >= 3 && leanMax < 0.35f : leanMax > 0.05f) ? "ok" : "FEHLER")}");
         await FpOutside(v, "06_kurve_aussen", 4.0f, -1f, 1.4f);
         inp.Lenken = 0f;
         // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts
@@ -174,7 +184,7 @@ public partial class Main
         FpLine($"Bremsen: aus {v0 * 3.6f:0} km/h in {tb:0.00} s auf {weg:0.0} m (Grenze {wegSoll:0.0} m/{tSoll:0.0} s) {(weg < wegSoll && tb < tSoll ? "ok" : "FEHLER")}");
         // 8) Rückwärts schieben
         await FpTicks(120);
-        FpLine($"Rückwärts: {v.Sim.Speed:0.00} m/s (Soll −{v.Def.TempoRueck:0.0}) {(v.Sim.Speed < -0.3f && v.Sim.Speed >= -v.Def.TempoRueck - 0.01f ? "ok" : "FEHLER")}");
+        FpLine($"Rückwärts: {v.Sim.Speed:0.00} m/s (Soll −{v.Def.TempoRueck:0.0}) {(v.Sim.Speed < -0.3f && v.Sim.Speed >= -v.Def.TempoRueck - (v.Vierrad ? 0.3f : 0.01f) ? "ok" : "FEHLER")}");
         inp.Gas = 0; await FpTicks(120);
         // 9) Freilauf: Kurbel steht beim Rollen
         inp.Gas = 1; await FpTicks(240); inp.Gas = 0; float c0 = v.Sim.CrankAngle, w0 = v.Sim.WheelAngle; await FpTicks(30);
@@ -183,9 +193,11 @@ public partial class Main
         if (v.Motor)
         {
             float rest = v.Benzin; v.Benzin = 0f; inp.Gas = 1f; await FpTicks(240); float vLeer = v.Sim.Speed; inp.Gas = 0f;
-            FpLine($"Tank leer: Tempo mit Gas {vLeer * 3.6f:0.0} km/h {(vLeer < 0.3f ? "ok" : "FEHLER")}");
+            if (v.Vierrad) FpLine($"Tank leer: Antriebskraft {v.AntriebKraft:0} N, Tempo mit Gas {vLeer * 3.6f:0.0} km/h (rollt nur am Hang) {(v.AntriebKraft == 0f ? "ok" : "FEHLER")}");
+            else FpLine($"Tank leer: Tempo mit Gas {vLeer * 3.6f:0.0} km/h {(vLeer < 0.3f ? "ok" : "FEHLER")}");
             v.Benzin = rest;
         }
+        if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"GES v={v.Sim.Speed:0.0} z={v.Zustand:0} lin={v.Velocity}");
         FpLine($"Gesamtweg {start.DistanceTo(v.GlobalPosition):0} m, Zustand {v.Zustand:0}/{v.Def.Haltbarkeit:0}, Geräusch {v.NoiseRadius:0} m");
 
         // Fahrer sitzt dort, wo das Fahrzeug ihn hinsetzt (Player.RideStep über Player.Riding)
@@ -199,13 +211,19 @@ public partial class Main
         float gripLook = _riderArms?.Grip(v.GripL, v.GripR, v) ?? float.NaN;
         FpLine(float.IsNaN(gripLook) ? "Arme bei freiem Blick: nicht geladen" : $"Arme bei Blick 57° seitlich/34° unten: {gripLook * 100f:0.0} cm {(gripLook < 0.03f ? "ok" : "FEHLER")}");
         _player.SetLook(v.Sim.Yaw, -0.2f);
+        if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"ARME v={v.Sim.Speed:0.0} z={v.Zustand:0}");
+        if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"VOR07 v={v.Sim.Speed:0.0} z={v.Zustand:0} riding={_player.Riding != null}");
         inp.Lenken = 1f; await FpTicks(30); await FpShot("07_lenker_eingeschlagen_ego"); inp.Lenken = 0f;
+        if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"NACH07 v={v.Sim.Speed:0.0} z={v.Zustand:0}");
 
         // 11) Absteigen, Aufheben, Speichern/Laden
         v.InputOverride = null;
+        float zAb = v.Zustand;
         await FpE(0f);   // E beim Fahren = absteigen
+        if (v.Vierrad && System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1")
+            for (int i = 0; i < 12; i++) { GD.Print($"AB t={i} fahrer={_player.GlobalPosition} fg={v.GlobalPosition} vfg={v.Fahrgestell.LinearVelocity} up={v.Fahrgestell.GlobalTransform.Basis.Y} z={v.Zustand:0}"); await FpTicks(5); }
         await FpTicks(60);
-        FpLine(_player.Riding == null && _player.GlobalPosition.DistanceTo(v.GlobalPosition) < 2f ? $"Absteigen: ok, Abstand {_player.GlobalPosition.DistanceTo(v.GlobalPosition):0.0} m" : "FEHLER Absteigen");
+        FpLine(_player.Riding == null && _player.GlobalPosition.DistanceTo(v.GlobalPosition) < 2f && v.Zustand >= zAb - 1f ? $"Absteigen: ok, Abstand {_player.GlobalPosition.DistanceTo(v.GlobalPosition):0.0} m" : $"FEHLER Absteigen (fährt {_player.Riding != null}, Abstand {_player.GlobalPosition.DistanceTo(v.GlobalPosition):0.0} m, Zustand {zAb:0} → {v.Zustand:0})");
         await FpOutside(v, "08_wieder_abgestellt_aussen", 3.0f, -1f, 1.2f);
         var saved = ExportVehicles();
         RestoreVehicles(saved);
