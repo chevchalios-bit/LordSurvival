@@ -39,6 +39,17 @@ public static class MoebelNachladerTest
         int cacheNach = MoebelNachlader.SzenenImCache;
         MoebelNachlader.Vergessen(h2); h2.Free();
         res.Add(("MoebelNachladen Abbruch räumt Cache", cacheVor == 1 && cacheNach == 0, $"Cache vorher {cacheVor}, nachher {cacheNach}"));
+        // Aufbau verteilt über Bilder: 60 Teile, nicht blockierend, Cache vorgefüllt; am Ende alle da, danach fern → Cache leer
+        var h3 = new Node3D { Position = new Vector3(600, 0, 0) };
+        for (int i = 0; i < 60; i++) MoebelNachlader.Anmelden(h3, datei, new Transform3D(Basis.Identity, new Vector3(i * 0.2f, 0, 0)));
+        MoebelNachlader.TestCacheFuellen(datei, GD.Load<PackedScene>($"res://assets/moebel_muster/{datei}.glb"));
+        int ticks = 0; int ersterTick = -1;
+        while (h3.GetChildCount() < 60 && ticks < 500) { MoebelNachlader.Takt(new Vector3(600, 2, 20)); ticks++; if (ersterTick < 0) ersterTick = h3.GetChildCount(); }
+        int alle = h3.GetChildCount();
+        MoebelNachlader.Takt(new Vector3(600, 2, 300));
+        int cacheEnde = MoebelNachlader.SzenenImCache;
+        MoebelNachlader.Vergessen(h3); h3.Free();
+        res.Add(("MoebelNachladen Aufbau verteilt", alle == 60 && cacheEnde == 0, $"60 Teile nach {ticks} Takten (erster Takt {ersterTick}), Cache am Ende {cacheEnde}"));
         // Verdrahtung: PoiBlocks muss Möbel über den Nachlader anlegen (zurück auf Instantiate → rot)
         string src = ProjectSettings.GlobalizePath("res://src/World/PoiBlocks.cs");
         if (System.IO.File.Exists(src))

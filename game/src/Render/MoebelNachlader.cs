@@ -23,6 +23,7 @@ public partial class MoebelNachlader : Node
         public readonly List<(string Datei, Transform3D T)> Teile = new();
         public readonly List<Node3D> Knoten = new();
         public bool Geladen, Wartet;
+        public int Gebaut;   // Teile, die schon instanziiert sind (Aufbau über mehrere Bilder, Regel R)
     }
 
     static MoebelNachlader _ich;
@@ -31,6 +32,10 @@ public partial class MoebelNachlader : Node
     static readonly Dictionary<string, int> _zahl = new();
     static readonly HashSet<string> _angefragt = new();
     double _takt;
+    static bool _aufbau;   // mindestens ein Haus ist halb aufgebaut → jedes Bild weitermachen
+    static readonly Queue<Node3D> _frei = new();
+    const int FreiProBild = 3;
+    const double AufbauMs = 0.8;
 
     static string Pfad(string datei) => $"res://assets/moebel_muster/{datei}.glb";
 
@@ -75,8 +80,10 @@ public partial class MoebelNachlader : Node
 
     public override void _Process(double delta)
     {
+        // Freigaben und Aufbau verteilt: höchstens FreiProBild Knoten und ~AufbauMs ms Instanziierung je Bild (kein Hauptfadenstoß)
+        for (int i = 0; i < FreiProBild && _frei.Count > 0; i++) { var n = _frei.Dequeue(); if (GodotObject.IsInstanceValid(n)) n.QueueFree(); }
         _takt += delta;
-        if (_takt < 0.25) return;
+        if (_takt < 0.25 && !_aufbau) return;
         _takt = 0;
         var cam = GetViewport()?.GetCamera3D();
         if (cam != null) Takt(cam.GlobalPosition);
@@ -94,6 +101,7 @@ public partial class MoebelNachlader : Node
             float d = (m - kamera).Length();
             if (!h.Geladen && d < LadenAb) Lade(h, blockierend);
             else if (h.Geladen && d > EntladenAb) Entlade(h);
+            else if (!h.Geladen && h.Gebaut > 0 && d > EntladenAb) Entlade(h);   // halb aufgebaut und wieder fern
             else if (!h.Geladen && h.Wartet && d > EntladenAb) Verwerfe(h);   // Abbruch mitten im Laden: Cache-Einträge ohne Nutzer nicht stehen lassen
         }
         if (weg != null) foreach (var w in weg) { var h = _haeuser[w]; h.Knoten.Clear(); Entlade(h); _haeuser.Remove(w); }
@@ -114,14 +122,22 @@ public partial class MoebelNachlader : Node
         }
         h.Wartet = !fertig;
         if (!fertig) return;   // nächster Takt prüft wieder
-        foreach (var (datei, t) in h.Teile)
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        while (h.Gebaut < h.Teile.Count)
         {
-            if (!_cache.TryGetValue(datei, out var ps)) continue;
-            var n = Erzeuge(datei, t, ps);
-            h.Wurzel.AddChild(n); h.Knoten.Add(n);
-            _zahl[datei] = _zahl.GetValueOrDefault(datei) + 1;
+            var (datei, t) = h.Teile[h.Gebaut];
+            h.Gebaut++;
+            _zahl[datei] = _zahl.GetValueOrDefault(datei) + 1;   // Zähler je angefangenem Teil, Entlade() gibt genau diese frei
+            if (_cache.TryGetValue(datei, out var ps))
+            {
+                var n = Erzeuge(datei, t, ps);
+                h.Wurzel.AddChild(n); h.Knoten.Add(n);
+            }
+            if (!blockierend && sw.Elapsed.TotalMilliseconds >= AufbauMs) break;   // Rest im nächsten Bild
         }
-        h.Geladen = true; h.Wartet = false;
+        if (h.Gebaut < h.Teile.Count) { h.Wartet = true; _aufbau = true; return; }
+        h.Geladen = true; h.Wartet = false; _aufbau = false;
+        foreach (var o in _haeuser.Values) if (!o.Geladen && o.Gebaut > 0) { _aufbau = true; break; }
     }
 
     /// Haus verlässt die Reichweite, bevor es fertig geladen war: Szenen, die kein geladenes Haus nutzt, aus dem Cache nehmen.
@@ -136,12 +152,15 @@ public partial class MoebelNachlader : Node
 
     static void Entlade(Haus h)
     {
-        if (!h.Geladen) return;
-        foreach (var n in h.Knoten) if (GodotObject.IsInstanceValid(n)) n.QueueFree();
+        if (!h.Geladen && h.Gebaut == 0) return;
+        foreach (var n in h.Knoten) if (GodotObject.IsInstanceValid(n)) _frei.Enqueue(n);   // Freigabe verteilt über mehrere Bilder
         h.Knoten.Clear();
-        foreach (var (datei, _) in h.Teile)
+        for (int i = 0; i < h.Gebaut; i++)
+        {
+            string datei = h.Teile[i].Datei;
             if (_zahl.TryGetValue(datei, out int z) && (_zahl[datei] = z - 1) <= 0) { _zahl.Remove(datei); _cache.Remove(datei); }
-        h.Geladen = false;
+        }
+        h.Gebaut = 0; h.Geladen = false; h.Wartet = false;
     }
 
     // Für Tests/Messung

@@ -19,3 +19,11 @@ Dateien: src/Render/MoebelNachlader.cs, src/Tests/MoebelNachladerTest.cs, TestRu
 ## Nachtrag Code-QS P2 (15.12.)
 - Cache-Eintrag nach Abbruch: Verwerfe() nimmt Szenen ohne Nutzer aus dem Cache, wenn ein noch ladendes Haus die Reichweite (>75 m) verlässt. Test „Abbruch räumt Cache“: vorher 1, nachher 0.
 - Verdrahtungstest „PoiBlocks“ prüft Anmelden-Aufruf und kein direktes Instantiate. Gegenprobe: PoiBlocks auf Instantiate zurück → FEHLER (23/1), wieder zurück → 24/0.
+
+## Nachtrag 15.12. abends: Spitze >13,99 ms im PC-Stadtlauf (29,3 / 33,5 ms, gc0+physik)
+- Vermutete Ursache (nicht am PC belegt): Lade() hat alle Teile eines Hauses in einem Bild instanziiert (Allokationsstoß → gc0) und Entlade() alle Knoten in einem Bild freigegeben.
+- Änderung: Aufbau höchstens ~0,8 ms je Bild (Rest im nächsten Bild, Takt dann jedes Bild), Freigabe höchstens 3 Knoten je Bild über Warteschlange; halb aufgebaute Häuser entladen sauber (Zähler je angefangenem Teil).
+- Test „Aufbau verteilt“: 60 Teile, nicht blockierend → erster Takt 50 von 60, nach 2 Takten alle da, fern → Cache 0. Suite MoebelNachladen 25/0.
+- NICHT belegt (nur PC): ob die 29/33-ms-Bilder damit verschwinden; falls nicht, ist die Ursache der GPU-Upload der Möbeltexturen beim ersten Zeichnen → dann Vorwärmen einzelner Möbelarten im Ladebild. Bitte im Nachtlauf 16.12. mit LS_AUS=moebelnachladen gegenmessen.
+- Quellenprüfung: kein Eigenbau, nur Änderung des eigenen Nachladers (Godot ResourceLoader.LoadThreadedRequest ist die vorhandene Quelle).
+- Eigenbewertung (Regel 9–10): rein technisch, keine Optikänderung; Wirkung auf die Spitze offen → noch keine 9 belegbar, ehrlich 8 bis zum PC-Beleg.
