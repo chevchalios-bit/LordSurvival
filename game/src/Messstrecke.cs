@@ -239,7 +239,7 @@ public partial class Main
                         {
                             if (zi < 0 || _sim.State[zi] == ZState.Free) { zi = _sim.Spawn(ziel.X, ziel.Z, _rnd, ZState.Idle); }
                             if (zi >= 0) { _sim.Hp[zi] = 1000f; _sim.X[zi] = ziel.X; _sim.Z[zi] = ziel.Z; _sim.Y[zi] = _player.GlobalPosition.Y; }
-                            _player.AttackForTest(); ev = "schlag"; treffer++;
+                            if (OS.GetEnvironment("LS_MESS_TREFFER_BASIS") != "1") _player.AttackForTest(); ev = "schlag"; treffer++;   // BASIS=1: kein Schlag, misst nur die Grundlast des Hauptfadens
                         }
                         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                         double jetzt = swT.Elapsed.TotalMilliseconds, ms = jetzt - letzt; letzt = jetzt;

@@ -42,3 +42,8 @@
 - Test „Treffer-Feedback über den echten Treffer-Pfad“ hält die Grenze ≤ 96 B je Treffer fest, gemessen 0 B. `WoundOf` ist gegen `null` abgesichert.
 - Volle Suite in der Cloud nach vollständigem Import: 261/261 grün.
 - Nicht in der Cloud messbar (headless ohne VfxSystem): Blut-/Gore-Strahlen, `IntersectRay`. Das bleibt im PC-Lauf mit `LS_MESS_TREFFER`.
+
+## Nachtrag 15.12. 4: 21-KB-Spitzen und 256-B-Grundlast gehören nicht zum PR
+- Neuer Basis-Lauf: `LS_MESS_TREFFER_BASIS=1` (zusätzlich zu `LS_MESS_TREFFER=<waffe>`): gleiche Messstrecke, aber **kein Schlag**. Cloud (debug, headless, Rohr): Spitzen von **21 424 B** (Bild 13), 12 920 B und 1 600 B treten auch ohne Schlag, ohne Zombie und ohne Treffer auf. Der Wert 21 424 gleicht der PC-Spitze (21 456). Dazu 256 B Grundlast je Bild.
+- Ergebnis: Die Spitzen und die Grundlast kommen aus dem Hauptfaden außerhalb von Waffe und Treffer (Messstrecke/Spiel, ungeklärt wo), nicht aus PR 94. Die Waffen-Rig (`WeaponRig._Process`) allokiert im Schwung höchstens 600 B je Bild (Prüfung, keine Zeile darüber). Treffer-Pfad selbst: 0 B (Test).
+- Ticket: Quelle der periodischen ~21,4-KB-Allokation und der 256-B-Grundlast im Hauptfaden suchen (Leistungsprüfer/Code-QS), unabhängig von Waffen. Erster Treffer Axt (64,7 ms, Bild 5): Erstbenutzung von Blut/Decal-Material im VfxSystem (bestand schon bei Schüssen), im PC-Lauf mit Vorwärmen prüfen (`VfxWarm`).
