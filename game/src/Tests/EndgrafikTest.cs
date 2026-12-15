@@ -28,6 +28,7 @@ public static class EndgrafikTest
         Try("Endgrafik: Menü-Stufen Farbabstimmung/Wolken/Schwaden gespeichert", Menue);
         Try("Endgrafik: Schwadendichte nach Wetter, Stufe aus = 0", Schwaden);
         Try("Endgrafik: Abendhimmel oben grau statt mauve (Z3), Gegenprobe alter Zenit mauve", AbendHimmel);
+        Try("Endgrafik: Himmels-Hash ganzzahlig (keine Facettenkanten in Schleierwolken, Fund 15.12.)", HimmelHash);
         Try("Endgrafik: EnvController mit Farbabstimmung 0 = ACES, Sättigung 0,92, keine LUT; 1 = AgX + LUT", Umgebung);
         return res;
     }
@@ -148,5 +149,15 @@ public static class EndgrafikTest
         float hw = Endgrafik.AbendHorizont(elev, day, 0f);
         bool ok = nNeu == 0 && nAlt > 0 && hw > 0.45f && hw <= 0.55f && Endgrafik.AbendHorizont(0.9f, 1f, 0f) == 0f && mittag.IsEqualApprox(tagTop) && MathF.Abs(neu.B - neu.R) < 0.15f;
         return (ok, $"Horizont-Orange 18:54 {hw:0.00} (alt {Math.Clamp(low * day * 1.25f, 0f, 1f):0.00}), Mauve-Punkte neu {nNeu}, alt {nAlt} (muss > 0), Zenit abends ({neu.R:0.00}, {neu.G:0.00}, {neu.B:0.00}), mittags unverändert {mittag.IsEqualApprox(tagTop)}");
+    }
+
+    /// <summary>Wächter: sky.gdshader nutzt den Ganzzahl-Gitter-Hash. Der alte fract(p * 123.34)-Hash ist für ganzzahlige
+    /// Gitterpunkte linear (i · 0,34 mod 1) und zeichnete gerade Facettenkanten mit Kreuzungen in die Schleierwolken.</summary>
+    private static (bool, string) HimmelHash()
+    {
+        string sh = Godot.FileAccess.GetFileAsString("res://shaders/sky.gdshader");
+        bool alt = sh.Contains("fract(p * vec2(123.34, 456.21))");
+        bool neu = sh.Contains("uvec2 v = uvec2(ivec2(floor(p))");
+        return (!alt && neu, $"alter Hash {(alt ? "noch drin" : "weg")}, Ganzzahl-Hash {(neu ? "da" : "fehlt")}");
     }
 }

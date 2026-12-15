@@ -14,7 +14,18 @@ uniform vec2 wind = vec2(0.006, 0.0025);
 uniform float cloud_layers : hint_range(0.0, 1.0) = 1.0;
 uniform float sun_low : hint_range(0.0, 1.0) = 0.0;   // 0 Sonne hoch, 1 Sonne am Horizont
 
-float hash2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+// Gitter-Hash als Ganzzahl-Hash (PCG2D). Vorher fract(p * 123.34): für ganzzahlige Gitterpunkte ist das i * 0,34 mod 1,
+// also linear im Gitter → Rauschwerte entlang Geraden korreliert → Schleierwolken mit geraden Facettenkanten und
+// sternförmigen Kreuzungen (Lords Fund 15.12. auf den Tageslauf-Bildern 515–518).
+float hash2(vec2 p) {
+	uvec2 v = uvec2(ivec2(floor(p)) + ivec2(32768));
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * 1664525u; v.y += v.x * 1664525u;
+	v ^= v >> 16u;
+	v.x += v.y * 1664525u; v.y += v.x * 1664525u;
+	v ^= v >> 16u;
+	return float(v.x ^ v.y) * (1.0 / 4294967296.0);
+}
 float vnoise(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
