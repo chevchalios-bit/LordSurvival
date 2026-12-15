@@ -937,10 +937,14 @@ public static partial class TestRunner
         var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16}");
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
-        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
+        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"{Plattform} 2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0x37ED131BE1B3426AUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
-    const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
+    // Plattformabhängige Referenzen (Lord 15.12., Option B): MathF.Sin/Cos/Pow/Exp liefern unter Windows (ucrt) andere letzte Bits als unter Linux (glibc);
+    // der Hash läuft über die Roh-Bits. Linux = Einfrierstand 6.-8.12., Windows = Stand i5-13600KF (gleicher Code f4c1708 gemessen). 1.9 gilt auf beiden.
+    static readonly string Plattform = OperatingSystem.IsWindows() ? "Windows" : "Linux";
+    static readonly ulong Hash30 = OperatingSystem.IsWindows() ? 0x80132D62BE0642D5UL : 0x37ED131BE1B3426AUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
+    static readonly ulong OldHash20 = OperatingSystem.IsWindows() ? 0xDE448B7947810C36UL : 0xF7177D24607FA1B2UL;
+    const ulong OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
     {
@@ -2454,12 +2458,13 @@ public static partial class TestRunner
         var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
         if (old.BlockHouses || old.Settlements.Any(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation || b.State != PoiState.Intakt))) problems.Add("ls-gen-2.5 verändert");
         // B20: Grundwelt von ls-gen-2.5 bleibt bit-gleich (Höhen-Hash LORD-16 vor den POIs)
-        if (old.HeightHash() != 0x02F5917BF13C9C20UL) problems.Add($"ls-gen-2.5 Höhen-Hash {old.HeightHash():X16} statt 02F5917BF13C9C20");
+        ulong hash25 = OperatingSystem.IsWindows() ? 0x28A3D1D9257B409AUL : 0x02F5917BF13C9C20UL;
+        if (old.HeightHash() != hash25) problems.Add($"ls-gen-2.5 Höhen-Hash ({Plattform}) {old.HeightHash():X16} statt {hash25:X16}");
         // Ober-QS 8.12.: ls-gen-3.0 ist mit dem Merge von #18 eingefroren (gespeicherte 3.0-Welten) → Gelände nach Abtrag und Gebäudeplan bit-gleich
         var v30 = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.0" });
         ulong h30 = v30.FinalHeightHash();
         foreach (var hb in v30.Houses) { h30 ^= (ulong)hb.Kind * 31 + (ulong)hb.State * 7 + (ulong)(hb.Porch + 3 * (hb.AnnexSide + 1) + 17 * (hb.GarageSide + 1)) + (ulong)BitConverter.SingleToInt32Bits(hb.Center.X) * 131 + (ulong)BitConverter.SingleToInt32Bits(hb.Center.Y); h30 *= 1099511628211UL; }
-        if (h30 != Hash30) problems.Add($"ls-gen-3.0 verändert: Hash {h30:X16} statt {Hash30:X16}");
+        if (h30 != Hash30) problems.Add($"ls-gen-3.0 verändert ({Plattform}): Hash {h30:X16} statt {Hash30:X16}");
         // Möbel in Blockhäusern: jedes gut erhaltene Wohnhaus und jede Tankstelle hat mindestens zwei Möbel, Tankstelle Regal und Theke
         foreach (var seed in new[] { "LORD-16", "E5", "F6" })
         {
