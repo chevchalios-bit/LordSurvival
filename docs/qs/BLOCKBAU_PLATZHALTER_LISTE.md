@@ -348,3 +348,7 @@ Regel ab jetzt: registriert und gepusht wird nur bei ehrlicher 9 oder 10, Zahl s
 ## Bauauftrag Strom/Fallen (Koordinator 15.12., nach Gleis/Boden/Dächer auf 9)
 Gatling-Turm, Flammenfalle, ausfahrende Stachelplatte, Benzingeneratoren Stufe 1–7, Batterie/Batteriebank, Windrad, Schalter, Relais, Zeitschaltuhr, Bewegungsmelder, Lampen mit Strom.
 Vorgaben: strom_rolle/strom_def/ls_power_port (docs/STROM_FALLEN_GESCHUETZE.md Abschn. 8, Branch claude/project-thread-c37n3u), Geschütze mit ls_muzzle/ls_camera, Fallen mit Clips aus/ein/ausgelöst, je Familie 4–5 Formen, mind. 3 Zustände, Note 9. Abstimmung mit dem Strom-Thread über den Koordinator.
+
+### Fehlliste Strom/Fallen (Game Designer, 15.12., Reihenfolge: Generatoren, Batterien, Elektro-Bauteile zuerst)
+1 Gatling-Geschützturm 1×1 (30 m) · 2 Flammenwerfer-Falle (Benzin) · 3 ausfahrende Stachelplatte (Strom) · 4 Benzingeneratoren Stufe 1–7 (mit Display) · 5 Autobatterie, Batterieblock, Batteriecluster · 6 Solar klein/mittel/groß/XL · 7 Windräder klein/mittel/groß/XL (Rotor animiert) · 8 Schalter, Relais, Zeitschaltung, Bewegungsmelder, Druckplatte, Stolperdraht · 9 Kabel/Leitung.
+Schon da: Welle 11 (Klingenfalle, Elektrozaun, Pfeilfalle, Mine, SMG-/Schrot-Turm), Dach-Solarpanel Welle 8. Anschluss: Knoten ls_power_port; Türme Base_Static/Turret_Yaw/Turret_Pitch + ls_muzzle + ls_camera. Pflicht: 4–5 Varianten, ≥3 Zustände, Fotoreferenzen, Note 9. Blocknamen nach Fertigstellung an den Koordinator.
