@@ -8,6 +8,10 @@
 - Kap. 11b: „Gewöhnliche Waldwege bleiben bei Regen mit angepasster Geschwindigkeit befahrbar. Festfahren soll vor allem in erkennbar tiefen Senken mit ungeeigneten Reifen oder hoher Last drohen.“ → normales Gas dosiert unter der Haftgrenze (fährt langsam durch), Vollgas (Umschalt) dreht durch und gräbt; Unterboden setzt ab 85 % der Bodenfreiheit auf.
 - Kap. 11 (Sitzen, Steuerung, Kamera): Hände per IK auf den Griffmarkern, Oberkörper am Sitz.
 
+## Quellenprüfung (Dauerregel Lord 15.12. 18:16)
+- 7 Days hat keine verformbaren Spuren/kein Festfahren (Gelände nur Blöcke) → keine Vorlage. Geprüft wurden außerdem Godot-Addons (Terrain3D, siehe jolt-terrain3d-effekseer) und Decal-Weg (Godot aktualisiert geänderte Decal-Texturen nicht, Forum-Beleg) → eigene SpurKarte + globale Shader-Textur. Vorbild der Wirkung: SnowRunner (Lord 10:49).
+- Nachtrag Code-QS 15.12.: Kachel-Vorrat (48 × 64 KB vorab, weiteste wird wiederverwendet), Test „4 km ohne Speicherbelegung“ = 0 B.
+
 ## A – Funktion
 - SpurKarte: 12,5-cm-Zellen, 32-m-Kacheln nur wo gefahren wird, Tiefe in mm (Byte), nur vertiefen. Einsinken nach Radlast/Reifenbreite/Weichheit (Gelände-Masken Straße/Erde)/Nässe (Wetter), Schlupf gräbt.
 - Wirkung je Rad: Rad sinkt um die Tiefe, Rollwiderstand t·(0,8+0,8·n), Haftung max(0,35; 1−t·(1+1,5·n)), Schlamm-Zähigkeit 0,04·v·Last.

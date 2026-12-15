@@ -147,6 +147,14 @@ public static partial class TestRunner
         float imBild = bild.TiefeImBild(-0.05f, 10f), karteZelle = k.Tiefe(-0.0625f, 10.0625f);
         bool bildOk = MathF.Abs(imBild - karteZelle) < 0.0015f && imBild > 0.05f && bild.TiefeImBild(1f, 10f) == 0f && bild.Fuellungen == 1;
         bild.Free();
+        // Regel R (Code-QS 15.12.): Fahrt über weichen Boden belegt keinen Speicher – Kachel-Vorrat, weit entfernte Kacheln werden wiederverwendet
+        var k2 = new SpurKarte(); k2.Druecken(0.1f, 0.1f, 0.3f, 0.05f);
+        long b0 = System.GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 4000; i++) { float x = i * 1.0f; k2.Druecken(x, 5f, 0.3f, 0.06f); k2.Druecken(x, 6.5f, 0.3f, 0.06f); }   // 4 km geradeaus = 125 Kacheln
+        long beleg = System.GC.GetAllocatedBytesForCurrentThread() - b0;
+        bool vorrat = beleg == 0 && k2.Anzahl <= SpurKarte.MaxKacheln && k2.Tiefe(3999f, 5f) > 0.04f && k2.Tiefe(0.1f, 0.1f) == 0f;
+        Check("Spurrillen: 4 km Fahrt über weichen Boden ohne Speicherbelegung (Kachel-Vorrat, Wiederverwendung)", vorrat,
+            $"Belegung {beleg} B, Kacheln {k2.Anzahl}/{SpurKarte.MaxKacheln}, Spur am Ende {k2.Tiefe(3999f, 5f) * 100f:0.0} cm, Start wiederverwendet {k2.Tiefe(0.1f, 0.1f) == 0f}");
         Check("Spurrillen und Festfahren: Einsinken nach Boden/Nässe/Schlupf, Rillenprofil, Kacheln, Widerstand > Haftung, Shader-Fenster", einsinken && karte && fest2 && bildOk,
             $"Einsinken fest {fest * 100f:0.0} / trocken {trocken * 100f:0.0} / nass {nass * 100f:0.0} / graben {graben * 100f:0.0} cm; Rille Mitte {mitte * 100f:0.0} Rand {rand * 100f:0.0} cm, Kacheln {k.Anzahl}; 20 cm nass: Widerstand {r1:0.00}·Fz, Haftung {haftung:0.00}·Fz; Fenster {imBild * 100f:0.0} cm (Karte {karteZelle * 100f:0.0})");
     }

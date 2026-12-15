@@ -21,14 +21,20 @@ public sealed class SpurKarte
 
     public sealed class Kachel
     {
-        public readonly int KX, KZ;
+        public int KX, KZ;
         public readonly byte[] Tiefe = new byte[N * N];
         public bool Geaendert;
         public float Bis;                             // Zeitpunkt der letzten Bildaktualisierung (Drosselung)
         public Kachel(int kx, int kz) { KX = kx; KZ = kz; }
     }
 
-    private readonly Dictionary<long, Kachel> _kacheln = new();
+    /// <summary>Höchstzahl gleichzeitiger Kacheln (je 64 KB). Alle werden beim Anlegen der Karte vorab belegt (Kachel-Vorrat),
+    /// damit beim Fahren keine Speicherbelegung entsteht (Prüfregel R, 0 B je Bild). Ist der Vorrat leer, wird die vom neuen Ort
+    /// am weitesten entfernte Kachel geleert und wiederverwendet (alte Spuren weit weg verschwinden).</summary>
+    public const int MaxKacheln = 48;
+    private readonly Dictionary<long, Kachel> _kacheln = new(MaxKacheln * 2);
+    private readonly Stack<Kachel> _vorrat = new(MaxKacheln);
+    public SpurKarte() { for (int i = 0; i < MaxKacheln; i++) _vorrat.Push(new Kachel(0, 0)); }
     public IEnumerable<Kachel> Kacheln => _kacheln.Values;
     public int Anzahl => _kacheln.Count;
     /// <summary>Zählt jede Änderung (Bild liest nur neu, wenn sie sich ändert).</summary>
@@ -45,7 +51,22 @@ public sealed class SpurKarte
     {
         long k = Key(kx, kz);
         if (_kacheln.TryGetValue(k, out var t) || !anlegen) return t;
-        t = new Kachel(kx, kz); _kacheln[k] = t; Neu?.Invoke(t); return t;
+        if (_vorrat.Count > 0) t = _vorrat.Pop();
+        else
+        {
+            // weiteste Kachel wiederverwenden (ohne LINQ, keine Belegung)
+            Kachel weit = null; long wk = 0; long best = -1;
+            foreach (var kv in _kacheln)
+            {
+                long dx = kv.Value.KX - kx, dz = kv.Value.KZ - kz, d = dx * dx + dz * dz;
+                if (d > best) { best = d; weit = kv.Value; wk = kv.Key; }
+            }
+            _kacheln.Remove(wk);
+            Array.Clear(weit.Tiefe);
+            t = weit; Version++;
+        }
+        t.KX = kx; t.KZ = kz; t.Geaendert = false; t.Bis = 0f;
+        _kacheln[k] = t; Neu?.Invoke(t); return t;
     }
 
     /// <summary>Spurtiefe (m) an der Stelle, bilinear.</summary>
