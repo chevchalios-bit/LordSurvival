@@ -15,6 +15,7 @@ from mathutils import Vector
 
 PRAEFIX = ("tuer_", "schublade_", "hub_")   # hub_: Hebebuehnen-Schlitten mit Armen (senkrecht)
 SCHIEBEN = ("eistruhe",)   # Glasschiebedeckel: seitlich
+KLAPPE_UNTEN = ("elektroherd", "backofen")   # Backofentuer: Anschlag unten, klappt nach vorn herunter
 
 
 def basis(name):
@@ -70,6 +71,8 @@ def bewegung(ob, block_id):
         return "schub", mitte, Vector((0, richtung * min(0.8 * d.y, 0.45), 0)), 0.5
     if any(s in block_id for s in SCHIEBEN):
         return "schub", mitte, Vector((0.42 if n.endswith("_1") else -0.0, 0, 0)), 0.6
+    if n.startswith("tuer_") and any(k in block_id for k in KLAPPE_UNTEN):   # Backofen: um die Unterkante nach vorn, 88 Grad
+        return "dreh", Vector((mitte.x, hi.y, lo.z)), ("X", math.radians(88)), 0.7
     if d.z < 0.25 * max(d.x, d.y):   # liegende Klappe: hinten anschlagen, hochklappen
         return "dreh", Vector((mitte.x, hi.y, hi.z)), ("X", math.radians(-95)), 0.8
     # stehende Tuer: Griff = am weitesten vorstehende Geometrie (kleinstes y)

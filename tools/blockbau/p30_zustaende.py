@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p36_beweglich as BW
 from mathutils import Vector, Matrix
 
+OPT = {}   # Auftragsoptionen fuer verwittern (kante: "pointiness" | "bevel")
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
     "heil": (0.0, 0.0, 0.0, 0.0),
     "verwittert": (0.30, 0.40, 0.0, 0.0),
@@ -214,7 +215,13 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         inv_ao = N.new("ShaderNodeMath"); inv_ao.operation = "SUBTRACT"; inv_ao.inputs[0].default_value = 1.0
         L.new(ao.outputs["AO"], inv_ao.inputs[1])
         kante = N.new("ShaderNodeMath"); kante.operation = "MULTIPLY_ADD"; kante.inputs[1].default_value = 2.8; kante.inputs[2].default_value = -1.32
-        L.new(geo.outputs["Pointiness"], kante.inputs[0])
+        if OPT.get("kante") == "bevel":   # Scans mit grossen Flaechen aus wenigen Punkten: Pointiness verschmiert ueber die ganze Flaeche
+            bv = N.new("ShaderNodeBevel"); bv.samples = 8; bv.inputs["Radius"].default_value = 0.012
+            dp = N.new("ShaderNodeVectorMath"); dp.operation = "DOT_PRODUCT"; L.new(bv.outputs["Normal"], dp.inputs[0]); L.new(geo.outputs["Normal"], dp.inputs[1])
+            kv = N.new("ShaderNodeMath"); kv.operation = "MULTIPLY_ADD"; kv.inputs[1].default_value = -6.0; kv.inputs[2].default_value = 6.0 + 0.47
+            L.new(dp.outputs["Value"], kv.inputs[0]); L.new(kv.outputs[0], kante.inputs[0])   # (1-dot)*6 + 0,47 -> flach 0,47 = wie Pointiness 0,5
+        else:
+            L.new(geo.outputs["Pointiness"], kante.inputs[0])
         # Spielbefund BB1 16.12. (Kuehlschrank weisse Inseln): Hohlraum-AO nur halb gewichtet, sonst liegt die Maske auf ganzen Flaechen
         aoh = N.new("ShaderNodeMath"); aoh.operation = "MULTIPLY"; aoh.inputs[1].default_value = 0.5; L.new(inv_ao.outputs[0], aoh.inputs[0])
         k2 = N.new("ShaderNodeMath"); k2.operation = "ADD"; L.new(aoh.outputs[0], k2.inputs[0]); L.new(kante.outputs[0], k2.inputs[1])
@@ -490,7 +497,7 @@ def main(auftrag):
     ergebnis = {}
     for i, z in enumerate(a.get("zustaende", ["heil", "verwittert", "beschaedigt", "zerstoert"])):
         reset()
-        KOLL_QUELLE[0] = bool(a.get("kollision_quelle"))
+        KOLL_QUELLE[0] = bool(a.get("kollision_quelle")); OPT["kante"] = a.get("kante", "pointiness")
         ob = laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
         massstab(ob, a.get("skala", 1.0), a.get("zellen"))
         dezimieren(ob, a.get("ziel_dreiecke", 20000))
