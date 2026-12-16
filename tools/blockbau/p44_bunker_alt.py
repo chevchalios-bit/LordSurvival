@@ -26,7 +26,7 @@ GRUND = {}
 SITB_TON = (66, 71, 70)
 DT_TON = (93, 94, 77)                         # Doppeltuer 2x2: Blatt am alten Spielbild gemessen (60/63/60 in Sonne), leicht oliv
 DT_ZARGE = (40, 45, 53)
-BT33_TON = (80, 77, 65)                       # Bunkertor 3x3: alt 48/49/46 Schatten, 64/60/52 Licht (olivgrau, leicht warm)                       # Doppeltuer 2x2: Zarge/Beschlaege anthrazit-blau (gemessen 32/37/43)                       # Sicherheitstuer: am alten Spielbild gemessen (Lord-Regel 19:44: Farbe je Block aus eigenem Bild)
+BT33_TON = (70, 68, 57)                       # Bunkertor 3x3: alt 48/49/46 Schatten, 64/60/52 Licht (olivgrau, leicht warm)                       # Doppeltuer 2x2: Zarge/Beschlaege anthrazit-blau (gemessen 32/37/43)                       # Sicherheitstuer: am alten Spielbild gemessen (Lord-Regel 19:44: Farbe je Block aus eigenem Bild)
 
 
 def name_fn(bauart, v, lage, zust):
@@ -70,13 +70,17 @@ def mats(v, zust):
         m["griff"] = PH.farbe("ls_sitb_hebel", (30, 30, 28), rough=0.55)
     if CUR.get("bauart") == "tor_3x3":    # Bunkertor 3x3: Lack panzer_oliv (Fab-abgeleitet) -> nur Messwert: olivgrau warm, Schmutzwolken; Zarge anthrazit
         rr = {"heil": 0.3, "verwittert": 0.45, "beschaedigt": 0.5, "zerstoert": 0.65}[zust]
-        m["lack"] = dt_lack(zust, wolke_st=0.5, ton=BT33_TON, gross=True)
+        m["lack"] = dt_lack(zust, wolke_st=0.45, ton=BT33_TON, gross=True)
         m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_zarge_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=(38, 42, 52), ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              ruhig=0.3, dunkel=1.0, rost_von="rusty_metal_02", rost=0.04 + rr * 0.4, rost_flecken=0.12 * verw, saat=31, rost_farbe=(0.7, 0.5, 0.4), rost_fein=3, rost_ton=0.5)
         m["stahl"] = m["dunkel"]
-        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_niet", n=128, tint=(34, 38, 44), dunkel=1.0, metal=0.4, flach=0.3)
-        m["rad"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_rad_%s" % zust, n=256, tint=(96, 98, 88), dunkel=1.0, metal=0.6, flach=0.4, rough_add=0.05,
-                          rost_von="rusty_metal_02" if verw else None, rost=0.3, rost_flecken=0.3, saat=33, rost_farbe=(0.6, 0.44, 0.36))   # Handrad grau-oliv Stahlguss wie alt
+        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(22, 24, 27), dunkel=1.0, metal=0.3, flach=0.3, rough_add=0.1)   # alt: fast schwarze Koepfe
+        m["rad"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_rad_%s" % zust, n=256, tint=(54, 56, 52), dunkel=1.0, metal=0.3, flach=0.4, rough_add=0.15,
+                          rost_von="rusty_metal_02" if verw else None, rost=0.1 + 0.1 * (zust == "zerstoert"), rost_flecken=0.2 + 0.1 * (zust == "zerstoert"),
+                          saat=33, rost_farbe=(0.3, 0.22, 0.18))   # Handrad dunkel graugruen Stahlguss wie alt; verwittert fleckig braun, kein Orange
+        m["speiche"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_speiche_%s" % ("alt" if verw else "neu"), n=128, tint=(52, 54, 50), dunkel=1.0, metal=0.3, flach=0.4, rough_add=0.15,
+                              rost_von="rusty_metal_02" if verw else None, rost=0.08, rost_flecken=0.12, saat=35, rost_farbe=(0.3, 0.22, 0.18))   # Speichen: nur vereinzelt braun
+        m["nabe"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_nabe", n=128, tint=(30, 33, 36), dunkel=1.0, metal=0.4, flach=0.3)
     if CUR.get("bauart") == "tor_3x2":    # Bunkertor 3x2: Original-Lack lack_gruen (CC0 green_metal_rust, aus altem GLB) unveraendert
         rr = {"heil": 0.0, "verwittert": 0.3, "beschaedigt": 0.38, "zerstoert": 0.55}[zust]
         m["lack"] = dt_lack(zust, basis="lack_gruen", wolke_st=0.62)          # Originalset + kraeftige dunkle Schmutzwolken, Rost braun an Punkten/Laeufern
@@ -219,9 +223,13 @@ def dt_lack(zust, basis=None, wolke_st=0.42, ton=None, gross=False):
     L = np.asarray(al.convert("L"), np.float32); L = L / max(L.mean(), 1)
     L = 1 + (L - 1) * 0.55                                                      # Scanstruktur gedaempft
     tn = ton; ton = np.array(ton or DT_TON, np.float32)
-    wolke = _kachelrauschen(rng, N, 5) * 0.6 + _kachelrauschen(rng, N, 11) * 0.4
-    sw = 0.38 if (basis or gross) else 0.45
-    dunkel = np.clip((wolke - sw) / 0.3, 0, 1) ** 1.2                             # dunkle Schmutzwolken (alt: grosse weiche Flecken)
+    if gross and not basis:                                                     # 3x3 (Pruefstelle 23:00): weiche grosse Schmutzschleier, kein Tarnmuster
+        wolke = _kachelrauschen(rng, N, 3) * 0.55 + _kachelrauschen(rng, N, 7) * 0.3 + _kachelrauschen(rng, N, 23) * 0.15
+        dunkel = np.clip((wolke - 0.3) / 0.45, 0, 1) ** 1.5
+    else:
+        wolke = _kachelrauschen(rng, N, 5) * 0.6 + _kachelrauschen(rng, N, 11) * 0.4
+        sw = 0.38 if (basis or gross) else 0.45
+        dunkel = np.clip((wolke - sw) / 0.3, 0, 1) ** 1.2                             # dunkle Schmutzwolken (alt: grosse weiche Flecken)
     if basis:                                                                   # Originalfarbe des Sets behalten (CC0-Original, Lord 20:04)
         a = np.asarray(al, np.float32) * (1 - wolke_st * dunkel[..., None])
     else:
@@ -243,7 +251,7 @@ def dt_lack(zust, basis=None, wolke_st=0.42, ton=None, gross=False):
     rl = rbild.mean(2, keepdims=True) / max(float(rbild.mean()), 1)
     rf = np.array((80, 42, 24), np.float32) * rl                                  # braun bis dunkelorange
     a = a * (1 - 0.85 * rost[..., None]) + rf * 0.85 * rost[..., None]
-    if zust != "heil":
+    if zust != "heil" and not (gross and not basis):
         a = a * (1 - 0.06 * st) + np.array((96, 100, 94), np.float32) * 0.06 * st   # leicht ausgeblichen
     o = np.asarray(arm, np.float32).copy(); o[..., 1] = np.clip(o[..., 1] * 0.8 + 70 + 60 * rost + 25 * dunkel, 0, 255); o[..., 2] = 0
     jp = lambda x, q=88: PH._jpg(Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)), N, q)
@@ -420,9 +428,13 @@ def dt_dellen(zust, rng, xa_, xb_, H):
     return []
 
 
+def _dt_dellen_merk(zust, rng, xa_, xb_, H):
+    d = dt_dellen(zust, rng, xa_, xb_, H); DELLEN["d"] = d; return d
+
+
 def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     P.AUSSTEIFUNG = bauart != "tuer_1x2"; P.BAND_Y = (lambda H_: [H_ * 0.2, H_ * 0.86]) if bauart == "tuer_1x2" else None
-    P.DELLEN_FN = {"tuer_1x2": sitb_dellen, "tuer_2x2": dt_dellen, "tor_3x2": dt_dellen, "tor_3x3": dt_dellen}.get(bauart); DELLEN["d"] = []
+    P.DELLEN_FN = {"tuer_1x2": sitb_dellen, "tuer_2x2": dt_dellen, "tor_3x2": dt_dellen, "tor_3x3": _dt_dellen_merk}.get(bauart); DELLEN["d"] = []
     if bauart in ("tor_3x2", "tor_3x3"): P.AUSSTEIFUNG = False
     _fl0(B, m, bw, H, sg, v, bauart, zust, rng, hs=hs)
     xa, xb = (0.0, bw) if sg > 0 else (-bw, 0.0); z = P.BD / 2 + 0.012; s = 1
@@ -605,57 +617,102 @@ def bt32_fluegel(B, m, bw, H, sg, zust, xa, xb, xfrei, xband, z, s):
 
 def bt33_fluegel(B, m, bw, H, sg, zust, xa, xb, xfrei, xband, z, s):
     """Bunkertor 3x3 nach altem Spielbild (Merkmalliste tore_bb2/MERKMALE_bunkertor_3x3.md): je Fluegel ein grosses flaches X aus
-    Flachstahl, Querstege in Drittelhoehe, Treibstange mittig, dichte dunkle Niete; rechts grosses Handrad auf Vierkantplatte,
-    links Knebel (T-Hebel); 4 lange Baender mit Bandzylinder; Warnstreifen an der Zarge."""
-    xm = (xa + xb) / 2; hr = 0.014
-    def flach(p0, p1, b=0.05, h=hr):
-        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); a = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
-        mk = B.mark(); B.box(m["lack"], -L / 2, L / 2, -b / 2, b / 2, z - 0.006, z + h, ch=0.004, col=False)
-        B.xform(mk, np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]), ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0.0))
-    for (x0, x1, y0, y1) in ((xa, xa + 0.07, 0, H), (xb - 0.07, xb, 0, H), (xa, xb, 0, 0.07), (xa, xb, H - 0.07, H)):   # Randrahmen
-        B.box(m["lack"], x0, x1, y0, y1, z - 0.006, z + hr, ch=0.004, col=False)
+    Flachstahl, Querstege in Drittelhoehe, Treibstange mittig, grosse fast schwarze Niete (Doppelreihen, Gruppen an der Stange);
+    rechts massives Handrad (dicke Speichen, grosse Nabe) auf Vierkantplatte, links Knebel; 4 schwere Bandbloecke mit Bolzen und
+    Bandrohr; Riegelbalken ueber den Stoss in 1/3 und 2/3. Alle Anbauteile folgen den Beulen (keine Spalten, Pruefstelle 23:00)."""
+    xm = (xa + xb) / 2; hr = 0.014; dl = DELLEN.get("d", []) or []
+    def dz(x, y):                                                                    # sichtbare Flaeche: Kern deckt Beulen tiefer als 6 mm ab
+        return max(-0.005, sum(-t * max(0.0, 1 - math.hypot(x - a_, y - b_) / r_) ** 2 for (a_, b_, r_, t) in dl))
+    def folge(mk, x, y): B.xform(mk, None, (0.0, 0.0, dz(x, y)))
+    def leiste(mat, x0, x1, y0, y1, z0, z1, ch=0.004):                                # Box, bei Beulen in Stuecke geteilt, die der Flaeche folgen
+        if not dl: B.box(mat, x0, x1, y0, y1, z0, z1, ch=ch, col=False); return
+        lx = x1 - x0 > y1 - y0; L = (x1 - x0) if lx else (y1 - y0); n = max(1, int(math.ceil(L / 0.06)))
+        for k in range(n):
+            a_, b_ = (x0 + L * k / n, x0 + L * (k + 1) / n) if lx else (y0 + L * k / n, y0 + L * (k + 1) / n)
+            q = (a_, b_, y0, y1) if lx else (x0, x1, a_, b_); mk = B.mark()
+            B.box(mat, q[0], q[1], q[2], q[3], z0 - 0.004, z1, ch=0.0 if n > 1 else ch, col=False); folge(mk, (q[0] + q[1]) / 2, (q[2] + q[3]) / 2)
+    def flach(p0, p1, b=0.05, h=hr - 0.003):                                          # X liegt 3 mm unter den Querstegen (keine Doppelflaechen)
+        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); a = math.atan2(p1[1] - p0[1], p1[0] - p0[0]); n = max(1, int(math.ceil(L / 0.06))) if dl else 1
+        Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+        for k in range(n):
+            u0, u1 = -L / 2 + L * k / n, -L / 2 + L * (k + 1) / n; mk = B.mark()
+            B.box(m["lack"], u0, u1, -b / 2, b / 2, z - 0.006 - (0.004 if dl else 0), z + h, ch=0.004 if n == 1 else 0.0, col=False)
+            uc = (u0 + u1) / 2; cx = (p0[0] + p1[0]) / 2 + uc * math.cos(a); cy = (p0[1] + p1[1]) / 2 + uc * math.sin(a)
+            B.xform(mk, Rz, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, dz(cx, cy)))
+    def nt(x, y, r=0.02):                                                              # grosser dunkler Nietkopf (Kalotte angedeutet)
+        zz = z + hr + dz(x, y)
+        B.tube(m["niet"], (x, y, zz - 0.004), (x, y, zz + 0.008), r, segs=12, col=False)
+        B.tube(m["niet"], (x, y, zz + 0.008), (x, y, zz + 0.013), r * 0.72, segs=12, col=False)
+    for (x0, x1, y0, y1) in ((xa, xa + 0.08, 0, H), (xb - 0.08, xb, 0, H), (xa + 0.08, xb - 0.08, 0, 0.08), (xa + 0.08, xb - 0.08, H - 0.08, H)):   # Randrahmen
+        leiste(m["lack"], x0, x1, y0, y1, z - 0.006, z + hr)
     for y in (H / 3, 2 * H / 3):                                                     # Querstege
-        B.box(m["lack"], xa + 0.07, xb - 0.07, y - 0.035, y + 0.035, z - 0.006, z + hr, ch=0.004, col=False)
+        leiste(m["lack"], xa + 0.08, xb - 0.08, y - 0.035, y + 0.035, z - 0.006, z + hr)
     flach((xa + 0.1, 0.1), (xb - 0.1, H - 0.1)); flach((xa + 0.1, H - 0.1), (xb - 0.1, 0.1))                # grosses X
-    for (x0, x1) in ((xa + 0.035, xa + 0.035), (xb - 0.035, xb - 0.035)):              # dichte Niete am Rand
-        for k in range(int((H - 0.1) / 0.12) + 1): niet(B, m, x0, 0.05 + k * (H - 0.1) / int((H - 0.1) / 0.12), z + hr, s, 0.015)
-    for y in (0.035, H - 0.035, H / 3, 2 * H / 3):
-        n = int((bw - 0.14) / 0.12)
-        for k in range(n + 1): niet(B, m, xa + 0.07 + k * (bw - 0.14) / n, y, z + hr, s, 0.015)
-    treibstange(B, m, xm, 0.06, H - 0.06, z + hr, s)
+    for x in (xa + 0.026, xa + 0.058, xb - 0.058, xb - 0.026):                         # Doppelreihen am Rand (wie 3x2)
+        n = int((H - 0.1) / 0.13)
+        for k in range(n + 1): nt(x, 0.05 + k * (H - 0.1) / n, 0.017)
+    for y in (0.04, H - 0.04, H / 3, 2 * H / 3):
+        n = int((bw - 0.2) / 0.16)
+        for k in range(n + 1): nt(xa + 0.1 + k * (bw - 0.2) / n, y, 0.019)
+    for y in (H / 3, 2 * H / 3):                                                     # Nietgruppen 2x2 links/rechts der Stange (alt)
+        for dy in (0.08, 0.15, -0.08, -0.15):
+            for dx in (-0.07, 0.07): nt(xm + dx, y + dy, 0.021)
+    # Treibstange in Stuecken (folgt den Beulen) + Fuehrungen
+    ys = np.linspace(0.06, H - 0.06, 40)
+    for y0, y1 in zip(ys[:-1], ys[1:]):
+        B.tube(m["dunkel"], (xm, y0, z + 0.03 + dz(xm, y0)), (xm, y1, z + 0.03 + dz(xm, y1)), 0.018, segs=10, col=False)
+    for y in np.arange(0.31, H - 0.1, 0.45):
+        mk = B.mark(); B.box(m["dunkel"], xm - 0.04, xm + 0.04, y - 0.035, y + 0.035, z, z + 0.06, ch=0.005, col=False); folge(mk, xm, y)
     cy = H * 0.58
-    if sg < 0:                                                                       # Handrad auf Vierkantplatte
-        B.box(m["dunkel"], xm - 0.24, xm + 0.24, cy - 0.24, cy + 0.24, z + hr, z + hr + 0.03, ch=0.008, col=False)
-        for (bx, by) in ((xm - 0.2, cy - 0.2), (xm + 0.2, cy - 0.2), (xm - 0.2, cy + 0.2), (xm + 0.2, cy + 0.2)): niet(B, m, bx, by, z + hr + 0.03, s, 0.016)
-        kn = math.radians({"beschaedigt": 12.0, "zerstoert": 22.0}.get(zust, 0.0)); mk = B.mark()
-        handrad(B, m, 0.0, 0.0, 0.0, s, R=0.2, speichen=6 if zust != "zerstoert" else 5, platte=False)
-        B.tube(m["rad"], (0, 0, 0.1), (0, 0, 0.16), 0.04, segs=16, col=False); B.tube(m["rad"], (0, 0, 0.16), (0, 0, 0.18), 0.028, segs=14, col=False)
+    if sg < 0:                                                                       # massives Handrad auf Vierkantplatte
+        mk0 = B.mark()
+        B.box(m["dunkel"], xm - 0.25, xm + 0.25, cy - 0.25, cy + 0.25, z + hr - 0.004, z + hr + 0.03, ch=0.008, col=False)
+        for (bx, by) in ((xm - 0.21, cy - 0.21), (xm + 0.21, cy - 0.21), (xm - 0.21, cy + 0.21), (xm + 0.21, cy + 0.21)):
+            B.tube(m["niet"], (bx, by, z + hr + 0.03), (bx, by, z + hr + 0.045), 0.02, segs=12, col=False)
+        folge(mk0, xm, cy)
+        kn = math.radians({"beschaedigt": 12.0, "zerstoert": 22.0}.get(zust, 0.0)); mk = B.mark(); R = 0.2; zr = 0.1
+        rad_torus(B, m["rad"], (0, 0, zr), R, 0.024, n=56, m=14)
+        sp = 6 if zust != "zerstoert" else 5
+        for k in range(sp):
+            a = 2 * math.pi * k / 6 + 0.26
+            B.tube(m["speiche"], (0.05 * math.cos(a), 0.05 * math.sin(a), zr), ((R - 0.012) * math.cos(a), (R - 0.012) * math.sin(a), zr), 0.017, segs=10, col=False)
+        B.tube(m["dunkel"], (0, 0, 0.03), (0, 0, zr - 0.02), 0.045, segs=18, col=False)          # Lagerbuchse
+        B.tube(m["nabe"], (0, 0, zr - 0.03), (0, 0, zr + 0.035), 0.075, segs=24, col=False)      # grosse dunkle Nabe
+        B.tube(m["nabe"], (0, 0, zr + 0.035), (0, 0, zr + 0.05), 0.05, segs=20, col=False)
         Rk = np.array([[1, 0, 0], [0, math.cos(kn), -math.sin(kn)], [0, math.sin(kn), math.cos(kn)]])
-        B.xform(mk, Rk, (xm, cy, z + hr + 0.03))
+        B.xform(mk, Rk, (xm, cy, z + hr + 0.03 + dz(xm, cy)))
     else:                                                                            # Knebel (T-Hebel) auf Lagerplatte
-        B.box(m["dunkel"], xm - 0.1, xm + 0.1, cy - 0.12, cy + 0.12, z + hr, z + hr + 0.03, ch=0.006, col=False)
+        mk = B.mark()
+        B.box(m["dunkel"], xm - 0.1, xm + 0.1, cy - 0.12, cy + 0.12, z + hr - 0.004, z + hr + 0.03, ch=0.006, col=False)
         B.tube(m["dunkel"], (xm, cy, z + hr + 0.03), (xm, cy, z + hr + 0.1), 0.035, segs=16, col=False)
         if zust != "zerstoert":
             B.box(m["dunkel"], xm - 0.035, xm + 0.035, cy - 0.2, cy + 0.2, z + hr + 0.085, z + hr + 0.115, ch=0.006, col=False)
             B.box(m["dunkel"], xm - 0.2, xm + 0.2, cy - 0.025, cy + 0.025, z + hr + 0.09, z + hr + 0.11, ch=0.005, col=False)
-        else:
+        folge(mk, xm, cy)
+        if zust == "zerstoert":
             mk = B.mark(); B.box(m["dunkel"], -0.035, 0.035, 0.0, 0.14, 0.0, 0.03, ch=0.005, col=False)
-            a_ = math.radians(40); B.xform(mk, np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]]), (xm, cy, z + hr + 0.085))
-    for i, y in enumerate([0.3 + (H - 0.6) * k / 3 for k in range(4)]):              # 4 Baender mit Bandzylinder
+            a_ = math.radians(40); B.xform(mk, np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]]), (xm, cy, z + hr + 0.085 + dz(xm, cy)))
+    for i, y in enumerate([0.3 + (H - 0.6) * k / 3 for k in range(4)]):              # 4 schwere Bandbloecke mit Bolzen + Bandrohr
         if zust == "zerstoert" and sg < 0 and i == 3:
-            mk = B.mark(); B.box(m["dunkel"], 0.0, 0.16, -0.05, 0.05, 0.0, 0.028, ch=0.005, col=False)
+            mk = B.mark(); B.box(m["dunkel"], 0.0, 0.18, -0.07, 0.07, 0.0, 0.05, ch=0.006, col=False)
             a_ = math.radians(28); Rz = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]])
             Rx = np.array([[1, 0, 0], [0, math.cos(0.35), -math.sin(0.35)], [0, math.sin(0.35), math.cos(0.35)]])
-            B.xform(mk, Rx @ Rz, (xband - 0.18, y - 0.06, z + hr)); continue
-        L = 0.5
-        B.box(m["dunkel"], min(xband, xband + sg * L), max(xband, xband + sg * L), y - 0.07, y + 0.07, z + hr, z + hr + 0.028, ch=0.006, col=False)
-        for k in range(3): niet(B, m, xband + sg * (0.15 + k * 0.13), y, z + hr + 0.028, s, 0.015)
-        xc = xband + sg * 0.045
-        B.tube(m["dunkel"], (xc, y - 0.13, z + hr + 0.05), (xc, y + 0.15, z + hr + 0.05), 0.048, segs=20, col=False)
-        B.tube(m["dunkel"], (xc, y + 0.15, z + hr + 0.05), (xc, y + 0.18, z + hr + 0.05), 0.034, segs=16, col=False)
+            B.xform(mk, Rx @ Rz, (xband - 0.2, y - 0.07, z + hr)); continue
+        L = 0.55; mk = B.mark()
+        B.box(m["dunkel"], min(xband, xband + sg * L), max(xband, xband + sg * L), y - 0.075, y + 0.075, z + hr - 0.004, z + hr + 0.055, ch=0.01, col=False)
+        B.box(m["dunkel"], min(xband + sg * L, xband + sg * (L + 0.05)), max(xband + sg * L, xband + sg * (L + 0.05)), y - 0.05, y + 0.05, z + hr - 0.004, z + hr + 0.035, ch=0.008, col=False)
+        for k in range(3): bolzen(B, m["niet"], xband + sg * (0.18 + k * 0.13), y, z + hr + 0.055, 0.02)
+        xc = xband + sg * 0.05
+        B.tube(m["dunkel"], (xc, y - 0.14, z + hr + 0.06), (xc, y + 0.16, z + hr + 0.06), 0.058, segs=22, col=False)
+        B.tube(m["dunkel"], (xc, y + 0.16, z + hr + 0.06), (xc, y + 0.19, z + hr + 0.06), 0.04, segs=18, col=False)
+        folge(mk, xband + sg * 0.25, y)
+    for y in (H * 0.27, H * 0.67):                                                   # Riegelbalken ueber den Stoss (je Fluegel eine Haelfte)
+        mk = B.mark(); x0, x1 = sorted((xfrei, xfrei - sg * 0.3))
+        B.box(m["dunkel"], x0 + (0.004 if sg > 0 else 0), x1 - (0.004 if sg < 0 else 0), y - 0.05, y + 0.05, z + hr - 0.004, z + hr + 0.045, ch=0.006, col=False)
+        bolzen(B, m["niet"], (x0 + x1) / 2, y, z + hr + 0.045, 0.016); folge(mk, (x0 + x1) / 2, y)
     if sg < 0:                                                                       # Doppelleiste am Stoss
         for d in (-0.05, 0.02):
-            B.box(m["lack"], xfrei + d, xfrei + d + 0.03, 0.02, H - 0.02, z + hr, z + hr + 0.015, ch=0.004, col=False)
+            leiste(m["lack"], xfrei + d, xfrei + d + 0.03, 0.02, H - 0.02, z + hr - 0.002, z + hr + 0.015)
 
 
 def zarge_extra(M, m, w, h, zc, auf, bauart, v):

@@ -84731,7 +84731,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.433,
+   "schwenkraum_m": 1.434,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x3_mitte_zerstoert": {
@@ -84967,7 +84967,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.433,
+   "schwenkraum_m": 1.434,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x3_hinten_zerstoert": {

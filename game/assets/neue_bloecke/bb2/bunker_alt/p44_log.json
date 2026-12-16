@@ -197,66 +197,66 @@
  {
   "name": "ls_block_bunkertor_doppel_3x3_mitte",
   "dreiecke": 5888,
-  "bytes": 876420
+  "bytes": 1975840
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_mitte_verwittert",
   "dreiecke": 5888,
-  "bytes": 876504
+  "bytes": 1976012
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_mitte_beschaedigt",
   "dreiecke": 5888,
-  "bytes": 1114180
+  "bytes": 2701324
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_mitte_zerstoert",
-  "dreiecke": 28740,
-  "bytes": 1093436
+  "dreiecke": 62392,
+  "bytes": 2666512
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_vorn",
   "dreiecke": 5888,
-  "bytes": 876448
+  "bytes": 1975840
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_vorn_verwittert",
   "dreiecke": 5888,
-  "bytes": 876536
+  "bytes": 1976016
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_vorn_beschaedigt",
   "dreiecke": 5888,
-  "bytes": 1114212
+  "bytes": 2701360
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_vorn_zerstoert",
-  "dreiecke": 28740,
-  "bytes": 1093416
+  "dreiecke": 62392,
+  "bytes": 2666484
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_hinten",
   "dreiecke": 5888,
-  "bytes": 876464
+  "bytes": 1975880
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_hinten_verwittert",
   "dreiecke": 5888,
-  "bytes": 876548
+  "bytes": 1976056
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_hinten_beschaedigt",
   "dreiecke": 5888,
-  "bytes": 1114224
+  "bytes": 2701368
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3_hinten_zerstoert",
-  "dreiecke": 28740,
-  "bytes": 1093432
+  "dreiecke": 62392,
+  "bytes": 2666504
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3",
   "dreiecke": 5888,
-  "bytes": 876392
+  "bytes": 1975808
  }
 ]
