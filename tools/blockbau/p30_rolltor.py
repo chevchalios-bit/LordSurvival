@@ -56,11 +56,11 @@ def mats(v, zust):
     motor = PH.mat("blue_metal_plate", 2.5, name="ls_rolltor_motor", n=256, tint=(70, 78, 86), ruhig=0.6)
     rueck = PH.mat("rusty_metal_sheet", 2.0, name="ls_rolltor_panzer_rueck" + ("_alt" if verw else ""), ruhig=0.85 if not verw else 0.2, dunkel=0.92 if not verw else 0.8, n=512, grau=0.85 if not verw else 0.3)
     if not verw:
-        unten = [PH.mat(V["scan"], V["kachel"], name="ls_rolltor_panzer_%s_u%d" % (v, k), tint=V["tint"], ruhig=0.25, dunkel=d_, rost_von="rusty_metal_02", rost=r_, n=512)
-                 for k, (d_, r_) in enumerate(((0.80, 0.12), (0.88, 0.06)))]
+        unten = [PH.mat(V["scan"], V["kachel"], name="ls_rolltor_panzer_%s_u%d" % (v, k), tint=V["tint"], ruhig=0.25, dunkel=d_, rost_von="rusty_metal_02", rost=r_, n=512, rost_fein=3, rost_ton=0.62)
+                 for k, (d_, r_) in enumerate(((0.80, 0.10), (0.88, 0.05)))]
     else:
-        unten = [PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt_u%d" % (v, k), tint=(tint if v != "alu" else (198, 196, 186)), dunkel=d_ * (0.9 if zust == "verwittert" else 0.82), rost_von=None if v == "alu" else "rusty_metal_02", rost=r_, rough_add=0.08, n=512)
-                 for k, (d_, r_) in enumerate(((0.72, 0.7), (0.80, 0.55), (0.88, 0.45)))]
+        unten = [PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt_u%d" % (v, k), tint=(tint if v != "alu" else (198, 196, 186)), dunkel=d_ * (0.9 if zust == "verwittert" else 0.82), rost_von=None if v == "alu" else "rusty_metal_02", rost=r_, rough_add=0.08, n=512, rost_fein=3, rost_ton=0.6)
+                 for k, (d_, r_) in enumerate(((0.62, 0.45), (0.72, 0.32), (0.82, 0.2)))]   # Spritzwasserzone: dunkler Schmutz + feine Rostansaetze, nach oben auslaufend
     return dict(panzer=panzer, rueck=rueck, unten=unten, n=n, kachel=kachel, phase=PH.lamellen_phase(scan, n), schiene=schiene, blende=blende, konsole=konsole, motor=motor,
                 gummi=PH.farbe("ls_gummi_schwarz", (18, 18, 18), rough=0.85), buerste=PH.farbe("ls_buerste_schwarz", (24, 24, 26), rough=0.95),
                 chrom=PH.farbe("ls_beschlag_zink", (150, 152, 150), rough=0.35, metal=1.0), alu=PH.mat("painted_metal_shutter", 2.0, name="ls_rolltor_endleiste", tint=(176, 178, 176), ruhig=0.8, n=256),
@@ -265,10 +265,20 @@ def baue(v, w, h, lage, zust, out):
     if zust == "zerstoert":
         # ausgerissen: oberer Teil haengt schief, unten fehlen Lamellen, Endleiste liegt verbogen vor dem Tor
         P_ = m["kachel"] / m["n"]; nl_ = int(h_zu / P_); i_cut = int(nl_ * 0.48)
-        zack = {}; zz = 0.0
-        for i in range(i_cut + 9, i_cut - 1, -1):                         # ausgefranster Rand als Zufallsweg, nicht als Treppe
-            zz = max(0.0, zz + rng.uniform(0.02, 0.32)); zack[i] = zz + (rng.uniform(0, 0.25) if rng.random() < 0.35 else 0.0)
-        cut = lambda i: (0.0, 0.0) if i < i_cut else ((-w / 2 + 0.035 + zack[i], w / 2 - 0.035) if i in zack else (-w / 2 + 0.035, w / 2 - 0.035))
+        zack = {}; zr = {}; i_lo = i_cut - 8                               # ausgefranster Rand ueber die ganze Breite: Reste haengen an beiden Schienen, Mitte ausgerissen
+        for i in range(i_lo, i_cut + 4):
+            d = (i_cut + 4 - i) / 12.0                                     # 0 oben (fast heil) .. 1 unten (fast weg)
+            zack[i] = rng.uniform(0.0, d * w * 0.75) * (rng.uniform(0.3, 1.0) if rng.random() < 0.5 else 1.0)
+            zr[i] = rng.uniform(0.0, d * w * 0.55)
+        tab = {}; ob = (-w / 2 + 0.035, w / 2 - 0.035)                   # von oben nach unten: jede Lamelle muss an der darueber haengen (Ueberlapp >= 0,2 m), sonst ab da nichts mehr
+        for i in range(i_cut + 3, i_lo - 1, -1):
+            x0_, x1_ = -w / 2 + 0.035 + zack[i], w / 2 - 0.035 - zr[i]
+            if ob is None or x1_ - x0_ < 0.25 or min(x1_, ob[1]) - max(x0_, ob[0]) < 0.2: ob = None; tab[i] = (0.0, 0.0)
+            else: ob = tab[i] = (x0_, x1_)
+        def cut(i):
+            if i < i_lo: return (0.0, 0.0)
+            return tab.get(i, (-w / 2 + 0.035, w / 2 - 0.035))
+        i_cut = i_lo
         def delle(x, y):
             yy = (y + h_zu) - i_cut * P_          # 0 am ausgefransten Rand
             f = max(0.0, 1 - yy / (h_zu - i_cut * P_))
@@ -276,7 +286,8 @@ def baue(v, w, h, lage, zust, out):
             curl = 0.0
             if i in zack:            # freie, abgerissene Lamellenenden biegen sich nach aussen und unten
                 xl = -w / 2 + 0.035 + zack[i]
-                curl = 0.22 * math.exp(-(x - xl) / 0.35)
+                xr = w / 2 - 0.035 - zr[i]
+                curl = 0.22 * math.exp(-max(0.0, x - xl) / 0.35) + 0.16 * math.exp(-max(0.0, xr - x) / 0.3)
             return 0.32 * f ** 2.2 * (0.55 + 0.45 * (x + w / 2) / w) + curl
         mk = root.mark()
         panzer(root, m, w, h_zu, V, delle=delle, schnitt=cut, fenster_reihen=0)
