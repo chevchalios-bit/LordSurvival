@@ -119,3 +119,12 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - Quellenprüfung: gesucht in material_defs/ziegel.json, steinpool_cc0.json, p21; gefunden: Steinmix je Block, Phase gleich; Entscheidung: feste Grenzsteinliste. Spielnachweis: Weg Spiel-Vorschau Vulkan, Gegenprobe siehe oben.
 - Prüfungen: uv_pruefung 267 Blöcke, 1 Dichte-Befund an `viertel_ur_beschaedigt` (Zustandsblock, wird durch den Wandbruch-Generator ersetzt, nicht heil); spalt_pruefung 0; NeueBloeckeTest + MusterhausTest bestanden (siehe Lauf), Atlas ≤7 Surfaces.
 - Stahlbeton (vorbereitet, noch nicht registriert): periodische Tonwolken ±9 % und senkrechte Laufspuren ±4 % je Kachelzelle (kachelbar, 4 Varianten).
+
+## Nachtrag v11 (16.12., Steinwahl im Shader nach Weltposition – Master v19 Kap. 04d, Koordinator-P1 „Dunkelsteine im 1-m-Raster")
+- A: GLB liefert je Stein UV2 = (k+2, Lage), Atlas sortiert Normalsteine zuerst, dann Dunkelsteine (Materialname `_n<N>d<D>`). Shader `assets/materials/wandset_stein.gdshader` hasht den Weltpunkt des Steinanfangs und wählt die Atlaszelle (Dunkelanteil 7 %); Lader `WandsetStein.cs` tauscht das Atlasmaterial beim Platzieren (1 Material, ≤ 7 Surfaces bleiben).
+- G: Grenzsteine teilen denselben Weltpunkt, daher derselbe Stein links/rechts (Test: 144 Paare, 0 ungleich, auch um 90/180/270° gedreht).
+- Quellenprüfung: gesucht in Godot-Doku/Shader (textureGrad, flat varying), eigener Generator; gefunden keine fertige Lösung; Entscheidung Eigenbau nach Koordinatorvorgabe.
+- Spielnachweis: Weg = Vorschau-Szene klinker_wand5x3 / klinker_naht, Bilder `klinker_v7_*`; Gegenprobe `LS_STEIN_ALT=1` (kein Tausch, Test 3). Fernbild 6 m: Dunkelsteine nicht mehr im 1-m-Abstand wiederholt.
+- Test: gleiche Blöcke an 40 Orten → 40 verschiedene Muster, Dunkelanteil 6,3 %; NeueBloeckeTest+MusterhausTest 41 bestanden, 0 FEHLER.
+- P Leistung: 300 Blöcke (20×15), 1080p, Vulkan: ohne Shader Ø 0,36 ms / p99 0,42–0,57 ms, mit Shader Ø 0,35–0,44 ms / p99 0,45–0,46 ms (Rauschen, kein messbarer Unterschied; Release-Messung beim Nachtlauf).
+- Offen: Haarstrich fuge1m (beobachten), Stahlbeton-Variantenrand (`_fenster`) in glbbau vorbereitet, noch nicht registriert.

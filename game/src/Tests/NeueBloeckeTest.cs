@@ -198,6 +198,59 @@ public static class NeueBloeckeTest
             if (!rep.Ok || rep.Warnungen.Any(w => w.Contains("keine bekannte Deko-Art"))) errs.Add("Prüfer: " + rep + " / " + string.Join("; ", rep.Warnungen));
             return (errs.Count == 0, errs.Count == 0 ? $"{ids.Count} Teile im Katalog, Probe dm:{probe} gültig" : string.Join(" | ", errs));
         });
+        // --- Wandset-Steine nach Weltposition (Koordinator 16.12., Lord 21:21: Muster laufen nahtlos ueber Nachbarn) ---
+        Try("Wandset-Stein: Grenzstein links/rechts gleicher Weltpunkt und gleiche Atlaszelle (gerade, gedreht 90 Grad, jede Lage)", () =>
+        {
+            int fehl = 0, n = 0;
+            foreach (var rot in new[] { 0f, 90f, 180f, 270f })
+                for (int lage = 0; lage < 12; lage++)
+                    for (int cx = -3; cx < 3; cx++)
+                    {
+                        var b = new Godot.Basis(Godot.Vector3.Up, Godot.Mathf.DegToRad(rot));
+                        var a = new Godot.Transform3D(b, new Godot.Vector3(cx + 0.5f, 7, 11.5f) + b * new Godot.Vector3(0.5f, 0, 0) * 2f);
+                        var nb = new Godot.Transform3D(b, a.Origin + b * Godot.Vector3.Right);
+                        int kA = lage % 2 != 0 ? 4 : 4; int kB = lage % 2 != 0 ? 0 : 1;      // Grenzstein: ungerade Lage ueber der Grenze (k 4 | 0), gerade Lage Nachbarsteine (4 | 1)
+                        if (lage % 2 != 0)
+                        {
+                            n++; var pa = WandsetStein.SteinPunkt(a, kA, lage); var pb = WandsetStein.SteinPunkt(nb, kB, lage);
+                            if ((pa - pb).Length() > 1e-3f || WandsetStein.Zelle(pa, 28, 10) != WandsetStein.Zelle(pb, 28, 10)) fehl++;
+                        }
+                    }
+            return (fehl == 0 && n > 100, n + " Grenzsteinpaare, " + fehl + " ungleich");
+        });
+        Try("Wandset-Stein: gleiche Bloecke an verschiedenen Orten ergeben verschiedene Muster, Dunkelanteil 4 bis 11 %", () =>
+        {
+            var muster = new HashSet<string>(); int dunkel = 0, ges = 0; int gleichStelle = 0;
+            for (int ox = 0; ox < 40; ox++)
+            {
+                var t = new Godot.Transform3D(Godot.Basis.Identity, new Godot.Vector3(ox + 0.5f, 3, 8.5f)); var sb = new System.Text.StringBuilder();
+                for (int lage = 0; lage < 12; lage++) for (int k = 1; k <= 4; k++)
+                { int z = WandsetStein.Zelle(WandsetStein.SteinPunkt(t, k, lage), 28, 10); sb.Append(z).Append(','); ges++; if (z >= 28) dunkel++; }
+                muster.Add(sb.ToString());
+            }
+            for (int ox = 0; ox < 5; ox++)      // dieselbe Stelle (Lage 3, Stein 2) in 5 Nachbarbloecken: nicht ueberall gleich
+            {
+                var t = new Godot.Transform3D(Godot.Basis.Identity, new Godot.Vector3(ox + 0.5f, 0, 0.5f));
+                if (WandsetStein.Zelle(WandsetStein.SteinPunkt(t, 2, 3), 28, 10) == WandsetStein.Zelle(WandsetStein.SteinPunkt(new Godot.Transform3D(Godot.Basis.Identity, new Godot.Vector3(0.5f, 0, 0.5f)), 2, 3), 28, 10)) gleichStelle++;
+            }
+            double anteil = 100.0 * dunkel / ges;
+            return (muster.Count == 40 && gleichStelle < 5 && anteil >= 4 && anteil <= 11, muster.Count + " von 40 Mustern verschieden, an derselben Stelle gleich in " + gleichStelle + " von 5, Dunkelanteil " + anteil.ToString("0.0") + " %");
+        });
+        Try("Wandset-Stein: GLB-Atlasmaterial wird im Spiel gegen den Welt-Shader getauscht (Gegenprobe LS_STEIN_ALT=1: kein Tausch)", () =>
+        {
+            const string pf = "res://assets/neue_bloecke/ls_block_wandset_klinker_voll_1x1.glb";
+            if (!Godot.ResourceLoader.Exists(pf)) return (true, "GLB fehlt in diesem Stand");
+            var ps = Godot.GD.Load<Godot.PackedScene>(pf); var n1 = ps.Instantiate();
+            int swapped = WandsetStein.Anwenden(n1); bool ok = swapped >= 1;
+            string code = "";
+            foreach (var c in n1.FindChildren("*", "MeshInstance3D", true, false)) { var mi = (Godot.MeshInstance3D)c; for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0); s++) if (mi.GetSurfaceOverrideMaterial(s) is Godot.ShaderMaterial sm) code = sm.Shader.Code; }
+            ok &= code.Contains("textureGrad") && code.Contains("MODEL_MATRIX");
+            n1.Free();
+            System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", "1");
+            var n2 = ps.Instantiate(); int alt = WandsetStein.Anwenden(n2); n2.Free();
+            System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
+            return (ok && alt == 0, swapped + " Flaechen getauscht, Gegenprobe " + alt);
+        });
         return res;
     }
 }

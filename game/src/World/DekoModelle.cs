@@ -102,6 +102,7 @@ public static class DekoModelle
     /// <summary>Godot lässt bei GLB-Knoten „…-col“ das (materialose, weiße) Netz sichtbar und legt nur die Kollision an. Hier ausblenden; StaticBody und Kollision bleiben (Block-Bauer 16.12.).</summary>
     public static void KollisionsnetzeAusblenden(Node root)
     {
+        WandsetStein.Anwenden(root);      // Klinker-Wandsets: Steinwahl im Shader nach Weltposition (gleiche Aufrufstellen wie das Ausblenden)
         // Der Godot-Import entfernt das Suffix: aus „x-col“ wird ein MeshInstance3D „x“ mit StaticBody3D-Kind. Kollisionsnetz = solches Netz, das ein sichtbares Geschwister-Netz hat.
         foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
         {

@@ -46,9 +46,9 @@ class Mat:
         self.name, self.setname, self.tint, self.tag, self.metal, self.rough, self.alpha, self.uv, self.double = name, setname, tint, tag, metal, rough, alpha, uv, double
 
 class Mesh:
-    def __init__(self): self.prims = {}; self.cols = []; self._bid = 0; self._inbox = False   # prims: Mat -> dict
+    def __init__(self): self.prims = {}; self.cols = []; self._bid = 0; self._inbox = False; self._stone = None   # prims: Mat -> dict; _stone = (k, Lage) des Steins, der gerade gebaut wird (Shader waehlt den Stein nach Weltposition)
     def _p(self, mat):
-        return self.prims.setdefault(mat, dict(P=[], N=[], T=[], I=[], C=[]))
+        return self.prims.setdefault(mat, dict(P=[], N=[], T=[], I=[], C=[], S=[]))
     def tri(self, mat, a, b, c, hint=None, uvs=None):
         a, b, c = map(np.asarray, (a, b, c)); n = np.cross(b - a, c - a); l = np.linalg.norm(n)
         if l < 1e-12: return
@@ -72,7 +72,7 @@ class Mesh:
     def _add(self, mat, ps, ns, uvs):
         d = self._p(mat); i = len(d["P"])
         if not self._inbox: self._bid += 1
-        d.setdefault("C", []).extend([self._bid] * len(ps))
+        d.setdefault("C", []).extend([self._bid] * len(ps)); d.setdefault("S", []).extend([self._stone] * len(ps))
         d["P"].extend([tuple(map(float, p)) for p in ps]); d["N"].extend([tuple(map(float, n)) for n in ns]); d["T"].extend(uvs)
         for k in range(1, len(ps) - 1): d["I"].extend([i, i + k, i + k + 1])
     def poly(self, mat, pts, hint=None):
@@ -224,6 +224,13 @@ ATLAS = {"modus": None, "reg": {}, "fertig": {}, "var": False}      # var: Kache
 _SP, _TP = 4, 8      # Polster (Pixel) um Steinzellen / Kachelzellen gegen Mip-Bluten
 def _akey(name): return "verw" if name.endswith(("_verwittert", "_beschaedigt", "_zerstoert")) else "heil"
 
+def _fenster(n, rand=0.06, breite=0.14):
+    """Gewichtsfenster: 0 am Kachelrand (Breite 'rand'), weicher Anstieg ueber 'breite', Plateau 1 in der Mitte."""
+    t = np.minimum(np.arange(n) + 0.5, n - np.arange(n) - 0.5) / n
+    s = np.clip((t - rand) / breite, 0, 1); s = s * s * (3 - 2 * s)
+    return np.minimum.outer(s, s)
+
+
 def _ton(a, seed):
     """Beton: periodische (kachelbare) Tonmodulation des Albedos: weiche Wolken +-9 % und senkrechte Wasser-/Laufspuren +-4 %, damit grosse Flaechen nicht gleichfoermig/wiederholt wirken."""
     r = np.random.default_rng(1000 + seed); n = 256; y, x = np.mgrid[0:n, 0:n] / n * 2 * np.pi
@@ -239,7 +246,7 @@ def _ton(a, seed):
 
 def _atlas_bauen(key):
     if key in ATLAS["fertig"]: return ATLAS["fertig"][key]
-    mats = sorted(ATLAS["reg"][key].values(), key=lambda m: (not getattr(m, "brick", False), m.name))
+    mats = sorted(ATLAS["reg"][key].values(), key=lambda m: (not getattr(m, "brick", False), getattr(m, "grp", "normal") == "dunkel", m.name))
     W = 2048; st = [m for m in mats if getattr(m, "brick", False)]; tl = [m for m in mats if not getattr(m, "brick", False)]
     cs = (256 + 2 * _SP, 80 + 2 * _SP); ct = (256 + 2 * _TP, 256 + 2 * _TP)
     NV = 4 if ATLAS["var"] else 1
@@ -272,12 +279,18 @@ def _atlas_bauen(key):
             idx = i * NV + v; x = (idx % nt) * ct[0]; y = y0 + (idx // nt) * ct[1]; rects[(m.name, v) if NV > 1 else m.name] = ("tile", x, y)
             arrs = []
             for bi, im in enumerate(base):      # Variante: zyklische Verschiebung (bleibt kachelbar) und Spiegelung
+                b0_ = np.asarray(im)
+                if NV > 1 and bi == 0: b0_ = _ton(b0_, i * 7)       # Grundkachel mit Tonwolken/Laufspuren (kachelbar), fuer alle Varianten gleich
                 a = np.roll(np.asarray(im), (v * 83 % 256, v * 151 % 256), axis=(0, 1))
                 if v == 2: a = a[:, ::-1]
-                if NV > 1 and bi == 0: a = _ton(a, i * 7 + v)       # grossflaechige Tonwolken + senkrechte Laufspuren (kachelbar), je Variante anders
+                if NV > 1 and bi == 0: a = _ton(a, i * 7 + v)
+                if NV > 1 and v > 0:      # Variante nur im Inneren der Kachel: Rand = Grundkachel -> alle Varianten gehen an jeder Blockgrenze nahtlos ineinander (Lord 15.12. 21:21)
+                    w_ = _fenster(256)
+                    a = (b0_.astype(np.float32) * (1 - w_[..., None]) + a.astype(np.float32) * w_[..., None]).round().clip(0, 255).astype(np.uint8)
+                elif NV > 1: a = b0_
                 arrs.append(Image.fromarray(np.ascontiguousarray(a)))
             paste(arrs, x, y, 256, 256, _TP, "wrap")
-    am = Mat("ls_wandset_atlas_" + key, "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)
+    am = Mat("ls_wandset_atlas_%s_n%dd%d" % (key, len(st), sum(1 for m in st if getattr(m, "grp", "normal") == "dunkel")), "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)
     r = dict(mat=am, rects=rects, W=W, H=H); ATLAS["fertig"][key] = r
     print("Atlas", key, W, H, len(st), "Steine", len(tl), "Kachelzellen", flush=True); return r
 
@@ -340,8 +353,8 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                     stone = sd == "px" and float(Pa[tri][:, 0].min()) >= 0.494 and float(np.linalg.norm(np.cross(Pa[tri[1]] - Pa[tri[0]], Pa[tri[2]] - Pa[tri[0]])) / 2) > 0.0025      # Sichtflaeche eines Steins an der Eck-Stirnseite behaelt den eigenen Steinmix (Bild-QS 15.12. 22:04)
                     mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and not stone and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
                     if at_mat is not None: mt = at_mat
-                    D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[]))
-                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3)
+                    D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[], S=[]))
+                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3); D_["S"].extend([d["S"][int(tri[0])] if d.get("S") else None] * 3)
             items = [(mt, sd, d) for (mt, sd), d in acc.items()]
         for mat, sd, d in items:
             P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)
@@ -355,7 +368,10 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 if mat.alpha is not None: mi["alphaMode"] = "BLEND"; mi["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, mat.alpha]
                 materials.append(mi); mi_i = mat_idx[mk_] = len(materials) - 1
             at_ = dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False))
-            if os.environ.get("LS_ZELLEN") and d.get("C") and len(d["C"]) == len(P):
+            if ATL is not None and d.get("S") and len(d["S"]) == len(P) and any(s_ is not None for s_ in d["S"]):
+                t1 = np.array([(s_[0] + 2.0, float(s_[1])) if s_ is not None else (0.0, -1.0) for s_ in d["S"]], np.float32)
+                at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # UV2 = (Stein k + 2, Lage): der Spiel-Shader waehlt den Stein nach Weltposition (Koordinator 16.12.)
+            elif os.environ.get("LS_ZELLEN") and d.get("C") and len(d["C"]) == len(P):
                 t1 = np.zeros((len(P), 2), np.float32); t1[:, 0] = np.array(d["C"], np.float32)
                 at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # Teil-ID (Einzelziegel/Kernzelle) fuer den Hybrid-Bruch in Blender
             out.append(dict(attributes=at_,

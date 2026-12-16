@@ -241,8 +241,9 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                 if gr_l or gr_r: mt = D["GR"][i]       # nur nach Lage gewaehlt (Nachbarlagen verschieden, keine Dunkelsteine -> keine senkrechten Ketten)
                 ex0, ex1 = (qx0 - 0.003 if gr_l else max(qx0, -0.4994)), (qx1 + 0.003 if gr_r else min(qx1, 0.4994))       # Schnittseite ueber die Grenze hinaus: Fase liegt im Nachbarn, keine Kerbe an der Naht
                 m._u0 = (ex0 - xo) / BRICK_L if (gr_l or gr_r) else 0.0
+                m._stone = (int(round((xo + 0.75 - off) / 0.25)), i) if not WIN_ON[0] else None
                 m.box(mt, ex0, ex1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
-                m._u0 = 0.0
+                m._u0 = 0.0; m._stone = None
 
 
 def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
@@ -590,6 +591,8 @@ def block(art, form, zust):
         D["GR"] = [C.crop_mat("Bricks097", nd_[(k * 7 + 3) % len(nd_)][1], "ls_klinker2_%s_%s" % (nd_[(k * 7 + 3) % len(nd_)][0], v), 0.24, tint=nd_[(k * 7 + 3) % len(nd_)][2], zust=v) for k in range(12)]
         D["KERN"] = C.mat("Concrete034", 0.5, v, (116, 108, 96) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
         D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
+        for m_, g_ in zip(D["M"], D["MG"]): m_.grp = g_
+        for m_ in D["MD"] + D["GR"]: m_.grp = "dunkel" if m_ in D["MD"] else "normal"
         D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75
     elif art in ("beton", "stahlbeton"):
         D["SCHNITT"] = C.mat("Concrete034", 1.0, v, (140, 138, 132), name="ls_ziegelwand_beton_" + v, strength=0.7)       # Bruchflaeche: Beton mit Zuschlag
