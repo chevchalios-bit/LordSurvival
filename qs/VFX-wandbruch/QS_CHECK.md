@@ -12,3 +12,11 @@ Bilder `spiel_*.png` mit echtem Bruchloch (WandBruchSchau, `LS_WB_VFX=1`, spiel_
 
 ## Stand 16.12. 06:30
 Neu gerendert (Vorschau feuert alle 20 Bilder neu, Drossel aus): Beton Zombie x10 mit Staubfahne + Brocken, Blech Schuss mit Funken (nur Metall, Bewehrung, Explosion). Funken in der Vorschau häufen sich durch das Neufeuern, im Spiel nicht. Offen: Release-Messung P, 7-Days-Vergleichsbild, volle Suite. Qualität etwa 8/10.
+
+## Stand 16.12. 08:00 (Abgabe)
+- P Speicher: 13 B je Bruch aufgeklärt = Textbildung in `VfxCatalog.Break` (`"bruch_" + …`), jetzt festes Feld; Test misst nach Aufwärmen **0 B je Bruch** (Test verlangt 0).
+- Test: `LS_TEST=Vfx` 39/39. Volle Suite in der Cloud: 334 bestanden, 2 fehlgeschlagen, beide nicht aus dem VFX-Code: (1) Haltbarkeitstest Stahlbeton Form 0 (7.500, Wandbruch-Thread), (2) Wandbruch-Rechenzeit „Netz 1620 ms für 11“ (Cloud-CPU, Grenze 120 ms je Block; auf dem PC prüfen). Zwei „Arme nicht geladen“-Meldungen gehören zu einem Test mit absichtlich falschem Pfad.
+- P CPU/GPU: Release-Messlauf beim Leistungsprüfer angemeldet (wartet auf PC-Lücke, Block-Bauer hat Vorrang).
+- V 7-Days-Vergleich: **kein Vergleichsbild**. In der Cloud ist kein 7-Days-Bild eines Wandbruchs erreichbar (Wiki nennt nur Blockschaden, z. B. Dynamit 3000; keine Bilder). Textvergleich aus Erinnerung, nicht belegt: 7 Days zeigt beim Bruch eine graubraune Staubwolke und Blockbrocken; Explosionen Feuerball und dunklen Rauch. Wir: Staub in Baustofffarbe, kleiner Schlag nur Fahne und Brocken, Feuer/Rauch aus dem Feuer-Plan später. Ein echtes Vergleichsbild braucht Lords Screenshot oder PC-Zugriff.
+- Master v19: Kap. 04d „Bruchflächen zeigen das Innenmaterial“, Kap. 04e VFX-Budget.
+- Qualität ehrlich: etwa 8/10.

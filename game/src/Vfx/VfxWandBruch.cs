@@ -12,13 +12,19 @@ namespace LordSurvival.Vfx;
 /// </summary>
 public static class VfxWandBruchSpec
 {
+    private static readonly string[] BruchKlang = BauKlang();
+    private static string[] BauKlang() { var n = Enum.GetNames<Surface>(); for (int i = 0; i < n.Length; i++) n[i] = "bruch_" + n[i].ToLowerInvariant(); return n; }
+
     public static float Skala(float energie) => Mathf.Clamp(MathF.Cbrt(MathF.Max(0.01f, energie)) / MathF.Cbrt(70f), 0.2f, 1f);
 
     /// <summary>Ausstoß der Eintrittsseite. bewehrt = Stahlbeton (Bewehrungsfunken, größere Brocken).</summary>
     public static BurstSpec Vorn(Surface s, bool bewehrt, float energie, EinschlagArt art)
     {
         float k = Skala(energie);
-        var b = VfxCatalog.Break(s);
+        // wie VfxCatalog.Break, aber ohne Textbildung je Aufruf (0 B): Klangschlüssel aus festem Feld
+        var b = VfxCatalog.Impact(s, 1f);
+        b.Chunks = Mathf.Min(1f, b.Chunks * 1.6f + 0.2f); b.Puff = 1f; b.Size *= 1.8f; b.Speed *= 0.8f; b.Spread = 85f;
+        b.Sound = BruchKlang[(int)s];
         switch (s)
         {
             case Surface.Brick:   b.PuffColor = new Color(0.56f, 0.43f, 0.38f, 0.52f); b.ChunkColor = new Color(0.58f, 0.26f, 0.17f); break;   // rötlicher Ziegelstaub

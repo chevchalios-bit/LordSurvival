@@ -153,15 +153,17 @@ public static class VfxTest
         bool stahl = VfxWandBruchSpec.Vorn(Surface.Concrete, true, 3f, World.EinschlagArt.Schlag).Sparks > 0f && VfxWandBruchSpec.Vorn(Surface.Metal, false, 3f, World.EinschlagArt.Schlag).Sparks >= 0.9f;
         var vfx = new VfxSystem(null, new VfxSettings()); vfx.Build();
         int nodes = CountNodes(vfx);
-        long before = GC.GetAllocatedBytesForCurrentThread();
         var r = new Core.Rng(3);
+        for (int k = 0; k < 200; k++) vfx.WandBruch(new Vector3(0, 1, 0), Vector3.Back, Vector3.Forward, (Surface)(k % 9), k % 7 == 0, k % 11 == 0 ? 70f : 1f, (World.EinschlagArt)(k % 3), k % 5 == 0, 0.1f);   // Aufwärmen (JIT, Klasseninitialisierung)
+        vfx.Advance(4.0);
+        long before = GC.GetAllocatedBytesForCurrentThread();
         for (int k = 0; k < 2000; k++)
         {
             vfx.WandBruch(new Vector3(r.Range(-5, 5), 1, r.Range(-5, 5)), Vector3.Back, Vector3.Forward, (Surface)(k % 9), k % 7 == 0, k % 11 == 0 ? 70f : 1f, (World.EinschlagArt)(k % 3), k % 5 == 0, 0.1f);
             vfx.Advance(0.004);
         }
         long alloc = GC.GetAllocatedBytesForCurrentThread() - before;
-        bool pool = CountNodes(vfx) == nodes && vfx.ActiveBursts <= new VfxSettings().MaxBursts && vfx.WandBruchCulled > 0;
+        bool pool = CountNodes(vfx) == nodes && vfx.ActiveBursts <= new VfxSettings().MaxBursts && vfx.WandBruchCulled > 0 && alloc / 2000 == 0;
         int culled = vfx.WandBruchCulled;
         vfx.Free();
         return (skala && farben && stahl && pool, $"Größe klein→groß {klein.Size:0.00}→{gross.Size:0.00}, Ziegel rötlich, Beton grau, Stahlbeton/Blech Funken, 2.000 Brüche ohne neue Knoten, gedrosselt {culled}, {alloc / 2000} B je Bruch");
