@@ -85446,6 +85446,1025 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren"
+  },
+  "ls_block_stahltuer_industrie_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+  },
+  "ls_block_stahltuer_industrie_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+  },
+  "ls_block_stahltuer_industrie_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_industrie_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+  },
+  "ls_block_stahltuer_lager_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_hinten_offen": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_offen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "offen 67 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
+   "ruhelage": "offen"
+  },
+  "ls_block_stahltuer_lager_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+  },
+  "ls_block_stahltuer_lager_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_mitte_offen": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_offen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "offen 32 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
+   "ruhelage": "offen"
+  },
+  "ls_block_stahltuer_lager_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+  },
+  "ls_block_stahltuer_lager_1x2_offen": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_offen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "offen 32 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
+   "ruhelage": "offen"
+  },
+  "ls_block_stahltuer_lager_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_vorn_offen": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_offen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "offen 67 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
+   "ruhelage": "offen"
+  },
+  "ls_block_stahltuer_lager_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.872
+  },
+  "ls_block_stahltuer_lager_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "lager",
+   "bauart": "stahltuer_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.862,
+    1.92
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"
+   ],
+   "alt_masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
   }
  }
 }
