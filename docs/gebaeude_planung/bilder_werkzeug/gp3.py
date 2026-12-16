@@ -9,10 +9,12 @@ def bbox(b):
     x1=max(v['x']+v['w'] for v in b['vols']); y1=max(v['y']+v['h'] for v in b['vols'])
     for f in b.get('feats',[]):
         if f[0] in('canopy','porch'): x1=max(x1,f[1]+f[3]); y1=max(y1,f[2]+f[4])
+        if f[0] in('cyl','pool','pitch','rail','ring','lat','box'): x1=max(x1,f[1]+f[3]); y1=max(y1,f[2]+f[4])
         if f[0]=='erker':
             if f[5]=='S': y1=max(y1,f[2]+f[4])
             if f[5]=='E': x1=max(x1,f[1]+f[4])
-    return x1,y1
+    import math
+    return int(math.ceil(x1)),int(math.ceil(y1))
 def norm(b):
     xs=[v['x'] for v in b['vols']]+[f[1] for f in b.get('feats',[]) if f[0] in('canopy','porch')]
     ys=[v['y'] for v in b['vols']]+[f[2] for f in b.get('feats',[]) if f[0] in('canopy','porch')]
@@ -23,7 +25,7 @@ def norm(b):
         for f in b.get('feats',[]):
             f=list(f); 
             k=f[0]
-            if k in('canopy','porch','erker','roofbox','dormer','equip'): f[1]-=mx; f[2]-=my
+            if k in('canopy','porch','erker','roofbox','dormer','equip','cyl','pool','pitch','rail','ring','lat','box'): f[1]-=mx; f[2]-=my
             elif k in('chimney','helipad'): f[1]-=mx; f[2]-=my
             nf.append(tuple(f))
         b['feats']=nf
@@ -141,6 +143,16 @@ def draw_level(g,b,ox,oy,sc,L,lamp=True,labels=True):
         else: xx=x+(1 if s=='E' else 0); P=[(ox+xx*sc,oy+y*sc),(ox+xx*sc,oy+(y+w)*sc)]
         g.line(P,fill=col,width=max(4,sc//3))
     for f in b.get('feats',[]):
+        if L==0 and f[0] in('cyl','pool','pitch','rail','ring','lat','box'):
+            _,x,y,w,h,lab=f[:6]; X=ox+x*sc;Y=oy+y*sc
+            col={'cyl':(176,182,190),'pool':(110,170,220),'pitch':(110,170,90),'rail':(100,90,80),'ring':(200,200,210),'lat':(150,150,160),'box':(170,170,178)}[f[0]]
+            if f[0]=='cyl': g.ellipse([X,Y,X+w*sc,Y+h*sc],fill=col,outline=(70,70,80),width=2)
+            else: g.rectangle([X,Y,X+w*sc,Y+h*sc],fill=col,outline=(70,70,80),width=2)
+            if f[0]=='pitch':
+                g.line([(X+w*sc/2,Y),(X+w*sc/2,Y+h*sc)],fill=(255,255,255),width=2); 
+            if f[0]=='rail':
+                for q in range(1,3): g.line([(X+w*sc*q/3,Y),(X+w*sc*q/3,Y+h*sc)],fill=(200,200,200),width=2)
+            if w*sc>40 or lab: g.text((X+w*sc/2,Y+h*sc/2),lab[:14],fill=(30,30,30),font=F(max(6,fs-3),True),anchor='mm')
         if f[0]=='equip' and f[6]==L:
             _,x,y,w,h,lab,_l=f[:7]; X=ox+x*sc;Y=oy+y*sc
             col=(190,150,90) if 'Auto' in lab or 'LKW' in lab else (150,160,175)

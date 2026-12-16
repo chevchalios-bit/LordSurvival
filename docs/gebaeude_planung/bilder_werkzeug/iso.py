@@ -33,6 +33,10 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
         if f[0] in('canopy','porch'): items.append(('c',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,0,f[5]))
         elif f[0]=='chimney': items.append(('k',j,f[1]+ox,f[2]+oy,f[1]+1+ox,f[2]+1+oy,f[3],f[3]+f[4]))
         elif f[0]=='roofbox': items.append(('r',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,f[5],f[5]+f[6]))
+        elif f[0]=='cyl': items.append(('y',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,0,f[6]))
+        elif f[0]=='lat': items.append(('l',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,0,f[6]))
+        elif f[0]=='ring': items.append(('o',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,0,f[6]))
+        elif f[0]=='box': items.append(('x',j,f[1]+ox,f[2]+oy,f[1]+f[3]+ox,f[2]+f[4]+oy,0,f[6]))
         elif f[0]=='mast': items.append(('m',j,f[1]+ox,b['fp'][1]+oy+1,f[1]+ox+0.5,b['fp'][1]+oy+1.5,0,f[2]))
     fx0,fy0,fx1,fy1=ox-1.5,oy-1.5,ox+b['fp'][0]+1.5,oy+b['fp'][1]+1.5
     cols=[(190,60,50),(60,90,150),(210,210,205),(70,70,76),(200,170,60)]
@@ -145,6 +149,21 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
         n=int(math.hypot(xb-xa,yb-ya)//1.2)
         for q in range(n+1):
             bush(xa+(xb-xa)*q/max(1,n),ya+(yb-ya)*q/max(1,n),0.8)
+    for f in feats:
+        if f[0] in('pool','pitch','rail'):
+            xa=f[1]+ox;ya=f[2]+oy;xb=xa+f[3];yb=ya+f[4]
+            if f[0]=='pool':
+                poly([(xa-0.4,ya-0.4,0.03),(xb+0.4,ya-0.4,0.03),(xb+0.4,yb+0.4,0.03),(xa-0.4,yb+0.4,0.03)],(214,214,208)); poly([(xa,ya,0.06),(xb,ya,0.06),(xb,yb,0.06),(xa,yb,0.06)],(80,150,210),(60,120,180))
+                for q in range(1,int(f[4])): g.line([P(xa,ya+q,0.07),P(xb,ya+q,0.07)],fill=(120,180,225),width=1)
+            elif f[0]=='pitch':
+                poly([(xa,ya,0.03),(xb,ya,0.03),(xb,yb,0.03),(xa,yb,0.03)],(96,150,78),(70,110,60))
+                for q in range(0,int(f[3]),6): g.line([P(xa+q,ya,0.04),P(xa+q,yb,0.04)],fill=(104,158,86),width=3)
+                g.line([P((xa+xb)/2,ya,0.05),P((xa+xb)/2,yb,0.05)],fill=(255,255,255),width=2); g.polygon([P(xa,ya,0.05),P(xb,ya,0.05),P(xb,yb,0.05),P(xa,yb,0.05)],outline=(255,255,255))
+            else:
+                poly([(xa,ya,0.2),(xb,ya,0.2),(xb,yb,0.2),(xa,yb,0.2)],(190,186,176),(120,116,110)); poly([(xa-0.01,ya,0),(xb,ya,0),(xb,ya,0.2),(xa,ya,0.2)],(130,126,120))
+                for q in range(1,int(f[3]),1): g.line([P(xa+q,ya-2,0.03),P(xa+q,ya-2.0,0.03)],fill=(0,0,0,0))
+                for yy in(ya-2,ya-3.5): g.line([P(xa,yy,0.1),P(xb,yy,0.1)],fill=(90,90,96),width=3)
+                for xx in range(int(xa),int(xb),1): g.line([P(xx,ya-3.8,0.05),P(xx,ya-1.7,0.05)],fill=(110,80,60),width=2)
     # Betonsockel unter Gebäude
     poly([(bx0-0.5,by0-0.5,0),(bx0+bw+0.5,by0-0.5,0),(bx0+bw+0.5,by0+bh+0.5,0),(bx0-0.5,by0+bh+0.5,0)],(150,146,140)) if False else None
     # Schatten (Licht von West, leicht Nord)
@@ -290,6 +309,35 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
             if len(f)>6 and 'Tank' in f[6]:
                 for q in range(4):
                     zx=x0+3+q*(x1-x0-6)/3; poly([(zx,y0+3,0),(zx+1,y0+3,0),(zx+1,y0+3,1.6),(zx,y0+3,1.6)],(210,50,50))
+        elif k=='y':
+            f=feats[i]; mode=f[7]; cx=(x0+x1)/2; cy=(y0+y1)/2; r=(x1-x0)/2; hh=z1
+            for q in range(0,int(hh/0.35)+1):
+                zz=q*0.35; rr=r*(1-0.25*math.cos((zz/hh-0.45)*2.4)+0.0) if mode=='cool' else r
+                a_,c_=P(cx,cy,zz); RX=1.2247*rr*s; RY=0.7071*rr*s; tone=0.7+0.3*(q/(hh/0.35+1))
+                base=(180,186,192) if mode in('silo','tank') else ((178,170,160) if mode=='cool' else (120,130,140))
+                g.ellipse([a_-RX,c_-RY,a_+RX,c_+RY],fill=shade(base,tone),outline=shade(base,tone*0.85))
+            if mode!='open':
+                a_,c_=P(cx,cy,hh); RX=1.2247*r*s*(0.8 if mode=='cool' else 1); RY=0.7071*r*s*(0.8 if mode=='cool' else 1); g.ellipse([a_-RX,c_-RY,a_+RX,c_+RY],fill=(205,208,214),outline=(100,104,110),width=2)
+            else:
+                a_,c_=P(cx,cy,hh); RX=1.2247*r*s; RY=0.7071*r*s; g.ellipse([a_-RX,c_-RY,a_+RX,c_+RY],fill=(80,140,190),outline=(120,126,134),width=3)
+        elif k=='l':
+            cx=(x0+x1)/2; cy=(y0+y1)/2; hh=z1
+            for q in range(0,int(hh/1.5)):
+                z0_=q*1.5; z1_=z0_+1.5; w0=max(0.3,(x1-x0)/2*(1-z0_/hh)+0.2); w1=max(0.3,(x1-x0)/2*(1-z1_/hh)+0.2)
+                for sx in(-1,1): g.line([P(cx+sx*w0,cy,z0_),P(cx+sx*w1,cy,z1_)],fill=(96,100,108),width=2)
+                g.line([P(cx-w0,cy,z0_),P(cx+w1,cy,z1_)],fill=(120,124,130),width=1); g.line([P(cx+w0,cy,z0_),P(cx-w1,cy,z1_)],fill=(120,124,130),width=1)
+            a_,c_=P(cx,cy,hh); g.ellipse([a_-4,c_-4,a_+4,c_+4],fill=(200,60,60))
+        elif k=='o':
+            cx=(x0+x1)/2; cy=(y0+y1)/2; hh=z1; rr=hh/2
+            for q in range(0,360,15):
+                t=math.radians(q); t2=math.radians(q+15)
+                g.line([P(cx+rr*math.cos(t)*0.0+0,cy+rr*math.cos(t),hh/2+rr*math.sin(t)),P(cx,cy+rr*math.cos(t2),hh/2+rr*math.sin(t2))],fill=(190,190,200),width=3)
+            for q in range(0,360,45):
+                t=math.radians(q); g.line([P(cx,cy,hh/2),P(cx,cy+rr*math.cos(t),hh/2+rr*math.sin(t))],fill=(150,150,160),width=1)
+            g.line([P(cx,cy-rr*0.4,0),P(cx,cy,hh/2)],fill=(90,90,100),width=4); g.line([P(cx,cy+rr*0.4,0),P(cx,cy,hh/2)],fill=(90,90,100),width=4)
+        elif k=='x':
+            f=feats[i]; col=f[7]
+            poly([(x0,y1,0),(x1,y1,0),(x1,y1,z1),(x0,y1,z1)],col); poly([(x1,y0,0),(x1,y1,0),(x1,y1,z1),(x1,y0,z1)],shade(col,0.68)); poly([(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)],shade(col,1.1))
         elif k=='k': poly([(x0,y1,z0),(x1,y1,z0),(x1,y1,z1),(x0,y1,z1)],(120,76,66)); poly([(x1,y0,z0),(x1,y1,z0),(x1,y1,z1),(x1,y0,z1)],(84,52,46)); poly([(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)],(60,52,50))
         elif k=='r':
             poly([(x0,y1,z0),(x1,y1,z0),(x1,y1,z1),(x0,y1,z1)],(170,170,176)); poly([(x1,y0,z0),(x1,y1,z0),(x1,y1,z1),(x1,y0,z1)],(120,120,126)); poly([(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)],(196,196,200))

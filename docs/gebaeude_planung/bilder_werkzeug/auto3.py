@@ -15,6 +15,36 @@ def assign(rooms,vols,key):
     for i,l in enumerate(out):
         if not l: out[i]=[('Nebenraum',cap[i])]
     return [[f"{n}:{a:g}" for n,a in l] for l in out]
+def objfeat(lab,x,y,w,h):
+    l=lab.lower()
+    d=min(w,h)
+    if 'kühlturm' in l: return [('cyl',x,y,w,h,lab,24,'cool')]
+    if 'faulturm' in l: return [('cyl',x,y,w,h,lab,12,'silo')]
+    if 'rundbecken' in l: return [('cyl',x,y,w,h,lab,3,'open')]
+    if 'silo' in l and w>=8: 
+        out=[];n=max(1,int(w//5)); 
+        for i in range(n): out.append(('cyl',x+i*5,y,4,4,'Silo',16,'silo'))
+        if h>=9: 
+            for i in range(n): out.append(('cyl',x+i*5,y+5,4,4,'Silo',16,'silo'))
+        return out
+    if 'silo' in l: return [('cyl',x,y,w,h,lab,15,'silo')]
+    if 'tanklager' in l:
+        out=[];n=max(1,int(w//4))
+        for i in range(n): out.append(('cyl',x+i*4,y+1,3.4,3.4,'Tank',6,'tank'))
+        return out+[('equip',x,y,w,h,'Tanklager',0)]
+    if any(k in l for k in('becken','teich','wasserbahn')): return [('pool',x,y,w,h,lab)]
+    if 'spielfeld' in l: return [('pitch',x,y,w,h,'Spielfeld')]
+    if 'graspiste' in l: return [('pitch',x,y,w,h,'Graspiste')]
+    if any(k in l for k in('bahnsteig','haltepunkt')): return [('rail',x,y,w,h,lab)]
+    if 'riesenrad' in l: return [('ring',x,y,w,h,lab,18)]
+    if any(k in l for k in('sendemast',)): return [('lat',x,y,w,h,lab,30)]
+    if any(k in l for k in('rutschenturm',)): return [('lat',x,y,w,h,lab,12)]
+    if any(k in l for k in('karussell',)): return [('cyl',x,y,w,h,lab,5,'open')]
+    if 'schüssel' in l: return [('box',x,y,w,h,lab,2.5,(220,220,225))]
+    if 'trafo' in l: return [('box',x+i*3,y,2.4,h,'Trafo',2.6,(150,160,170)) for i in range(max(1,int(w//3)))]
+    if 'rohrbrücke' in l: return [('box',x,y,w,h,lab,3.5,(120,130,140))]
+    if any(k in l for k in('waage','schleuse','gaskäfig','feuerstelle','steg','tankstelle','haufen','rampe','heli','bahnsteigdach','wall','schieß')): return [('box',x,y,w,h,lab,1.2 if 'waage' in l or 'steg' in l or 'feuerstelle' in l else 2.4,(170,170,176))]
+    return [('box',x,y,w,h,lab,2.2,(176,176,182))]
 def auto(b,lotmargin=3):
     n=b['n']; rng=random.Random(sum(ord(c) for c in n)*31+7)
     w,h=b['fp']; fl=b['fl']
@@ -98,6 +128,11 @@ def auto(b,lotmargin=3):
     ex=sorted(b.get('extras',[]),key=lambda e:-int(e[1])*int(e[2]))
     cx=bw+3; cy=0; shelf_h=0; x0=cx
     cluster=[]
+    exx=[]
+    for e in ex:
+        if str(e[0]).startswith('Mobilheim'): exx+= [(e[0]+' %d'%i,e[1],e[2],e[3]) for i in range(1,5)]
+        else: exx.append(e)
+    ex=exx
     for lab,ew,eh,t in ex:
         ew=int(ew); eh=int(eh)
         if cx+ew>lw-7 and cx>x0: cx=x0; cy+=shelf_h+2; shelf_h=0
@@ -105,12 +140,15 @@ def auto(b,lotmargin=3):
         if t=='bld':
             fl_e=2 if ew*eh>120 and rng.random()<0.4 else 1
             rf_e=rng.choice(['gable','gable','shed','hip','saw'] if ew*eh>150 else ['gable','shed','hip'])
+            mob=lab.startswith('Mobilheim')
             v=dict(x=cx,y=cy,w=ew,h=eh,fl=fl_e,fh=4.5 if ew*eh>100 else 3.6,roof=rf_e,rh=min(3,max(1.2,min(ew,eh)*0.25)),ax='x' if ew>=eh else 'y',r=[f"{lab.split(' ')[0]}:{ew*eh}"],name=lab[:16])
             if rf_e=='saw': v['roof']='saw'; v['rh']=1.5
+            if mob: v.update(fh=2.8,roof='gable',rh=1.0,ax='x' if ew>=eh else 'y',fl=1)
+            if any(k in lab.lower() for k in('förderturm',)): v.update(fl=4,fh=5,roof='pyr',rh=3)
             vols.append(v)
             if ew>=6: doors.append(('S',cx+ew//2-1,cy+eh-1,3 if ew>=8 else 2,'gate' if ew*eh>=100 and fl_e==1 else 'door'))
         else:
-            feats.append(('equip',cx,cy,ew,eh,lab,0)); 
+            feats.extend(objfeat(lab,cx,cy,ew,eh))
         cluster.append((cx,cy,ew,eh)); cx+=ew+2; shelf_h=max(shelf_h,eh)
     # Zonen
     S=b['ground'].get('S'); E=b['ground'].get('E')
