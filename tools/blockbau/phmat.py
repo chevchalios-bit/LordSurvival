@@ -15,8 +15,12 @@ def _jpg(im, n, q=86):
     b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=q); return b.getvalue()
 
 
+ROOT_BETON = os.path.join(os.path.dirname(ROOT), "polyhaven_beton_16-12")
+
+
 def lade(pid):
     p = os.path.join(ROOT, pid + "_%s_2k.jpg")
+    if not os.path.exists(p % "diff"): p = os.path.join(ROOT_BETON, pid + "_%s_2k.jpg")      # Beton-Scans liegen im Nachbarordner
     return Image.open(p % "diff").convert("RGB"), Image.open(p % "nor_gl").convert("RGB"), Image.open(p % "arm").convert("RGB")
 
 
