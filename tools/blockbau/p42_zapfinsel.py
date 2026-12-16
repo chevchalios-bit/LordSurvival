@@ -146,9 +146,14 @@ def insel(name, form):
         platte(B, Bt, poly, 0.0, HS)
         for s in (-1, 1): kante(B, Wn, (-1.0, s * hy), (1.0 - hy, s * hy), (0, s))
         pk = bogen(1.0 - hy, 0.0, hy, -math.pi / 2, math.pi / 2, 16)
+        a0 = len(B.obs)
         for p, q in zip(pk[:-1], pk[1:]):
             m = Vector((((p[0] + q[0]) / 2) - (1.0 - hy), (p[1] + q[1]) / 2, 0)).normalized()
             kante(B, Wn, p, q, (m.x, m.y))
+        teile = B.obs[a0:]; del B.obs[a0:]          # Bogenwinkel als EIN Teil (sonst zerfaellt er in p30 als Kleinteile)
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in teile: o.select_set(True)
+        bpy.context.view_layer.objects.active = teile[0]; bpy.ops.object.join(); B.obs.append(bpy.context.object)
         buegel(B, Gb, A, 0.25, 0.0, 0.62, richtung="y", hoehe=1.0)
     elif form == "ecke":   # L: Schenkel entlang x (y in [-1,0]) und entlang y (x in [0,1]) in einer 2x2-Zelle
         poly = [(-1.0, -0.5 - hy), (0.5 + hy, -0.5 - hy), (0.5 + hy, 1.0), (0.5 - hy, 1.0), (0.5 - hy, -0.5 + hy), (-1.0, -0.5 + hy)]
