@@ -110,10 +110,9 @@ Z['18']=[('asphalt',-12,9,34,6),('pave',6,9,12,3),('gravel',-12,19,60,16),('asph
 LOT['18']=(70,44)
 G['74']=dict(vols=[
  V(0,0,16,10,1,4.5,'gable',2.4,['Kantine:60','Umkleide:30','Geschäftsstelle:30'],ax='x',ke=False,name='Clubhaus',sign=True),
- V(0,-12,40,8,1,9,'shed',2.5,['Haupttribüne:300'],ax='x',nowin=True,name='Haupttribüne'),
  V(48,0,40,24,1,9,'gable',4.2,['Kreishalle:700'],ax='x',name='Kreishalle'),
  V(18,3,6,5,1,3.2,'flat',0,['Kasse:30'],name='Kassenhaus'),
- ],feats=[('pitch',0,-48,60,38,'Spielfeld 105x68'),('lat',-6,-50,2,2,'Flutlicht',18),('lat',58,-50,2,2,'Flutlicht',18),('lat',-6,-8,2,2,'Flutlicht',18),('lat',58,-8,2,2,'Flutlicht',18),('canopy',60,24,10,3,3.8,'Hallenvordach'),('mast',17,9)],
+ ],feats=[('pitch',0,-48,60,38,'Spielfeld 105x68'),('box',0,-5,40,1,'Tribüne',1.0,(150,152,158)),('box',0,-6,40,1,'Tribüne',1.9,(196,60,56)),('box',0,-7,40,1,'Tribüne',2.8,(150,152,158)),('box',0,-8,40,1,'Tribüne',3.7,(196,60,56)),('box',0,-9,40,1,'Tribüne',4.6,(150,152,158)),('box',0,-10,40,1,'Tribüne',5.5,(196,60,56)),('box',0,-11,40,1,'Tribüne',6.4,(150,152,158)),('box',0,-12,40,1,'Tribüne',7.3,(196,60,56)),('canopy',0,-14,40,10,9.0,'Tribünendach'),('lat',-6,-50,2,2,'Flutlicht',18),('lat',58,-50,2,2,'Flutlicht',18),('lat',-6,-8,2,2,'Flutlicht',18),('lat',58,-8,2,2,'Flutlicht',18),('canopy',60,24,10,3,3.8,'Hallenvordach'),('mast',17,9)],
  doors=[('S',4,9,2,'door'),('S',58,23,4,'gate'),('S',19,7,2,'door')])
 Z['74']=[('asphalt',-6,12,60,12),('gravel',-6,-52,70,44),('gravel',46,-4,30,4),('pave',10,10,10,2)]
 LOT['74']=(120,80)
