@@ -137,7 +137,7 @@ public readonly struct SchuttHaufen
         var ton = Art switch
         {
             Fracture.Break.Ziegel => new Color(0.78f, 0.5f, 0.4f), Fracture.Break.Holz => new Color(0.5f, 0.42f, 0.33f),
-            Fracture.Break.Metall => new Color(0.55f, 0.5f, 0.46f), _ => new Color(0.92f, 0.9f, 0.88f),
+            Fracture.Break.Metall => new Color(0.55f, 0.5f, 0.46f), _ => new Color(0.7f, 0.69f, 0.67f),   // Betonschutt grau mit Staub, nicht weiß (wb62: hell wie Schnee)
         };
         foreach (var v in keep)
         {
