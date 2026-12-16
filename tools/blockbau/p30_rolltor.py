@@ -249,6 +249,14 @@ def kasten(M, m, w, h, zc, s, zust):
     M.box(m["gummi"], xm - 0.24, xm - 0.22, yw - 0.30, yw - 0.07, zw - 0.01, zw + 0.01, ch=0.002, col=False)
 
 
+def kurbel(w, h):
+    """Kurbeldaten nach Bunkertor-Muster (NeueBloeckeTest): kleines Getriebe bis 4 m Breite, grosses darueber."""
+    gross = w >= 5
+    return dict(umdrehungen_gesamt=int(round(h * (6 if gross else 5))), kurbel_sekunden_pro_umdrehung=1.6 if gross else 1.2, drehrichtung_auf="uhrzeigersinn",
+                wellen_achse="+Z", mittelpunkt_hoehe_m=1.1, griff_radius_m=0.25 if gross else 0.18,
+                modell="ls_block_tor_handkurbel_gross_1x1" if gross else "ls_block_tor_handkurbel_klein_1x1")
+
+
 def baue(v, w, h, lage, zust, out):
     V = VARIANTEN[v]; zc, s = LAGEN[lage]
     m = mats(v, zust)
@@ -296,7 +304,7 @@ def baue(v, w, h, lage, zust, out):
         endleiste(root, m, w * 0.8, 0.0, kaputt=True)
         R = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)      # flach auf den Boden gekippt
         root.xform(mk, R, (0.15 * w, 0.02, zc + (0.32 if s < 0 else -0.32)))
-        res = write_glb(os.path.join(out, nm + ".glb"), nm, root, extras=dict(extras, funktion="statisch", clips=[]))
+        res = write_glb(os.path.join(out, nm + ".glb"), nm, root, extras=dict(extras, funktion="statisch", clips=[], braucht_strom=False, strom_info="zerstoert, nicht bedienbar"))
         return res
     delle = None
     if zust == "beschaedigt":
@@ -325,8 +333,11 @@ def baue(v, w, h, lage, zust, out):
     hub = [(0.0, ytop + k * h_zu, zc) for k in ks]   # offen: Unterkante der Kollision genau an der Wickelkante (lichte Hoehe = ytop)   # "blatt" (Endleiste + Kollision) faehrt nur nach oben (BB1/Spielvertrag: keine Skalierung an Kollision)
     anims = [dict(name="open", kanaele=[dict(node="blatt", path="translation", values=hub), dict(node="panzer", path="scale", values=sc)], times=[k * T for k in ks]),
              dict(name="close", kanaele=[dict(node="blatt", path="translation", values=hub[::-1]), dict(node="panzer", path="scale", values=sc[::-1])], times=[k * T for k in ks])]
-    res = write_glb(os.path.join(out, nm + ".glb"), nm, root, parts={"panzer": pz, "blatt": blatt}, part_t={"panzer": [0.0, ytop, zc], "blatt": [0.0, ytop, zc]}, anims=anims,
-                    extras=dict(extras, clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=True, strom_fallback="haspelkette"))
+    kd = kurbel(w, h)                             # Motortor (Lord 15.12., Master S21): ohne Strom Handkurbel an der Fuehrungsschiene innen (Wickelseite)
+    zk = max(-0.49, min(0.49, zc + s * 0.1))
+    empties = [dict(name="ls_crank_mount", parent=nm, t=(round(w / 2 - SCHIENE_B / 2, 3), kd["mittelpunkt_hoehe_m"], round(zk, 3)), extras=dict(art="handkurbel"))]
+    res = write_glb(os.path.join(out, nm + ".glb"), nm, root, parts={"panzer": pz, "blatt": blatt}, part_t={"panzer": [0.0, ytop, zc], "blatt": [0.0, ytop, zc]}, anims=anims, empties=empties,
+                    extras=dict(extras, clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=True, strom_fallback="handkurbel", kurbel=kd))
     return res
 
 

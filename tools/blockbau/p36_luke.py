@@ -127,10 +127,12 @@ def baue(v, lage, zust, out):
     extras = dict(block_masse=[1, 1, 1], lage=lage, zustand=zust, variante=v, ausrichtung="waagerecht", oeffnung_licht=[round(1 - 2 * RB, 3), round(1 - 2 * RB, 3)],
                   quellen=["Poly Haven CC0: metal_plate, metal_plate_02, blue_metal_plate, weathered_planks, rusty_metal_02; Warnrand selbst gezeichnet"])
     if zust == "zerstoert":
-        a = math.radians(rng.uniform(22, 32)); yaw = math.radians(rng.uniform(-4, 4))
-        Rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])   # Vorderkante sinkt in die Oeffnung
+        # ein Band abgerissen: Deckel bleibt im Rahmen, klemmt verkantet einen Spalt offen (Vorderkante hoch, Lord 16.12. "nichts klappt nach unten")
+        a = -math.radians(rng.uniform(3.5, 5.5)); yaw = math.radians(rng.uniform(-3, 3)); roll = math.radians(rng.uniform(1.5, 3)) * (1 if rng.random() < 0.5 else -1)
+        Rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
         Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
-        mk = ({}, 0); B.xform(mk, Ry @ (Rx if lage != "hinten" else Rx.T), (0.0, yt + 0.01, hz + 0.08))   # unten buendig: kann nicht tiefer -> hochgebogen
+        Rz = np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
+        mk = ({}, 0); B.xform(mk, Ry @ Rz @ Rx, (0.0, yt - 0.012, hz))
         P_ = np.array([p for d in B.prims.values() for p in d["P"]])                   # in der Zelle halten (Raster)
         sx = min(0.0, 0.49 - P_[:, 0].max()) + max(0.0, -0.49 - P_[:, 0].min()); sz = min(0.0, 0.49 - P_[:, 2].max()) + max(0.0, -0.49 - P_[:, 2].min())
         if sx or sz: B.xform(mk, None, (sx, 0.0, sz))
@@ -140,7 +142,7 @@ def baue(v, lage, zust, out):
                 for key in ("P", "N", "T", "C", "S"): R.prims[k_].setdefault(key, []).extend(d.get(key, []))
                 R.prims[k_]["I"].extend([i + o for i in d["I"]])
             else: R.prims[k_] = d
-        return write_glb(os.path.join(out, nm + ".glb"), nm, R, extras=dict(extras, funktion="statisch", clips=[], zustand_info="Deckel ausgerissen, haengt schraeg in der Oeffnung"))
+        return write_glb(os.path.join(out, nm + ".glb"), nm, R, extras=dict(extras, funktion="statisch", clips=[], zustand_info="ein Band abgerissen, Deckel verkantet im Rahmen, Spalt offen"))
     T = 1.0; ks = [0.0, 0.3, 0.7, 1.0]
     ang = [-math.radians(105) * (1 - math.cos(math.pi * k)) / 2 for k in ks]       # Vorderkante hoch (Drehung um x, negativ = +z nach +y)
     q = [(math.sin(a / 2), 0.0, 0.0, math.cos(a / 2)) for a in ang]

@@ -30,7 +30,8 @@ VARIANTEN = {                # Blechmischung je Variante (Gewichte)
     "rot": {"rot": 0.75, "rost": 0.25},
     "gruen": {"gruen": 0.7, "verzinkt": 0.3},
 }
-FORMEN = {"gerade_2x2": 2, "gerade_1x2": 1, "ende_1x2": 1, "ecke_1x2": 1}
+FORMEN = {"gerade_2x2": 2, "gerade_1x2": 1, "ende_1x2": 1, "ecke_1x2": 1,
+          "gerade_2x3": 2, "gerade_1x3": 1, "ende_1x3": 1, "ecke_1x3": 1}     # x3 = Schrottplatz hoch (KR-04, 3 m)
 LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 H = 2.0
@@ -72,7 +73,8 @@ def blech(M, mat, kachel, n, amp, x0, x1, y0, y1l, y1r, z, rng, delle=None, loch
     M.cols.append(("box", (x0, x1, y0, max(y1l, y1r), z - 0.02, z + 0.02)))
 
 
-def pfosten(M, m, x, z, h=H + 0.08):
+def pfosten(M, m, x, z, h=None):
+    h = H + 0.08 if h is None else h
     M.box(m["beton"], x - 0.12, x + 0.12, -0.02, 0.06, z - 0.12, z + 0.12, ch=0.03)
     M.box(m["pfosten"], x - 0.03, x + 0.03, 0.0, h, z - 0.03, z + 0.03, ch=0.004)
     M.box(m["pfosten"], x - 0.035, x + 0.035, h, h + 0.006, z - 0.035, z + 0.035, ch=0.002, col=False)      # Kappe
@@ -81,7 +83,8 @@ def pfosten(M, m, x, z, h=H + 0.08):
 def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
     """Ein Zaunfeld zwischen x0 und x1 (Zaunebene zf, Bleche aussen +z, Riegel innen)."""
     if x1 - x0 < 0.02: return
-    for yr in (0.32, 1.62):
+    RG = (0.32, 1.62) if H < 2.5 else (0.32, 1.47, 2.62)
+    for yr in RG:
         M.box(m["riegel"], x0, x1, yr, yr + 0.05, zf - 0.05, zf - 0.012, ch=0.003)
         M.box(m["riegel"], x0, x1, yr, yr + 0.005, zf - 0.05, zf - 0.005, ch=0.0, col=False)
     names = list(VARIANTEN[variante]); wts = np.array([VARIANTEN[variante][k] for k in names]); wts /= wts.sum()
@@ -99,7 +102,7 @@ def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
         zo = zf + 0.004 + (k % 2) * 0.013
         delle = None; loch = None
         if zust == "beschaedigt":
-            cx, cy, a = x + rng.uniform(min(0.1, bw / 2), max(bw - 0.1, bw / 2)), rng.uniform(0.5, 1.4), rng.uniform(0.04, 0.09)
+            cx, cy, a = x + rng.uniform(min(0.1, bw / 2), max(bw - 0.1, bw / 2)), rng.uniform(0.5, H - 0.6), rng.uniform(0.04, 0.09)
             delle = lambda xx, yy, cx=cx, cy=cy, a=a: -a * max(0.0, 1 - math.hypot((xx - cx) / 0.35, (yy - cy) / 0.45)) ** 1.3
             if luecke and x < luecke[1] and x + bw > luecke[0]:
                 luecke = None; x += bw; k += 1; continue          # Luecke: ein Blech fehlt ganz, Riegel und Schraubenloecher bleiben sichtbar
@@ -127,14 +130,15 @@ def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
             for xx in (max(x0, px) + 0.04, min(x1, px + 0.3)):
                 for yy in (py + 0.05, py + ph - 0.05):
                     c = np.array([xx, yy, zo + 0.048]); M.tube(m["schraube"], c, c + np.array([0, 0, 0.006]), 0.006, segs=6, col=False)
-        for yr in (0.345, 1.645):                     # Schrauben je Riegel und Blechrand
+        for yr in [r + 0.025 for r in RG]:                     # Schrauben je Riegel und Blechrand
             for xx in np.linspace(max(x0, x_a) + 0.06, x + bw - 0.06, max(2, int(bw / 0.3))):
                 c = np.array([xx, yr, zo + 0.012]); M.tube(m["schraube"], c, c + np.array([0, 0, 0.006]), 0.0075, segs=6, col=False)
         x += bw; k += 1
 
 
 def baue(variante, form, lage, zust, out):
-    zf = LAGEN[lage]; w = FORMEN[form]
+    global H
+    zf = LAGEN[lage]; w = FORMEN[form]; H = 3.0 if form.endswith("x3") else 2.0
     nm = "ls_block_zaun_wellblech_%s_%s_%s%s" % (variante, form, lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(abs(hash((variante, form, zust))) % (2 ** 32))
     m = mats(zust); M = Mesh()
@@ -155,7 +159,7 @@ def baue(variante, form, lage, zust, out):
         # Arm 2 liegt in seiner eigenen Ebene z=0 (Bleche +z = aussen); drehen: lokales x -> Welt -z, lokales z -> Welt +x
         R = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float)
         M.xform(mk, R, (xc, 0.0, zf - L / 2))
-    extras = dict(funktion="statisch", form=form, lage=lage, zustand=zust, variante=variante, block_masse=[w, 2, 1],
+    extras = dict(funktion="statisch", form=form, lage=lage, zustand=zust, variante=variante, block_masse=[w, int(H), 1],
                   quellen=["Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"])
     if zust == "zerstoert":       # umgekippt: ganzes Feld kippt nach aussen um den Fuss (35 Grad), Pfostenfuesse bleiben
         a = math.radians(rng.uniform(28, 40))
