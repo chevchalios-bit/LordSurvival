@@ -206,14 +206,14 @@ public static class WandsetStein
             Roughness = 0.45f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(1.6f, 1.6f, 1.6f) };
     }
     static readonly Dictionary<string, BaseMaterial3D> _profil = new();
-    /// <summary>Weisse Fensterprofile (ls_pvcprofil_*): Albedo von 222 auf etwa 205 daempfen, damit sie aus der Ferne nicht fast weiss wirken.</summary>
+    /// <summary>Weisse Fensterprofile (ls_pvcprofil_*, ls_fensterlack_*): Albedo auf etwa 180 daempfen (benutzt, nicht fabrikneu), damit sie aus der Ferne nicht fast weiss wirken.</summary>
     static BaseMaterial3D PvcProfil(BaseMaterial3D bm)
     {
         string name = bm.ResourceName;
-        if (name == null || !name.StartsWith("ls_pvcprofil")) return null;
+        if (name == null || !(name.StartsWith("ls_pvcprofil") || name.StartsWith("ls_fensterlack"))) return null;
         if (_profil.TryGetValue(name, out var m)) return m;
         m = (BaseMaterial3D)bm.Duplicate();
-        m.AlbedoColor = bm.AlbedoColor * new Color(0.92f, 0.92f, 0.92f);
+        m.AlbedoColor = bm.AlbedoColor * new Color(0.82f, 0.82f, 0.81f);
         return _profil[name] = m;
     }
     /// <summary>Beton-Wandset (Lords Wahl 16.12.): Sichtbeton-Shader in Weltkoordinaten (Schaltafeln 2,5 x 1,25 m); verwittert = concrete_wall_007.</summary>

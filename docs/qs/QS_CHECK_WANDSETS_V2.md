@@ -362,3 +362,13 @@ p99 hoechstens 3,6 ms, max 6,0 ms, 0 Bilder ueber 13,99 ms, 0 B je Bild. Draw Ca
 - Stahlbeton: Brettstufen linear ±14 %, dunklere Fuge mit hellem Grat, Fleckung aus `concrete_wall_007` bis −20/+16 %. Kleckse nicht zurückgeholt. Aus 5/20 m sind die Brettbahnen sichtbar, aus 50 m nur schwach. Note 8,5.
 - Fenster: `ls_pvcprofil_*` fiel durch die Dämpfung (sie griff nur bei `ls_pvc_weiss`); jetzt Albedo ×0,92. Alu-Sohlbank Metallanteil 0,6 → 0,3, etwas dunkler. Aus 20 m weiterhin die hellsten Teile der Wand. Note 8,5.
 - Bilder 5/20/50 m: `bilder_wandsets_v3/handy_stahlbeton.jpg`, `bilder_fenster/handy_fenster_fern.jpg`. P (Release-Messung) offen.
+
+## 16.12. 19 Uhr – Bündel BB2 00534ed0 + BB3 e9bdacea, Fenster-Glas und Rahmen
+
+**Master v19, 04d** (formgenaue Kollision für Blöcke, Möbel und Stationen).
+
+- **A:** Beide Stände zusammengeführt, Maße aus den Modellen (1639 Einträge angeglichen), Import. Stichproben `NeueBloeckeTest` + `ContainerBloeckeTest` (`LS_BLOECKE`): 49 grün, 0 rot. Volle Suite und Rauchtest nicht gelaufen.
+- **Nicht übernommen (BB3):** `elektroherd_1x1` (Klappe schließt 0,010 neben der Ruhelage) und `hallenleuchte_haengend_1x1` (Zustände ohne `ls_light`). Einträge aus `zugaenge_bb3.json` genommen, Dateien bleiben in `bb3/`.
+- **Offen:** `bb3/tex/b8e46bb6e01d8897.jpg` lässt sich von Godot nicht importieren (gehört zum Elektroherd).
+- **Fenster:** Glas 4 % Spiegelung frontal, weiße Rahmen (PVC und Holzlack) Albedo ×0,82. Helligkeit im 20-m-Bild: Holzrahmen 184 → 162. Weiterhin heller als der Klinker, Note 8,5. Gebrauchsspuren fehlen noch.
+- **P:** Release-Messung offen.
