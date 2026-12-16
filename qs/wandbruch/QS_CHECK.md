@@ -48,6 +48,7 @@ Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, B
 - wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
 
 ## Tests
+- Volle Suite 16.12. ~09:35 Berlin (Kopf eeee7fcc): 338/340. Rot: Blutmond-Pulk (Rauschen) und Wandbruch-Netzzeit 123 ms/Block gegen Grenze 120 (einzeln 108–110). **Offen:** Netzzeit wirklich senken (Profil Carve/SDF), nicht die Grenze anheben.
 - Volle Suite 16.12. ~09 Uhr Berlin (Kopf 6415ac32, LOD + Haufen): 339/340, einziger Fehler Blutmond-Pulk (Zeitmessung, Cloud-Rauschen; bei 5afbbcee grün). Rauchtest: „Motorfehler: 0 … alles ok“.
 - Volle Suite 16.12. ~07:45 Berlin (Kopf 5afbbcee, Zwischenspeicher): 339/339.
 - `WandBruchTest` 43/43 in der Gruppe (16.12. 08 Uhr), neu: Lochnetz-Zwischenspeicher (bitgleich, Nachbar weg → neu), Lochblock-LOD (Anteil, Abstand ≤ 2 cm). Vorher: Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung, freie Haufen-Ausläufer (ganzer Kegel, Volumen ±35 %, Spielstand-Kennung).
