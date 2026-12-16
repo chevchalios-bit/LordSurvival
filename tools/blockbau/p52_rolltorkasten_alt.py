@@ -24,8 +24,8 @@ def mats(zust, w=4):
     # (die orange-braunen Flecken SIND diese Textur), Korpus/Kopfplatten = ls_stahl_anthrazit = alu_profil_anthrazit_pulverlack. Kachel 1 m wie alt.
     extra = {"heil": 0.0, "verwittert": 0.12, "beschaedigt": 0.18, "zerstoert": 0.3}[zust]   # Zustaende: zusaetzliche Scan-Rostflecken
     rk = dict(rost_von="rusty_metal_02", rost=1.0, rost_ton=0.8, rost_flecken=extra, rost_farbe=(1.0, 0.72, 0.5)) if extra else {}
-    return dict(blech=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_kasten_alt_front_%s" % zust, n=1024, saat=w, **rk),
-                kopf=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_kasten_alt_korpus_%s" % zust, n=1024, saat=w + 7, **rk),
+    return dict(blech=PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_kasten_alt_front_%s" % zust, n=2048, saat=w, **rk),
+                kopf=PH.mat("alu_profil_anthrazit_pulverlack_hq", 1.0, name="ls_kasten_alt_korpus_%s" % zust, n=2048, saat=w + 7, **rk),
                 zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_kasten_alt_zink", n=512, grau=1.0, dunkel=1.5),
                 schraube=PH.farbe("ls_kasten_alt_schraube", (40, 40, 40), rough=0.5, metal=1.0),
                 innen=PH.farbe("ls_kasten_alt_innen", (22, 22, 22), rough=0.9))
@@ -90,7 +90,7 @@ def baue(w, lage, zust, out, grund=False):
     extras = dict(funktion="statisch", block_masse=[w, 1, 1], lage=lage, zustand=zust, variante="alt", remaster_von_alt=True,
                   alt_masse_m=[round(w + 0.22, 2), 0.62, T], passt_zu="ls_block_rolltor_%dx*" % w, braucht_strom=False, strom_fallback="keiner", verbrauch_w=0,
                   strom_info="Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
-                  textur_quelle="cc0:stahl_verzinkt_rostadern+alu_profil_anthrazit_pulverlack (Original Welle 16), Zustandsrost cc0:rusty_metal_02",
+                  textur_quelle="cc0:stahl_verzinkt_rostadern+alu_profil_anthrazit_pulverlack (Original Welle 16, _hq = 2K-Fassung mit CC0-Feinkorn metal_plate_02), Zustandsrost cc0:rusty_metal_02",
                   quellen=["CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)", "Poly Haven CC0: rusty_metal_02"])
     os.environ["LS_COLNAME"] = "-colonly"
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=extras)
