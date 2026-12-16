@@ -17,3 +17,7 @@ Ergebnis bitte an Block-Bauer 2 (Thread „Türen, Tore und Zäune als Blöcke b
 - `extern/glb/` (3 GLB) verweisen per `uri` auf `extern/tex/*.jpg` statt eingebetteter Bilder (glbbau `LS_TEXDIR`).
 - Ziel: jedes Bild nur einmal im Repo und im VRAM (geteilte Ressource), volle Familie ~200 MB statt ~450 MB.
 - Prüfen: Import ohne Fehler, Materialien wie die eingebetteten Gegenstücke (kein Weiß), Texturen in beiden Rolltoren dieselbe Ressource.
+
+## Nachtrag Runde 2c: Stahltür 1×2 (tueren/)
+- ls_block_tuer_stahl_lager_1x2_<mitte|vorn|hinten> + _mitte_zerstoert. Knoten "blatt" dreht um das Band (x=-0,45), Clip open/close 1,1 s; vorn schlägt nach außen auf, mitte/hinten nach innen.
+- Prüfen: E öffnet/schließt, Blatt schlägt nicht in die Nachbarwand, Durchgang 0,90 × 1,95 frei, zerstört statisch ohne Clip.
