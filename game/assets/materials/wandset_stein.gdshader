@@ -125,8 +125,7 @@ void fragment() {
 		float h = h31(key + vec3(7.0, 13.0, 3.0));
 		float h2 = h31(key + vec3(31.0, 5.0, 17.0));
 		int idx;
-		if (h < dark_share && n_dark > 0) { idx = n_norm + min(int(h2 * float(n_dark)), n_dark - 1); }
-		else { idx = min(int(h2 * float(n_norm)), n_norm - 1); }
+		idx = min(int(h2 * float(n_norm)), n_norm - 1);      // Sturz: keine dunklen Steine
 		laib_mort = (fx < 0.0 || fx > 1.0 || fy < 0.0 || fy > 1.0) ? 1.0 : 0.0;
 		vec2 nc = vec2(float(idx % per_row), float(idx / per_row)) * cell_px;
 		uv = (nc + vec2(4.0 + (0.04 + clamp(fy, 0.0, 1.0) * 0.92) * 256.0, 4.0 + (0.06 + clamp(fx, 0.0, 1.0) * 0.88) * 80.0)) / atlas_px;
@@ -198,7 +197,7 @@ void fragment() {
 		rueck_ton = clamp(1.0 + (l0 - lb) * 1.6, 0.8, 1.2);
 	}
 	vec3 col_ = textureGrad(alb, uv, dx, dy).rgb;
-	if (laib_mort > 0.5) col_ = vec3(0.36, 0.34, 0.31) * (0.85 + 0.3 * h31(floor(wpos * 40.0)));      // Moertelfuge der Klinker-Laibung
+	if (laib_mort > 0.5) col_ = vec3(0.17, 0.16, 0.14) * (0.85 + 0.3 * h31(floor(wpos * 40.0)));      // Moertelfuge der Klinker-Laibung
 	if (ist_kachel > 0.5 && tile_nv > 1) {
 		// Anti-Kachel: zweite Probe der Grundkachel in Weltkoordinaten (anderer Massstab, gedreht) -> grosse Hell-/Dunkelstruktur ohne Blockraster
 		vec3 an = abs(wnrm);

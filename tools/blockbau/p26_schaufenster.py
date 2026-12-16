@@ -14,25 +14,36 @@ GROESSEN = ((2, 2), (3, 2), (4, 3))
 ZOFF = 0.17
 
 
-def bauen(material, w, h, zust):
-    geo = (-w / 2 + 0.12, w / 2 - 0.12, 0.45, h - 0.20)
-    name, wm, blatts, part_t, anims, extras = F.bauen(material, "glas", w, zust, geo=geo, zoff=ZOFF, tag="sf%dx%d_%s" % (w, h, zust), fw=0.05)
-    name = "ls_block_schaufenster_%s_%dx%d%s" % (material, w, h, "" if zust == "heil" else "_" + zust)
+def bauen(material, w, h, zust, lage="alt"):
+    zoff = P25.LAGEN[lage]
+    gx = w / 2 - 0.25                                            # Oeffnungskante auf dem Raster, 25 cm Auflager
+    y0, y1 = 0.5, h - 0.25                                       # Bruestung 6 Lagen, Sturz 0,25 m (Grenadierschicht)
+    geo = (-gx, gx, y0, y1)
+    name, wm, blatts, part_t, anims, extras = F.bauen(material, "glas", w, zust, geo=geo, zoff=zoff, tag="sf%dx%d_%s" % (w, h, zust), fw=0.075)
+    name = "ls_block_schaufenster_%s_%dx%d%s%s" % (material, w, h, "" if lage == "alt" else "_" + lage, "" if zust == "heil" else "_" + zust)
     M = F.mats(material, zust, seed=3)
-    m = Mesh(); L = P25.laibung(zust != "heil")
-    x0, x1, y0, y1 = geo; e = 0.005
-    m.box(L, -w / 2, x0 - e, 0.0, h, -0.5, 0.5, ch=0.0)
-    m.box(L, x1 + e, w / 2, 0.0, h, -0.5, 0.5, ch=0.0)
-    m.box(L, x0 - e, x1 + e, 0.0, y0 - e, -0.5, 0.5, ch=0.0)
-    m.box(L, x0 - e, x1 + e, y1 + e, h, -0.5, 0.5, ch=0.0)
-    m.box(L, x0 - 0.04, x1 + 0.04, y0 - 0.05, y0 - e, 0.44, 0.55, ch=0.004, col=False)       # Bank aussen
-    m.box(L, x0 - e, x1 + e, y0 - e, y0 + 0.03, -0.6, 0.08, ch=0.004, col=False)             # Bank innen
+    m = Mesh(); L = P25.laibung(zust != "heil"); LS = P25.laibung(zust != "heil", sturz=True); e = 0.005
+    x0, x1 = geo[0] - e, geo[1] + e; yb, yt = y0 - e, y1 + e
+    zf0, zf1 = zoff - 0.05, zoff + 0.075
+    PL = P25.innenputz(zust != "heil")
+    P25.rumpf(m, L, LS, PL, w, h, gx, y0, y1, zoff)
+    if lage in ("alt", "mitte", "hinten"): P25.sohlbank(m, L, x0, x1, yb, min(zf1 - 0.02, 0.44) if lage != "hinten" else zf1 - 0.01, 0.55)
+    if lage == "vorn": P25.sohlbank(m, L, x0, x1, yb, 0.44, 0.55)
+    if lage in ("alt", "mitte", "vorn"): m.box(PL, x0, x1, yb, yb + 0.03, -0.6, zf0 + 0.02, ch=0.004, col=False)
     WD.merge(m, wm)
     if zust != "ausgerissen":
-        for k in range(1, w):                                                                  # Pfosten je Blockgrenze
+        R = M["RAHMEN"]
+        for k in range(1, w):                                                              # Pfosten mit Deckleiste je Blockgrenze (Profil 75 mm, Deckleiste 50 mm, 15 mm erhaben)
             xm = -w / 2 + k
-            m.box(M["RAHMEN"], xm - 0.025, xm + 0.025, y0, y1, ZOFF - 0.03, ZOFF + 0.06, ch=0.003, col=False)
-    extras = dict(extras, art="schaufenster", laibung_slot="ls_laibung", breite_m=w, hoehe_m=h)
+            m.box(R, xm - 0.0375, xm + 0.0375, y0, y1, zf0 + zoff * 0 + (zoff - 0.05 - zf0), zf1 + 0.004 + zoff * 0, ch=0.003, col=False) if False else None
+            m.box(R, xm - 0.0375, xm + 0.0375, y0, y1, zf0, zf1 + zoff * 0 + 0.0, ch=0.003, col=False)
+            m.box(R, xm - 0.025, xm + 0.025, y0, y1, zf1, zf1 + 0.015, ch=0.002, col=False)
+        if h >= 3:                                                                        # Riegel (Oberlicht) bei 70 % der Hoehe
+            ym = y0 + (y1 - y0) * 0.72
+            m.box(R, x0 + 0.075, x1 - 0.075, ym - 0.0375, ym + 0.0375, zf0, zf1, ch=0.003, col=False)
+            m.box(R, x0 + 0.075, x1 - 0.075, ym - 0.025, ym + 0.025, zf1, zf1 + 0.015, ch=0.002, col=False)
+        m.box(R, x0 + 0.075, x1 - 0.075, y0, y0 + 0.01, zf1, zf1 + 0.03, ch=0.0, col=False)                    # Wasserschenkel/Anschlagleiste unten
+    extras = dict(extras, art="schaufenster", lage=lage, laibung_slot="ls_laibung", breite_m=w, hoehe_m=h)
     return name, m, extras
 
 
@@ -40,8 +51,10 @@ def lauf():
     os.makedirs(OUT, exist_ok=True); n = 0
     for mat in ("alu_silber", "alu_anthrazit"):
         for (w, h) in GROESSEN:
-            for z in F.ZUSTAENDE:
-                name, m, extras = bauen(mat, w, h, z)
+            for lg in ("alt", "mitte", "vorn", "hinten"):
+              for z in F.ZUSTAENDE:
+                if lg != "alt" and z not in ("heil", "gesprungen", "zerbrochen"): continue
+                name, m, extras = bauen(mat, w, h, z, lg)
                 os.environ["LS_COLNAME"] = "-colonly"
                 r = write_glb(os.path.join(OUT, name + ".glb"), name, m, extras=extras); n += 1
                 print(r["name"], r["dreiecke"], "Dreiecke", round(r["bytes"] / 1e3), "KB", flush=True)

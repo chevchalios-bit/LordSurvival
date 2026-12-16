@@ -232,3 +232,12 @@ Quellenpruefung: gesucht in Shader/p25, gefunden Laibungs-Slot (v20); Sturz und 
 - Sohlbank vorstehend 5,5 cm, oberer Stein 4,5 cm + schmalerer Absatz 3 cm (Schattenfuge/Tropfkante).
 - Einbaulagen: IDs `ls_block_fenster_<holz|pvc>_<bauart>_<w>x1_<mitte|vorn|hinten>[_<zustand>]` (Zustaende heil, gesprungen, zerbrochen; 144 Stueck, 81 MB fuer alle 240 mit den 96 bisherigen). Alte IDs ohne Suffix bleiben (bisherige Lage, 1/3 hinter der Aussenflaeche, mit den neuen Raster/Sturz-Aenderungen neu erzeugt). vorn: Rahmen 3 cm hinter der Aussenflaeche, innere Fensterbank, nur Tropflippe aussen; hinten: tiefe Laibung aussen mit Sohlbank, Rahmen 3 cm vor der Innenflaeche; mitte: beide Seiten.
 - Offen: Zustaende zugenagelt/ausgerissen/verschmutzt je Lage (nur fuer alt), Eckverband-Pruefung 400 %, Schaufenster-Profil und Lagen, PVC-Detail (Dichtung/Stufe/Griff), Tueren/Tore/Zaeune je Lage, Katalog/Istzahlen. Selbstnote 7.
+
+## Nachtrag v25 (16.12.) – P1-Maengel Fenster (Pruefung 6,5) und Schaufenster v2 (Master v19 Kap. 04d)
+Quellenpruefung: gesucht in Shader/glbbau/p25/p26; gefunden: Rueckseiten-Putz der Wand (UV2.y = -3) wiederverwendbar. Entscheidung: kein neues Material.
+Spielnachweis: `scenes/vorschau/fl_*.tscn`, `sf_l_*.tscn`, Bilder `bilder_wandsets_v3/fensterblock_lage_*.png`, `schaufenster_lage_*.png`; NeueBloeckeTest+MusterhausTest 45/45.
+- Moerteltonm der Laibung/des Sturzes abgesenkt, Fugen im Bild wie in der Nachbarwand (visuell; keine belastbare +-5-%-Messung).
+- Innenseite: Innenteil des Rumpfs ist eigener Slot `ls_laibung_innen` (UV2.y = -3), der Lader belegt ihn wie die Nachbar-Rueckseite; im Bild ohne sichtbares Quadrat. Ohne Nachbar bleibt Putz.
+- Oeffnung je Seite 25 cm vom Blockrand (1x1: 0,50 m breit), Sturz reicht damit 1 Stein ins Auflager; Sturz ohne dunkle Steine. Blendrahmen 58 mm, Fluegel 43 mm.
+- Schaufenster: Sturz, Sohlbank, Innenputz, Profil 75 mm mit Deckleiste, Riegel bei 3 m Hoehe, Lagen _mitte/_vorn/_hinten (3 Zustaende), 90 Bloecke.
+- Offen: PVC-Dichtung/Griff im Detail, Scherben in der Laibung, Tueren/Tore/Zaeune je Lage, Katalog/Istzahlen, Release-Messung. Selbstnote 7.

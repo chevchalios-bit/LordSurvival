@@ -13,8 +13,8 @@ import cc0mat as C
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else r"E:\LordSurvival\_arbeit\wsf1"
 log = []
-FW = 0.065        # Blendrahmen-Breite
-SW = 0.048        # Fluegelrahmen-Breite
+FW = 0.058        # Blendrahmen-Breite (Ansicht <= 60-70 mm, Koordinator 16.12.)
+SW = 0.043        # Fluegelrahmen-Breite
 H = 1.0
 YS = 0.04         # Oberkante Fensterbank
 

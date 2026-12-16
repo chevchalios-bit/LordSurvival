@@ -372,6 +372,9 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
             if ATL is not None and d.get("S") and len(d["S"]) == len(P) and any(s_ is not None for s_ in d["S"]):
                 t1 = np.array([(s_[0] + 2.0, float(s_[1])) if s_ is not None else (0.0, -1.0) for s_ in d["S"]], np.float32)
                 at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # UV2 = (Stein k + 2, Lage): der Spiel-Shader waehlt den Stein nach Weltposition (Koordinator 16.12.)
+            elif getattr(mat, "uv2y", None) is not None:
+                t1 = np.zeros((len(P), 2), np.float32); t1[:, 1] = mat.uv2y
+                at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # Innenseite: Rueckseiten-Putz wie die Nachbarwand (UV2.y = -3)
             elif getattr(mat, "laibung", False):
                 t1 = np.zeros((len(P), 2), np.float32); t1[:, 1] = -5.0 if getattr(mat, "sturz", False) else -4.0
                 at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # UV2 = (0, -4): Laibungs-Slot, der Lader belegt ihn mit dem Material des Nachbar-Wandblocks
