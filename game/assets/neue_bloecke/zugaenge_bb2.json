@@ -86493,7 +86493,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86502,7 +86502,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten.glb",
@@ -86531,7 +86532,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86540,7 +86541,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten_beschaedigt.glb",
@@ -86569,7 +86571,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86578,7 +86580,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten_verwittert.glb",
@@ -86607,7 +86610,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86616,7 +86619,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten_zerstoert.glb",
@@ -86645,11 +86649,12 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet"
+   "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet",
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte.glb",
@@ -86678,7 +86683,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86687,7 +86692,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte_beschaedigt.glb",
@@ -86716,7 +86722,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86725,7 +86731,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte_verwittert.glb",
@@ -86754,7 +86761,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86763,7 +86770,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte_zerstoert.glb",
@@ -86792,11 +86800,12 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet"
+   "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet",
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn.glb",
@@ -86825,7 +86834,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86834,7 +86843,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn_beschaedigt.glb",
@@ -86863,7 +86873,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86872,7 +86882,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn_verwittert.glb",
@@ -86901,7 +86912,7 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "animiert",
    "clips": [
@@ -86910,7 +86921,8 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.82
+   "schwenkraum_m": 0.82,
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn_zerstoert.glb",
@@ -86939,11 +86951,12 @@
    "verbrauch_w": 0,
    "begehbar": true,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete"
+    "Poly Haven CC0: metal_plate_02, rusty_metal_02, concrete_wall_006"
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet"
+   "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet",
+   "textur_quelle": "fab-angeglichen:metal_plate_02+concrete_wall_006 (Original ls_r3_* lokal, Ton am alten Spielbild gemessen), Rost cc0:rusty_metal_02"
   },
   "ls_block_hoftor_doppel_3x2": {
    "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2.glb",
