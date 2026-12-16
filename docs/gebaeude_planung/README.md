@@ -77,3 +77,4 @@ Asphalt/Schotter überall wo sinnvoll, beliebige Grundstücksgrößen/-formen, G
 
 - **Lord 15.12. 20:09:** je Gebäude mehrere Varianten, jeweils leicht/mittel/stark verfallen (V1–V3), siehe `VERFALLSSTUFEN.md`, Abschnitt 7 in allen Bau-Blättern.
 - **Lord 15.12. 20:10:** auch halb zerfallene Gebäude in verschiedenen Stufen (V4, 25/50/75 %), siehe VERFALLSSTUFEN.md.
+- **Einbaulagen (Lord 16.12. 06:03–06:05):** Fenster, Türen, Tore, Luken, Zäune, Geländer und Ähnliches gibt es je in drei Lagen im Block: mittig, vorne bündig, hinten bündig (ID-Teil `_mitte` / `_vorn` / `_hinten`). Die Bau-Blätter wählen die Lage je Fassade (außen bündig vorne, innen hinten bündig, Zaun mittig oder an der Grenze), der Block-Bauer baut alle drei.

@@ -10,7 +10,7 @@ Quelle: alle Bau-Blätter 01–78 und 49b. Regeln: alle Gebäude Vollblock; jede
 | 4 | **Hallen-Set**: Stahlstütze, Binder (6–30 m), Pfette, Oberlichtband, Tore (Sektional/Roll/Schiebe, Clips), Rampe | BM-03/04/05, SB-06, VL-02, GP-* | 11 Blätter |
 | 5 | **Lampenfamilie**: Hallen-, Pendel-, Wand-, Tisch-, Steh-, Decken-, Außen-, Flutlicht-, Straßen-, Notlicht; Schirm klar/verschmutzt, Birne sichtbar | P3, HT-A11, AS-09, KS-02 | alle |
 | 6 | **Anbau-Familie**: Veranda, Balkon, Terrasse, Vordach, Windfang, Carport, Wintergarten, Außentreppe, Erker | WH-03/04/07, HT-A04, MH-04 | Privat, Gewerbe |
-| 7 | **Tür-/Fenster-Stile als eigene Blöcke** (Lord 15.12. 20:06: nie Wandform „Fenster“/„Tür“; Rahmen+Glas bzw. Türblatt je eigener Block) (animiert, Clips open/close) ≥6 je | HT-A03, GG-03 | alle |
+| 7 | **Tür-/Fenster-Stile als eigene Blöcke in 3 Einbaulagen _mitte/_vorn/_hinten (Lord 16.12.; gilt auch für Tore, Luken, Zäune, Geländer)** (Lord 15.12. 20:06: nie Wandform „Fenster“/„Tür“; Rahmen+Glas bzw. Türblatt je eigener Block) (animiert, Clips open/close) ≥6 je | HT-A03, GG-03 | alle |
 | 8 | **Regal/Lager-Familie** Industrie, Palette, Kantholz, Ziegel, Zement, Stahl, Futtersack, Kisten (3 Füllgrade) | BM-06, SB-02, KE-05 | 12 Blätter |
 | 9 | **Silo/Tank/Rohr**: Getreidesilo, Pellets, Tankzylinder, Rohrleitung, Faulturm, Kühlturm, Kessel | KE-02/04, NC-02/03, EV-02, WK-03 | 8 Blätter |
 | 10 | **Gittermast/Funk**: Segment, Plattform, Antenne, Schüssel | FK-02, RA-02, TV-02 | 5 |

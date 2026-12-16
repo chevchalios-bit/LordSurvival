@@ -21,6 +21,8 @@ Die Reihenfolge der gemeinsamen Familien (Schild, Wandsets, Dach, Hallen, Lampen
 
 **Feste Regel (Lord 15.12. 20:06): Fenster und Türen sind eigene Blöcke, nie Wandblöcke mit Öffnung.** Wände werden ohne Fenster-/Türform angefordert (nur Wand, Ecke, Sockel, Giebel, Aussparung); Fenster (Rahmen, Glas, Läden, Sprossen, Stile, Zustände) und Türen (Blatt, Rahmen, Zustände offen/zu/kaputt) stehen als eigene Familien, ebenso Tore. Keine Wandform „fenster“ mehr anfordern.
 
+**Einbaulagen (Lord 16.12. 06:03–06:05):** Fenster, Türen, Tore, Luken, Zäune, Geländer und Ähnliches gibt es je in drei Lagen im Block: mittig, vorne bündig, hinten bündig (ID-Teil `_mitte` / `_vorn` / `_hinten`). Die Bau-Blätter wählen die Lage je Fassade (außen bündig vorne, innen hinten bündig, Zaun mittig oder an der Grenze), der Block-Bauer baut alle drei.
+
 ## Teil B – NEU seit FEHLLISTE_FAMILIEN (Lord 11:43–12:03, Mega-Prompt Q2/Q5)
 
 | Prio | Familie | Formteile / Maße [Plan] | Zustände / Varianten | Gebäude |
