@@ -84957,6 +84957,495 @@
    "container": false,
    "zustand_info": "verbeult (45 mm), umgekippt, Ventil abgeknickt",
    "hinweis": "beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand"
+  },
+  "ls_block_bunker_panzerschott_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren"
+  },
+  "ls_block_bunker_panzerschott_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren"
+  },
+  "ls_block_bunker_panzerschott_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "oeffnet": "schieben",
+   "fahrweg_x": 0.6
+  },
+  "ls_block_bunker_panzerschott_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "oliv_hell",
+   "bauart": "panzerschott_2x2",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "oeffnung_licht": [
+    1.2,
+    1.632
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "schwenkraum_m": 0.0,
+   "quellen": [
+    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren"
   }
  }
 }
