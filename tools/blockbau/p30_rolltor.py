@@ -44,8 +44,9 @@ def mats(v, zust):
         n, kachel, scan = V["n"], V["kachel"], V["scan"]
     else:
         tint = V["tint"] if V["alt"] == V["scan"] else None
-        panzer = PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt" % v, tint=tint, dunkel=0.9 if zust == "verwittert" else 0.82,
-                        rost_von="rusty_metal_02" if V["alt"] in ("painted_metal_shutter", "worn_shutter") else None, rost=0.35 if zust == "verwittert" else 0.6, rough_add=0.05)
+        panzer = PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt" % v, tint=(tint if v != "alu" else (198, 196, 186)), dunkel=0.9 if zust == "verwittert" else 0.82,
+                        rost_von="rusty_metal_02" if V["alt"] in ("painted_metal_shutter", "worn_shutter") and v != "alu" else None,     # Alu rostet nicht: nur Schmutz/Abdunklung
+                        rost=0.35 if zust == "verwittert" else 0.6, rough_add=0.05)
         n, kachel, scan = V["alt_n"], V["alt_kachel"], V["alt"]
     schiene = PH.mat("rusty_metal_sheet", 2.0, name="ls_rolltor_schiene" + ("" if not verw else "_alt"), n=512, ruhig=0.75 if not verw else 0.0, dunkel=1.0 if not verw else 0.85)
     blende_tint = V["tint"] or (150, 154, 156)
@@ -58,7 +59,7 @@ def mats(v, zust):
         unten = [PH.mat(V["scan"], V["kachel"], name="ls_rolltor_panzer_%s_u%d" % (v, k), tint=V["tint"], ruhig=0.25, dunkel=d_, rost_von="rusty_metal_02", rost=r_, n=512)
                  for k, (d_, r_) in enumerate(((0.80, 0.12), (0.88, 0.06)))]
     else:
-        unten = [PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt_u%d" % (v, k), tint=tint, dunkel=d_ * (0.9 if zust == "verwittert" else 0.82), rost_von="rusty_metal_02", rost=r_, rough_add=0.08, n=512)
+        unten = [PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt_u%d" % (v, k), tint=(tint if v != "alu" else (198, 196, 186)), dunkel=d_ * (0.9 if zust == "verwittert" else 0.82), rost_von=None if v == "alu" else "rusty_metal_02", rost=r_, rough_add=0.08, n=512)
                  for k, (d_, r_) in enumerate(((0.72, 0.7), (0.80, 0.55), (0.88, 0.45)))]
     return dict(panzer=panzer, rueck=rueck, unten=unten, n=n, kachel=kachel, phase=PH.lamellen_phase(scan, n), schiene=schiene, blende=blende, konsole=konsole, motor=motor,
                 gummi=PH.farbe("ls_gummi_schwarz", (18, 18, 18), rough=0.85), buerste=PH.farbe("ls_buerste_schwarz", (24, 24, 26), rough=0.95),
@@ -67,8 +68,8 @@ def mats(v, zust):
 
 
 def _glas():
-    m = PH.farbe("ls_glas_acryl_matt", (200, 208, 206), rough=0.25)
-    m.alpha = 0.45; m.double = True
+    m = PH.farbe("ls_glas_acryl", (34, 40, 42), rough=0.12)
+    m.alpha = 0.72; m.double = True              # Acryl-Sichtfenster wirken von aussen dunkel (Innenraum), nicht milchig weiss
     return m
 
 
