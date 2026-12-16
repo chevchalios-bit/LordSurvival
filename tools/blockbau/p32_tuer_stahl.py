@@ -16,7 +16,7 @@ import phmat as PH
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p32"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
 
-VARIANTEN = {"lager": (58, 63, 68), "lieferant": (62, 92, 72), "wc": (205, 205, 198), "glas": (58, 82, 118), "werkstatt": (128, 46, 36)}
+VARIANTEN = {"lager": (58, 63, 68), "lieferant": (62, 92, 72), "wc": (205, 205, 198), "glas": (58, 82, 118), "werkstatt": (128, 46, 36), "torpaneel": (72, 78, 92)}     # torpaneel = Schlupftuer in Sektionaltor-Optik (WSx-14), eigene ID
 LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 BW, BH, BT = 0.86, 1.95, 0.042        # Blatt (Bandachse 0,085 von der Zellkante: Druecker/Schliesser bleiben beim Oeffnen in der Zelle, Spieltest 2)
@@ -140,6 +140,25 @@ def schild_liefer(zust, rng):
     return _TX[k]
 
 
+def schild_schlupf(zust, rng):
+    """Aufkleber 180 x 90 mm: Warnstreifen + Hinweis, dass das Tor nur bei geschlossener Schlupftuer faehrt."""
+    k = ("schlupf", zust)
+    if k in _TX: return _TX[k]
+    from PIL import Image, ImageDraw, ImageFont
+    W, Hh = 480, 240
+    im = Image.new("RGB", (W, Hh), (238, 238, 232)); dr = ImageDraw.Draw(im)
+    for i in range(-4, 30):                                                        # Warnstreifen oben
+        dr.polygon([(i * 32, 0), (i * 32 + 16, 0), (i * 32 + 16 + 40, 52), (i * 32 + 40, 52)], fill=(226, 178, 20))
+    dr.rectangle((0, 0, W, 52), outline=None); dr.rectangle((0, 0, W - 1, 52), outline=(20, 20, 20), width=0)
+    im2 = Image.new("RGB", (W, 52), (20, 20, 20)); im.paste(Image.composite(im.crop((0, 0, W, 52)), im2, im.crop((0, 0, W, 52)).convert("L").point(lambda q: 255 if q > 100 else 0)), (0, 0))
+    f = ImageFont.truetype(FONT, 34); f2 = ImageFont.truetype(FONT_N, 28)
+    for t, ff, y in (("ACHTUNG", f, 66), ("Tor nur bei geschlossener", f2, 116), ("Schlupftuer oeffnen!", f2, 156)):
+        bb = dr.textbbox((0, 0), t, font=ff); dr.text(((W - (bb[2] - bb[0])) // 2 - bb[0], y), t, font=ff, fill=(20, 20, 20))
+    a = _alterung(np.asarray(im), rng, zust, 10)
+    _TX[k] = _tex_mat("ls_tuer_schild_schlupf_%s" % zust, a, rough=0.5)
+    return _TX[k]
+
+
 SPUR_GEBIET = (0.004, BW - 0.004, 0.016, 0.012 + BH - 0.004)     # Blattflaeche (x0, x1, y0, y1) der Spurenmaske
 
 
@@ -176,6 +195,18 @@ def spurmaske(zust, hy, glas, tint=(58, 52, 44)):
     ton = (0.5 * np.array(tint, np.float32) + 0.5 * np.array((58, 52, 44), np.float32))[None, None] * (0.75 + 0.35 * rausch((60, 130), 13))[..., None]
     _TX[k] = _tex_mat("ls_tuer_spuren_%s%s_%d_%d_%d" % ((zust, "_g" if glas else "") + tuple(tint)), np.clip(ton, 0, 255).astype(np.uint8), alpha=alpha, rough=0.85)
     return _TX[k]
+
+
+def streifen(B, mat, x0, x1, yy, hh, side, d, hoch, nx=96):
+    """Waagerechte Rippe (hoch > 0) bzw. Fugenband (hoch <= 0: nur Farbband knapp ueber dem Blech), folgt den Dellen durchgehend."""
+    xs = np.linspace(x0, x1, nx + 1); h = max(hoch, 0.0006)
+    z = lambda x, y, o: side * (BT / 2 + o) + d(x, y)
+    oben = [[(x, yy + hh, z(x, yy + hh, h)) for x in xs], [(x, yy, z(x, yy, h)) for x in xs]]
+    B.gitter(mat, oben, [[(x * 2, 0.0) for x in xs], [(x * 2, hh * 2) for x in xs]], hint=np.array([0, 0, side * 1.0]))
+    if hoch > 0:
+        for yk, sg in ((yy + hh, 1), (yy, -1)):
+            P = [[(x, yk, z(x, yk, h)) for x in xs], [(x, yk, z(x, yk, -0.0005)) for x in xs]]
+            B.gitter(mat, P, [[(x * 2, 0.0) for x in xs], [(x * 2, 0.004) for x in xs]], hint=np.array([0, sg * 1.0, 0]))
 
 
 def flaeche(B, mat, x0, x1, y0, y1, side, d, off, nx, ny, spiegel=False):
@@ -271,6 +302,17 @@ def blatt_bauen(B, m, v, zust, rng, auf):
                 B.box(m["zarge"], a, b, c, e, zz - 0.006 if s > 0 else zz - 0.006, zz + 0.006, ch=0.002, col=False)
         for k in range(1, 12):                       # Drahtnetz (Punktschweissgitter 12,5 mm angedeutet als Linien)
             xx = lx0 + k * (lx1 - lx0) / 12; B.box(m["schwarz"], xx - 0.0006, xx + 0.0006, ly0, ly1, -0.0005, 0.0005, ch=0.0, col=False)
+    if v == "torpaneel":                                                   # Sektionaltor-Optik: Paneelfugen alle 0,49 m, je Paneel zwei Sicken; Rippen folgen den Dellen
+        for side in (1, -1):
+            zz = side * BT / 2
+            xs_ = np.linspace(0.006, BW - 0.006, 19)
+            for k in range(4):
+                yb = y0 + 0.02 + k * 0.49
+                fugen = [(yb, 0.008, m["gummi"], -0.0004)] if k else []
+                for (yy, hh, mat, dz0) in fugen + [(yb + 0.163, 0.014, m["lack"], 0.0032), (yb + 0.326, 0.014, m["lack"], 0.0032)]:
+                    if yy + hh > y0 + BH - 0.01: continue
+                    streifen(B, mat, 0.006, BW - 0.006, yy, hh, side, d, dz0)
+        flaeche(B, schild_schlupf(zust, rng), BW / 2 - 0.09, BW / 2 + 0.09, y0 + 1.47, y0 + 1.56, 1, d, 0.0042, 6, 3)
     if v == "werkstatt":
         B.tube(m["edel"], (BW / 2, y0 + 1.55, -BT / 2), (BW / 2, y0 + 1.55, BT / 2 + 0.004), 0.011, segs=10, col=False)                        # Spion
         B.box(m["edel"], 0.02, BW - 0.02, y0 + 0.012, y0 + 0.40, BT / 2, BT / 2 + 0.0015, ch=0.0, col=False)
@@ -291,7 +333,7 @@ def zarge(M, m, zc):
 
 def baue(v, lage, zust, out):
     zc = LAGEN[lage]
-    nm = "ls_block_tuer_stahl_%s_1x2_%s%s" % (v, lage, "" if zust == "heil" else "_" + zust)
+    nm = ("ls_block_tor_nebentuer_in_tor_1x2_%s%s" if v == "torpaneel" else "ls_block_tuer_stahl_" + v + "_1x2_%s%s") % (lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(repr((v, lage, zust)).encode()))
     m = mats(v, zust); R = Mesh(); B = Mesh()
     zarge(R, m, zc)

@@ -96263,6 +96263,312 @@
     "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
    ],
    "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.86
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.86
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.86
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.86
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "statisch",
+   "clips": []
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.86
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.863
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.1,
+   "schwenkraum_m": 0.86
+  },
+  "ls_block_tor_nebentuer_in_tor_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tor_nebentuer_in_tor_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "torpaneel",
+   "oeffnung_licht": [
+    0.823,
+    1.95
+   ],
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"
+   ],
+   "funktion": "statisch",
+   "clips": []
   }
  }
 }

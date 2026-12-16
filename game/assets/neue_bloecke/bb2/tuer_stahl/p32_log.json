@@ -298,5 +298,65 @@
   "name": "ls_block_tuer_stahl_werkstatt_1x2_hinten_zerstoert",
   "dreiecke": 10000,
   "bytes": 265992
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte",
+  "dreiecke": 168,
+  "bytes": 559856
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte_verwittert",
+  "dreiecke": 168,
+  "bytes": 559936
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 665716
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_mitte_zerstoert",
+  "dreiecke": 20352,
+  "bytes": 663264
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn",
+  "dreiecke": 168,
+  "bytes": 559840
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn_verwittert",
+  "dreiecke": 168,
+  "bytes": 559920
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 665704
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_vorn_zerstoert",
+  "dreiecke": 20352,
+  "bytes": 663248
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten",
+  "dreiecke": 168,
+  "bytes": 559856
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten_verwittert",
+  "dreiecke": 168,
+  "bytes": 559940
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten_beschaedigt",
+  "dreiecke": 168,
+  "bytes": 665720
+ },
+ {
+  "name": "ls_block_tor_nebentuer_in_tor_1x2_hinten_zerstoert",
+  "dreiecke": 20352,
+  "bytes": 663272
  }
 ]
