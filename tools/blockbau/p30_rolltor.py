@@ -146,7 +146,7 @@ def endleiste(M, m, w, h_zu, delle=None, kaputt=False):
         xa, xb = xs[a], xs[a + 1]; la, lb = lift(xa), lift(xb); l = (la + lb) / 2
         kz = (kick(xa) + kick(xb)) / 2
         M.box(m["alu"], xa, xb, y0 + l + 0.012, y0 + l + 0.068, -0.016 + kz, 0.018 + kz, ch=0.004, col=False)
-        M.box(m["gummi"], xa, xb, y0 + l, y0 + l + 0.014, -0.012 + kz, 0.012 + kz, ch=0.003, col=False)
+        M.box(m["gummi"], xa, xb, y0 + l - 0.004, y0 + l + 0.016, -0.026 + kz, 0.026 + kz, ch=0.003, col=False)   # Bodengummi liegt auf (in den Boden), kein Lichtspalt
     # Griffe aussen/innen und Schliesszylinder
     for gx in (-w * 0.3, w * 0.3):
         for s in (1, -1):
@@ -159,6 +159,22 @@ def endleiste(M, m, w, h_zu, delle=None, kaputt=False):
             M.tube(m["chrom"], (gx - 0.06, gy + 0.015, zz), (gx + 0.06, gy + 0.015, zz), 0.011, segs=10, col=False)
     M.tube(m["chrom"], (0, y0 + 0.42, 0.012), (0, y0 + 0.42, 0.024), 0.024, segs=16, col=False)
     M.tube(m["gummi"], (0, y0 + 0.42, 0.0245), (0, y0 + 0.42, 0.026), 0.006, segs=8, col=False)
+
+
+def laub(M, m, w, zc, rng, k):
+    """Schmutz und Laub an der Unterkante beidseits des Panzers (in der Zelle)."""
+    if "laub" not in m:
+        m["laub"] = [PH.farbe("ls_laub_braun", (78, 52, 26), rough=0.9), PH.farbe("ls_laub_dunkel", (50, 38, 22), rough=0.95), PH.farbe("ls_laub_gelb", (112, 86, 38), rough=0.9)]
+        m["dreck"] = PH.farbe("ls_dreck_saum", (44, 38, 30), rough=1.0)
+    for sd in (-1, 1):
+        z0 = max(-0.49, min(0.49, zc + sd * 0.03)); z1 = max(-0.49, min(0.49, zc + sd * 0.11))
+        M.box(m["dreck"], -w / 2 + 0.08, w / 2 - 0.08, 0.0, 0.004, min(z0, z1), max(z0, z1), ch=0.0, col=False)   # Schmutzsaum
+    for _ in range(k):
+        x = rng.uniform(-w / 2 + 0.1, w / 2 - 0.1); z = max(-0.47, min(0.47, zc + rng.choice((-1, 1)) * rng.uniform(0.03, 0.22)))
+        a = rng.uniform(0, math.pi); r = rng.uniform(0.025, 0.05); y = 0.005 + rng.uniform(0, 0.003)
+        c, s_ = math.cos(a), math.sin(a)
+        pts = [(x + c * r, y, z + s_ * r), (x - s_ * r * 0.55, y + 0.002, z + c * r * 0.55), (x - c * r, y, z - s_ * r), (x + s_ * r * 0.55, y + 0.002, z - c * r * 0.55)]
+        M.quad(m["laub"][int(rng.integers(0, 3))], *pts, hint=np.array([0, 1.0, 0]))
 
 
 def schienen(M, m, w, h, zc, s, verbogen=False):
@@ -310,37 +326,43 @@ def baue(v, w, h, lage, zust, out):
     if zust == "zerstoert":
         # ausgerissen: oberer Teil haengt schief, unten fehlen Lamellen, Endleiste liegt verbogen vor dem Tor
         P_ = m["kachel"] / m["n"]; nl_ = int(h_zu / P_); i_cut = int(nl_ * 0.48)
-        zack = {}; zr = {}; i_lo = i_cut - 8                               # ausgefranster Rand ueber die ganze Breite: Reste haengen an beiden Schienen, Mitte ausgerissen
-        for i in range(i_lo, i_cut + 4):
-            d = (i_cut + 4 - i) / 12.0                                     # 0 oben (fast heil) .. 1 unten (fast weg)
-            zack[i] = rng.uniform(0.0, d * w * 0.75) * (rng.uniform(0.3, 1.0) if rng.random() < 0.5 else 1.0)
-            zr[i] = rng.uniform(0.0, d * w * 0.55)
-        tab = {}; ob = (-w / 2 + 0.035, w / 2 - 0.035)                   # von oben nach unten: jede Lamelle muss an der darueber haengen (Ueberlapp >= 0,2 m), sonst ab da nichts mehr
+        # ausgerissen: unten fehlt die Mitte; Reste haengen links/rechts an den Schienen (Laenge nach unten abnehmend, nie frei schwebend),
+        # freie Enden verbogen nach aussen (Pruefstelle 20:48)
+        i_lo = i_cut - 18; i_top = i_cut + 3; xa0, xa1 = -w / 2 + 0.035, w / 2 - 0.035; Lmax = (xa1 - xa0)
+        Ll = {}; Lr = {}; l_ = Lmax * rng.uniform(0.22, 0.3); r_ = Lmax * rng.uniform(0.16, 0.24)
         for i in range(i_cut + 3, i_lo - 1, -1):
-            x0_, x1_ = -w / 2 + 0.035 + zack[i], w / 2 - 0.035 - zr[i]
-            if ob is None or x1_ - x0_ < 0.25 or min(x1_, ob[1]) - max(x0_, ob[0]) < 0.2: ob = None; tab[i] = (0.0, 0.0)
-            else: ob = tab[i] = (x0_, x1_)
-        def cut(i):
+            l_ = max(0.0, l_ - rng.choice((0.0, 0.02, 0.05, 0.16)) * w / 4); r_ = max(0.0, r_ - rng.choice((0.0, 0.03, 0.06, 0.18)) * w / 4)
+            Ll[i] = l_ if l_ > 0.12 else 0.0; Lr[i] = r_ if r_ > 0.12 else 0.0
+        def cut_l(i):
             if i < i_lo: return (0.0, 0.0)
-            return tab.get(i, (-w / 2 + 0.035, w / 2 - 0.035))
+            if i > i_top: return (xa0, xa1)
+            return (xa0, xa0 + Ll[i])
+        def cut_r(i):
+            if i < i_lo or i > i_top: return (0.0, 0.0)
+            return (xa1 - Lr[i], xa1)
+        zack = {i: Ll[i] for i in Ll}; zr = {i: Lr[i] for i in Lr}
         i_cut = i_lo
         def delle(x, y):
-            yy = (y + h_zu) - i_cut * P_          # 0 am ausgefransten Rand
+            yy = (y + h_zu) - i_cut * P_
             f = max(0.0, 1 - yy / (h_zu - i_cut * P_))
             i = int((y + h_zu - 0.065) / P_)
             curl = 0.0
-            if i in zack:            # freie, abgerissene Lamellenenden biegen sich nach aussen und unten
-                xl = -w / 2 + 0.035 + zack[i]
-                xr = w / 2 - 0.035 - zr[i]
-                curl = 0.22 * math.exp(-max(0.0, x - xl) / 0.35) + 0.16 * math.exp(-max(0.0, xr - x) / 0.3)
-            return 0.32 * f ** 2.2 * (0.55 + 0.45 * (x + w / 2) / w) + curl
+            if i in zack:            # freie Enden der Reste biegen sich nach aussen
+                el = xa0 + zack[i]; er = xa1 - zr[i]
+                if x <= el + 1e-6: curl += 0.18 * math.exp(-max(0.0, el - x) / 0.3) * min(1.0, zack[i] / 0.4)
+                if x >= er - 1e-6: curl += 0.14 * math.exp(-max(0.0, x - er) / 0.3) * min(1.0, zr[i] / 0.4)
+            return 0.26 * f ** 2.2 * (0.55 + 0.45 * (x + w / 2) / w) + curl
         mk = root.mark()
-        panzer(root, m, w, h_zu, V, delle=delle, schnitt=cut, fenster_reihen=0)
+        panzer(root, m, w, h_zu, V, delle=delle, schnitt=cut_r, fenster_reihen=0)
         root.xform(mk, None, (0, ytop, zc))
+        mk = root.mark()
+        panzer(root, m, w, h_zu, V, delle=delle, schnitt=cut_l, fenster_reihen=0)
+        root.xform(mk, None, (0, ytop, zc))
+        laub(root, m, w, zc, rng, 30)
         mk = root.mark()
         endleiste(root, m, w * 0.8, 0.0, kaputt=True)
         R = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)      # flach auf den Boden gekippt
-        root.xform(mk, R, (0.15 * w, 0.02, zc + (0.32 if s < 0 else -0.32)))
+        root.xform(mk, R, (0.1 * w, 0.02, zc + (0.2 if s < 0 else -0.2)))
         root.einpassen((-w / 2, 0.0, -0.5), (w / 2, h, 0.5))            # Delle/Endleiste bleiben in der Zelle (Lord 14:07, Vorabpruefung)
         res = write_glb(os.path.join(out, nm + ".glb"), nm, root, extras=dict(extras, funktion="statisch", clips=[], braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, strom_info="zerstoert, nicht bedienbar"))
         return res
@@ -361,6 +383,11 @@ def baue(v, w, h, lage, zust, out):
             spring = ruck[i % 200] * max(0.0, 1 - d * 0.8)                # Lamellen aus dem Verbund gesprungen
             fuss = 0.07 * max(0.0, 1 - abs(x - ex) / (w * 0.3)) * max(0.0, 1 - (y + h_zu) / 0.5)
             return kegel + falte + spring + fuss
+    if zust == "verwittert":                      # eine verbeulte Lamelle (Stoss) unten
+        cx, cy = rng.uniform(-w * 0.3, w * 0.3), -h_zu + rng.uniform(0.6, 1.1); P_ = m["kachel"] / m["n"]
+        def delle(x, y):
+            return -0.03 * math.exp(-((x - cx) / 0.28) ** 2 - ((y - cy) / (1.2 * P_)) ** 2)
+    if zust in ("verwittert", "beschaedigt"): laub(root, m, w, zc, rng, 14 if zust == "verwittert" else 22)
     pz = Mesh()                                   # sichtbarer Panzer: eigener Knoten ohne Kollision, wickelt sich (Skalierung y) in den Kasten
     panzer(pz, m, w, h_zu, V, delle=delle, fenster_reihen=V["fenster"])
     endleiste(blatt, m, w, h_zu, kaputt=(zust == "beschaedigt"))

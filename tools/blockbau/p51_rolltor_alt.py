@@ -14,6 +14,31 @@ R.VARIANTEN["altnavy"] = dict(scan="worn_shutter", kachel=1.37, n=29, tint=(34, 
 _mats0 = R.mats
 
 
+def laeufer_set():
+    """Abgeleitetes Set ls_rolltor_lamelle_laeufer: Originaltextur + Rostlaeufer, die an den Lamellenfugen (Geometrie-Phase wie p30)
+    beginnen und nach unten auslaufen (Pruefstelle 20:48 "verwittert braucht Rostlaeufer aus den Fugen"). Einmal erzeugt, im Repo."""
+    import numpy as np, zlib
+    from PIL import Image, ImageFilter
+    d = PH.ROOT_ALT; f = os.path.join(d, "ls_rolltor_lamelle_laeufer_%s_2k.jpg")
+    if os.path.exists(f % "diff"): return
+    al, nm, arm = PH.lade("ls_rolltor_lamelle")
+    a = np.asarray(al, np.float32).copy(); H, W = a.shape[:2]
+    n = 29; ph = PH.lamellen_phase("worn_shutter", n); rng = np.random.default_rng(zlib.crc32(b"laeufer"))
+    st = np.zeros((H, W), np.float32); ys = np.arange(H)[:, None]
+    for i in range(n):
+        r0 = ((-(i / n + ph)) % 1.0) * H
+        for _ in range(int(rng.integers(4, 10))):
+            xc = rng.uniform(0, W); bw = rng.uniform(2.5, 8.0); L = rng.uniform(1.0, 5.0) * H / n
+            dy = (ys - r0) % H                                                   # nach unten (Bildzeilen wachsen), umlaufend
+            xs = np.arange(W)[None, :]; dx = np.minimum(np.abs(xs - xc), W - np.abs(xs - xc))
+            st += np.exp(-dx ** 2 / (2 * bw ** 2)) * np.clip(1 - dy / L, 0, 1) ** 1.3 * (dy < L) * rng.uniform(0.5, 1.0)
+    st = np.clip(st, 0, 1)[..., None]
+    a = a * (1 - 0.9 * st) + np.array((104, 56, 26), np.float32) * 0.9 * st
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f % "diff", quality=92)
+    o = np.asarray(arm, np.float32).copy(); o[..., 1] = np.clip(o[..., 1] + 70 * st[..., 0], 0, 255); o[..., 2] = o[..., 2] * (1 - 0.7 * st[..., 0])
+    Image.fromarray(o.astype(np.uint8)).save(f % "arm", quality=92); nm.save(f % "nor_gl", quality=92)
+
+
 def mats(v, zust):
     if zust == "halboffen": zust = "verwittert"        # alte Sonderform: klemmt halb offen, Optik verwittert
     m = _mats0(v, zust)
@@ -22,14 +47,17 @@ def mats(v, zust):
     # getoent, mit den Original-Rostflecken), Schienen/Blende = ls_stahl_anthrazit, Endleiste = stahl_verzinkt_rostadern. Mehr Rost nur je Zustand dazu.
     fl = {"heil": 0.0, "verwittert": 0.12, "beschaedigt": 0.2, "zerstoert": 0.3}[zust]
     rr = {"heil": 0.0, "verwittert": 0.25, "beschaedigt": 0.35, "zerstoert": 0.5}[zust]
-    ro = dict(rost_von="rusty_metal_02", rost=rr, rost_flecken=fl, saat=11, rost_farbe=(0.72, 0.52, 0.4), rost_ton=0.5) if zust != "heil" else {}
-    m["panzer"] = PH.mat("ls_rolltor_lamelle", 1.37, name="ls_rolltor_alt_panzer_%s" % zust, n=1024, metal=1.0, **ro)
-    m["unten"] = [PH.mat("ls_rolltor_lamelle", 1.37, name="ls_rolltor_alt_panzer_%s_u%d" % (zust, k), n=512, metal=1.0, dunkel=d_,
+    ro = dict(rost_von="rusty_metal_02", rost=rr * 0.6, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # keine gestempelten Flecken: Laeufer kommen aus dem Set
+    laeufer_set(); pz = "ls_rolltor_lamelle" if zust == "heil" else "ls_rolltor_lamelle_laeufer"
+    m["panzer"] = PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s" % zust, n=1024, metal=1.0 if zust == "heil" else 0.75, rough_add=0.0 if zust == "heil" else 0.2,
+                         dunkel=1.0 if zust == "heil" else 1.12, grau=0.0 if zust == "heil" else 0.25, **ro)   # verwittert: stumpfer, ausgeblichen
+    m["unten"] = [PH.mat(pz, 1.37, name="ls_rolltor_alt_panzer_%s_u%d" % (zust, k), n=512, metal=1.0, dunkel=d_,
                          rost_von="rusty_metal_02", rost=min(1.0, rr + r_), rost_fein=1, rost_ton=0.45) for k, (d_, r_) in enumerate(((0.7, 0.3), (0.8, 0.2), (0.9, 0.1)))]
     ro2 = dict(rost_von="rusty_metal_02", rost=rr * 0.6, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # Blende/Schiene: nur Rostschleier, keine Flecken
-    m["blende"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_rolltor_alt_blende_%s" % zust, n=512, metal=1.0, **ro2)
+    m["blende"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_rolltor_alt_blende_%s" % zust, n=512, metal=1.0, **ro2) if zust == "heil" else \
+        PH.mat("ls_stahl_anthrazit", 1.0, name="ls_rolltor_alt_blende_%s" % zust, n=512, metal=0.7, dunkel=1.35, grau=0.5, rough_add=0.35, **ro2)   # stumpf, ausgeblichen
     m["schiene"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_rolltor_alt_schiene_%s" % zust, n=256, metal=1.0, **ro2)
-    m["alu"] = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_rolltor_alt_endleiste_%s" % zust, n=256, metal=1.0, dunkel=0.85)
+    m["alu"] = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_rolltor_alt_endleiste_%s" % zust, n=256, metal=0.7, dunkel=0.6, rough_add=0.3)   # matt: spiegelt keinen hellen Boden
     return m
 
 
