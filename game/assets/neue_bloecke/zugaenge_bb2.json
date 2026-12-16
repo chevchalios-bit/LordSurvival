@@ -85268,8 +85268,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85277,7 +85277,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85287,8 +85287,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten.glb",
@@ -85308,8 +85308,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85317,7 +85317,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85327,8 +85327,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten_beschaedigt.glb",
@@ -85348,8 +85348,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85357,7 +85357,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85367,8 +85367,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten_verwittert.glb",
@@ -85388,8 +85388,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85397,7 +85397,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85407,8 +85407,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_hinten_zerstoert.glb",
@@ -85428,8 +85428,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85437,12 +85437,12 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren",
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte.glb",
@@ -85462,8 +85462,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85471,7 +85471,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85481,8 +85481,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte_beschaedigt.glb",
@@ -85502,8 +85502,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85511,7 +85511,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85521,8 +85521,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte_verwittert.glb",
@@ -85542,8 +85542,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85551,7 +85551,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85561,8 +85561,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_mitte_zerstoert.glb",
@@ -85582,8 +85582,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85591,12 +85591,12 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren",
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn.glb",
@@ -85616,8 +85616,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85625,7 +85625,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85635,8 +85635,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn_beschaedigt.glb",
@@ -85656,8 +85656,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85665,7 +85665,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85675,8 +85675,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn_verwittert.glb",
@@ -85696,8 +85696,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85705,7 +85705,7 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "animiert",
    "clips": [
@@ -85715,8 +85715,8 @@
    "ruhelage": "zu",
    "dauer_s": 2.4,
    "oeffnet": "schieben",
-   "fahrweg_x": 0.6,
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "fahrweg_x": 0.445,
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_panzerschott_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/panzerschott_alt/ls_block_bunker_panzerschott_2x2_vorn_zerstoert.glb",
@@ -85736,8 +85736,8 @@
     0.6
    ],
    "oeffnung_licht": [
-    1.2,
-    1.632
+    0.9,
+    1.604
    ],
    "aufschlag": "schiebend",
    "braucht_strom": false,
@@ -85745,12 +85745,12 @@
    "verbrauch_w": 0,
    "schwenkraum_m": 0.0,
    "quellen": [
-    "Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"
+    "Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02; CC0-Originalset lack_gruen (green_metal_rust)"
    ],
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren",
-   "textur_quelle": "fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
+   "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2.glb",
