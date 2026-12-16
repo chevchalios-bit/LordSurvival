@@ -113,7 +113,22 @@ def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
                 d0 = delle
                 delle = lambda xx, yy, d0=d0, ex_=ex_: d0(xx, yy) + 0.16 * max(0.0, 1 - math.hypot((xx - ex_) / 0.45, yy / 0.6)) ** 2
         x_a = x - (0.03 if k > 0 else 0.0)           # Ueberlappung eine Sicke
+        mk = M.mark()
         blech(M, m[b], kachel, n, amp, max(x0 - 0.005, x_a), min(x1 + 0.005, x + bw), y0, top + slope, top - slope, zo, rng, delle, loch)
+        # jedes Blech leicht schief: in der Ebene (+-1,2 Grad) und oben nach aussen/innen gekippt (+-1,5 Grad), um die Unterkante
+        az = math.radians(rng.uniform(-1.2, 1.2)); ax = math.radians(rng.uniform(-1.5, 1.5) * (1.6 if zust != "heil" else 1.0))
+        cxm = (max(x0, x_a) + x + bw) / 2
+        Rz = np.array([[math.cos(az), -math.sin(az), 0], [math.sin(az), math.cos(az), 0], [0, 0, 1]])
+        Rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])
+        Rr = Rx @ Rz; piv = np.array([cxm, y0, zo])
+        M.xform(mk, Rr, piv - Rr @ piv)
+        if rng.random() < (0.25 if variante != "verzinkt" else 0.08) and bw > 0.5:     # Flickblech ueber Stoss oder Loch
+            pb = names[rng.choice(len(names), p=wts)]; ps, pk, pn, pa = BLECHE[pb]
+            px = x + rng.uniform(-0.15, bw - 0.35); py = rng.uniform(0.3, 1.1); ph = rng.uniform(0.4, 0.7)
+            blech(M, m[pb], pk, pn, pa * 0.8, max(x0, px), min(x1, px + rng.uniform(0.35, 0.55)), py, py + ph, py + ph + rng.uniform(-0.05, 0.05), zo + 0.036, rng)
+            for xx in (max(x0, px) + 0.04, min(x1, px + 0.3)):
+                for yy in (py + 0.05, py + ph - 0.05):
+                    c = np.array([xx, yy, zo + 0.048]); M.tube(m["schraube"], c, c + np.array([0, 0, 0.006]), 0.006, segs=6, col=False)
         for yr in (0.345, 1.645):                     # Schrauben je Riegel und Blechrand
             for xx in np.linspace(max(x0, x_a) + 0.06, x + bw - 0.06, max(2, int(bw / 0.3))):
                 c = np.array([xx, yr, zo + 0.012]); M.tube(m["schraube"], c, c + np.array([0, 0, 0.006]), 0.0075, segs=6, col=False)
