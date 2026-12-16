@@ -67,86 +67,86 @@
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte",
   "dreiecke": 268,
-  "bytes": 1792116
+  "bytes": 1901172
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_verwittert",
   "dreiecke": 268,
-  "bytes": 1748816
+  "bytes": 1854604
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_beschaedigt",
   "dreiecke": 268,
-  "bytes": 1748120
+  "bytes": 1861792
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_zerstoert",
-  "dreiecke": 4878,
-  "bytes": 1745144
+  "dreiecke": 9430,
+  "bytes": 1861700
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_offen",
-  "dreiecke": 4878,
-  "bytes": 1790300
+  "dreiecke": 9430,
+  "bytes": 1899928
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn",
   "dreiecke": 268,
-  "bytes": 1792248
+  "bytes": 1901540
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_verwittert",
   "dreiecke": 268,
-  "bytes": 1749080
+  "bytes": 1855988
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_beschaedigt",
   "dreiecke": 268,
-  "bytes": 1748060
+  "bytes": 1857268
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_zerstoert",
-  "dreiecke": 4878,
-  "bytes": 1744476
+  "dreiecke": 9430,
+  "bytes": 1857560
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_offen",
-  "dreiecke": 4878,
-  "bytes": 1789900
+  "dreiecke": 9430,
+  "bytes": 1899188
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten",
   "dreiecke": 268,
-  "bytes": 1792272
+  "bytes": 1901560
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_verwittert",
   "dreiecke": 268,
-  "bytes": 1748808
+  "bytes": 1854596
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_beschaedigt",
   "dreiecke": 268,
-  "bytes": 1747656
+  "bytes": 1858252
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_zerstoert",
-  "dreiecke": 4878,
-  "bytes": 1745116
+  "dreiecke": 9430,
+  "bytes": 1861680
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_offen",
-  "dreiecke": 4878,
-  "bytes": 1789900
+  "dreiecke": 9430,
+  "bytes": 1899188
  },
  {
   "name": "ls_block_stahltuer_lager_1x2",
   "dreiecke": 268,
-  "bytes": 1792084
+  "bytes": 1901144
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_offen",
-  "dreiecke": 4878,
-  "bytes": 1790272
+  "dreiecke": 9430,
+  "bytes": 1899900
  }
 ]

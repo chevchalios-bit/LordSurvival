@@ -70,8 +70,8 @@ def dellen_liste(zust, rng, bw):
     """Unregelmaessige Dellen (Lagertuer): je Delle 2-3 verschobene Ellipsen + Knickfalte."""
     n = {"heil": 0, "verwittert": 0, "beschaedigt": 2, "zerstoert": 4}[zust]; out = []
     for _ in range(n):
-        cx, cy = rng.uniform(0.18, bw - 0.18), rng.uniform(0.35, 1.75); tiefe = rng.uniform(0.007, 0.015)
-        teile = [(cx + rng.uniform(-0.05, 0.05), cy + rng.uniform(-0.05, 0.05), rng.uniform(0.05, 0.12), rng.uniform(0.04, 0.09), rng.uniform(0.5, 1.0)) for _ in range(3)]
+        cx, cy = rng.uniform(0.18, bw - 0.18), rng.uniform(0.35, 1.75); tiefe = rng.uniform(0.02, 0.035)
+        teile = [(cx + rng.uniform(-0.05, 0.05), cy + rng.uniform(-0.05, 0.05), rng.uniform(0.08, 0.16), rng.uniform(0.06, 0.12), rng.uniform(0.5, 1.0)) for _ in range(3)]
         out.append((tiefe, teile, rng.uniform(0, math.pi), cx, cy))
     return out
 
@@ -82,7 +82,7 @@ def delle_z(x, y, dl):
         f = sum(g * math.exp(-((x - a) / rx) ** 2 - ((y - b) / ry) ** 2) for (a, b, rx, ry, g) in teile)
         lx = (x - cx) * math.cos(wk) + (y - cy) * math.sin(wk); ly = -(x - cx) * math.sin(wk) + (y - cy) * math.cos(wk)
         knick = max(0.0, 1 - abs(ly) / 0.012) * max(0.0, 1 - abs(lx) / 0.14)
-        z -= t * min(1.2, f) + 0.006 * knick
+        z -= t * math.tanh(f * 0.8) + 0.006 * knick
     return z
 
 
@@ -94,7 +94,7 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
     if key in _BT: return _BT[key]
     from PIL import Image, ImageFilter
     rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
-    al, nm, arm = PH.lade("stahl_verzinkt_rostadern_hq")
+    al, nm, arm = PH.lade("stahl_verzinkt_rostadern")                              # nahtlose 1024er Originalkachel (die _hq-Fassung hat Randnaehte)
     W, H = 1024, 2048; pw = al.size[0]                                           # 1 Kachel = 1 m
     def zuschnitt(im, glatt):
         ox, oy = int(rng.uniform(0, 1) * pw), int(rng.uniform(0, 1) * pw)
@@ -102,7 +102,26 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
         c = t.crop((ox % pw, oy % pw, ox % pw + int(bw * pw), oy % pw + int((y1 - y0) * pw))).resize((W, H), Image.LANCZOS)
         return c.filter(ImageFilter.GaussianBlur(glatt)) if glatt else c
     rng0 = rng.bit_generator.state
-    a = np.asarray(zuschnitt(al, 7), np.float32) * 0.72; rng.bit_generator.state = rng0          # Fugenlinien weg, Rostwolken bleiben; Ton wie alt
+    scharf = np.asarray(zuschnitt(al, 0).filter(ImageFilter.UnsharpMask(4, 140, 2)), np.float32); rng.bit_generator.state = rng0
+    # Grund (Blech) weich ohne Fugenlinien und ohne grossflaechige Helligkeitsfelder; Rostflecken scharf und gezackt aus dem Original
+    # (Pruefstelle 21:11: Flecken klar umrissen, kein heller Rechteckbereich)
+    grund = np.asarray(Image.fromarray(scharf.astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32)
+    lf = np.asarray(Image.fromarray(grund.astype(np.uint8)).filter(ImageFilter.GaussianBlur(140)), np.float32)
+    grund = np.clip(grund / np.maximum(lf, 1) * lf.mean((0, 1)), 0, 255)
+    d = scharf[..., 0] - scharf[..., 2]
+    d = np.asarray(Image.fromarray(np.clip(d * 3 + 128, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32)
+    zack = np.asarray(Image.fromarray((rng.random((H // 12, W // 12)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    rm = np.clip((d - 128 - 3 * 10 + 60 * (zack - 0.5)) / 8, 0, 1)                    # scharfe, gezackte Rostflecken (Original-Lage)
+    rost = np.asarray(Image.open(os.path.join(PH.ROOT, "rusty_metal_02_diff_2k.jpg")).convert("RGB").crop((0, 0, 1024, 1024)).resize((W, W)), np.float32)
+    rost = np.concatenate([rost, rost[::-1]], 0)[:H]
+    rl = rost.mean(2, keepdims=True); rl = rl / max(float(rl.mean()), 1)
+    farbe = np.asarray(Image.fromarray(scharf.astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), np.float32)
+    farbe = farbe * 0.4 + np.array((150, 78, 38), np.float32) * 0.6
+    rostbild = np.clip(farbe * rl, 0, 255)
+    grund = np.where(rm[..., None] > 0, grund, grund)
+    gl = grund.mean(2, keepdims=True); grund = gl * np.array((0.84, 0.92, 1.06), np.float32)    # Blechgrund ohne Orangeschleier
+    a = grund * (1 - rm[..., None]) * 0.62 + rostbild * rm[..., None] * 0.72
+    rand_h = np.asarray(Image.fromarray((rm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
     o = np.asarray(zuschnitt(arm, 3.5), np.float32).copy()
     fein = np.asarray(Image.open(os.path.join(PH.ROOT, "metal_plate_02_diff_2k.jpg")).convert("L").crop((0, 0, W, H // 2)).resize((W, H)), np.float32)
     hp = fein - np.asarray(Image.fromarray(fein.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32); hp /= max(hp.std(), 1e-3)
@@ -129,7 +148,7 @@ def blatt_textur(zust, bw, y0, y1, dl, saat):
         ring = np.exp(-((r - 1.0 - 0.25 * np.sin(np.arctan2(ys * H - v, xs * W - u) * 5 + cx * 10)) / 0.08) ** 2) * (np.sin(np.arctan2(ys * H - v, xs * W - u) * 9 + cx * 7) > 0.1)
         grund = np.exp(-(r / 0.6) ** 2)
         a = a * (1 - 0.45 * ring[..., None]) + np.array((104, 104, 100), np.float32) * 0.45 * ring[..., None]
-        a = a * (1 - 0.22 * grund[..., None]) + np.array((92, 50, 26), np.float32) * 0.22 * grund[..., None]
+        a = a * (1 + 0.12 * grund[..., None])   # Beulengrund etwas heller (Lack gedehnt), kein dunkler Fleck
     rng.bit_generator.state = rng0
     n_ = zuschnitt(nm, 0)
     mt = Mat("ls_stt_lager_front_%s_%d" % (zust, saat), "x", custom=(PH._jpg(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), W),
@@ -152,15 +171,15 @@ def blatt(m, art, zust, rng):
             B.box(m["blatt"], a, b, c, d, -FT / 2, FT / 2, ch=0.0, col=False)       # ohne Fase: keine Fugenlinie zwischen den Teilen
     else:                        # Rueckseite/Kanten als Kasten, Vorderseite eigenes Raster mit eigener Textur und echten Dellen
         dl = dellen_liste(zust, rng, bw)
-        B.box(m["blatt"], 0.004, bw, y0, y1, -FT / 2, FT / 2 - 0.012, ch=0.003, col=False)
-        xs_ = [0.004, 0.004] + list(np.linspace(0.006, bw - 0.002, 30)) + [bw, bw]
-        ys_ = [y0, y0] + list(np.linspace(y0 + 0.002, y1 - 0.002, 60)) + [y1, y1]
+        B.box(m["blatt"], 0.004, bw, y0, y1, -FT / 2, FT / 2 - 0.045, ch=0.003, col=False)
+        xs_ = [0.004, 0.004] + list(np.linspace(0.006, bw - 0.002, 44)) + [bw, bw]
+        ys_ = [y0, y0] + list(np.linspace(y0 + 0.002, y1 - 0.002, 90)) + [y1, y1]
         P_ = []; UV_ = []
         for j, yy in enumerate(ys_):
             rp = []; ru = []
             for i, xx in enumerate(xs_):
                 rand = i in (0, len(xs_) - 1) or j in (0, len(ys_) - 1)
-                z = FT / 2 - 0.012 if rand else FT / 2 + delle_z(xx, yy, dl)
+                z = FT / 2 - 0.045 if rand else FT / 2 + delle_z(xx, yy, dl)
                 rp.append((xx, yy, z)); ru.append(((xx - 0.004) / (bw - 0.004), 1 - (yy - y0) / (y1 - y0)))
             P_.append(rp); UV_.append(ru)
         B.gitter(blatt_textur(zust, bw, y0, y1, dl, int(rng.integers(0, 3))), P_, UV_, hint=np.array([0, 0, 1.0]))
