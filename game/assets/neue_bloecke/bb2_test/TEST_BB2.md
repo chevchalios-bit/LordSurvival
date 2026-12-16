@@ -1,0 +1,10 @@
+# Testpaket Block-Bauer 2 (16.12.) – nur für den gebündelten Spieltest, NICHT im Index
+15 GLB (Rolltor p30, Wellblechzaun p31), alle Poly-Haven-CC0, erzeugt in der Cloud mit tools/blockbau/p30_rolltor.py und p31_zaun_wellblech.py.
+
+## Bitte prüfen (Spielbild gleiche Kamera, Liste W)
+1. Rolltor `ls_block_rolltor_industrie_4x3_mitte`: Clip `open` → Endleiste + `blatt-col` fahren nach oben (Verschieben), Panzer `panzer` wickelt sich per Skalierung y in den Kasten (ohne Kollision); `close` zurück. Ruhelage zu. Spieler kann im offenen Zustand durchgehen (lichte Höhe 2,63 m, Breite 3,85 m).
+2. Lagen `_mitte/_vorn/_hinten` in einer Wand aus Ziegel/Beton: Schienen sitzen an den Laibungen, keine Lücke, Panzer bündig vorne bzw. hinten. Bei `_hinten` liegt der Wickel vor dem Panzer (sonst nicht in der Zelle).
+3. `_zerstoert` statisch, ohne Clip, unterer Teil begehbar.
+4. Zaun `ls_block_zaun_wellblech_flicken_*`: Reihe gerade_2x2 + Ecke + um 90° gedrehtes gerade_2x2 + Ende: Ecken geschlossen (Spalt ≤ 2 cm), nichts schwebt; Lagen vorn/hinten an der Grundstücksgrenze.
+5. Material im Spiel = Blender-Vorschau (kein Überschreiben durch den Lader, keine weißen Kollisionsnetze).
+Ergebnis bitte an Block-Bauer 2 (Thread „Türen, Tore und Zäune als Blöcke bauen“).

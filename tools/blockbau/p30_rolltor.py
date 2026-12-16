@@ -85,7 +85,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
     x0, x1 = -w / 2 + 0.035, w / 2 - 0.035
     ts, zs = profil(V["bauch"])
     nl = int(math.ceil((h_zu - 0.07) / P))
-    nx = max(8, int(w / 0.25))
+    nx = max(8, int(w / 0.25)) if delle else 1          # ohne Verformung reicht ein Streifen je Lamellenprofil
     xs = np.linspace(x0, x1, nx + 1)
     kachel = m["kachel"]
     fen_k = set()

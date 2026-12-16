@@ -85,6 +85,7 @@ def pfosten(M, m, x, z, h=H + 0.08):
 
 def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
     """Ein Zaunfeld zwischen x0 und x1 (Zaunebene zf, Bleche aussen +z, Riegel innen)."""
+    if x1 - x0 < 0.02: return
     for yr in (0.32, 1.62):
         M.box(m["riegel"], x0, x1, yr, yr + 0.05, zf - 0.05, zf - 0.012, ch=0.003)
         M.box(m["riegel"], x0, x1, yr, yr + 0.005, zf - 0.05, zf - 0.005, ch=0.0, col=False)
@@ -103,7 +104,7 @@ def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
         zo = zf + 0.004 + (k % 2) * 0.013
         delle = None; loch = None
         if zust == "beschaedigt":
-            cx, cy, a = x + rng.uniform(0.1, bw - 0.1), rng.uniform(0.5, 1.4), rng.uniform(0.04, 0.09)
+            cx, cy, a = x + rng.uniform(min(0.1, bw / 2), max(bw - 0.1, bw / 2)), rng.uniform(0.5, 1.4), rng.uniform(0.04, 0.09)
             delle = lambda xx, yy, cx=cx, cy=cy, a=a: -a * max(0.0, 1 - math.hypot((xx - cx) / 0.35, (yy - cy) / 0.45)) ** 1.3
             if luecke and x < luecke[1] and x + bw > luecke[0]:
                 luecke = None; x += bw; k += 1; continue          # Luecke: ein Blech fehlt ganz, Riegel und Schraubenloecher bleiben sichtbar
