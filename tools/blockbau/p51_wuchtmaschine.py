@@ -1,0 +1,209 @@
+"""P51 (Block-Bauer 3): Reifen-Wuchtmaschine 1x1 (Plan 22 RB-03 / Rudis Werkstatt WSx-05, Prio A).
+Vorbild echte PKW-Wuchtmaschinen: Schrankgehaeuse mit Gewichteablage oben (Faecher mit Klebe-/Schlaggewichten), Anzeige-/
+Bedienpult hinten oben (Variante alt: zwei Zeigerinstrumente), Messwelle links mit Gewindeschaft und Schnellspannmutter,
+Zentrierkegel auf Haltebolzen an der Seitenwand, Radschutzhaube (Halbschale an der Rueckseite angelenkt, unten = Messlauf,
+oben = Rad wechseln), Abstands-Messarm, Bremspedal. Charakter (Lord 20:08): Gewichte unordentlich im Fach, Gewichtezange,
+Aufkleber "RABENMARK RM-W3", Kreidezahlen, Gebrauchsspuren per p30, Rad auf der Welle (Var. 1).
+Masse 0,98 x 1,40 x 0,98 m (1x1, 2 Zellen hoch). Station werkbank/spezial auswuchten, Strom 400 W.
+Quellen: Reifen Poly Haven old_tyre (CC0), Felge = p48-Eigenbau, Rest Eigenbau (p32-Baukasten).
+Aufruf: python p51_wuchtmaschine.py -- <aus> <texordner>"""
+import bpy, bmesh, os, sys, json, math
+from mathutils import Vector, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import p32_werkbank as WB
+import p44_kfz_werkbank as K
+from p48_reifenregal import stab, felge
+from p50_montiermaschine import zyl, fleck
+
+WB.RAL.setdefault("verkehrsgelb", (0.93, 0.68, 0.10))
+B_, T_, H_ = 0.98, 0.98, 1.40
+
+# name, Lackfarbe, Haube (unten|oben), Rad auf der Welle, Pult (digital|analog)
+VARIANTEN = [
+    ("ls_block_wuchtmaschine_1x2", "lichtgrau", "unten", True, "digital"),
+    ("ls_block_wuchtmaschine_blau_1x2", "enzianblau", "oben", False, "digital"),
+    ("ls_block_wuchtmaschine_rot_1x2", "feuerrot", "oben", False, "digital"),
+    ("ls_block_wuchtmaschine_gruen_alt_1x2", "resedagruen", "oben", False, "analog"),
+    ("ls_block_wuchtmaschine_gelb_1x2", "verkehrsgelb", "unten", False, "digital"),
+]
+
+
+def drehen(B, ab, M):
+    """Teile ab Index ab mit Matrix M (Welt) bewegen und Transformation anwenden."""
+    neu = B.obs[ab:]
+    for o in neu: o.matrix_world = M @ o.matrix_world
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in neu: o.select_set(True)
+    bpy.context.view_layer.objects.active = neu[0]
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+
+def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
+    import random
+    r = random.Random(seed)
+    WB.reset(); B = WB.Bau(name)
+    lack = WB.mat_lack(farbe); dunkel = WB.mat_lack("anthrazit")
+    stahl = WB.mat_einfach("stahl_blank_geoelt", (0.50, 0.50, 0.52), 0.32, 1.0)
+    chrom = WB.mat_einfach("stahl_verchromt_welle", (0.72, 0.72, 0.74), 0.16, 1.0)
+    gummi = WB.mat_einfach("gummi_schwarz", (0.025, 0.025, 0.025), 0.75, 0.0)
+    haube_m = WB.mat_einfach("kunststoff_haube_grau", (0.16, 0.17, 0.18), 0.55, 0.0)
+    zink = WB.mat_einfach("stahl_wuchtgewicht_zink", (0.58, 0.58, 0.60), 0.45, 1.0)
+    blei = WB.mat_einfach("stahl_wuchtgewicht_blei", (0.33, 0.33, 0.35), 0.55, 1.0)
+    glas = WB.mat_einfach("kunststoff_anzeige_dunkel", (0.03, 0.04, 0.04), 0.12, 0.0)
+    kreide = WB.mat_einfach("kunststoff_kreide_weiss", (0.82, 0.82, 0.78), 0.9, 0.0)
+
+    # --- Gehaeuse rechts, Gewichteablage oben, Fuesse, Bremspedal ---
+    x0, x1, y0, y1 = -0.06, 0.40, -0.30, 0.30
+    B.box(lack, x0, x1, y0, y1, 0.04, 0.86, fase=0.012)
+    B.box(dunkel, x0 - 0.01, x1 + 0.01, y0 - 0.01, y1 + 0.01, 0.86, 0.88, fase=0.006)
+    for sx in (x0 + 0.05, x1 - 0.05):
+        for sy in (y0 + 0.05, y1 - 0.05):
+            B.box(gummi, sx - 0.03, sx + 0.03, sy - 0.03, sy + 0.03, 0.0, 0.04, fase=0.004)
+    # Faecher: Boden + Stege, darin Gewichte unordentlich
+    B.box(dunkel, x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.22, 0.88, 0.895, fase=0.002)
+    nx = 6
+    for k in range(nx + 1):
+        xx = x0 + 0.02 + k * (x1 - x0 - 0.04) / nx
+        B.box(dunkel, xx - 0.003, xx + 0.003, y0 + 0.02, y1 - 0.22, 0.88, 0.93, fase=0.0)
+    for yy in (y0 + 0.02, y0 + 0.17, y1 - 0.22):
+        B.box(dunkel, x0 + 0.02, x1 - 0.02, yy - 0.003, yy + 0.003, 0.88, 0.93, fase=0.0)
+    fw = (x1 - x0 - 0.04) / nx
+    for k in range(nx):
+        for reihe in range(2):
+            for n in range(r.randint(1, 5)):
+                cx = x0 + 0.02 + (k + 0.5) * fw + r.uniform(-0.015, 0.015)
+                cy = y0 + 0.095 + reihe * 0.15 + r.uniform(-0.04, 0.04)
+                m = zink if (k + reihe) % 3 else blei
+                l = r.choice((0.025, 0.035, 0.05)); a = r.uniform(0, math.pi)
+                o = B.box(m, -l / 2, l / 2, -0.006, 0.006, 0.0, 0.007, fase=0.0015)
+                o.data.transform(Matrix.Translation((cx, cy, 0.895 + n * 0.004)) @ Matrix.Rotation(a, 4, "Z"))
+    # Gewichtezange quer auf der Ablage
+    stab(B, stahl, (x0 + 0.08, y1 - 0.15, 0.89), (x0 + 0.30, y1 - 0.08, 0.895), 0.014)
+    stab(B, gummi, (x0 + 0.20, y1 - 0.12, 0.893), (x0 + 0.30, y1 - 0.08, 0.897), 0.02)
+    zyl(B, stahl, (x0 + 0.07, y1 - 0.155, 0.892), 0.018, 0.01, "Z", 12)
+    # Bremspedal unten vorn
+    B.box(stahl, 0.15, 0.25, y0 - 0.10, y0 + 0.02, 0.05, 0.065, fase=0.004)
+    B.box(gummi, 0.14, 0.26, y0 - 0.12, y0 - 0.04, 0.06, 0.08, fase=0.006)
+    # Aufkleber, Typenschild, Kreidezahl
+    if schaden < 2:   # kleines Logo (Pruefstelle: kein Grossschild), bei Schaden halb abgezogen
+        mk = K.aufkleber_mat(name[9:30] + "_logo", "RABENMARK", (230, 228, 220), (30, 30, 32))
+        o = B.box(mk, x1 - 0.06 - (0.15 if schaden == 0 else 0.08), x1 - 0.06, y0 - 0.0015, y0, 0.76, 0.795, fase=0.0); K.flaeche_uv(o, 0, 2)
+    oel = WB.mat_einfach("matte_oelfleck", (0.012, 0.011, 0.010), 0.12, 0.0)
+    fleck(B, oel, (0.15, y0 + 0.05), 0.13, 0.0015, seed + 1, (1.5, 0.8))
+    for k in range(3 + 5 * schaden):   # heruntergefallene Gewichte am Boden
+        o = B.box(zink if k % 2 else blei, -0.02, 0.02, -0.006, 0.006, 0.0, 0.007, fase=0.0015)
+        o.data.transform(Matrix.Translation((x0 + 0.05 + r.random() * (x1 - x0 - 0.1), y0 - 0.06 + r.random() * 0.08, 0.0)) @ Matrix.Rotation(r.uniform(0, 3.1), 4, "Z"))
+    ts = K.aufkleber_mat("typenschild_rmw", "TYP RM-W3\n230 V 0,4 kW", (190, 192, 195), (25, 25, 28))
+    o = B.box(ts, x1, x1 + 0.0015, 0.04, 0.16, 0.66, 0.72, fase=0.0); K.flaeche_uv(o, 1, 2)
+    for k in range(3):
+        B.box(kreide, 0.06 + k * 0.03, 0.075 + k * 0.03, y0 - 0.0012, y0, 0.30 + 0.01 * (k % 2), 0.36, fase=0.0)
+
+    # --- Bedienpult hinten oben ---
+    pz0 = 0.88
+    B.box(lack, x0 + 0.04, x1 - 0.04, y1 - 0.20, y1 - 0.02, pz0, pz0 + 0.36, fase=0.012)
+    B.box(dunkel, x0 + 0.04, x1 - 0.04, y1 - 0.205, y1 - 0.195, pz0 + 0.03, pz0 + 0.33, fase=0.004)
+    if pult == "digital":
+        for k, xx in enumerate((x0 + 0.12, x1 - 0.12)):
+            B.box(glas, xx - 0.07, xx + 0.07, y1 - 0.208, y1 - 0.205, pz0 + 0.20, pz0 + 0.29, fase=0.0)
+            if schaden >= 1 and k == 1: continue   # Anzeige eingeschlagen
+            ld = K.aufkleber_mat(f"anzeige_{k}", "0 0 0", (60, 18, 14), (230, 60, 40))
+            o = B.box(ld, xx - 0.06, xx + 0.06, y1 - 0.2095, y1 - 0.208, pz0 + 0.215, pz0 + 0.275, fase=0.0); K.flaeche_uv(o, 0, 2)
+        for k in range(8):
+            xx = x0 + 0.10 + k * 0.045
+            B.box(gummi if k % 3 else lack, xx - 0.015, xx + 0.015, y1 - 0.212, y1 - 0.205, pz0 + 0.07, pz0 + 0.10, fase=0.003)
+        B.box(glas, (x0 + x1) / 2 - 0.03, (x0 + x1) / 2 + 0.03, y1 - 0.21, y1 - 0.205, pz0 + 0.12, pz0 + 0.16, fase=0.0)
+    else:   # alt: zwei Zeigerinstrumente, Drehknoepfe
+        for k, xx in enumerate((x0 + 0.13, x1 - 0.13)):
+            zyl(B, stahl, (xx, y1 - 0.21, pz0 + 0.22), 0.075, 0.02, "Y", 28)
+            sk = K.aufkleber_mat(f"skala_{k}", "g  0-100", (235, 232, 220), (20, 20, 20), rund=True)
+            o = zyl(B, sk, (xx, y1 - 0.2215, pz0 + 0.22), 0.066, 0.002, "Y", 28); K.flaeche_uv(o, 0, 2)
+            zyl(B, gummi, (xx, y1 - 0.22, pz0 + 0.08), 0.025, 0.03, "Y", 16)
+    # Kabel vom Pult zur Rueckwand
+    stab(B, gummi, (x1 - 0.08, y1 - 0.02, pz0 + 0.05), (x1 - 0.06, y1 + 0.02, 0.10), 0.012)
+
+    # --- Messwelle links, Gewindeschaft, Schnellspannmutter, Kegel an der Seitenwand, Messarm ---
+    wz = 0.62; wy = -0.02
+    zyl(B, dunkel, (x0 - 0.03, wy, wz), 0.075, 0.06, "X", 28)                                  # Flansch
+    zyl(B, stahl, (x0 - 0.07, wy, wz), 0.06, 0.02, "X", 28)
+    zyl(B, chrom, (x0 - 0.22, wy, wz), 0.019, 0.30, "X", 18)                                  # Welle mit Gewinde
+    for k in range(9):
+        zyl(B, stahl, (x0 - 0.12 - k * 0.025, wy, wz), 0.0205, 0.006, "X", 18)
+    for k, (yy, zz) in enumerate(((-0.17, 0.66), (-0.05, 0.66), (0.07, 0.66), (0.19, 0.66))):   # Kegel auf Bolzen (Seitenwand rechts)
+        zyl(B, stahl, (x1 + 0.03, yy, zz), 0.008, 0.06, "X", 10)
+        if k < schaden * 2: continue   # Kegel fehlen
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.045 - 0.004 * k, radius2=0.022, depth=0.05, location=(x1 + 0.035, yy, zz - 0.1), rotation=(0, math.pi / 2, 0))
+        o = bpy.context.object; bpy.ops.object.transform_apply(location=False, rotation=True, scale=False); o.data.materials.append(stahl); B.obs.append(o)
+    zyl(B, stahl, (x1 + 0.03, 0.0, 0.48), 0.008, 0.06, "X", 10)
+    zyl(B, gummi, (x1 + 0.04, 0.0, 0.48), 0.05, 0.045, "X", 24)                               # Schnellspannmutter (abgelegt)
+    stab(B, stahl, (x0 - 0.005, wy - 0.10, wz - 0.12), (x0 - 0.14, wy - 0.10, wz - 0.12), 0.016)  # Abstands-Messarm
+    B.box(gummi, x0 - 0.17, x0 - 0.13, wy - 0.12, wy - 0.08, wz - 0.14, wz - 0.10, fase=0.004)
+
+    # --- Rad auf der Welle (Var. 1): Reifen + Felge, Achse x ---
+    if rad:
+        ab = len(B.obs)
+        rc = Vector((x0 - 0.24, wy, wz))
+        K.ph_modell(B, "old_tyre", 0.60, (rc.x, rc.y, rc.z - 0.30))
+        B.bolzen = stahl; B.ventil = gummi
+        felge(B, WB.mat_einfach("alu_felge_silber", (0.52, 0.53, 0.55), 0.24, 1.0), WB.mat_einfach("alu_felgenbett_bremsstaub", (0.16, 0.15, 0.14), 0.6, 1.0), (rc.x, rc.y, rc.z), dreh=0.3)
+        drehen(B, ab, Matrix.Translation(rc) @ Matrix.Rotation(-math.pi / 2, 4, "Z") @ Matrix.Translation(-rc))
+        zyl(B, gummi, (rc.x - 0.13, wy, wz), 0.05, 0.05, "X", 24)                            # Spannmutter vor der Felge
+        for g in range(2):                                                                     # Klebegewichte innen am Felgenbett
+            o = B.box(zink, -0.008, 0.008, -0.03, 0.03, -0.004, 0.004, fase=0.001)
+            o.data.transform(Matrix.Translation((rc.x + 0.03, wy + 0.17 * math.cos(1.1 + g * 0.3), wz + 0.17 * math.sin(1.1 + g * 0.3))))
+
+    # --- Radschutzhaube (Halbschale ueber der Welle, Gelenk hinten) ---
+    ab = len(B.obs)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.40, depth=0.32, end_fill_type="NOTHING", location=(x0 - 0.24, wy, wz), rotation=(0, math.pi / 2, 0))
+    o = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
+    bm.to_mesh(o.data); bm.free()
+    md = o.modifiers.new("dicke", "SOLIDIFY"); md.thickness = 0.008; bpy.ops.object.modifier_apply(modifier="dicke")
+    uvl = o.data.uv_layers[0].data if o.data.uv_layers else None
+    o.data.materials.append(haube_m); B.obs.append(o)
+    for xx in (x0 - 0.39, x0 - 0.09):                                                          # Versteifungsrippen
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.40, minor_radius=0.008, major_segments=40, minor_segments=6, location=(xx, wy, wz), rotation=(0, math.pi / 2, 0))
+        t = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
+        bm = bmesh.new(); bm.from_mesh(t.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
+        bm.to_mesh(t.data); bm.free(); t.data.materials.append(haube_m); B.obs.append(t)
+    zyl(B, dunkel, (x0 - 0.04, wy + 0.40, wz), 0.03, 0.06, "X", 16)                             # Gelenk
+    stab(B, dunkel, (x0 - 0.04, wy + 0.40, wz), (x0 + 0.02, y1 - 0.02, wz - 0.06), 0.03)
+    if schaden == 2:   # Haube abgerissen: liegt schraeg vor der Maschine am Boden (in der Zelle)
+        piv = Vector((x0 - 0.24, wy, wz))
+        drehen(B, ab, Matrix.Translation((0.10, -0.02, -0.30)) @ Matrix.Translation(piv) @ Matrix.Rotation(1.35, 4, "X") @ Matrix.Rotation(0.3, 4, "Z") @ Matrix.Translation(-piv))
+    elif haube == "oben":   # hochgeklappt: Schale um das Gelenk (Achse x) nach hinten oben drehen
+        piv = Vector((0, wy + 0.40, wz))
+        drehen(B, ab, Matrix.Translation(piv) @ Matrix.Rotation(-0.85, 4, "X") @ Matrix.Translation(-piv))
+
+    # --- Knoten, Kollision, Mitte in die Zelle, Export ---
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+    WB.BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
+    lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+    for o in [x for x in bpy.data.objects if x.type == "MESH" and "col" not in x.name]:
+        for c in o.bound_box:
+            w_ = o.matrix_world @ Vector(c); lo = Vector(map(min, lo, w_)); hi = Vector(map(max, hi, w_))
+    bm = bmesh.new()
+    for (a0, a1, b0, b1, c0, c1) in ((x0, x1, y0, y1, 0.0, pz0), (x0 + 0.04, x1 - 0.04, y1 - 0.20, y1 - 0.02, pz0, pz0 + 0.36),
+                                     (lo.x, x0, wy - 0.32, wy + 0.42, wz - 0.32, hi.z if haube == "oben" else wz + 0.40)):
+        m = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+        for v in m: v.co = Vector(((a0 + a1) / 2 + v.co.x * (a1 - a0), (b0 + b1) / 2 + v.co.y * (b1 - b0), (c0 + c1) / 2 + v.co.z * (c1 - c0)))
+    me = bpy.data.meshes.new("col"); bm.to_mesh(me); bm.free()
+    co = bpy.data.objects.new(name + "-colonly", me); bpy.context.scene.collection.objects.link(co); co.parent = root
+    root.location = (-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, 0)
+    bpy.ops.object.select_all(action="SELECT")
+    sfx = {0: "", 1: "_bauschaden1", 2: "_bauschaden2"}[schaden]
+    pfad = os.path.join(WB.AUS, name + sfx + ".glb"); WB.BW.export_gltf(pfad, export_image_format="AUTO")
+    masse = [round(hi.x - lo.x, 3), round(hi.z, 3), round(hi.y - lo.y, 3)]
+    print("FERTIG", name + sfx, masse)
+    return {name + sfx: {"pfad": pfad, "masse_m": [B_, H_, T_], "masse_modell": masse, "zustand": "heil"}}
+
+
+if __name__ == "__main__":
+    opt = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
+    erg = {}
+    for i, v in enumerate(VARIANTEN):
+        if opt.get("nur") and opt["nur"] != v[0]: continue
+        for sch in ([int(opt["schaden"])] if "schaden" in opt else (0, 1, 2)):
+            erg.update(maschine(*v, seed=60 + i, schaden=sch))
+    json.dump(erg, open(os.path.join(WB.AUS, "wucht_ergebnis.json"), "w"), indent=1)
