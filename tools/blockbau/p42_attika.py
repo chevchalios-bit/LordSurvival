@@ -63,8 +63,8 @@ def putz(st, b):
     if key in _M: return _M[key]
     n = 512; al = _scan("Plaster001", "Color", n); lum = al.mean(2); lum /= lum.mean()
     a = (1 + (lum - 1) * 1.6)[..., None] * np.array([142, 140, 134], np.float32)
-    def weich(seed, f): return np.asarray(Image.fromarray((np.random.default_rng(seed).random((f, f)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255.0
-    a = a * (1 + (weich(7 + b, 9) - 0.5) * 0.14 + (weich(8 + b, 40) - 0.5) * 0.12 + (weich(9 + b, 170) - 0.5) * 0.10)[..., None]      # wolkig-fleckig wie der alte Beton
+    def weich(seed, f): return _rauschen(seed, n, f, f)          # kachelbar (keine Naht am Blockrand)
+    a = a * (1 + (weich(7 + b, 9) - 0.5) * 0.17 + (weich(8 + b, 40) - 0.5) * 0.13 + (weich(9 + b, 170) - 0.5) * 0.10)[..., None]      # wolkig-fleckig wie der alte Beton
     y = 1 - (np.arange(n) + 0.5)[:, None] / n
     wolke = _rauschen(11 + b, n, 5, 5); lauf = np.clip((_rauschen(23 + b, n, 90, 3) - 0.56) * 2.6, 0, 1) * _rauschen(29 + b, n, 9, 6)
     unter = np.clip(1 - (0.47 - y) / (0.18 + 0.08 * st), 0, 1) * (y < 0.48)
@@ -75,6 +75,7 @@ def putz(st, b):
         alge = np.clip((_rauschen(31 + b, n, 14, 14) - 0.5) * 2.5, 0, 1) * np.clip(1 - y / 0.3, 0, 1) * 0.25 * st
         a = a * (1 - alge[..., None]) + np.array([74, 84, 48], np.float32) * alge[..., None]
         a *= 1 - 0.035 * st
+    a = a * np.array([0.986, 0.971, 0.962], np.float32)            # Mittelwert am alten Ortbeton gemessen: (138,135,128)
     ro = np.clip(_scan("Plaster001", "Roughness", n, "L") + 40, 170, 250)
     _M[key] = _mat("Beton_Ortbeton", a, _scan("Plaster001", "NormalGL", n), ro, 0.0, 1.0, n)
     return _M[key]
@@ -94,6 +95,8 @@ def blech(st):
     if key in _M: return _M[key]
     n = 256; lum = _scan("Metal063", "Color", n, "L"); lum = (lum - lum.mean()) / max(float(lum.std()), 1.0)
     a = np.array([72, 79, 83], np.float32) * (1 + 0.022 * np.clip(lum, -2, 2))[..., None]
+    a = a * (1 + (_rauschen(42, n, 11, 11) - 0.5) * 0.17 + (_rauschen(44, n, 36, 36) - 0.5) * 0.12)[..., None]      # wolkig wie das alte Blech
+    a = a * np.array([0.88, 0.90, 0.915], np.float32)              # Mittelwert am alten Blech gemessen: (65,72,76)
     staub = np.clip((_rauschen(41, n, 7, 7) - 0.42) * 1.8, 0, 1) * (0.10 + 0.13 * st)
     a = a * (1 - staub[..., None]) + np.array([132, 124, 104], np.float32) * staub[..., None]
     rng = np.random.default_rng(43 + st); kr = np.zeros((n, n), np.float32)
@@ -115,8 +118,8 @@ def zink(st):
     key = ("zink", st)
     if key not in _M:
         n = 128
-        al = _scan("Metal063", "Color", n) * (1 - 0.1 * st)
-        _M[key] = _mat("Metall_Zink", al, _scan("Metal063", "NormalGL", n), _scan("Metal063", "Roughness", n, "L") + 18 * st,
+        al = _scan("Metal063", "Color", n); al = al / al.mean((0, 1)) * np.array([142, 145, 151], np.float32) * (1 - 0.1 * st)      # Zink wie alt
+        _M[key] = _mat("Metall_Zink", al, _scan("Metal063", "NormalGL", n), np.clip(_scan("Metal063", "Roughness", n, "L") * 0.3 + 195 + 14 * st, 0, 250),
                        _scan("Metal063", "Metalness", n, "L") * (1 - 0.08 * st), 2.0, n)
     return _M[key]
 

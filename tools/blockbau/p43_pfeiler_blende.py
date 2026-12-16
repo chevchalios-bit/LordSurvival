@@ -94,9 +94,9 @@ def klinker(zust):
     src = {k: _scan("Bricks059", k, m) for k, m in (("Color", "RGB"), ("NormalGL", "RGB"), ("Roughness", "L"))}
     mortel = _arr("Concrete034", "Color", KW, KH).mean(2); mortel = (mortel / mortel.mean())
     korn = _noise(5, KH, KW, 700, 240)
-    al = np.array([104, 95, 82], np.float32) * (1 + (mortel - 1) * 1.2 + (korn - 0.5) * 0.45)[..., None]
+    al = np.array([80, 56, 44], np.float32) * (1 + (mortel - 1) * 1.2 + (korn - 0.5) * 0.45)[..., None]
     nm = _normal(korn * 0.8 + mortel * 2.0, 0.55); ro = np.full((KH, KW), 238.0)
-    toene = [(118, 56, 42), (100, 44, 36), (128, 66, 46), (84, 36, 32), (112, 60, 50), (52, 32, 32), (96, 50, 40), (62, 30, 28)]
+    toene = [(118, 56, 42), (100, 44, 36), (128, 66, 46), (84, 36, 32), (112, 60, 50), (52, 32, 32), (96, 50, 40), (62, 30, 28), (158, 92, 72), (146, 76, 54)]
     px = KW / 2.4
     for j in range(10):
         f = fugen(j); y0 = KH - int(round((j + 1) * LAGE / 0.8 * KH)) + 3; y1 = KH - int(round(j * LAGE / 0.8 * KH)) - 3
@@ -121,6 +121,7 @@ def klinker(zust):
             xs = np.arange(x0, x1) % KW
             n[..., :2] = np.clip(n[..., :2] + (_normal(klein * 3 + _noise(s1 + 5, h, w, 50, 16) * 2, 0.8)[..., :2] - 127.5), 0, 255)
             al[y0:y1, xs] = c; nm[y0:y1, xs] = n; ro[y0:y1, xs] = r
+    al *= np.array([0.95, 0.88, 0.84], np.float32)                                     # Mittelwert am alten Klinker (83,43,31)
     brand = np.clip((_noise(31, KH, KW, 70, 40) + 0.6 * _noise(37, KH, KW, 220, 120) - 0.92) * 3, 0, 1)      # Brandflecken wie im alten Klinker
     al = _misch(al, (38, 24, 24), brand * 0.6 * (al[..., 0] > al[..., 1] * 1.3))
     al *= (1 + (korn - 0.5) * 0.3)[..., None]
@@ -147,24 +148,38 @@ def mortel(zust):
     key = ("mo", zust)
     if key not in _M:
         n = 256; l = _arr("Concrete034", "Color", n, n).mean(2); l /= l.mean(); korn = _noise(7, n, n, 120, 120)
-        al = np.array([96, 87, 75], np.float32) * (1 - 0.08 * ZNR[zust]) * (1 + (l - 1) * 1.3 + (korn - 0.5) * 0.5)[..., None]
+        al = np.array([78, 57, 45], np.float32) * (1 - 0.08 * ZNR[zust]) * (1 + (l - 1) * 1.3 + (korn - 0.5) * 0.5)[..., None]
         _M[key] = _mat(_name("ls_w14_moertel", zust), al, _normal(korn * 1.6 + l * 2, 0.7), np.full((n, n), 240.0), qa=75, qn=65)
     return _M[key]
 
 
 def _bruchsteine(w, h):
-    """Kachelbares Feld unregelmaessiger Steine: (Stein-Nr, Abstand zur Fuge in px)."""
-    rng = np.random.default_rng(83); pts = []
-    while len(pts) < 92:
-        q = rng.random(2) * (w, h)
-        if all(math.hypot(min(abs(q[0] - p[0]), w - abs(q[0] - p[0])), min(abs(q[1] - p[1]), h - abs(q[1] - p[1]))) > rng.uniform(24, 48) for p in pts): pts.append(q)
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    xx = xx + (_noise(84, h, w, 16, 8) - 0.5) * 22 + (_noise(85, h, w, 60, 30) - 0.5) * 7        # krumme Bruchkanten
-    yy = yy + (_noise(86, h, w, 16, 8) - 0.5) * 22 + (_noise(87, h, w, 60, 30) - 0.5) * 7
-    gew = rng.uniform(0.75, 1.3, len(pts))
-    d = np.stack([np.hypot((xx - p[0] + w / 2) % w - w / 2, ((yy - p[1] + h / 2) % h - h / 2) * 1.6) * g for p, g in zip(pts, gew)])
-    nr = d.argmin(0); d.partition(1, axis=0)
-    return nr, d[1] - d[0]
+    """Kachelbares Mauerwerk aus kantigen Bruchsteinen in Lagen (Lage 32 px = 6,8 cm, 3 Lagen am 0,2-m-Sockel):
+    (Stein-Nr, Fugenmass = doppelter Abstand zur Fuge in px)."""
+    rng = np.random.default_rng(83); lage = 32; nl = h // lage
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); xx += 0.5; yy += 0.5
+    yw = yy + (_noise(86, h, w, 14, 10) - 0.5) * 13 + (_noise(87, h, w, 60, 40) - 0.5) * 2.5     # Lagerfugen leicht schief
+    xw = xx + (_noise(84, h, w, 24, 20) - 0.5) * 5 + (_noise(85, h, w, 90, 60) - 0.5) * 2.5
+    reihe = np.floor(yw / lage).astype(int) % nl; t = yw % lage
+    nr = np.zeros((h, w), int); rand = np.minimum(t, lage - t); frei = 0
+    for r in range(nl):
+        breiten = []
+        while sum(breiten) < w: breiten.append(float(rng.uniform(26, 72)))
+        br = np.array(breiten) * (w / sum(breiten)); xs = (np.cumsum(br) + rng.uniform(0, w)) % w
+        schraeg = rng.uniform(-0.75, 0.75, len(xs)); m = reihe == r
+        ab = np.stack([(xw[m] - x - sr * (t[m] - lage / 2) + w / 2) % w - w / 2 for x, sr in zip(xs, schraeg)])
+        naechste = np.abs(ab).argmin(0); d = ab[naechste, np.arange(ab.shape[1])]
+        ordn = np.argsort(xs); rang = np.empty(len(xs), int); rang[ordn] = np.arange(len(xs))
+        stein = (rang[naechste] + (d > 0)) % len(xs)
+        nr[m] = frei + stein; rand[m] = np.minimum(rand[m], np.abs(d))
+        for k in range(len(xs)):                                   # einzelne Steine quer geteilt (zwei flache)
+            if rng.random() < 0.22:
+                mk = np.zeros_like(m); mk[m] = stein == k
+                teil = lage * rng.uniform(0.42, 0.58)
+                rand[mk] = np.minimum(rand[mk], np.abs(t[mk] - teil))
+                nr[mk & (t > teil)] = len(rng.permutation(1)) + frei + len(xs) + k
+        frei += 2 * len(xs) + 2
+    return nr, rand * 2
 
 
 def sockel(zust):
@@ -174,13 +189,14 @@ def sockel(zust):
         st = ZNR[zust]; w, h = 640, 320; rng = np.random.default_rng(89)
         nr, rand = _bruchsteine(w, h)
         toene = np.array([(118, 108, 94), (98, 90, 80), (132, 121, 104), (86, 78, 70), (112, 98, 82), (122, 114, 104)], np.float32)
-        ton = toene[rng.integers(len(toene), size=92)] * rng.uniform(0.88, 1.1, 92)[:, None]
+        anz = int(nr.max()) + 1
+        ton = toene[rng.integers(len(toene), size=anz)] * rng.uniform(0.74, 1.24, anz)[:, None]
         korn = _arr("Granite002A", "Color", w, h).mean(2); korn = korn / korn.mean(); fleck = _noise(90, h, w, 40, 20); fein = _noise(91, h, w, 220, 110)
         stein_ = ton[nr] * (1 + (korn - 1) * 0.45 + (fleck - 0.5) * 0.5 + (fein - 0.5) * 0.25)[..., None]
-        fuge = np.clip((7.0 - rand) / 2.5, 0, 1)
+        fuge = np.clip((5.0 - rand) / 1.8, 0, 1)
         a = _misch(stein_, (72, 64, 52), fuge)
         a = _misch(a, (52, 46, 38), np.clip((_noise(95, h, w, 24, 12) + 0.6 * _noise(96, h, w, 110, 55) - 1.0) * 3.5, 0, 1) * 0.65)   # dunkle Flecken wie am alten Stein
-        hoehe = np.clip((rand - 4) / 16, 0, 1) ** 0.6 * 5 + fleck * 4 + fein * 1.2 + (korn - 1) * 2 + rng.uniform(-0.8, 0.8, 92)[nr] * (1 - fuge)
+        hoehe = np.clip((rand - 4) / 16, 0, 1) ** 0.6 * 5 + fleck * 4 + fein * 1.2 + (korn - 1) * 2 + rng.uniform(-0.8, 0.8, anz)[nr] * (1 - fuge)
         a *= (0.78 + 0.22 * np.clip((rand - 4) / 14, 0, 1))[..., None]
         y = 1 - (np.arange(h) + 0.5)[:, None] / h          # v = y / 0,68
         dreck = np.clip(1 - y * 0.68 / 0.09, 0, 1) * (0.35 + 0.15 * st) * (0.4 + _noise(31, h, w, 30, 15))
@@ -188,9 +204,9 @@ def sockel(zust):
         if st:
             moos = np.clip((_noise(37, h, w, 16, 8) + 0.6 * _noise(41, h, w, 130, 65) + 0.35 * fuge - (0.98 - 0.08 * st)) * 3, 0, 1)
             a = _misch(a, (60, 80, 28), moos * 0.85 * (0.7 + 0.6 * fein)); a *= 1 - 0.04 * st
-        a *= np.array([1.085, 1.015, 0.935], np.float32)                  # Farbton und Kontrast wie altes Modell (Helligkeit: Streuung 17,7)
-        m_ = a.mean((0, 1)); a = m_ + (a - m_) * 0.67
-        _M[key] = _mat(_name("ls_w14_sockel", zust), a, _normal(hoehe, 0.6), np.clip(225 + 30 * (fein - 0.5), 180, 248), qa=68, qn=55, size=(512, 256))
+        a *= np.array([1.131, 1.066, 0.965], np.float32)                  # Farbton und Kontrast wie altes Modell (Helligkeit: Streuung 17,7)
+        m_ = a.mean((0, 1)); a = m_ + (a - m_) * 0.64
+        _M[key] = _mat(_name("ls_w14_sockel", zust), a, _normal(hoehe, 0.9), np.clip(225 + 30 * (fein - 0.5), 180, 248), qa=78, qn=60, size=(512, 256))
     return _M[key]
 
 
@@ -604,7 +620,7 @@ def blech(zust):
 def verz(zust):
     key = ("vz", zust)
     if key not in _M:
-        st = ZNR[zust]; n = 128; a = _arr("Metal063", "Color", n, n); a = a / a.mean() * np.array([128, 132, 138], np.float32)
+        st = ZNR[zust]; n = 128; a = _arr("Metal063", "Color", n, n); a = a / a.mean() * np.array([120, 123, 130], np.float32)
         rost = np.clip((_noise(105, n, n, 12, 12) - (0.86 - 0.11 * st)) * 4, 0, 1)
         a = _misch(a, (112, 68, 40), rost * 0.85); a *= 1 - 0.06 * st
         _M[key] = _mat(_name("ls_stahl_verz2", zust), a, _arr("Metal063", "NormalGL", n, n), 100 + 30 * st + 100 * rost, 230 * (1 - rost), uv=4.0)

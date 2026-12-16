@@ -4,7 +4,7 @@ Zink mit Wulst/Falz, Rinnenhalter, Muffen, Rohrschellen; Laub und Schmutz in der
 Profile und Anschlusslagen sind aus den bisherigen Modellen ausgemessen (nur Masse, keine Geometrie/Texturen uebernommen).
 Texturen: eigene Zinktextur auf Basis ambientCG Metal063 (CC0), Ground110 (CC0), eigene Laubtextur. Keine Fab-/Megascans-Daten.
 Aufruf: python p41_dachrinne.py <ausgabe> [--varianten fallrohr_gerade_vollwand,...] [--zustaende heil]"""
-import io, math
+import io, json, math, os, struct
 import numpy as np
 from PIL import Image
 from familie import Familie, Teil
@@ -43,13 +43,13 @@ def zink(st):
     lum = np.asarray(Image.open(d + "Color.jpg").convert("L").resize((n, n), Image.LANCZOS), np.float32)
     lum = (lum - lum.mean())
     blume = _rauschen(rng, n, 36, 36) - 0.5; wolke = _rauschen(rng, n, 5, 5) - 0.5
-    hell = 1.0 + 0.10 * blume + 0.09 * wolke + lum / 400.0
+    hell = 1.0 + 0.10 * blume + 0.09 * wolke + lum / 400.0 + 0.075 * (_rauschen(np.random.default_rng(43), n, 200, 200) - 0.5)
     a = np.array((150, 157, 161), np.float32) * hell[..., None]
     streif = np.clip((_rauschen(rng, n, 90, 2) - 0.55) * 2.6, 0, 1) * (0.35 + 0.65 * _rauschen(rng, n, 30, 4))
     staerke = (0.16, 0.45, 0.62, 0.75)[st]
     schmutz = np.array((92, 84, 70), np.float32)
     a = a * (1 - (streif * staerke)[..., None]) + schmutz * (streif * staerke)[..., None]
-    rau = 0.36 + 0.10 * blume + 0.25 * streif; metall = 0.9 - 0.5 * streif * staerke
+    rau = 0.45 + 0.10 * blume + 0.25 * streif; metall = 0.77 - 0.5 * streif * staerke
     if st:
         fleck = np.clip((_rauschen(rng, n, 9, 9) * 0.65 + _rauschen(rng, n, 40, 40) * 0.35 - (0.62, 0.55, 0.50)[st - 1]) * 3.5, 0, 1)
         a = a * (1 - 0.06 * st) * (1 - 0.45 * fleck[..., None]) + schmutz * 0.45 * fleck[..., None]
@@ -60,6 +60,7 @@ def zink(st):
         ton = np.array((112, 66, 38), np.float32) * (0.8 + 0.4 * _rauschen(rng, n, 128, 128))[..., None]
         a = a * (1 - rost[..., None]) + ton * rost[..., None]
         rau = rau * (1 - rost) + 0.85 * rost; metall = metall * (1 - rost)
+    a = a * np.array((0.920, 0.966, 0.919), np.float32)        # Farbton an der alten Zinktextur gemessen: Mittel (138,151,147)
     orm = np.dstack([np.full((n, n), 255.0), np.clip(rau, 0, 1) * 255, np.clip(metall, 0, 1) * 255])
     hoehe = blume * 0.5 + wolke * 1.5
     gx = (np.roll(hoehe, -1, 1) - np.roll(hoehe, 1, 1)); gy = (np.roll(hoehe, -1, 0) - np.roll(hoehe, 1, 0))
@@ -73,8 +74,10 @@ def halterblech(st):
     key = ("halter", st)
     if key in _M: return _M[key]
     n = 256; rng = np.random.default_rng(42)
-    a = np.array((48, 51, 54), np.float32) * (1 + 0.18 * (_rauschen(rng, n, 24, 24) - 0.5))[..., None]
-    rau = 0.5 + 0.1 * st + 0.1 * _rauschen(rng, n, 40, 40); metall = np.full((n, n), 0.35)
+    a = np.array((32, 32, 35), np.float32) * (1 + 0.18 * (_rauschen(rng, n, 24, 24) - 0.5))[..., None]
+    lauf = np.clip((_rauschen(rng, n, 40, 3) - 0.66) * 4, 0, 1) * _rauschen(rng, n, 16, 5)      # braune Laeufer wie am alten Anthrazitblech
+    a = a * (1 - lauf[..., None]) + np.array((48, 28, 16), np.float32) * lauf[..., None]
+    rau = 0.5 + 0.1 * st + 0.1 * _rauschen(rng, n, 40, 40); metall = np.full((n, n), 0.05)
     if st:
         rost = np.clip((_rauschen(rng, n, 48, 48) * 0.6 + _rauschen(rng, n, 9, 9) * 0.4 - (0.66, 0.60, 0.55)[st - 1]) * 6, 0, 1)
         a = a * (1 - rost[..., None]) + np.array((105, 64, 40), np.float32) * rost[..., None]; rau = rau + 0.25 * rost
@@ -133,6 +136,47 @@ def netz(m, mat, P, UV, aussen, maske=None):
 
 
 def gleich(p): return p
+
+
+KOL = None                                                        # Sammelnetz Kollision des gerade gebauten Blocks
+_KM = None
+
+
+def kmat():
+    global _KM
+    if _KM is None: _KM = C.flach((128, 128, 128), "ls_kollision", 1.0, 0.0, n=8)
+    return _KM
+
+
+def kduenn(pfad):
+    """Pfad fuer die Kollision ausduennen: Biegungen behalten, lange Geraden zusammenfassen."""
+    P = [np.array(p, float) for p in pfad]; out = [P[0]]
+    for i in range(1, len(P) - 1):
+        a = P[i] - out[-1]; b = P[i + 1] - P[i]
+        knick = float(a @ b) / max(np.linalg.norm(a) * np.linalg.norm(b), 1e-12) < math.cos(0.2)
+        if knick or np.linalg.norm(a) > 0.24: out.append(P[i])
+    return out + [P[-1]]
+
+
+def schreibe_kollision(datei, netzmesh):
+    """Ersetzt im GLB das Quader-Kollisionsnetz durch das Dreiecksnetz der Schale, Knotenname -colonly (Godot: ConcavePolygonShape3D)."""
+    b = open(datei, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20 + n]); bin_ = bytearray(b[28 + n:])
+    d = netzmesh.prims[kmat()]; P = np.array(d["P"], np.float32); I = np.array(d["I"], np.uint32)
+    kn = next(k for k in j["nodes"] if k.get("name", "").endswith(("-col", "-colonly")) and "mesh" in k)
+    kn["name"] = kn["name"].rsplit("-", 1)[0] + "-colonly"; j["meshes"][kn["mesh"]]["name"] = kn["name"]
+    pr = j["meshes"][kn["mesh"]]["primitives"][0]
+    for idx, arr, typ, comp, ziel in ((pr["attributes"]["POSITION"], P, "VEC3", 5126, 34962), (pr["indices"], I, "SCALAR", 5125, 34963)):
+        alt = j["bufferViews"][j["accessors"][idx]["bufferView"]]                       # alte Quaderdaten liegen am Ende und werden nicht mehr benutzt
+        while len(bin_) % 4: bin_.append(0)
+        j["bufferViews"].append(dict(buffer=0, byteOffset=len(bin_), byteLength=arr.nbytes, target=ziel)); bin_.extend(arr.tobytes())
+        a = dict(bufferView=len(j["bufferViews"]) - 1, componentType=comp, count=len(arr), type=typ)
+        if typ == "VEC3": a["min"] = arr.min(0).tolist(); a["max"] = arr.max(0).tolist()
+        alt["byteLength"] = 4; j["accessors"][idx] = a
+    while len(bin_) % 4: bin_.append(0)
+    j["buffers"][0]["byteLength"] = len(bin_)
+    js = json.dumps(j, separators=(",", ":")).encode(); js += b" " * (-len(js) % 4)
+    open(datei, "wb").write(struct.pack("<4sII", b"glTF", 2, 28 + len(js) + len(bin_)) + struct.pack("<I4s", len(js), b"JSON") + js
+                            + struct.pack("<I4s", len(bin_), b"BIN\0") + bytes(bin_))
 
 
 class Rinne:
@@ -422,6 +466,7 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
         extra = [sa + d for d in np.linspace(-0.042, 0.042, 7)]
         lf = lambda s, q: math.hypot(s - sa, q[0]) < 0.043 and q[1] < 0.43
     R.schale(m, zm, profil, schritt=0.06 if ablauf is None else 0.09, extra=extra, loch=lochfunktion(k, R, st, 0.045, 0.415, lf))
+    R.schale(KOL, kmat(), profil[::2], schritt=0.25)
     R.wulst(m, zm, 0.071, 0.468, 0.006)                          # Vorderwulst
     R.wulst(m, zm, -0.0718, 0.4785, 0.0033, segs=5)              # hinterer Wasserfalz
     R.wulst(m, zm, -0.0732, 0.470, 0.0022, segs=4)
@@ -442,6 +487,7 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
         za = achse[0][2]
         drehkoerper(m, zm, ablauf, za, [(0.004, 0.045), (0.010, 0.0462), (0.016, 0.045), (0.374, 0.045), (0.388, 0.049), (0.3945, 0.049)])
         drehkoerper(m, zm, ablauf, za, [(0.3945, 0.041), (0.004, 0.041)])
+        drehkoerper(KOL, kmat(), ablauf, za, [(0.004, 0.045), (0.3945, 0.047)], segs=8)
         drehkoerper(m, zm, ablauf, za, [(0.004, 0.041), (0.004, 0.045)])
         flansch(m, zm, R.form, ablauf, za, 0.040, lambda dz: boden(dz) + 0.0009, 1)
         flansch(m, zm, R.form, ablauf, za, 0.045, lambda dz: 0.467 - math.sqrt(0.075 ** 2 - dz * dz) - 0.0009, -1)
@@ -494,6 +540,7 @@ def kasten(k, m, achse, seiten, halter_s, y0, y1, ende=False, ablauf=None, halte
         profil = fein + [(float(d), y0 + 0.003) for d in np.linspace(-0.066, 0.066, 13)[1:]] + [(0.0715, y0 + 0.008), (0.0715, y1 - 0.007)]
         lf = lambda s, q: math.hypot(s - sa, q[0]) < 0.043 and q[1] < y0 + 0.02
     R.schale(m, zm, profil, glatt=False, schritt=0.07, extra=extra, loch=lochfunktion(k, R, st, 0.07, y0 + 0.05, lf))
+    R.schale(KOL, kmat(), [(-0.0715, y1), (-0.0715, y0 + 0.003), (0.0715, y0 + 0.003), (0.0715, y1)], glatt=False, schritt=0.25)
     for d in (-0.069, 0.069): R.wulst(m, zm, d, y1 - 0.0055, 0.0055, segs=7)
     for d in (-0.0737, 0.0737): R.wulst(m, zm, d, y0 + 0.052, 0.0016, segs=4)          # Versteifungssicke
     hm = halterblech(st)
@@ -522,6 +569,7 @@ def kasten(k, m, achse, seiten, halter_s, y0, y1, ende=False, ablauf=None, halte
         za = achse[0][2]
         drehkoerper(m, zm, ablauf, za, [(0.004, 0.045), (0.010, 0.0462), (0.016, 0.045), (y0 - 0.016, 0.045), (y0 - 0.004, 0.049), (y0 + 0.001, 0.049)])
         drehkoerper(m, zm, ablauf, za, [(y0 + 0.001, 0.041), (0.004, 0.041)])
+        drehkoerper(KOL, kmat(), ablauf, za, [(0.004, 0.045), (y0, 0.047)], segs=8)
         drehkoerper(m, zm, ablauf, za, [(0.004, 0.041), (0.004, 0.045)])
         flansch(m, zm, R.form, ablauf, za, 0.040, lambda dz: y0 + 0.0068, 1)
         flansch(m, zm, R.form, ablauf, za, 0.045, lambda dz: y0 - 0.0008, -1)
@@ -552,6 +600,7 @@ def baue_rund(k, m, name):
     rm = rad - t / 2
     profil = [(-rm * math.cos(a), rad - rm * math.sin(a)) for a in np.linspace(0, math.pi, 27)]
     R.schale(m, zm, profil, schritt=0.07, loch=lochfunktion(k, R, st, rad * 0.62, rad * 0.28))
+    R.schale(KOL, kmat(), profil[::2], schritt=0.34)
     for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (0.005 if rad > 0.3 else 0.003), rw)
     for s in (0.012, 0.988):                                      # Stosssicken an den Anschluessen
         for a, b in zip(profil[:-1:2], profil[2::2]):
@@ -617,6 +666,7 @@ def fallrohr(m, k, pfad, form=gleich, s_riss=None, **kw):
     st = STUFE[k.zust]
     L = np.linalg.norm(np.diff(np.array(pfad), axis=0), axis=1).sum()
     rohr(m, zink(st), pfad, 0.045, 0.004, form=form, loch=rissloch(k, st, s_riss if s_riss is not None else L * 0.38), **kw)
+    rohr(KOL, kmat(), kduenn(pfad), 0.045, 0.004, form=form, segs=8, naht=False, kappen=False, **kw)
     _rohrbox(m, pfad)
 
 
@@ -652,6 +702,7 @@ def baue_fallrohr(k, m, name):
         form = rohrform(k, st, [(pt(0.6, z - 0.05, 0), (0, 0, 1)), (pt(0.25, z, 0.05), (-1, 0, 0))])
         rohr(m, zm, kurve(pt(0, z, 0), pt(1, z, 0)), 0.05, 0.004, form=form, loch=rissloch(k, st, 0.45))
         _rohrbox(m, [pt(0, z, 0), pt(0.5, z, 0), pt(1, z, 0)], 0.05)
+        rohr(KOL, kmat(), kduenn(kurve(pt(0, z, 0), pt(1, z, 0))), 0.05, 0.004, form=form, segs=8, naht=False, kappen=False)
         wulstring(m, st, 0, z, 0.87, r=0.0502); wulstring(m, st, 0, z, 0.035, r=0.0502)
     elif name in ("auslauf_vollwand", "auslauf_duennwand"):
         o = wand + 0.44
@@ -693,6 +744,7 @@ def baue_fallrohr(k, m, name):
         drehkoerper(m, zm, X, z, [(0.0, 0.055), (0.22, 0.055), (0.46, 0.055), (0.475, 0.0585), (0.524, 0.060), (0.53, 0.061), (0.546, 0.061), (0.548, 0.059),
                                   (0.61, 0.056), (0.77, 0.045), (0.94, 0.045), (1.0, 0.045)], segs=16, form=form)
         drehkoerper(m, zm, X, z, [(1.0, 0.041), (0.61, 0.041), (0.46, 0.050), (0.0, 0.050)], segs=16, form=form)
+        drehkoerper(KOL, kmat(), X, z, [(0.0, 0.055), (0.46, 0.055), (0.53, 0.061), (0.77, 0.045), (1.0, 0.045)], segs=8, form=form)
         for y, a, b in ((0.0, 0.050, 0.055), (1.0, 0.041, 0.045)): drehkoerper(m, zm, X, z, [(y, a), (y, b)] if y else [(y, b), (y, a)], segs=16)
         wulstring(m, st, X, z, 0.035, r=0.055); wulstring(m, st, X, z, 0.77)
         if st: laubrest(m, k, X, z, 0.985, st + 1)
@@ -714,8 +766,13 @@ FAM = Familie("ls_block", varianten=NAMEN, groessen=["1x1"], lagen=(), tiefe=1.0
               funktion="statisch", quellen=["ambientCG CC0 (Metal063, Ground110)", "eigene Texturen"])
 
 
+_KOLL = {}
+
+
 @FAM.bauen
 def baue(k):
+    global KOL
+    KOL = _KOLL[k.id] = Mesh()
     m = Mesh(); v = k.variante
     if v.startswith("dachrinne_halbrund_"): baue_halbrund(k, m, v.replace("dachrinne_halbrund_", "").replace("bestand_", ""))
     elif v.startswith("dachrinne_kasten_"): baue_kasten(k, m, v.replace("dachrinne_kasten_bestand_", ""))
@@ -723,6 +780,18 @@ def baue(k):
     else: baue_fallrohr(k, m, v.replace("fallrohr_", ""))
     return Teil(m)
 
+
+_block = FAM.block
+
+
+def _block_mit_netz(variante, groesse, lage, zust, out):
+    res = _block(variante, groesse, lage, zust, out)
+    datei = os.path.join(out, res["name"] + ".glb")
+    schreibe_kollision(datei, _KOLL.pop(res["name"])); res["bytes"] = os.path.getsize(datei)
+    return res
+
+
+FAM.block = _block_mit_netz
 
 if __name__ == "__main__":
     raise SystemExit(FAM.main())
