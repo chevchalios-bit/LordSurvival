@@ -3,25 +3,32 @@
 Geputzte Aufkantung 0,28 m, gekantetes Abdeckblech 0,388 m mit Tropfkante, Stossblech/Gehrungsfalz, Endkappen,
 dachseitig Dachbahn-Aufkantung + Anpressleiste mit Schrauben. Masse und Profile aus _neue_bloecke/dach_attika_k1 ausgemessen
 (nur Masse, keine Geometrie/Texturen uebernommen). Materialnamen wie bisher.
-Texturen: ambientCG CC0 Plaster001 (Putz), Concrete034 (Bruch), Metal063 (Zink, Blechstruktur). Keine Fab-/Megascans-Daten.
+Texturen: ambientCG CC0 Plaster001 (Putz), Metal063 (Blech, Zink), Concrete034 (Bruch). Putz und Blech per Histogramm an die
+Farbverteilung des alten Modells angeglichen (Herkunft der alten Bilder nicht belegt: keine Original-Pixel).
 Aufruf: python p42_attika.py <ausgabe> [--varianten gerade,...] [--zustaende heil]"""
 import io, os, math
 import numpy as np
 from PIL import Image
+import json, struct
+from scipy import ndimage as ndi
 os.environ["LS_COLNAME"] = "-colonly"          # statische Bloecke: Kollisionsnetz unsichtbar (wie p40/p42_schranke)
 from familie import Familie, Teil
 from glbbau import Mesh, Mat
 import cc0mat as C
+from glatt import glaetten, runden
+
+ALT_GLB = r"I:\LordSurvival\_neue_bloecke\dach_attika_k1\glb\ls_block_attika_gerade_1x1.glb"
 
 # ------------------------------------------------------------------ Profile (s = quer zur Wand, + = aussen; y)
-PUTZ = [(-0.132, 0.0), (0.132, 0.0), (0.14, 0.009), (0.14, 0.525), (0.127, 0.542), (-0.127, 0.542), (-0.14, 0.525), (-0.14, 0.009)]
-BL_AUSSEN = [(0.178, 0.461), (0.187, 0.463), (0.194, 0.471), (0.190, 0.534), (0.184, 0.569), (0.169, 0.582),
-             (-0.179, 0.567), (-0.192, 0.542), (-0.194, 0.472), (-0.190, 0.465), (-0.182, 0.468)]
-BL_INNEN = [(-0.178, 0.539), (-0.169, 0.552), (0.167, 0.564), (0.176, 0.532)]
+PUTZ = [(-0.132, 0.0), (0.132, 0.0), (0.14, 0.009), (0.14, 0.525), (0.127, 0.5627), (-0.127, 0.5537), (-0.14, 0.525), (-0.14, 0.009)]   # oben bis unters Blech
+BL_AUSSEN = runden([(0.178, 0.461), (0.187, 0.463), (0.194, 0.471), (0.190, 0.534), (0.184, 0.569), (0.169, 0.582),
+                    (-0.179, 0.567), (-0.192, 0.542), (-0.194, 0.472), (-0.190, 0.465), (-0.182, 0.468)], 0.012, 5, offen=True)
+BL_INNEN = runden([(-0.178, 0.539), (-0.169, 0.552), (0.167, 0.564), (0.176, 0.532)], 0.006, 3, offen=True)
 BLECH = BL_AUSSEN + BL_INNEN
-BAHN = [(-0.138, 0.061), (-0.138, 0.094), (-0.150, 0.094), (-0.163, 0.088), (-0.162, 0.069), (-0.156, 0.063)]
-LEISTE = [(-0.153, 0.087), (-0.153, 0.106), (-0.161, 0.106), (-0.166, 0.102), (-0.166, 0.091), (-0.164, 0.087)]
-
+# Dachseite, alles buendig an der Wand (s = -0.14): Bitumenbahn bis zur Dachflaeche, Kappleiste, Silikonfuge oben
+BAHN = [(-0.139, 0.002), (-0.139, 0.095), (-0.1465, 0.095), (-0.147, 0.022), (-0.158, 0.006), (-0.158, 0.002)]
+LEISTE = [(-0.139, 0.086), (-0.139, 0.108), (-0.155, 0.106), (-0.160, 0.101), (-0.160, 0.090), (-0.156, 0.086)]
+SILIKON = [(-0.139, 0.1055), (-0.139, 0.119), (-0.1425, 0.113), (-0.151, 0.1062)]
 # Achsen in (x, z); aussen = (-tz, tx) der Laufrichtung
 PFADE = {
     "gerade": [(-0.5, 0), (0.5, 0)], "gerade_b": [(-0.5, 0), (0.5, 0)],
@@ -57,27 +64,48 @@ def _mat(name, al, nm, ro, me, uv, n, qa=80, qn=72):
     return Mat(name, name, custom=(_jpg(al, n, qa), _jpg(nm, n, qn), _jpg(orm, n // 2, 75)), metal=1.0, rough=1.0, uv=uv)
 
 
+# Farbstatistik der alten Texturen (Quantile 0, 5, ..., 100 % je Kanal). Herkunft der alten Bilder nicht belegt -> keine Pixel uebernommen.
+def _quantile(mat):
+    if "glb" not in _M:
+        d = open(ALT_GLB, "rb").read(); l = struct.unpack("<I", d[12:16])[0]; _M["glb"] = (json.loads(d[20:20 + l]), d[28 + l:])
+    j, bin_ = _M["glb"]
+    t = next(x for x in j["materials"] if x["name"] == mat)["pbrMetallicRoughness"]["baseColorTexture"]
+    v = j["bufferViews"][j["images"][j["textures"][t["index"]]["source"]]["bufferView"]]
+    roh = bin_[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]]
+    a = np.asarray(Image.open(io.BytesIO(roh)).convert("RGB"), np.float32)
+    return [np.percentile(a[..., c], np.linspace(0, 100, 101)) for c in range(3)]
+
+
+def _cc0_angeglichen(mid, mat, n, seed, wolken, korn_gewicht):
+    """CC0-Scan (Korn, Normal) + eigene kachelbare Wolken, Histogramm je Kanal auf die alte Farbverteilung gebracht."""
+    lum = _scan(mid, "Color", n, "L"); lum = (lum - lum.mean()) / max(float(lum.std()), 1.0)
+    f = np.clip(lum, -3, 3) * korn_gewicht
+    for k, (zellen, g) in enumerate(wolken): f = f + (_rauschen(seed + k, n, zellen, zellen) - 0.5) * g
+    q = _quantile(mat); rang = np.empty(f.size); rang[np.argsort(f.ravel(), kind="stable")] = np.linspace(0, 100, f.size)
+    return np.stack([np.interp(rang, np.linspace(0, 100, 101), q[c]).reshape(n, n) for c in range(3)], -1).astype(np.float32)
+
+
 def putz(st, b):
-    """Kachel 1 m; Zeile r entspricht Hoehe y = 1 - r/n (v = -y). Laeufer unter der Tropfkante, Spritzschmutz am Fuss."""
+    """Putz-Beton, Kachel 1 m; Zeile r = Hoehe y = 1 - r/n (v = -y). Spritzschmutz am Fuss, Laeufer unter der Tropfkante."""
     key = ("putz", st, b)
     if key in _M: return _M[key]
-    n = 512; al = _scan("Plaster001", "Color", n); lum = al.mean(2); lum /= lum.mean()
-    a = (1 + (lum - 1) * 1.6)[..., None] * np.array([142, 140, 134], np.float32)
-    def weich(seed, f): return _rauschen(seed, n, f, f)          # kachelbar (keine Naht am Blockrand)
-    a = a * (1 + (weich(7 + b, 9) - 0.5) * 0.17 + (weich(8 + b, 40) - 0.5) * 0.13 + (weich(9 + b, 170) - 0.5) * 0.10)[..., None]      # wolkig-fleckig wie der alte Beton
+    n = 512; a = _cc0_angeglichen("Plaster001", "Beton_Ortbeton", n, 7, ((9, 2.4), (40, 1.6), (150, 0.8)), 0.25)
+    nm = _scan("Plaster001", "NormalGL", n); rau = np.clip(_scan("Plaster001", "Roughness", n, "L") + 40, 170, 240)
+    if b: a, nm, rau = (np.roll(x, 217, axis=1) for x in (a, nm, rau))
     y = 1 - (np.arange(n) + 0.5)[:, None] / n
-    wolke = _rauschen(11 + b, n, 5, 5); lauf = np.clip((_rauschen(23 + b, n, 90, 3) - 0.56) * 2.6, 0, 1) * _rauschen(29 + b, n, 9, 6)
-    unter = np.clip(1 - (0.47 - y) / (0.18 + 0.08 * st), 0, 1) * (y < 0.48)
-    fuss = np.clip(1 - y / (0.07 + 0.035 * st), 0, 1) * (0.5 + wolke)
-    schmutz = np.clip(lauf * unter * (0.30 + 0.20 * st) + fuss * (0.20 + 0.11 * st) + np.clip(wolke - 0.45, 0, 1) * 0.16 * st, 0, 0.75)
-    a = a * (1 - schmutz[..., None]) + np.array([66, 61, 49], np.float32) * schmutz[..., None]
+    wolke = _rauschen(11 + b, n, 9, 9); korn = _rauschen(13 + b, n, 170, 170); spr = _rauschen(17 + b, n, 110, 110)
+    lauf = np.clip((_rauschen(23 + b, n, 90, 3) - 0.60) * 2.6, 0, 1) * _rauschen(29 + b, n, 9, 6)
+    unter = np.clip(1 - (0.47 - y) / (0.16 + 0.08 * st), 0, 1) * (y < 0.48)
+    hoehe = 0.055 + 0.03 * st + 0.07 * (wolke - 0.3)
+    fuss = np.clip((hoehe - y) / 0.05, 0, 1) * (0.35 + 0.5 * korn)
+    spritzer = (spr > 0.74) * np.clip(1 - y / (0.17 + 0.03 * st), 0, 1) * 0.55           # einzelne Regenspritzer
+    schmutz = np.clip(lauf * unter * (0.18 + 0.20 * st) + fuss * (0.55 + 0.1 * st) + spritzer, 0, 0.75)
+    a = a * (1 - schmutz[..., None]) + np.array([70, 60, 45], np.float32) * schmutz[..., None]
     if st:
         alge = np.clip((_rauschen(31 + b, n, 14, 14) - 0.5) * 2.5, 0, 1) * np.clip(1 - y / 0.3, 0, 1) * 0.25 * st
         a = a * (1 - alge[..., None]) + np.array([74, 84, 48], np.float32) * alge[..., None]
         a *= 1 - 0.035 * st
-    a = a * np.array([0.986, 0.971, 0.962], np.float32)            # Mittelwert am alten Ortbeton gemessen: (138,135,128)
-    ro = np.clip(_scan("Plaster001", "Roughness", n, "L") + 40, 170, 250)
-    _M[key] = _mat("Beton_Ortbeton", a, _scan("Plaster001", "NormalGL", n), ro, 0.0, 1.0, n)
+    _M[key] = _mat("Beton_Ortbeton", a, nm, np.clip(rau + 25 * schmutz, 0, 250), 0.0, 1.0, n)
     return _M[key]
 
 
@@ -89,29 +117,51 @@ def bruch():
     return _M["bruch"]
 
 
-def blech(st):
-    """Pulverbeschichtetes Blech anthrazit: ruhige Flaeche, Struktur aus dem Zinkscan; ab verwittert Staub, Kratzer, wenig Rost."""
-    key = ("blech", st)
+def blech(st, falz=False):
+    """Anthrazitblech; Kratzer nur als feine Rillen (Normalkarte, leicht dunkler), ab verwittert Staub und wenig Rost."""
+    key = ("blech", st, falz)
     if key in _M: return _M[key]
-    n = 256; lum = _scan("Metal063", "Color", n, "L"); lum = (lum - lum.mean()) / max(float(lum.std()), 1.0)
-    a = np.array([72, 79, 83], np.float32) * (1 + 0.022 * np.clip(lum, -2, 2))[..., None]
-    a = a * (1 + (_rauschen(42, n, 11, 11) - 0.5) * 0.17 + (_rauschen(44, n, 36, 36) - 0.5) * 0.12)[..., None]      # wolkig wie das alte Blech
-    a = a * np.array([0.88, 0.90, 0.915], np.float32)              # Mittelwert am alten Blech gemessen: (65,72,76)
-    staub = np.clip((_rauschen(41, n, 7, 7) - 0.42) * 1.8, 0, 1) * (0.10 + 0.13 * st)
-    a = a * (1 - staub[..., None]) + np.array([132, 124, 104], np.float32) * staub[..., None]
+    n = 512; a = _cc0_angeglichen("Metal063", "Blech_Anthrazit", n, 42, ((11, 2.2), (36, 1.5)), 0.2)
+    nm = np.array([128, 128, 255], np.float32) * 0.7 + _scan("Metal063", "NormalGL", n) * 0.3
     rng = np.random.default_rng(43 + st); kr = np.zeros((n, n), np.float32)
-    for _ in range(9 + 10 * st):
-        x, yy = rng.integers(0, n, 2); w = rng.uniform(-0.35, 0.35)
-        for k in range(int(rng.integers(6, 30))): kr[int(yy + k * w) % n, (x + k) % n] = rng.uniform(0.35, 0.8)
-    a = a * (1 - 0.5 * kr[..., None]) + np.array([150, 155, 158], np.float32) * 0.5 * kr[..., None]
-    ro = 112 + 45 * staub / 0.3 + 10 * st - 30 * kr
-    me = np.full((n, n), 70.0)
+    for _ in range(12 + 12 * st):
+        x, yy = rng.integers(0, n, 2); w = rng.uniform(-0.5, 0.5); t = rng.uniform(0.45, 1.0); L = int(rng.integers(8, 55))
+        for k in range(L): kr[int(yy + k * w) % n, (x + k) % n] = t * math.sin(math.pi * (k + 1) / (L + 1)) ** 0.4
+    h = -ndi.gaussian_filter(kr, 0.6, mode="wrap")
+    nm = nm.copy()
+    nm[..., 0] = np.clip(nm[..., 0] - (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 65, 0, 255)
+    nm[..., 1] = np.clip(nm[..., 1] + (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 65, 0, 255)
+    a = a * (1 - 0.16 * kr[..., None])
+    staub = np.clip((_rauschen(41, n, 7, 7) - 0.42) * 1.8, 0, 1) * (0.05 + 0.13 * st)
+    a = a * (1 - staub[..., None]) + np.array([132, 124, 104], np.float32) * staub[..., None]
+    ro = 135 + 45 * staub / 0.3 + 8 * st + 25 * kr
+    me = np.full((n, n), 85.0)
     if st >= 1:
         rost = np.clip((_rauschen(47, n, 96, 96) - (0.905 - 0.035 * st)) * 7, 0, 1) * 0.8
-        a = a * (1 - rost[..., None]) + np.array([104, 60, 34], np.float32) * rost[..., None]; ro = ro + 90 * rost; me = me * (1 - rost)
-    nm = _scan("Metal063", "NormalGL", n); nm = np.array([128, 128, 255], np.float32) * 0.7 + nm * 0.3
-    _M[key] = _mat("Blech_Anthrazit", a, nm, ro, me, 1.0, n)
+        a = a * (1 - rost[..., None]) + np.array([92, 54, 32], np.float32) * rost[..., None]; ro = ro + 90 * rost; me = me * (1 - rost)
+    if falz: a = a * 1.09; ro = ro - 8                                   # Falz: eigener Zuschnitt, minimal heller
+    _M[key] = _mat("Blech_Falz" if falz else "Blech_Anthrazit", a, nm, np.clip(ro, 0, 250), me, 1.0, n)
     return _M[key]
+
+
+def bahn():
+    """Bitumenbahn: dunkelgrau, koernig, unten angestaubt."""
+    if "bahn" not in _M:
+        n = 256; korn = _rauschen(61, n, 128, 128); y = 1 - (np.arange(n) + 0.5)[:, None] / n
+        a = np.array([52, 50, 47], np.float32) * (1 + (korn - 0.5) * 0.5)[..., None]
+        st = np.clip(1 - y / 0.04, 0, 1) * (0.35 + 0.5 * _rauschen(63, n, 20, 20))
+        a = a * (1 - st[..., None]) + np.array([104, 94, 74], np.float32) * st[..., None]
+        _M["bahn"] = _mat("Dichtung_Gummi", a, np.tile(np.array([128, 128, 255], np.float32), (n, n, 1)), np.full((n, n), 225.0), 0.0, 1.0, n)
+    return _M["bahn"]
+
+
+def silikon():
+    if "sil" not in _M:
+        n = 256; w = np.clip((_rauschen(67, n, 40, 40) - 0.45) * 2.2, 0, 1) * 0.6
+        a = np.array([138, 136, 130], np.float32) * (1 + (_rauschen(69, n, 120, 120) - 0.5) * 0.12)[..., None]
+        a = a * (1 - w[..., None]) + np.array([80, 72, 58], np.float32) * w[..., None]
+        _M["sil"] = _mat("Fuge_Silikon", a, np.tile(np.array([128, 128, 255], np.float32), (n, n, 1)), 150 + 70 * w, 0.0, 1.0, n)
+    return _M["sil"]
 
 
 def zink(st):
@@ -219,8 +269,8 @@ def zieh(R, mat, B, profil, ua=0.0, ub=None, schritt=9.0, verform=None, deckel=(
 
 def schraube(R, mat_z, p, richtung):
     d = np.asarray(richtung, float)
-    R.tube(gummi(), p, p + d * 0.0022, 0.0068, segs=8, col=False)
-    R.tube(mat_z, p + d * 0.0022, p + d * 0.0062, 0.0046, segs=6, col=False)
+    R.tube(gummi(), p, p + d * 0.0022, 0.0068, segs=12, col=False)
+    R.tube(mat_z, p + d * 0.0022, p + d * 0.0062, 0.0046, segs=8, col=False)
 
 
 def brocken(R, mat, rng, c, g, nur_unten=True):
@@ -241,7 +291,7 @@ def _glocke(u, uc, w):
 
 # ------------------------------------------------------------------ Block
 F = Familie("ls_block_attika", varianten=list(PFADE), groessen=["1x1"], lagen=(), tiefe=0.39,
-            quellen=["ambientCG CC0: Plaster001, Concrete034, Metal063"])
+            quellen=["ambientCG CC0: Plaster001, Metal063, Concrete034"])
 
 
 @F.bauen
@@ -259,6 +309,8 @@ def baue(k):
     def rau(u, s=0.0): return float(np.interp((u * 17 + s * 9) % 63, np.arange(64), zack))
 
     def v_putz(u, s, y):
+        if y > 0.53 and st >= 2:                                  # Putzoberkante geht mit Delle/Bruch des Blechs nach unten (stoesst nicht durch)
+            y -= 0.066 * _glocke(u, uc, 0.21) if st == 2 else 0.16 * min(1.0, 1.7 * _glocke(u, uc, wb))
         if st == 3 and y > 0.15:
             tief = (0.19 if ecke else 0.25) * min(1.0, 1.6 * _glocke(u, uc, w * 0.95))
             if tief: y -= tief * min(1.0, (y - 0.15) / 0.392) * (0.55 + 0.75 * rau(u, s))
@@ -294,37 +346,36 @@ def baue(k):
     for a_, b_ in ([(0.0, luecke[0]), (luecke[1], B.L)] if luecke else [(0.0, B.L)]):
         zieh(R, MB, B, BLECH, a_, b_, schritt=(uc - 0.24, uc + 0.24, 0.045) if st >= 2 else 9.0, verform=v_blech if st >= 2 else None)
 
-    def ober(i, ua, ub, hub, mat, schritt=9.0):
-        """Aufgesetzter Blechstreifen (Stossblech/Fuge) dicht ueber der Aussenhaut."""
-        O = BL_AUSSEN
-        us = stationen(B, i, ua, ub, schritt); n = B.seg[i][5]
+    MF = blech(st, True)
+
+    def falz(i, um, du, hub, schritt_v=False):
+        """Erhabener Blechstreifen mit geschlossenen Flanken auf der Aussenhaut: du = Versatz entlang der Achse, hub = Hoehe je Versatz
+        (Raender 0,4 mm eingelassen, damit kein Spalt bleibt); die Enden an den Tropfkanten sind geschlossen."""
+        O = BL_AUSSEN; n = B.seg[i][5]; u0, u1 = B.seg[i][0], B.seg[i][1]
+
         def P(u, k_, h):
             s, y = O[k_]
             (ax, ay), (cx, cy) = O[max(k_ - 1, 0)], O[min(k_ + 1, len(O) - 1)]        # Profilnormale (nach aussen)
             dx, dy = cy - ay, ax - cx; l = math.hypot(dx, dy)
             s2, y2 = v_blech(u, s + h * dx / l, y + h * dy / l)
-            return B.pos(i, u, s2, y2)
-        for a_, b_ in zip(us, us[1:]):
+            return B.pos(i, min(max(u, u0), u1), s2, y2)
+        for (da, ha), (db, hb) in zip(zip(du, hub), zip(du[1:], hub[1:])):
+            a_, b_ = um + da, um + db
             for k_ in range(len(O) - 1):
                 s, y = O[k_]; q = O[k_ + 1]
-                hint = n * ((s + q[0]) / 2) + np.array([0.0, (y + q[1]) / 2 - 0.515, 0.0])
-                R.quad(mat, P(a_, k_, hub), P(b_, k_, hub), P(b_, k_ + 1, hub), P(a_, k_ + 1, hub), hint=hint)
-        t = B.seg[i][4]
-        for u, sg in ((us[0], -1), (us[-1], 1)):
-            for k_ in range(len(O) - 1):
-                R.quad(mat, P(u, k_, 0), P(u, k_, hub), P(u, k_ + 1, hub), P(u, k_ + 1, 0), hint=t * sg)
+                hint = n * (q[1] - y) + np.array([0.0, -(q[0] - s), 0.0])        # Profilnormale nach aussen (Profil laeuft von + nach -)
+                R.quad(MF, P(a_, k_, ha), P(b_, k_, hb), P(b_, k_ + 1, hb), P(a_, k_ + 1, ha), hint=hint)
+            for k_, sg in ((0, -1), (len(O) - 1, 1)):
+                R.quad(MF, P(a_, k_, -0.0004), P(b_, k_, -0.0004), P(b_, k_, hb), P(a_, k_, ha), hint=np.array([0.0, -1.0, 0.0]))
 
-    if ecke:                                                    # Gehrungsfalz mit dunklen Dichtfugen beidseits der Diagonale
-        c0, sch = B.seg[0][1], 9.0
-        for i, sg in ((0, -1), (1, 1)):
-            for a_, b_, hub, mat in ((0.0, 0.009, 0.0035, MB), (0.0095, 0.0130, 0.0024, gummi())):
-                ober(i, min(c0 + sg * a_, c0 + sg * b_), max(c0 + sg * a_, c0 + sg * b_), hub, mat, sch)
-    else:                                                       # Stossblech 6 cm mit dunklen Dichtfugen
+    if ecke:                                                    # Gehrung: ein feiner Falz (2,8 mm) ueber die Diagonale, ohne Fuge
+        c0 = B.seg[0][1]
+        falz(0, c0, (-0.009, -0.005, 0.0), (-0.0004, 0.0021, 0.0028))
+        falz(1, c0, (0.0, 0.005, 0.009), (0.0028, 0.0021, -0.0004))
+    else:                                                       # Stosslasche 6 cm, buendig auf der Platte
         uj = {"gerade": 0.76, "gerade_b": 0.24, "ende_links": 0.58, "ende_rechts": 0.13}[v]
         if not (luecke and luecke[0] - 0.05 < uj < luecke[1] + 0.05):
-            sch = 0.03 if st >= 2 else 9.0
-            ober(0, uj - 0.03, uj + 0.03, 0.0035, MB, sch)
-            for e in (-0.0335, 0.0305): ober(0, uj + e, uj + e + 0.003, 0.0012, gummi(), 9.0)
+            falz(0, uj, (-0.031, -0.028, -0.010, 0.010, 0.028, 0.031), (-0.0004, 0.0024, 0.0030, 0.0030, 0.0024, -0.0004))
 
     # Endkappe
     ende = {"ende_links": 0.0, "ende_rechts": B.L}.get(v)
@@ -332,8 +383,9 @@ def baue(k):
         kappe = BL_AUSSEN
         sg = -1 if ende == 0.0 else 1
         t = B.seg[0][4]; x0 = B.pos(0, ende, 0, 0)
-        for tri in _ohren(kappe):
-            R.tri(MB, *[x0 + t * sg * 0.004 + B.seg[0][5] * kappe[j][0] + np.array([0, kappe[j][1], 0]) for j in tri], hint=t * sg)
+        for tri in _ohren(kappe):                              # beide Seiten: von unten keine Durchsicht in die Kappe
+            for d_ in (0.004, -0.004):
+                R.tri(MB, *[x0 + t * sg * d_ + B.seg[0][5] * kappe[j][0] + np.array([0, kappe[j][1], 0]) for j in tri], hint=t * sg * d_)
         for j in range(len(kappe)):
             p, q = kappe[j], kappe[(j + 1) % len(kappe)]
             P = [x0 + t * sg * d + B.seg[0][5] * pt[0] + np.array([0, pt[1], 0]) for d, pt in ((-0.004, p), (0.004, p), (0.004, q), (-0.004, q))]
@@ -345,7 +397,8 @@ def baue(k):
     def v_leiste(u, s, y):
         if st >= 2: y -= (0.022 if st == 2 else 0.06) * _glocke(u, uc, 0.22); s -= (0.008 if st == 2 else 0.03) * _glocke(u, uc, 0.22)
         return s, y
-    zieh(R, gummi(), B, BAHN, schritt=9.0)
+    zieh(R, bahn(), B, BAHN, schritt=9.0)
+    zieh(R, silikon(), B, SILIKON, schritt=9.0)
     zieh(R, MZ, B, LEISTE, schritt=(uc - 0.22, uc + 0.22, 0.073) if st >= 2 else 9.0, verform=v_leiste if st >= 2 else None)
 
     # Schrauben: Leiste und Blechschenkel auf der Dachseite
@@ -353,7 +406,7 @@ def baue(k):
     else: stellen = [(0, 0.16 * B.L), (0, 0.85 * B.L)]
     for j, (i, u) in enumerate(stellen):
         n = B.seg[i][5]
-        for s, y, vf in ((-0.166, 0.0965, v_leiste), (-0.1935, 0.492, v_blech)):
+        for s, y, vf in ((-0.160, 0.0955, v_leiste), (-0.1935, 0.492, v_blech)):
             if st >= 2 and j == 1 and y < 0.2: continue                 # Schraube fehlt
             if luecke and y > 0.2 and luecke[0] - 0.02 < u < luecke[1] + 0.02: continue
             s2, y2 = vf(u, s, y)
@@ -382,7 +435,9 @@ def baue(k):
             if st == 3 and y0 > 0.4: continue
             E = np.array([p + n * q for p in (a_, b_) for q in (-s, s)])
             R.cols.append(("box", (E[:, 0].min(), E[:, 0].max(), y0, y1, E[:, 2].min(), E[:, 2].max())))
-    masse = dict(hoehe_m=0.582, wand_m=0.28, blech_m=0.388)
+    glaetten(R, [MB, MF, MZ], 40.0)
+    glaetten(R, [bruch()], 50.0)
+    masse = dict(hoehe_m=0.582, wand_m=0.28, blech_m=0.388, textur_quelle="fab-angeglichen:Plaster001 (Putz), fab-angeglichen:Metal063 (Blech); cc0:Concrete034 (Bruch), cc0:Metal063 (Zink)")
     return Teil(R, extras=masse)
 
 

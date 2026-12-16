@@ -3,8 +3,8 @@
   "ls_block_attika_gerade_1x1": {
    "masse_m": [
     1.0,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "heil",
    "variante": "gerade",
@@ -15,8 +15,8 @@
   "ls_block_attika_gerade_1x1_verwittert": {
    "masse_m": [
     1.0,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "verwittert",
    "variante": "gerade",
@@ -27,8 +27,8 @@
   "ls_block_attika_gerade_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "beschaedigt",
    "variante": "gerade",
@@ -39,7 +39,7 @@
   "ls_block_attika_gerade_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.582,
+    0.581,
     0.853
    ],
    "zustand": "zerstoert",
@@ -51,8 +51,8 @@
   "ls_block_attika_gerade_b_1x1": {
    "masse_m": [
     1.0,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "heil",
    "variante": "gerade_b",
@@ -63,8 +63,8 @@
   "ls_block_attika_gerade_b_1x1_verwittert": {
    "masse_m": [
     1.0,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "verwittert",
    "variante": "gerade_b",
@@ -75,8 +75,8 @@
   "ls_block_attika_gerade_b_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "beschaedigt",
    "variante": "gerade_b",
@@ -87,7 +87,7 @@
   "ls_block_attika_gerade_b_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.582,
+    0.581,
     0.857
    ],
    "zustand": "zerstoert",
@@ -98,9 +98,9 @@
   },
   "ls_block_attika_aussenecke_1x1": {
    "masse_m": [
-    0.697,
-    0.585,
-    0.697
+    0.696,
+    0.584,
+    0.696
    ],
    "zustand": "heil",
    "variante": "aussenecke",
@@ -110,9 +110,9 @@
   },
   "ls_block_attika_aussenecke_1x1_verwittert": {
    "masse_m": [
-    0.697,
-    0.585,
-    0.697
+    0.696,
+    0.584,
+    0.696
    ],
    "zustand": "verwittert",
    "variante": "aussenecke",
@@ -122,9 +122,9 @@
   },
   "ls_block_attika_aussenecke_1x1_beschaedigt": {
    "masse_m": [
-    0.697,
-    0.585,
-    0.697
+    0.696,
+    0.584,
+    0.696
    ],
    "zustand": "beschaedigt",
    "variante": "aussenecke",
@@ -134,8 +134,8 @@
   },
   "ls_block_attika_aussenecke_1x1_zerstoert": {
    "masse_m": [
-    0.725,
-    0.585,
+    0.724,
+    0.584,
     0.857
    ],
    "zustand": "zerstoert",
@@ -147,7 +147,7 @@
   "ls_block_attika_innenecke_1x1": {
    "masse_m": [
     0.7,
-    0.585,
+    0.584,
     0.7
    ],
    "zustand": "heil",
@@ -159,7 +159,7 @@
   "ls_block_attika_innenecke_1x1_verwittert": {
    "masse_m": [
     0.7,
-    0.585,
+    0.584,
     0.7
    ],
    "zustand": "verwittert",
@@ -171,7 +171,7 @@
   "ls_block_attika_innenecke_1x1_beschaedigt": {
    "masse_m": [
     0.7,
-    0.585,
+    0.584,
     0.7
    ],
    "zustand": "beschaedigt",
@@ -183,7 +183,7 @@
   "ls_block_attika_innenecke_1x1_zerstoert": {
    "masse_m": [
     0.7,
-    0.585,
+    0.584,
     0.999
    ],
    "zustand": "zerstoert",
@@ -195,8 +195,8 @@
   "ls_block_attika_ende_links_1x1": {
    "masse_m": [
     0.7,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "heil",
    "variante": "ende_links",
@@ -207,8 +207,8 @@
   "ls_block_attika_ende_links_1x1_verwittert": {
    "masse_m": [
     0.7,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "verwittert",
    "variante": "ende_links",
@@ -219,8 +219,8 @@
   "ls_block_attika_ende_links_1x1_beschaedigt": {
    "masse_m": [
     0.7,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "beschaedigt",
    "variante": "ende_links",
@@ -231,8 +231,8 @@
   "ls_block_attika_ende_links_1x1_zerstoert": {
    "masse_m": [
     0.7,
-    0.582,
-    0.864
+    0.581,
+    0.863
    ],
    "zustand": "zerstoert",
    "variante": "ende_links",
@@ -243,8 +243,8 @@
   "ls_block_attika_ende_rechts_1x1": {
    "masse_m": [
     0.7,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "heil",
    "variante": "ende_rechts",
@@ -255,8 +255,8 @@
   "ls_block_attika_ende_rechts_1x1_verwittert": {
    "masse_m": [
     0.7,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "verwittert",
    "variante": "ende_rechts",
@@ -267,8 +267,8 @@
   "ls_block_attika_ende_rechts_1x1_beschaedigt": {
    "masse_m": [
     0.7,
-    0.585,
-    0.397
+    0.584,
+    0.396
    ],
    "zustand": "beschaedigt",
    "variante": "ende_rechts",
@@ -279,7 +279,7 @@
   "ls_block_attika_ende_rechts_1x1_zerstoert": {
    "masse_m": [
     0.7,
-    0.582,
+    0.581,
     0.855
    ],
    "zustand": "zerstoert",
