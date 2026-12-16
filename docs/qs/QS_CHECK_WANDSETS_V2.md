@@ -276,3 +276,9 @@ Nachweis `bilder_wandsets_v3/beton_kanten_400.png` (vorher/nachher, 400 %). Quel
 - Alu-Sohlbank matt (Rauheit 0,52, leichtes Schmutzrauschen).
 - Klinker: Haarlinie in Grenzsteinen (beide Haelften verschieden tief) in p21 behoben.
 - Offen: Release-Leistungsmessung.
+
+## Nachtrag v31 (16.12.) – Laibung Beton, Fernbild (Master v19 Kap. 04d)
+- Laibung neben Fenstern (= Seitenflaechen der Nachbarbloecke, Material ls_mauergrund) bekommt beim Beton denselben Sichtbeton-Shader (`BetonKern`).
+- Stahlbeton: Zeilenhelligkeit des Scans layers_02 angeglichen; die waagrechten dunklen Baender auf 10 m sind weg.
+- Fernbilder 10 m in `bilder_wandsets_v3/beton_lords_wahl.png`. Spielnachweis: `r_beton.tscn`, `r_gross.tscn`. Quellenpruefung: keine neuen Quellen.
+- Offen: Release-Leistungsmessung; Sturzunterseite noch gegenpruefen.

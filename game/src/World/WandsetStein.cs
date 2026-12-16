@@ -66,10 +66,10 @@ public static class WandsetStein
         return sm == null ? 0 : LaibungSetzen(fenster, sm);
     }
 
-    /// <summary>Wie oben, aber nach Wandart ("klinker", "stahlbeton"); "putz" oder unbekannt = nichts tun.</summary>
+    /// <summary>Wie oben, aber nach Wandart ("klinker", "beton", "stahlbeton"); "putz" oder unbekannt = nichts tun.</summary>
     public static int LaibungBelegen(Node fenster, string wandArt)
     {
-        if (Aus || fenster == null || (wandArt != "klinker" && wandArt != "stahlbeton")) return 0;
+        if (Aus || fenster == null || (wandArt != "klinker" && wandArt != "stahlbeton" && wandArt != "beton")) return 0;
         string pf = $"res://assets/neue_bloecke/ls_block_wandset_{wandArt}_voll_1x1.glb";
         if (!ResourceLoader.Exists(pf)) return 0;
         var ref_ = GD.Load<PackedScene>(pf).Instantiate();
@@ -131,6 +131,15 @@ public static class WandsetStein
         return _beton[scan] = m;
     }
 
+    /// <summary>Kern-/Seitenflaechen eines Betonblocks (sichtbar als Laibung neben Fenstern und an Wandenden): derselbe Sichtbeton statt dunklem Mauergrund.</summary>
+    static ShaderMaterial BetonKern(Mesh mesh, string name)
+    {
+        if (name == null || !name.StartsWith("ls_mauergrund")) return null;
+        for (int s = 0; s < mesh.GetSurfaceCount(); s++)
+            if (BetonBlock(mesh.SurfaceGetMaterial(s)?.ResourceName) is { } m) return m;
+        return null;
+    }
+
     /// <summary>Alu-Sohlbank: stumpfer (Rauheit 0,52) mit Schmutz-/Kratzerrauschen statt glatter Flaeche.</summary>
     static StandardMaterial3D Sohlbank(string name)
     {
@@ -182,6 +191,7 @@ public static class WandsetStein
             {
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
                 if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; continue; }
+                if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
                 if (Sohlbank(bm.ResourceName) is { } bank) { mi.SetSurfaceOverrideMaterial(s, bank); n++; continue; }
                 var m = Namen.Match(bm.ResourceName ?? "");
                 if (!m.Success) continue;
