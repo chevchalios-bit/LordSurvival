@@ -79,7 +79,7 @@ public static class DekoModelle
         var n = sc.Instantiate<Node3D>();
         KollisionsnetzeAusblenden(n);
         n.Name = $"Deko_{id}";
-        n.Position = foot;
+        n.Position = foot + new Basis(Vector3.Up, yaw) * n.Position;
         n.Rotation = new Vector3(0, yaw, 0);
         parent.AddChild(n);
         return n;
@@ -93,7 +93,7 @@ public static class DekoModelle
         if (sc == null) return null;
         var n = sc.Instantiate<Node3D>();
         KollisionsnetzeAusblenden(n);
-        n.Name = $"Deko_{id}"; n.Position = foot; n.Rotation = new Vector3(0, yaw, 0);
+        n.Name = $"Deko_{id}"; n.Position = foot + new Basis(Vector3.Up, yaw) * n.Position; n.Rotation = new Vector3(0, yaw, 0);   // Lage _vorn/_hinten steckt als Verschiebung in der GLB-Wurzel
         foreach (var g in n.FindChildren("*", "GeometryInstance3D", true, false)) { var gi = (GeometryInstance3D)g; gi.VisibilityRangeEnd = 40f; if (part.size.Y < 0.5f) gi.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; }   // Innenleben ab 40 m aus, Kleinkram < 0,5 m ohne Schatten (Liste P)
         parent.AddChild(n);
         return n;
@@ -118,6 +118,12 @@ public static class DekoModelle
     }
     static bool IstKollisionsnetz(MeshInstance3D m) { foreach (var k in m.GetChildren()) if (k is StaticBody3D) return true; return false; }
 
+    /// <summary>Geladene Szenen freigeben (Tests über tausende Blöcke: sonst bleiben alle Texturen im RAM).</summary>
+    internal static void CacheLeeren()
+    {
+        foreach (var s in _scenes.Values) s?.Dispose();
+        _scenes.Clear(); GC.Collect(); GC.WaitForPendingFinalizers();
+    }
     /// <summary>Gibt es das Teil im Deko-Satz?</summary>
     public static bool HasId(string id) => Load() && _parts.ContainsKey(id);
     /// <summary>Alle Teile mit Maß (B × H × T): Varianten-Tausch für S-Vielfalt (Bauernhaus nach Musterhaus, POI-Bauer 1).</summary>

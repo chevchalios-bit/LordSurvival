@@ -67,7 +67,8 @@ public static class ContainerBloeckeTest
                     if (!e.TryGetProperty("animiert", out var a)) continue;
                     var pfad = e.GetProperty("pfad").GetString();
                     if (!Godot.ResourceLoader.Exists(pfad)) { fehlt++; continue; }
-                    var szene = Godot.ResourceLoader.Load<Godot.PackedScene>(pfad).Instantiate<Godot.Node3D>();
+                    using var ps = Godot.ResourceLoader.Load<Godot.PackedScene>(pfad); var szene = ps.Instantiate<Godot.Node3D>();   // Szene gleich wieder freigeben (RAM)
+                    if (n % 20 == 19) { System.GC.Collect(); System.GC.WaitForPendingFinalizers(); }
                     try
                     {
                         n++;

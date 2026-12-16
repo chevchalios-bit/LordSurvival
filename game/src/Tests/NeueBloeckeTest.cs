@@ -14,6 +14,15 @@ namespace LordSurvival.Tests;
 public static class NeueBloeckeTest
 {
     /// <summary>Transform von n relativ zu wurzel (die Knoten stehen im Test nicht im Baum, GlobalTransform ginge nicht).</summary>
+    static int _geladen;
+    /// <summary>Wie PlaceId, hält aber immer nur ein Modell: das vorige wird gelöscht, alle 40 der Szenen-Cache geleert.</summary>
+    static Godot.Node3D Einzeln(Godot.Node3D host, string id, float yaw)
+    {
+        foreach (var k in host.GetChildren()) k.Free();
+        if (++_geladen % 40 == 0) DekoModelle.CacheLeeren();
+        return DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, yaw);
+    }
+
     static Godot.Transform3D ZuWurzel(Godot.Node3D n, Godot.Node wurzel)
     {
         var t = Godot.Transform3D.Identity; Godot.Node p = n;
@@ -82,7 +91,7 @@ public static class NeueBloeckeTest
                 var nur = (System.Environment.GetEnvironmentVariable("LS_BLOECKE") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);   // gezielt prüfen: Namensteile, spart RAM (alle Modelle = 4,7 GB)
                 foreach (var id in DekoModelle.NeueBloeckeIds().Where(i => nur.Length == 0 || nur.Any(i.Contains)).Where(DekoModelle.IstVorhanden).OrderBy(x => x, StringComparer.Ordinal))
                 {
-                    var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); n++;
+                    var node = Einzeln(host, id, 0f); n++;
                     if (node == null) { errs.Add("null " + id); continue; }
                     var gis = node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>().ToList();
                     if (gis.Count == 0) { errs.Add("kein Netz " + id); continue; }
@@ -91,12 +100,36 @@ public static class NeueBloeckeTest
                     Godot.Aabb box = default; bool first = true;
                     foreach (var mi in gis) { var a = ZuWurzel(mi, node) * mi.GetAabb(); box = first ? a : box.Merge(a); first = false; }
                     var size = DekoModelle.Teile().First(t => t.id == id).size;
-                    if (box.Position.Y < -0.05f) errs.Add($"{id}: Ursprung y {box.Position.Y:0.00}");
+                    float tief = id.Contains("_luke_") || id.Contains("_schachtdeckel_") || id.EndsWith("_zerstoert", StringComparison.Ordinal) ? -0.07f : -0.05f;   // Bodeneinbauten (Rahmen) und Schutt dürfen 7 cm in den Boden
+                    if (box.Position.Y < tief) errs.Add($"{id}: Ursprung y {box.Position.Y:0.00}");
                     if (Math.Abs(box.Size.X - size.X) > 0.15f || Math.Abs(box.Size.Y - size.Y) > 0.15f || Math.Abs(box.Size.Z - size.Z) > 0.15f) errs.Add($"{id}: Maß {box.Size} statt {size}");
                 }
             }
             finally { host.Free(); }
             return (errs.Count == 0, errs.Count == 0 ? $"{n} Modelle geprüft" : string.Join(" | ", errs.Take(6)) + $" ({errs.Count} Befunde)");
+        });
+        Try("Neue Blöcke: Lage _vorn/_mitte bleibt beim Platzieren erhalten (Verschiebung in der GLB-Wurzel, mit Drehung)", () =>
+        {
+            var host = new Godot.Node3D(); var errs = new List<string>(); int n = 0;
+            try
+            {
+                foreach (var vorn in DekoModelle.NeueBloeckeIds().Where(i => i.StartsWith("ls_block_schild_", StringComparison.Ordinal) && i.EndsWith("_vorn", StringComparison.Ordinal)).OrderBy(x => x, StringComparer.Ordinal).Take(6))
+                {
+                    var mitte = vorn[..^5] + "_mitte";
+                    if (!DekoModelle.IstVorhanden(vorn) || !DekoModelle.IstVorhanden(mitte)) continue;
+                    float Z(string id, float yaw)
+                    {
+                        var node = Einzeln(host, id, yaw); float sum = 0; int c = 0;
+                        foreach (var mi in node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>().Where(m => m.Visible)) { var a = ZuWurzel(mi, node) * mi.GetAabb(); var mid = a.Position + a.Size / 2f; sum += yaw == 0f ? mid.Z : mid.X; c++; }
+                        return sum / Math.Max(1, c);
+                    }
+                    n++;
+                    foreach (var yaw in new[] { 0f, MathF.PI / 2f })
+                        if (Z(vorn, yaw) - Z(mitte, yaw) < 0.2f) errs.Add($"{vorn} (yaw {yaw:0.0}): {Z(vorn, yaw):0.00} statt vor {Z(mitte, yaw):0.00}");
+                }
+            }
+            finally { host.Free(); }
+            return (n > 0 && errs.Count == 0, errs.Count == 0 ? $"{n} Paare geprüft" : string.Join(" | ", errs.Take(4)));
         });
         Try("Neue Blöcke: Lampen haben Leucht-Marker ls_light und braucht_strom, Stahl-/Schwertore braucht_strom (Lord 15.12., Master S21)", () =>
         {
@@ -114,7 +147,7 @@ public static class NeueBloeckeTest
                     bool bs = kv.Value.TryGetProperty("braucht_strom", out var b) && b.GetBoolean();
                     if (!bs || !kv.Value.TryGetProperty("licht", out var li) || !li.TryGetProperty("reichweite_m", out _)) { errs.Add("Index " + kv.Name); continue; }
                     if (!DekoModelle.IstVorhanden(kv.Name)) continue;
-                    var node = DekoModelle.PlaceId(host, kv.Name, Godot.Vector3.Zero, 0f);
+                    var node = Einzeln(host, kv.Name, 0f);
                     if (node == null || node.FindChild("ls_light", true, false) == null) errs.Add("kein ls_light " + kv.Name);
                 }
                 foreach (var kv in doc.RootElement.GetProperty("teile").EnumerateObject())
@@ -140,13 +173,13 @@ public static class NeueBloeckeTest
                     if (!kv.Value.TryGetProperty("kurbel", out var k) || !k.TryGetProperty("umdrehungen_gesamt", out var u) || u.GetInt32() < 1 || !k.TryGetProperty("kurbel_sekunden_pro_umdrehung", out var s) || s.GetSingle() <= 0f
                         || !k.TryGetProperty("modell", out var mo) || !teile.TryGetProperty(mo.GetString(), out _)) { errs.Add("Kurbeldaten " + kv.Name); continue; }
                     if (!DekoModelle.IstVorhanden(kv.Name)) continue;
-                    var node = DekoModelle.PlaceId(host, kv.Name, Godot.Vector3.Zero, 0f);
+                    var node = Einzeln(host, kv.Name, 0f);
                     if (node == null || node.FindChild("ls_crank_mount", true, false) == null) errs.Add("kein ls_crank_mount " + kv.Name);
                 }
                 foreach (var id in new[] { "ls_block_tor_handkurbel_klein_1x1", "ls_block_tor_handkurbel_klein_verbogen_1x1", "ls_block_tor_handkurbel_gross_1x1", "ls_block_tor_handkurbel_gross_verbogen_1x1" })
                 {
                     if (!DekoModelle.IstVorhanden(id)) { errs.Add("fehlt " + id); continue; }
-                    var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); nm++;
+                    var node = Einzeln(host, id, 0f); nm++;
                     foreach (var nn in new[] { "ls_crank_pivot", "ls_crank_grip", "ls_crank_hold" }) if (node.FindChild(nn, true, false) == null) errs.Add($"{id}: {nn} fehlt");
                     var ap = node.FindChildren("*", "AnimationPlayer", true, false).Cast<Godot.AnimationPlayer>().FirstOrDefault();
                     string key = ap?.GetAnimationList().FirstOrDefault(a => a.ToString().EndsWith("crank_turn")) ?? "";
@@ -165,7 +198,7 @@ public static class NeueBloeckeTest
                 foreach (var id in new[] { "ls_block_rolltor_4x3", "ls_block_rolltor_7x4" })
                 {
                     if (!DekoModelle.IstVorhanden(id)) continue;
-                    var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); n++;
+                    var node = Einzeln(host, id, 0f); n++;
                     if (node == null) { errs.Add("null " + id); continue; }
                     var ap = node.FindChildren("*", "AnimationPlayer", true, false).Cast<Godot.AnimationPlayer>().FirstOrDefault();
                     if (ap == null) { errs.Add("kein AnimationPlayer " + id); continue; }
