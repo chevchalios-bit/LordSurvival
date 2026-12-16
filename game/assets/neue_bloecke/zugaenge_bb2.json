@@ -84274,8 +84274,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84284,7 +84284,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_mitte_verwittert": {
@@ -84305,8 +84305,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84315,7 +84315,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_mitte_beschaedigt": {
@@ -84336,8 +84336,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84346,7 +84346,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_mitte_zerstoert": {
@@ -84363,8 +84363,8 @@
    "bauart": "tor_3x2",
    "remaster_von_alt": true,
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84392,8 +84392,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "aussen",
    "quellen": [
@@ -84402,7 +84402,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.693,
+   "schwenkraum_m": 1.377,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_vorn_verwittert": {
@@ -84423,8 +84423,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "aussen",
    "quellen": [
@@ -84433,7 +84433,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.693,
+   "schwenkraum_m": 1.377,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_vorn_beschaedigt": {
@@ -84454,8 +84454,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "aussen",
    "quellen": [
@@ -84464,7 +84464,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.693,
+   "schwenkraum_m": 1.377,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_vorn_zerstoert": {
@@ -84481,8 +84481,8 @@
    "bauart": "tor_3x2",
    "remaster_von_alt": true,
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "aussen",
    "quellen": [
@@ -84510,8 +84510,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84520,7 +84520,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_hinten_verwittert": {
@@ -84541,8 +84541,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84551,7 +84551,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_hinten_beschaedigt": {
@@ -84572,8 +84572,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84582,7 +84582,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x2_hinten_zerstoert": {
@@ -84599,8 +84599,8 @@
    "bauart": "tor_3x2",
    "remaster_von_alt": true,
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84628,8 +84628,8 @@
     "close"
    ],
    "oeffnung_licht": [
-    2.598,
-    1.87
+    2.538,
+    1.84
    ],
    "aufschlag": "innen",
    "quellen": [
@@ -84638,7 +84638,7 @@
    "ruhelage": "zu",
    "dauer_s": 3.0,
    "oeffnet": "drehen",
-   "schwenkraum_m": 1.705,
+   "schwenkraum_m": 1.39,
    "textur_quelle": "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunkertor_doppel_3x3_mitte": {
