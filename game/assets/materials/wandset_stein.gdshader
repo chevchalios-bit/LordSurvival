@@ -458,9 +458,10 @@ void fragment() {
 			float zeile = fract(t.y) * 2048.0, brett = floor(t.y) * 9.0, ab = 2048.0;
 			const float FUGEN[9] = { 14.0, 249.0, 429.0, 653.0, 889.0, 1128.0, 1361.0, 1595.0, 1828.0 };
 			for (int i = 0; i < 9; i++) { if (zeile >= FUGEN[i]) brett += 1.0; ab = min(ab, abs(zeile - FUGEN[i])); }
-			c *= 1.0 + (h31(vec3(brett, 5.0, 9.0)) - 0.5) * 0.16;
+			c *= 1.0 + (h31(vec3(brett, 5.0, 9.0)) - 0.5) * 0.28;                  // linear +-14 % = sichtbar etwa +-6 %
 			float breite = max(4.0, fwidth(t.y) * 2048.0);
-			c *= 1.0 - (1.0 - smoothstep(0.0, breite, ab)) * (0.12 + 0.10 * fern) * clamp(12.0 / breite, 0.35, 1.0);
+			c *= 1.0 - (1.0 - smoothstep(0.0, breite, ab)) * (0.26 + 0.10 * fern) * clamp(12.0 / breite, 0.35, 1.0);
+				c *= 1.0 + smoothstep(0.6 * breite, 1.2 * breite, ab) * (1.0 - smoothstep(1.2 * breite, 2.4 * breite, ab)) * 0.10 * clamp(12.0 / breite, 0.35, 1.0);   // heller Grat neben der Fuge
 		}
 		c *= 1.0 - stoss * 0.22;                                              // Brettstoss
 		if (beton_verw < 0.5 && art < 0.5 && an.y < 0.5) {
@@ -485,7 +486,7 @@ void fragment() {
 			float u = an.z > 0.5 ? wpos.x : wpos.z;
 			vec2 fuv = vec2(u, -wpos.y) / 7.0 + vec2(h31(vec3(ebene, 2.0, 5.0)), h31(vec3(ebene, 7.0, 1.0)));
 			float fk = dot(textureGrad(b_albv, fuv, dFdx(fuv) * 3.0, dFdy(fuv) * 3.0).rgb - textureLod(b_albv, fuv, 20.0).rgb, vec3(0.333));
-			c *= 1.0 + clamp(fk * 1.6, -0.13, 0.08) + (vn(wpos * 0.35) - 0.5) * 0.08;
+			c *= 1.0 + clamp(fk * 2.6, -0.20, 0.16) + (vn(wpos * 0.35) - 0.5) * 0.10;
 			if (an.y < 0.5) {
 				float oben = oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0;
 				c *= verwitterung(u, wpos.y, oben, ebene);

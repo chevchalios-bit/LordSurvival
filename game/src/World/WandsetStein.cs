@@ -205,6 +205,17 @@ public static class WandsetStein
         return _pvc = new StandardMaterial3D { ResourceName = "ls_pvc_weiss_matt", AlbedoColor = new Color(0.82f, 0.82f, 0.80f), AlbedoTexture = tex,
             Roughness = 0.45f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(1.6f, 1.6f, 1.6f) };
     }
+    static readonly Dictionary<string, BaseMaterial3D> _profil = new();
+    /// <summary>Weisse Fensterprofile (ls_pvcprofil_*): Albedo von 222 auf etwa 205 daempfen, damit sie aus der Ferne nicht fast weiss wirken.</summary>
+    static BaseMaterial3D PvcProfil(BaseMaterial3D bm)
+    {
+        string name = bm.ResourceName;
+        if (name == null || !name.StartsWith("ls_pvcprofil")) return null;
+        if (_profil.TryGetValue(name, out var m)) return m;
+        m = (BaseMaterial3D)bm.Duplicate();
+        m.AlbedoColor = bm.AlbedoColor * new Color(0.92f, 0.92f, 0.92f);
+        return _profil[name] = m;
+    }
     /// <summary>Beton-Wandset (Lords Wahl 16.12.): Sichtbeton-Shader in Weltkoordinaten (Schaltafeln 2,5 x 1,25 m); verwittert = concrete_wall_007.</summary>
     static ShaderMaterial BetonBlock(string name)
     {
@@ -238,8 +249,8 @@ public static class WandsetStein
         var rampe = new Gradient { Offsets = new[] { 0.25f, 0.75f }, Colors = new[] { new Color(0.90f, 0.89f, 0.86f), Colors.White } };
         var tex = new NoiseTexture2D { Width = 512, Height = 512, Seamless = true, GenerateMipmaps = true, ColorRamp = rampe,
             Noise = new FastNoiseLite { Seed = 5, Frequency = 0.008f, FractalOctaves = 4 } };
-        return _bank = new StandardMaterial3D { ResourceName = "ls_sohlbank_alu_matt", AlbedoColor = Color.Color8(128, 132, 136), AlbedoTexture = tex,
-            Roughness = 0.52f, Metallic = 0.6f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(1.4f, 1.4f, 1.4f) };
+        return _bank = new StandardMaterial3D { ResourceName = "ls_sohlbank_alu_matt", AlbedoColor = Color.Color8(122, 124, 127), AlbedoTexture = tex,
+            Roughness = 0.52f, Metallic = 0.3f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(1.4f, 1.4f, 1.4f) };
     }
 
     const string BetonOrdner = "res://assets/materials/beton/";
@@ -297,6 +308,7 @@ public static class WandsetStein
                 if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; if (BodenHoehe != null) { var bp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position; mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(bp.X, bp.Z)); } continue; }
                 if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
                 if (PvcWeiss(bm.ResourceName) is { } pvc) { mi.SetSurfaceOverrideMaterial(s, pvc); n++; continue; }
+                if (PvcProfil(bm) is { } profil) { mi.SetSurfaceOverrideMaterial(s, profil); n++; continue; }
                 if (Sohlbank(bm.ResourceName) is { } bank) { mi.SetSurfaceOverrideMaterial(s, bank); n++; continue; }
                 var m = Namen.Match(bm.ResourceName ?? "");
                 if (!m.Success) continue;

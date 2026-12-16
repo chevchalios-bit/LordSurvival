@@ -356,3 +356,9 @@ p99 hoechstens 3,6 ms, max 6,0 ms, 0 Bilder ueber 13,99 ms, 0 B je Bild. Draw Ca
 - **Noten (streng):** Stahlbeton 8,5 (ruhig, ohne Wiederholung, aus der Nähe etwas gleichförmig). Klinkerwand mit Fenster außen 9. Fenster innen 8 (Griff sehr fein, Innenputz glatt und hell). Glas 8,5.
 - **Bilder:** `bilder_wandsets_v3/handy_stahlbeton.jpg`, `bilder_fenster/handy_klinker_fenster.jpg` (5/20/50 m und innen/außen).
 - **P:** Release-Messung nach den Änderungen nicht gemacht (offen).
+
+## 16.12. spät – Nachbesserung Koordinator-Prüfung (Note vorher 8 / 8)
+
+- Stahlbeton: Brettstufen linear ±14 %, dunklere Fuge mit hellem Grat, Fleckung aus `concrete_wall_007` bis −20/+16 %. Kleckse nicht zurückgeholt. Aus 5/20 m sind die Brettbahnen sichtbar, aus 50 m nur schwach. Note 8,5.
+- Fenster: `ls_pvcprofil_*` fiel durch die Dämpfung (sie griff nur bei `ls_pvc_weiss`); jetzt Albedo ×0,92. Alu-Sohlbank Metallanteil 0,6 → 0,3, etwas dunkler. Aus 20 m weiterhin die hellsten Teile der Wand. Note 8,5.
+- Bilder 5/20/50 m: `bilder_wandsets_v3/handy_stahlbeton.jpg`, `bilder_fenster/handy_fenster_fern.jpg`. P (Release-Messung) offen.
