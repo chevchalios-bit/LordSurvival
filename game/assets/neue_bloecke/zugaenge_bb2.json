@@ -86502,7 +86502,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten.glb",
@@ -86540,7 +86540,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten_beschaedigt.glb",
@@ -86578,7 +86578,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten_verwittert.glb",
@@ -86616,7 +86616,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_hinten_zerstoert.glb",
@@ -86687,7 +86687,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte_beschaedigt.glb",
@@ -86725,7 +86725,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte_verwittert.glb",
@@ -86763,7 +86763,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_mitte_zerstoert.glb",
@@ -86834,7 +86834,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn_beschaedigt.glb",
@@ -86872,7 +86872,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn_verwittert.glb",
@@ -86910,7 +86910,7 @@
    ],
    "ruhelage": "zu",
    "dauer_s": 1.6,
-   "schwenkraum_m": 0.8
+   "schwenkraum_m": 0.82
   },
   "ls_block_bunker_luke_stahl_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1_vorn_zerstoert.glb",

@@ -15,77 +15,102 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 ID = "ls_block_bunker_luke_stahl_1x1"
 SOCKEL = {"vorn": 0.80, "mitte": 0.32, "hinten": -0.14}       # Oberkante Betonsockel (hinten: Ring sitzt im Boden)
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
-RR, RL, RI = 0.44, 0.39, 0.30  # Ringradius aussen, Deckelradius, Ring innen (= halbe Schachtweite)
+RR, RL, RI = 0.47, 0.38, 0.30  # Flanschradius aussen (alt: fast zellbreit), Deckeltrommel, Ring innen (= halbe Schachtweite)
 ZH = -0.41                   # Scharnierachse (Hinterkante)
+# Stahl wie alt (ls_r3_stahlplatte): neutrales Graugruen/Geschuetzgrau, KEIN Oliv. Gemessen am alten Spielbild der Luke (Deckel ~RGB 80/83/80
+# im Tageslicht, Lord 16.12. 19:44 "das Gruen ist nicht dasselbe wie beim Original").
+STAHL = (70, 77, 72)
 
 
 def mats(zust):
-    verw = zust != "heil"; r = {"heil": 0.35, "verwittert": 0.55, "beschaedigt": 0.6, "zerstoert": 0.75}[zust]
-    return dict(beton=PH.mat("concrete", 4.0, name="ls_luke_alt_beton%s" % ("_alt" if verw else ""), n=1024, metal=0.0, dunkel=1.0 if not verw else 0.88),
-                # Deckel im Militaer-Oliv wie alt (Lord 16.12. 19:20 "da fehlt noch das Gruen"), gleiche Werte wie Bunkertore (p44)
-                deckel=PH.mat("green_metal_rust", 2.0, name="ls_luke_alt_deckel_%s" % zust, n=1024, metal=0.0, rough_add=0.3, tint=PH.MILITAER_OLIV,
-                              dunkel=0.7, ruhig=0.0, rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6),
-                dunkel=PH.mat("metal_plate_02", 2.0, name="ls_luke_alt_ring%s" % ("_alt" if verw else ""), n=512, grau=0.7, dunkel=0.42,
-                              rost_von="rusty_metal_02", rost=r * 0.8, rost_fein=3, rost_ton=0.6),
-                # Alu-Handrad blank gebuerstet (Lord 19:20 "das schoene Alu-Rad oben drauf")
+    verw = zust != "heil"; r = {"heil": 0.3, "verwittert": 0.5, "beschaedigt": 0.55, "zerstoert": 0.7}[zust]
+    return dict(beton=PH.mat("concrete_layers_02", 2.5, name="ls_luke_alt_bretterbeton%s" % ("_alt" if verw else ""), n=1024, metal=0.0, dunkel=1.0 if not verw else 0.88),
+                deckel=PH.mat("metal_plate_02", 2.0, name="ls_luke_alt_stahl_%s" % zust, n=1024, metal=0.0, rough_add=0.15, tint=STAHL,
+                              dunkel=0.75, rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.55),
+                dunkel=PH.mat("metal_plate_02", 2.0, name="ls_luke_alt_riegel_%s" % zust, n=512, metal=0.0, rough_add=0.1, tint=STAHL,
+                              dunkel=0.62, rost_von="rusty_metal_02", rost=r * 0.9, rost_fein=3, rost_ton=0.55),
+                warn=PH.farbe("ls_luke_alt_warnstrich", (150, 147, 136), rough=0.75),
+                # Alu-Handrad blank (Lord 19:20 "das schoene Alu-Rad oben drauf")
                 blank=PH.mat("metal_plate_02", 1.0, name="ls_luke_alt_alu", n=512, grau=1.0, dunkel=1.9, metal=1.0, rough_add=-0.35, flach=0.6),
-                gummi=PH.farbe("ls_luke_alt_dichtung", (20, 20, 20), rough=0.85),
+                griff=PH.farbe("ls_luke_alt_griff", (22, 22, 22), rough=0.6),
                 schacht=PH.farbe("ls_luke_alt_schacht", (14, 14, 13), rough=0.95))
 
 
+def ring_flach(M, mat, r0, r1, y0, y1, n=48, col=True):
+    """Kreisring (oben, unten, aussen, innen) als Gitter mit glatten Mantelnormalen."""
+    a = np.linspace(0, 2 * math.pi, n + 1)
+    def kr(r, y): return [(r * math.cos(t), y, r * math.sin(t)) for t in a]
+    uv = lambda k: [[(t / (2 * math.pi) * 2 * math.pi * r1, j * 0.05) for t in a] for j in range(k)]
+    M.gitter(mat, [kr(r1, y1), kr(r1, y0)], uv(2), hint=None)                                                        # aussen
+    M.gitter(mat, [kr(r0, y0), kr(r0, y1)], uv(2), hint=None)                                                        # innen
+    for (y, sg) in ((y1, 1), (y0, -1)):
+        P = [kr(r0, y), kr(r1, y)]; UV = [[(p[0], p[2]) for p in row] for row in P]
+        M.gitter(mat, P, UV, hint=np.array((0, sg, 0.0)))
+    if col and r0 > 0.01:
+        for (x0, x1, z0, z1) in ((-r1, r1, -r1, -r0), (-r1, r1, r0, r1), (-r1, -r0, -r0, r0), (r0, r1, -r0, r0)):
+            M.cols.append(("box", (x0, x1, y0, y1, z0, z1)))
+
+
+def torus(M, mat, c, R, r, n=56, m=14):
+    """Handradkranz als echter Torus mit glatten Normalen (kein Reifen aus Rohrstuecken)."""
+    P = [[(c[0] + (R + r * math.cos(v)) * math.cos(u), c[1] + r * math.sin(v), c[2] + (R + r * math.cos(v)) * math.sin(u))
+          for u in np.linspace(0, 2 * math.pi, n + 1)] for v in np.linspace(2 * math.pi, 0, m + 1)]
+    UV = [[(u * R, v * r) for u in np.linspace(0, 2 * math.pi, n + 1)] for v in np.linspace(0, 2 * math.pi, m + 1)]
+    M.gitter(mat, P, UV)                      # v laeuft rueckwaerts: Normalen zeigen nach aussen (geprueft)
+
+
+def rot_y(a): c, s = math.cos(a), math.sin(a); return np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]])
+
+
 def sockel(M, m, yb):
-    h = RI                                                                                        # Einstiegsschacht (quadratisch, vom Ring ueberdeckt)
+    h = RI                                                                                        # Einstiegsschacht (quadratisch, vom Flansch ueberdeckt)
     if yb > 0:
         M.box(m["beton"], -0.5, 0.5, 0.0, yb, -0.5, -h, ch=0.02); M.box(m["beton"], -0.5, 0.5, 0.0, yb, h, 0.5, ch=0.02)
         M.box(m["beton"], -0.5, -h, 0.0, yb, -h, h, ch=0.02); M.box(m["beton"], h, 0.5, 0.0, yb, -h, h, ch=0.02)
-        M.box(m["schacht"], -h, h, 0.0, 0.004, -h, h, ch=0.0, col=False)                          # Schachtsohle dunkel (geht im Gebaeude tiefer)
-    n = 36                                                                                         # Stahlring als Kreisring (offen)
-    for k in range(n):
-        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        P = [(r * math.cos(a), r * math.sin(a)) for (r, a) in ((RI, a0), (RR, a0), (RR, a1), (RI, a1))]
-        for yy, sgn in ((yb + 0.05, 1), (yb - 0.02, -1)):
-            M.quad(m["dunkel"], *[(x, yy, z) for (x, z) in P], hint=np.array((0, sgn, 0.0)))
-        for (r, sgn) in ((RR, 1), (RI, -1)):
-            pa, pb = (r * math.cos(a0), r * math.sin(a0)), (r * math.cos(a1), r * math.sin(a1))
-            mid = np.array(((pa[0] + pb[0]) / 2, 0, (pa[1] + pb[1]) / 2)) * sgn
-            M.quad(m["dunkel"], (pa[0], yb - 0.02, pa[1]), (pb[0], yb - 0.02, pb[1]), (pb[0], yb + 0.05, pb[1]), (pa[0], yb + 0.05, pa[1]), hint=mid)
-    for (x0, x1, z0, z1) in ((-RR, RR, -RR, -RI), (-RR, RR, RI, RR), (-RR, -RI, -RI, RI), (RI, RR, -RI, RI)):
-        M.cols.append(("box", (x0, x1, yb - 0.02, yb + 0.05, z0, z1)))
-    for k in range(8):                                                                            # Riegelklauen auf dem Ring
-        a = 2 * math.pi * (k + 0.5) / 8; c, s = math.cos(a), math.sin(a)
-        if abs(s * RR - ZH) < 0.06 and s < 0: continue                                            # nicht unter dem Scharnier
-        mk = M.mark(); M.box(m["dunkel"], RL - 0.03, RR + 0.02, yb + 0.05, yb + 0.1, -0.035, 0.035, ch=0.006, col=False)
-        M.xform(mk, np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]), (0, 0, 0))
-    for x in (-0.14, 0.14):                                                                       # Scharnierboecke hinten
-        M.box(m["dunkel"], x - 0.05, x + 0.05, yb + 0.03, yb + 0.12, ZH - 0.06, ZH + 0.02, ch=0.008, col=False)
-    M.tube(m["blank"], (-0.2, yb + 0.09, ZH), (0.2, yb + 0.09, ZH), 0.016, segs=10, col=False)
+        M.box(m["schacht"], -h, h, 0.0, 0.004, -h, h, ch=0.0, col=False)                          # Schachtsohle dunkel
+    ring_flach(M, m["deckel"], RI, RR, yb - 0.02, yb + 0.03)                                        # breiter Flansch (alt: grosse flache Scheibe)
+    for k in range(8):                                                                            # Klemmbloecke aussen auf dem Flansch
+        a = 2 * math.pi * k / 8
+        if math.sin(a) * RR < ZH + 0.12: continue                                                 # nicht unter dem Scharnier
+        mk = M.mark(); M.box(m["dunkel"], RL + 0.005, RR - 0.005, yb + 0.03, yb + 0.075, -0.05, 0.05, ch=0.006, col=False)
+        M.xform(mk, rot_y(a), (0, 0, 0))
+    for x in (-0.16, 0.16):                                                                       # Scharnierboecke hinten
+        M.box(m["dunkel"], x - 0.05, x + 0.05, yb + 0.03, yb + 0.12, ZH - 0.05, ZH + 0.03, ch=0.008, col=False)
+    M.tube(m["dunkel"], (-0.22, yb + 0.09, ZH), (0.22, yb + 0.09, ZH), 0.018, segs=12, col=False)
 
 
 def deckel(m, zust, rng):
-    """Deckel lokal zur Scharnierachse (y=0 auf Achshoehe, z=0 = Achse; Deckelmitte bei z=-ZH)."""
-    D = Mesh(); cz = -ZH; y0 = -0.035
-    D.tube(m["deckel"], (0, y0, cz), (0, y0 + 0.06, cz), RL, segs=40)
-    D.tube(m["deckel"], (0, y0 + 0.06, cz), (0, y0 + 0.085, cz), RL - 0.08, segs=36, col=False)         # Kuppe
-    for k in range(8):                                                                                    # Riegelhebel auf dem Deckel
-        a = 2 * math.pi * (k + 0.5) / 8; c, s = math.cos(a), math.sin(a)
-        mk = D.mark(); D.box(m["dunkel"], 0.2, RL - 0.02, y0 + 0.06, y0 + 0.08, -0.018, 0.018, ch=0.004, col=False)
-        D.xform(mk, np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]), (0, 0, cz))
-    D.tube(m["dunkel"], (0, y0 + 0.085, cz), (0, y0 + 0.2, cz), 0.03, segs=14, col=False)               # Spindel
-    D.tube(m["blank"], (0, y0 + 0.17, cz), (0, y0 + 0.21, cz), 0.045, segs=16, col=False)                 # Nabe Alu
-    n = 32; yw = y0 + 0.2; rw = 0.21                                                                     # Handrad
-    for k in range(n):
-        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        D.tube(m["blank"], (rw * math.cos(a0), yw, cz + rw * math.sin(a0)), (rw * math.cos(a1), yw, cz + rw * math.sin(a1)), 0.017, segs=10, col=False)
-    for k in range(4):
+    """Deckel lokal zur Scharnierachse (y=0 auf Achshoehe, z=0 = Achse; Deckelmitte bei z=-ZH). Aufbau nach altem Spielbild:
+    Trommel mit Warnstrich-Band, 8 radiale Riegelbalken mit Klauen ueber den Rand, Nabe, Spindel, Alu-Handrad (Torus, 4 Speichen, Kurbelknauf)."""
+    D = Mesh(); cz = -ZH; y0 = -0.06; yt = y0 + 0.075
+    D.tube(m["deckel"], (0, y0, cz), (0, yt, cz), RL, segs=48, col=False)                          # Trommel (voll, mit Boden/Deckel)
+    D.tube(m["deckel"], (0, yt, cz), (0, yt + 0.012, cz), RL - 0.05, segs=44, col=False)           # Deckplatte leicht erhaben
+    for k in range(14):                                                                            # Warnstriche am Trommelmantel (alt: helle Striche)
+        a = 2 * math.pi * (k + 0.25) / 14; w = 0.045
+        mk = D.mark(); D.box(m["warn"], RL - 0.002, RL + 0.003, y0 + 0.028, y0 + 0.05, -w / 2, w / 2, ch=0.0, col=False)
+        D.xform(mk, rot_y(a), (0, 0, cz))
+    for k in range(8):                                                                             # radiale Riegelbalken + Klaue ueber den Rand
+        a = 2 * math.pi * k / 8
+        mk = D.mark()
+        D.box(m["dunkel"], 0.075, RL + 0.02, yt + 0.012, yt + 0.045, -0.024, 0.024, ch=0.005, col=False)
+        D.box(m["dunkel"], RL - 0.01, RL + 0.03, yt - 0.025, yt + 0.045, -0.03, 0.03, ch=0.005, col=False)   # flache Klaue ueber die Kante (alt: Balken liegen flach)
+        D.xform(mk, rot_y(a), (0, 0, cz))
+    D.tube(m["dunkel"], (0, yt, cz), (0, yt + 0.05, cz), 0.085, segs=28, col=False)                # Nabe/Getriebekopf
+    D.tube(m["dunkel"], (0, yt + 0.05, cz), (0, yt + 0.11, cz), 0.024, segs=14, col=False)         # Spindel
+    yw = yt + 0.12; rw = 0.2
+    D.tube(m["blank"], (0, yw - 0.025, cz), (0, yw + 0.02, cz), 0.042, segs=20, col=False)         # Alu-Nabe
+    torus(D, m["blank"], (0, yw, cz), rw, 0.019)                                                   # dicker Alu-Kranz
+    for k in range(4):                                                                             # 4 klare Speichen, leicht abgesenkt zur Nabe
         a = math.pi / 4 + k * math.pi / 2
-        D.tube(m["blank"], (0, yw - 0.02, cz), (rw * math.cos(a), yw, cz + rw * math.sin(a)), 0.012, segs=8, col=False)
-    D.tube(m["dunkel"], (rw, yw, cz), (rw, yw + 0.07, cz), 0.012, segs=8, col=False)                     # Kurbelgriff
-    D.box(m["dunkel"], -0.08, 0.08, y0 - 0.0, y0 + 0.045, -0.045, 0.06, ch=0.006, col=False)              # Scharnierlasche
+        D.tube(m["blank"], (0.04 * math.cos(a), yw - 0.012, cz + 0.04 * math.sin(a)), ((rw - 0.012) * math.cos(a), yw, cz + (rw - 0.012) * math.sin(a)), 0.012, segs=10, col=False)
+    D.tube(m["blank"], (rw, yw + 0.015, cz), (rw, yw + 0.03, cz), 0.011, segs=10, col=False)       # Griffbolzen
+    D.tube(m["griff"], (rw, yw + 0.03, cz), (rw, yw + 0.095, cz), 0.017, segs=12, col=False)       # schwarzer Kurbelknauf
+    D.box(m["dunkel"], -0.1, 0.1, y0 - 0.005, y0 + 0.05, -0.04, 0.07, ch=0.006, col=False)         # Scharnierlasche
     if zust in ("beschaedigt", "zerstoert"):
         for _ in range(2 if zust == "beschaedigt" else 4):
-            a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.18, 0.3)
-            D.tube(m["dunkel"], (r * math.cos(a), y0 + 0.058, cz + r * math.sin(a)), (r * math.cos(a), y0 + 0.064, cz + r * math.sin(a)), rng.uniform(0.03, 0.05), segs=12, col=False)
-    D.cols.append(("box", (-RL, RL, y0, y0 + 0.085, cz - RL, cz + RL)))
+            a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.15, 0.28)
+            D.tube(m["dunkel"], (r * math.cos(a), yt + 0.012, cz + r * math.sin(a)), (r * math.cos(a), yt + 0.018, cz + r * math.sin(a)), rng.uniform(0.03, 0.05), segs=12, col=False)
+    D.cols.append(("box", (-RL, RL, y0, yt + 0.045, cz - RL, cz + RL)))
     return D
 
 
