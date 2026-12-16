@@ -246,7 +246,7 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         rr = _rost_tex(nt, rost_ordner, "rough.jpg", 2.0, farbe=False)
         mixc = N.new("ShaderNodeMix"); mixc.data_type = "RGBA"; mixc.blend_type = "MIX"
         L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6])
-        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte", "schild_", "beton", "akzent"))
+        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte", "schild_", "beton", "akzent", "verbund"))
         if rostbar:
             # Rost dunkelbraun statt orange; davor abgeplatzter Lack mit grauer Grundierung (breiterer Rand um den Rost)
             rd = N.new("ShaderNodeMix"); rd.data_type = "RGBA"; rd.blend_type = "MULTIPLY"; rd.inputs["Factor"].default_value = 1.0
@@ -500,7 +500,7 @@ def main(auftrag):
         verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
         dellen(ob, STUFE[z][2], seed, a.get("dellen", 1.0))
         ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0), {"zerstoert": 0.30}.get(z, 0), seed)
-        neigen(ob, STUFE[z][3], seed, umkippen=(z == "umgekippt"))
+        neigen(ob, STUFE[z][3] * a.get("neigen", 1.0), seed, umkippen=(z == "umgekippt"))
         if z != "umgekippt": raster_halten(ob, fp)
         bid = a["id"] + ("" if z == "heil" else "_" + z)
         pfad, masse, knoten = exportieren(ob, bid, a["aus"], beweglich=z in ("heil", "verwittert", "beschaedigt"))

@@ -9097,6 +9097,810 @@
     ]
    },
    "einbaulage": "hinten"
+  },
+  "ls_block_tankdach_feld_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.86,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_leuchte_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_leuchte_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.864,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "einbau_flaeche",
+    "farbe": [
+     1.0,
+     0.97,
+     0.92
+    ],
+    "energie": 2.5,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.0,
+    "richtung": "unten"
+   },
+   "licht_zustand": "an"
+  },
+  "ls_block_tankdach_rand_landtank_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_landtank_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_landtank_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_landtank_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_landtank_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_landtank_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_landtank_1x1.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_landtank_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_landtank_1x1.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_freie_tankstelle_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_freie_tankstelle_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_freie_tankstelle_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_freie_tankstelle_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_freie_tankstelle_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_freie_tankstelle_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_freie_tankstelle_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_freie_tankstelle_1x1.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_tank_und_rast_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_tank_und_rast_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_tank_und_rast_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_tank_und_rast_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_tank_und_rast_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_tank_und_rast_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_tank_und_rast_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_tank_und_rast_1x1.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.86,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_leuchte_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_leuchte_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.864,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "einbau_flaeche",
+    "farbe": [
+     1.0,
+     0.97,
+     0.92
+    ],
+    "energie": 2.5,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.0,
+    "richtung": "unten"
+   },
+   "licht_zustand": "an"
+  },
+  "ls_block_tankdach_rand_landtank_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_landtank_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_landtank_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_landtank_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_landtank_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_landtank_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_landtank_1x1_verwittert.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_landtank_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_landtank_1x1_verwittert.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_freie_tankstelle_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_freie_tankstelle_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_freie_tankstelle_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_freie_tankstelle_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_freie_tankstelle_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_freie_tankstelle_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_freie_tankstelle_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_freie_tankstelle_1x1_verwittert.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1_verwittert.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_tank_und_rast_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_tank_und_rast_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_tank_und_rast_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_tank_und_rast_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_tank_und_rast_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_tank_und_rast_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_tank_und_rast_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_tank_und_rast_1x1_verwittert.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1_verwittert.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.86,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_leuchte_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_leuchte_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.864,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "einbau_flaeche",
+    "farbe": [
+     1.0,
+     0.97,
+     0.92
+    ],
+    "energie": 2.5,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.0,
+    "richtung": "unten"
+   },
+   "licht_zustand": "flackert"
+  },
+  "ls_block_tankdach_rand_landtank_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_landtank_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_landtank_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_landtank_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_landtank_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_landtank_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_landtank_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_landtank_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_landtank_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_freie_tankstelle_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_freie_tankstelle_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_freie_tankstelle_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_freie_tankstelle_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_freie_tankstelle_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_freie_tankstelle_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_freie_tankstelle_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_freie_tankstelle_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_tank_und_rast_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_tank_und_rast_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_tank_und_rast_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_tank_und_rast_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_tank_und_rast_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_tank_und_rast_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_tank_und_rast_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_tank_und_rast_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.859,
+    1.015
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_feld_leuchte_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_feld_leuchte_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.864,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "einbau_flaeche",
+    "farbe": [
+     1.0,
+     0.97,
+     0.92
+    ],
+    "energie": 2.5,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.0,
+    "richtung": "unten"
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_tankdach_rand_landtank_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_landtank_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_landtank_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_landtank_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_landtank_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_landtank_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_landtank_1x1_zerstoert.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_landtank_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_landtank_1x1_zerstoert.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_freie_tankstelle_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_freie_tankstelle_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_freie_tankstelle_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_freie_tankstelle_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_freie_tankstelle_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_freie_tankstelle_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_freie_tankstelle_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_freie_tankstelle_1x1_zerstoert.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_freie_tankstelle_1x1_zerstoert.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_tank_und_rast_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_tank_und_rast_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_ecke_tank_und_rast_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_ecke_tank_und_rast_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.999,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_rand_rinne_tank_und_rast_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_rinne_tank_und_rast_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_tank_und_rast_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_tank_und_rast_1x1_zerstoert.glb",
+   "masse_m": [
+    0.408,
+    1.0,
+    0.408
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_stuetze_fuss_tank_und_rast_1x1_zerstoert.glb",
+   "masse_m": [
+    0.52,
+    1.0,
+    0.52
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
   }
  }
 }

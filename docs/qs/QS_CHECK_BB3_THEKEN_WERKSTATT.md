@@ -59,3 +59,9 @@ S21 (Katalog-/Deko-Index, ganze Zellen), S23 (Werkstatt/Shop-Ausstattung, keine 
 - Einbaulagen _mitte/_vorn/_hinten für alle außer Eckmodul (Lord 16.12. 07:05), je 4 Zustände: 196 Blöcke.
 - Zustände: Acryl (Dachschild) Risse/Ausbrüche, Blechschilder Einschüsse/Kratzer/Folienabplatzer, schief in der Zelle, nichts fällt heraus.
 - Ehrliche Note: Dachschild 8, Hinweisschilder 8 (Piktogramme "Motor aus" noch schwach lesbar). Spielnachweis offen.
+
+## Nachtrag 16.12.: Tankstellen-Dach TK-02 (p40_tankdach.py) – Stand, noch nicht abgabereif
+- Eigenbau, Beton Poly Haven CC0, Alterung selbst gerechnet (keine Fremdtextur). Ersetzt den PC-Bestand (Wellblech/Blende, Note ~6, nicht im Repo).
+- 1x1-Zellen: feld, feld_leuchte (ls_light, braucht_strom), rand, rand_ecke, rand_rinne, stuetze, stuetze_fuss; Blende in 3 Markenfarben; je heil/verwittert/beschaedigt/zerstoert = 68 Blöcke (bb3/tankstelle). Untersicht auf z=0 der Dachzelle, Stütze stößt stumpf an.
+- Zustände: Lamellen fehlen/aufgeklappt (nur nach oben, nie unter die Zelle), Blende gerissen und eingedrückt (≤2,5 cm), Unterkappe/Folie weg, Diffusor fehlt; Alu-Verbund kreidet statt zu rosten.
+- Ehrliche Note: heil 8, zerstört 7 (Blende zeigt Rasterlinien, Wiederholung je Zelle). Spielnachweis offen.
