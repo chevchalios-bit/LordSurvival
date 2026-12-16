@@ -332,3 +332,10 @@ Release-Start der Pruefszene ueber override.cfg neben der exe (run/main_scene).
 Ergebnis: Regel R eingehalten (max 7,7 ms), 0 B je Bild. Teuerste Wand +0,8 bis +1,0 ms gegen leer (Klinker, Fenster, Stahlbeton nah).
 Kantenbloecke kosten in der Bildzeit nichts Messbares (<= 0,06 ms), aber Draw Calls (Klinker 202 -> 461, Stahlbeton 90 -> 217).
 Fuer die Stadt spaeter beachten: Klinker/Fenster-Wand fern 4,2-4,4 Mio Dreiecke je 300 Bloecke und bis 842 Draw Calls (LOD/Zusammenfassen noetig).
+
+## v36 (16.12.) Fernansicht "das muss besser" - Master v19 Kap. 10e, 13d
+- Quellenpruefung: keine neuen Quellen (Poly Haven CC0 vorhanden). Spielnachweis: spiel_vorschau r_fern_* (3 hoch x 10 breit, frontal 5/20/50 m), Bild bilder_wandsets_v3/fern_vorher_nachher.png; Gegenprobe = Spalte vorher.
+- Klinker: Baender in der Ferne weg (ab 6 m weich auf Steinfarbe, ab 19 m Wandmittel). Fehler behoben: Flaechen ohne UV2 nahmen EINEN Zufallsstein (schwarzer Fensterrahmen). PVC-Rahmen matt.
+- Beton/Stahlbeton: Regenlaeufer und dunkle Krone von der Oberkante (WandsetStein.Oberkanten), Fleckung aus Scan, Tafeln unterschiedlich; Stahlbeton mit Brettstuecken je eigenem Ausschnitt.
+- A/M: NeueBloecke+Musterhaus 45/45. P: Release-Messung dieser Fassung noch offen (mehr Shaderarbeit).
+- V: Selbstnote Klinker 8 (50 m flaechig), Beton 8,5, Stahlbeton 8 (Lunkernester wiederholen sich aus der Naehe). Kein Discord.

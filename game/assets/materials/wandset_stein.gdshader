@@ -33,6 +33,8 @@ uniform float warp_stark = 0.10;
 uniform float alter_stark = 1.0;
 instance uniform float schalung_art = -1.0;   // -1 = Region (Hash ueber 8 x 8 m Weltzellen), 0 = Bretter, 1 = Grossflaechenschalung (Planer/POI setzbar)
 instance uniform float sockel_y = 0.0;
+instance uniform float oben_y = -1000.0;   // Wandoberkante (Lader, WandsetStein.Oberkanten); -1000 = unbekannt
+#include "res://assets/materials/verwitterung.gdshaderinc"
 
 float h31(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -73,7 +75,7 @@ void vertex() {
 	}
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
-	ist_stein = UV2.y > -0.5 ? 1.0 : 0.0;
+	ist_stein = (UV2.y > -0.5 && UV2.x > 0.5) ? 1.0 : 0.0;      // Flaechen ohne UV2 (Blockseiten/Laibungsrahmen) sind keine Einzelsteine, sonst faerbt EIN Zufallsstein den ganzen Rahmen
 	ist_kachel = ((UV2.y < -1.5 && UV2.y > -2.5) || laib_beton) ? 1.0 : 0.0;
 	bool laib_innen = UV2.y < -5.5;      // Innenfutter/Innenseite von Fenster und Sturz: wie die Rueckseite der Nachbarwand (Klinker Putz, Beton Schalung)
 	ist_rueck = ((UV2.y < -2.5 && UV2.y > -3.5) || (laib_innen && !laib_beton)) ? 1.0 : 0.0;
@@ -359,6 +361,27 @@ void fragment() {
 	METALLIC = ist_rueck > 0.5 ? 0.0 : o.b;
 	if (laib_mort > 0.5) { NORMAL_MAP = vec3(0.5, 0.5, 1.0); ROUGHNESS = 0.95; METALLIC = 0.0; AO = 0.8; }
 	SPECULAR = ist_rueck > 0.5 ? 0.25 : 0.5;
+	if ((n_norm + n_dark) > 0 && ist_rueck < 0.5) {
+		// Fernansicht (Lord 16.12. 12:46 "das muss besser"): Fugenrelief und Steinfoto erzeugen Baender/Moire, sobald eine Lage nur wenige Pixel hoch ist.
+		// Ab ~8 m gleitet jede Flaeche auf die Mittelfarbe ihres Steins (Fuge = Wandmittel), ab ~25 m auf das Wandmittel.
+		float px = max(length(dFdx(wpos)), length(dFdy(wpos)));
+		float f1 = smoothstep(0.012, 0.030, px), f2 = smoothstep(0.035, 0.070, px);
+		if (f1 > 0.0) {
+			vec3 m = vec3(0.0);
+			for (int i = 0; i < 6; i++) { int j = i * 5 % n_norm; m += textureLod(alb, (vec2(float(j % per_row), float(j / per_row)) + 0.5) * cell_px / atlas_px, 6.0).rgb; }
+			m /= 6.0;
+			vec3 wand = mix(m, vec3(0.16, 0.14, 0.12), 0.14) * 0.93;
+			wand *= 0.94 + 0.12 * vn(wpos * 0.6);                                 // ruhige grosse Flecken, damit die Wand nicht einfarbig wird
+			vec3 stein = wand;
+			if (ist_stein > 0.5 || (ist_laib > 0.5 && laib_mort < 0.5)) stein = mix(wand, textureLod(alb, (floor(uv * atlas_px / cell_px) + 0.5) * cell_px / atlas_px, 6.0).rgb, 0.65);
+			float fl = (vn(wpos * vec3(4.0, 6.0, 4.0)) - 0.5) * (1.0 - smoothstep(0.08, 0.16, px)) * 0.45 + (vn(wpos * vec3(1.6, 2.4, 1.6) + 11.0) - 0.5) * 0.36;      // Steingruppen: auch bei 50 m bleibt die Wand koernig
+			ALBEDO = mix(ALBEDO, mix(stein, wand, f2 * 0.85) * (1.0 + fl * f2), f1);
+			NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), f1);
+			AO = mix(AO, 1.0, f1);
+			ROUGHNESS = mix(ROUGHNESS, 0.92, f1);
+		}
+	}
+
 	if (beton_scan && ist_kachel > 0.5) {
 		vec3 an = abs(wnrm);
 		vec2 wm = an.z > 0.5 ? vec2(wpos.x, -wpos.y) : (an.x > 0.5 ? vec2(wpos.z, -wpos.y) : vec2(wpos.x, wpos.z));
@@ -370,20 +393,26 @@ void fragment() {
 		if (beton_verw > 0.5) t.x += floor(h31(vec3(floor(t.y), 17.0, 3.0)) * 8.0) / 8.0;      // Brettreihen je Hoehenabschnitt versetzt
 		vec3 ba, bn, bo;
 		float fern = smoothstep(4.0, 9.0, distance(CAMERA_POSITION_WORLD, wpos));      // aus der Ferne ruhig: Poren und Feinrelief aus, Brettbahnen bleiben
-		tx *= 1.0 + fern; ty *= 1.0 + fern;
 		// Bretter laufen in Weltkoordinaten durch (keine Stoesse an Blockgrenzen); zweiter, nur waagrecht versetzter Ausschnitt weich eingemischt gegen die Kachelwirkung
 		float misch = smoothstep(0.40, 0.60, vn(vec3(wpos.x * 0.4, wpos.y * 2.0, wpos.z * 0.4)));
+		float stoss = 0.0;
+		if (beton_verw < 0.5 && art < 0.5 && an.y < 0.5) {      // jedes Brett (Zeile zwischen zwei Scan-Fugen) waagrecht anders verschoben: kein Muster, das sich je 1-2 m wiederholt
+			const float FU[9] = { 14.0, 249.0, 429.0, 653.0, 889.0, 1128.0, 1361.0, 1595.0, 1828.0 };
+			float zz = fract(t.y) * 2048.0, br = floor(t.y) * 9.0;
+			for (int i = 0; i < 9; i++) if (zz >= FU[i]) br += 1.0;
+			float lauf = wm.x / 2.3 + h31(vec3(br, 3.0, 11.0));      // Brettlaenge 2,3 m, je Brett versetzt; jedes Brettstueck eigener Scan-Ausschnitt -> keine Wiederholung
+			t.x += h31(vec3(br, floor(lauf), 19.0));
+			misch = 0.0;
+			stoss = (1.0 - smoothstep(0.0, max(0.004, fwidth(wm.x)), min(fract(lauf), 1.0 - fract(lauf)) * 2.3)) * clamp(0.006 / max(fwidth(wm.x), 0.0001), 0.0, 1.0);
+		}
 		vec2 t2 = t + vec2(0.437, 0.0);
 		if (beton_verw > 0.5) { ba = textureGrad(b_albv, t, tx, ty).rgb; bn = textureGrad(b_nrmv, t, tx, ty).rgb; bo = textureGrad(b_armv, t, tx, ty).rgb; }
 		else if (art < 0.5) { ba = mix(textureGrad(b_alb0, t, tx, ty).rgb, textureGrad(b_alb0, t2, tx, ty).rgb, misch); bn = mix(textureGrad(b_nrm0, t, tx, ty).rgb, textureGrad(b_nrm0, t2, tx, ty).rgb, misch); bo = mix(textureGrad(b_arm0, t, tx, ty).rgb, textureGrad(b_arm0, t2, tx, ty).rgb, misch); }
 		else { ba = textureGrad(b_alb1, t, tx, ty).rgb; bn = textureGrad(b_nrm1, t, tx, ty).rgb; bo = textureGrad(b_arm1, t, tx, ty).rgb; }
-		{   // dunkle Lunkerpunkte des Scans im Albedo stark daempfen (Tiefe kommt aus Normale und AO)
-			vec3 mittel = beton_verw > 0.5 ? textureGrad(b_albv, t, tx * 24.0, ty * 24.0).rgb : (art < 0.5 ? textureGrad(b_alb0, t, tx * 24.0, ty * 24.0).rgb : textureGrad(b_alb1, t, tx * 24.0, ty * 24.0).rgb);
-			ba = mix(ba, max(ba, mittel * 0.92), 0.65 + 0.2 * fern);
-		}
+		if (beton_verw < 0.5 && art < 0.5) ba = max(ba, textureGrad(b_alb0, t, tx * 24.0, ty * 24.0).rgb * 0.82);      // nur die schwaerzesten Ausreisser kappen: dieselben Lunkernester fielen sonst je Brettstueck wieder auf
 		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
-		vec3 c = mix(vec3(lum), ba, 0.35);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
-		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * mix(1.3, 0.95, fern) + vec3(0.22));      // Maserung und Poren des Scans kraeftiger (Foto)
+		vec3 c = mix(vec3(lum), ba, 0.5);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
+		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * 1.28 + vec3(0.22));      // Brettbahnen kraeftig wie im Foto, auch aus der Ferne
 		if (art < 0.5 && an.y < 0.5) {
 			// Ankerkonen (Brettscan hat keine): Reihe je 1,25 m Schalhoehe, Abstand 1,0 m, Durchmesser 4,5 cm, Grund beschattet, Unterrand hell
 			float au = an.x > 0.5 ? wpos.z : wpos.x;
@@ -397,19 +426,30 @@ void fragment() {
 		}
 		if (beton_verw < 0.5 && art < 0.5) {      // Brettmaserung: Relief kraeftiger, feine Zweitmaserung (wall_007, 0,5 m) als Detail-Normale
 			vec2 td = wm / 0.5;
-			bn.xy = clamp(vec2(0.5) + (bn.xy - vec2(0.5)) * 1.7 + (textureGrad(b_nrmv, td, dFdx(td), dFdy(td)).xy - vec2(0.5)) * 0.5, 0.0, 1.0);
+			bn.xy = clamp(vec2(0.5) + (bn.xy - vec2(0.5)) * 1.0 + (textureGrad(b_nrmv, td, dFdx(td), dFdy(td)).xy - vec2(0.5)) * 0.5, 0.0, 1.0);
 		}
-		if (max(an.x, max(an.y, an.z)) < 0.96) c *= 1.05;      // Fase und Abplatzer: frische Bruchflaeche heller
-		bn.xy = mix(bn.xy, vec2(0.5), fern * 0.75); bo.r = mix(bo.r, 1.0, fern * 0.7);
+		if (max(an.x, max(an.y, an.z)) < 0.96) c *= 0.72 + 0.35 * vn(wpos * 60.0);      // Fase und Abplatzer: dunkle, koernige Bruchflaeche (keine weissen Punkte)
+		bn.xy = mix(bn.xy, vec2(0.5), fern * 0.4); bo.r = mix(bo.r, 1.0, fern * 0.5);
 		if (beton_verw < 0.5 && art < 0.5 && an.y < 0.5) {      // Brettbahnen als ruhiges Makro: je Brett +-3,5 % Helligkeit, duenne Fuge genau auf den Fugen des Scans
 			float zeile = fract(t.y) * 2048.0, brett = floor(t.y) * 9.0, ab = 2048.0;
 			const float FUGEN[9] = { 14.0, 249.0, 429.0, 653.0, 889.0, 1128.0, 1361.0, 1595.0, 1828.0 };
 			for (int i = 0; i < 9; i++) { if (zeile >= FUGEN[i]) brett += 1.0; ab = min(ab, abs(zeile - FUGEN[i])); }
-			c *= 1.0 + (h31(vec3(brett, 5.0, 9.0)) - 0.5) * 0.075;
+			c *= 1.0 + (h31(vec3(brett, 5.0, 9.0)) - 0.5) * 0.16;
 			float breite = max(4.0, fwidth(t.y) * 2048.0);
-			c *= 1.0 - fern * (1.0 - smoothstep(0.0, breite, ab)) * 0.14 * clamp(12.0 / breite, 0.35, 1.0);
+			c *= 1.0 - (1.0 - smoothstep(0.0, breite, ab)) * (0.12 + 0.10 * fern) * clamp(12.0 / breite, 0.35, 1.0);
 		}
-		c *= 1.0 + (vn(wpos * 0.35) - 0.5) * 0.08;                              // +-4 % gegen Kachelwirkung
+		c *= 1.0 - stoss * 0.22;                                              // Brettstoss
+		{   // grosse unregelmaessige Fleckung +-8 % aus dem Scan wall_007 (keine prozeduralen Wolken), je Wandebene anderer Ausschnitt
+			float ebene = floor(dot(wpos, abs(wnrm)) + 0.5);
+			float u = an.z > 0.5 ? wpos.x : wpos.z;
+			vec2 fuv = vec2(u, -wpos.y) / 7.0 + vec2(h31(vec3(ebene, 2.0, 5.0)), h31(vec3(ebene, 7.0, 1.0)));
+			float fk = dot(textureGrad(b_albv, fuv, dFdx(fuv) * 3.0, dFdy(fuv) * 3.0).rgb - textureLod(b_albv, fuv, 20.0).rgb, vec3(0.333));
+			c *= 1.0 + clamp(fk * 1.6, -0.13, 0.08) + (vn(wpos * 0.35) - 0.5) * 0.08;
+			if (an.y < 0.5) {
+				float oben = oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0;
+				c *= verwitterung(u, wpos.y, oben, ebene);
+			}
+		}
 		if (an.y < 0.5) {
 			float u = an.z > 0.5 ? wpos.x : wpos.z;
 			float hy = wpos.y - sockel_y;

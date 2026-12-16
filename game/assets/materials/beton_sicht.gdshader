@@ -6,6 +6,8 @@ uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_en
 uniform sampler2D arm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float mass = 2.0;
 instance uniform float sockel_y = 0.0;
+instance uniform float oben_y = -1000.0;
+#include "res://assets/materials/verwitterung.gdshaderinc"
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -45,7 +47,7 @@ void fragment() {
 	vec3 o = textureGrad(arm, t, tx, ty).rgb;
 	float px = max(fwidth(wm.x), fwidth(wm.y));
 	if (an.y < 0.5) {
-		c *= 0.96 + 0.08 * h(id + 3.0);
+		c *= 0.91 + 0.16 * h(id + 3.0);                              // Tafeln unterschiedlich hell
 		vec2 d = min(f, tafel - f);
 		float fuge = 1.0 - smoothstep(0.002, 0.002 + max(px, 0.0015), min(d.x, d.y));
 		float nah = clamp(0.005 / max(px, 0.0001), 0.25, 1.0);                 // aus der Ferne blasst die Fuge aus (kein gezeichneter Strich)
@@ -53,9 +55,9 @@ void fragment() {
 		float fase = 1.0 - clamp(px / 0.012, 0.0, 1.0);                        // 5-mm-Fase als Normale: eine Kante im Licht, die andere im Schatten
 		if (f.x < 0.006) bn.x = mix(bn.x, 0.18, fase); else if (tafel.x - f.x < 0.006) bn.x = mix(bn.x, 0.82, fase);
 		if (f.y < 0.006) bn.y = mix(bn.y, 0.18, fase); else if (tafel.y - f.y < 0.006) bn.y = mix(bn.y, 0.82, fase);
-		vec2 dv = d - vec2(0.30);                                    // naechstes Ankerloch
+		vec2 dv = d - vec2(0.24 + 0.14 * h(id + 11.0), 0.24 + 0.12 * h(id + 13.0));      // Ankerloecher: Lage je Tafel etwas anders
 		float r = length(dv);
-		float loch = 1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r);
+		float loch = (1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r)) * (0.45 + 0.55 * h(id + floor(f / (tafel * 0.5)) * 3.7));
 		float oben = clamp((fract(q.y) < 0.5 ? dv.y : -dv.y) / 0.026, -1.0, 1.0);
 		c *= 1.0 - loch * (0.42 + 0.28 * oben);                       // Grund oben verschattet, unten heller
 		c *= 1.0 - 0.16 * smoothstep(0.026, 0.031, r) * (1.0 - smoothstep(0.031, 0.045, r));
@@ -68,7 +70,14 @@ void fragment() {
 		float spur = smoothstep(0.80, 0.87, vn(vec2(u * 17.0, wpos.y * 0.35))) * smoothstep(0.45, 0.6, vn(vec2(u * 0.9, wpos.y * 0.6)));
 		c *= 1.0 - spur * 0.14;
 	}
-	if (max(an.x, max(an.y, an.z)) < 0.96) c *= 1.07;      // Fase und Abplatzer: frische Bruchflaeche heller
+	{   // grosse Fleckung aus dem Scan selbst (7 m, je Wandebene versetzt) und Verwitterung von der Oberkante
+		float ebene = floor(dot(wpos, abs(wnrm)) + 0.5), u = an.z > 0.5 ? wpos.x : wpos.z;
+		vec2 fuv = vec2(u, -wpos.y) / 7.0 + vec2(h(vec2(ebene, 2.0)), h(vec2(ebene, 7.0)));
+		float fk = dot(textureGrad(alb, fuv, dFdx(fuv) * 3.0, dFdy(fuv) * 3.0).rgb - textureLod(alb, fuv, 20.0).rgb, vec3(0.333));
+		c *= 1.0 + clamp(fk * 2.0, -0.12, 0.08);
+		if (an.y < 0.5) c *= verwitterung(u, wpos.y, oben_y > -999.0 ? oben_y : sockel_y + ceil((wpos.y - sockel_y - 0.01) / 3.0) * 3.0, ebene);
+	}
+	if (max(an.x, max(an.y, an.z)) < 0.96) c *= 0.74 + 0.3 * vn(wm * 60.0);      // Fase und Abplatzer: dunkle, koernige Bruchflaeche
 	if (wnrm.y < -0.5) { c *= 1.35; EMISSION = c * 0.07; }   // Sturzunterseite liegt im Schatten: Struktur lesbar halten
 	bn.xy = mix(bn.xy, vec2(0.5), fern * 0.75); o.r = mix(o.r, 1.0, fern * 0.7);
 	ALBEDO = c;

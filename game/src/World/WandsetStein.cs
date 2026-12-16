@@ -86,6 +86,7 @@ public static class WandsetStein
     public static int LaibungNachbarn(Node root)
     {
         if (Aus || root == null) return 0;
+        Oberkanten(root);
         int n = 0;
         var kinder = new List<Node3D>();
         foreach (var k in root.GetChildren()) if (k is Node3D n3) kinder.Add(n3);
@@ -115,6 +116,28 @@ public static class WandsetStein
             }
         }
         return n;
+    }
+
+    /// <summary>Zusammengesetzte Wand (direkte Kinder = 1-m-Bloecke): jede Saeule (x, z) bekommt ihre Oberkante als oben_y, damit Regenlaeufer
+    /// und Kronenfeuchte an der Mauerkrone beginnen. Einzeln platzierte Bloecke behalten den Rueckfall im Shader (3-m-Kante).</summary>
+    public static void Oberkanten(Node root)
+    {
+        var oben = new Dictionary<(int, int), float>();
+        foreach (var k in root.GetChildren())
+            if (k is Node3D n)
+            {
+                var key = (Mathf.RoundToInt(n.Position.X * 2f), Mathf.RoundToInt(n.Position.Z * 2f));
+                float y = n.Position.Y + 1f;
+                if (!oben.TryGetValue(key, out var v) || y > v) oben[key] = y;
+            }
+        if (oben.Count < 2) return;
+        float basis = root is Node3D r ? (r.IsInsideTree() ? r.GlobalPosition.Y : r.Position.Y) : 0f;
+        foreach (var k in root.GetChildren())
+            if (k is Node3D n)
+            {
+                float y = basis + oben[(Mathf.RoundToInt(n.Position.X * 2f), Mathf.RoundToInt(n.Position.Z * 2f))];
+                foreach (var c in n.FindChildren("*", "MeshInstance3D", true, false)) ((MeshInstance3D)c).SetInstanceShaderParameter("oben_y", y);
+            }
     }
 
     static bool IstBeton(Node wand)
@@ -170,7 +193,18 @@ public static class WandsetStein
     }
 
     static readonly Dictionary<string, ShaderMaterial> _beton = new();
-    static StandardMaterial3D _bank;
+    static StandardMaterial3D _bank, _pvc;
+    /// <summary>Weisser Kunststoffrahmen: nicht grell (Albedo 0,70, Rauheit 0,45) mit leichter Verschmutzung (Lord 16.12., Fernansicht).</summary>
+    static StandardMaterial3D PvcWeiss(string name)
+    {
+        if (name == null || !name.StartsWith("ls_pvc_weiss")) return null;
+        if (_pvc != null) return _pvc;
+        var rampe = new Gradient { Offsets = new[] { 0.3f, 0.8f }, Colors = new[] { new Color(0.93f, 0.92f, 0.88f), Colors.White } };
+        var tex = new NoiseTexture2D { Width = 256, Height = 256, Seamless = true, GenerateMipmaps = true, ColorRamp = rampe,
+            Noise = new FastNoiseLite { Seed = 9, Frequency = 0.02f, FractalOctaves = 4 } };
+        return _pvc = new StandardMaterial3D { ResourceName = "ls_pvc_weiss_matt", AlbedoColor = new Color(0.82f, 0.82f, 0.80f), AlbedoTexture = tex,
+            Roughness = 0.45f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(1.6f, 1.6f, 1.6f) };
+    }
     /// <summary>Beton-Wandset (Lords Wahl 16.12.): Sichtbeton-Shader in Weltkoordinaten (Schaltafeln 2,5 x 1,25 m); verwittert = concrete_wall_007.</summary>
     static ShaderMaterial BetonBlock(string name)
     {
@@ -248,6 +282,7 @@ public static class WandsetStein
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
                 if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; if (BodenHoehe != null) { var bp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position; mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(bp.X, bp.Z)); } continue; }
                 if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
+                if (PvcWeiss(bm.ResourceName) is { } pvc) { mi.SetSurfaceOverrideMaterial(s, pvc); n++; continue; }
                 if (Sohlbank(bm.ResourceName) is { } bank) { mi.SetSurfaceOverrideMaterial(s, bank); n++; continue; }
                 var m = Namen.Match(bm.ResourceName ?? "");
                 if (!m.Success) continue;
