@@ -325,10 +325,16 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
         elif k=='y':
             f=feats[i]; mode=f[7]; cx=(x0+x1)/2; cy=(y0+y1)/2; r=(x1-x0)/2; hh=z1
             for q in range(0,int(hh/0.35)+1):
-                zz=q*0.35; rr=r*(1-0.25*math.cos((zz/hh-0.45)*2.4)+0.0) if mode=='cool' else r
+                zz=q*0.35; rr=r*(0.60+0.40*((zz/hh-0.78)/0.78)**2) if mode=='cool' else r
                 a_,c_=P(cx,cy,zz); RX=1.2247*rr*s; RY=0.7071*rr*s; tone=0.7+0.3*(q/(hh/0.35+1))
-                base=(180,186,192) if mode in('silo','tank') else ((178,170,160) if mode=='cool' else (120,130,140))
+                base=(180,186,192) if mode in('silo','tank') else ((206,202,194) if mode=='cool' else (120,130,140))
                 g.ellipse([a_-RX,c_-RY,a_+RX,c_+RY],fill=shade(base,tone),outline=shade(base,tone*0.85))
+            if mode=='cool':
+                for q in range(0,3):  # Dampffahne
+                    a_,c_=P(cx+q*0.8,cy+q*0.3,hh+2+q*3.2); RX=1.2247*r*s*(0.75+0.2*q); RY=0.7071*r*s*(0.75+0.2*q)
+                    g.ellipse([a_-RX,c_-RY,a_+RX,c_+RY],fill=(238,240,244,150-q*35))
+                for q in range(0,16):  # Stützenkranz
+                    t=2*math.pi*q/16; g.line([P(cx+r*math.cos(t),cy+r*math.sin(t),0),P(cx+r*0.95*math.cos(t),cy+r*0.95*math.sin(t),1.6)],fill=(110,108,104),width=3)
             if mode!='open':
                 a_,c_=P(cx,cy,hh); RX=1.2247*r*s*(0.8 if mode=='cool' else 1); RY=0.7071*r*s*(0.8 if mode=='cool' else 1); g.ellipse([a_-RX,c_-RY,a_+RX,c_+RY],fill=(205,208,214),outline=(100,104,110),width=2)
             else:

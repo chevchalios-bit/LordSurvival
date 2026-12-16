@@ -81,12 +81,12 @@ LOT['66']=(70,50)
 G['58']=dict(vols=[
  V(0,0,36,14,1,9,'saw',3,['Maschinenhalle:400','Leitwarte:60','Werkstatt:60'],ke=True,k=['Kabelkeller:100','Technik:60'],name='Maschinenhalle',sign=True),
  V(0,14,14,8,2,4,'flat',0,['Leitwarte:50','Büro:30'],['Schaltwarte:60','Sozial:30'],name='Leitwarte'),
- V(36,0,10,12,1,14,'flat',0,['Kesselhaus:120'],name='Kesselhaus',nowin=False),
+ V(36,0,10,12,1,24,'flat',0,['Kesselhaus:120'],name='Kesselhaus',nowin=False),
  V(16,15,14,10,1,4.5,'shed',1.5,['Schaltanlage:140'],ax='x',name='Schaltanlage'),
  V(-8,2,6,6,1,3.4,'hip',1.8,['Pforte:36'],name='Pforte'),
- ],feats=[('cyl',50,2,13,13,'Kühlturm 1',26,'cool'),('cyl',50,17,13,13,'Kühlturm 2',26,'cool'),('cyl',41,-6,4,4,'Schornstein',34,'silo'),('lat',33,16,4,4,'Freileitung',22),('box',32,15,2.4,2.4,'Trafo',2.6,(150,160,170)),('box',32,19,2.4,2.4,'Trafo',2.6,(150,160,170)),('box',32,23,2.4,2.4,'Trafo',2.6,(150,160,170)),('canopy',16,25,14,3,3.2,'Vordach Schaltanlage'),('mast',-4,10)],
+ ],feats=[('cyl',8,-24,16,16,'Kühlturm 1',30,'cool'),('cyl',30,-24,16,16,'Kühlturm 2',30,'cool'),('box',48,-4,10,3,'Förderband Kohle',3.2,(120,124,132)),('pool',50,-12,14,6,'Kohlelager (Halde)'),('box',-2,-6,40,1.2,'Kühlwasserleitung',1.0,(110,118,126)),('cyl',48,2,3,3,'Schornstein',38,'silo'),('lat',33,16,4,4,'Freileitung',22),('box',32,15,2.4,2.4,'Trafo',2.6,(150,160,170)),('box',32,19,2.4,2.4,'Trafo',2.6,(150,160,170)),('box',32,23,2.4,2.4,'Trafo',2.6,(150,160,170)),('canopy',16,25,14,3,3.2,'Vordach Schaltanlage'),('mast',-4,10)],
  doors=[('S',3,21,2,'door'),('S',20,24,3,'gate'),('N',-8,5,2,'door')])
-Z['58']=[('asphalt',-12,22,70,10),('gravel',30,14,22,14),('gravel',-12,-6,40,6),('asphalt',-12,0,4,22),('pave',2,22,8,3)]
+Z['58']=[('gravel',-4,-10,60,12),('asphalt',-12,22,70,10),('gravel',30,14,22,14),('gravel',-12,-6,40,6),('asphalt',-12,0,4,22),('pave',2,22,8,3)]
 LOT['58']=(100,70)
 G['38']=dict(vols=[
  V(0,0,12,8,1,4.5,'gable',2.2,['Kasse:30','Info:20','Büro:30','Shop:16'],ax='x',name='Eingangsgebäude',sign=True),
