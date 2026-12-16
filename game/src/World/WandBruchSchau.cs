@@ -28,10 +28,15 @@ public partial class WandBruchSchau : Node3D
             float x0 = (i - (mats.Length - 1) * 0.5f) * 6f - 2f;
             var st = new Structure(500 + i, "Wandbruch " + m, (ulong)(7 + i));
             int cube = Blocks.Find("cube"); if (cube < 0) cube = 0;
+            // LS_WB_DICKE: dünne Wand aus Platten (Blech/Holz-Wandsets des Block-Bauers), Vorderseite bei z = 0
+            float dicke = float.TryParse(System.Environment.GetEnvironmentVariable("LS_WB_DICKE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var dd) ? dd : 0f;
             for (int y = 0; y < 3; y++) for (int x = 0; x < 4; x++)
-                st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(x0 + x + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+                if (dicke > 0)
+                    st.Add(new Piece { Kind = PieceKind.Box, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(x0 + x + 0.5f, y + 0.5f, dicke * 0.5f), S = new Vector3(1f, 1f, dicke), FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+                else
+                    st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(x0 + x + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
             var dir = innen ? Vector3.Forward : Vector3.Back;
-            float zf = innen ? 1f : 0f;
+            float zf = innen ? (dicke > 0 ? dicke : 1f) : 0f;
             var p = new Vector3(x0 + 2.1f, 1.45f, zf);
             var res = new List<BruchErgebnis>();
             switch (art)

@@ -85,7 +85,7 @@ public partial class WandSchutt : Node3D
             AlbedoColor = art switch
             {
                 Fracture.Break.Ziegel => new Color(0.62f, 0.4f, 0.32f), Fracture.Break.Holz => new Color(0.42f, 0.35f, 0.28f),
-                Fracture.Break.Metall => new Color(0.5f, 0.46f, 0.42f), _ => new Color(0.85f, 0.83f, 0.8f),
+                Fracture.Break.Metall => new Color(0.5f, 0.46f, 0.42f), _ => new Color(0.62f, 0.66f, 0.74f),   // Beton: Albedo ist warm, Wand wird bläulich getönt (Art.cs Tint)
             },
             Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f,
         };

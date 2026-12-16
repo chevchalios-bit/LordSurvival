@@ -526,7 +526,8 @@ public static class WandBruch
         float T = r.Dicke;
         var z = new Zufall(e.Seed, 5);
         // ohne Durchbruch bleibt hinten Wand stehen (vorn höchstens bis T − 0,25 m, Abplatzung hinten höchstens 0,15 m)
-        float tVorn = l.Durch ? T * 0.6f : MathF.Min(l.Eindringen, MathF.Max(0.02f, T - 0.25f));
+        // Abplatzkrater im Beton sind flach: Tiefe höchstens 0,85 × Radius (sonst ein dunkler Schacht statt einer Schale)
+        float tVorn = l.Durch ? T * 0.6f : MathF.Min(l.Eindringen, MathF.Max(0.02f, MathF.Min(T - 0.25f, 0.85f * l.RadiusVorn)));
         Trichter(l, r, a0, b0, l.RadiusVorn, tVorn, umriss, ref z, false);
         if (l.Durch) Trichter(l, r, a0, b0, l.RadiusHinten, T * 0.6f, new Umriss(e.Seed * 31 + 7), ref z, true);
         else if (e.Art == EinschlagArt.Explosion && l.Eindringen > T * 0.6f)
@@ -665,26 +666,48 @@ public static class WandBruch
         var pc = r.Treffer;
         float rf = l.RadiusVorn;
         float tiefeD = MathF.Min(0.04f + 0.05f * MathF.Min(1f, l.Eindringen / MathF.Max(0.01f, r.Dicke)), MathF.Max(0.02f, r.Dicke * 0.9f));
-        l.Dellen.Add((pc + r.N * rf * 0.1f, rf * 1.6f, tiefeD));
+        l.Dellen.Add((pc + r.N * rf * 0.1f, rf * 1.25f, MathF.Min(tiefeD, 0.07f)));   // Beule um das Loch (Blech gibt nach), nicht der ganze Block
         for (int i = 0; i < 3; i++)
         {
             float th = z.Next() * MathF.Tau;
             l.Dellen.Add((pc + (r.U * MathF.Cos(th) + r.V * MathF.Sin(th)) * rf * (1f + z.Next()) + r.N * rf * 0.1f, rf * (0.5f + 0.4f * z.Next()), tiefeD * (0.3f + 0.4f * z.Next())));
         }
         if (!l.Durch) { l.Min = l.Min.Min(pc - Vector3.One * rf * 2.5f); l.Max = l.Max.Max(pc + Vector3.One * rf * 2.5f); return; }
-        // gerissenes Loch: abwechselnd tiefe und flache Zacken (Lappen)
-        int nz = 11 + (int)(z.Next() * 6);
-        var pl = new List<(Vector3, float)>();
+        // gerissenes Loch (Vereinigung konvexer Teile, eine Schnittmenge allein wäre rund): Kern + spitze Risszungen nach außen
+        var ext0 = (r.U + r.V).Abs() * rf * 1.7f;
+        var lo = pc - ext0 - r.N * (r.Dicke + 0.06f); var hi = pc + ext0 + r.N * 0.06f;
+        var kern = new List<(Vector3, float)>();
+        int nk = 9 + (int)(z.Next() * 4);
+        for (int i = 0; i < nk; i++)
+        {
+            float th = i / (float)nk * MathF.Tau + z.Next() * 0.3f;
+            var v = r.U * MathF.Cos(th) + r.V * MathF.Sin(th);
+            kern.Add((v, v.Dot(pc) + rf * umriss.Faktor(th) * (0.55f + 0.2f * z.Next())));
+        }
+        kern.Add((r.N, r.Flaeche + 0.05f)); kern.Add((-r.N, -(r.Flaeche - r.Dicke - 0.05f)));
+        l.Add(Vielflach(kern, lo, hi));
+        int nz = 7 + (int)(z.Next() * 5);
         for (int i = 0; i < nz; i++)
         {
-            float th = i / (float)nz * MathF.Tau + z.Next() * 0.25f;
-            var v = r.U * MathF.Cos(th) + r.V * MathF.Sin(th);
-            float rr = rf * umriss.Faktor(th) * ((i & 1) == 0 ? 0.65f + 0.25f * z.Next() : 1.0f + 0.35f * z.Next());
-            pl.Add((v, v.Dot(pc) + rr));
+            // Zunge: schmales Dreieck von innen (0,4 rf) bis zur Spitze (0,8–1,35 rf), Breite am Fuß 0,25–0,5 rf
+            float th = i / (float)nz * MathF.Tau + (z.Next() - 0.5f) * 0.5f;
+            var d = r.U * MathF.Cos(th) + r.V * MathF.Sin(th);
+            var q = r.U * -MathF.Sin(th) + r.V * MathF.Cos(th);
+            float spitze = rf * umriss.Faktor(th) * (0.8f + 0.55f * z.Next()), fuss = rf * (0.15f + 0.12f * z.Next());
+            var tip = pc + d * spitze; var f0 = pc + d * rf * 0.4f;
+            var pa = f0 + q * fuss; var pb = f0 - q * fuss;
+            var zunge = new List<(Vector3, float)>();
+            void Kante(Vector3 a1, Vector3 a2, Vector3 innen)
+            {
+                var t = (a2 - a1).Normalized(); var n = t.Cross(r.N).Normalized();
+                if (n.Dot(innen - a1) > 0) n = -n;
+                zunge.Add((n, n.Dot(a1)));
+            }
+            var mitte = (tip + pa + pb) / 3f;
+            Kante(pa, tip, mitte); Kante(tip, pb, mitte); Kante(pb, pa, mitte);
+            zunge.Add((r.N, r.Flaeche + 0.05f)); zunge.Add((-r.N, -(r.Flaeche - r.Dicke - 0.05f)));
+            l.Add(Vielflach(zunge, lo, hi));
         }
-        pl.Add((r.N, r.Flaeche + 0.05f)); pl.Add((-r.N, -(r.Flaeche - r.Dicke - 0.05f)));
-        var ext = (r.U + r.V).Abs() * rf * 1.6f;
-        l.Add(Vielflach(pl, pc - ext - r.N * (r.Dicke + 0.06f), pc + ext + r.N * 0.06f));
         l.Min = l.Min.Min(pc - Vector3.One * rf * 2.5f); l.Max = l.Max.Max(pc + Vector3.One * rf * 2.5f);
     }
 
