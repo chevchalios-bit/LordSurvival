@@ -1,0 +1,21 @@
+shader_type spatial;
+// Fensterglas: durchsichtig, aber sichtbar. Spiegelt Himmel und Umgebung (Fresnel), leichter Gruenstich, Schmutz aus dem Scheibenbild (Master v19 04d).
+render_mode blend_premul_alpha, cull_disabled, depth_draw_never;
+
+uniform sampler2D alb : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D orm : filter_linear_mipmap, repeat_disable;
+
+void fragment() {
+	float dreck = clamp((texture(orm, UV).g - 0.118) / 0.784, 0.0, 1.0);      // Schmutzmaske aus der Rauheit (p22_fenster.glas)
+	vec2 rand = min(UV, 1.0 - UV);
+	float kante = 1.0 - smoothstep(0.0, 0.10, min(rand.x, rand.y));             // Schmutzrand an der Dichtung
+	dreck = clamp(dreck + kante * 0.25, 0.0, 1.0);
+	float f = pow(1.0 - clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0), 3.0);
+	float a = clamp(mix(0.20 + 0.45 * f, 0.85, dreck), 0.0, 1.0);
+	ALBEDO = mix(vec3(0.020, 0.060, 0.045), texture(alb, UV).rgb * 0.8, dreck);   // Gruenstich des Floatglases
+	ALPHA = a;
+	PREMUL_ALPHA_FACTOR = a;                                                    // nur die Streufarbe verblasst, die Spiegelung bleibt voll
+	ROUGHNESS = mix(0.04, 0.75, dreck);
+	METALLIC = mix(0.25, 0.0, dreck);                                           // Zweischeibenglas spiegelt staerker als eine Scheibe
+	SPECULAR = 1.0;
+}

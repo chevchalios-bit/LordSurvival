@@ -430,6 +430,9 @@ void fragment() {
 			vec3 weich = textureGrad(b_alb0, t, tx * 24.0, ty * 24.0).rgb;
 			nest = smoothstep(0.02, 0.10, dot(weich - ba, vec3(0.333)));
 			ba = mix(ba, max(ba, weich * 0.9), nest);
+			// Kleckse des Scans (6-20 cm, kehren je Brettstueck wieder) herausrechnen: alles groesser ~2 cm zum Mittelwert ziehen; Korn und Poren bleiben
+			ba = max(vec3(0.0), ba - (textureLod(b_alb0, t, 4.5).rgb - textureLod(b_alb0, t, 20.0).rgb) * 0.8);
+			ba *= 1.0 + (vn(wpos * 1.1) - 0.5) * 0.12 + (vn(wpos * 0.37 + 7.0) - 0.5) * 0.12;      // Ersatz in Weltkoordinaten: wiederholt sich nie
 		}
 		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
 		vec3 c = mix(vec3(lum), ba, 0.5);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt

@@ -131,6 +131,23 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (n > 0 && errs.Count == 0, errs.Count == 0 ? $"{n} Paare geprüft" : string.Join(" | ", errs.Take(4)));
         });
+        Try("Fensterglas: Scheiben eines Fensterblocks bekommen den Glas-Shader, Rahmen nicht", () =>
+        {
+            var host = new Godot.Node3D(); int glas = 0, fremd = 0;
+            try
+            {
+                var node = DekoModelle.PlaceId(host, "ls_block_fenster_holz_zweifluegel_2x1_mitte", Godot.Vector3.Zero, 0f);
+                if (node == null) return (false, "Block fehlt");
+                foreach (var mi in node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>())
+                    for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
+                    {
+                        bool shader = mi.GetSurfaceOverrideMaterial(i) is Godot.ShaderMaterial m && m.Shader.ResourcePath.EndsWith("fensterglas.gdshader");
+                        if (shader) { glas++; if (!(mi.Mesh.SurfaceGetMaterial(i).ResourceName ?? "").StartsWith("ls_fensterglas")) fremd++; }
+                    }
+            }
+            finally { host.Free(); }
+            return (glas >= 2 && fremd == 0, $"{glas} Scheibenflächen mit Glas-Shader, {fremd} falsche");
+        });
         Try("Neue Blöcke: Lampen haben Leucht-Marker ls_light und braucht_strom, Stahl-/Schwertore braucht_strom (Lord 15.12., Master S21)", () =>
         {
             var errs = new List<string>(); int nl = 0, nt = 0;

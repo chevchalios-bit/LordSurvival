@@ -269,6 +269,19 @@ public static class WandsetStein
         return n;
     }
 
+    static readonly System.Collections.Generic.Dictionary<ulong, ShaderMaterial> _glas = new();
+    /// <summary>Fensterscheiben (nicht Risse und Scherben) bekommen den Glas-Shader: durchsichtig mit Spiegelung (Lord 16.12. „die fenster sind durchsichtig ?“).</summary>
+    static ShaderMaterial Glas(BaseMaterial3D bm)
+    {
+        if (!(bm.ResourceName ?? "").StartsWith("ls_fensterglas") || bm.AlbedoTexture == null) return null;
+        ulong key = bm.AlbedoTexture.GetRid().Id;
+        if (_glas.TryGetValue(key, out var m) && GodotObject.IsInstanceValid(m)) return m;
+        m = new ShaderMaterial { ResourceName = bm.ResourceName, Shader = GD.Load<Shader>("res://assets/materials/fensterglas.gdshader") };
+        m.SetShaderParameter("alb", bm.AlbedoTexture);
+        m.SetShaderParameter("orm", bm.RoughnessTexture);
+        return _glas[key] = m;
+    }
+
     public static int Anwenden(Node root)
     {
         if (Aus) return 0;
@@ -280,6 +293,7 @@ public static class WandsetStein
             for (int s = 0; s < mesh.GetSurfaceCount(); s++)
             {
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
+                if (Glas(bm) is { } glas) { mi.SetSurfaceOverrideMaterial(s, glas); n++; continue; }
                 if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; if (BodenHoehe != null) { var bp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position; mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(bp.X, bp.Z)); } continue; }
                 if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
                 if (PvcWeiss(bm.ResourceName) is { } pvc) { mi.SetSurfaceOverrideMaterial(s, pvc); n++; continue; }

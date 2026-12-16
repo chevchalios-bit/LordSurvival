@@ -345,3 +345,14 @@ Fuer die Stadt spaeter beachten: Klinker/Fenster-Wand fern 4,2-4,4 Mio Dreiecke 
 ## P: Release-Messung nach der Fernansicht (16.12. 13:21, gleicher Aufbau wie oben, Stand 27455c6d)
 Mittel ms (vorher 12:45 -> jetzt): leer 1,97 -> 1,94-1,99; Klinker 2,65-2,75 -> 2,64-2,74; Beton 2,06-2,20 -> 2,01-2,20; Stahlbeton 2,40-2,96 -> 2,48-3,24 (+0,3 ms nah, neue Brettschalung); Fenster 2,69-2,75 -> 2,63-2,71.
 p99 hoechstens 3,6 ms, max 6,0 ms, 0 Bilder ueber 13,99 ms, 0 B je Bild. Draw Calls und Dreiecke unveraendert.
+
+## 16.12. abends – Fenster (Griff innen, Glas) und Stahlbeton-Flecken
+
+**Master v19, 04d:** „formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.“ / **45:** „Blocktexturen nahtlos ohne Kachelmuster.“
+
+- **A:** 672 Fenster und Schaufenster neu erzeugt (Patches p22/p26). `NeueBloeckeTest` gezielt (`LS_BLOECKE=fenster_pvc,schaufenster_alu_anthrazit_3x2`): 47 grün, 0 rot, mit neuem Test „Fensterglas“. Volle Suite und Rauchtest nicht gelaufen.
+- **Glas:** eigener Shader `fensterglas.gdshader` (Spiegelung, Grünstich, Schmutzrand), vom Lader auf `ls_fensterglas*` gesetzt.
+- **Stahlbeton-Flecken, Ursache:** Scan `concrete_layers_02` hat dunkle Kleckse von 6 bis 20 cm, die je Brettstück wiederkehrten. Behoben durch Herausrechnen aller Helligkeitsschwankungen über etwa 2 cm; Variation kommt aus Weltkoordinaten.
+- **Noten (streng):** Stahlbeton 8,5 (ruhig, ohne Wiederholung, aus der Nähe etwas gleichförmig). Klinkerwand mit Fenster außen 9. Fenster innen 8 (Griff sehr fein, Innenputz glatt und hell). Glas 8,5.
+- **Bilder:** `bilder_wandsets_v3/handy_stahlbeton.jpg`, `bilder_fenster/handy_klinker_fenster.jpg` (5/20/50 m und innen/außen).
+- **P:** Release-Messung nach den Änderungen nicht gemacht (offen).
