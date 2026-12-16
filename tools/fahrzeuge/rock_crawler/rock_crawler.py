@@ -707,7 +707,7 @@ def masse():
     G['yF'] = P['radstand'] / 2; G['yR'] = -P['radstand'] / 2
     G['xw'] = P['spur'] / 2
     G['y_front'] = G['yF'] + P['vorn_ueberhang']; G['y_rear'] = G['yR'] - P['hinten_ueberhang']
-    G['Rr'] = R + 0.035; G['a_front'] = math.radians(62); G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
+    G['Rr'] = R + 0.035; G['RR'] = 0.07; G['a_front'] = math.radians(62); G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
     G['yc_f'] = G['yF'] - 0.95; G['yh'] = G['yc_f'] - 1.05; G['yc_r'] = G['yh'] - 0.30; G['yB'] = (G['yc_f'] + G['yh']) / 2
     G['z_tuer'] = P['tuerlinie']; G['tuer_v'] = G['yc_f'] - 0.05; G['tuer_h'] = G['yh'] + 0.06
     G['z_achse'] = R + (P['portal_versatz'] if P['portalachse'] else 0.0)  # Achsrohrmitte
@@ -744,8 +744,8 @@ def frame_nodes():
     n('UR0', 0.42, yre + 0.10, zb - 0.08)
     n('AT', hk - 0.09, ycf - 0.52, zd)
     n('BT', hk - 0.07, yh - 0.03, zd + 0.01)
-    n('RM', hk - 0.08, (yh + yR) / 2, zd)
-    n('CT', hk - 0.11, yR - 0.22, zd - 0.03)
+    n('RM', hk - 0.08, (yh + yR) / 2 + 0.05, zd - 0.01)
+    n('CT', hk - 0.11, yR - 0.30, zd - 0.13)     # Dach hinten länger und tiefer (Fotos)
     n('HB', hk - 0.03, yh, zb - 0.02)
     n('S0', hk + 0.11, ycf + 0.10, zf + 0.03)
     n('SM', hk + 0.11, yh, zf + 0.03)
@@ -895,8 +895,8 @@ def tire_profile():
     R = G['R']; H = P['profil_tiefe']; Rc = R - H; Wb = P['reifen_b'] / 2
     rim_r = P['felge_zoll'] * 0.0254 / 2
     fw = P['felge_breite'] / 2
-    ctrl = [(0.0, Rc), (Wb * 0.42, Rc - 0.002), (Wb * 0.86, Rc - 0.006), (Wb * 0.97, Rc - 0.024), (Wb * 1.02, Rc - 0.062),
-            (Wb * 1.02, Rc - 0.11), (Wb * 1.0, (Rc + rim_r) / 2 + 0.03), (Wb * 0.93, rim_r + 0.075), (fw + 0.025, rim_r + 0.042),
+    ctrl = [(0.0, Rc), (Wb * 0.42, Rc - 0.002), (Wb * 0.92, Rc - 0.004), (Wb * 1.00, Rc - 0.018), (Wb * 1.035, Rc - 0.055),
+            (Wb * 1.045, Rc - 0.12), (Wb * 1.03, (Rc + rim_r) / 2 + 0.03), (Wb * 0.96, rim_r + 0.08), (fw + 0.025, rim_r + 0.042),
             (fw + 0.012, rim_r + 0.028), (fw + 0.004, rim_r + 0.012)]
     pts = catmull([V((x, r, 0)) for (x, r) in ctrl], 2)
     half = [(p.x, p.y) for p in pts]
@@ -939,7 +939,7 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
     # Grobes Sumpfprofil: wenige große Blöcke, breite tiefe Lücken (~45 % Hohlraum), Schulterblöcke schräg
     lugs.append((0.012, 0.088, 0.03, 0.40, 0.05, 1.0))          # Mittelblock
     lugs.append((0.100, s_sh + 0.105, 0.50, 0.92, 0.08, 1.0))   # Schulterblock, über die Schulter gezogen
-    lugs.append((s_sh + 0.070, s_sh + 0.175, 0.04, 0.40, 0.0, 1.0))  # Flankenstollen
+    lugs.append((s_sh + 0.070, s_sh + 0.205, 0.04, 0.40, 0.0, 1.0))  # Flankenstollen
     rng = random.Random(seed)
     bb = bm_new(uv=True); uvl = bb.loops.layers.uv['uv']
     def P3(s_signed, ph, h):
@@ -1272,7 +1272,7 @@ def top_z(y):
     tf = sstep(df - 0.02, df + 0.20, y)
     tr = sstep(dr + 0.02, dr - 0.34, y)
     yfe = body_ends()[0]
-    nose = 0.055 * sstep(G['yc_f'] + 0.10, yfe, y) ** 1.3
+    nose = 0.055 * sstep(G['yc_f'] + 0.10, yfe, y) ** 1.3 + 0.07 * sstep(yfe - 0.20, yfe, y) ** 2
     return zt + (zb - zt) * max(tf, tr) - nose
 
 def arch_pts(cy, Rr, a0, a1, n=24):
@@ -1285,12 +1285,13 @@ def side_outline():
     yfe, yre = body_ends(); zlow = G['zf'] + 0.13
     Rr = G['Rr']
     door_f, door_r, door_b = G['tuer_v'], G['tuer_h'], zlow + 0.06
-    pts = [(y, top_z(y)) for y in np.linspace(yfe, yre + 0.10, 70)]
-    pts += [(yre + 0.03, zb - 0.03), (yre, zb - 0.09), (yre, zb - 0.34)]
+    RR = G['RR']
+    pts = [(y, top_z(y) - RR) for y in np.linspace(yfe, yre + RR, 70)]
+    pts += [(yre + RR, zb - 0.34)]
     zr = zb - 0.34
     # Hinterer Radlauf: von hinten (Höhe zr) über das Rad bis zur Schwelle (zlow)
     a_r = math.asin(max(-1, min(1, (zr - R) / Rr))); a_l = math.asin(max(-1, min(1, (zlow - R) / Rr)))
-    pts += [p for p in arch_pts(yR, Rr, math.pi - a_r, a_l) if p[0] > yre + 0.01]
+    pts += [p for p in arch_pts(yR, Rr, math.pi - a_r, a_l) if p[0] > yre + G['RR'] + 0.01]
     # Schweller bis zum vorderen Radlauf
     pts += [(yR + Rr * math.cos(a_l), zlow), (yF - Rr * math.cos(a_l), zlow)]
     a_e = G['a_front']
@@ -1363,14 +1364,16 @@ def build_body(variant):
             T('Karosserie_Nieten').add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss') if False else door.add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss')
         if variant in ('beschaedigt', 'wrack'):
             pass
+    xs_ = lambda z: x_side - 0.03 * sstep(G['z_tuer'] - 0.25, zb, z)    # Außenkante mit Einzug oben
     # Haube: schmal zwischen den Wannenseiten, nach vorn abfallend, Kanten gerollt
     yfe, yre_ = body_ends(); ycf = G['yc_f']
     def hood(u, v):
         y = lerp(ycf + 0.01, yfe, u)
-        x = v * (x_side + 0.004)
+        RR = G['RR']; zt_ = top_z(y)
+        x = v * (xs_(zt_ - RR) - RR)
         xa = abs(v)
-        z = top_z(y) + 0.028 * (1 - xa ** 2) - 0.022 * sstep(0.86, 1.0, xa) ** 1.5 - 0.06 * sstep(0.88, 1.0, u) ** 2
-        return V((x, y, z + 0.003))
+        z = zt_ + 0.05 * (1 - xa ** 2) - 0.06 * sstep(0.88, 1.0, u) ** 2
+        return V((x, y, z + 0.001))
     fb, F0 = p_surface(lambda u, v: hood(u, 2 * v - 1), 16, 14, 0.0025)
     tgt = Teil('Haube', frame_z(V((0, ycf + 0.02, zb)), V((0, 0, 1))), parent='Fahrgestell', gruppe='karosserie')
     tgt.add(fb, 'karosserie')
@@ -1382,8 +1385,30 @@ def build_body(variant):
         tgt.add(p_tube(p, p + V((0, 0, 0.03)), 0.005, 8), 'chrom'); tgt.add(p_torus(p + V((0, 0, 0.034)), V((0, 1, 0)), 0.014, 0.0025, 16, 6), 'chrom')
     # Gerollte Oberkante der Wanne + schwarze Innenkotflügel
     for s in (1, -1):
-        edge = [V((s * (x_side - 0.03 * sstep(G['z_tuer'] - 0.25, zb, top_z(y)) - 0.004), y, top_z(y))) for y in np.linspace(yfe, yre_ + 0.10, 40)]
-        kar.add(p_sweep(edge, 0.011, 8), 'karosserie', uv='keep')
+        RR = G['RR']
+        def roll(u, v, y0, y1, s=s):    # Viertelrund oben an der Wanne (Fotos: stark gerundete Oberkante)
+            y = lerp(y0, y1, u); th = v * math.pi / 2; zt_ = top_z(y)
+            return V((s * (xs_(zt_ - RR) - RR + RR * math.cos(th)), y, zt_ - RR + RR * math.sin(th)))
+        for (y0, y1, n_) in ((yfe, df, 16), (dr, yre_ + RR, 22)):
+            rb_, _ = p_surface(lambda u, v, y0=y0, y1=y1: roll(u, v, y0, y1), n_, 5, 0.0025)
+            kar.add(rb_, 'karosserie')
+        # Heckecke: senkrechtes Viertelrohr + Kugelachtel oben
+        zr_c = zb - 0.34
+        def corner(u, v, s=s):
+            z = lerp(zr_c, zb - RR, u); ph = v * math.pi / 2
+            return V((s * (xs_(z) - RR + RR * math.cos(ph)), yre_ + RR - RR * math.sin(ph), z))
+        cb_, _ = p_surface(corner, 6, 5, 0.0025); kar.add(cb_, 'karosserie')
+        cx_ = xs_(zb - RR) - RR
+        def cap(u, v, s=s):
+            th = u * math.pi / 2; ph = v * math.pi / 2
+            return V((s * (cx_ + RR * math.cos(th) * math.cos(ph)), yre_ + RR - RR * math.cos(th) * math.sin(ph), zb - RR + RR * math.sin(th)))
+        kb_, _ = p_surface(cap, 5, 5, 0.0025); kar.add(kb_, 'karosserie')
+    RR = G['RR']; cx_ = xs_(zb - RR) - RR
+    def rroll(u, v):
+        th = v * math.pi / 2
+        return V((lerp(-cx_, cx_, u), yre_ + RR - RR * math.cos(th), zb - RR + RR * math.sin(th)))
+    rr_, _ = p_surface(rroll, 12, 5, 0.0025); kar.add(rr_, 'karosserie')
+    for s in (1, -1):
         for (cy, front) in ((G['yF'], True), (G['yR'], False)):
             Rr = G['Rr']; zl = G['zf'] + 0.13
             a_l = math.asin(max(-1, min(1, (zl - G['R']) / Rr)))
@@ -1411,13 +1436,15 @@ def build_body(variant):
     kar.add(p_box(V((0, G['yF'] - 0.25, G['zf'] + 0.06)), (0.80, 0.55, 0.008), rot=Matrix.Rotation(math.radians(-8), 3, 'X')), 'alu_blech')
     # Heckblech mit Rückleuchten-Ausschnitten
     yre = G['y_rear'] - 0.02
-    zr = zb - 0.34
-    rear_out = [(-x_side, zr), (x_side, zr), (x_side, zb - 0.06), (x_side - 0.05, zb), (-x_side + 0.05, zb), (-x_side, zb - 0.06)]
+    zr = zb - 0.34; RR = G['RR']
+    xs_r = lambda z: x_side - 0.03 * sstep(G['z_tuer'] - 0.25, zb, z) - RR
+    zz = list(np.linspace(zr, zb - RR, 5))
+    rear_out = [(-xs_r(zr), zr), (xs_r(zr), zr)] + [(xs_r(z), z) for z in zz[1:]] + [(-xs_r(z), z) for z in reversed(zz[1:])]
     holes = []
     TL = []
     for s in (1, -1):
         for dxl in (0.0, 0.13):
-            cxl = s * (x_side - 0.11 - dxl); czl = zb - 0.13
+            czl = zb - 0.14; cxl = s * (xs_r(czl) - 0.07 - dxl)
             holes.append([(cxl + 0.047 * math.cos(2 * math.pi * k / 24), czl + 0.047 * math.sin(2 * math.pi * k / 24)) for k in range(24)])
             TL.append(V((cxl, yre, czl)))
     Mr = Matrix.Identity(4)
@@ -1432,11 +1459,14 @@ def build_body(variant):
     # Dachblech
     AT, CT = NODES['AT.r'], NODES['CT.r']
     zr_ = G['zd'] + P['rohr_haupt'] / 2 + 0.002
+    RL = sorted([(NODES[k + '.r'].y, NODES[k + '.r'].z) for k in ('AT', 'BT', 'RM', 'CT')])
+    def zline(y):   # Dachlinie folgt dem Käfig (hinten abfallend)
+        return float(np.interp(y, [p[0] for p in RL], [p[1] for p in RL])) + P['rohr_haupt'] / 2 + 0.002
     def roof(u, v):
         y = lerp(AT.y + 0.04, CT.y - 0.03, u)
         hw = lerp(AT.x, CT.x, u) + 0.015
         x = lerp(-hw, hw, v)
-        z = zr_ + 0.012 * (1 - (2 * v - 1) ** 2) - 0.03 * sstep(0.9, 1.0, abs(2 * v - 1)) - 0.03 * sstep(0.0, 0.04, -u + 0.04)
+        z = zline(y) + 0.012 * (1 - (2 * v - 1) ** 2) - 0.03 * sstep(0.9, 1.0, abs(2 * v - 1)) - 0.03 * sstep(0.0, 0.04, -u + 0.04)
         return V((x, y, z))
     rb2, R0 = p_surface(roof, 24, 14, 0.0025)
     roof_t = Teil('Dach', Matrix.Translation(V((0, (AT.y + CT.y) / 2, zr_))), parent='Fahrgestell', gruppe='karosserie')
