@@ -28,6 +28,7 @@ REGELN = [
     ("zapfsaeule", "container", 2, "treibstoff"),           # Lord 18:47: Behaelter-Moeglichkeit vorbereiten (Kraftstoff im Geraet)
     ("generator_tragbar", "container", 1, "treibstoff"),
     ("kompressor", "container", 2, "werkstatt_druckluft"),
+    ("reifenregal", "container", 10, "werkstatt_reifen"),   # offenes Lagerregal (Reifen/Raeder)
     ("regal", "container", 24, "werkstatt_lager"),
     ("elektroherd", "container", 8, "kueche"),   # Backofen (Tuer klappt nach unten) + Schublade, Audit C6
     ("kanister", "container", 4, "treibstoff"),
@@ -37,7 +38,7 @@ REGELN = [
 ]
 ZERSTOERT_SLOTS = 0.5   # zerstoerte Behaelter: halbe Slotzahl (Fach/Tuer weg), umgekippt bleibt voll
 
-ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen", "ls_block_werkzeugwagen_gruen_1x1", "ls_block_hallenleuchte_haengend_1x1", "ls_block_hallenleuchte_haengend_1x1_abgehaengt", "ls_block_hallenleuchte_haengend_1x1_zerbrochen", "ls_block_elektroherd_1x1", "ls_block_kfz_werkbank_rollschrank_2x2"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
+ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen", "ls_block_werkzeugwagen_gruen_1x1", "ls_block_hallenleuchte_haengend_1x1", "ls_block_hallenleuchte_haengend_1x1_abgehaengt", "ls_block_hallenleuchte_haengend_1x1_zerbrochen", "ls_block_elektroherd_1x1", "ls_block_kfz_werkbank_rollschrank_2x2", "ls_block_kfz_reifenregal_2x2"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
 EIGENBAU = ("werkbank", "kassentheke", "kuehlschrank", "eistruhe", "ladenregal", "hebebuehne_2saeulen", "preismast", "preisstele", "schild_")
 
 
