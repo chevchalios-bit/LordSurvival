@@ -86944,6 +86944,828 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "Deckel aufgehebelt, schraeg nach oben verkantet"
+  },
+  "ls_block_hoftor_doppel_3x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus dem oberen Band gebrochen und abgesackt, rechter klemmt halb offen, Staebe fehlen/verbogen"
+  },
+  "ls_block_hoftor_doppel_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus dem oberen Band gebrochen und abgesackt, rechter klemmt halb offen, Staebe fehlen/verbogen"
+  },
+  "ls_block_hoftor_doppel_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.33
+  },
+  "ls_block_hoftor_doppel_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_doppel_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schwarz",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.6,
+    1.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus dem oberen Band gebrochen und abgesackt, rechter klemmt halb offen, Staebe fehlen/verbogen"
+  },
+  "ls_block_hoftor_eisen_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_1x1.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus dem oberen Band gebrochen und abgesackt, rechter klemmt halb offen, Staebe fehlen/verbogen"
+  },
+  "ls_block_hoftor_eisen_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus dem oberen Band gebrochen und abgesackt, rechter klemmt halb offen, Staebe fehlen/verbogen"
+  },
+  "ls_block_hoftor_eisen_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.8,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.378
+  },
+  "ls_block_hoftor_eisen_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_eisen_alt/ls_block_hoftor_eisen_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "hoftor_eisen_doppel",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    2.696,
+    2.8
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Fluegel aus dem oberen Band gebrochen und abgesackt, rechter klemmt halb offen, Staebe fehlen/verbogen"
   }
  }
 }
