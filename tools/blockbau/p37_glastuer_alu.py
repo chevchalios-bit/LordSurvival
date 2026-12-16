@@ -263,8 +263,9 @@ def baue(v, bauart, lage, zust, out):
         B = Mesh(); a, b = (-lb, 0.0) if sg < 0 else (0.0, lb)
         fluegel(B, m, a + (0.002 if sg > 0 else 0.0), b - (0.002 if sg < 0 else 0.0), y0 + 0.01, ky0 - 0.004, 0.0, zust, rng, kleber=(sg < 0))
         fl.append((n_, B, sg))
-    extras.update(oeffnung_licht=[round(2 * (lb - 0.02) - 0.04, 3), round(ky0, 3)], aufschlag="schiebend", braucht_strom=False,
-                  strom_info="Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar -> im Spiel wie eine Tuer ohne Strombedarf (BB1 16.12.: von_hand unbekannt)")
+    extras.update(oeffnung_licht=[round(2 * (lb - 0.02) - 0.04, 3), round(ky0, 3)], aufschlag="schiebend", braucht_strom=zust != "zerstoert",
+                  strom_fallback="von_hand", verbrauch_w=150 if zust != "zerstoert" else 0,
+                  strom_info="Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)")
     if zust == "zerstoert":          # Fluegel halb offen festgefahren, einer aus der Bodenfuehrung gedrueckt (unten 12 cm zur Zellmitte), Glas zerbrochen
         for (n_, B, sg) in fl:
             mk = ({}, 0); off = sg * rng.uniform(0.18, 0.5)

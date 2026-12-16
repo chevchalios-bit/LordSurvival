@@ -304,7 +304,7 @@ def baue(v, w, h, lage, zust, out):
         endleiste(root, m, w * 0.8, 0.0, kaputt=True)
         R = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)      # flach auf den Boden gekippt
         root.xform(mk, R, (0.15 * w, 0.02, zc + (0.32 if s < 0 else -0.32)))
-        res = write_glb(os.path.join(out, nm + ".glb"), nm, root, extras=dict(extras, funktion="statisch", clips=[], braucht_strom=False, strom_info="zerstoert, nicht bedienbar"))
+        res = write_glb(os.path.join(out, nm + ".glb"), nm, root, extras=dict(extras, funktion="statisch", clips=[], braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, strom_info="zerstoert, nicht bedienbar"))
         return res
     delle = None
     if zust == "beschaedigt":
@@ -337,7 +337,7 @@ def baue(v, w, h, lage, zust, out):
     zk = max(-0.49, min(0.49, zc + s * 0.1))
     empties = [dict(name="ls_crank_mount", parent=nm, t=(round(w / 2 - SCHIENE_B / 2, 3), kd["mittelpunkt_hoehe_m"], round(zk, 3)), extras=dict(art="handkurbel"))]
     res = write_glb(os.path.join(out, nm + ".glb"), nm, root, parts={"panzer": pz, "blatt": blatt}, part_t={"panzer": [0.0, ytop, zc], "blatt": [0.0, ytop, zc]}, anims=anims, empties=empties,
-                    extras=dict(extras, clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=True, strom_fallback="handkurbel", kurbel=kd))
+                    extras=dict(extras, clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=True, strom_fallback="handkurbel", verbrauch_w=400, kurbel=kd))
     return res
 
 

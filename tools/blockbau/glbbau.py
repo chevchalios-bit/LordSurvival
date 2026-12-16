@@ -194,6 +194,21 @@ class Mesh:
             pad = r * np.sqrt(np.clip(1 - d * d, 0, 1)); lo = np.minimum(p0, p1) - pad; hi = np.maximum(p0, p1) + pad; self.cols.append(("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])))
     def mark(self):
         return ({m: len(d["P"]) for m, d in self.prims.items()}, len(self.cols))
+    def einpassen(self, lo, hi, rand=0.01):
+        """Haelt das Netz in der Zelle (Vorabpruefung: Ueberstand <= 0,02 m): je Achse wird nur die Seite, die ueber lo/hi hinausragt,
+        zur Zellmitte hin gestaucht (affin, Mitte bleibt). Fuer schiefe/verbogene Zustaende (zerstoert), deren Neigung sonst aus der Zelle ragt.
+        Kollisionsquader werden auf die Zelle geklemmt. Normalen werden mit der inversen Transponierten nachgefuehrt."""
+        lo = np.asarray(lo, float) + rand; hi = np.asarray(hi, float) - rand; c = (lo + hi) / 2
+        alle = [d for d in self.prims.values() if d["P"]]
+        if not alle: return
+        P = np.concatenate([np.asarray(d["P"], float) for d in alle]); mn, mx = P.min(0), P.max(0)
+        kn = np.where(mn < lo, (c - lo) / np.maximum(c - mn, 1e-9), 1.0); kp = np.where(mx > hi, (hi - c) / np.maximum(mx - c, 1e-9), 1.0)
+        if np.all(kn == 1) and np.all(kp == 1): return
+        for d in alle:
+            Q = np.asarray(d["P"], float); k = np.where(Q < c, kn, kp); d["P"] = [tuple(x) for x in c + (Q - c) * k]
+            N = np.asarray(d["N"], float) / k; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); d["N"] = [tuple(x) for x in N]
+        self.cols = [(t, (max(b[0], lo[0]), min(b[1], hi[0]), max(b[2], lo[1]), min(b[3], hi[1]), max(b[4], lo[2]), min(b[5], hi[2])))
+                     if t == "box" else (t, b) for (t, b) in self.cols]
     def xform(self, mk, R=None, t=(0, 0, 0)):
         """Wendet Rotation R (3x3) und Verschiebung t auf alles an, was nach mark() entstand (inkl. Kollisionsquader als Huellquader)."""
         R = np.eye(3) if R is None else np.asarray(R, float); t = np.asarray(t, float)
