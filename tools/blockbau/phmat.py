@@ -16,6 +16,7 @@ def _jpg(im, n, q=86):
 
 
 ROOT_BETON = os.path.join(os.path.dirname(ROOT), "polyhaven_beton_16-12")
+ROOT_ALT = os.path.join(os.path.dirname(ROOT), "alt_texturen_cc0")
 
 
 # Lord 16.12. 18:42 "Das gruen war schon sehr geil, generell fuer Militaer": dunkles, warmes Khaki-Oliv der alten Bunkertore
@@ -26,6 +27,7 @@ MILITAER_OLIV = (84, 78, 40)
 def lade(pid):
     p = os.path.join(ROOT, pid + "_%s_2k.jpg")
     if not os.path.exists(p % "diff"): p = os.path.join(ROOT_BETON, pid + "_%s_2k.jpg")      # Beton-Scans liegen im Nachbarordner
+    if not os.path.exists(p % "diff"): p = os.path.join(ROOT_ALT, pid + "_%s_2k.jpg")        # Originaltexturen alter Bloecke (CC0, Lord 16.12. 20:04)
     return Image.open(p % "diff").convert("RGB"), Image.open(p % "nor_gl").convert("RGB"), Image.open(p % "arm").convert("RGB")
 
 
@@ -43,12 +45,12 @@ def spiegelkachel(al, nm, arm, box):
     return tuple(out)
 
 
-def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0):
+def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0, rost_flecken=0.0, saat=0):
     """kachel_m = Kantenlaenge der Scan-Kachel in Metern (Echtmass aus Poly Haven 'dimensions').
     tint: Zielfarbe, Helligkeitsverlauf des Scans bleibt (Lack in anderer Farbe).
     ruhig 0..1: mischt die Albedo zur weichgezeichneten Fassung (weniger Rostflecken, heiler Zustand) - der Scan bleibt die Quelle.
     rost_von/rost: zweiter Scan (z. B. rusty_metal_02), dessen Rostanteil mit Gewicht rost ueberblendet wird (verwittert)."""
-    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach)
+    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach, rost_flecken, saat)
     if key in _cache: return _cache[key]
     al, nm, arm = lade(pid)
     if ausschnitt: al, nm, arm = spiegelkachel(al, nm, arm, ausschnitt)
@@ -74,6 +76,13 @@ def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, meta
         r = np.asarray(ra.resize(al.size), np.float32) * rost_ton; rr = np.asarray(rarm.resize(al.size), np.float32)
         # Rostanteil = Abstand vom Grau (Saettigung Richtung Orange)
         sat = np.clip(((r[..., 0] - r[..., 2]) - 25) / 70.0, 0, 1)[..., None] * rost
+        if rost_flecken > 0:  # nur einzelne grosse Rostflecken (Flaechenanteil ~rost_flecken), nahtlos kachelnd, wie die alten Bloecke
+            g = np.random.default_rng(saat).random((4, 4)).astype(np.float32)
+            g = np.tile(g, (3, 3)); im = Image.fromarray((g * 255).astype(np.uint8)).resize((al.size[0] * 3 // 8 * 3 // 3, al.size[1] * 3 // 8 * 3 // 3), Image.BICUBIC)
+            im = im.resize((al.size[0] * 3, al.size[1] * 3), Image.BICUBIC).filter(ImageFilter.GaussianBlur(al.size[0] / 40))
+            w0, h0 = al.size; f = np.asarray(im, np.float32)[h0:2 * h0, w0:2 * w0]
+            thr = np.quantile(f, 1 - rost_flecken); mk = np.clip((f - thr) / (0.6 * max(f.std(), 1e-3)), 0, 1)[..., None] ** 0.8   # weicher Rand: Fleck laeuft aus
+            sat = sat * mk
         a = a * (1 - sat) + r * sat
         o[..., 1:2] = o[..., 1:2] * (1 - sat) + rr[..., 1:2] * sat
         o[..., 2:3] = o[..., 2:3] * (1 - sat)

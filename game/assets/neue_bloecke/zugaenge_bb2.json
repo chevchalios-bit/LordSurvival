@@ -92553,6 +92553,1462 @@
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
    "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_kasten_3x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_3x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_4x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_hinten.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_mitte.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_vorn.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_5x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_5x1_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_5x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_hinten.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_hinten_verwittert.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_hinten_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_mitte.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_mitte_verwittert.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_mitte_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_vorn.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_vorn_verwittert.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_kasten_7x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_7x1_vorn_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "passt_zu": "ls_block_rolltor_7x*",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "Antrieb im Kasten, Strom/Kurbel zaehlen beim Rolltor-Block",
+   "quellen": [
+    "CC0 Originalsets gebaeude_texturen_pbr (alu_profil_anthrazit_pulverlack, stahl_verzinkt_rostadern)",
+    "Poly Haven CC0: rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack+stahl_verzinkt_rostadern (Original), Rost cc0:rusty_metal_02"
   }
  }
 }
