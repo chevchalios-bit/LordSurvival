@@ -1,0 +1,1108 @@
+{
+ "teile": {
+  "ls_block_vordach_wellblech_gerade_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.799,
+    0.47
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1.glb",
+   "masse_m": [
+    2.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    0.765,
+    0.47
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_2x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1.glb",
+   "masse_m": [
+    4.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_verwittert.glb",
+   "masse_m": [
+    4.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_4x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    0.84,
+    0.472
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_4x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1.glb",
+   "masse_m": [
+    3.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gruen_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    0.832,
+    0.485
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gruen_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1.glb",
+   "masse_m": [
+    3.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_rost_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    0.846,
+    0.47
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1.glb",
+   "masse_m": [
+    3.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_blaugrau_gerade_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    0.845,
+    0.47
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_links_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.75,
+    0.641
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links.glb",
+   "masse_m": [
+    1.0,
+    0.887,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.887,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.887,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_links_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.871,
+    0.47
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_links": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_links_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_links_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_links_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.912,
+    0.66
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_links",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.795,
+    0.641
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_innen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts.glb",
+   "masse_m": [
+    1.0,
+    0.887,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.887,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.887,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.871,
+    0.47
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_rechts": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_rechts_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.385,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.568,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_ende_1x1_rechts_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.912,
+    0.66
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_ende_1x1_rechts",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_zerstoert.glb",
+   "masse_m": [
+    0.814,
+    0.7,
+    0.899
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_zerstoert.glb",
+   "masse_m": [
+    0.8,
+    0.734,
+    0.915
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rund_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_zerstoert.glb",
+   "masse_m": [
+    0.803,
+    0.617,
+    0.87
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_ipe_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.0,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.002,
+    0.316
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_rost_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_rost_zerstoert.glb",
+   "masse_m": [
+    0.823,
+    0.622,
+    0.915
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_rost",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3.glb",
+   "masse_m": [
+    0.28,
+    3.128,
+    0.28
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.128,
+    0.28
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.13,
+    0.321
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_gabel_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_gabel_1x3_zerstoert.glb",
+   "masse_m": [
+    0.817,
+    0.693,
+    0.894
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_gabel_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3.glb",
+   "masse_m": [
+    0.28,
+    3.05,
+    0.762
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3_verwittert.glb",
+   "masse_m": [
+    0.28,
+    3.05,
+    0.762
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3_beschaedigt.glb",
+   "masse_m": [
+    0.28,
+    3.046,
+    0.84
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_konsole_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_konsole_1x3_zerstoert.glb",
+   "masse_m": [
+    0.831,
+    0.682,
+    0.91
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_konsole_1x3",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1.glb",
+   "masse_m": [
+    0.2,
+    0.07,
+    0.2
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1_verwittert.glb",
+   "masse_m": [
+    0.2,
+    0.07,
+    0.2
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.2,
+    0.074,
+    0.2
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_platte_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_platte_1x1_zerstoert.glb",
+   "masse_m": [
+    0.196,
+    0.07,
+    0.2
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_kopf_platte_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1_verwittert.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_gabel_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_gabel_1x1_zerstoert.glb",
+   "masse_m": [
+    0.22,
+    0.18,
+    0.2
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_kopf_gabel_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1.glb",
+   "masse_m": [
+    0.2,
+    0.088,
+    0.722
+   ],
+   "zustand": "heil",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1_verwittert.glb",
+   "masse_m": [
+    0.2,
+    0.088,
+    0.722
+   ],
+   "zustand": "verwittert",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.205,
+    0.088,
+    0.724
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_kopf_konsole_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_kopf_konsole_1x1_zerstoert.glb",
+   "masse_m": [
+    0.217,
+    0.08,
+    0.737
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_kopf_konsole_1x1",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_1x1_truemmer": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_truemmer.glb",
+   "masse_m": [
+    0.98,
+    0.224,
+    0.953
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_1x1_truemmer",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_vordach_wellblech_gerade_3x1_truemmer": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_3x1_truemmer.glb",
+   "masse_m": [
+    3.0,
+    0.227,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_vordach_wellblech_gerade_3x1_truemmer",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_schief": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_schief.glb",
+   "masse_m": [
+    0.28,
+    2.99,
+    0.601
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_schief",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rohr_1x3_abgeknickt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_abgeknickt.glb",
+   "masse_m": [
+    0.564,
+    2.058,
+    0.628
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rohr_1x3_abgeknickt",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_schief": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_schief.glb",
+   "masse_m": [
+    0.28,
+    2.99,
+    0.601
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_rund_1x3_schief",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_rund_1x3_abgeknickt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_abgeknickt.glb",
+   "masse_m": [
+    0.564,
+    2.044,
+    0.628
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_rund_1x3_abgeknickt",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_schief": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_schief.glb",
+   "masse_m": [
+    0.28,
+    2.99,
+    0.601
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ls_block_stahlstuetze_ipe_1x3_schief",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  },
+  "ls_block_stahlstuetze_ipe_1x3_abgeknickt": {
+   "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_abgeknickt.glb",
+   "masse_m": [
+    0.564,
+    2.048,
+    0.628
+   ],
+   "zustand": "zerstoert",
+   "variante": "ls_block_stahlstuetze_ipe_1x3_abgeknickt",
+   "funktion": "statisch",
+   "quelle": "selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"
+  }
+ }
+}

@@ -9,6 +9,8 @@ Prueft ohne Blender/Godot in Sekunden (rekursiv alle *.glb eines Ordners):
 - PBR je texturiertem Slot: Albedo + Normal + ORM (Lord 15.12. 22:10); Textur ohne UV; NaN
 - Teilnetz ohne UVs; Texeldichte je Teilnetz (Hinweis unter DICHTE_MIN); optional gltf-transform validate (npx, je Grundform 1 Datei, bis N)
 - Bestehende IDs (vorab_ausnahmen.json, Index 3ecd4e47): Raster aus masse_m statt Name; Ueberstand/Tiefe/PBR gelten trotzdem
+- Remaster (bestehende IDs): Texturquelle aus extras/Index (textur_quelle|quelle|quellen) wird protokolliert; fehlt = Hinweis,
+  Fab/Megascans ohne 'angeglichen' = Fehler (Lord 16.12. 20:03: Quelle zuerst bestimmen, CC0 weiter, Fab per Histogramm an CC0 angleichen)
 - Funktion (Lord 18:47 Geraete = Strom + Container + Station): station.art aus StationKind, container.slots > 0,
   braucht_strom -> verbrauch_w > 0 und strom_fallback (keiner|handkurbel|gas|feuer|von_hand); Container braucht Knoten tuer_/klappe_/schublade_ mit open/close,
   Strom-Geraet einen an/aus-Zustand; Geraete-/Behaelter-Woerter ohne station/container = Fehler (neue ID) bzw. Hinweis (bestehende ID).
@@ -159,7 +161,7 @@ def pruefe_funktion(nm, e, z, fehler, hinweise, g=None, alt=False):
 def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
     ausnahmen = lade_ausnahmen() if ausnahmen is None else ausnahmen
     fehler = collections.defaultdict(list); hinweise = collections.defaultdict(list); fam = collections.defaultdict(set); n = 0; validiert = set()
-    index = lade_zugaenge(ordner, zugaenge)
+    index = lade_zugaenge(ordner, zugaenge); quellen = collections.Counter()
     for f in sorted(glob.glob(os.path.join(ordner, "**", "*.glb"), recursive=True)):
         nm = os.path.basename(f)[:-4]; n += 1
         try: g, bn = lade(f)
@@ -179,7 +181,15 @@ def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
             ueber = max(ext[0] - gx, ext[2] - gz, (ext[1] - gy) if gy else 0.0)
             if ueber > TOL_BESCHLAG: fehler["Ueberstand > 0,05 m"].append("%s: %.3f m" % (nm, ueber))
             elif ueber > TOL: hinweise["Ueberstand 0,02-0,05 m (nur Sohlbank/Tropfkante/Griff/Beschlag erlaubt)"].append("%s: %.3f m" % (nm, ueber))
-        pruefe_funktion(nm, dict(extras(g), **index.get(nm, {})), z, fehler, hinweise, g, nm in ausnahmen)
+        ex_ = dict(extras(g), **index.get(nm, {}))
+        pruefe_funktion(nm, ex_, z, fehler, hinweise, g, nm in ausnahmen)
+        if nm in ausnahmen or ausnahmen.get(basis) is not None:      # Remaster (Lord 16.12. 20:03): Texturquelle zuerst bestimmen und mitschreiben
+            q = ex_.get("textur_quelle") or ex_.get("quelle") or ex_.get("quellen")
+            q = "; ".join(q) if isinstance(q, list) else (q or "")
+            quellen[q or "(keine Angabe)"] += 1
+            if not q: hinweise["Remaster ohne textur_quelle (cc0:<scan> | fab-angeglichen:<cc0-scan>)"].append(nm)
+            elif re.search(r"\b(fab|megascans|quixel)\b", q, re.I) and "angeglichen" not in q.lower():
+                fehler["Remaster mit Fab-/Megascans-Textur (nur lokal) - CC0 angleichen"].append("%s: %s" % (nm, q))
         names = [x.get("name", "") for x in g["nodes"]]; anims = [x.get("name") for x in g.get("animations", [])]
         if z == "zerstoert" and anims: fehler["zerstoert hat Clips (soll statisch)"].append(nm)
         if "blatt" in names and z != "zerstoert":
@@ -207,6 +217,7 @@ def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
         zs = {z for _, z in s}; ls = {l for l, _ in s if l}
         if len(zs) < 4: hinweise["Zustaende unvollstaendig im Ordner (heil evtl. alte ID)"].append("%s: %s" % (k, ",".join(sorted(zs))))
         if ls and ls != set(LAGEN): fehler["Lagen unvollstaendig"].append("%s: %s" % (k, ",".join(sorted(ls))))
+    if quellen: hinweise["_Texturquellen der Remaster (Protokoll)"] = ["%dx %s" % (v, k) for k, v in quellen.most_common()]
     return n, len(fam), fehler, hinweise
 
 
