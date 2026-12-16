@@ -61,7 +61,19 @@ def holzlack(verw, vertikal, farbe=None):
         smutz = np.linspace(0.0, 1.0, n)[:, None] ** 3 * 0.25 + _noise(rng, n, 12) * 0.12
         a = a * (1 - smutz[..., None] * 0.9) + np.array((70, 62, 50), np.float32) * (smutz[..., None] * 0.9)
         a = a * np.array((1.0, 0.99, 0.94))[None, None]
-    h = fein * 0.5 + grob * 0.2 + ab * 0.4 + jahr * 0.15
+    riss = np.zeros((n, n), np.float32)
+    if not verw:
+        u = np.linspace(0, 1, n)[None, :] * np.ones((n, 1))
+        ecke = np.clip(1.0 - np.minimum(u, 1 - u) / 0.14, 0, 1)                      # Gehrungen
+        for _ in range(26):                                                         # kurze Haarrisse im Lack, meist an den Ecken
+            x = int((rng.random() ** 2 * 0.16 if rng.random() < 0.7 else rng.random() * 0.9) * n); x = x if rng.random() < 0.5 else n - 1 - x
+            y = float(rng.integers(0, n))
+            for q in range(int(rng.integers(12, 46))):
+                y += rng.uniform(-0.35, 0.35); riss[int(y) % n, min(n - 1, max(0, x + q - 20))] = 1.0
+        smutz = ecke ** 2 * (0.10 + 0.16 * _noise(rng, n, 22)) + np.linspace(0.0, 1.0, n)[:, None] ** 4 * 0.14 * _noise(rng, n, 11) + np.clip(_noise(rng, n, 34) - 0.72, 0, 1) * 0.35
+        a = a * (1 - smutz[..., None]) + np.array((92, 82, 66), np.float32) * smutz[..., None]
+        a = a * (1 - riss[..., None] * 0.30)
+    h = fein * 0.5 + grob * 0.2 + ab * 0.4 + jahr * 0.15 - riss * 0.5
     dx = np.gradient(h, axis=1); dy = np.gradient(h, axis=0)
     nrm = np.stack([128 - dx * 160, 128 + dy * 160, np.full((n, n), 255.0)], -1)
     orm = np.stack([np.full((n, n), 255.0), 125 + 70 * ab, np.zeros((n, n))], -1)
@@ -85,7 +97,7 @@ def pvcprofil(verw, vertikal):
     sp = _noise(rng, n, 40) * 0.5 + _noise(rng, n, 9) * 0.5
     ende = np.clip(1.0 - np.minimum(u, 1 - u) / 0.10, 0, 1) ** 2
     gelb = (0.10 if not verw else 0.25) * (_noise(rng, n, 6) * 0.6 + 0.4) + ende * (0.10 if not verw else 0.15)
-    sm = ende * 0.12 + (np.linspace(0, 1, n)[:, None] ** 4) * (0.05 if not verw else 0.10) + _noise(rng, n, 14) * (0.03 if not verw else 0.05)
+    sm = ende * (0.12 + 0.10 * _noise(rng, n, 24)) + (np.linspace(0, 1, n)[:, None] ** 4) * (0.09 if not verw else 0.12) + _noise(rng, n, 14) * (0.03 if not verw else 0.05) + np.clip(_noise(rng, n, 30) - 0.74, 0, 1) * 0.30      # Gehrungen, unten, Flecken
     base = np.stack([np.full((n, n), 222.0), np.full((n, n), 220.0), np.full((n, n), 213.0)], -1) * rund[..., None]   # RAL 9016 gealtert, Albedo ~0,72 lin (Lord 12:46: Fenster weiss grell)
     base = base * (1 - gelb[..., None] * np.array((0.05, 0.12, 0.45))[None, None]) 
     base = base * (1 - sm[..., None] * 0.8) * (1 - rille[..., None] * 0.35) * (0.97 + 0.04 * sp[..., None])
