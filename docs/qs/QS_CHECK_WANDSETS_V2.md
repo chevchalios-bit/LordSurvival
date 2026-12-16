@@ -143,3 +143,13 @@ Spielnachweis: Weg `wandset_stein.gdshader` (Kachelflaechen, UV2 y=-2), Bilder `
 - Domain-Warp (Weltnoise, Fenster 0 an der Kachelkante -> Naht exakt) und zweite Grossprobe (Massstab 0,19, gedreht) gegen wiedererkennbare Feinmotive.
 - Selbstnote 7 (nicht freigegeben): Motive deutlich weniger gleich, Ankerloch-Raster und Brettfugen regelmaessig (gewollt); schwache Senkrechtbaender an Blockkanten bleiben moeglich, Release-Messung und volle Suite offen.
 Master v19 Kap. 10e/13d: "Muster laufen nahtlos ueber Nachbarn".
+
+## Nachtrag v14 (16.12.) – Stahlbeton Neuaufbau nach Pruefung (Note 5)
+Quellenpruefung: gesucht in `_quellen\texturen\ambientcg_cc0` (Planks037A, Planks040, Wood089 als Holz) und Wikimedia Commons (Echtfoto-Suche, ergebnisarm), gefunden: kein brauchbares Sichtbeton-Echtfoto ohne Download; Entscheidung: Maserung prozedural im Shader (Holztexturen nicht noetig), Referenzfotos erst nach Lords Ja zum Download.
+Spielnachweis: Weg `wandset_stein.gdshader` + `WandsetStein.SchalTyp` (Instanz-Uniform), Bilder `bilder_wandsets_v3/sb_v11_wand_*.png`; Gegenprobe `LS_STEIN_ALT=1`. NeueBloeckeTest+MusterhausTest: 41 bestanden, 0 FEHLER.
+- Warp von 0,55 auf 0,10 (kein Marmoreffekt mehr). Geometrie-Anker und harte Tafelfuge entfernt (halb_links/rechts jetzt echt 0,5 m breit, Index korrigiert).
+- Ankerkonen im Shader: Raster 1,0 x 0,75 m, Trichter O 2,8-4,0 cm, 55 % offen dunkel / 45 % grauer Stopfen, Rostlaeufer nach unten.
+- Schalung je Variante EINE Bauart: _v2/_v4 Grossflaechenschalung 2,5 x 1,25 m (Fuge+Grat, Poren), _v1/_v3 Bretter 12,5 cm (Maserung als Normal, Hoehenversatz, Grat, Stoss im Brett).
+- Altern in Weltkoordinaten: Laufspuren, Kalkausbluehung, Kiesnester, Feuchtesockel + Moos/Algen (Uniform `sockel_y`, Standard 0: in der Welt muss die Platzierung die Bodenhoehe setzen), Grundton grau-beige.
+- Offen: Kantenabplatzungen als Geometrie, `sockel_y` aus der Platzierung, Echtfoto-Tafel (Download-Ok), Release-Messung, volle Suite. Selbstnote 6, nicht freigegeben.
+Master v19 Kap. 10e/13d.

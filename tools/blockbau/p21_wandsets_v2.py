@@ -250,9 +250,9 @@ def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
     """Schalungsbeton: Tafelfugen, Ankerloecher, Abplatzungen (Blobs) mit Bewehrung. Stahlbeton: Bewehrungsgitter (d 12 mm, Raster 15 x 20 cm) liegt im Bruch frei,
     verbogen und teils abgerissen (zerstoert), Rost an den Stegen, Betonkante rau; unarmiert (Betonstein) zeigt nur Zuschlag."""
     gk = D["P"]
-    for yg in (0.5,):                                           # Tafelfuge (Schalung 1 x 0.5 m)
+    for yg in ():                                           # Tafelfuge (Schalung 1 x 0.5 m)
         if y0 < yg < y1 and not remF(0.0, yg): m.box(D["DUNKEL"], -0.5, 0.5, yg - 0.002, yg + 0.002, ZC - 0.0015, ZC + 0.0012, ch=0.0, col=False)
-    for (ax, ay) in ((-0.25, 0.25), (0.25, 0.25), (-0.25, 0.75), (0.25, 0.75)):
+    for (ax, ay) in ():
         if y0 <= ay <= y1 and not remF(ax, ay) and REG[0][0] <= ax <= REG[0][1]:
             m.box(D["DUNKEL"], ax - 0.016, ax + 0.016, ay - 0.016, ay + 0.016, ZC - 0.0015, ZC + 0.0013, ch=0.003, col=False)
             if zust != "heil": m.box(D["BEW"] if armiert else D["DUNKEL"], ax - 0.006, ax + 0.006, ay - 0.05, ay - 0.016, ZC - 0.0015, ZC + 0.0011, ch=0.0, col=False)   # Rostfahne unter dem Anker

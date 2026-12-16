@@ -27,7 +27,10 @@ uniform float fleck_stark = 0.7;
 uniform float streif_stark = 0.30;
 uniform float schal_stark = 1.0;
 uniform float brett_h = 0.25;
-uniform float warp_stark = 0.55;
+uniform float warp_stark = 0.10;
+uniform float alter_stark = 1.0;
+instance uniform float schal_typ = 0.0;
+instance uniform float sockel_y = 0.0;
 
 float h31(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -111,8 +114,9 @@ void fragment() {
 		float l = dot(dt, vec3(0.333)) / 0.55;
 		col_ *= mix(1.0, clamp(l, 0.72, 1.35), detail_stark);
 	}
+	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum
+	float rgh_add = 0.0;
 	if (ist_kachel > 0.5 && tile_nv > 1) {
-		// Zweite Grossprobe (anderer Massstab/Drehung) gegen wiedererkennbare Feinmotive
 		vec3 an2 = abs(wnrm);
 		vec2 w2 = an2.z > 0.5 ? wpos.xy : (an2.x > 0.5 ? wpos.zy : wpos.xz);
 		float c2_ = cos(-0.91), s2_ = sin(-0.91);
@@ -122,29 +126,98 @@ void fragment() {
 		vec2 uvd2 = (org0b + fract(w2) * 256.0) / atlas_px;
 		vec3 dt2 = textureGrad(alb, uvd2, dFdx(w2) * 256.0 / atlas_px, dFdy(w2) * 256.0 / atlas_px).rgb;
 		col_ *= mix(1.0, clamp(dot(dt2, vec3(0.333)) / 0.55, 0.80, 1.25), 0.8 * detail_stark);
-		// Schalungsbretter (Weltkoordinaten, nur senkrechte Flaechen): Brett-Ton, Holzmaserung, feine dunkle Brettfuge
+		// Grundton: Altbeton grau-beige, nicht kalt-hell
+		col_ *= vec3(0.93, 0.88, 0.79) * 0.90;
 		if (an2.y < 0.5) {
 			float u = (an2.z > 0.5) ? wpos.x : wpos.z;
-			float bi = floor(wpos.y / brett_h);
-			float bf = fract(wpos.y / brett_h);
-			float hb = h31(vec3(bi, 3.0, 9.0));
-			float grain = vn(vec3(u * 1.3 + hb * 40.0, wpos.y * 38.0, 5.0));
-			float edge = smoothstep(0.0, 0.022, bf) * smoothstep(0.0, 0.022, 1.0 - bf);
-			float ton = 1.0 + (hb - 0.5) * 0.10 + (grain - 0.5) * 0.12;
-			col_ *= mix(1.0, ton * (0.66 + 0.34 * edge), schal_stark);
+			float y = wpos.y;
+			// ---- Schalung: Typ 0 = Bretter (12,5 cm, Maserung als Normal), Typ 1 = Grossflaechenschalung 2,5 x 1,25 m
+			if (schal_typ < 0.5) {
+				float bh = 0.125;
+				float bi = floor(y / bh); float bf = fract(y / bh);
+				float hb = h31(vec3(bi, 3.0, 9.0));
+				float lvl = (hb - 0.5) * 0.9;                                           // Hoehenversatz je Brett
+				float gr = vn(vec3(u * 1.1 + hb * 40.0, y * 52.0, 5.0)) * 0.55 + vn(vec3(u * 3.4 + hb * 7.0, y * 90.0, 8.0)) * 0.30 + vn(vec3(u * 0.35, y * 21.0 + hb * 5.0, 2.0)) * 0.15;
+				float gj = smoothstep(0.0, 0.05, bf) * smoothstep(0.0, 0.05, 1.0 - bf);      // 0 an der Fuge
+				float grat = (1.0 - smoothstep(0.0, 0.07, bf)) * 0.9;                        // Grat (Zementleim) an der Brettunterkante
+				float ub = floor((u + hb * 3.0) / (1.6 + hb * 1.4));                         // Stoss im Brett
+				float ubf = fract((u + hb * 3.0) / (1.6 + hb * 1.4));
+				float stoss = 1.0 - smoothstep(0.0, 0.012, min(ubf, 1.0 - ubf));
+				float H = lvl * 0.5 + gr * 0.9 + grat * 0.9 - stoss * 0.5 + (h31(vec3(bi, ub, 4.0)) - 0.5) * 0.4;
+				float e = 0.004;
+				float gr2 = vn(vec3(u * 1.1 + hb * 40.0, (y + e) * 52.0, 5.0)) * 0.55 + vn(vec3(u * 3.4 + hb * 7.0, (y + e) * 90.0, 8.0)) * 0.30 + vn(vec3(u * 0.35, (y + e) * 21.0 + hb * 5.0, 2.0)) * 0.15;
+				float gr3 = vn(vec3((u + e) * 1.1 + hb * 40.0, y * 52.0, 5.0)) * 0.55 + vn(vec3((u + e) * 3.4 + hb * 7.0, y * 90.0, 8.0)) * 0.30 + vn(vec3((u + e) * 0.35, y * 21.0 + hb * 5.0, 2.0)) * 0.15;
+				dn = vec2((gr3 - gr) * 0.9, (gr2 - gr) * 0.9) / e * 0.0035 * schal_stark + vec2(0.0, grat * 0.0 + (1.0 - gj) * 0.5 * schal_stark * (bf < 0.5 ? -1.0 : 1.0)) + vec2(-stoss * 0.0, 0.0);
+				col_ *= mix(1.0, (1.0 + (hb - 0.5) * 0.12 + (gr - 0.5) * 0.11) * (0.80 + 0.20 * gj) * (1.0 + stoss * -0.25), schal_stark);
+			} else {
+				float px = floor(u / 2.5), py = floor(y / 1.25);
+				float hp = h31(vec3(px, py, 6.0));
+				vec2 pf = vec2(fract(u / 2.5) * 2.5, fract(y / 1.25) * 1.25);
+				float dj = min(min(pf.x, 2.5 - pf.x), min(pf.y, 1.25 - pf.y));
+				float joint = 1.0 - smoothstep(0.0, 0.012, dj);
+				float grat2 = 1.0 - smoothstep(0.012, 0.03, dj);
+				float pore = smoothstep(0.80, 0.86, vn(vec3(u * 38.0, y * 38.0, 1.0)) * 0.6 + vn(vec3(u * 91.0, y * 91.0, 7.0)) * 0.4);
+				col_ *= mix(1.0, (1.0 + (hp - 0.5) * 0.10) * (1.0 - joint * 0.38) * (1.0 - pore * 0.22) * (1.0 + grat2 * 0.04), schal_stark);
+				dn = vec2(0.0, (pf.y < 0.5 ? -1.0 : 1.0) * joint * 0.6) * schal_stark;
+			}
+			// ---- Ankerloecher (Konus): Raster 1,0 x 0,75 m, runder Trichter 2,5 cm, Stopfen grau oder offen dunkel, Rostlaeufer
+			{
+				vec2 g = vec2(u / 1.0, (y - 0.30) / 0.75);
+				vec2 gi = floor(g + 0.5);
+				vec2 c = vec2(gi.x * 1.0, 0.30 + gi.y * 0.75);
+				float ha = h31(vec3(gi, 11.0));
+				vec2 dv = vec2(u, y) - c;
+				float r = length(dv);
+				float rad = 0.014 + ha * 0.006;
+				float trichter = 1.0 - smoothstep(rad * 0.7, rad, r);
+				float ring = smoothstep(rad * 0.9, rad * 1.5, r) * (1.0 - smoothstep(rad * 1.5, rad * 2.2, r));
+				bool offen = ha < 0.45;
+				vec3 inn = offen ? vec3(0.10, 0.09, 0.08) : vec3(0.30, 0.29, 0.28);
+				col_ = mix(col_, inn, trichter * 0.92);
+				col_ *= 1.0 - ring * 0.12;
+				float rust = smoothstep(0.015, 0.0, abs(dv.x + (ha - 0.5) * 0.01)) * smoothstep(0.0, 0.03, -dv.y) * smoothstep(0.55, 0.0, -dv.y) * (0.5 + 0.5 * vn(vec3(u * 40.0, y * 3.0, 3.0))) * (offen ? 1.0 : 0.45);
+				col_ = mix(col_, col_ * vec3(0.78, 0.55, 0.38), clamp(rust, 0.0, 0.85));
+				dn += normalize(dv + vec2(1e-5)) * (trichter * 0.9 * (offen ? 1.0 : 0.4));
+			}
 		}
 	}
 	if (ist_kachel > 0.5) {
-		// Fleckenmuster und Laufspuren in WELTkoordinaten: laufen ohne Kante ueber alle Bloecke (Koordinator 16.12.)
+		// Fleckenmuster in WELTkoordinaten (laufen ohne Kante ueber alle Bloecke)
 		float n = vn(wpos * 0.8) * 0.6 + vn(wpos * 2.7 + 7.0) * 0.4;
-		float st = vn(vec3(wpos.x * 6.0 + wpos.z * 6.0, wpos.y * 0.25, 3.0));
-		col_ *= 1.0 + (n - 0.5) * fleck_stark + (st - 0.5) * streif_stark;
+		col_ *= 1.0 + (n - 0.5) * fleck_stark;
+		if (tile_nv > 1) {
+			vec3 an3 = abs(wnrm);
+			float u3 = (an3.z > 0.5) ? wpos.x : wpos.z;
+			float y3 = wpos.y;
+			// Laufspuren von oben: lange, schmale Streifen, nach unten auslaufend
+			float stn = vn(vec3(u3 * 11.0, y3 * 0.22, 2.0)) * 0.65 + vn(vec3(u3 * 29.0, y3 * 0.5, 9.0)) * 0.35;
+			float lauf = smoothstep(0.55, 0.78, stn) * (0.5 + 0.5 * vn(vec3(u3 * 0.7, y3 * 0.15, 5.0)));
+			col_ *= 1.0 - lauf * alter_stark * 0.20;
+			// Kalkausbluehung: helle, krustige Flecken/Fahnen
+			float kalk = smoothstep(0.72, 0.92, vn(vec3(u3 * 2.1, y3 * 0.7, 3.0)) * 0.6 + vn(vec3(u3 * 9.0, y3 * 3.0, 6.0)) * 0.4) * (0.4 + 0.6 * vn(vec3(u3 * 0.5, y3 * 0.3, 9.0)));
+			col_ = mix(col_, vec3(0.80, 0.77, 0.69), clamp(kalk * 0.28 * alter_stark, 0.0, 0.3));
+			rgh_add += kalk * 0.2;
+			// Kiesnester: dunkle Poren mit hellem Korn
+			float nest = smoothstep(0.80, 0.90, vn(wpos * 9.0) * 0.55 + vn(wpos * 21.0) * 0.45) * smoothstep(0.55, 0.75, vn(wpos * 0.9 + 4.0));
+			col_ *= 1.0 - nest * 0.35 * alter_stark;
+			dn += vec2(vn(wpos * 70.0) - 0.5, vn(wpos * 70.0 + 5.0) - 0.5) * nest * 0.9;
+			// Feuchtesockel: dunkel, Moos/Algen darueber auslaufend (sockel_y = Bodenhoehe)
+			float hy = y3 - sockel_y;
+			float sn = vn(vec3(u3 * 6.0, 0.0, 1.0)) * 0.6 + vn(vec3(u3 * 21.0, 0.0, 4.0)) * 0.4;
+			float dampf = smoothstep(0.55 + sn * 0.25, 0.0, hy) * alter_stark;
+			col_ *= 1.0 - dampf * 0.42;
+			float moos = smoothstep(0.30 + sn * 0.14, 0.0, hy) * smoothstep(0.35, 0.6, vn(vec3(u3 * 13.0, hy * 5.0, 8.0))) * alter_stark;
+			col_ = mix(col_, vec3(0.17, 0.20, 0.10) * (0.8 + 0.4 * vn(vec3(u3 * 40.0, hy * 20.0, 2.0))), clamp(moos * 0.5, 0.0, 0.5));
+			rgh_add -= dampf * 0.25;
+		}
 	}
 
 	ALBEDO = col_;
-	NORMAL_MAP = textureGrad(nrm, uv, dx, dy).xyz;
+	vec3 nm = textureGrad(nrm, uv, dx, dy).xyz;
+	nm.xy = clamp(nm.xy + dn * 0.5, 0.0, 1.0);
+	NORMAL_MAP = nm;
 	vec3 o = textureGrad(orm, uv, dx, dy).rgb;
 	AO = o.r;
-	ROUGHNESS = o.g;
+	ROUGHNESS = clamp(o.g + rgh_add, 0.2, 1.0);
 	METALLIC = o.b;
 }
