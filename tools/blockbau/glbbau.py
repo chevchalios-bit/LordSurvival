@@ -75,6 +75,21 @@ class Mesh:
         d.setdefault("C", []).extend([self._bid] * len(ps)); d.setdefault("S", []).extend([self._stone] * len(ps))
         d["P"].extend([tuple(map(float, p)) for p in ps]); d["N"].extend([tuple(map(float, n)) for n in ns]); d["T"].extend(uvs)
         for k in range(1, len(ps) - 1): d["I"].extend([i, i + k, i + k + 1])
+    def gitter(self, mat, P, UV, hint=None):
+        """Flaechenraster mit geteilten Eckpunkten (P: [nv][nu][3], UV: [nv][nu][2]) und glatten Normalen (Block-Bauer 2, 16.12.):
+        ein Viertel der Punkte gegenueber Einzelvierecken, weiche Lamellen-/Sickenprofile. hint: Normalen zeigen in diese Richtung."""
+        P = np.asarray(P, float); UV = np.asarray(UV, float); nv, nu = P.shape[:2]
+        du = np.gradient(P, axis=1); dv = np.gradient(P, axis=0)
+        N = np.cross(du, dv); l = np.linalg.norm(N, axis=2, keepdims=True); N = N / np.maximum(l, 1e-12)
+        flip = hint is not None and float(np.sum(N[..., 0] * hint[0] + N[..., 1] * hint[1] + N[..., 2] * hint[2])) < 0
+        if flip: N = -N
+        d = self._p(mat); i0 = len(d["P"]); self._bid += 1
+        d["P"].extend([tuple(map(float, p)) for p in P.reshape(-1, 3)]); d["N"].extend([tuple(map(float, n)) for n in N.reshape(-1, 3)])
+        d["T"].extend([tuple(map(float, t)) for t in UV.reshape(-1, 2)]); d["C"].extend([self._bid] * (nu * nv)); d["S"].extend([self._stone] * (nu * nv))
+        for j in range(nv - 1):
+            for i in range(nu - 1):
+                a, b, c, e = i0 + j * nu + i, i0 + j * nu + i + 1, i0 + (j + 1) * nu + i + 1, i0 + (j + 1) * nu + i
+                d["I"].extend([a, c, b, a, e, c] if flip else [a, b, c, a, c, e])
     def poly(self, mat, pts, hint=None):
         pts = [np.asarray(p, float) for p in pts]
         for k in range(1, len(pts) - 1): self.tri(mat, pts[0], pts[k], pts[k + 1], hint)
@@ -309,6 +324,9 @@ SEITEN = [False]   # Lord 15.12. 21:21: je Blockseite eigener Material-Slot (sei
 _BRUCH_MATS = ("ls_ziegelwand", "ls_innenputz", "ls_unterkonstr", "ls_pfette", "ls_innenblech")
 
 
+EXTERN_TEX = {"dir": os.environ.get("LS_TEXDIR") or None}   # gesetzt: Texturen als Dateien in diesem Ordner statt eingebettet
+
+
 def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=None, empties=None, extras=None):
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
     ATL = None
@@ -331,8 +349,17 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         accs.append(a); return len(accs) - 1
     img_idx = {}
     def add_tex(data, key):
+        key = key.rsplit("_", 1)[-1] + __import__("hashlib").md5(data).hexdigest()       # gleiche Bilddaten nur einmal einbetten (z. B. gleiche Normalkarte in mehreren Materialien)
         if key in img_idx: return img_idx[key]
-        v = add_view(data); images.append(dict(bufferView=v, mimeType="image/jpeg", name="t" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + key.rsplit("_", 1)[-1][:1])); textures.append(dict(source=len(images) - 1, sampler=0))
+        mime = "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+        if EXTERN_TEX["dir"]:    # gemeinsamer Texturordner: jedes Bild einmal auf Platte, GLBs verweisen per uri (Godot laedt es als geteilte Ressource)
+            fn = __import__("hashlib").md5(data).hexdigest()[:16] + (".png" if mime == "image/png" else ".jpg"); fp = os.path.join(EXTERN_TEX["dir"], fn)
+            if not os.path.exists(fp):
+                os.makedirs(EXTERN_TEX["dir"], exist_ok=True); open(fp, "wb").write(data)
+            images.append(dict(uri=os.path.relpath(fp, os.path.dirname(os.path.abspath(path))).replace(os.sep, "/"), name=fn.split(".")[0]))
+        else:
+            v = add_view(data); images.append(dict(bufferView=v, mimeType=mime, name="t" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + key.rsplit("_", 1)[-1][:1]))
+        textures.append(dict(source=len(images) - 1, sampler=0))
         img_idx[key] = len(textures) - 1; return img_idx[key]
     def build_prims(ms):
         out = []
@@ -382,7 +409,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 t1 = np.zeros((len(P), 2), np.float32); t1[:, 0] = np.array(d["C"], np.float32)
                 at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # Teil-ID (Einzelziegel/Kernzelle) fuer den Hybrid-Bruch in Blender
             out.append(dict(attributes=at_,
-                            indices=add_acc(I, "SCALAR", 5125), material=mi_i, mode=4))
+                            indices=(add_acc(np.asarray(I).astype(np.uint16), "SCALAR", 5123) if len(P) < 65535 else add_acc(I, "SCALAR", 5125)), material=mi_i, mode=4))   # 16-Bit-Indizes wo moeglich (-8 % Dateigroesse)
         return out
     def col_mesh(ms, nm, extra=None):
         cP, cI = [], []
@@ -407,13 +434,17 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + COLN, mesh=len(meshes) - 1))
     animations = []
     for an in (anims or []):
-        ni = [i for i, n in enumerate(nodes) if n["name"] == an["node"]][0]
+        kanaele = an.get("kanaele") or [dict(node=an["node"], path=an.get("path", "translation"), values=an["values"])]   # mehrere Knoten in einem Clip (z. B. Rolltor: blatt + panzer)
         tin = add_acc(np.array(an["times"], np.float32).reshape(-1, 1)[:, 0], "SCALAR", 5126, False)
         accs[tin]["min"] = [float(min(an["times"]))]; accs[tin]["max"] = [float(max(an["times"]))]
         views[accs[tin]["bufferView"]].pop("target", None)
-        pth = an.get("path", "translation")
-        tout = add_acc(np.array(an["values"], np.float32), "VEC4" if pth == "rotation" else "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
-        animations.append(dict(name=an["name"], samplers=[dict(input=tin, output=tout, interpolation="LINEAR")], channels=[dict(sampler=0, target=dict(node=ni, path=pth))]))
+        samplers, channels = [], []
+        for ka in kanaele:
+            ni = [i for i, n in enumerate(nodes) if n["name"] == ka["node"]][0]
+            pth = ka.get("path", "translation")
+            tout = add_acc(np.array(ka["values"], np.float32), "VEC4" if pth == "rotation" else "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
+            samplers.append(dict(input=tin, output=tout, interpolation="LINEAR")); channels.append(dict(sampler=len(samplers) - 1, target=dict(node=ni, path=pth)))
+        animations.append(dict(name=an["name"], samplers=samplers, channels=channels))
     for em in (empties or []):          # leere Knoten (Marker/Griffpunkte) mit Metadaten, Kind von em['parent']
         pi_ = [i for i, n in enumerate(nodes) if n["name"] == em["parent"]][0]
         nodes.append(dict(name=em["name"], translation=list(em["t"]), **({"extras": em["extras"]} if em.get("extras") else {})))

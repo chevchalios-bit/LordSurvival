@@ -1,0 +1,77 @@
+"""Poly-Haven-CC0-Materialien fuer Block-Generatoren, die in der Cloud laufen (Block-Bauer 2, 16.12.).
+Quelle im Repo: quellen_cloud/polyhaven_tore_16-12/<id>_{diff,nor_gl,arm}_2k.jpg (CC0, Poly Haven, siehe QUELLEN.md).
+arm = AO/Rauheit/Metall = ORM wie in glbbau. Nutzung: m = phmat.mat("painted_metal_shutter", 2.0)"""
+import io, os
+import numpy as np
+from PIL import Image, ImageFilter
+from glbbau import Mat
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "quellen_cloud", "polyhaven_tore_16-12")
+_cache = {}
+
+
+def _jpg(im, n, q=86):
+    if im.size[0] != n: im = im.resize((n, n), Image.LANCZOS)
+    b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=q); return b.getvalue()
+
+
+def lade(pid):
+    p = os.path.join(ROOT, pid + "_%s_2k.jpg")
+    return Image.open(p % "diff").convert("RGB"), Image.open(p % "nor_gl").convert("RGB"), Image.open(p % "arm").convert("RGB")
+
+
+def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0):
+    """kachel_m = Kantenlaenge der Scan-Kachel in Metern (Echtmass aus Poly Haven 'dimensions').
+    tint: Zielfarbe, Helligkeitsverlauf des Scans bleibt (Lack in anderer Farbe).
+    ruhig 0..1: mischt die Albedo zur weichgezeichneten Fassung (weniger Rostflecken, heiler Zustand) - der Scan bleibt die Quelle.
+    rost_von/rost: zweiter Scan (z. B. rusty_metal_02), dessen Rostanteil mit Gewicht rost ueberblendet wird (verwittert)."""
+    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton)
+    if key in _cache: return _cache[key]
+    al, nm, arm = lade(pid)
+    a = np.asarray(al, np.float32)
+    if ruhig > 0:
+        bl = np.asarray(al.filter(ImageFilter.GaussianBlur(24)), np.float32)
+        a = a * (1 - ruhig) + bl * ruhig
+    if tint is not None:
+        lum = a.mean(axis=2, keepdims=True) / 255.0
+        lum = lum / max(float(lum.mean()), 1e-3)
+        a = np.clip(lum * np.array(tint, np.float32), 0, 255)
+    if grau:
+        g = a.mean(axis=2, keepdims=True); a = a * (1 - grau) + g * grau
+    a = a * dunkel
+    o = np.asarray(arm, np.float32).copy()
+    if rost_von and rost > 0:
+        ra, _, rarm = lade(rost_von)
+        if rost_fein > 1:     # Rostbild mehrfach kacheln: feine Ansaetze statt grosser Tarnflecken
+            k = int(rost_fein); sm = (al.size[0] // k, al.size[1] // k)
+            ra = Image.fromarray(np.tile(np.asarray(ra.resize(sm)), (k, k, 1))); rarm = Image.fromarray(np.tile(np.asarray(rarm.resize(sm)), (k, k, 1)))
+        r = np.asarray(ra.resize(al.size), np.float32) * rost_ton; rr = np.asarray(rarm.resize(al.size), np.float32)
+        # Rostanteil = Abstand vom Grau (Saettigung Richtung Orange)
+        sat = np.clip(((r[..., 0] - r[..., 2]) - 25) / 70.0, 0, 1)[..., None] * rost
+        a = a * (1 - sat) + r * sat
+        o[..., 1:2] = o[..., 1:2] * (1 - sat) + rr[..., 1:2] * sat
+        o[..., 2:3] = o[..., 2:3] * (1 - sat)
+    o[..., 1] = np.clip(o[..., 1] + rough_add * 255, 0, 255)
+    m = Mat(name or ("ls_ph_" + pid), pid, custom=(_jpg(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), n),
+                                                   _jpg(nm, n, 88), _jpg(Image.fromarray(o.astype(np.uint8)), max(256, n // 2))), metal=metal, rough=rough, uv=1.0 / kachel_m)
+    m.noatlas = True
+    _cache[key] = m
+    return m
+
+
+def lamellen_phase(pid, anzahl):
+    """Lage der Lamellenfuge in der Scan-Kachel (0..1 in v), damit Geometrie-Lamellen genau auf den Scan-Lamellen sitzen."""
+    d = np.asarray(Image.open(os.path.join(ROOT, pid + "_disp_2k.jpg")).convert("L"), np.float32)
+    p = d.mean(1); F = np.fft.rfft(p - p.mean())
+    ph = np.angle(F[anzahl])
+    # cos(2 pi k v + ph) minimal bei v = (pi - ph) / (2 pi k)
+    return float(((np.pi - ph) / (2 * np.pi)) % 1.0) / anzahl
+
+
+def farbe(name, rgb, rough=0.6, metal=0.0, n=64):
+    """Einfarbiges Material (Gummi, Kunststoff, Dichtung) - nur fuer kleine Teile ohne sichtbare Flaeche."""
+    a = Image.new("RGB", (n, n), tuple(int(c) for c in rgb)); nm = Image.new("RGB", (n, n), (128, 128, 255))
+    o = Image.new("RGB", (n, n), (255, int(rough * 255), int(metal * 255)))
+    m = Mat(name, name, custom=(_jpg(a, n), _jpg(nm, n), _jpg(o, n)), metal=1.0, rough=1.0, uv=1.0)
+    m.noatlas = True
+    return m
