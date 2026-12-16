@@ -1048,7 +1048,7 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_abgeknickt.glb",
    "masse_m": [
     0.635,
-    2.745,
+    2.747,
     0.635
    ],
    "zustand": "zerstoert",
@@ -1072,7 +1072,7 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_abgeknickt.glb",
    "masse_m": [
     0.635,
-    2.745,
+    2.747,
     0.635
    ],
    "zustand": "zerstoert",
@@ -1096,7 +1096,7 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_abgeknickt.glb",
    "masse_m": [
     0.635,
-    2.745,
+    2.747,
     0.635
    ],
    "zustand": "zerstoert",
