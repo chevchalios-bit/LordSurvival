@@ -6,6 +6,7 @@ Formen: gerade_2x2 (2 m), gerade_1x2, ende_1x2 (Abschlusspfosten), ecke_1x2 (L: 
 Lagen: Zaunebene mitte z=0, vorn z=+0.44, hinten z=-0.44; die Ecke liegt bei (x=z_lage, z=z_lage), damit gedrehte Nachbarn passen.
 IDs: ls_block_zaun_wellblech_<variante>_<form>_<lage>[_zustand]; Zustaende heil, _verwittert, _beschaedigt (Luecke, verbogen), _zerstoert (umgekippt).
 Aufruf: python p31_zaun_wellblech.py <ausgabe> [varianten] [formen] [lagen] [zustaende]"""
+import zlib
 import os, sys, math, json
 import numpy as np
 os.environ.setdefault("LS_COLNAME", "-colonly")
@@ -140,7 +141,7 @@ def baue(variante, form, lage, zust, out):
     global H
     zf = LAGEN[lage]; w = FORMEN[form]; H = 3.0 if form.endswith("x3") else 2.0
     nm = "ls_block_zaun_wellblech_%s_%s_%s%s" % (variante, form, lage, "" if zust == "heil" else "_" + zust)
-    rng = np.random.default_rng(abs(hash((variante, form, zust))) % (2 ** 32))
+    rng = np.random.default_rng(zlib.crc32(repr((variante, form, zust)).encode()))
     m = mats(zust); M = Mesh()
     if form.startswith("gerade") or form.startswith("ende"):
         x0, x1 = -w / 2, w / 2
@@ -148,26 +149,27 @@ def baue(variante, form, lage, zust, out):
         if w == 2: pfosten(M, m, 0.0, zf)
         if form.startswith("ende"): pfosten(M, m, x1 - 0.035, zf); x1e = x1 - 0.035
         else: x1e = x1
-        feld(M, m, x0 + 0.005, x1e, zf, rng, zust, variante, None)
+        feld(M, m, x0 + 0.005, x1e, zf, rng, "beschaedigt" if zust == "zerstoert" else zust, variante, None)
     else:   # Ecke: Arm entlang x von -0.5 bis zur Ecke (x=zf), Arm entlang -z von der Ecke bis -0.5
         xc = zf
         pfosten(M, m, xc, zf)
-        feld(M, m, -0.5, xc - 0.03, zf, rng, zust, variante, None)
+        feld(M, m, -0.5, xc - 0.03, zf, rng, "beschaedigt" if zust == "zerstoert" else zust, variante, None)
         mk = M.mark()
         L = zf + 0.5      # Laenge des zweiten Arms (Ecke bis Blockrand -z)
-        feld(M, m, -L / 2 + 0.03, L / 2, 0.0, rng, zust, variante, None)
+        feld(M, m, -L / 2 + 0.03, L / 2, 0.0, rng, "beschaedigt" if zust == "zerstoert" else zust, variante, None)
         # Arm 2 liegt in seiner eigenen Ebene z=0 (Bleche +z = aussen); drehen: lokales x -> Welt -z, lokales z -> Welt +x
         R = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float)
         M.xform(mk, R, (xc, 0.0, zf - L / 2))
     extras = dict(funktion="statisch", form=form, lage=lage, zustand=zust, variante=variante, block_masse=[w, int(H), 1],
                   quellen=["Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"])
-    if zust == "zerstoert":       # umgekippt: ganzes Feld kippt nach aussen um den Fuss (35 Grad), Pfostenfuesse bleiben
-        a = math.radians(rng.uniform(28, 40))
+    if zust == "zerstoert":       # angefahren/eingedrueckt: Feld steht schief (nicht umgekippt, bleibt in der Zelle; Lord 16.12. 14:07), Bleche fehlen/verbeult
+        s_ = -1.0 if zf > 0.01 else (1.0 if zf < -0.01 else (1.0 if rng.random() < 0.5 else -1.0))   # immer zur Zellmitte hin
+        raum = 0.47 + abs(zf); a = 0.0 if form.startswith("ecke") else s_ * min(math.radians(rng.uniform(8, 13)), math.asin(min(0.95, raum / (H + 0.1))))
         R = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]], float)
         mk = ({k: 0 for k in M.prims}, 0)
-        M.xform(mk, R, (0, 0, 0))
-        M.auf_boden()
-        extras["zustand_info"] = "umgekippt nach aussen"
+        M.xform(mk, None, (0, 0, -zf)); M.xform(mk, R, (0, 0, zf))
+        M.cols[:] = [("box", (-w / 2, w / 2, 0.0, H * 0.95, -0.5, 0.5))]
+        extras["zustand_info"] = "eingedrueckt, steht schief, Bleche fehlen"
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=extras)
 
 

@@ -6,6 +6,7 @@ Ruhelage zu. Aufschlag: vorn -> nach aussen, mitte/hinten -> nach innen (Blatt s
 Varianten: lager (Lueftungsgitter), lieferant (Panikstange innen, Kopfblech), wc (Lueftungsschlitze, Schild), glas (Drahtglas oben), werkstatt (Spion, Schutzblech)
 IDs: ls_block_tuer_stahl_<variante>_1x2_<lage>[_zustand]
 Aufruf: python p32_tuer_stahl.py <ausgabe> [varianten] [lagen] [zustaende]"""
+import zlib
 import os, sys, math, json
 import numpy as np
 os.environ.setdefault("LS_COLNAME", "-col")
@@ -135,7 +136,7 @@ def zarge(M, m, zc):
 def baue(v, lage, zust, out):
     zc = LAGEN[lage]
     nm = "ls_block_tuer_stahl_%s_1x2_%s%s" % (v, lage, "" if zust == "heil" else "_" + zust)
-    rng = np.random.default_rng(abs(hash((v, lage, zust))) % 2 ** 32)
+    rng = np.random.default_rng(zlib.crc32(repr((v, lage, zust)).encode()))
     m = mats(v, zust); R = Mesh(); B = Mesh()
     zarge(R, m, zc)
     auf = 1 if lage == "vorn" else -1          # Aufschlagrichtung: vorn nach aussen (+z), sonst nach innen

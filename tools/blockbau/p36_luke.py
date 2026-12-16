@@ -9,6 +9,7 @@ Varianten: riffel_verzinkt (Traenenblech), riffel_gelb (Warnanstrich mit schwarz
 gitterrost (Pressrost 30x3, Masche 33x11), dach_isoliert (Dachausstieg: Kastendeckel mit Dichtung, grau).
 IDs: ls_block_luke_<variante>_1x1_<lage>[_zustand]
 Aufruf: python p36_luke.py <ausgabe> [varianten] [lagen] [zustaende]"""
+import zlib
 import os, sys, math, json
 import numpy as np
 from PIL import Image, ImageDraw
@@ -119,7 +120,7 @@ def rahmen(R, m, yt):
 def baue(v, lage, zust, out):
     yt = LAGEN[lage]
     nm = "ls_block_luke_%s_1x1_%s%s" % (v, lage, "" if zust == "heil" else "_" + zust)
-    rng = np.random.default_rng(abs(hash((v, lage, zust))) % 2 ** 32)
+    rng = np.random.default_rng(zlib.crc32(repr((v, lage, zust)).encode()))
     m = mats(v, zust); R = Mesh(); B = Mesh()
     rahmen(R, m, yt)
     deckel(B, m, v, zust, rng)
