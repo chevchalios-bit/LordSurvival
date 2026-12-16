@@ -46,7 +46,7 @@ public static class GameRules
     private static readonly Dictionary<string, float> _values = new();
 
     // Vorab gerechnete Faktoren für heiße Pfade (1 = Standard).
-    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f;
+    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, InfectionRate = 1f, RespawnHealth = 60f;
 
     private static Doc Load()
     {
@@ -112,6 +112,10 @@ public static class GameRules
         LootAmount = Get("beute_menge") / 100f;
         HungerRate = Get("hunger_faktor") / 100f;
         ThirstRate = Get("durst_faktor") / 100f;
+        DamageGiven = Get("spielerschaden_gegeben") / 100f;
+        DamageTaken = Get("spielerschaden_erhalten") / 100f;
+        InfectionRate = Get("infektion_faktor") / 100f;
+        RespawnHealth = Get("wiedereinstieg_gesundheit");
     }
 
     /// <summary>Überträgt geänderte Werte auf Uhr und Blutmond (Standardwerte lassen alles, wie es ist).</summary>

@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
     }
@@ -161,6 +162,30 @@ public static class GameDesignTest
             bool save = back.Level == p.Level && back.Xp == p.Xp && back.SkillPoints == p.SkillPoints;
             bool ok = k == 500 && k2 == 1000 && rising && q[0] == 1000 && save;
             return (ok, $"Zombie {k} (200 %: {k2}), Aufträge {string.Join("/", q)}, Spielstand Stufe {back.Level} Rest {back.Xp} ok={save}");
+        }
+        finally { GameRules.ResetAll(); }
+    }
+
+    /// <summary>Master 02 Versorgung/Zustände/Tod: die Regler greifen im echten Code (Survival, PlayerXp), Standard ändert nichts, Gegenprobe über Standardwerte.</summary>
+    private static (bool, string) SurvivalSettingsWired()
+    {
+        try
+        {
+            GameRules.ResetAll();
+            var s0 = new Survival(); s0.Damage(10f); float base10 = s0.Health;
+            var i0 = new Survival(); i0.Infect("t"); i0.Tick(60f, false, 0); float inf0 = i0.InfectionLevel;
+            var x0 = new PlayerXp(); x0.Add(10000); long lost0 = x0.DeathPenalty(GameRules.Get("tod_erfahrungsmalus"));
+            var r0 = new Survival(); r0.ApplyRespawn();
+            bool defaults = MathF.Abs(base10 - 90f) < 0.01f && lost0 == 0 && x0.Xp == 10000 && MathF.Abs(r0.Health - 60f) < 0.01f;
+            GameRules.Set("spielerschaden_erhalten", 200); var s1 = new Survival(); s1.Damage(10f);
+            GameRules.Set("infektion_faktor", 300); var i1 = new Survival(); i1.Infect("t"); i1.Tick(60f, false, 0);
+            GameRules.Set("wiedereinstieg_gesundheit", 100); var r1 = new Survival(); r1.ApplyRespawn();
+            GameRules.Set("tod_erfahrungsmalus", 10); var x1 = new PlayerXp(); x1.Add(10000); long lost1 = x1.DeathPenalty(GameRules.Get("tod_erfahrungsmalus"));
+            GameRules.Set("tod_erfahrungsmalus", 50); var x2 = new PlayerXp(); x2.Add(20000); int lvl = x2.Level; x2.DeathPenalty(50); int steps = 0; var x3 = new PlayerXp { Level = 5, Xp = 1 }; x3.DeathPenalty(50); steps = x3.Level;
+            bool wired = MathF.Abs(s1.Health - 80f) < 0.01f && (i1.InfectionLevel - 1f) > (inf0 - 1f) * 2.9f && MathF.Abs(r1.Health - 100f) < 0.01f
+                && lost1 == 1000 && x1.Xp == 9000 && x2.Level == lvl && steps == 5 && x3.Xp == 1;
+            GameRules.Set("spielerschaden_gegeben", 300); bool given = MathF.Abs(GameRules.DamageGiven - 3f) < 0.001f;
+            return (defaults && wired && given, $"Standard: 10 Schaden → {base10:0}, Verlust {lost0}, Wiedereinstieg {r0.Health:0}; 200 % Schaden → {s1.Health:0}, Infektion ×3 {i1.InfectionLevel:0.00} statt {inf0:0.00}, Wiedereinstieg {r1.Health:0}, 10 % Malus −{lost1}, Stufe bleibt {x2.Level}/{steps}, Schaden gegeben ×{GameRules.DamageGiven:0.0}");
         }
         finally { GameRules.ResetAll(); }
     }
@@ -386,7 +411,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus" };
 
     private static (bool, string) SettingsValid()
     {

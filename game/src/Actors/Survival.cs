@@ -100,12 +100,12 @@ public sealed class Survival
     /// <summary>Werte beim Wiedereinstieg (Kapitel 02 Tod): 60 HP und Ausdauer, Essen/Wasser mindestens 40, Zustände leer, Schutzzeit.</summary>
     public void ApplyRespawn()
     {
-        Health = 60; Stamina = 60; Food = MathF.Max(Food, 40); Water = MathF.Max(Water, 40);
+        Health = MathF.Min(HealthMax, GameRules.RespawnHealth); Stamina = 60; Food = MathF.Max(Food, 40); Water = MathF.Max(Water, 40);
         Effects.Clear();
         Protect = RespawnProtect;
     }
 
-    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount); }
+    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount * GameRules.DamageTaken); }
 
     /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
     /// <param name="gameMinutes">vergangene Spielminuten in diesem Schritt</param>
@@ -136,7 +136,7 @@ public sealed class Survival
                 case EffectType.Bleeding: Damage(0.6f * e.Stacks * dt); break;
                 case EffectType.Dysentery: Damage(0.05f * dt); break;
                 case EffectType.Infection:
-                    e.Level = MathF.Min(100f, e.Level + InfectionRate * dt);
+                    e.Level = MathF.Min(100f, e.Level + InfectionRate * GameRules.InfectionRate * dt);
                     if (e.Level >= 100f) Damage(0.3f * dt);
                     break;
             }

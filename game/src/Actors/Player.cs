@@ -546,7 +546,7 @@ public partial class Player : CharacterBody3D
         float dist = wall; int hit = Sim != null ? Sim.HitRay(o, dir, wall, 0f, out dist) : -1;
         if (hit >= 0)
         {
-            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id);
+            float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id) * GameRules.DamageGiven;
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
             Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
@@ -635,7 +635,7 @@ public partial class Player : CharacterBody3D
     {
         if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv, Held);
+        float dmg = Craft.Damage(Inv, Held) * GameRules.DamageGiven;
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, 0.15f) ?? -1;
         if (hit >= 0)

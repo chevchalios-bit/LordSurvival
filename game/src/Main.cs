@@ -59,6 +59,7 @@ public partial class Main : Node3D
     private float _tLook;
     private string _prompt;
     private int _kills;
+    private long _xpLost;   // Erfahrung, die der letzte Tod gekostet hat (Todesbild)
     private PlayerXp _xp = new();   // R-X1 Erfahrung und Stufe nach UL
     private BloodMoonState _bm = new();   // Blutmond (Kapitel 10)
     private float _tBlood; private double _bloodMsg;
@@ -2662,6 +2663,7 @@ public partial class Main : Node3D
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _player.Frozen = true;
         _player.ResetMotion();
+        _xpLost = _xp.DeathPenalty(GameRules.Get("tod_erfahrungsmalus"));   // Master 02 Tod: Erfahrungsmalus (Einstellung, Standard 0 %)
         // Rucksack mit Inventar an der Todesstelle (Kapitel 02 "Tod"); frühere Rucksäcke bleiben bestehen
         if (_player.Inv.Items.Count > 0)
         {
