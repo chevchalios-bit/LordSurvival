@@ -22,7 +22,7 @@ B_, T_, H_ = 0.98, 0.98, 1.40
 VARIANTEN = [
     ("ls_block_wuchtmaschine_1x2", "lichtgrau", "unten", True, "digital"),
     ("ls_block_wuchtmaschine_blau_1x2", "enzianblau", "oben", False, "digital"),
-    ("ls_block_wuchtmaschine_rot_1x2", "feuerrot", "oben", False, "digital"),
+    ("ls_block_wuchtmaschine_rot_1x2", "werkstattrot", "oben", False, "digital"),
     ("ls_block_wuchtmaschine_gruen_alt_1x2", "resedagruen", "oben", False, "analog"),
     ("ls_block_wuchtmaschine_gelb_1x2", "verkehrsgelb", "unten", False, "digital"),
 ]
@@ -39,6 +39,7 @@ def drehen(B, ab, M):
 
 
 def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
+    WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
@@ -95,8 +96,7 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
         o.data.transform(Matrix.Translation((x0 + 0.05 + r.random() * (x1 - x0 - 0.1), y0 - 0.06 + r.random() * 0.08, 0.0)) @ Matrix.Rotation(r.uniform(0, 3.1), 4, "Z"))
     ts = K.aufkleber_mat("typenschild_rmw", "TYP RM-W3\n230 V 0,4 kW", (190, 192, 195), (25, 25, 28))
     o = B.box(ts, x1, x1 + 0.0015, 0.04, 0.16, 0.66, 0.72, fase=0.0); K.flaeche_uv(o, 1, 2)
-    for k in range(3):
-        B.box(kreide, 0.06 + k * 0.03, 0.075 + k * 0.03, y0 - 0.0012, y0, 0.30 + 0.01 * (k % 2), 0.36, fase=0.0)
+    # Kreidestriche entfernt (wirkten wie ein Logo)
 
     # --- Bedienpult hinten oben ---
     pz0 = 0.88
@@ -167,6 +167,8 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
         bm = bmesh.new(); bm.from_mesh(t.data)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
         bm.to_mesh(t.data); bm.free(); t.data.materials.append(haube_m); B.obs.append(t)
+    zyl(B, dunkel, (x0 - 0.24, wy + 0.40, wz), 0.014, 0.34, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
+    o = B.box(dunkel, x0 - 0.10, x0 - 0.02, wy + 0.30, wy + 0.43, wz - 0.025, wz + 0.035, fase=0.008)   # Haubenhebel bis ins Gelenk (dreht mit)
     zyl(B, dunkel, (x0 - 0.04, wy + 0.40, wz), 0.03, 0.06, "X", 16)                             # Gelenk
     stab(B, dunkel, (x0 - 0.04, wy + 0.40, wz), (x0 + 0.02, y1 - 0.02, wz - 0.06), 0.03)
     if schaden == 2:   # Haube abgerissen: liegt schraeg vor der Maschine am Boden (in der Zelle)

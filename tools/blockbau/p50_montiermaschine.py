@@ -22,7 +22,7 @@ B_, T_, H_ = 0.98, 0.98, 1.86
 
 # name, Lackfarbe, Saeulenart, Hilfsarm, Reifen auf dem Teller, Fuellmesser
 VARIANTEN = [
-    ("ls_block_reifenmontiermaschine_1x2", "feuerrot", "kipp", False, False, True),
+    ("ls_block_reifenmontiermaschine_1x2", "werkstattrot", "kipp", False, True, True),
     ("ls_block_reifenmontiermaschine_blau_1x2", "enzianblau", "schwenk", False, False, True),
     ("ls_block_reifenmontiermaschine_grau_hilfsarm_1x2", "lichtgrau", "kipp", True, False, True),
     ("ls_block_reifenmontiermaschine_gruen_alt_1x2", "resedagruen", "kipp", False, True, False),
@@ -98,6 +98,7 @@ def fleck(B, mat, c, rad, z, seed, streck=(1.0, 1.0), n=22):
 
 
 def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
+    WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))   # verblasstes Werkstattrot (Pruefstelle 16.12.: Feuerrot zu satt)
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
@@ -111,6 +112,7 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     schlauch = WB.mat_einfach("kunststoff_luftschlauch_rot", (0.55, 0.08, 0.06), 0.5, 0.0)
     glas = WB.mat_einfach("kunststoff_manometerglas", (0.85, 0.85, 0.82), 0.15, 0.0)
     paste = WB.mat_einfach("kunststoff_montierpaste_weiss", (0.80, 0.80, 0.74), 0.6, 0.0)
+    schmiere = WB.mat_einfach("kunststoff_pastenschmiere", (0.36, 0.34, 0.29), 0.5, 0.0)   # Pruefstelle: weisse Flecken wirkten wie Papier
     abrieb = WB.mat_einfach("matte_gummiabrieb", (0.03, 0.03, 0.03), 0.85, 0.0)
     oel = WB.mat_einfach("matte_oelfleck", (0.012, 0.011, 0.010), 0.12, 0.0)
     pinsel = WB.mat_einfach("holz_pinselstiel", (0.45, 0.30, 0.16), 0.7, 0.0)
@@ -180,7 +182,11 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
             ob = bpy.data.objects.new("backe", me); bpy.context.scene.collection.objects.link(ob); B.obs.append(ob)
     for k in range(4):   # Pastenschmiere + Gummiabrieb auf dem Teller
         a = r.uniform(0, 6.28); rr = r.uniform(0.10, 0.22)
-        fleck(B, paste, (tc.x + rr * math.cos(a), tc.y + rr * math.sin(a)), r.uniform(0.02, 0.045), tc.z + 0.0505, seed + 10 + k, (1.4, 0.7))
+        fleck(B, schmiere, (tc.x + rr * math.cos(a), tc.y + rr * math.sin(a)), r.uniform(0.015, 0.03), tc.z + 0.0505, seed + 10 + k, (1.4, 0.7))
+    for rg in (0.115, 0.255):   # Teller-Profil: Rillen
+        bpy.ops.mesh.primitive_torus_add(major_radius=rg, minor_radius=0.004, major_segments=48, minor_segments=6, location=tc + Vector((0, 0, 0.050)))
+        t = bpy.context.object; t.data.materials.append(gummi); B.obs.append(t)
+    zyl(B, gummi, tc + Vector((0, 0, 0.0615)), 0.026, 0.002, n=20)   # Mittelbohrung
     bpy.ops.mesh.primitive_torus_add(major_radius=0.21, minor_radius=0.022, major_segments=48, minor_segments=4, location=tc + Vector((0, 0, 0.0503)))
     t = bpy.context.object; t.scale.z = 0.02; bpy.ops.object.transform_apply(scale=True); t.data.materials.append(abrieb); B.obs.append(t)
 
@@ -193,8 +199,15 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         zyl(B, stahl, (0.0, sy_ + 0.12, 0.86), 0.04, 0.16, "Y", 16)                              # Kippzylinder
         stab(B, chrom, (0.0, sy_ + 0.08, 0.95), (0.0, sy_ + 0.075, 1.30), 0.02)                 # Gasfeder Stange
         zyl(B, guss, (0.0, sy_ + 0.08, 1.02), 0.025, 0.14, "Z", 12)
-        B.box(lack, -0.10, 0.10, sy_ - 0.17, sy_ + 0.08, 1.62, 1.80, fase=0.025)                # Kopf
-        B.box(guss, -0.10, 0.10, sy_ - 0.172, sy_ - 0.16, 1.64, 1.78, fase=0.004)
+        B.box(lack, -0.09, 0.09, sy_ - 0.16, sy_ + 0.07, 1.62, 1.74, fase=0.03)                 # Kopf: Gusskoerper mit Rundungen
+        zyl(B, lack, (0.0, sy_ - 0.045, 1.74), 0.115, 0.18, "X", 32)                             # gerundeter Kopfdeckel
+        B.box(guss, -0.092, 0.092, sy_ - 0.165, sy_ - 0.15, 1.64, 1.76, fase=0.006)
+        B.box(stahl, -0.082, 0.082, sy_ - 0.072, sy_ + 0.072, 0.92, 0.936, fase=0.006)          # Schweissnaht am Saeulenfuss
+        for zz in (1.50, 1.58):                                                                   # Anschlagschrauben
+            sechskant(B, stahl, (0.075, sy_ - 0.02, zz), (0.10, sy_ - 0.02, zz), 0.026)
+        stab(B, schlauch, (0.05, sy_ + 0.075, 0.82), (0.05, sy_ + 0.075, 1.60), 0.011)          # Luftschlauch an der Saeule
+        for zz in (1.05, 1.30, 1.52):
+            B.box(stahl, 0.035, 0.068, sy_ + 0.064, sy_ + 0.09, zz, zz + 0.02, fase=0.003)
     else:
         zyl(B, guss, (0.0, sy_, 0.86), 0.11, 0.12, n=24)
         zyl(B, lack, (0.0, sy_, 1.26), 0.07, 0.80, n=24)
@@ -207,7 +220,7 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     vk = Vector((0, 0, 0)) if schaden < 2 else Vector((0.05, 0.03, 0))
     sechskant(B, blank, (vx, vy, hz + 0.08), (vx + vk.x, vy + vk.y, 1.00), 0.05)                 # Vertikalschaft
     zyl(B, dunkel, (vx, vy, hz + 0.09), 0.03, 0.03, n=16)
-    feder(B, stahl, (vx, vy, 1.10), (vx + vk.x * 0.5, vy + vk.y * 0.5, hz - 0.075), 0.034, 0.005, 12)   # Rueckholfeder am Schaft
+    # Rueckholfeder sitzt innen im Arm (Pruefstelle 16.12.: Spirale um den Schaft wirkte falsch)
     stab(B, blank, (0.06, vy, hz + 0.03), (0.20, vy - 0.06, hz + 0.08), 0.02)                    # Klemmhebel (blank gegriffen)
     zyl(B, gummi, (0.205, vy - 0.063, hz + 0.083), 0.02, 0.06, "X", 12)
     mh = Vector((vx + vk.x, vy + vk.y, 0.96))                                                    # Montierkopf: Koerper, Zunge, Rolle
@@ -217,15 +230,16 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     zyl(B, kunst, (mh.x, mh.y + 0.06, mh.z - 0.065), 0.022, 0.03, "X", 16)
 
     # --- Abdrueckarm rechts: lang, Schaufel gross, Zylinder, Feder, Puffer ---
-    B.box(gummi, x1, x1 + 0.035, -0.22, 0.12, 0.16, 0.52, fase=0.012)
+    B.box(gummi, x1, x1 + 0.04, -0.30, 0.10, 0.14, 0.60, fase=0.014)   # Gummipuffer gross
     piv = Vector((x1 + 0.07, y1 - 0.02, 0.70))
-    tip = Vector((x1 + 0.09, -0.42, 0.42)) if schaden < 2 else Vector((x1 + 0.10, -0.36, 0.18))  # verbogen/abgesackt
-    mitte = (piv + tip) / 2 + (Vector((0.0, 0.0, 0.05)) if schaden < 2 else Vector((0.03, 0.0, -0.06)))
+    ax = 0.13 if hilfsarm else 0.20   # Zellbreite <= 1,0 m (Hilfsarm links braucht Platz)
+    tip = Vector((x1 + ax, -0.40, 0.42)) if schaden < 2 else Vector((x1 + ax - 0.03, -0.34, 0.18))  # verbogen/abgesackt
+    mitte = (piv + tip) / 2 + (Vector((0.03, 0.0, 0.05)) if schaden < 2 else Vector((0.03, 0.0, -0.06)))
     stab(B, lack, piv, mitte, 0.075); stab(B, lack, mitte, tip, 0.07)
     zyl(B, guss, piv, 0.05, 0.11, "X", 20)
     zyl(B, stahl, (x1 + 0.06, y1 - 0.08, 0.30), 0.05, 0.08, "X", 18)                             # Zylinderlager
-    stab(B, stahl, (x1 + 0.06, y1 - 0.08, 0.30), (x1 + 0.075, -0.02, 0.50), 0.085)              # Abdrueckzylinder
-    stab(B, chrom, (x1 + 0.075, -0.02, 0.50), mitte + Vector((0, 0.02, -0.02)), 0.03)
+    stab(B, stahl, (x1 + 0.06, y1 - 0.08, 0.30), (x1 + 0.12, -0.10, 0.50), 0.09)              # Abdrueckzylinder
+    stab(B, chrom, (x1 + 0.12, -0.10, 0.50), mitte + Vector((0, 0.02, -0.02)), 0.03)
     feder(B, stahl, (x1 + 0.03, y1 - 0.04, 0.62), mitte + Vector((-0.04, 0.0, 0.0)), 0.016, 0.005, 10)
     sch = tip + Vector((-0.02, -0.02, -0.05))
     B.box(blank, sch.x - 0.014, sch.x + 0.014, sch.y - 0.09, sch.y + 0.10, sch.z - 0.13, sch.z + 0.07, fase=0.008)   # Schaufel gross
@@ -281,22 +295,24 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     zyl(B, dunkel, p + Vector((0, 0, 0.112)), 0.062, 0.006, n=20)
     stab(B, pinsel, p + Vector((0.01, 0, 0.08)), p + Vector((0.06, 0.03, 0.27)), 0.014)
     zyl(B, dunkel, p + Vector((0.014, 0.002, 0.10)), 0.018, 0.05, n=10)
-    fleck(B, paste, (p.x + 0.05, p.y - 0.06), 0.04, 0.8015, seed + 30, (1.5, 0.8))
+    fleck(B, schmiere, (p.x + 0.05, p.y - 0.06), 0.03, 0.8015, seed + 30, (1.5, 0.8))
     stab(B, blank, (x0 + 0.03, y0 + 0.12, 0.81), (x0 + 0.04, y0 + 0.45, 0.82), 0.018)          # Montiereisen
     for k in range(3):
         zyl(B, gummi, (x1 - 0.10 - 0.025 * k, y0 + 0.14 + r.uniform(-0.02, 0.02), 0.807), 0.008, 0.014, n=10)
 
-    if reifen:   # Reifen auf dem Teller (halb montiert, schraeg)
+    if reifen and schaden < 2:   # Reifen auf dem Teller (halb montiert, schraeg)
         K.ph_modell(B, "old_tyre", 0.62, (0.0, 0.0, 0.0))
         o = B.obs[-1]
         o.data.transform(Matrix.Translation((tc.x, tc.y, tc.z + 0.12 + 0.10)) @ Matrix.Rotation(r.uniform(0.05, 0.1), 4, "Y")
                          @ Matrix.Rotation(r.uniform(0, 6.28), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, -0.31)))
 
     # --- Knoten, Kollision, Export ---
+    dx = -0.04 if hilfsarm else -0.10   # Platz fuer den Abdrueckarm rechts in der Zelle
+    for o in B.obs: o.location.x += dx
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     WB.BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
     bm = bmesh.new()
-    for (a0, a1, b0, b1, c0, c1) in ((x0, x1, y0, y1, 0.0, 0.80), (-0.10, 0.10, -0.20, 0.31, 0.80, 1.80)):
+    for (a0, a1, b0, b1, c0, c1) in ((x0 + dx, x1 + dx, y0, y1, 0.0, 0.80), (-0.10 + dx, 0.10 + dx, -0.20, 0.31, 0.80, 1.80)):
         m = bmesh.ops.create_cube(bm, size=1.0)["verts"]
         for v in m: v.co = Vector(((a0 + a1) / 2 + v.co.x * (a1 - a0), (b0 + b1) / 2 + v.co.y * (b1 - b0), (c0 + c1) / 2 + v.co.z * (c1 - c0)))
     me = bpy.data.meshes.new("col"); bm.to_mesh(me); bm.free()
