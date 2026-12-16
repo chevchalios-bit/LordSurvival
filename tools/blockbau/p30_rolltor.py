@@ -258,6 +258,15 @@ def kurbel(w, h):
 
 
 NAME_FN = None          # Haken fuer Remaster (p51: alte IDs ls_block_rolltor_<w>x<h>_<lage>)
+EXTRAS_ADD = {}         # Haken fuer Remaster: zusaetzliche extras (z. B. textur_quelle)
+
+
+def _scher(M, mk, f):
+    """Verformt alle Punkte nach mark() mit f(P[n,3]) -> P (Normalen bleiben, kleine Verformung)."""
+    for m, d in M.prims.items():
+        i0 = mk[0].get(m, 0)
+        if i0 >= len(d["P"]): continue
+        P = f(np.array(d["P"][i0:], float)); d["P"][i0:] = [tuple(x) for x in P]
 
 
 def baue(v, w, h, lage, zust, out):
@@ -272,7 +281,32 @@ def baue(v, w, h, lage, zust, out):
     rng = np.random.default_rng(w * 100 + h + len(v))
     extras = dict(funktion="animiert", block_masse=[w, h, 1], lage=lage, zustand=zust, variante=v,
                   quellen=["Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"],
-                  oeffnung_licht=[round(w - 2 * SCHIENE_B, 3), round(ytop, 3)])
+                  oeffnung_licht=[round(w - 2 * SCHIENE_B, 3), round(ytop, 3)], **EXTRAS_ADD)
+    if zust == "halboffen":
+        # klemmt halb offen (alt: Panzer schief halb hochgezogen): zur Haelfte aufgewickelt, Unterkante schraeg verkantet
+        # (eine Seite ~0,2 m tiefer), Endleiste haengt mit; statisch, Kurbel-Anschluss bleibt; alles in der Zelle.
+        h_vis = h_zu * 0.5; kipp = 0.36
+        mk = root.mark()
+        panzer(root, m, w, h_vis, V, fenster_reihen=0)
+        endleiste(root, m, w, h_vis)
+        def sch(P):
+            y = P[:, 1]; f = np.clip(-y / h_vis, 0, 1.2)
+            P[:, 1] = y - kipp * (0.5 - (P[:, 0] + w / 2) / w) * f          # links tiefer, rechts hoeher
+            P[:, 2] = P[:, 2] + 0.012 * np.sin(P[:, 0] * 2.1) * f            # leicht gewellt (verklemmt)
+            return P
+        _scher(root, mk, sch)
+        root.xform(mk, None, (0, ytop, zc))
+        yu = ytop - h_vis - kipp / 2 - 0.03
+        root.cols.append(("box", (-w / 2 + 0.035, w / 2 - 0.035, max(0.0, yu), ytop, zc - 0.03, zc + 0.04)))
+        root.einpassen((-w / 2, 0.0, -0.5), (w / 2, h, 0.5))
+        kd = kurbel(w, h); zk = max(-0.49, min(0.49, zc + s * 0.1))
+        empties = [dict(name="ls_crank_mount", parent=nm, t=(round(w / 2 - SCHIENE_B / 2, 3), kd["mittelpunkt_hoehe_m"], round(zk, 3)), extras=dict(art="handkurbel"))]
+        os.environ["LS_COLNAME"] = "-colonly"
+        res = write_glb(os.path.join(out, nm + ".glb"), nm, root, empties=empties,
+                        extras=dict(extras, funktion="statisch", clips=[], braucht_strom=False, strom_fallback="keiner", verbrauch_w=0,
+                                    oeffnung_licht=[round(w - 2 * SCHIENE_B, 3), round(max(0.0, yu), 3)], zustand_info="klemmt halb offen, schief verkantet (Durchgang geduckt)"))
+        os.environ["LS_COLNAME"] = "-col"
+        return res
     if zust == "zerstoert":
         # ausgerissen: oberer Teil haengt schief, unten fehlen Lamellen, Endleiste liegt verbogen vor dem Tor
         P_ = m["kachel"] / m["n"]; nl_ = int(h_zu / P_); i_cut = int(nl_ * 0.48)

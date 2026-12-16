@@ -15,20 +15,27 @@ _mats0 = R.mats
 
 
 def mats(v, zust):
+    if zust == "halboffen": zust = "verwittert"        # alte Sonderform: klemmt halb offen, Optik verwittert
     m = _mats0(v, zust)
     if v != "altnavy": return m
-    r = {"heil": 0.42, "verwittert": 0.55, "beschaedigt": 0.6, "zerstoert": 0.75}[zust]   # alt: dunkles Anthrazit-Navy, Rost nur als braune Schleier
-    m["panzer"] = PH.mat("worn_shutter", 1.37, name="ls_rolltor_alt_panzer_%s" % zust, tint=(30, 33, 44), dunkel=0.55, rough_add=0.3,
-                         rost_von="rusty_metal_02", rost=r, rost_fein=1, rost_ton=0.6)
-    m["unten"] = [PH.mat("worn_shutter", 1.37, name="ls_rolltor_alt_panzer_%s_u%d" % (zust, k), tint=(30, 33, 44), dunkel=d_ * 0.7, rough_add=0.3,
-                         rost_von="rusty_metal_02", rost=min(1.0, r + r_), rost_fein=1, rost_ton=0.45, n=512) for k, (d_, r_) in enumerate(((0.62, 0.3), (0.72, 0.2), (0.8, 0.1)))]
-    m["blende"] = PH.mat("blue_metal_plate", 2.5, name="ls_rolltor_alt_blende_%s" % zust, n=512, tint=(28, 31, 40), dunkel=0.6, rost_von="rusty_metal_02", rost=r * 0.7, rost_fein=2, rost_ton=0.65)
-    m["schiene"] = PH.mat("metal_plate_02", 2.0, name="ls_rolltor_alt_schiene_%s" % zust, n=256, tint=(44, 46, 50), dunkel=0.7, rough_add=0.2, rost_von="rusty_metal_02", rost=r * 0.6, rost_fein=2, rost_ton=0.5)
-    m["alu"] = PH.farbe("ls_rolltor_alt_endleiste", (58, 60, 62), rough=0.6, metal=1.0)   # alt: dunkle verzinkte Endleiste, nicht blank
+    # Lords Texturregel 20:04: Original-CC0 weiterverwenden. ls_rolltor_lamelle = aus dem alten GLB extrahiert (stahl_verzinkt_rostadern
+    # getoent, mit den Original-Rostflecken), Schienen/Blende = ls_stahl_anthrazit, Endleiste = stahl_verzinkt_rostadern. Mehr Rost nur je Zustand dazu.
+    fl = {"heil": 0.0, "verwittert": 0.12, "beschaedigt": 0.2, "zerstoert": 0.3}[zust]
+    rr = {"heil": 0.0, "verwittert": 0.25, "beschaedigt": 0.35, "zerstoert": 0.5}[zust]
+    ro = dict(rost_von="rusty_metal_02", rost=rr, rost_flecken=fl, saat=11, rost_farbe=(0.72, 0.52, 0.4), rost_ton=0.5) if zust != "heil" else {}
+    m["panzer"] = PH.mat("ls_rolltor_lamelle", 1.37, name="ls_rolltor_alt_panzer_%s" % zust, n=1024, metal=1.0, **ro)
+    m["unten"] = [PH.mat("ls_rolltor_lamelle", 1.37, name="ls_rolltor_alt_panzer_%s_u%d" % (zust, k), n=512, metal=1.0, dunkel=d_,
+                         rost_von="rusty_metal_02", rost=min(1.0, rr + r_), rost_fein=1, rost_ton=0.45) for k, (d_, r_) in enumerate(((0.7, 0.3), (0.8, 0.2), (0.9, 0.1)))]
+    ro2 = dict(rost_von="rusty_metal_02", rost=rr * 0.6, rost_fein=2, rost_ton=0.5) if zust != "heil" else {}   # Blende/Schiene: nur Rostschleier, keine Flecken
+    m["blende"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_rolltor_alt_blende_%s" % zust, n=512, metal=1.0, **ro2)
+    m["schiene"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_rolltor_alt_schiene_%s" % zust, n=256, metal=1.0, **ro2)
+    m["alu"] = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_rolltor_alt_endleiste_%s" % zust, n=256, metal=1.0, dunkel=0.85)
     return m
 
 
 R.mats = mats
+R.EXTRAS_ADD = dict(remaster_von_alt=True, textur_quelle="cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02")
+
 R.NAME_FN = lambda v, w, h, lage, zust: "ls_block_rolltor_%dx%d_%s%s" % (w, h, lage, "" if zust == "heil" else "_" + zust)
 
 if __name__ == "__main__":
@@ -40,6 +47,11 @@ if __name__ == "__main__":
                 r = R.baue("altnavy", w, h, l, z, OUT); log.append(r); print(r["name"], r["dreiecke"], round(r["bytes"] / 1e6, 2), "MB", flush=True)
         R.NAME_FN, alt = (lambda v, w, h, lage, zust: "ls_block_rolltor_%dx%d" % (w, h)), R.NAME_FN
         log.append(R.baue("altnavy", w, h, "mitte", "heil", OUT)); R.NAME_FN = alt
+        if (w, h) == (4, 3):          # alte Sonderform _halboffen (Tankstelle): klemmt halb offen, je Lage + alte Grund-ID
+            for l in R.LAGEN:
+                log.append(R.baue("altnavy", 4, 3, l, "halboffen", OUT))
+            R.NAME_FN, alt = (lambda v, w, h, lage, zust: "ls_block_rolltor_4x3_halboffen"), R.NAME_FN
+            log.append(R.baue("altnavy", 4, 3, "mitte", "halboffen", OUT)); R.NAME_FN = alt
         if (w, h) == (4, 3):          # alte Sonderform _ausgerissen = zerstoert
             for l in ("", "_mitte", "_vorn", "_hinten"):
                 src = os.path.join(OUT, "ls_block_rolltor_4x3_%s_zerstoert.glb" % (l[1:] or "mitte"))

@@ -90699,7 +90699,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten.glb",
@@ -90737,7 +90739,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten_beschaedigt.glb",
@@ -90775,7 +90779,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten_verwittert.glb",
@@ -90813,7 +90819,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten_zerstoert.glb",
@@ -90837,7 +90845,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte.glb",
@@ -90875,7 +90885,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte_beschaedigt.glb",
@@ -90913,7 +90925,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte_verwittert.glb",
@@ -90951,7 +90965,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte_zerstoert.glb",
@@ -90975,7 +90991,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn.glb",
@@ -91013,7 +91031,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn_beschaedigt.glb",
@@ -91051,7 +91071,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn_verwittert.glb",
@@ -91089,7 +91111,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn_zerstoert.glb",
@@ -91113,7 +91137,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3.glb",
@@ -91151,7 +91177,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_ausgerissen.glb",
@@ -91175,7 +91203,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten.glb",
@@ -91213,7 +91243,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_hinten_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_ausgerissen.glb",
@@ -91237,7 +91269,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_beschaedigt.glb",
@@ -91275,7 +91309,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_verwittert.glb",
@@ -91313,7 +91349,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_zerstoert.glb",
@@ -91337,7 +91375,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte.glb",
@@ -91375,7 +91415,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_mitte_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_ausgerissen.glb",
@@ -91399,7 +91441,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_beschaedigt.glb",
@@ -91437,7 +91481,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_verwittert.glb",
@@ -91475,7 +91521,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_zerstoert.glb",
@@ -91499,7 +91547,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn.glb",
@@ -91537,7 +91587,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_vorn_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_ausgerissen.glb",
@@ -91561,7 +91613,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_beschaedigt.glb",
@@ -91599,7 +91653,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_verwittert.glb",
@@ -91637,7 +91693,9 @@
     "griff_radius_m": 0.18,
     "modell": "ls_block_tor_handkurbel_klein_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_4x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_zerstoert.glb",
@@ -91661,7 +91719,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4.glb",
@@ -91699,7 +91759,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten.glb",
@@ -91737,7 +91799,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten_beschaedigt.glb",
@@ -91775,7 +91839,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten_verwittert.glb",
@@ -91813,7 +91879,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten_zerstoert.glb",
@@ -91837,7 +91905,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte.glb",
@@ -91875,7 +91945,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte_beschaedigt.glb",
@@ -91913,7 +91985,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte_verwittert.glb",
@@ -91951,7 +92025,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte_zerstoert.glb",
@@ -91975,7 +92051,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn.glb",
@@ -92013,7 +92091,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn_beschaedigt.glb",
@@ -92051,7 +92131,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn_verwittert.glb",
@@ -92089,7 +92171,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_5x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn_zerstoert.glb",
@@ -92113,7 +92197,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4.glb",
@@ -92151,7 +92237,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten.glb",
@@ -92189,7 +92277,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten_beschaedigt.glb",
@@ -92227,7 +92317,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten_verwittert.glb",
@@ -92265,7 +92357,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten_zerstoert.glb",
@@ -92289,7 +92383,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte.glb",
@@ -92327,7 +92423,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte_beschaedigt.glb",
@@ -92365,7 +92463,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte_verwittert.glb",
@@ -92403,7 +92503,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte_zerstoert.glb",
@@ -92427,7 +92529,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn.glb",
@@ -92465,7 +92569,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn_beschaedigt.glb",
@@ -92503,7 +92609,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn_verwittert.glb",
@@ -92541,7 +92649,9 @@
     "griff_radius_m": 0.25,
     "modell": "ls_block_tor_handkurbel_gross_1x1"
    },
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_7x4_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn_zerstoert.glb",
@@ -92565,7 +92675,9 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
-   "strom_info": "zerstoert, nicht bedienbar"
+   "strom_info": "zerstoert, nicht bedienbar",
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02"
   },
   "ls_block_rolltor_kasten_3x1": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltorkasten_alt/ls_block_rolltor_kasten_3x1.glb",
@@ -94022,6 +94134,110 @@
     "Poly Haven CC0: rusty_metal_02"
    ],
    "textur_quelle": "cc0:stahl_verzinkt_rostadern+alu_profil_anthrazit_pulverlack (Original Welle 16), Zustandsrost cc0:rusty_metal_02"
+  },
+  "ls_block_rolltor_4x3_halboffen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_halboffen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "halboffen",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    1.105
+   ],
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02",
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "zustand_info": "klemmt halb offen, schief verkantet (Durchgang geduckt)"
+  },
+  "ls_block_rolltor_4x3_hinten_halboffen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_halboffen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "halboffen",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    1.105
+   ],
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02",
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "zustand_info": "klemmt halb offen, schief verkantet (Durchgang geduckt)"
+  },
+  "ls_block_rolltor_4x3_mitte_halboffen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_halboffen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "halboffen",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    1.105
+   ],
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02",
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "zustand_info": "klemmt halb offen, schief verkantet (Durchgang geduckt)"
+  },
+  "ls_block_rolltor_4x3_vorn_halboffen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_halboffen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "halboffen",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    1.105
+   ],
+   "remaster_von_alt": true,
+   "textur_quelle": "cc0:ls_rolltor_lamelle (Original aus altem GLB = stahl_verzinkt_rostadern getoent) + cc0:ls_stahl_anthrazit + cc0:stahl_verzinkt_rostadern, Rost cc0:rusty_metal_02",
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "zustand_info": "klemmt halb offen, schief verkantet (Durchgang geduckt)"
   }
  }
 }
