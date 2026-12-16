@@ -20,6 +20,7 @@ varying flat vec3 skey;
 varying flat float ist_stein;
 varying flat float ist_kachel;
 varying flat float ist_rueck;
+varying flat float ist_laib;      // Laibungs-Slot eines Fensterblocks, vom Lader mit dem Nachbar-Wandmaterial belegt (UV2.y = -4): Klinker = Ziegelverband nach Weltposition, Beton = Schalungskachel
 varying vec3 wpos;
 varying vec3 wnrm;
 varying flat float tile_c0_f;
@@ -49,11 +50,20 @@ float vn(vec3 p) {
 }
 
 void vertex() {
+	bool laib = UV2.y < -3.5;
+	bool laib_beton = laib && (n_norm + n_dark) <= 0;
+	if (laib_beton) {
+		vec3 an = abs(NORMAL);
+		float uu = an.x > 0.5 ? VERTEX.z : VERTEX.x;
+		float vv = an.y > 0.5 ? VERTEX.z + 0.5 : 1.0 - VERTEX.y;
+		UV = (vec2(8.0, 8.0 + tile_y0) + mirr(vec2(uu + 0.5, vv)) * 256.0) / atlas_px;
+	}
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	ist_stein = UV2.y > -0.5 ? 1.0 : 0.0;
-	ist_kachel = (UV2.y < -1.5 && UV2.y > -2.5) ? 1.0 : 0.0;
-	ist_rueck = UV2.y < -2.5 ? 1.0 : 0.0;
+	ist_kachel = ((UV2.y < -1.5 && UV2.y > -2.5) || laib_beton) ? 1.0 : 0.0;
+	ist_rueck = (UV2.y < -2.5 && UV2.y > -3.5) ? 1.0 : 0.0;
+	ist_laib = (laib && !laib_beton) ? 1.0 : 0.0;
 	{
 		vec2 pp = UV * atlas_px;
 		int cc = int(floor((pp.y - tile_y0) / tile_px)) * tile_per_row + int(floor(pp.x / tile_px));
@@ -63,7 +73,7 @@ void vertex() {
 	float lage = UV2.y;
 	float off = mod(lage, 2.0) > 0.5 ? 0.125 : 0.0;
 	vec3 loc = vec3(-0.75 + off + 0.25 * k, (lage + 0.5) / 12.0, 0.0);
-	skey = (ist_kachel > 0.5 || ist_rueck > 0.5) ? MODEL_MATRIX[3].xyz : (MODEL_MATRIX * vec4(loc, 1.0)).xyz;
+	skey = (ist_kachel > 0.5 || ist_rueck > 0.5 || ist_laib > 0.5) ? MODEL_MATRIX[3].xyz : (MODEL_MATRIX * vec4(loc, 1.0)).xyz;
 }
 
 void fragment() {
@@ -102,8 +112,41 @@ void fragment() {
 		lp += (vec2(vn(wq), vn(wq + 17.0)) - 0.5) * 46.0 * wn * warp_stark;
 		uv = (org2 + lp) / atlas_px;
 	}
+	float laib_mort = 0.0;
+	vec2 uvw = vec2(0.0);
+	if (ist_laib > 0.5) {
+		// Klinker-Laibung: Laeuferverband in Weltkoordinaten (Lage 1/12 m, Stein 0,25 m, jede 2. Lage um 0,125 versetzt), Stein nach Weltposition aus dem Atlas
+		vec3 an = abs(wnrm);
+		float u = an.x > 0.5 ? wpos.z : wpos.x;
+		float v = an.y > 0.5 ? wpos.z : wpos.y;
+		float lg = floor(v * 12.0);
+		float off = mod(lg, 2.0) > 0.5 ? 0.125 : 0.0;
+		float a = (u + 0.75 - off) / 0.25;
+		float kk = floor(a);
+		float us = kk * 0.25 - 0.75 + off;
+		float lx = fract(a), ly = fract(v * 12.0);
+		vec3 ko = skey;
+		vec3 kp = an.x > 0.5 ? vec3(ko.x, (lg + 0.5) / 12.0, us) : (an.y > 0.5 ? vec3(us, ko.y, ko.z) : vec3(us, (lg + 0.5) / 12.0, ko.z));
+		vec3 key = mod(round(kp * 20.0), vec3(1024.0));
+		float h = h31(key + vec3(7.0, 13.0, 3.0));
+		float h2 = h31(key + vec3(31.0, 5.0, 17.0));
+		int idx;
+		if (h < dark_share && n_dark > 0) { idx = n_norm + min(int(h2 * float(n_dark)), n_dark - 1); }
+		else { idx = min(int(h2 * float(n_norm)), n_norm - 1); }
+		float fx = (lx * 0.25 - 0.005) / 0.24;
+		float fy = (ly / 12.0 - 0.00615) / 0.071;
+		laib_mort = (fx < 0.0 || fx > 1.0 || fy < 0.0 || fy > 1.0) ? 1.0 : 0.0;
+		vec2 nc = vec2(float(idx % per_row), float(idx / per_row)) * cell_px;
+		uv = (nc + vec2(4.0 + clamp(fx, 0.0, 1.0) * 256.0, 4.0 + (1.0 - clamp(fy, 0.0, 1.0)) * 80.0)) / atlas_px;
+		uvw = vec2(u, v);
+	}
 	vec2 dx = dFdx(UV);
 	vec2 dy = dFdy(UV);
+	if (ist_laib > 0.5) {
+		vec2 gu = dFdx(uvw), gv = dFdy(uvw);
+		dx = vec2(gu.x * (256.0 / 0.24), -gu.y * (80.0 / 0.071)) / atlas_px;
+		dy = vec2(gv.x * (256.0 / 0.24), -gv.y * (80.0 / 0.071)) / atlas_px;
+	}
 	float rueck_ton = 1.0;
 	if (ist_rueck > 0.5) {
 		// Rueckseite (Innenputz/Hintermauerwerk): Kachel in Weltkoordinaten abgebildet -> laeuft ueber Blockgrenzen, Periode ~3 m statt 1 m
@@ -132,6 +175,7 @@ void fragment() {
 		rueck_ton = clamp(1.0 + (l0 - lb) * 1.6, 0.8, 1.2);
 	}
 	vec3 col_ = textureGrad(alb, uv, dx, dy).rgb;
+	if (laib_mort > 0.5) col_ = vec3(0.30, 0.28, 0.24) * (0.85 + 0.3 * h31(floor(wpos * 40.0)));      // Moertelfuge der Klinker-Laibung
 	if (ist_kachel > 0.5 && tile_nv > 1) {
 		// Anti-Kachel: zweite Probe der Grundkachel in Weltkoordinaten (anderer Massstab, gedreht) -> grosse Hell-/Dunkelstruktur ohne Blockraster
 		vec3 an = abs(wnrm);

@@ -47,6 +47,84 @@ public static class WandsetStein
     /// <summary>Bodenhoehe (x, z) fuer den Feuchtesockel; die Welt setzt sie (LandWater). Ohne Welt (Vorschau) bleibt sockel_y = 0.</summary>
     public static System.Func<float, float, float> BodenHoehe;
 
+    /// <summary>
+    /// Laibungs-Slot eines Fensterblocks (Material "ls_laibung*", UV2.y = -4): bekommt das Wandmaterial des Nachbarblocks,
+    /// damit das Fenster unabhaengig von der Wandart nahtlos in Klinker (Ziegelverband nach Weltposition) oder Stahlbeton (Schalung) sitzt.
+    /// Ohne Nachbar/Wandart bleibt das Putz-Material der GLB.
+    /// </summary>
+    public static int LaibungBelegen(Node fenster, Node nachbar)
+    {
+        if (Aus || fenster == null || nachbar == null) return 0;
+        ShaderMaterial sm = null;
+        foreach (var c in nachbar.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0) && sm == null; s++)
+                if (mi.GetSurfaceOverrideMaterial(s) is ShaderMaterial m && (m.ResourceName ?? "").StartsWith("ls_wandset_atlas")) sm = m;
+            if (sm != null) break;
+        }
+        return sm == null ? 0 : LaibungSetzen(fenster, sm);
+    }
+
+    /// <summary>Wie oben, aber nach Wandart ("klinker", "stahlbeton"); "putz" oder unbekannt = nichts tun.</summary>
+    public static int LaibungBelegen(Node fenster, string wandArt)
+    {
+        if (Aus || fenster == null || (wandArt != "klinker" && wandArt != "stahlbeton")) return 0;
+        string pf = $"res://assets/neue_bloecke/ls_block_wandset_{wandArt}_voll_1x1.glb";
+        if (!ResourceLoader.Exists(pf)) return 0;
+        var ref_ = GD.Load<PackedScene>(pf).Instantiate();
+        Anwenden(ref_);
+        int n = LaibungBelegen(fenster, ref_);
+        ref_.Free();
+        return n;
+    }
+
+    /// <summary>
+    /// Fuer zusammengesetzte Szenen (Vorschau, Gebaeude als Ganzes): jeder direkte Kindknoten mit Laibungs-Slot bekommt das Wandmaterial seines naechsten Nachbarn
+    /// (Mittelpunkt-Abstand &lt;= 1,6 m), der ein Atlas-ShaderMaterial traegt. Einzeln platzierte Bloecke nutzen LaibungBelegen(Knoten, Wandart).
+    /// </summary>
+    public static int LaibungNachbarn(Node root)
+    {
+        if (Aus || root == null) return 0;
+        int n = 0;
+        var kinder = new List<Node3D>();
+        foreach (var k in root.GetChildren()) if (k is Node3D n3) kinder.Add(n3);
+        static bool HatLaibung(Node3D k)
+        {
+            foreach (var c in k.FindChildren("*", "MeshInstance3D", true, false))
+            {
+                var mesh = ((MeshInstance3D)c).Mesh; if (mesh == null) continue;
+                for (int s = 0; s < mesh.GetSurfaceCount(); s++) if ((mesh.SurfaceGetMaterial(s)?.ResourceName ?? "").StartsWith("ls_laibung")) return true;
+            }
+            return false;
+        }
+        foreach (var f in kinder)
+        {
+            if (!HatLaibung(f)) continue;
+            Node3D best = null; float bd = 1.6f;
+            foreach (var o in kinder)
+            {
+                if (o == f || HatLaibung(o)) continue;
+                float d = (o.Position - f.Position).Length();
+                if (d <= bd) { bd = d; best = o; }
+            }
+            if (best != null) n += LaibungBelegen(f, best);
+        }
+        return n;
+    }
+
+    static int LaibungSetzen(Node fenster, ShaderMaterial sm)
+    {
+        int n = 0;
+        foreach (var c in fenster.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c; var mesh = mi.Mesh; if (mesh == null) continue;
+            for (int s = 0; s < mesh.GetSurfaceCount(); s++)
+                if ((mesh.SurfaceGetMaterial(s)?.ResourceName ?? "").StartsWith("ls_laibung")) { mi.SetSurfaceOverrideMaterial(s, sm); n++; }
+        }
+        return n;
+    }
+
     public static int Anwenden(Node root)
     {
         if (Aus) return 0;

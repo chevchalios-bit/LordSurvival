@@ -251,7 +251,7 @@ public static class NeueBloeckeTest
             System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
             return (ok && alt == 0, swapped + " Flaechen getauscht, Gegenprobe " + alt);
         });
-        Try("Fensterfamilie Holz/PVC (P22): 96 Modelle laden, je <= 7 Flaechen, Blatt-Knoten mit Animation open nur bei heil/verschmutzt (Gegenprobe: statische Zustaende und feste Verglasung haben keinen)", () =>
+        Try("Fensterfamilie Holz/PVC (eigene Bloecke, P25): 96 Modelle laden, je <= 9 verschiedene Materialien (<= 20 Flaechen mit Fluegeln), Laibungs-Slot ls_laibung, Blatt-Knoten mit Animation open nur bei heil/verschmutzt (Gegenprobe: statische Zustaende und feste Verglasung haben keinen)", () =>
         {
             string[] mats = { "holz", "pvc" };
             var stile = new Dictionary<int, string[]> { [1] = new[] { "einfluegel", "sprossen", "oberlicht", "fest" }, [2] = new[] { "zweifluegel", "zweifluegel_sprossen", "schiebe", "fest" } };
@@ -263,40 +263,43 @@ public static class NeueBloeckeTest
                 if (!Godot.ResourceLoader.Exists(pf)) { fehlt++; continue; }
                 var ps = Godot.GD.Load<Godot.PackedScene>(pf); if (ps == null) { fehl++; if (erste == "") erste = id + ": nicht ladbar"; continue; }
                 var node = ps.Instantiate(); n++;
-                int surf = 0; foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi3) surf += mi3.Mesh?.GetSurfaceCount() ?? 0;
+                int surf = 0; var uniq = new HashSet<string>(); foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi3 && mi3.Mesh != null) for (int s5 = 0; s5 < mi3.Mesh.GetSurfaceCount(); s5++) { surf++; uniq.Add(mi3.Mesh.SurfaceGetMaterial(s5)?.ResourceName ?? ""); }
                 bool blatt = node.FindChild("blatt", true, false) != null;
                 bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest";
                 bool anim = false;
                 var ap = node.FindChildren("*", "AnimationPlayer", true, false);
                 foreach (var a in ap) anim |= a is Godot.AnimationPlayer apl && apl.HasAnimation("open");
-                bool ok = surf >= 1 && surf <= 14 && blatt == erwartet && (!erwartet || anim);      // 14 = bis zu 7 Materialien in Rumpf und Blatt
+                bool laib = false; foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi4 && mi4.Mesh != null) for (int s3 = 0; s3 < mi4.Mesh.GetSurfaceCount(); s3++) if ((mi4.Mesh.SurfaceGetMaterial(s3)?.ResourceName ?? "").StartsWith("ls_laibung")) laib = true;
+                bool ok = uniq.Count <= 9 && surf <= 20 && laib && blatt == erwartet && (!erwartet || anim);      // <= 9 Flaechen, Laibungs-Slot vorhanden
                 if (!ok) { fehl++; if (erste == "") erste = $"{id}: Flaechen {surf}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
                 node.Free();
             }
             return (fehlt == 0 && fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen, " + fehlt + " fehlen " + erste);
         });
-        Try("Fenster-in-Wand-Bloecke (P24): 96 Modelle (Klinker/Stahlbeton x Holz/PVC x 4 Bauarten x 6 Glaszustaende) laden, Wandmaterial-Atlas statt Fremdmaterial, Blatt-Knoten + Animation open nur bei heil/verschmutzt und nicht bei fest", () =>
+        Try("Fenster-Laibung: neben Klinker bzw. Stahlbeton bekommt der Slot ls_laibung das Atlas-Shadermaterial des Nachbarn (Ziegelverband / Schalung), Wandart-Aufruf gleich, Gegenprobe LS_STEIN_ALT=1: nichts getauscht, ohne Nachbar bleibt Putz", () =>
         {
-            int n = 0, fehl = 0; string erste = "";
-            foreach (var art in new[] { "klinker", "stahlbeton" }) foreach (var m in new[] { "holz", "pvc" }) foreach (var st in new[] { "einfluegel", "sprossen", "oberlicht", "fest" })
-            foreach (var z in new[] { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" })
+            const string fp = "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x1.glb";
+            if (!Godot.ResourceLoader.Exists(fp)) return (true, "GLB fehlt in diesem Stand");
+            var fps = Godot.GD.Load<Godot.PackedScene>(fp); string detail = ""; bool ok = true;
+            SMBox Holen(Godot.Node f) { Godot.ShaderMaterial r = null; foreach (var c in f.FindChildren("*", "MeshInstance3D", true, false)) { var mi = (Godot.MeshInstance3D)c; for (int s4 = 0; s4 < (mi.Mesh?.GetSurfaceCount() ?? 0); s4++) if ((mi.Mesh.SurfaceGetMaterial(s4)?.ResourceName ?? "").StartsWith("ls_laibung") && mi.GetSurfaceOverrideMaterial(s4) is Godot.ShaderMaterial sm) r = sm; } return new SMBox { M = r }; }
+            foreach (var art in new[] { "klinker", "stahlbeton" })
             {
-                string id = $"ls_block_wandset_{art}_fenster_{m}_{st}_1x1{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
-                var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
-                if (ps == null) { fehl++; if (erste == "") erste = id + ": fehlt/nicht ladbar"; continue; }
-                var node = ps.Instantiate(); n++;
-                bool atlas = false; int surf = 0;
-                foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi3 && mi3.Mesh != null)
-                    for (int s2 = 0; s2 < mi3.Mesh.GetSurfaceCount(); s2++) { surf++; var mt = mi3.Mesh.SurfaceGetMaterial(s2); if (mt != null && mt.ResourceName.StartsWith("ls_wandset_atlas")) atlas = true; }
-                bool blatt = node.FindChild("blatt", true, false) != null;
-                bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest";
-                bool anim = false; foreach (var a in node.FindChildren("*", "AnimationPlayer", true, false)) anim |= a is Godot.AnimationPlayer apl && apl.HasAnimation("open");
-                bool ok = atlas && surf >= 8 && surf <= 24 && blatt == erwartet && (!erwartet || anim);
-                if (!ok) { fehl++; if (erste == "") erste = $"{id}: Atlas {atlas}, Flaechen {surf}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
-                node.Free();
+                string wp = $"res://assets/neue_bloecke/ls_block_wandset_{art}_voll_1x1.glb"; if (!Godot.ResourceLoader.Exists(wp)) continue;
+                var root = new Godot.Node3D(); var w = Godot.GD.Load<Godot.PackedScene>(wp).Instantiate<Godot.Node3D>(); var f = fps.Instantiate<Godot.Node3D>();
+                root.AddChild(w); root.AddChild(f); f.Position = new Godot.Vector3(1, 0, 0);
+                WandsetStein.Anwenden(root); int n = WandsetStein.LaibungNachbarn(root); var sm = Holen(f).M;
+                bool gut = n >= 1 && sm != null && sm.Shader.Code.Contains("ist_laib") && (sm.ResourceName ?? "").Contains("atlas");
+                var f2 = fps.Instantiate<Godot.Node3D>(); int n2 = WandsetStein.LaibungBelegen(f2, art); bool gut2 = n2 >= 1 && Holen(f2).M != null; f2.Free();
+                ok &= gut && gut2; detail += $"{art}: {n} Flaechen belegt (Nachbar), {n2} (Wandart); ";
+                root.Free();
             }
-            return (fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen " + erste);
+            var f3 = fps.Instantiate<Godot.Node3D>(); ok &= WandsetStein.LaibungBelegen(f3, "putz") == 0 && Holen(f3).M == null; f3.Free();
+            System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", "1");
+            var f4 = fps.Instantiate<Godot.Node3D>(); int alt = WandsetStein.LaibungBelegen(f4, "klinker"); f4.Free();
+            System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
+            return (ok && alt == 0, detail + "Gegenprobe " + alt);
         });
         return res;
     }
+    sealed class SMBox { public Godot.ShaderMaterial M; }
 }

@@ -27,12 +27,20 @@ def merge(m, wm):
     m.cols.extend(wm.cols)
 
 
+SHOP = {"unten": ((-0.455, 0.455, 0.385, 0.995), (-0.47, 0.47, 0.38, 1.0)), "oben": ((-0.455, 0.455, 0.005, 0.615), (-0.47, 0.47, 0.0, 0.62))}
+
+
 def hook(m, D, art, zust, name, rng):
     mat, stil, gz = W.FENSTER_MODE[0]
-    nm, wm, blatts, part_t, anims, extras = F.bauen(mat, stil, 1, gz, geo=GEO, zoff=ZOFF, tag=name)
+    if mat.startswith("alu"):
+        geo = SHOP[stil][0]
+        nm, wm, blatts, part_t, anims, extras = F.bauen(mat, "glas", 1, gz, geo=geo, zoff=ZOFF, tag=name, fw=0.05)
+    else:
+        geo = GEO
+        nm, wm, blatts, part_t, anims, extras = F.bauen(mat, stil, 1, gz, geo=GEO, zoff=ZOFF, tag=name)
     merge(m, wm)
     M = F.mats(mat, gz, seed=7)
-    m.box(M["SILL"], -0.42, 0.42, 0.16, 0.19, -0.60, 0.08, ch=0.004, col=False)      # Fensterbank innen
+    if geo[2] > 0.1: m.box(M["SILL"], geo[0] - 0.05, geo[1] + 0.05, geo[2] - 0.005, geo[2] + 0.025, -0.60, 0.08, ch=0.004, col=False)      # Fensterbank innen
     extras = dict(extras, art="fenster_in_wand", wandart=art, rahmen=mat, bauart=stil, glaszustand=gz, ersetzt="wandblock")
     EXTRA[name] = (blatts, part_t, anims, extras)
 
@@ -49,6 +57,15 @@ def fertig(name, m):
 P18.fertig = fertig
 
 
+def lauf_shop(art):
+    for mat in ("alu_silber", "alu_anthrazit"):
+        for stil in ("unten", "oben"):
+            for gz in GLASZ:
+                W.FENSTER_MODE[0] = (mat, stil, gz); W.FEN = SHOP[stil][1]
+                W.block(art, "fenster", WANDZ[gz])
+    W.FENSTER_MODE[0] = None; W.FEN = P18.FENSTER
+
+
 def lauf(art):
     for mat in ("holz", "pvc"):
         for stil in STILE:
@@ -60,5 +77,5 @@ def lauf(art):
 
 if __name__ == "__main__":
     W.FENSTER_HOOK[0] = hook
-    W.EXTRA_RUN.append(lauf)
+    W.EXTRA_RUN.append(lauf); W.EXTRA_RUN.append(lauf_shop)
     W.main()

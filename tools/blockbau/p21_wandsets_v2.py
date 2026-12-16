@@ -59,7 +59,9 @@ class Blob:
 
 def any_in(bl, x, y): return any(b.inside(x, y) for b in bl)
 WIN_ON = [False]
-def in_win(x, y, w=FEN): return WIN_ON[0] and w[0] <= x <= w[1] and w[2] <= y <= w[3]
+def in_win(x, y, w=None):
+    w = w or FEN
+    return WIN_ON[0] and w[0] <= x <= w[1] and w[2] <= y <= w[3]
 
 
 def fbox(m, mats, x0, x1, y0, y1, z0, z1, col=False):
@@ -687,8 +689,8 @@ def block(art, form, zust):
         x0, x1, w0, w1 = FEN; lb = D["SCHNITT"] if art != "klinker" else D["KERN"]
         sims = D["ZINK"] if art in ("holz", "wellblech") else D["KERN"]
         if zust != "zerstoert":
-            m.box(sims, x0 - 0.05, x1 + 0.05, w0 - 0.045, w0 - 0.002, 0.44, 0.545, ch=0.006, col=False)
-            if art == "klinker":
+            if w0 > 0.1: m.box(sims, x0 - 0.05, x1 + 0.05, w0 - 0.045, w0 - 0.002, 0.44, 0.545, ch=0.006, col=False)
+            if art == "klinker" and w1 < 0.9:
                 for k in range(6):
                     bx0 = x0 - 0.04 + k * ((x1 - x0 + 0.08) / 6); m.box(D["M"][k % len(D["M"])], bx0 + 0.003, bx0 + (x1 - x0 + 0.08) / 6 - 0.003, w1, w1 + 0.1, ZC - 0.005, 0.502, ch=0.003, col=False)
         else:   # Rahmen ausgerissen: Fensterbank abgebrochen, Rahmenreste schief

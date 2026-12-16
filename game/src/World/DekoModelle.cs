@@ -103,6 +103,7 @@ public static class DekoModelle
     public static void KollisionsnetzeAusblenden(Node root)
     {
         WandsetStein.Anwenden(root);      // Klinker-Wandsets: Steinwahl im Shader nach Weltposition (gleiche Aufrufstellen wie das Ausblenden)
+        WandsetStein.LaibungNachbarn(root);      // Fensterbloecke: Laibungs-Slot bekommt das Material des Nachbar-Wandblocks
         // Der Godot-Import entfernt das Suffix: aus „x-col“ wird ein MeshInstance3D „x“ mit StaticBody3D-Kind. Kollisionsnetz = solches Netz, das ein sichtbares Geschwister-Netz hat.
         foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
         {

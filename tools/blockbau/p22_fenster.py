@@ -105,7 +105,11 @@ def glas(schmutz, seed=0):
 def mats(material, zust, seed=0):
     verw = zust != "heil"
     M = {}
-    if material == "holz":
+    if material.startswith("alu"):
+        base = (186, 190, 194) if material == "alu_silber" else (64, 68, 74)
+        if verw: base = tuple(int(c * 0.82) for c in base)
+        M["RAHMEN"] = C.flach(base, "ls_alu_%s%s" % (material[4:], "_v" if verw else ""), 0.38 if not verw else 0.58, 0.85)
+    elif material == "holz":
         M["RAHMEN"] = holzlack(verw, False); M["RAHMEN_V"] = holzlack(verw, True)
     else:
         M["RAHMEN"] = C.flach((212, 204, 182) if verw else (236, 236, 232), "ls_pvc_" + ("vergilbt" if verw else "weiss"), 0.58 if verw else 0.42)
@@ -262,7 +266,7 @@ def bretter(m, M, x0, x1, y0, y1, rng, n=3):
             m.xform(mk, rot_z(ang), ((x0 + x1) / 2, yc, 0.095))
 
 
-def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None):
+def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None, fw=None):
     """-> (name, mesh, parts, part_t, anims, empties, extras)"""
     name = "ls_block_fenster_%s_%s_%dx1%s" % (material, stil, w, "" if zust == "heil" else "_" + zust)
     import zlib
@@ -274,8 +278,9 @@ def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None):
     kaputt = zust in ("zerbrochen", "zugenagelt", "ausgerissen")
     # Bank
     if not geo: m.box(M["SILL"], x0 - 0.02, x1 + 0.02, 0.0, YS, -0.07, 0.14, ch=0.004)
-    rahmen(m, M, x0, x1, y0, y1, FW, rng, ausriss=(zust == "ausgerissen"))
-    ix0, ix1, iy0, iy1 = x0 + FW + 0.004, x1 - FW - 0.004, y0 + FW + 0.004, y1 - FW - 0.004
+    rahmen(m, M, x0, x1, y0, y1, fw or FW, rng, ausriss=(zust == "ausgerissen"))
+    FWx = fw or FW
+    ix0, ix1, iy0, iy1 = x0 + FWx + 0.004, x1 - FWx - 0.004, y0 + FWx + 0.004, y1 - FWx - 0.004
     blatts = {}; part_t = {}; anims = []
     animiert = zust in ("heil", "verschmutzt")
 
@@ -308,6 +313,8 @@ def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None):
             for mat_, d in fest.prims.items():
                 dd = m._p(mat_); i0 = len(dd["P"]); dd["P"].extend(d["P"]); dd["N"].extend(d["N"]); dd["T"].extend(d["T"]); dd["I"].extend([i0 + k for k in d["I"]])
             m.cols.extend(fest.cols)
+    elif stil == "glas":        # Schaufenster-Feld: nur Scheibe im Blendrahmen (Alu), starr
+        if glas_ok: m.box(M["GLAS"], ix0, ix1, iy0, iy1, 0.003, 0.009, ch=0.0, col=True)
     elif stil in ("einfluegel", "sprossen"):
         sash_bauen("blatt", ix0, ix1, iy0, iy1, (2, 2) if stil == "sprossen" else (1, 1), "r", "l", offen=ausoff, glas_ok=glas_ok)
         if animiert: anim_dreh("blatt", "l")
