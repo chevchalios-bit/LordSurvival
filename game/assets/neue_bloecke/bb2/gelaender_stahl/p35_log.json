@@ -2,1501 +2,1501 @@
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte",
   "dreiecke": 736,
-  "bytes": 34740
+  "bytes": 34836
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_verwittert",
   "dreiecke": 736,
-  "bytes": 34808
+  "bytes": 34900
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34848
+  "bytes": 34944
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_zerstoert",
   "dreiecke": 736,
-  "bytes": 34872
+  "bytes": 34964
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn",
   "dreiecke": 736,
-  "bytes": 34716
+  "bytes": 34808
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_verwittert",
   "dreiecke": 736,
-  "bytes": 34780
+  "bytes": 34872
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34804
+  "bytes": 34896
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_zerstoert",
   "dreiecke": 736,
-  "bytes": 34864
+  "bytes": 34956
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten",
   "dreiecke": 736,
-  "bytes": 34732
+  "bytes": 34828
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_verwittert",
   "dreiecke": 736,
-  "bytes": 34800
+  "bytes": 34892
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34860
+  "bytes": 34952
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_zerstoert",
   "dreiecke": 736,
-  "bytes": 34880
+  "bytes": 34972
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte",
   "dreiecke": 1404,
-  "bytes": 62632
+  "bytes": 62724
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_verwittert",
   "dreiecke": 1404,
-  "bytes": 62696
+  "bytes": 62788
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62740
+  "bytes": 62832
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_zerstoert",
   "dreiecke": 1404,
-  "bytes": 62760
+  "bytes": 62852
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn",
   "dreiecke": 1404,
-  "bytes": 62604
+  "bytes": 62696
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_verwittert",
   "dreiecke": 1404,
-  "bytes": 62668
+  "bytes": 62764
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62712
+  "bytes": 62808
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_zerstoert",
   "dreiecke": 1404,
-  "bytes": 62752
+  "bytes": 62844
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten",
   "dreiecke": 1404,
-  "bytes": 62624
+  "bytes": 62716
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_verwittert",
   "dreiecke": 1404,
-  "bytes": 62688
+  "bytes": 62780
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62748
+  "bytes": 62840
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_zerstoert",
   "dreiecke": 1404,
-  "bytes": 62764
+  "bytes": 62860
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte",
   "dreiecke": 940,
-  "bytes": 43652
+  "bytes": 43744
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_verwittert",
   "dreiecke": 940,
-  "bytes": 43716
+  "bytes": 43812
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43760
+  "bytes": 43852
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_zerstoert",
   "dreiecke": 940,
-  "bytes": 43784
+  "bytes": 43876
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn",
   "dreiecke": 940,
-  "bytes": 43628
+  "bytes": 43720
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_verwittert",
   "dreiecke": 940,
-  "bytes": 43692
+  "bytes": 43784
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43748
+  "bytes": 43840
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_zerstoert",
   "dreiecke": 940,
-  "bytes": 43772
+  "bytes": 43864
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten",
   "dreiecke": 940,
-  "bytes": 43644
+  "bytes": 43736
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_verwittert",
   "dreiecke": 940,
-  "bytes": 43708
+  "bytes": 43804
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43756
+  "bytes": 43848
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_zerstoert",
   "dreiecke": 940,
-  "bytes": 43792
+  "bytes": 43884
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte",
   "dreiecke": 724,
-  "bytes": 34592
+  "bytes": 34688
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_verwittert",
   "dreiecke": 724,
-  "bytes": 34660
+  "bytes": 34752
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34680
+  "bytes": 34772
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_zerstoert",
   "dreiecke": 724,
-  "bytes": 34728
+  "bytes": 34820
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn",
   "dreiecke": 724,
-  "bytes": 34568
+  "bytes": 34660
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_verwittert",
   "dreiecke": 724,
-  "bytes": 34632
+  "bytes": 34724
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34688
+  "bytes": 34784
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_zerstoert",
   "dreiecke": 724,
-  "bytes": 34716
+  "bytes": 34808
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten",
   "dreiecke": 724,
-  "bytes": 34584
+  "bytes": 34680
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_verwittert",
   "dreiecke": 724,
-  "bytes": 34652
+  "bytes": 34744
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34708
+  "bytes": 34800
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_zerstoert",
   "dreiecke": 724,
-  "bytes": 34728
+  "bytes": 34820
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte",
   "dreiecke": 804,
-  "bytes": 37732
+  "bytes": 37828
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_verwittert",
   "dreiecke": 804,
-  "bytes": 37800
+  "bytes": 37892
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_beschaedigt",
   "dreiecke": 804,
-  "bytes": 37860
+  "bytes": 37952
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_zerstoert",
   "dreiecke": 804,
-  "bytes": 37588
+  "bytes": 37680
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn",
   "dreiecke": 1156,
-  "bytes": 52100
+  "bytes": 52192
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_verwittert",
   "dreiecke": 1156,
-  "bytes": 52164
+  "bytes": 52256
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1156,
-  "bytes": 52240
+  "bytes": 52332
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_zerstoert",
   "dreiecke": 1156,
-  "bytes": 51952
+  "bytes": 52048
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten",
   "dreiecke": 316,
-  "bytes": 17788
+  "bytes": 17880
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_verwittert",
   "dreiecke": 316,
-  "bytes": 17852
+  "bytes": 17944
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 316,
-  "bytes": 17928
+  "bytes": 18020
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_zerstoert",
   "dreiecke": 316,
-  "bytes": 17640
+  "bytes": 17732
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte",
   "dreiecke": 736,
-  "bytes": 34728
+  "bytes": 34820
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_verwittert",
   "dreiecke": 736,
-  "bytes": 34792
+  "bytes": 34884
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34832
+  "bytes": 34928
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_zerstoert",
   "dreiecke": 736,
-  "bytes": 34856
+  "bytes": 34952
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn",
   "dreiecke": 736,
-  "bytes": 34700
+  "bytes": 34796
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_verwittert",
   "dreiecke": 736,
-  "bytes": 34768
+  "bytes": 34860
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34824
+  "bytes": 34920
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_zerstoert",
   "dreiecke": 736,
-  "bytes": 34848
+  "bytes": 34940
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten",
   "dreiecke": 736,
-  "bytes": 34720
+  "bytes": 34812
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_verwittert",
   "dreiecke": 736,
-  "bytes": 34784
+  "bytes": 34876
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 736,
-  "bytes": 34836
+  "bytes": 34932
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_zerstoert",
   "dreiecke": 736,
-  "bytes": 34864
+  "bytes": 34956
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte",
   "dreiecke": 1404,
-  "bytes": 62616
+  "bytes": 62708
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_verwittert",
   "dreiecke": 1404,
-  "bytes": 62680
+  "bytes": 62776
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62724
+  "bytes": 62816
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_zerstoert",
   "dreiecke": 1404,
-  "bytes": 62748
+  "bytes": 62844
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn",
   "dreiecke": 1404,
-  "bytes": 62592
+  "bytes": 62684
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_verwittert",
   "dreiecke": 1404,
-  "bytes": 62656
+  "bytes": 62748
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62716
+  "bytes": 62808
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_zerstoert",
   "dreiecke": 1404,
-  "bytes": 62736
+  "bytes": 62828
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten",
   "dreiecke": 1404,
-  "bytes": 62608
+  "bytes": 62700
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_verwittert",
   "dreiecke": 1404,
-  "bytes": 62672
+  "bytes": 62768
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 1404,
-  "bytes": 62732
+  "bytes": 62824
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_zerstoert",
   "dreiecke": 1404,
-  "bytes": 62752
+  "bytes": 62844
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte",
   "dreiecke": 940,
-  "bytes": 43640
+  "bytes": 43732
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_verwittert",
   "dreiecke": 940,
-  "bytes": 43704
+  "bytes": 43796
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43748
+  "bytes": 43844
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_zerstoert",
   "dreiecke": 940,
-  "bytes": 43768
+  "bytes": 43864
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn",
   "dreiecke": 940,
-  "bytes": 43612
+  "bytes": 43704
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_verwittert",
   "dreiecke": 940,
-  "bytes": 43676
+  "bytes": 43772
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43740
+  "bytes": 43832
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_zerstoert",
   "dreiecke": 940,
-  "bytes": 43756
+  "bytes": 43852
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten",
   "dreiecke": 940,
-  "bytes": 43632
+  "bytes": 43724
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_verwittert",
   "dreiecke": 940,
-  "bytes": 43696
+  "bytes": 43788
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_beschaedigt",
   "dreiecke": 940,
-  "bytes": 43752
+  "bytes": 43844
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_zerstoert",
   "dreiecke": 940,
-  "bytes": 43776
+  "bytes": 43868
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte",
   "dreiecke": 724,
-  "bytes": 34580
+  "bytes": 34672
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_verwittert",
   "dreiecke": 724,
-  "bytes": 34644
+  "bytes": 34736
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34664
+  "bytes": 34756
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_zerstoert",
   "dreiecke": 724,
-  "bytes": 34712
+  "bytes": 34804
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn",
   "dreiecke": 724,
-  "bytes": 34552
+  "bytes": 34648
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_verwittert",
   "dreiecke": 724,
-  "bytes": 34620
+  "bytes": 34712
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34624
+  "bytes": 34720
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_zerstoert",
   "dreiecke": 724,
-  "bytes": 34704
+  "bytes": 34796
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten",
   "dreiecke": 724,
-  "bytes": 34572
+  "bytes": 34664
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_verwittert",
   "dreiecke": 724,
-  "bytes": 34636
+  "bytes": 34728
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_beschaedigt",
   "dreiecke": 724,
-  "bytes": 34640
+  "bytes": 34736
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_zerstoert",
   "dreiecke": 724,
-  "bytes": 34716
+  "bytes": 34808
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte",
   "dreiecke": 804,
-  "bytes": 37720
+  "bytes": 37812
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_verwittert",
   "dreiecke": 804,
-  "bytes": 37784
+  "bytes": 37876
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_beschaedigt",
   "dreiecke": 804,
-  "bytes": 37844
+  "bytes": 37936
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_zerstoert",
   "dreiecke": 804,
-  "bytes": 37572
+  "bytes": 37668
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn",
   "dreiecke": 1156,
-  "bytes": 52084
+  "bytes": 52180
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_verwittert",
   "dreiecke": 1156,
-  "bytes": 52152
+  "bytes": 52244
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1156,
-  "bytes": 52204
+  "bytes": 52296
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_zerstoert",
   "dreiecke": 1156,
-  "bytes": 51940
+  "bytes": 52032
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten",
   "dreiecke": 316,
-  "bytes": 17772
+  "bytes": 17868
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_verwittert",
   "dreiecke": 316,
-  "bytes": 17840
+  "bytes": 17932
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 316,
-  "bytes": 17912
+  "bytes": 18004
  },
  {
   "name": "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_zerstoert",
   "dreiecke": 316,
-  "bytes": 17624
+  "bytes": 17720
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte",
   "dreiecke": 1104,
-  "bytes": 51504
+  "bytes": 51596
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_verwittert",
   "dreiecke": 1104,
-  "bytes": 51568
+  "bytes": 51664
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51588
+  "bytes": 51684
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_zerstoert",
   "dreiecke": 1104,
-  "bytes": 51636
+  "bytes": 51728
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn",
   "dreiecke": 1104,
-  "bytes": 51480
+  "bytes": 51572
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_verwittert",
   "dreiecke": 1104,
-  "bytes": 51544
+  "bytes": 51636
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51596
+  "bytes": 51688
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_zerstoert",
   "dreiecke": 1104,
-  "bytes": 51624
+  "bytes": 51720
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten",
   "dreiecke": 1104,
-  "bytes": 51496
+  "bytes": 51588
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_verwittert",
   "dreiecke": 1104,
-  "bytes": 51560
+  "bytes": 51656
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51620
+  "bytes": 51712
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_zerstoert",
   "dreiecke": 1104,
-  "bytes": 51640
+  "bytes": 51736
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte",
   "dreiecke": 2220,
-  "bytes": 99228
+  "bytes": 99320
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_verwittert",
   "dreiecke": 2220,
-  "bytes": 99292
+  "bytes": 99388
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99340
+  "bytes": 99432
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_zerstoert",
   "dreiecke": 2220,
-  "bytes": 99360
+  "bytes": 99452
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn",
   "dreiecke": 2220,
-  "bytes": 99204
+  "bytes": 99296
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_verwittert",
   "dreiecke": 2220,
-  "bytes": 99268
+  "bytes": 99360
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99324
+  "bytes": 99416
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_zerstoert",
   "dreiecke": 2220,
-  "bytes": 99352
+  "bytes": 99444
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten",
   "dreiecke": 2220,
-  "bytes": 99220
+  "bytes": 99312
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_verwittert",
   "dreiecke": 2220,
-  "bytes": 99284
+  "bytes": 99380
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99344
+  "bytes": 99436
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_zerstoert",
   "dreiecke": 2220,
-  "bytes": 99368
+  "bytes": 99460
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte",
   "dreiecke": 1308,
-  "bytes": 60412
+  "bytes": 60508
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_verwittert",
   "dreiecke": 1308,
-  "bytes": 60480
+  "bytes": 60572
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60524
+  "bytes": 60616
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_zerstoert",
   "dreiecke": 1308,
-  "bytes": 60544
+  "bytes": 60636
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn",
   "dreiecke": 1308,
-  "bytes": 60388
+  "bytes": 60480
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_verwittert",
   "dreiecke": 1308,
-  "bytes": 60452
+  "bytes": 60544
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60512
+  "bytes": 60604
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_zerstoert",
   "dreiecke": 1308,
-  "bytes": 60536
+  "bytes": 60628
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten",
   "dreiecke": 1308,
-  "bytes": 60404
+  "bytes": 60500
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_verwittert",
   "dreiecke": 1308,
-  "bytes": 60472
+  "bytes": 60564
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60528
+  "bytes": 60620
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_zerstoert",
   "dreiecke": 1308,
-  "bytes": 60552
+  "bytes": 60644
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte",
   "dreiecke": 1092,
-  "bytes": 51356
+  "bytes": 51448
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_verwittert",
   "dreiecke": 1092,
-  "bytes": 51420
+  "bytes": 51516
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51468
+  "bytes": 51560
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_zerstoert",
   "dreiecke": 1092,
-  "bytes": 51488
+  "bytes": 51580
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn",
   "dreiecke": 1092,
-  "bytes": 51332
+  "bytes": 51424
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_verwittert",
   "dreiecke": 1092,
-  "bytes": 51396
+  "bytes": 51488
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51432
+  "bytes": 51524
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_zerstoert",
   "dreiecke": 1092,
-  "bytes": 51480
+  "bytes": 51572
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten",
   "dreiecke": 1092,
-  "bytes": 51348
+  "bytes": 51440
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_verwittert",
   "dreiecke": 1092,
-  "bytes": 51412
+  "bytes": 51508
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51420
+  "bytes": 51512
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_zerstoert",
   "dreiecke": 1092,
-  "bytes": 51492
+  "bytes": 51588
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte",
   "dreiecke": 1164,
-  "bytes": 54512
+  "bytes": 54604
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_verwittert",
   "dreiecke": 1164,
-  "bytes": 54576
+  "bytes": 54672
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_beschaedigt",
   "dreiecke": 1164,
-  "bytes": 54636
+  "bytes": 54728
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_zerstoert",
   "dreiecke": 1164,
-  "bytes": 54368
+  "bytes": 54460
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn",
   "dreiecke": 1788,
-  "bytes": 81004
+  "bytes": 81096
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_verwittert",
   "dreiecke": 1788,
-  "bytes": 81068
+  "bytes": 81160
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1788,
-  "bytes": 81140
+  "bytes": 81236
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_zerstoert",
   "dreiecke": 1788,
-  "bytes": 80856
+  "bytes": 80948
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten",
   "dreiecke": 360,
-  "bytes": 20124
+  "bytes": 20216
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_verwittert",
   "dreiecke": 360,
-  "bytes": 20188
+  "bytes": 20280
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 360,
-  "bytes": 20256
+  "bytes": 20352
  },
  {
   "name": "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_zerstoert",
   "dreiecke": 360,
-  "bytes": 19976
+  "bytes": 20068
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte",
   "dreiecke": 1104,
-  "bytes": 51484
+  "bytes": 51576
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_verwittert",
   "dreiecke": 1104,
-  "bytes": 51548
+  "bytes": 51640
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51568
+  "bytes": 51660
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_zerstoert",
   "dreiecke": 1104,
-  "bytes": 51616
+  "bytes": 51708
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn",
   "dreiecke": 1104,
-  "bytes": 51456
+  "bytes": 51552
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_verwittert",
   "dreiecke": 1104,
-  "bytes": 51524
+  "bytes": 51616
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51596
+  "bytes": 51688
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_zerstoert",
   "dreiecke": 1104,
-  "bytes": 51604
+  "bytes": 51696
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten",
   "dreiecke": 1104,
-  "bytes": 51476
+  "bytes": 51568
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_verwittert",
   "dreiecke": 1104,
-  "bytes": 51540
+  "bytes": 51632
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 1104,
-  "bytes": 51564
+  "bytes": 51656
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_zerstoert",
   "dreiecke": 1104,
-  "bytes": 51620
+  "bytes": 51712
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte",
   "dreiecke": 2220,
-  "bytes": 99208
+  "bytes": 99300
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_verwittert",
   "dreiecke": 2220,
-  "bytes": 99272
+  "bytes": 99364
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99316
+  "bytes": 99408
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_zerstoert",
   "dreiecke": 2220,
-  "bytes": 99340
+  "bytes": 99432
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn",
   "dreiecke": 2220,
-  "bytes": 99180
+  "bytes": 99276
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_verwittert",
   "dreiecke": 2220,
-  "bytes": 99248
+  "bytes": 99340
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99280
+  "bytes": 99376
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_zerstoert",
   "dreiecke": 2220,
-  "bytes": 99328
+  "bytes": 99420
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten",
   "dreiecke": 2220,
-  "bytes": 99200
+  "bytes": 99292
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_verwittert",
   "dreiecke": 2220,
-  "bytes": 99264
+  "bytes": 99356
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 2220,
-  "bytes": 99300
+  "bytes": 99392
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_zerstoert",
   "dreiecke": 2220,
-  "bytes": 99344
+  "bytes": 99436
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte",
   "dreiecke": 1308,
-  "bytes": 60392
+  "bytes": 60484
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_verwittert",
   "dreiecke": 1308,
-  "bytes": 60456
+  "bytes": 60552
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60500
+  "bytes": 60596
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_zerstoert",
   "dreiecke": 1308,
-  "bytes": 60524
+  "bytes": 60616
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn",
   "dreiecke": 1308,
-  "bytes": 60368
+  "bytes": 60460
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_verwittert",
   "dreiecke": 1308,
-  "bytes": 60432
+  "bytes": 60524
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60472
+  "bytes": 60568
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_zerstoert",
   "dreiecke": 1308,
-  "bytes": 60512
+  "bytes": 60604
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten",
   "dreiecke": 1308,
-  "bytes": 60384
+  "bytes": 60476
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_verwittert",
   "dreiecke": 1308,
-  "bytes": 60448
+  "bytes": 60544
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_beschaedigt",
   "dreiecke": 1308,
-  "bytes": 60508
+  "bytes": 60600
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_zerstoert",
   "dreiecke": 1308,
-  "bytes": 60532
+  "bytes": 60624
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte",
   "dreiecke": 1092,
-  "bytes": 51336
+  "bytes": 51428
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_verwittert",
   "dreiecke": 1092,
-  "bytes": 51400
+  "bytes": 51492
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51444
+  "bytes": 51536
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_zerstoert",
   "dreiecke": 1092,
-  "bytes": 51468
+  "bytes": 51560
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn",
   "dreiecke": 1092,
-  "bytes": 51308
+  "bytes": 51404
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_verwittert",
   "dreiecke": 1092,
-  "bytes": 51376
+  "bytes": 51468
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51412
+  "bytes": 51504
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_zerstoert",
   "dreiecke": 1092,
-  "bytes": 51460
+  "bytes": 51552
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten",
   "dreiecke": 1092,
-  "bytes": 51328
+  "bytes": 51420
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_verwittert",
   "dreiecke": 1092,
-  "bytes": 51392
+  "bytes": 51484
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_beschaedigt",
   "dreiecke": 1092,
-  "bytes": 51452
+  "bytes": 51548
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_zerstoert",
   "dreiecke": 1092,
-  "bytes": 51472
+  "bytes": 51568
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte",
   "dreiecke": 1164,
-  "bytes": 54492
+  "bytes": 54584
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_verwittert",
   "dreiecke": 1164,
-  "bytes": 54556
+  "bytes": 54648
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_beschaedigt",
   "dreiecke": 1164,
-  "bytes": 54616
+  "bytes": 54708
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_zerstoert",
   "dreiecke": 1164,
-  "bytes": 54344
+  "bytes": 54440
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn",
   "dreiecke": 1788,
-  "bytes": 80980
+  "bytes": 81076
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_verwittert",
   "dreiecke": 1788,
-  "bytes": 81048
+  "bytes": 81140
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1788,
-  "bytes": 81104
+  "bytes": 81196
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_zerstoert",
   "dreiecke": 1788,
-  "bytes": 80836
+  "bytes": 80928
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten",
   "dreiecke": 360,
-  "bytes": 20100
+  "bytes": 20196
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_verwittert",
   "dreiecke": 360,
-  "bytes": 20168
+  "bytes": 20260
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 360,
-  "bytes": 20192
+  "bytes": 20284
  },
  {
   "name": "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_zerstoert",
   "dreiecke": 360,
-  "bytes": 19952
+  "bytes": 20048
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte",
   "dreiecke": 1064,
-  "bytes": 46508
+  "bytes": 46780
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_verwittert",
   "dreiecke": 1064,
-  "bytes": 46668
+  "bytes": 46848
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_beschaedigt",
   "dreiecke": 1064,
-  "bytes": 46712
+  "bytes": 46896
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_zerstoert",
   "dreiecke": 1064,
-  "bytes": 46732
+  "bytes": 46916
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn",
   "dreiecke": 1064,
-  "bytes": 46480
+  "bytes": 46752
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_verwittert",
   "dreiecke": 1064,
-  "bytes": 46636
+  "bytes": 46820
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_beschaedigt",
   "dreiecke": 1064,
-  "bytes": 46676
+  "bytes": 46856
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_zerstoert",
   "dreiecke": 1064,
-  "bytes": 46716
+  "bytes": 46896
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten",
   "dreiecke": 1064,
-  "bytes": 46500
+  "bytes": 46772
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_verwittert",
   "dreiecke": 1064,
-  "bytes": 46656
+  "bytes": 46840
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_beschaedigt",
   "dreiecke": 1064,
-  "bytes": 46716
+  "bytes": 46900
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_zerstoert",
   "dreiecke": 1064,
-  "bytes": 46740
+  "bytes": 46920
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte",
   "dreiecke": 2012,
-  "bytes": 81196
+  "bytes": 81468
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_verwittert",
   "dreiecke": 2012,
-  "bytes": 81356
+  "bytes": 81536
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_beschaedigt",
   "dreiecke": 2012,
-  "bytes": 81396
+  "bytes": 81580
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_zerstoert",
   "dreiecke": 2012,
-  "bytes": 81420
+  "bytes": 81600
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn",
   "dreiecke": 2012,
-  "bytes": 81168
+  "bytes": 81440
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_verwittert",
   "dreiecke": 2012,
-  "bytes": 81324
+  "bytes": 81508
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_beschaedigt",
   "dreiecke": 2012,
-  "bytes": 81372
+  "bytes": 81552
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_zerstoert",
   "dreiecke": 2012,
-  "bytes": 81408
+  "bytes": 81592
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten",
   "dreiecke": 2012,
-  "bytes": 81188
+  "bytes": 81460
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_verwittert",
   "dreiecke": 2012,
-  "bytes": 81344
+  "bytes": 81528
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_beschaedigt",
   "dreiecke": 2012,
-  "bytes": 81368
+  "bytes": 81552
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_zerstoert",
   "dreiecke": 2012,
-  "bytes": 81424
+  "bytes": 81608
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte",
   "dreiecke": 1240,
-  "bytes": 54740
+  "bytes": 55012
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_verwittert",
   "dreiecke": 1240,
-  "bytes": 54896
+  "bytes": 55080
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_beschaedigt",
   "dreiecke": 1240,
-  "bytes": 54944
+  "bytes": 55124
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_zerstoert",
   "dreiecke": 1240,
-  "bytes": 54960
+  "bytes": 55144
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn",
   "dreiecke": 1240,
-  "bytes": 54708
+  "bytes": 54980
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_verwittert",
   "dreiecke": 1240,
-  "bytes": 54868
+  "bytes": 55048
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_beschaedigt",
   "dreiecke": 1240,
-  "bytes": 54908
+  "bytes": 55092
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_zerstoert",
   "dreiecke": 1240,
-  "bytes": 54952
+  "bytes": 55132
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten",
   "dreiecke": 1240,
-  "bytes": 54728
+  "bytes": 55000
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_verwittert",
   "dreiecke": 1240,
-  "bytes": 54888
+  "bytes": 55068
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_beschaedigt",
   "dreiecke": 1240,
-  "bytes": 54948
+  "bytes": 55132
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_zerstoert",
   "dreiecke": 1240,
-  "bytes": 54968
+  "bytes": 55152
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte",
   "dreiecke": 1024,
-  "bytes": 45680
+  "bytes": 45952
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_verwittert",
   "dreiecke": 1024,
-  "bytes": 45840
+  "bytes": 46020
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_beschaedigt",
   "dreiecke": 1024,
-  "bytes": 45864
+  "bytes": 46044
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_zerstoert",
   "dreiecke": 1024,
-  "bytes": 45908
+  "bytes": 46088
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn",
   "dreiecke": 1024,
-  "bytes": 45652
+  "bytes": 45920
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_verwittert",
   "dreiecke": 1024,
-  "bytes": 45808
+  "bytes": 45992
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_beschaedigt",
   "dreiecke": 1024,
-  "bytes": 45872
+  "bytes": 46052
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_zerstoert",
   "dreiecke": 1024,
-  "bytes": 45892
+  "bytes": 46072
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten",
   "dreiecke": 1024,
-  "bytes": 45672
+  "bytes": 45940
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_verwittert",
   "dreiecke": 1024,
-  "bytes": 45828
+  "bytes": 46012
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_beschaedigt",
   "dreiecke": 1024,
-  "bytes": 45864
+  "bytes": 46048
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_zerstoert",
   "dreiecke": 1024,
-  "bytes": 45908
+  "bytes": 46092
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte",
   "dreiecke": 1180,
-  "bytes": 53376
+  "bytes": 53648
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_verwittert",
   "dreiecke": 1180,
-  "bytes": 53536
+  "bytes": 53716
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_beschaedigt",
   "dreiecke": 1180,
-  "bytes": 53580
+  "bytes": 53760
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_zerstoert",
   "dreiecke": 1180,
-  "bytes": 53324
+  "bytes": 53504
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn",
   "dreiecke": 1756,
-  "bytes": 73176
+  "bytes": 73448
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_verwittert",
   "dreiecke": 1756,
-  "bytes": 73336
+  "bytes": 73516
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_beschaedigt",
   "dreiecke": 1756,
-  "bytes": 73392
+  "bytes": 73572
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_zerstoert",
   "dreiecke": 1756,
-  "bytes": 73124
+  "bytes": 73308
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten",
   "dreiecke": 420,
-  "bytes": 24108
+  "bytes": 24380
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_verwittert",
   "dreiecke": 420,
-  "bytes": 24268
+  "bytes": 24448
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_beschaedigt",
   "dreiecke": 420,
-  "bytes": 24344
+  "bytes": 24524
  },
  {
   "name": "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_zerstoert",
   "dreiecke": 420,
-  "bytes": 24056
+  "bytes": 24236
  }
 ]

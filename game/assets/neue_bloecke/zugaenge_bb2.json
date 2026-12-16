@@ -3523,8 +3523,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_beschaedigt.glb",
@@ -3540,8 +3541,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_verwittert.glb",
@@ -3557,8 +3559,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_zerstoert.glb",
@@ -3575,8 +3578,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte.glb",
@@ -3592,8 +3596,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_beschaedigt.glb",
@@ -3609,8 +3614,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_verwittert.glb",
@@ -3626,8 +3632,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_zerstoert.glb",
@@ -3644,8 +3651,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn.glb",
@@ -3661,8 +3669,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_beschaedigt.glb",
@@ -3678,8 +3687,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_verwittert.glb",
@@ -3695,8 +3705,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_zerstoert.glb",
@@ -3713,8 +3724,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten.glb",
@@ -3730,8 +3742,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_beschaedigt.glb",
@@ -3747,8 +3760,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_verwittert.glb",
@@ -3764,8 +3778,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_zerstoert.glb",
@@ -3782,8 +3797,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte.glb",
@@ -3799,8 +3815,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_beschaedigt.glb",
@@ -3816,8 +3833,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_verwittert.glb",
@@ -3833,8 +3851,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_zerstoert.glb",
@@ -3851,8 +3870,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn.glb",
@@ -3868,8 +3888,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_beschaedigt.glb",
@@ -3885,8 +3906,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_verwittert.glb",
@@ -3902,8 +3924,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_zerstoert.glb",
@@ -3920,8 +3943,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten.glb",
@@ -3937,8 +3961,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_beschaedigt.glb",
@@ -3954,8 +3979,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_verwittert.glb",
@@ -3971,8 +3997,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_zerstoert.glb",
@@ -3989,8 +4016,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte.glb",
@@ -4006,8 +4034,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_beschaedigt.glb",
@@ -4023,8 +4052,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_verwittert.glb",
@@ -4040,8 +4070,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_zerstoert.glb",
@@ -4058,8 +4089,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn.glb",
@@ -4075,8 +4107,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_beschaedigt.glb",
@@ -4092,8 +4125,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_verwittert.glb",
@@ -4109,8 +4143,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_zerstoert.glb",
@@ -4127,8 +4162,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten.glb",
@@ -4144,8 +4180,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_beschaedigt.glb",
@@ -4161,8 +4198,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_verwittert.glb",
@@ -4178,8 +4216,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_zerstoert.glb",
@@ -4196,8 +4235,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte.glb",
@@ -4213,8 +4253,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_beschaedigt.glb",
@@ -4230,8 +4271,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_verwittert.glb",
@@ -4247,8 +4289,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_zerstoert.glb",
@@ -4265,8 +4308,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn.glb",
@@ -4282,8 +4326,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_beschaedigt.glb",
@@ -4299,8 +4344,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_verwittert.glb",
@@ -4316,8 +4362,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_zerstoert.glb",
@@ -4334,8 +4381,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten.glb",
@@ -4351,8 +4399,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_beschaedigt.glb",
@@ -4368,8 +4417,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_verwittert.glb",
@@ -4385,8 +4435,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_zerstoert.glb",
@@ -4403,8 +4454,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte.glb",
@@ -4420,8 +4472,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_beschaedigt.glb",
@@ -4437,8 +4490,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_verwittert.glb",
@@ -4454,8 +4508,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_zerstoert.glb",
@@ -4472,8 +4527,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn.glb",
@@ -4489,8 +4545,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_beschaedigt.glb",
@@ -4506,8 +4563,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_verwittert.glb",
@@ -4523,8 +4581,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_zerstoert.glb",
@@ -4541,8 +4600,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten.glb",
@@ -4558,8 +4618,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_beschaedigt.glb",
@@ -4575,8 +4636,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_verwittert.glb",
@@ -4592,8 +4654,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_zerstoert.glb",
@@ -4610,8 +4673,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte.glb",
@@ -4627,8 +4691,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_beschaedigt.glb",
@@ -4644,8 +4709,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_verwittert.glb",
@@ -4661,8 +4727,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_zerstoert.glb",
@@ -4679,8 +4746,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn.glb",
@@ -4696,8 +4764,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_beschaedigt.glb",
@@ -4713,8 +4782,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_verwittert.glb",
@@ -4730,8 +4800,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_zerstoert.glb",
@@ -4748,8 +4819,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten.glb",
@@ -4765,8 +4837,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_beschaedigt.glb",
@@ -4782,8 +4855,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_verwittert.glb",
@@ -4799,8 +4873,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_zerstoert.glb",
@@ -4817,8 +4892,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte.glb",
@@ -4834,8 +4910,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_beschaedigt.glb",
@@ -4851,8 +4928,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_verwittert.glb",
@@ -4868,8 +4946,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_zerstoert.glb",
@@ -4886,8 +4965,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn.glb",
@@ -4903,8 +4983,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_beschaedigt.glb",
@@ -4920,8 +5001,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_verwittert.glb",
@@ -4937,8 +5019,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_zerstoert.glb",
@@ -4955,8 +5038,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten.glb",
@@ -4972,8 +5056,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_beschaedigt.glb",
@@ -4989,8 +5074,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_verwittert.glb",
@@ -5006,8 +5092,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_zerstoert.glb",
@@ -5024,8 +5111,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte.glb",
@@ -5041,8 +5129,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_beschaedigt.glb",
@@ -5058,8 +5147,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_verwittert.glb",
@@ -5075,8 +5165,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_zerstoert.glb",
@@ -5093,8 +5184,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn.glb",
@@ -5110,8 +5202,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_beschaedigt.glb",
@@ -5127,8 +5220,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_verwittert.glb",
@@ -5144,8 +5238,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_zerstoert.glb",
@@ -5162,8 +5257,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten.glb",
@@ -5179,8 +5275,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_beschaedigt.glb",
@@ -5196,8 +5293,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_verwittert.glb",
@@ -5213,8 +5311,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_zerstoert.glb",
@@ -5231,8 +5330,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte.glb",
@@ -5248,8 +5348,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_beschaedigt.glb",
@@ -5265,8 +5366,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_verwittert.glb",
@@ -5282,8 +5384,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_zerstoert.glb",
@@ -5300,8 +5403,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn.glb",
@@ -5317,8 +5421,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_beschaedigt.glb",
@@ -5334,8 +5439,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_verwittert.glb",
@@ -5351,8 +5457,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_zerstoert.glb",
@@ -5369,8 +5476,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten.glb",
@@ -5386,8 +5494,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_beschaedigt.glb",
@@ -5403,8 +5512,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_verwittert.glb",
@@ -5420,8 +5530,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_zerstoert.glb",
@@ -5438,8 +5549,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte.glb",
@@ -5455,8 +5567,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_beschaedigt.glb",
@@ -5472,8 +5585,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_verwittert.glb",
@@ -5489,8 +5603,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_zerstoert.glb",
@@ -5507,8 +5622,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn.glb",
@@ -5524,8 +5640,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_beschaedigt.glb",
@@ -5541,8 +5658,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_verwittert.glb",
@@ -5558,8 +5676,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_zerstoert.glb",
@@ -5576,8 +5695,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten.glb",
@@ -5593,8 +5713,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_beschaedigt.glb",
@@ -5610,8 +5731,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_verwittert.glb",
@@ -5627,8 +5749,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_zerstoert.glb",
@@ -5645,8 +5768,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte.glb",
@@ -5662,8 +5786,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_beschaedigt.glb",
@@ -5679,8 +5804,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_verwittert.glb",
@@ -5696,8 +5822,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_zerstoert.glb",
@@ -5714,8 +5841,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn.glb",
@@ -5731,8 +5859,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_beschaedigt.glb",
@@ -5748,8 +5877,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_verwittert.glb",
@@ -5765,8 +5895,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_zerstoert.glb",
@@ -5783,8 +5914,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten.glb",
@@ -5800,8 +5932,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_beschaedigt.glb",
@@ -5817,8 +5950,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_verwittert.glb",
@@ -5834,8 +5968,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_zerstoert.glb",
@@ -5852,8 +5987,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte.glb",
@@ -5869,8 +6005,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_beschaedigt.glb",
@@ -5886,8 +6023,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_verwittert.glb",
@@ -5903,8 +6041,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_zerstoert.glb",
@@ -5921,8 +6060,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn.glb",
@@ -5938,8 +6078,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_beschaedigt.glb",
@@ -5955,8 +6096,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_verwittert.glb",
@@ -5972,8 +6114,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_zerstoert.glb",
@@ -5990,8 +6133,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten.glb",
@@ -6007,8 +6151,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_beschaedigt.glb",
@@ -6024,8 +6169,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_verwittert.glb",
@@ -6041,8 +6187,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_zerstoert.glb",
@@ -6059,8 +6206,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte.glb",
@@ -6076,8 +6224,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_beschaedigt.glb",
@@ -6093,8 +6242,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_verwittert.glb",
@@ -6110,8 +6260,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_zerstoert.glb",
@@ -6128,8 +6279,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn.glb",
@@ -6145,8 +6297,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_beschaedigt.glb",
@@ -6162,8 +6315,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_verwittert.glb",
@@ -6179,8 +6333,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_zerstoert.glb",
@@ -6197,8 +6352,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten.glb",
@@ -6214,8 +6370,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_beschaedigt.glb",
@@ -6231,8 +6388,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_verwittert.glb",
@@ -6248,8 +6406,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_zerstoert.glb",
@@ -6266,8 +6425,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte.glb",
@@ -6283,8 +6443,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_beschaedigt.glb",
@@ -6300,8 +6461,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_verwittert.glb",
@@ -6317,8 +6479,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_zerstoert.glb",
@@ -6335,8 +6498,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn.glb",
@@ -6352,8 +6516,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_beschaedigt.glb",
@@ -6369,8 +6534,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_verwittert.glb",
@@ -6386,8 +6552,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_zerstoert.glb",
@@ -6404,8 +6571,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten.glb",
@@ -6421,8 +6589,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_beschaedigt.glb",
@@ -6438,8 +6607,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_verwittert.glb",
@@ -6455,8 +6625,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_zerstoert.glb",
@@ -6473,8 +6644,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte.glb",
@@ -6490,8 +6662,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_beschaedigt.glb",
@@ -6507,8 +6680,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_verwittert.glb",
@@ -6524,8 +6698,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_zerstoert.glb",
@@ -6542,8 +6717,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn.glb",
@@ -6559,8 +6735,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_beschaedigt.glb",
@@ -6576,8 +6753,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_verwittert.glb",
@@ -6593,8 +6771,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_zerstoert.glb",
@@ -6611,8 +6790,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten.glb",
@@ -6628,8 +6808,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_beschaedigt.glb",
@@ -6645,8 +6826,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_verwittert.glb",
@@ -6662,8 +6844,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_zerstoert.glb",
@@ -6680,8 +6863,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte.glb",
@@ -6697,8 +6881,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_beschaedigt.glb",
@@ -6714,8 +6899,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_verwittert.glb",
@@ -6731,8 +6917,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_zerstoert.glb",
@@ -6749,8 +6936,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn.glb",
@@ -6766,8 +6954,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_beschaedigt.glb",
@@ -6783,8 +6972,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_verwittert.glb",
@@ -6800,8 +6990,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_zerstoert.glb",
@@ -6818,8 +7009,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten.glb",
@@ -6835,8 +7027,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_beschaedigt.glb",
@@ -6852,8 +7045,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_verwittert.glb",
@@ -6869,8 +7063,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_zerstoert.glb",
@@ -6887,8 +7082,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte.glb",
@@ -6904,8 +7100,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_beschaedigt.glb",
@@ -6921,8 +7118,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_verwittert.glb",
@@ -6938,8 +7136,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_zerstoert.glb",
@@ -6956,8 +7155,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn.glb",
@@ -6973,8 +7173,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_beschaedigt.glb",
@@ -6990,8 +7191,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_verwittert.glb",
@@ -7007,8 +7209,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_zerstoert.glb",
@@ -7025,8 +7228,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten.glb",
@@ -7042,8 +7246,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_beschaedigt.glb",
@@ -7059,8 +7264,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_verwittert.glb",
@@ -7076,8 +7282,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_zerstoert.glb",
@@ -7094,8 +7301,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte.glb",
@@ -7111,8 +7319,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_beschaedigt.glb",
@@ -7128,8 +7337,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_verwittert.glb",
@@ -7145,8 +7355,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_zerstoert.glb",
@@ -7163,8 +7374,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn.glb",
@@ -7180,8 +7392,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_beschaedigt.glb",
@@ -7197,8 +7410,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_verwittert.glb",
@@ -7214,8 +7428,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_zerstoert.glb",
@@ -7232,8 +7447,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten.glb",
@@ -7249,8 +7465,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_beschaedigt.glb",
@@ -7266,8 +7483,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_verwittert.glb",
@@ -7283,8 +7501,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_zerstoert.glb",
@@ -7301,8 +7520,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte.glb",
@@ -7318,8 +7538,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_beschaedigt.glb",
@@ -7335,8 +7556,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_verwittert.glb",
@@ -7352,8 +7574,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_zerstoert.glb",
@@ -7370,8 +7593,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn.glb",
@@ -7387,8 +7611,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_beschaedigt.glb",
@@ -7404,8 +7629,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_verwittert.glb",
@@ -7421,8 +7647,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_zerstoert.glb",
@@ -7439,8 +7666,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten.glb",
@@ -7456,8 +7684,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_beschaedigt.glb",
@@ -7473,8 +7702,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_verwittert.glb",
@@ -7490,8 +7720,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_zerstoert.glb",
@@ -7508,8 +7739,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte.glb",
@@ -7525,8 +7757,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_beschaedigt.glb",
@@ -7542,8 +7775,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_verwittert.glb",
@@ -7559,8 +7793,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_zerstoert.glb",
@@ -7577,8 +7812,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn.glb",
@@ -7594,8 +7830,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_beschaedigt.glb",
@@ -7611,8 +7848,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_verwittert.glb",
@@ -7628,8 +7866,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_zerstoert.glb",
@@ -7646,8 +7885,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten.glb",
@@ -7663,8 +7903,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_beschaedigt.glb",
@@ -7680,8 +7921,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_verwittert.glb",
@@ -7697,8 +7939,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_zerstoert.glb",
@@ -7715,8 +7958,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte.glb",
@@ -7732,8 +7976,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_beschaedigt.glb",
@@ -7749,8 +7994,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_verwittert.glb",
@@ -7766,8 +8012,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_zerstoert.glb",
@@ -7784,8 +8031,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn.glb",
@@ -7801,8 +8049,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_beschaedigt.glb",
@@ -7818,8 +8067,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_verwittert.glb",
@@ -7835,8 +8085,9 @@
    "form": "ecke_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_zerstoert.glb",
@@ -7853,8 +8104,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten.glb",
@@ -7870,8 +8122,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_beschaedigt.glb",
@@ -7887,8 +8140,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_verwittert.glb",
@@ -7904,8 +8158,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_zerstoert.glb",
@@ -7922,8 +8177,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte.glb",
@@ -7939,8 +8195,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_beschaedigt.glb",
@@ -7956,8 +8213,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_verwittert.glb",
@@ -7973,8 +8231,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_zerstoert.glb",
@@ -7991,8 +8250,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn.glb",
@@ -8008,8 +8268,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_beschaedigt.glb",
@@ -8025,8 +8286,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_verwittert.glb",
@@ -8042,8 +8304,9 @@
    "form": "ende_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_zerstoert.glb",
@@ -8060,8 +8323,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten.glb",
@@ -8077,8 +8341,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_beschaedigt.glb",
@@ -8094,8 +8359,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_verwittert.glb",
@@ -8111,8 +8377,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_zerstoert.glb",
@@ -8129,8 +8396,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte.glb",
@@ -8146,8 +8414,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_beschaedigt.glb",
@@ -8163,8 +8432,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_verwittert.glb",
@@ -8180,8 +8450,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_zerstoert.glb",
@@ -8198,8 +8469,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn.glb",
@@ -8215,8 +8487,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_beschaedigt.glb",
@@ -8232,8 +8505,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_verwittert.glb",
@@ -8249,8 +8523,9 @@
    "form": "gerade_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_zerstoert.glb",
@@ -8267,8 +8542,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten.glb",
@@ -8284,8 +8560,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_beschaedigt.glb",
@@ -8301,8 +8578,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_verwittert.glb",
@@ -8318,8 +8596,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_zerstoert.glb",
@@ -8336,8 +8615,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte.glb",
@@ -8353,8 +8633,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_beschaedigt.glb",
@@ -8370,8 +8651,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_verwittert.glb",
@@ -8387,8 +8669,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_zerstoert.glb",
@@ -8405,8 +8688,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn.glb",
@@ -8422,8 +8706,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_beschaedigt.glb",
@@ -8439,8 +8724,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_verwittert.glb",
@@ -8456,8 +8742,9 @@
    "form": "gerade_2x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_zerstoert.glb",
@@ -8474,8 +8761,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten.glb",
@@ -8491,8 +8779,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_beschaedigt.glb",
@@ -8508,8 +8797,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_verwittert.glb",
@@ -8525,8 +8815,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_zerstoert.glb",
@@ -8543,8 +8834,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte.glb",
@@ -8560,8 +8852,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_beschaedigt.glb",
@@ -8577,8 +8870,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_verwittert.glb",
@@ -8594,8 +8888,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_zerstoert.glb",
@@ -8612,8 +8907,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn.glb",
@@ -8629,8 +8925,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_beschaedigt.glb",
@@ -8646,8 +8943,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_verwittert.glb",
@@ -8663,8 +8961,9 @@
    "form": "wand_1x1",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_zerstoert.glb",
@@ -8681,8 +8980,9 @@
    "zustand_info": "angefahren, Pfosten am Fuss umgebogen",
    "hoehe_m": 1.0,
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"
-   ]
+    "CC0: stahl_verzinkt_rostadern (Originalset alte Stahlbloecke), Poly Haven blue_metal_plate, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern+blue_metal_plate"
   },
   "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_hinten.glb",
