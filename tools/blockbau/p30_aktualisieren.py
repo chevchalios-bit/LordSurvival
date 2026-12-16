@@ -9,6 +9,7 @@ import p30_extern as X
 import p30_verkleinern as V
 import p45_pbr_ergaenzen as PBR
 import p46_strom_knoten as P46
+import p47_an_aus as P47
 
 
 def main(repo, dateien):
@@ -31,7 +32,7 @@ def main(repo, dateien):
         else: t.pop("animiert", None)
         n += 1
     json.dump(z, open(zp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    P46.main(repo); A.alle_nachziehen(repo)   # strom_in + Station/Strom-Felder (Lord 16.12. 18:47)
+    P46.main(repo); A.alle_nachziehen(repo); P47.main(repo)   # strom_in + Station/Strom-Felder (Lord 16.12. 18:47)
     ref = set()
     for p in glob.glob(os.path.join(nb, "bb3/**/*.glb"), recursive=True) + glob.glob(os.path.join(nb, "*.glb")):
         js, _ = V.lesen(p)

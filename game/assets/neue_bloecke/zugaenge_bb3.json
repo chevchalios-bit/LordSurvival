@@ -5093,7 +5093,16 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis",
+     "schild_service"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_rohr_1x5": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5.glb",
@@ -5127,7 +5136,15 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_zweibein_2x6": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6.glb",
@@ -5162,7 +5179,16 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_info",
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preisstele_1x3": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3.glb",
@@ -5196,7 +5222,15 @@
    },
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preisstele_beton_1x3": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3.glb",
@@ -5230,7 +5264,15 @@
    },
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_rohr_1x5_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_zerstoert.glb",
@@ -5265,7 +5307,15 @@
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_preisstele_1x3_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_beschaedigt.glb",
@@ -5299,7 +5349,15 @@
    },
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_pylon_1x5_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_verwittert.glb",
@@ -5333,7 +5391,16 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis",
+     "schild_service"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preisstele_1x3_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_verwittert.glb",
@@ -5367,7 +5434,15 @@
    },
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_rohr_1x5_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_verwittert.glb",
@@ -5401,7 +5476,15 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_pylon_1x5_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_zerstoert.glb",
@@ -5436,7 +5519,16 @@
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo",
+     "schild_preis",
+     "schild_service"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_preismast_zweibein_2x6_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_zerstoert.glb",
@@ -5472,7 +5564,16 @@
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_info",
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_preisstele_beton_1x3_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_beschaedigt.glb",
@@ -5506,7 +5607,15 @@
    },
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preisstele_1x3_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_zerstoert.glb",
@@ -5541,7 +5650,15 @@
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_preismast_rohr_1x5_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_beschaedigt.glb",
@@ -5575,7 +5692,15 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preisstele_beton_1x3_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_verwittert.glb",
@@ -5609,7 +5734,15 @@
    },
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_pylon_1x5_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_beschaedigt.glb",
@@ -5643,7 +5776,16 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo",
+     "schild_preis",
+     "schild_service"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preismast_zweibein_2x6_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_verwittert.glb",
@@ -5678,7 +5820,16 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_info",
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_preisstele_beton_1x3_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_zerstoert.glb",
@@ -5713,7 +5864,15 @@
    "verbrauch_w": 150,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_preismast_zweibein_2x6_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_beschaedigt.glb",
@@ -5748,7 +5907,16 @@
    },
    "verbrauch_w": 300,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_info",
+     "schild_logo",
+     "schild_preis"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte.glb",
@@ -5782,7 +5950,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn.glb",
@@ -5816,7 +5991,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten.glb",
@@ -5850,7 +6032,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_verwittert.glb",
@@ -5884,7 +6073,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_verwittert.glb",
@@ -5918,7 +6114,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_verwittert.glb",
@@ -5952,7 +6155,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_beschaedigt.glb",
@@ -5986,7 +6196,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_beschaedigt.glb",
@@ -6020,7 +6237,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_beschaedigt.glb",
@@ -6054,7 +6278,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_zerstoert.glb",
@@ -6089,7 +6320,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_zerstoert.glb",
@@ -6124,7 +6362,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_zerstoert.glb",
@@ -6159,7 +6404,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte.glb",
@@ -6193,7 +6445,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn.glb",
@@ -6227,7 +6486,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten.glb",
@@ -6261,7 +6527,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_verwittert.glb",
@@ -6295,7 +6568,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_verwittert.glb",
@@ -6329,7 +6609,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_verwittert.glb",
@@ -6363,7 +6650,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_beschaedigt.glb",
@@ -6397,7 +6691,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_beschaedigt.glb",
@@ -6431,7 +6732,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_beschaedigt.glb",
@@ -6465,7 +6773,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_zerstoert.glb",
@@ -6500,7 +6815,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_zerstoert.glb",
@@ -6535,7 +6857,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_zerstoert.glb",
@@ -6570,7 +6899,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte.glb",
@@ -6604,7 +6940,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn.glb",
@@ -6638,7 +6981,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten.glb",
@@ -6672,7 +7022,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_verwittert.glb",
@@ -6706,7 +7063,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_verwittert.glb",
@@ -6740,7 +7104,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_verwittert.glb",
@@ -6774,7 +7145,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_beschaedigt.glb",
@@ -6808,7 +7186,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_beschaedigt.glb",
@@ -6842,7 +7227,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_beschaedigt.glb",
@@ -6876,7 +7268,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_zerstoert.glb",
@@ -6911,7 +7310,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_zerstoert.glb",
@@ -6946,7 +7352,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_zerstoert.glb",
@@ -6981,7 +7394,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte.glb",
@@ -7015,7 +7435,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn.glb",
@@ -7049,7 +7476,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten.glb",
@@ -7083,7 +7517,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_verwittert.glb",
@@ -7117,7 +7558,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_verwittert.glb",
@@ -7151,7 +7599,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_verwittert.glb",
@@ -7185,7 +7640,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_beschaedigt.glb",
@@ -7219,7 +7681,14 @@
    "einbaulage": "mitte",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_beschaedigt.glb",
@@ -7253,7 +7722,14 @@
    "einbaulage": "vorn",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_beschaedigt.glb",
@@ -7287,7 +7763,14 @@
    "einbaulage": "hinten",
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_zerstoert.glb",
@@ -7322,7 +7805,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_zerstoert.glb",
@@ -7357,7 +7847,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_zerstoert.glb",
@@ -7392,7 +7889,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1.glb",
@@ -7425,7 +7929,14 @@
    },
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_verwittert.glb",
@@ -7458,7 +7969,14 @@
    },
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_beschaedigt.glb",
@@ -7491,7 +8009,14 @@
    },
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "an",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": false
+   }
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_zerstoert.glb",
@@ -7525,7 +8050,14 @@
    "verbrauch_w": 200,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "an_aus": {
+    "standard": "aus",
+    "materialien": [
+     "schild_logo"
+    ],
+    "defekt": true
+   }
   },
   "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte.glb",
@@ -10996,7 +11528,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11024,7 +11560,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11052,7 +11592,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11080,7 +11624,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11108,7 +11656,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11136,7 +11688,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11164,7 +11720,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11194,6 +11754,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    }
   },
@@ -11221,7 +11785,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11249,7 +11817,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11279,6 +11851,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    }
   },
@@ -11306,7 +11882,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11334,7 +11914,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11364,6 +11948,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    }
   },
@@ -11391,7 +11979,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11419,7 +12011,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11449,6 +12045,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    }
   },
@@ -11476,7 +12076,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11504,7 +12108,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    }
   },
@@ -11534,6 +12142,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    }
   },
