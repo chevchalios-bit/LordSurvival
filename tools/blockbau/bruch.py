@@ -238,3 +238,13 @@ def spektrum(vorlage, phase, seed=0):
     out = np.real(np.fft.ifft2(radial[r] * np.exp(1j * ph)))
     rang = np.empty(out.size); rang[np.argsort(out.ravel(), kind="stable")] = np.arange(out.size)
     return np.sort(vorlage.ravel())[rang.astype(int)].reshape(n, n).astype(np.float32)
+
+
+def zack(seed, v, schritt=0.02):
+    """Scharfzackige Risslinie etwa -1..1 ueber dem Weg v (m): Knoten alle 'schritt' Meter mit wechselnden Ausschlaegen, dazwischen gerade."""
+    i = int(math.floor(v / schritt))
+    def wert(k):
+        r = np.random.default_rng((seed * 1009 + k) & 0x7fffffff).random()
+        return (0.25 + 0.75 * r) * (1 if k % 2 else -1)
+    t = v / schritt - i
+    return wert(i) * (1 - t) + wert(i + 1) * t

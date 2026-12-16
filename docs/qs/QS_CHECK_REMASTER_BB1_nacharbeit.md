@@ -81,3 +81,14 @@ Nur PBR-Vorschau (Blender Cycles, `pbr_vorschau.py`), **kein Godot, kein Spielbi
 ### V / Offen, Master-Abgleich v19 Kap. 04d
 - [x] gleiche IDs, je 4 Zustände, PBR, CC0 bzw. eigen, nie fabrikneu
 - [ ] Godot-Import, Test, Spielbilder, 7-Days-Vergleich; Blöcke bleiben vorgemerkt
+
+## Dritte Nacharbeit 16.12. nach Sperre der Prüfstelle (Attika 7,8 / Eckpfeiler 7,5)
+Bild: `bilder_remaster_bb1/pruefstelle_attika_pfeiler.jpg` (Blender Cycles, **kein Godot, kein Spielbild**).
+- [x] Attika heil: Schmutzläufer unter der Tropfkante, Algenspur unten, weißgraue Zinkpatina, stehender Falz mit Fuge, Haftbügel
+- [x] Attika zerstört: dünnes Zinkblech mit geraden Knicken, Abriss am Falz bzw. zackig; Schutt nur innerhalb der Grundfläche
+- [x] Sockel: eigenes Vieleck-Fugenbild (gespaltener Bruchstein), Korn CC0, Farbverteilung aufs Grau des alten Sockels, Moos nur in Fugen
+- [x] Pfeiler: Ruß an Kanten und oben; zerstört Ausbruch im Verband mit Mörtelfugen, alles innerhalb |x|,|z| <= 0,38
+- [x] Blende zerstört: nichts am Boden, verbogene/eingerissene Stücke an den Haltern; beschädigt nach hinten gebogen (vorher bis 136 mm vor der heilen Tiefe)
+- [x] Zelle: alle 48 GLB y >= 0 und nicht größer als Zelle bzw. heil; höchstens 14 844 Dreiecke je Block; vorab_pruefung 0 Fehler; `masse_m` nachgeführt
+- [~] Sockel etwas dunkler und gleichmäßiger als das Original; Gesimsrest liegt flach und glatt auf dem Stumpf; Blendenhalter wirken ohne Wand lose
+- [ ] Godot-Import, Test, Spielbilder, 7-Days-Vergleich, FPS

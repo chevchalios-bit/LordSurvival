@@ -108,6 +108,15 @@ def putz(st, b):
     spritzer = np.clip((spr - 0.74) * 5, 0, 1) * np.clip(1 - y / (0.17 + 0.03 * st), 0, 1) * (0.12 + 0.14 * st)           # einzelne Regenspritzer
     schmutz = np.clip(lauf * unter * (0.10 + 0.20 * st) + fuss * (0.30 + 0.14 * st) + spritzer, 0, 0.75)
     a = a * (1 - schmutz[..., None]) + np.array([70, 60, 45], np.float32) * schmutz[..., None]
+    # dunkle Schmutzlaeufer unter der Tropfkante (schmal, verschieden lang) + Schmutzsaum direkt darunter
+    laenge = 0.07 + 0.30 * _rauschen(71 + b, n, 34, 1) ** 1.6
+    strahl = np.clip((_rauschen(73 + b, n, 48, 2) + 0.35 * _rauschen(75 + b, n, 150, 5) - 0.66) * 3.2, 0, 1)
+    nass = strahl * np.clip((y - (0.47 - laenge)) / (0.6 * laenge), 0, 1) * (y < 0.475) * (0.45 + 0.55 * _rauschen(77 + b, n, 60, 40))
+    saum = np.clip((y - 0.418) / 0.045, 0, 1) * (y < 0.475) * (0.25 + 0.75 * _rauschen(79 + b, n, 30, 30))
+    d2 = np.clip(nass * (0.62 + 0.07 * st) + saum * 0.38, 0, 0.75)
+    a = a * (1 - d2[..., None]) + np.array([50, 46, 38], np.float32) * d2[..., None]
+    gruen = np.clip((_rauschen(81 + b, n, 11, 11) + 0.6 * _rauschen(83 + b, n, 60, 60) - 0.72) * 2.4, 0, 1) * np.clip(1 - y / (0.13 + 0.05 * st), 0, 1) ** 0.6
+    a = a * (1 - 0.5 * gruen[..., None]) + np.array([72, 86, 44], np.float32) * 0.5 * gruen[..., None]
     if st:
         alge = np.clip((_rauschen(31 + b, n, 14, 14) - 0.5) * 2.5, 0, 1) * np.clip(1 - y / 0.3, 0, 1) * 0.25 * st
         a = a * (1 - alge[..., None]) + np.array([74, 84, 48], np.float32) * alge[..., None]
@@ -138,8 +147,12 @@ def blech(st, falz=False):
     a = a * (1 - 0.16 * kr[..., None])
     staub = np.clip((_rauschen(41, n, 7, 7) - 0.42) * 1.8, 0, 1) * (0.05 + 0.13 * st)
     a = a * (1 - staub[..., None]) + np.array([132, 124, 104], np.float32) * staub[..., None]
-    ro = 135 + 45 * staub / 0.3 + 8 * st + 25 * kr
-    me = np.full((n, n), 85.0)
+    streif = np.clip((_rauschen(51, n, 44, 9) + 0.45 * _rauschen(52, n, 150, 26) - 0.78) * 2.2, 0, 1) * (0.2 + 0.8 * _rauschen(53, n, 8, 8))
+    wolke = np.clip((_rauschen(54, n, 6, 6) + 0.55 * _rauschen(55, n, 38, 38) - 0.78) * 2.2, 0, 1) * (0.5 + 0.5 * _rauschen(56, n, 200, 200))
+    pat = np.clip(0.34 * streif + 0.34 * wolke + 0.06 * _rauschen(57, n, 140, 140), 0, 0.55)
+    a = a * (1 - pat[..., None]) + np.array([168, 173, 175], np.float32) * pat[..., None]
+    ro = 135 + 45 * staub / 0.3 + 8 * st + 25 * kr + 70 * pat
+    me = 85.0 * (1 - 0.55 * pat)
     if st >= 1:
         rost = np.clip((_rauschen(47, n, 96, 96) - (0.93 - 0.035 * st)) * 6, 0, 1) * 0.65
         a = a * (1 - rost[..., None]) + np.array([92, 54, 32], np.float32) * rost[..., None]; ro = ro + 90 * rost; me = me * (1 - rost)
@@ -305,8 +318,8 @@ def putzkoerper(R, B, MP, st, uc, wb, w, ecke):
 
     def decke(u, s):                                                    # so tief wie das Blech darueber heruntergebogen ist
         if st == 2: return 0.066 * _glocke(u, uc, 0.21)
-        f = min(1.0, max(0.0, (s + 0.12) / 0.24))
-        return (0.095 + (0.03 if ecke else 0.07) * f) * min(1.0, 1.7 * _glocke(u, uc, wb))
+        d = min(u - (uc - 0.27), (uc + 0.27) - u)              # linear: Klappen knicken 9-12 cm vor dem Riss ab
+        return 0.085 * min(1.0, max(0.0, d / 0.13))
 
     def krone(u, s):
         oben_ = min(0.525, 0.552 - decke(u, s))
@@ -315,13 +328,14 @@ def putzkoerper(R, B, MP, st, uc, wb, w, ecke):
         return max(0.14, min(oben_, 0.525 - d * (0.95 + 0.35 * BR.rau2(u, 0.3 + s, 1.7)) - 0.012 * BR.rau2(u * 2.5, s, 4.0) * min(1.0, d / 0.05)))
 
     lo, hi = uc - 0.27, uc + 0.27
+    fein = 0.018
     vor = BR.fleck(uc + 0.05, 0.29, 0.13 + 0.03 * (st - 2), 0.105, 1.0)
     hin = BR.fleck(uc - 0.09, 0.33, 0.12 + 0.02 * (st - 2), 0.095, 2.0)
     klein = BR.fleck(uc - 0.11, 0.15, 0.045, 0.035, 3.0)
     for i in range(len(B.seg)):
         u0, u1, _, _, t, n = B.seg[i]
-        us = stationen(B, i, u0, u1, (lo, hi, 0.0135))
-        ts = np.linspace(0, 1, 40)
+        us = stationen(B, i, u0, u1, (lo, hi, fein))
+        ts = np.linspace(0, 1, 31)
         for sg, feld in ((1, lambda u, y: min(vor(u, y), klein(u, y)) if 0.05 < u < B.L - 0.05 else 1.0),
                          (-1, lambda u, y: hin(u, y) if 0.05 < u < B.L - 0.05 else 1.0)):
             s = 0.14 * sg
@@ -350,6 +364,105 @@ def putzkoerper(R, B, MP, st, uc, wb, w, ecke):
     for i, u, sg in ((0, 0.0, -1), (len(B.seg) - 1, B.L, 1)):
         for tri in _ohren(PUTZ):
             R.tri(MP, *[B.pos(i, u, *PUTZ[j]) for j in tri], hint=B.seg[i][4] * sg)
+
+
+def _duenn(dicke=0.0025):
+    """Aussenprofil fein geteilt und sein um 'dicke' nach innen versetzter Zwilling (gleiche Punktzahl)."""
+    pts = []
+    for p, q in zip(BL_AUSSEN, BL_AUSSEN[1:]):
+        m = max(1, int(math.ceil(math.dist(p, q) / 0.012)))
+        pts += [(p[0] + (q[0] - p[0]) * j / m, p[1] + (q[1] - p[1]) * j / m) for j in range(m)]
+    pts.append(BL_AUSSEN[-1]); inn = []
+    for k, (s, y) in enumerate(pts):
+        a, b = pts[max(k - 1, 0)], pts[min(k + 1, len(pts) - 1)]
+        dx, dy = b[1] - a[1], a[0] - b[0]; l = math.hypot(dx, dy) or 1.0
+        inn.append((s - dicke * dx / l, y - dicke * dy / l))
+    return pts, inn
+
+
+def _knick(p, linie, winkel, richtung):
+    """Starrer Knick: Punkte (u, y, s) jenseits der Linie u = u0 + k*s (in Richtung 'richtung' = Rissseite) drehen um diese
+    Linie in Hoehe 0,575; winkel > 0 = nach unten."""
+    u0, k = linie
+    if (p[0] - (u0 + k * p[2])) * richtung <= 0: return p
+    a = np.array([k, 0.0, 1.0]); a /= np.linalg.norm(a); o = np.array([u0, 0.575, 0.0])
+    quer = np.array([1.0, 0.0, -k]) * richtung
+    w = math.radians(winkel) * (1 if np.cross(a, quer)[1] < 0 else -1)
+    r = p - o
+    return o + r * math.cos(w) + np.cross(a, r) * math.sin(w) + a * float(a @ r) * (1 - math.cos(w))
+
+
+def klappen(R, MB, MF, B, luecke, falzseite, v):
+    """Zerrissene Abdeckung: links und rechts der Luecke je eine Klappe mit zwei scharfen Knicken (Ecke hochgebogen)."""
+    aus, inn = _duenn()
+    bogen = [0.0]
+    for p, q in zip(aus, aus[1:]): bogen.append(bogen[-1] + math.dist(p, q))
+    saat = sum(map(ord, v))
+    for seite, (start, riss_u, r) in enumerate(((0.0, luecke[0], 1), (B.L, luecke[1], -1))):
+        if (riss_u - start) * r < 0.03: continue
+        am_falz = falzseite == seite
+        laenge = (riss_u - start) * r
+        d1 = min(0.11 if seite == 0 else 0.13, laenge * 0.85)
+        k1 = (riss_u - r * d1, 0.28 * r if seite == 0 else -0.22 * r)
+        k2 = (riss_u - r * min(0.04, laenge * 0.4) - r * 0.03, (1.0 if seite == 0 else -0.8) * r)
+
+        def ende(j):
+            if am_falz:                                            # gerade am Falz abgerissen, eine Ecke reisst schraeg aus
+                z = 0.004 * BR.zack(saat + 5, bogen[j], 0.018) - max(0.0, 0.07 - abs(bogen[j] - 0.10)) * 1.1
+            else:
+                z = 0.024 * BR.zack(saat + 11 + seite, bogen[j], 0.026) + 0.007 * BR.zack(saat + 17, bogen[j], 0.009)
+                z -= max(0.0, 0.075 - 2.6 * abs(bogen[j] - 0.27))            # tiefer Schlitz
+            return riss_u + r * z
+
+        def punkt(u, pt):
+            p = np.array([u, pt[1], pt[0]])
+            if not am_falz: p = _knick(p, k2, -34.0, r)
+            p = _knick(p, k1, 27.0 if seite == 0 else 31.0, r)
+            u_, y_, s_ = p; u_ = min(B.L, max(0.0, u_)); s_ = min(0.194, max(-0.194, s_))
+            i = B.segment(u_); return B.pos(i, u_, s_, y_)
+
+        def spalten(j):
+            e = ende(j); s = aus[j][0]
+            fest = [start] + [x for x in (B.seg[0][1],) if len(B.seg) > 1 and (x - start) * r > 0 and (riss_u - r * 0.2 - x) * r > 0]
+            c1 = k1[0] + k1[1] * s; c2 = k2[0] + k2[1] * s
+            letzte = fest[-1]
+            c1 = letzte + r * min(max((c1 - letzte) * r, 0.002), max((e - letzte) * r - 0.004, 0.003))
+            c2 = c1 + r * min(max((c2 - c1) * r, 0.001), max((e - c1) * r - 0.002, 0.002))
+            out = list(fest)
+            for a, b, m in ((letzte, c1, 1), (c1, c2, 3), (c2, e, 3)):
+                out += [a + (b - a) * t / m for t in range(1, m + 1)]
+            return out
+
+        U = [spalten(j) for j in range(len(aus))]
+        Pa = [[punkt(u, aus[j]) for u in U[j]] for j in range(len(aus))]
+        Pi = [[punkt(u, inn[j]) for u in U[j]] for j in range(len(aus))]
+
+        def viereck(mat, a, b, c, d, hint):
+            R.tri(mat, a, b, c, hint=hint); R.tri(mat, a, c, d, hint=hint)
+
+        nu = len(U[0])
+        for j in range(len(aus) - 1):
+            p, q = aus[j], aus[j + 1]
+            hint = B.seg[0][5] * (q[1] - p[1]) + np.array([0.0, -(q[0] - p[0]), 0.0])
+            for c in range(nu - 1):
+                h = hint
+                if len(B.seg) > 1 and min(U[j][c], U[j + 1][c]) >= B.seg[0][1] - 0.2:
+                    h = B.seg[B.segment((U[j][c] + U[j][c + 1]) / 2)][5] * (q[1] - p[1]) + np.array([0.0, -(q[0] - p[0]), 0.0])
+                viereck(MB, Pa[j][c], Pa[j][c + 1], Pa[j + 1][c + 1], Pa[j + 1][c], h)
+                viereck(MB, Pi[j][c], Pi[j][c + 1], Pi[j + 1][c + 1], Pi[j + 1][c], -h)
+            t = B.seg[0][4] * r
+            viereck(MF, Pa[j][-1], Pa[j + 1][-1], Pi[j + 1][-1], Pi[j][-1], t)        # blanke Risskante
+            viereck(MB, Pa[j][0], Pa[j + 1][0], Pi[j + 1][0], Pi[j][0], -t)
+            if am_falz:                                            # aufgerissener Stehfalz an der Kante
+                hoch = np.array([0.0, 0.005, 0.0]) + B.seg[0][5] * (0.004 * (aus[j][0] > 0.17) - 0.004 * (aus[j][0] < -0.17))
+                hoch1 = np.array([0.0, 0.005, 0.0]) + B.seg[0][5] * (0.004 * (aus[j + 1][0] > 0.17) - 0.004 * (aus[j + 1][0] < -0.17))
+                a, b = Pa[j][-1], Pa[j + 1][-1]; a0, b0 = Pa[j][-2], Pa[j + 1][-2]
+                A, C = a + (a0 - a) * 0.25, b + (b0 - b) * 0.25
+                for h_ in (t, -t): viereck(MF, a, b, b + hoch1, a + hoch, h_)
+                viereck(MF, a + hoch, b + hoch1, C, A, np.array([0, 1.0, 0]) - t)
+        for j in (0, len(aus) - 1):                                # Laengskanten an den Tropfkanten
+            for c in range(nu - 1):
+                viereck(MB, Pa[j][c], Pa[j][c + 1], Pi[j][c + 1], Pi[j][c], np.array([0.0, -1.0, 0.0]))
 
 
 def schraube(R, mat_z, p, richtung):
@@ -387,24 +500,26 @@ def baue(k):
 
     def v_blech(u, s, y):
         if st == 2:
-            y -= 0.038 * dz * _glocke(u, uc, 0.15) * (1.0 if s > 0 else 0.45)          # Delle
-            y -= 0.012 * max(0.0, 1 - abs(u - uc - 0.02 - s * 0.25) / 0.022) * _glocke(u, uc, 0.2)    # Knickfalte
-        elif st == 3:
-            g = min(1.0, 1.5 * _glocke(u, uc, wb))
-            y -= (0.08 + (0.03 if ecke else 0.07) * min(1.0, max(0.0, (s + 0.12) / 0.24))) * g; s *= 1 - 0.10 * g
+            y -= 0.036 * dz * max(0.0, 1 - abs(u - uc - 0.22 * s) / (0.11 if u < uc + 0.22 * s else 0.075)) * (1.0 if s > 0 else 0.5)   # gerade Knicke
+            y -= 0.013 * max(0.0, 1 - abs(u - uc - 0.07 + 0.45 * s) / 0.03) * (1.0 if s > -0.02 else 0.0)                 # zweite Knickfalte
         return s, y
 
-    luecke = (uc - 0.115, uc + 0.11) if st == 3 else None
-    for a_, b_ in ([(0.0, luecke[0]), (luecke[1], B.L)] if luecke else [(0.0, B.L)]):
-        zieh(R, MB, B, BLECH, a_, b_, schritt=(uc - 0.24, uc + 0.24, 0.022) if st >= 2 else 9.0, verform=v_blech if st >= 2 else None,
-             riss=(0, 0) if not luecke else (3 if a_ > 0 else 0, 5 if b_ < B.L else 0))
+    uj = {"gerade": 0.76, "gerade_b": 0.24, "ende_links": 0.58, "ende_rechts": 0.13}.get(v)
+    luecke = None
+    if st == 3:                                                 # Riss: eine Seite am Falz, die andere ausgefranst
+        uj_ = uj or 0.0
+        luecke = {"gerade": (uc - 0.16, uj_ - 0.035), "gerade_b": (uj_ + 0.035, uc + 0.16),
+                  "ende_links": (uc - 0.12, uj_ - 0.05), "ende_rechts": (uj_ + 0.06, uc + 0.12)}.get(v, (uc - 0.11, uc + 0.10))
+        klappen(R, MB, blech(st, True), B, luecke, {"gerade": 1, "gerade_b": 0, "ende_links": 1, "ende_rechts": 0}.get(v), v)
+    else:
+        zieh(R, MB, B, BLECH, schritt=(uc - 0.24, uc + 0.24, 0.015) if st >= 2 else 9.0, verform=v_blech if st >= 2 else None)
 
     MF = blech(st, True)
 
-    def falz(i, um, du, hub, schritt_v=False):
+    def falz(i, um, du, hub, schritt_v=False, dunkel=False):
         """Erhabener Blechstreifen mit geschlossenen Flanken auf der Aussenhaut: du = Versatz entlang der Achse, hub = Hoehe je Versatz
         (Raender 0,4 mm eingelassen, damit kein Spalt bleibt); die Enden an den Tropfkanten sind geschlossen."""
-        O = BL_AUSSEN; n = B.seg[i][5]; u0, u1 = B.seg[i][0], B.seg[i][1]
+        O = BL_AUSSEN; n = B.seg[i][5]; u0, u1 = B.seg[i][0], B.seg[i][1]; fm = gummi() if dunkel else MF
 
         def P(u, k_, h):
             s, y = O[k_]
@@ -417,18 +532,25 @@ def baue(k):
             for k_ in range(len(O) - 1):
                 s, y = O[k_]; q = O[k_ + 1]
                 hint = n * (q[1] - y) + np.array([0.0, -(q[0] - s), 0.0])        # Profilnormale nach aussen (Profil laeuft von + nach -)
-                R.quad(MF, P(a_, k_, ha), P(b_, k_, hb), P(b_, k_ + 1, hb), P(a_, k_ + 1, ha), hint=hint)
+                R.quad(fm, P(a_, k_, ha), P(b_, k_, hb), P(b_, k_ + 1, hb), P(a_, k_ + 1, ha), hint=hint)
             for k_, sg in ((0, -1), (len(O) - 1, 1)):
-                R.quad(MF, P(a_, k_, -0.0004), P(b_, k_, -0.0004), P(b_, k_, hb), P(a_, k_, ha), hint=np.array([0.0, -1.0, 0.0]))
+                R.quad(fm, P(a_, k_, -0.0004), P(b_, k_, -0.0004), P(b_, k_, hb), P(a_, k_, ha), hint=np.array([0.0, -1.0, 0.0]))
 
     if ecke:                                                    # Gehrung: ein feiner Falz (2,8 mm) ueber die Diagonale, ohne Fuge
         c0 = B.seg[0][1]
         falz(0, c0, (-0.009, -0.005, 0.0), (-0.0004, 0.0021, 0.0028))
         falz(1, c0, (0.0, 0.005, 0.009), (0.0028, 0.0021, -0.0004))
-    else:                                                       # Stosslasche 6 cm, buendig auf der Platte
-        uj = {"gerade": 0.76, "gerade_b": 0.24, "ende_links": 0.58, "ende_rechts": 0.13}[v]
-        if not (luecke and luecke[0] - 0.05 < uj < luecke[1] + 0.05):
-            falz(0, uj, (-0.031, -0.028, -0.010, 0.010, 0.028, 0.031), (-0.0004, 0.0024, 0.0030, 0.0030, 0.0024, -0.0004))
+    elif st < 3:                                                # Stoss: Lasche + stehender Falz + dunkle Schattenfuge
+        falz(0, uj, (-0.022, -0.020, -0.006, -0.004, 0.004, 0.006, 0.020, 0.022), (-0.0004, 0.0016, 0.002, 0.0095, 0.0095, 0.002, 0.0016, -0.0004))
+        falz(0, uj + 0.0255, (-0.0025, 0.0, 0.0025), (-0.0002, 0.0007, -0.0002), dunkel=True)
+    if not ecke:                                                # Haftbuegel: Blechlaschen um beide Tropfkanten
+        for u in sorted({uj, {"gerade": 0.24, "gerade_b": 0.70, "ende_links": 0.30, "ende_rechts": 0.34}[v]}):
+            if luecke and luecke[0] - 0.14 < u < luecke[1] + 0.14: continue
+            x = B.pos(0, u, 0, 0)[0]
+            for sg in (1, -1):
+                za, zb = sorted((sg * 0.1925, sg * 0.1955)); R.box(MZ, x - 0.012, x + 0.012, 0.452, 0.495, za, zb, ch=0.001, col=False)
+                za, zb = sorted((sg * 0.168, sg * 0.1955)); R.box(MZ, x - 0.012, x + 0.012, 0.450, 0.454, za, zb, ch=0.001, col=False)
+                R.tube(MZ, (x, 0.481, sg * 0.195), (x, 0.481, sg * 0.198), 0.0042, segs=8, col=False)
 
     # Endkappe
     ende = {"ende_links": 0.0, "ende_rechts": B.L}.get(v)
@@ -470,20 +592,15 @@ def baue(k):
         for s, l in ((-0.055, 0.13), (0.06, 0.10)):                      # freiliegende, verbogene Bewehrung
             p0 = B.pos(0, uc - 0.12, s, 0.27); p1 = B.pos(0, uc - 0.01, s * 1.1, 0.36); p2 = B.pos(0, uc + l - 0.04, s * 1.6, 0.33 + l * 0.3)
             R.tube(rost(), p0, p1, 0.0065, segs=6, col=False); R.tube(rost(), p1, p2, 0.0065, segs=6, col=False)
-        for s, du, g in ((-0.25, -0.02, 0.12), (-0.37, 0.12, 0.08), (-0.20, 0.15, 0.05), (0.24, 0.03, 0.10), (0.33, -0.10, 0.055), (0.22, 0.14, 0.04)):
-            c = B.pos(0, uc + du, 0, 0.0) + n * s
-            BR.brocken(R, bruch(), rng, c, g, 2 if g > 0.06 else 1)
-        for _ in range(16):                                              # feiner Schutt am Fuss
-            c = B.pos(0, uc + rng.uniform(-0.2, 0.2), 0, 0.0) + n * (rng.choice((-1, 1)) * rng.uniform(0.17, 0.36))
-            BR.brocken(R, bruch(), rng, c, rng.uniform(0.012, 0.035), 1)
-        # abgerissenes Blechstueck liegt kopfueber auf der Dachseite
         mk = R.mark()
-        S = Bahn([(-0.11, 0), (0.11, 0)])
-        zieh(R, MB, S, [(s, 0.582 - y) for s, y in BLECH], verform=lambda u, s, y: (s, y + 0.035 * _glocke(u, 0.16, 0.11)), schritt=0.03, riss=(7, 9))
-        c = B.pos(0, min(uc, 0.3), -0.30, 0.0)
-        c[0] = max(c[0], -0.33)                                          # Aussenecke: Gehrung zieht sonst aus der Zelle
-        a = math.atan2(-t[2], t[0]) + math.radians(3.0)
-        R.xform(mk, np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]), (c[0], 0.001, c[2]))
+        for s_, du, y, g in ((0.03, -0.05, 0.245, 0.085), (-0.05, 0.05, 0.24, 0.07), (0.01, 0.11, 0.27, 0.05), (0.06, 0.02, 0.22, 0.045)):
+            BR.brocken(R, bruch(), rng, B.pos(0, uc + du, s_, y), g, 1)                        # liegen im Ausbruch auf dem Stumpf
+        for _ in range(6):                                               # feiner Schutt im Ausbruch
+            c = B.pos(0, uc + rng.uniform(-0.07, 0.07), rng.uniform(-0.07, 0.07), rng.uniform(0.2, 0.25))
+            BR.brocken(R, bruch(), rng, c, rng.uniform(0.012, 0.03), 1)
+    if st >= 2:                                                  # nichts breiter als die Attika selbst
+        d = R.prims.get(bruch())
+        if d: d["P"] = [(x if ecke else min(0.5, max(-0.5, x)), max(0.0, y), z if ecke else min(0.194, max(-0.194, z))) for x, y, z in d["P"]]
 
     # Kollision: je Schenkel Wand + Blech (zerstoert: Wand an der Bruchstelle niedriger)
     R.cols.clear()
@@ -492,7 +609,8 @@ def baue(k):
             if st == 3 and y0 > 0.4: continue
             E = np.array([p + n * q for p in (a_, b_) for q in (-s, s)])
             R.cols.append(("box", (E[:, 0].min(), E[:, 0].max(), y0, y1, E[:, 2].min(), E[:, 2].max())))
-    glaetten(R, [MB, MF, MZ], 40.0)
+    glaetten(R, [MB, MF], 24.0 if st >= 2 else 40.0)          # Schadensknicke bleiben hart
+    glaetten(R, [MZ], 40.0)
     glaetten(R, [bruch()], 55.0)
     if st >= 2: glaetten(R, [MP], 40.0)
     masse = dict(hoehe_m=0.582, wand_m=0.28, blech_m=0.388, textur_quelle="fab-angeglichen:Plaster001 (Putz), fab-angeglichen:Metal063 (Blech, Zink); cc0:Concrete034+Granite002A (Bruch)")
