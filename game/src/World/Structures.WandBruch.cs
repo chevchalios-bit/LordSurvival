@@ -187,9 +187,12 @@ public sealed partial class Structure
         // Der Schaden IST das Loch: keine Schadensstufe des Shaders (Kantenabplatzer an jeder Blockgrenze → Rillen im Raster)
         col.A = 1f;
         int end = Fracture.Carve(b, before, f, col, kind);
+        int fEnd = fern?.Count ?? 0;
         if (fern != null) Kopiere(b, end, fern);   // Bewehrung, Splitter: auch in der Ferne
-        var kol = new Vector3[end - before];
-        b.V.CopyTo(before, kol, 0, kol.Length);
+        // Kollision aus dem Fern-Netz (≤ 1,5 cm von der Sicht, 24–66 % der Dreiecke): Form-Aufbau auf dem Hauptfaden und Jolt-Abfragen billiger
+        Vector3[] kol;
+        if (fern != null && fEnd > fs) { kol = new Vector3[fEnd - fs]; fern.V.CopyTo(fs, kol, 0, kol.Length); }
+        else { kol = new Vector3[end - before]; b.V.CopyTo(before, kol, 0, kol.Length); }
         p.BruchKollision = kol;
         p.KollisionNeu = true;
         // gelockerte Randsteine (nur Sicht; Mitte in diesem Teil, sonst baut sie der Nachbar). Oberfläche = Wandtextur (UV2 0).

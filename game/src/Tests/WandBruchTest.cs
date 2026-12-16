@@ -214,14 +214,17 @@ public static class WandBruchTest
             double tZ = sw.Elapsed.TotalMilliseconds;
             st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, 0), vorn, 61));
             int bl = st.Pieces.Count(p => p.Loecher != null);
-            // Netz zweimal bauen, schnellerer Lauf zählt (Cloud-Rechner schwankt ±15 %, Code-QS: Zeiten als Bestwert/Median)
+            // Netz dreimal bauen, schnellster Lauf zählt (Cloud-Rechner schwankt ±15 %, Code-QS: Zeiten als Bestwert/Median)
             sw.Restart();
             var arr = Structure.BuildArrays(st.Pieces, null);
             double tN = sw.Elapsed.TotalMilliseconds;
-            foreach (var p in st.Pieces) p.LochCache = null;   // ohne Zwischenspeicher messen
-            sw.Restart();
-            Structure.BuildArrays(st.Pieces, null);
-            tN = Math.Min(tN, sw.Elapsed.TotalMilliseconds);
+            for (int lauf = 0; lauf < 2; lauf++)   // Bestwert aus 3 Läufen (Cloud 16.12.: derselbe Stand 109–140 ms/Block)
+            {
+                foreach (var p in st.Pieces) p.LochCache = null;   // ohne Zwischenspeicher messen
+                sw.Restart();
+                Structure.BuildArrays(st.Pieces, null);
+                tN = Math.Min(tN, sw.Elapsed.TotalMilliseconds);
+            }
             int tris = arr.Where(kv => kv.Key.m < 1_000_000).Sum(kv => kv.Value.Count) / 3;
             double jeBlock = tN / Math.Max(1, bl);
             return (tR <= 250 && tZ <= 20 && jeBlock <= 120, $"Rakete {tR:0} ms ({r.Zuweisung.Count} Teile), Zombieschlag {tZ:0.0} ms, Netz {tN:0} ms für {bl} Blöcke mit Loch ({jeBlock:0} ms/Block), {tris} Dreiecke gesamt");
@@ -264,7 +267,7 @@ public static class WandBruchTest
                 $"Lochblöcke nach Rakete {alt}, nach Zombieschlag {gesamt}; aus dem Speicher {treffer}; Netz {tMit:0} ms statt {tOhne:0} ms ohne Speicher; Netz gleich {hMit == hOhne}; Nachbar weg → neu gerechnet {neu}");
         });
 
-        Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen", () =>
+        Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen, Kollision aus dem Fern-Netz", () =>
         {
             var info = new List<string>(); bool ok = true;
             foreach (var m in Mats)
@@ -285,8 +288,9 @@ public static class WandBruchTest
                     maxD = MathF.Max(maxD, d);
                 }
                 float anteil = tn > 0 ? (float)tf / tn : 1f;
-                if (tn == 0 || tf == 0 || anteil > 0.75f || maxD > 0.02f) ok = false;
-                info.Add($"{m}: nah {tn}, fern {tf} ({anteil * 100:0} %), Abstand max {maxD * 100:0.0} cm");
+                int tk = st.Pieces.Where(p => p.Alive && p.BruchKollision != null).Sum(p => p.BruchKollision.Length) / 3;   // Kollision aus dem Fern-Netz
+                if (tn == 0 || tf == 0 || anteil > 0.75f || maxD > 0.02f || tk == 0 || tk > tf) ok = false;
+                info.Add($"{m}: nah {tn}, fern {tf} ({anteil * 100:0} %), Kollision {tk}, Abstand max {maxD * 100:0.0} cm");
             }
             return (ok, string.Join("; ", info) + $"; Umschalten ab {Structure.LochLod} m (Zellmitte)");
         });

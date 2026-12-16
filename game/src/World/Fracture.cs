@@ -1032,13 +1032,15 @@ public static class Fracture
             {
                 if ((brk[v] && !grob) || an[v] == null) continue;
                 var inc = an[v];
-                inc.RemoveAll(i => !lebt[i]);
+                for (int k = inc.Count - 1; k >= 0; k--) if (!lebt[inc[k]]) inc.RemoveAt(k);
                 if (inc.Count < 3) continue;
                 ring.Clear();
                 foreach (int i in inc)
                 {
                     var (a, b, c) = t[i];
-                    foreach (int u in new[] { a, b, c }) if (u != v) ring[u] = ring.GetValueOrDefault(u) + 1;
+                    if (a != v) ring[a] = ring.GetValueOrDefault(a) + 1;
+                    if (b != v) ring[b] = ring.GetValueOrDefault(b) + 1;
+                    if (c != v) ring[c] = ring.GetValueOrDefault(c) + 1;
                 }
                 bool ok = true;
                 foreach (var kv in ring) if (kv.Value != 2 || brk[kv.Key] != brk[v]) { ok = false; break; }   // nur geschlossene Ringe (Netz ist dicht); neben Bruchpunkten nicht (sonst ziehen große Dreiecke die Bruchschattierung über die heile Wand)
