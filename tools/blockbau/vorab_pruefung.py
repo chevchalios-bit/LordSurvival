@@ -20,7 +20,8 @@ import io, subprocess
 from PIL import Image
 ZU = ("verwittert", "beschaedigt", "zerstoert"); LAGEN = ("mitte", "vorn", "hinten")
 TOL, TOL_BESCHLAG = 0.02, 0.05
-STATION_ARTEN = ("hand", "lagerfeuer", "werkbank", "schmiede", "chemie", "betonmischer", "schlafplatz", "lagerkiste", "ballistik", "kamin")   # = enum StationKind (game/src/Actors/Crafting.cs)
+STATION_ARTEN = ("hand", "lagerfeuer", "werkbank", "schmiede", "chemie", "betonmischer", "schlafplatz", "lagerkiste", "ballistik", "kamin",   # = enum StationKind (game/src/Actors/Crafting.cs)
+                 "kochen", "backen", "kuehlen", "toasten", "mikrowelle", "getraenke", "strom_verteiler")   # Schema-Liste BB1 16.12. (Enum folgt im Spiel-Thread)
 STROM_FALLBACK = ("keiner", "handkurbel", "gas", "feuer", "von_hand")
 GERAET_WORTE = ("herd", "toaster", "mikrowelle", "kuehl", "kaffee", "spuel", "waschmaschine", "werkbank", "zapf", "automat",
                 "schrank", "regal_tuer", "theke", "kiste", "spind", "truhe", "kommode", "tresor")   # BB1 16.12. / Lord 18:47: klingt nach Geraet oder Behaelter
@@ -147,7 +148,7 @@ def pruefe_funktion(nm, e, z, fehler, hinweise, g=None, alt=False):
     if e.get("braucht_strom") is True:
         if not (e.get("verbrauch_w") or 0) > 0: fehler["braucht_strom ohne verbrauch_w > 0"].append(nm)
         if e.get("strom_fallback") not in STROM_FALLBACK: fehler["braucht_strom ohne gueltigen strom_fallback"].append("%s: %s" % (nm, e.get("strom_fallback")))
-    if c is not None and g is not None and not (isinstance(c, dict) and c.get("offen")) and not (any(k.startswith(CONTAINER_KNOTEN) for k in knoten) and {"open", "close"} <= clips):
+    if c is not None and g is not None and not (isinstance(c, dict) and (c.get("offen") or c.get("zugang") == "deckel")) and not (any(k.startswith(CONTAINER_KNOTEN) for k in knoten) and {"open", "close"} <= clips):
         fehler["Container ohne Knoten tuer_/klappe_/schublade_ mit Clips open/close (offenes Fach: container.offen=true)"].append(nm)
     if e.get("braucht_strom") is True and any(w in nm for w in DAUERBETRIEB) and not ({"an", "aus"} <= clips or any(e.get(k) is not None for k in AN_AUS)):
         fehler["Dauerbetrieb-Geraet ohne an/aus-Zustand (Clips an/aus oder an_aus/licht_zustand)"].append(nm)
