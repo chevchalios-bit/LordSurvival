@@ -52,6 +52,72 @@ def schild_mat():
     return m
 
 
+_ATLAS = {}
+MARKEN = [("RABENGAS", "Propan"), ("KRÄHENAU GAS", "Propan"), ("FUCHS", "Flüssiggas"), ("RABENMARK", "Propan"), ("NORDGAS", "Butan/Propan"), ("LANDTANK", "Propan")]
+
+
+def flaschen_atlas(stufe):
+    """Atlas 4 x 2 Kacheln a 512 (oben grau, unten rot): jede Kachel eine eigene Flasche mit Marken-Aufkleber, Gefahrzeichen (Flamme, UN 1965),
+    Pruefstempel/Tara, Kratzer, abgeplatzter Lack (blankes Metall), Rostfahnen am Fuss und unter dem Kragen. Grundlack = CC0-Scan (kachelbar).
+    u = Umfang (0..1 je Kachel), v = Hoehe (oben = Kragen). stufe 1 = gebraucht (heil), 2 = verwittert/beschaedigt."""
+    if stufe in _ATLAS: return _ATLAS[stufe]
+    T = 512; A = Image.new("RGB", (4 * T, 2 * T)); N = Image.new("RGB", (4 * T, 2 * T)); O = Image.new("RGB", (4 * T, 2 * T))
+    al, nm, arm = PH.lade("blue_metal_plate"); ra, _, _ = PH.lade("rusty_metal_02")
+    lum = np.asarray(al.resize((T, T)), np.float32).mean(axis=2, keepdims=True); lum = lum / lum.mean()
+    rost = np.asarray(ra.resize((T, T)), np.float32)
+    nmr = nm.resize((T, T))
+    rng = np.random.default_rng(1965 + stufe)
+    for k in range(8):
+        reihe, spalte = divmod(k, 4); farbe = np.array((92, 96, 95) if reihe == 0 else (150, 32, 26), np.float32)
+        a = np.clip(lum * farbe * rng.uniform(0.9, 1.08), 0, 255)
+        yy, xx = np.mgrid[0:T, 0:T].astype(np.float32)
+        # Rost/Schmutz: Fuss (unten) und unter dem Kragen (oben), mit Laufspuren nach unten
+        fuss = np.clip((yy - T * (0.86 - 0.05 * stufe)) / (T * 0.12), 0, 1)
+        kragen = np.clip((T * (0.08 + 0.03 * stufe) - yy) / (T * 0.06), 0, 1)
+        lauf = np.zeros((T, T), np.float32)
+        for _ in range(int(6 * stufe)):
+            x0 = rng.uniform(0, T); bw = rng.uniform(2, 7); y0 = rng.uniform(0.02, 0.15) * T; ln = rng.uniform(0.1, 0.45) * T
+            lauf += np.exp(-((xx - x0) / bw) ** 2) * np.clip(1 - (yy - y0) / ln, 0, 1) * (yy > y0)
+        maske = np.clip((fuss + kragen) * (0.35 + 0.25 * stufe) * (rost[..., 0:1].mean(axis=2) / 255 * 1.4) + lauf * 0.25 * stufe, 0, 1)[..., None]
+        a = a * (1 - maske) + rost * 0.5 * maske        # dunkler Rost/Schmutz, kein Orange
+        im = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(im)
+        o = Image.new("RGB", (T, T), (255, 140, 0)); do = ImageDraw.Draw(o)
+        # Aufkleber (Marke) - Folie, glatter
+        marke, gas = MARKEN[(k + stufe) % len(MARKEN)]
+        lx0, ly0 = int(T * rng.uniform(0.08, 0.2)), int(T * 0.36); lx1, ly1 = lx0 + int(T * 0.42), ly0 + int(T * 0.26)
+        grund = (238, 236, 226) if k % 3 else (250, 200, 40)
+        d.rectangle((lx0, ly0, lx1, ly1), fill=grund); do.rectangle((lx0, ly0, lx1, ly1), fill=(255, 90, 0))
+        d.rectangle((lx0, ly0, lx1, ly0 + 34), fill=(30, 60, 120) if reihe == 0 else (20, 20, 20))
+        f = font(26); d.text((lx0 + 8, ly0 + 3), marke, fill=(250, 250, 250), font=f)
+        d.text((lx0 + 8, ly0 + 44), gas + " 11 kg", fill=(20, 20, 20), font=font(24))
+        d.text((lx0 + 8, ly0 + 76), "Nur aufrecht lagern", fill=(40, 40, 40), font=font(15))
+        d.text((lx0 + 8, ly0 + 96), "Pfandflasche", fill=(40, 40, 40), font=font(15))
+        # Gefahrzeichen Raute (Flamme, Gas 2.1), UN-Nr.
+        gx, gy, gs = lx1 + 40, ly0 + 40, 34
+        d.polygon([(gx, gy - gs), (gx + gs, gy), (gx, gy + gs), (gx - gs, gy)], fill=(214, 34, 28), outline=(20, 20, 20))
+        d.polygon([(gx, gy - 18), (gx + 9, gy + 6), (gx, gy + 14), (gx - 9, gy + 6)], fill=(20, 20, 20))
+        d.text((gx - 6, gy + 16), "2", fill=(20, 20, 20), font=font(12))
+        d.text((gx - 30, gy + 44), "UN 1965", fill=(30, 30, 30), font=font(16))
+        # Einschlag-Pruefstempel unter dem Kragen (Tara, Pruefdatum) - vertieft, nur leicht dunkler
+        d.text((int(T * rng.uniform(0.5, 0.7)), int(T * 0.14)), "TARA 12,%d  %02d/%02d" % (rng.integers(1, 9), rng.integers(1, 12), rng.integers(4, 19)),
+               fill=tuple(int(c * 0.7) for c in farbe), font=font(16))
+        # Kratzer (hell) und Abplatzer (blankes Metall, metallisch)
+        for _ in range(int(18 * stufe)):
+            x0, y0 = rng.uniform(0, T), rng.uniform(0.1 * T, 0.95 * T); L = rng.uniform(5, 25); an = rng.uniform(-0.6, 0.6)
+            d.line((x0, y0, x0 + L * math.cos(an), y0 + L * math.sin(an)), fill=tuple(int(min(255, c * 1.25 + 18)) for c in farbe), width=1)
+        for _ in range(int(7 * stufe)):
+            x0, y0 = rng.uniform(0, T), rng.uniform(0.15 * T, 0.97 * T); r_ = rng.uniform(2, 9)
+            pts = [(x0 + r_ * rng.uniform(0.5, 1.3) * math.cos(t), y0 + r_ * rng.uniform(0.5, 1.3) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 9)]
+            d.polygon(pts, fill=(150, 146, 140)); do.polygon(pts, fill=(255, 110, 255))
+        # Aufkleber angerissen (Ecke fehlt) bei Stufe 2
+        if stufe > 1 and rng.random() < 0.7:
+            d.polygon([(lx1 - 50, ly1), (lx1, ly1), (lx1, ly1 - 40)], fill=tuple(int(c) for c in a[ly1 - 5, lx1 - 5]))
+        A.paste(im, (spalte * T, reihe * T)); N.paste(nmr, (spalte * T, reihe * T)); O.paste(o, (spalte * T, reihe * T))
+    m = Mat("ls_gasflasche_atlas_%d" % stufe, "ls_gasflasche_atlas_%d" % stufe, custom=(PH._jpg(A, 2048), PH._jpg(N, 1024, 88), PH._jpg(O, 1024)), metal=1.0, rough=1.0, uv=1.0)
+    m.noatlas = True; _ATLAS[stufe] = m
+    return m
+
+
 def mats(v, zust):
     verw = zust != "heil"; art, tint = VARIANTEN[v]; r = 0.2 if zust == "verwittert" else 0.38
     if tint is not None:
@@ -68,15 +134,15 @@ def mats(v, zust):
                 fl_rot=PH.mat("blue_metal_plate", 2.5, name="ls_gasflasche_rot", tint=(168, 36, 30), ruhig=0.5, n=256, metal=0.0, rough_add=0.15),
                 messing=PH.farbe("ls_ventil_messing", (170, 136, 70), rough=0.35, metal=1.0),
                 schloss=PH.farbe("ls_schloss_stahl", (120, 120, 116), rough=0.4, metal=1.0),
-                schild=schild_mat())
+                schild=schild_mat(), atlas=flaschen_atlas(1 if zust == "heil" else 2))
 
 
-def drehkoerper(M, mat, profil, c, segs=16):
+def drehkoerper(M, mat, profil, c, segs=16, uvfun=None):
     """Rotationskoerper um die senkrechte Achse durch c: profil [(r, y)] von unten nach oben (Gasflasche)."""
     cx, cy, cz = c; a = np.linspace(0, 2 * math.pi, segs + 1)
     P = [[(cx + r * math.cos(t), cy + y, cz + r * math.sin(t)) for t in a] for (r, y) in profil]
     L = np.cumsum([0] + [math.hypot(profil[i + 1][0] - profil[i][0], profil[i + 1][1] - profil[i][1]) for i in range(len(profil) - 1)])
-    UV = [[(t / (2 * math.pi) * 2 * math.pi * 0.15 * mat.uv, -L[j] * mat.uv) for t in a] for j in range(len(profil))]
+    UV = [[(uvfun(t / (2 * math.pi), profil[j][1]) if uvfun else (t / (2 * math.pi) * 2 * math.pi * 0.15 * mat.uv, -L[j] * mat.uv)) for t in a] for j in range(len(profil))]
     M.gitter(mat, P, UV, hint=None)
     # Normalen nach aussen: gitter waehlt Richtung nach hint; Kontrolle ueber Mittelpunkt
     d = M.prims[mat]; n0 = len(d["P"]) - len(profil) * (segs + 1)
@@ -87,18 +153,21 @@ def drehkoerper(M, mat, profil, c, segs=16):
         for k in range(k0, len(I), 3): I[k + 1], I[k + 2] = I[k + 2], I[k + 1]
 
 
-def flasche(M, m, x, z, rot, schief=0.0):
-    """11-kg-Propanflasche: Koerper D 0,30, Hoehe 0,59 mit Schutzkragen und Ventil."""
+def flasche(M, m, x, z, rot, schief=0.0, kachel=0, yaw=0.0):
+    """11-kg-Propanflasche: Koerper D 0,30, Hoehe 0,59 mit Schutzkragen und Ventil. Koerper traegt eine Atlas-Kachel (Aufkleber, Stempel,
+    Gebrauchsspuren), jede Flasche eine andere Kachel und Drehung -> keine zwei gleich."""
     mat = m["fl_rot"] if rot else m["fl_grau"]
     prof = [(0.0, 0.0), (0.13, 0.0), (0.15, 0.025), (0.15, 0.40), (0.135, 0.45), (0.09, 0.48), (0.04, 0.495), (0.0, 0.497)]
+    sp = kachel % 4; rh = 1 if rot else 0
+    uvf = lambda u, y: ((sp + 0.002 + 0.996 * (1.0 - u)) / 4.0, (rh + 0.002 + 0.996 * (1.0 - min(y, 0.5) / 0.5)) / 2.0)
     mk = M.mark()
-    drehkoerper(M, mat, prof, (0, 0, 0))
+    drehkoerper(M, m["atlas"], prof, (0, 0, 0), segs=20, uvfun=uvf)
     drehkoerper(M, mat, [(0.11, 0.48), (0.105, 0.585), (0.095, 0.59), (0.1, 0.488)], (0, 0, 0), segs=14)    # Kragen (offen, beidseitig sichtbar ueber Normalen-Mittel)
     M.tube(m["messing"], (0, 0.49, 0), (0, 0.55, 0), 0.016, segs=8, col=False)
     M.tube(m["schloss"], (0, 0.53, 0), (0.045, 0.53, 0), 0.008, segs=6, col=False)
-    R = np.eye(3)
+    R = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
     if schief:
-        R = np.array([[math.cos(schief), -math.sin(schief), 0], [math.sin(schief), math.cos(schief), 0], [0, 0, 1]])
+        R = np.array([[math.cos(schief), -math.sin(schief), 0], [math.sin(schief), math.cos(schief), 0], [0, 0, 1]]) @ R
     M.xform(mk, R, (x, 0.04, z))
 
 
@@ -225,12 +294,13 @@ def baue(v, w, fuell, zust, out):
     if fuell == "voll" and zust != "zerstoert":
         for i, (x, zz) in enumerate(anker):
             if zust == "beschaedigt" and rng.random() < 0.35: continue
-            flasche(R, m, x, zz, rot=rng.random() < 0.3, schief=0.0)
+            flasche(R, m, x, zz, rot=rng.random() < 0.3, kachel=int(rng.integers(0, 4)) + i, yaw=rng.uniform(0, 2 * math.pi))
     elif fuell == "voll":
-        for i in range(2): flasche(R, m, xl + 0.4 + i * 0.5, D0 + 0.3, rot=i == 1, schief=0.0)
+        for i in range(2): flasche(R, m, xl + 0.4 + i * 0.5, D0 + 0.3, rot=i == 1, kachel=i + 1, yaw=rng.uniform(0, 2 * math.pi))
     empties = [dict(name="anzeige_%d" % i, parent=nm, t=(round(x, 3), 0.04, round(zz, 3)), extras=dict(art="gasflasche_11kg")) for i, (x, zz) in enumerate(anker)]
     extras = dict(block_masse=[w, 2, 1], zustand=zust, variante=v, fuellung=fuell, lage="voll_zelle", funktion_art=["container", "anzeige"], plaetze=len(anker),
-                  quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, container_side, rusty_metal_02; Schild selbst gezeichnet"])
+                  flaschen="11-kg-Flaschen mit Atlas 4x2 Kacheln (Aufkleber/Stempel/Gebrauchsspuren), je Flasche Kachel + Drehung zufaellig; fuer Anzeige-Plaetze ls_block_gasflasche_11kg_<grau|rot>_<1-4>[_verwittert] nehmen und frei drehen",
+                  quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, container_side, rusty_metal_02; Schild und Aufkleber selbst gezeichnet"])
     if zust == "zerstoert":
         for (nmf, B) in teile.items():
             if nmf != "blatt": continue
@@ -258,7 +328,23 @@ def baue(v, w, fuell, zust, out):
                      extras=dict(extras, funktion="animiert", clips=["open", "close"], ruhelage="zu", dauer_s=T))
 
 
+def baue_flasche(farbe, k, zust, out):
+    """Einzelflasche (Requisit/Anzeige im Kaefig, Beute): ls_block_gasflasche_11kg_<grau|rot>_<k>[_verwittert]."""
+    nm = "ls_block_gasflasche_11kg_%s_%d%s" % (farbe, k, "" if zust == "heil" else "_" + zust)
+    m = mats("matte_verzinkt", zust); M = Mesh()
+    flasche(M, m, 0.0, 0.0, rot=farbe == "rot", kachel=k - 1, yaw=0.0)
+    M.auf_boden(); M.cols.append(("box", (-0.15, 0.15, 0.0, 0.59, -0.15, 0.15)))
+    return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(funktion="requisit", block_masse=[0.3, 0.59, 0.3], variante=farbe, zustand=zust,
+                     hinweis="beliebig um y drehen; 4 Kacheln je Farbe = 8 verschiedene Flaschen je Zustand"))
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[2] == "flaschen":
+        for f in ("grau", "rot"):
+            for k in range(1, 5):
+                for z in ("heil", "verwittert"):
+                    r = baue_flasche(f, k, z, OUT); print(r["name"], round(r["bytes"] / 1e6, 2), "MB")
+        sys.exit(0)
     vs = _arg(2, list(VARIANTEN)); gs = [int(g.split("x")[0]) for g in _arg(3, ["%dx2" % g for g in GROESSEN])]; fs = _arg(4, FUELLUNG); zs = _arg(5, ZUSTAENDE)
     log = []
     for v in vs:
