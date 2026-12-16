@@ -407,13 +407,17 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         if pc: meshes.append(pc); nodes[pi]["children"].append(len(nodes)); nodes.append(dict(name=pn + COLN, mesh=len(meshes) - 1))
     animations = []
     for an in (anims or []):
-        ni = [i for i, n in enumerate(nodes) if n["name"] == an["node"]][0]
+        kanaele = an.get("kanaele") or [dict(node=an["node"], path=an.get("path", "translation"), values=an["values"])]   # mehrere Knoten in einem Clip (z. B. Rolltor: blatt + panzer)
         tin = add_acc(np.array(an["times"], np.float32).reshape(-1, 1)[:, 0], "SCALAR", 5126, False)
         accs[tin]["min"] = [float(min(an["times"]))]; accs[tin]["max"] = [float(max(an["times"]))]
         views[accs[tin]["bufferView"]].pop("target", None)
-        pth = an.get("path", "translation")
-        tout = add_acc(np.array(an["values"], np.float32), "VEC4" if pth == "rotation" else "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
-        animations.append(dict(name=an["name"], samplers=[dict(input=tin, output=tout, interpolation="LINEAR")], channels=[dict(sampler=0, target=dict(node=ni, path=pth))]))
+        samplers, channels = [], []
+        for ka in kanaele:
+            ni = [i for i, n in enumerate(nodes) if n["name"] == ka["node"]][0]
+            pth = ka.get("path", "translation")
+            tout = add_acc(np.array(ka["values"], np.float32), "VEC4" if pth == "rotation" else "VEC3", 5126, False); views[accs[tout]["bufferView"]].pop("target", None)
+            samplers.append(dict(input=tin, output=tout, interpolation="LINEAR")); channels.append(dict(sampler=len(samplers) - 1, target=dict(node=ni, path=pth)))
+        animations.append(dict(name=an["name"], samplers=samplers, channels=channels))
     for em in (empties or []):          # leere Knoten (Marker/Griffpunkte) mit Metadaten, Kind von em['parent']
         pi_ = [i for i, n in enumerate(nodes) if n["name"] == em["parent"]][0]
         nodes.append(dict(name=em["name"], translation=list(em["t"]), **({"extras": em["extras"]} if em.get("extras") else {})))

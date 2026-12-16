@@ -301,16 +301,18 @@ def baue(v, w, h, lage, zust, out):
             spring = ruck[i % 200] * max(0.0, 1 - d * 0.8)                # Lamellen aus dem Verbund gesprungen
             fuss = 0.07 * max(0.0, 1 - abs(x - ex) / (w * 0.3)) * max(0.0, 1 - (y + h_zu) / 0.5)
             return kegel + falte + spring + fuss
-    panzer(blatt, m, w, h_zu, V, delle=delle, fenster_reihen=V["fenster"])
+    pz = Mesh()                                   # sichtbarer Panzer: eigener Knoten ohne Kollision, wickelt sich (Skalierung y) in den Kasten
+    panzer(pz, m, w, h_zu, V, delle=delle, fenster_reihen=V["fenster"])
     endleiste(blatt, m, w, h_zu, kaputt=(zust == "beschaedigt"))
     blatt.cols.append(("box", (-w / 2 + 0.035, w / 2 - 0.035, -h_zu, 0.0, -0.02, 0.03)))
     T = 2.4 if w <= 4 else 3.2
     ks = [0.0, 0.25, 0.5, 0.75, 1.0]
     sc = [(1, max(0.025, 1 - k), 1) for k in ks]
-    anims = [dict(name="open", node="blatt", path="scale", times=[k * T for k in ks], values=sc),
-             dict(name="close", node="blatt", path="scale", times=[k * T for k in ks], values=sc[::-1])]
-    res = write_glb(os.path.join(out, nm + ".glb"), nm, root, parts={"blatt": blatt}, part_t={"blatt": [0.0, ytop, zc]}, anims=anims,
-                    extras=dict(extras, clips=["open", "close"], ruhelage="zu", dauer_s=T))
+    hub = [(0.0, ytop + k * (h_zu - 0.07), zc) for k in ks]   # "blatt" (Endleiste + Kollision) faehrt nur nach oben (BB1/Spielvertrag: keine Skalierung an Kollision)
+    anims = [dict(name="open", kanaele=[dict(node="blatt", path="translation", values=hub), dict(node="panzer", path="scale", values=sc)], times=[k * T for k in ks]),
+             dict(name="close", kanaele=[dict(node="blatt", path="translation", values=hub[::-1]), dict(node="panzer", path="scale", values=sc[::-1])], times=[k * T for k in ks])]
+    res = write_glb(os.path.join(out, nm + ".glb"), nm, root, parts={"panzer": pz, "blatt": blatt}, part_t={"panzer": [0.0, ytop, zc], "blatt": [0.0, ytop, zc]}, anims=anims,
+                    extras=dict(extras, clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=True, strom_fallback="haspelkette"))
     return res
 
 
