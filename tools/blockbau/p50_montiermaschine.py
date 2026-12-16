@@ -24,7 +24,7 @@ B_, T_, H_ = 0.98, 0.98, 1.86
 VARIANTEN = [
     ("ls_block_reifenmontiermaschine_1x2", "werkstattrot", "kipp", False, True, True),
     ("ls_block_reifenmontiermaschine_blau_1x2", "enzianblau", "schwenk", False, False, True),
-    ("ls_block_reifenmontiermaschine_grau_hilfsarm_1x2", "lichtgrau", "kipp", True, False, True),
+    ("ls_block_reifenmontiermaschine_grau_hilfsarm_1x2", "maschinengrau", "kipp", True, False, True),
     ("ls_block_reifenmontiermaschine_gruen_alt_1x2", "resedagruen", "kipp", False, True, False),
     ("ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2", "verkehrsgelb", "schwenk", True, False, True),
 ]
@@ -98,7 +98,8 @@ def fleck(B, mat, c, rad, z, seed, streck=(1.0, 1.0), n=22):
 
 
 def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
-    WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))   # verblasstes Werkstattrot (Pruefstelle 16.12.: Feuerrot zu satt)
+    WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))
+    WB.RAL.setdefault("maschinengrau", (0.58, 0.60, 0.59))   # Lichtgrau 7035 wirkte im Werkstattlicht weiss   # verblasstes Werkstattrot (Pruefstelle 16.12.: Feuerrot zu satt)
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
@@ -213,7 +214,7 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         zyl(B, lack, (0.0, sy_, 1.26), 0.07, 0.80, n=24)
         B.box(lack, -0.09, 0.09, sy_ - 0.15, sy_ + 0.08, 1.64, 1.79, fase=0.025)
         zyl(B, guss, (0.0, sy_, 1.815), 0.055, 0.05, n=16)
-        feder(B, stahl, (0.08, sy_ + 0.0, 0.92), (0.08, sy_ + 0.0, 1.25), 0.022, 0.006, 9)
+        zyl(B, guss, (0.0, sy_ + 0.085, 1.00), 0.03, 0.16, n=14)   # Schwenkzylinder hinten (Spiralfeder entfernt, Pruefstelle 16.12.)
     hz = 1.71; vx = 0.0; vy = -0.12
     sechskant(B, blank, (0.0, sy_ - 0.15, hz), (0.0, vy, hz), 0.06)                              # Horizontalarm
     B.box(lack, -0.065, 0.065, vy - 0.065, vy + 0.065, hz - 0.07, hz + 0.07, fase=0.012)

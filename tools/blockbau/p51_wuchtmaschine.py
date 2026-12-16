@@ -103,7 +103,9 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     B.box(lack, x0 + 0.04, x1 - 0.04, y1 - 0.20, y1 - 0.02, pz0, pz0 + 0.36, fase=0.012)
     B.box(dunkel, x0 + 0.04, x1 - 0.04, y1 - 0.205, y1 - 0.195, pz0 + 0.03, pz0 + 0.33, fase=0.004)
     if pult == "digital":
-        for k, xx in enumerate((x0 + 0.12, x1 - 0.12)):
+        xm = (x0 + x1) / 2   # zwei Anzeigen dicht nebeneinander in einem Feld (vorher wirkten sie mit Mittelfeld wie ein Gesicht)
+        B.box(dunkel, xm - 0.16, xm + 0.16, y1 - 0.207, y1 - 0.204, pz0 + 0.19, pz0 + 0.30, fase=0.004)
+        for k, xx in enumerate((xm - 0.075, xm + 0.075)):
             B.box(glas, xx - 0.07, xx + 0.07, y1 - 0.208, y1 - 0.205, pz0 + 0.20, pz0 + 0.29, fase=0.0)
             if schaden >= 1 and k == 1: continue   # Anzeige eingeschlagen
             ld = K.aufkleber_mat(f"anzeige_{k}", "0 0 0", (60, 18, 14), (230, 60, 40))
@@ -111,7 +113,6 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
         for k in range(8):
             xx = x0 + 0.10 + k * 0.045
             B.box(gummi if k % 3 else lack, xx - 0.015, xx + 0.015, y1 - 0.212, y1 - 0.205, pz0 + 0.07, pz0 + 0.10, fase=0.003)
-        B.box(glas, (x0 + x1) / 2 - 0.03, (x0 + x1) / 2 + 0.03, y1 - 0.21, y1 - 0.205, pz0 + 0.12, pz0 + 0.16, fase=0.0)
     else:   # alt: zwei Zeigerinstrumente, Drehknoepfe
         for k, xx in enumerate((x0 + 0.13, x1 - 0.13)):
             zyl(B, stahl, (xx, y1 - 0.21, pz0 + 0.22), 0.075, 0.02, "Y", 28)
@@ -161,12 +162,14 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     md = o.modifiers.new("dicke", "SOLIDIFY"); md.thickness = 0.008; bpy.ops.object.modifier_apply(modifier="dicke")
     uvl = o.data.uv_layers[0].data if o.data.uv_layers else None
     o.data.materials.append(haube_m); B.obs.append(o)
+    for pg in o.data.polygons: pg.use_smooth = True   # sonst Stufen im gebackenen Staub (Normal-Z je Facette)
     for xx in (x0 - 0.39, x0 - 0.09):                                                          # Versteifungsrippen
         bpy.ops.mesh.primitive_torus_add(major_radius=0.40, minor_radius=0.008, major_segments=40, minor_segments=6, location=(xx, wy, wz), rotation=(0, math.pi / 2, 0))
         t = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
         bm = bmesh.new(); bm.from_mesh(t.data)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
         bm.to_mesh(t.data); bm.free(); t.data.materials.append(haube_m); B.obs.append(t)
+        for pg in t.data.polygons: pg.use_smooth = True
     zyl(B, dunkel, (x0 - 0.24, wy + 0.40, wz), 0.014, 0.34, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
     o = B.box(dunkel, x0 - 0.10, x0 - 0.02, wy + 0.30, wy + 0.43, wz - 0.025, wz + 0.035, fase=0.008)   # Haubenhebel bis ins Gelenk (dreht mit)
     zyl(B, dunkel, (x0 - 0.04, wy + 0.40, wz), 0.03, 0.06, "X", 16)                             # Gelenk

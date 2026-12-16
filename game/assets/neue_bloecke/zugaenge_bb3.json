@@ -12957,9 +12957,9 @@
   "ls_block_reifenmontiermaschine_blau_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_blau_1x2.glb",
    "masse_m": [
-    0.88,
+    0.992,
     1.84,
-    0.865
+    0.885
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -12982,9 +12982,9 @@
   "ls_block_reifenmontiermaschine_blau_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_blau_1x2_beschaedigt.glb",
    "masse_m": [
-    0.863,
-    1.843,
-    0.89
+    1.0,
+    1.845,
+    0.883
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13007,9 +13007,9 @@
   "ls_block_reifenmontiermaschine_blau_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_blau_1x2_verwittert.glb",
    "masse_m": [
-    0.88,
+    0.992,
     1.84,
-    0.865
+    0.885
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -13032,9 +13032,9 @@
   "ls_block_reifenmontiermaschine_blau_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_blau_1x2_zerstoert.glb",
    "masse_m": [
-    0.985,
-    1.767,
-    0.935
+    0.979,
+    1.676,
+    0.977
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13058,9 +13058,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2.glb",
    "masse_m": [
-    0.935,
-    1.811,
-    0.92
+    0.987,
+    1.855,
+    0.93
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -13083,9 +13083,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_beschaedigt.glb",
    "masse_m": [
-    0.967,
-    1.817,
-    0.938
+    0.98,
+    1.865,
+    0.94
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13108,9 +13108,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_verwittert.glb",
    "masse_m": [
-    0.935,
-    1.811,
-    0.92
+    0.987,
+    1.855,
+    0.93
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -13133,9 +13133,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_zerstoert.glb",
    "masse_m": [
-    0.987,
-    1.721,
-    1.0
+    0.977,
+    1.744,
+    0.916
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13159,9 +13159,9 @@
   "ls_block_reifenmontiermaschine_gruen_alt_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gruen_alt_1x2.glb",
    "masse_m": [
-    0.85,
-    1.811,
-    0.92
+    0.961,
+    1.855,
+    0.93
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -13184,9 +13184,9 @@
   "ls_block_reifenmontiermaschine_gruen_alt_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gruen_alt_1x2_beschaedigt.glb",
    "masse_m": [
-    0.853,
-    1.823,
-    0.933
+    0.995,
+    1.862,
+    0.913
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13209,9 +13209,9 @@
   "ls_block_reifenmontiermaschine_gruen_alt_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gruen_alt_1x2_verwittert.glb",
    "masse_m": [
-    0.85,
-    1.811,
-    0.92
+    0.961,
+    1.855,
+    0.93
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -13234,9 +13234,9 @@
   "ls_block_reifenmontiermaschine_gruen_alt_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gruen_alt_1x2_zerstoert.glb",
    "masse_m": [
-    0.941,
-    1.693,
-    0.953
+    0.929,
+    1.715,
+    0.875
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13260,9 +13260,9 @@
   "ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2.glb",
    "masse_m": [
-    0.935,
+    0.987,
     1.84,
-    0.865
+    0.885
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -13285,9 +13285,9 @@
   "ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_beschaedigt.glb",
    "masse_m": [
-    0.924,
-    1.842,
-    0.9
+    1.0,
+    1.851,
+    0.869
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13310,9 +13310,9 @@
   "ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_verwittert.glb",
    "masse_m": [
-    0.935,
+    0.987,
     1.84,
-    0.865
+    0.885
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -13335,9 +13335,9 @@
   "ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_zerstoert.glb",
    "masse_m": [
-    0.981,
-    1.742,
-    1.0
+    1.0,
+    1.709,
+    0.949
    ],
    "zustand": "zerstoert",
    "funktion": "station",

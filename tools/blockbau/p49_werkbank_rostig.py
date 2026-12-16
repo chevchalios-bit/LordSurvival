@@ -47,17 +47,22 @@ def mat_scan(nm, ordner, metall=0.85):
 
 def bank():
     """Merkmale Original (alt_referenz, 16.12. 18:44 abgehakt): dicke Platte mit Ueberstand ringsum, tiefe Zarge,
-    vier stark verjuengte Vierkantbeine (oben breit, unten schmal), KEINE Streben/Schublade/Fussplatten, roher Stahl rostig."""
+    vier stark verjuengte Vierkantbeine (oben breit, unten schmal) mit kleinen Fusslaschen, keine Streben/Schublade; Platte rot lackiert,
+    abgeplatzt (creme Grundierung), Beine grau verwittert (Original-Nahbild docs/qs/bilder_veredelung/nah/werkbank_rostig_1x1.jpg)."""
     WB.reset(); B = WB.Bau(NAME)
-    st = mat_scan("stahl_roh_rostig", "rusty_metal_02", 0.6)
-    pl = st   # Original: Platte wie Gestell weiss lackiert, rostig
+    # Texturquelle (HERKUNFT.md BB1 16.12.): Original Fab -> CC0 rusty_metal_02, angeglichen per p49_texturen.py.
+    # Das "weisse" alte Spielbild war ein Importfehler (Albedo t2 fehlte), echter Look: rote Platte, graue Beine.
+    st = mat_scan("stahl_grau_verwittert", "wb_bein_grau", 0.55)
+    pl = mat_scan("lack_platte_rot_abgeplatzt", "wb_platte_rot", 0.15)
     naht = WB.mat_einfach("stahl_schweissnaht", (0.20, 0.19, 0.18), 0.7, 1.0)
     ue = 0.03                                                                                   # Plattenueberstand
-    B.box(pl, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - 0.045, H_, fase=0.006)                      # Platte 45 mm
+    B.box(st, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - 0.045, H_ - 0.002, fase=0.006)              # Platte 45 mm, Kante grau
+    B.box(pl, -B_ / 2 + 0.004, B_ / 2 - 0.004, -T_ / 2 + 0.004, T_ / 2 - 0.004, H_ - 0.004, H_, fase=0.002)   # Lackflaeche oben
     bx, by = B_ / 2 - ue - 0.04, T_ / 2 - ue - 0.04
     for sx in (-1, 1):
         for sy in (-1, 1):
             bein(B, st, sx * bx, sy * by, oben=0.08, unten=0.03, z1=H_ - 0.045)
+            B.box(st, sx * bx - 0.03 + sx * 0.012, sx * bx + 0.03 + sx * 0.012, sy * by - 0.022, sy * by + 0.022, 0.0, 0.005, fase=0.0015)   # Fusslasche (Original)
             B.box(naht, sx * bx - 0.042, sx * bx + 0.042, sy * by - 0.042, sy * by + 0.042, H_ - 0.052, H_ - 0.045, fase=0.002)
     # Zarge 110 mm, zwischen den Beinen, 6 mm Blech
     zt = H_ - 0.045 - 0.11
