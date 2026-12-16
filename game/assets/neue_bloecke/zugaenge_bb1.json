@@ -1,0 +1,132 @@
+{
+ "teile": {
+  "ls_block_wandset_beton_krone_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_krone_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_krone_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_krone_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_krone_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_krone_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_krone_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_krone_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v2_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v2_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v2_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v2_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v2_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v2_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v3_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v3_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v3_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v3_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v3_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v3_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v4_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v4_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v4_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v4_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_beton_ecke_v4_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_beton_ecke_v4_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

@@ -304,3 +304,31 @@ Nachweis `bilder_wandsets_v3/beton_kanten_400.png` (vorher/nachher, 400 %). Quel
 - G: hoechstens ein Abplatzer je Kante und Block; Beton-Wolkenflecken begrenzt. A/M: 45/45.
 - P: Kantenbloecke 920-3040 Dreiecke (vorher bis 11 000), voll 308; Godot erzeugt LOD beim Import. Release-Messung offen.
 - V: Selbstnote Beton 8,5-9, Stahlbeton 8,5-9. Offen: Laibungskanten nicht gebrochen, Abplatzer wiederholen sich je Blockvariante. Kein Discord.
+
+## P: Release-Messung Wandsets (16.12. 12:45, Lords PC, RTX 4080) - Master v19 Kap. 10e, 13d
+Aufbau: je Szene 300 Bloecke (30 x 10) auf Wiese, 2560x1440 exklusives Vollbild, VSync aus, Qualitaet Hoch (nicht --grafik-max), keine Zombies, 8 s je Kamera.
+Vorher = leere Wiese ("leer"), nurvoll = Wand ohne Kantenbloecke. Werkzeug: SpielVorschau --messen <s>, Szenen scenes/vorschau/r_mess_*.tscn.
+Release-Start der Pruefszene ueber override.cfg neben der exe (run/main_scene).
+
+| Szene | Kamera | ms Mittel | p99 | max | >13,99 ms | Draw Calls | Mio Dreiecke | B/Bild |
+|---|---|---|---|---|---|---|---|---|
+| leer | fern | 1.979 | 2.404 | 2.870 | 0 | 6 | 0.65 | 0 |
+| leer | nah | 1.963 | 2.302 | 2.574 | 0 | 6 | 0.65 | 0 |
+| klinker | fern | 2.746 | 3.247 | 7.669 | 0 | 461 | 4.42 | 0 |
+| klinker | nah | 2.654 | 3.005 | 3.295 | 0 | 503 | 1.75 | 0 |
+| klinker_nurvoll | fern | 2.690 | 3.194 | 6.163 | 0 | 202 | 4.03 | 0 |
+| klinker_nurvoll | nah | 2.696 | 3.148 | 4.315 | 0 | 307 | 1.54 | 0 |
+| beton | fern | 2.059 | 2.508 | 4.199 | 0 | 54 | 0.77 | 0 |
+| beton | nah | 2.203 | 2.495 | 2.679 | 0 | 72 | 0.70 | 0 |
+| beton_nurvoll | fern | 2.051 | 2.735 | 6.131 | 0 | 20 | 0.68 | 0 |
+| beton_nurvoll | nah | 2.186 | 2.536 | 2.873 | 0 | 28 | 0.66 | 0 |
+| stahlbeton | fern | 2.399 | 2.832 | 4.926 | 0 | 217 | 1.19 | 0 |
+| stahlbeton | nah | 2.961 | 3.399 | 5.980 | 0 | 238 | 0.83 | 0 |
+| stahlbeton_nurvoll | fern | 2.389 | 2.808 | 3.532 | 0 | 90 | 1.00 | 0 |
+| stahlbeton_nurvoll | nah | 2.974 | 3.388 | 3.749 | 0 | 135 | 0.75 | 0 |
+| fenster | fern | 2.752 | 3.254 | 5.735 | 0 | 842 | 4.23 | 0 |
+| fenster | nah | 2.689 | 3.120 | 5.180 | 0 | 784 | 1.69 | 0 |
+
+Ergebnis: Regel R eingehalten (max 7,7 ms), 0 B je Bild. Teuerste Wand +0,8 bis +1,0 ms gegen leer (Klinker, Fenster, Stahlbeton nah).
+Kantenbloecke kosten in der Bildzeit nichts Messbares (<= 0,06 ms), aber Draw Calls (Klinker 202 -> 461, Stahlbeton 90 -> 217).
+Fuer die Stadt spaeter beachten: Klinker/Fenster-Wand fern 4,2-4,4 Mio Dreiecke je 300 Bloecke und bis 842 Draw Calls (LOD/Zusammenfassen noetig).

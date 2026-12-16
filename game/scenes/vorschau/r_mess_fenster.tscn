@@ -1,0 +1,919 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_ecke_v3_1x1.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_voll_1x1.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_voll_v4_1x1.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_voll_v2_1x1.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_voll_v3_1x1.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_ecke_1x1.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_sturz_1x1.glb" id="11"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_krone_ecke_1x1.glb" id="12"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_krone_v3_1x1.glb" id="13"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_krone_v2_1x1.glb" id="14"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_krone_v4_1x1.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_klinker_krone_1x1.glb" id="16"]
+
+[node name="r_mess_fenster" type="Node3D"]
+[node name="n0" parent="." instance=ExtResource("1")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 0, 0)
+
+[node name="n1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 0, 0)
+
+[node name="n2" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 0, 0)
+
+[node name="n3" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 0, 0)
+
+[node name="n4" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 0, 0)
+
+[node name="n5" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 0, 0)
+
+[node name="n6" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 0, 0)
+
+[node name="n7" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 0, 0)
+
+[node name="n8" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 0, 0)
+
+[node name="n9" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 0, 0)
+
+[node name="n10" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 0, 0)
+
+[node name="n11" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 0, 0)
+
+[node name="n12" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 0, 0)
+
+[node name="n13" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 0, 0)
+
+[node name="n14" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 0, 0)
+
+[node name="n15" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 0, 0)
+
+[node name="n16" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 0, 0)
+
+[node name="n17" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 0, 0)
+
+[node name="n18" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 0, 0)
+
+[node name="n19" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 0, 0)
+
+[node name="n20" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 0, 0)
+
+[node name="n21" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 0, 0)
+
+[node name="n22" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 0, 0)
+
+[node name="n23" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 0, 0)
+
+[node name="n24" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 0, 0)
+
+[node name="n25" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 0, 0)
+
+[node name="n26" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 0, 0)
+
+[node name="n27" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 0, 0)
+
+[node name="n28" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 0, 0)
+
+[node name="n29" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 0, 0)
+
+[node name="n30" parent="." instance=ExtResource("6")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 1, 0)
+
+[node name="n31" parent="." instance=ExtResource("7")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 1, 0)
+
+[node name="n32" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 1, 0)
+
+[node name="n33" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 1, 0)
+
+[node name="n34" parent="." instance=ExtResource("8")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 1, 0)
+
+[node name="n35" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 1, 0)
+
+[node name="n36" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 1, 0)
+
+[node name="n37" parent="." instance=ExtResource("9")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 1, 0)
+
+[node name="n38" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 1, 0)
+
+[node name="n39" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 1, 0)
+
+[node name="n40" parent="." instance=ExtResource("10")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 1, 0)
+
+[node name="n41" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 1, 0)
+
+[node name="n42" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 1, 0)
+
+[node name="n43" parent="." instance=ExtResource("7")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 1, 0)
+
+[node name="n44" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 1, 0)
+
+[node name="n45" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 1, 0)
+
+[node name="n46" parent="." instance=ExtResource("8")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 1, 0)
+
+[node name="n47" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 1, 0)
+
+[node name="n48" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 1, 0)
+
+[node name="n49" parent="." instance=ExtResource("9")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 1, 0)
+
+[node name="n50" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 1, 0)
+
+[node name="n51" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 1, 0)
+
+[node name="n52" parent="." instance=ExtResource("10")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 1, 0)
+
+[node name="n53" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 1, 0)
+
+[node name="n54" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 1, 0)
+
+[node name="n55" parent="." instance=ExtResource("7")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 1, 0)
+
+[node name="n56" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 1, 0)
+
+[node name="n57" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 1, 0)
+
+[node name="n58" parent="." instance=ExtResource("8")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 1, 0)
+
+[node name="n59" parent="." instance=ExtResource("6")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 1, 0)
+
+[node name="n60" parent="." instance=ExtResource("1")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 2, 0)
+
+[node name="n61" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 2, 0)
+
+[node name="n62" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 2, 0)
+
+[node name="n63" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 2, 0)
+
+[node name="n64" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 2, 0)
+
+[node name="n65" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 2, 0)
+
+[node name="n66" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 2, 0)
+
+[node name="n67" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 2, 0)
+
+[node name="n68" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 2, 0)
+
+[node name="n69" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 2, 0)
+
+[node name="n70" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 2, 0)
+
+[node name="n71" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 2, 0)
+
+[node name="n72" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 2, 0)
+
+[node name="n73" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 2, 0)
+
+[node name="n74" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 2, 0)
+
+[node name="n75" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 2, 0)
+
+[node name="n76" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 2, 0)
+
+[node name="n77" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 2, 0)
+
+[node name="n78" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 2, 0)
+
+[node name="n79" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 2, 0)
+
+[node name="n80" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 2, 0)
+
+[node name="n81" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 2, 0)
+
+[node name="n82" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 2, 0)
+
+[node name="n83" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 2, 0)
+
+[node name="n84" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 2, 0)
+
+[node name="n85" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 2, 0)
+
+[node name="n86" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 2, 0)
+
+[node name="n87" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 2, 0)
+
+[node name="n88" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 2, 0)
+
+[node name="n89" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 2, 0)
+
+[node name="n90" parent="." instance=ExtResource("6")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 3, 0)
+
+[node name="n91" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 3, 0)
+
+[node name="n92" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 3, 0)
+
+[node name="n93" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 3, 0)
+
+[node name="n94" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 3, 0)
+
+[node name="n95" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 3, 0)
+
+[node name="n96" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 3, 0)
+
+[node name="n97" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 3, 0)
+
+[node name="n98" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 3, 0)
+
+[node name="n99" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 3, 0)
+
+[node name="n100" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 3, 0)
+
+[node name="n101" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 3, 0)
+
+[node name="n102" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 3, 0)
+
+[node name="n103" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 3, 0)
+
+[node name="n104" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 3, 0)
+
+[node name="n105" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 3, 0)
+
+[node name="n106" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 3, 0)
+
+[node name="n107" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 3, 0)
+
+[node name="n108" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 3, 0)
+
+[node name="n109" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 3, 0)
+
+[node name="n110" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 3, 0)
+
+[node name="n111" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 3, 0)
+
+[node name="n112" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 3, 0)
+
+[node name="n113" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 3, 0)
+
+[node name="n114" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 3, 0)
+
+[node name="n115" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 3, 0)
+
+[node name="n116" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 3, 0)
+
+[node name="n117" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 3, 0)
+
+[node name="n118" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 3, 0)
+
+[node name="n119" parent="." instance=ExtResource("6")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 3, 0)
+
+[node name="n120" parent="." instance=ExtResource("1")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 4, 0)
+
+[node name="n121" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 4, 0)
+
+[node name="n122" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 4, 0)
+
+[node name="n123" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 4, 0)
+
+[node name="n124" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 4, 0)
+
+[node name="n125" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 4, 0)
+
+[node name="n126" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 4, 0)
+
+[node name="n127" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 4, 0)
+
+[node name="n128" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 4, 0)
+
+[node name="n129" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 4, 0)
+
+[node name="n130" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 4, 0)
+
+[node name="n131" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 4, 0)
+
+[node name="n132" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 4, 0)
+
+[node name="n133" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 4, 0)
+
+[node name="n134" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 4, 0)
+
+[node name="n135" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 4, 0)
+
+[node name="n136" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 4, 0)
+
+[node name="n137" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 4, 0)
+
+[node name="n138" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 4, 0)
+
+[node name="n139" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 4, 0)
+
+[node name="n140" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 4, 0)
+
+[node name="n141" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 4, 0)
+
+[node name="n142" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 4, 0)
+
+[node name="n143" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 4, 0)
+
+[node name="n144" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 4, 0)
+
+[node name="n145" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 4, 0)
+
+[node name="n146" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 4, 0)
+
+[node name="n147" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 4, 0)
+
+[node name="n148" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 4, 0)
+
+[node name="n149" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 4, 0)
+
+[node name="n150" parent="." instance=ExtResource("6")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 5, 0)
+
+[node name="n151" parent="." instance=ExtResource("7")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 5, 0)
+
+[node name="n152" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 5, 0)
+
+[node name="n153" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 5, 0)
+
+[node name="n154" parent="." instance=ExtResource("8")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 5, 0)
+
+[node name="n155" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 5, 0)
+
+[node name="n156" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 5, 0)
+
+[node name="n157" parent="." instance=ExtResource("9")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 5, 0)
+
+[node name="n158" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 5, 0)
+
+[node name="n159" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 5, 0)
+
+[node name="n160" parent="." instance=ExtResource("10")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 5, 0)
+
+[node name="n161" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 5, 0)
+
+[node name="n162" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 5, 0)
+
+[node name="n163" parent="." instance=ExtResource("7")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 5, 0)
+
+[node name="n164" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 5, 0)
+
+[node name="n165" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 5, 0)
+
+[node name="n166" parent="." instance=ExtResource("8")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 5, 0)
+
+[node name="n167" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 5, 0)
+
+[node name="n168" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 5, 0)
+
+[node name="n169" parent="." instance=ExtResource("9")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 5, 0)
+
+[node name="n170" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 5, 0)
+
+[node name="n171" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 5, 0)
+
+[node name="n172" parent="." instance=ExtResource("10")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 5, 0)
+
+[node name="n173" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 5, 0)
+
+[node name="n174" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 5, 0)
+
+[node name="n175" parent="." instance=ExtResource("7")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 5, 0)
+
+[node name="n176" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 5, 0)
+
+[node name="n177" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 5, 0)
+
+[node name="n178" parent="." instance=ExtResource("8")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 5, 0)
+
+[node name="n179" parent="." instance=ExtResource("6")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 5, 0)
+
+[node name="n180" parent="." instance=ExtResource("1")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 6, 0)
+
+[node name="n181" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 6, 0)
+
+[node name="n182" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 6, 0)
+
+[node name="n183" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 6, 0)
+
+[node name="n184" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 6, 0)
+
+[node name="n185" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 6, 0)
+
+[node name="n186" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 6, 0)
+
+[node name="n187" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 6, 0)
+
+[node name="n188" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 6, 0)
+
+[node name="n189" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 6, 0)
+
+[node name="n190" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 6, 0)
+
+[node name="n191" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 6, 0)
+
+[node name="n192" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 6, 0)
+
+[node name="n193" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 6, 0)
+
+[node name="n194" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 6, 0)
+
+[node name="n195" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 6, 0)
+
+[node name="n196" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 6, 0)
+
+[node name="n197" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 6, 0)
+
+[node name="n198" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 6, 0)
+
+[node name="n199" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 6, 0)
+
+[node name="n200" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 6, 0)
+
+[node name="n201" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 6, 0)
+
+[node name="n202" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 6, 0)
+
+[node name="n203" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 6, 0)
+
+[node name="n204" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 6, 0)
+
+[node name="n205" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 6, 0)
+
+[node name="n206" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 6, 0)
+
+[node name="n207" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 6, 0)
+
+[node name="n208" parent="." instance=ExtResource("11")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 6, 0)
+
+[node name="n209" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 6, 0)
+
+[node name="n210" parent="." instance=ExtResource("6")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 7, 0)
+
+[node name="n211" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 7, 0)
+
+[node name="n212" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 7, 0)
+
+[node name="n213" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 7, 0)
+
+[node name="n214" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 7, 0)
+
+[node name="n215" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 7, 0)
+
+[node name="n216" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 7, 0)
+
+[node name="n217" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 7, 0)
+
+[node name="n218" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 7, 0)
+
+[node name="n219" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 7, 0)
+
+[node name="n220" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 7, 0)
+
+[node name="n221" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 7, 0)
+
+[node name="n222" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 7, 0)
+
+[node name="n223" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 7, 0)
+
+[node name="n224" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 7, 0)
+
+[node name="n225" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 7, 0)
+
+[node name="n226" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 7, 0)
+
+[node name="n227" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 7, 0)
+
+[node name="n228" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 7, 0)
+
+[node name="n229" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 7, 0)
+
+[node name="n230" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 7, 0)
+
+[node name="n231" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 7, 0)
+
+[node name="n232" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 7, 0)
+
+[node name="n233" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 7, 0)
+
+[node name="n234" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 7, 0)
+
+[node name="n235" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 7, 0)
+
+[node name="n236" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 7, 0)
+
+[node name="n237" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 7, 0)
+
+[node name="n238" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 7, 0)
+
+[node name="n239" parent="." instance=ExtResource("6")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 7, 0)
+
+[node name="n240" parent="." instance=ExtResource("1")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 8, 0)
+
+[node name="n241" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 8, 0)
+
+[node name="n242" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 8, 0)
+
+[node name="n243" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 8, 0)
+
+[node name="n244" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 8, 0)
+
+[node name="n245" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 8, 0)
+
+[node name="n246" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 8, 0)
+
+[node name="n247" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 8, 0)
+
+[node name="n248" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 8, 0)
+
+[node name="n249" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 8, 0)
+
+[node name="n250" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 8, 0)
+
+[node name="n251" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 8, 0)
+
+[node name="n252" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 8, 0)
+
+[node name="n253" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 8, 0)
+
+[node name="n254" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 8, 0)
+
+[node name="n255" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 8, 0)
+
+[node name="n256" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 8, 0)
+
+[node name="n257" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 8, 0)
+
+[node name="n258" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 8, 0)
+
+[node name="n259" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 8, 0)
+
+[node name="n260" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 8, 0)
+
+[node name="n261" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 8, 0)
+
+[node name="n262" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 8, 0)
+
+[node name="n263" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 8, 0)
+
+[node name="n264" parent="." instance=ExtResource("5")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 8, 0)
+
+[node name="n265" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 8, 0)
+
+[node name="n266" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 8, 0)
+
+[node name="n267" parent="." instance=ExtResource("4")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 8, 0)
+
+[node name="n268" parent="." instance=ExtResource("3")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 8, 0)
+
+[node name="n269" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 8, 0)
+
+[node name="n270" parent="." instance=ExtResource("12")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, -14.5, 9, 0)
+
+[node name="n271" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -13.5, 9, 0)
+
+[node name="n272" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -12.5, 9, 0)
+
+[node name="n273" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -11.5, 9, 0)
+
+[node name="n274" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -10.5, 9, 0)
+
+[node name="n275" parent="." instance=ExtResource("16")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -9.5, 9, 0)
+
+[node name="n276" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -8.5, 9, 0)
+
+[node name="n277" parent="." instance=ExtResource("16")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -7.5, 9, 0)
+
+[node name="n278" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -6.5, 9, 0)
+
+[node name="n279" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -5.5, 9, 0)
+
+[node name="n280" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -4.5, 9, 0)
+
+[node name="n281" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -3.5, 9, 0)
+
+[node name="n282" parent="." instance=ExtResource("16")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2.5, 9, 0)
+
+[node name="n283" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1.5, 9, 0)
+
+[node name="n284" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -0.5, 9, 0)
+
+[node name="n285" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0.5, 9, 0)
+
+[node name="n286" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1.5, 9, 0)
+
+[node name="n287" parent="." instance=ExtResource("16")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2.5, 9, 0)
+
+[node name="n288" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 3.5, 9, 0)
+
+[node name="n289" parent="." instance=ExtResource("16")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 4.5, 9, 0)
+
+[node name="n290" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 5.5, 9, 0)
+
+[node name="n291" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 6.5, 9, 0)
+
+[node name="n292" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 7.5, 9, 0)
+
+[node name="n293" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 8.5, 9, 0)
+
+[node name="n294" parent="." instance=ExtResource("16")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 9.5, 9, 0)
+
+[node name="n295" parent="." instance=ExtResource("13")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 10.5, 9, 0)
+
+[node name="n296" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 11.5, 9, 0)
+
+[node name="n297" parent="." instance=ExtResource("15")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 12.5, 9, 0)
+
+[node name="n298" parent="." instance=ExtResource("14")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 13.5, 9, 0)
+
+[node name="n299" parent="." instance=ExtResource("12")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 14.5, 9, 0)

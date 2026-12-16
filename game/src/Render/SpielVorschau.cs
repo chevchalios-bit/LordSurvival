@@ -455,6 +455,7 @@ public partial class SpielVorschau : Node3D
     {
         var camPos = _cam.GlobalPosition;
         _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
+        if (_a.ContainsKey("messen")) { Messen(); return; }
         if (_halt) { if (!_ende && !Halten()) { _ende = true; Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); } return; }
         if (--_wait > 0) return;
         if (_shot >= 0)
@@ -470,6 +471,43 @@ public partial class SpielVorschau : Node3D
         var s = _shots[_shot];
         _cam.LookAtFromPosition(s.pos, s.ziel, Vector3.Up);
         _wait = 12;   // Schatten, Himmelsreflexion und Volumennebel einschwingen lassen
+    }
+
+    // --messen <Sekunden>: Leistungsmessung je Kamera (ohne Bilder): Bildzeit Mittel/p99/max, Bilder > 13,99 ms, Draw Calls,
+    // Dreiecke, verwalteter Speicher je Bild. VSync aus, exklusives Vollbild. Nur Release-Werte zählen (Regel R).
+    private int _mBild = -1, _mN;
+    private ulong _mAlt, _mStart;
+    private long _mAlloc;
+    private double[] _mZeiten;
+
+    private void Messen()
+    {
+        if (_mBild < 0)
+        {
+            DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+            GetWindow().Mode = Window.ModeEnum.ExclusiveFullscreen;
+            Engine.MaxFps = 0;
+            Kameras(); _shot = 0; _mBild = 0; _mZeiten = new double[200000];
+        }
+        if (_mBild == 0) _cam.LookAtFromPosition(_shots[_shot].pos, _shots[_shot].ziel, Vector3.Up);
+        ulong t = Time.GetTicksUsec();
+        long al = GC.GetTotalAllocatedBytes(false);
+        _mBild++;
+        if (_mBild == 400) { _mStart = t; _mN = 0; _mAlloc = al; }
+        else if (_mBild > 400)
+        {
+            _mZeiten[_mN++] = (t - _mAlt) / 1000.0;
+            if (t - _mStart >= (ulong)(F("messen", 10f) * 1e6) || _mN >= _mZeiten.Length)
+            {
+                double je = (al - _mAlloc) / (double)_mN;
+                var z = _mZeiten.Take(_mN).OrderBy(x => x).ToArray();
+                GD.Print(FormattableString.Invariant($"MESSUNG {_name} {_shots[_shot].name}: Bilder {_mN}, Mittel {z.Average():0.000} ms, p99 {z[(int)(_mN * 0.99)]:0.000} ms, max {z[_mN - 1]:0.000} ms, ueber13.99 {z.Count(x => x > 13.99)}, DrawCalls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)}, Dreiecke {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalPrimitivesInFrame)}, Speicher/Bild {je:0} B, Fenster {GetWindow().Size}, Debug {OS.IsDebugBuild()}"));
+                _shot++; _mBild = 0;
+                if (_shot >= _shots.Count) GetTree().Quit();
+                return;
+            }
+        }
+        _mAlt = t;
     }
 
     private void Tafel()
