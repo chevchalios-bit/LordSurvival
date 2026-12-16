@@ -137,6 +137,18 @@ OFFEN = ("werkzeugwagen", "ladenregal", "regal_", "lagerwagen", "kassentheke_eck
 DECKEL = ("fass_", "kanister", "werkzeugkasten", "werkzeugkiste", "schweisswagen", "zapfsaeule", "generator", "kompressor")   # Zugang per Deckel/Klappe im UI
 
 
+# Remaster (Lord 16.12. 20:03): Texturquelle des Originals, Praefix der ID -> cc0:<scan> | fab-angeglichen:<cc0-scan>
+TEXTUR_QUELLE = {
+    "ls_block_werkzeugwagen_gruen": "cc0:polyhaven/tool_cart (Original-Textur)",
+    "ls_block_elektroherd": "cc0:polyhaven/electric_stove (Original-Textur)",
+    "ls_block_kaefigleuchte_industrie": "cc0:polyhaven/industrial_caged_sconce (Original-Textur)",
+    "ls_block_hallenleuchte_haengend": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)",
+    "ls_block_kfz_werkbank_rollschrank": "cc0:polyhaven/plywood, bench_vice_01, metal_toolbox + eigene Lackkacheln (Original-Texturen beim PC angefragt)",
+    "ls_block_kfz_reifenregal": "cc0:polyhaven/old_tyre + eigene Lackkacheln (Original-Texturen beim PC angefragt)",
+    "ls_block_werkbank_rostig": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)",
+}
+
+
 def alle_nachziehen(repo):
     """Rueckwirkend: Station-/Strom-/Container-Felder fuer alle Zugaenge neu setzen (Lord 16.12. 18:47)."""
     ip = os.path.join(repo, "game/assets/neue_bloecke/zugaenge_bb3.json"); idx = json.load(open(ip, encoding="utf-8"))
@@ -148,6 +160,8 @@ def alle_nachziehen(repo):
             t["container"] = {"slots": max(1, int(slots * (ZERSTOERT_SLOTS if t.get("zustand") == "zerstoert" else 1))), "beute": beute}
             if t.get("funktion") in (None, "statisch"): t["funktion"] = "container"
         geraet_felder(bid, t)
+        for k, v in TEXTUR_QUELLE.items():
+            if bid.startswith(k): t["textur_quelle"] = v
         c = t.get("container")
         if c and "animiert" not in t:
             if any(k in bid for k in OFFEN): c["offen"] = True

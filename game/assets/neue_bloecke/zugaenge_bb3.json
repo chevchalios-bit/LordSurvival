@@ -1154,7 +1154,8 @@
     "slots": 20,
     "beute": "werkstatt_werkzeug",
     "offen": true
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/tool_cart (Original-Textur)"
   },
   "ls_block_werkzeugwagen_gruen_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugwagen_gruen_1x1_beschaedigt.glb",
@@ -1170,7 +1171,8 @@
     "slots": 20,
     "beute": "werkstatt_werkzeug",
     "offen": true
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/tool_cart (Original-Textur)"
   },
   "ls_block_werkzeugwagen_gruen_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugwagen_gruen_1x1_zerstoert.glb",
@@ -1186,7 +1188,8 @@
     "slots": 10,
     "beute": "werkstatt_werkzeug",
     "offen": true
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/tool_cart (Original-Textur)"
   },
   "ls_block_hallenleuchte_emaille_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_emaille_1x1_verwittert.glb",
@@ -1397,7 +1400,8 @@
    "ersetzt_bestand": true,
    "verbrauch_w": 60,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/industrial_caged_sconce (Original-Textur)"
   },
   "ls_block_kaefigleuchte_industrie_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_industrie_1x1_verwittert.glb",
@@ -1423,7 +1427,8 @@
    "licht_zustand": "intakt",
    "verbrauch_w": 60,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/industrial_caged_sconce (Original-Textur)"
   },
   "ls_block_kaefigleuchte_industrie_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1_zerbrochen.glb",
@@ -1450,7 +1455,8 @@
    "ersetzt_bestand": true,
    "verbrauch_w": 60,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/industrial_caged_sconce (Original-Textur)"
   },
   "ls_block_kaefigleuchte_industrie_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_industrie_1x1_zerstoert.glb",
@@ -1477,7 +1483,8 @@
    "verbrauch_w": 60,
    "strom_fallback": "keiner",
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/industrial_caged_sconce (Original-Textur)"
   },
   "ls_block_kaefigleuchte_wand_a_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_a_1x1.glb",
@@ -12197,7 +12204,8 @@
     "beute": "werkstatt_werkzeug",
     "offen": true
    },
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "textur_quelle": "cc0:polyhaven/tool_cart (Original-Textur)"
   },
   "ls_block_hallenleuchte_haengend_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1.glb",
@@ -12225,7 +12233,8 @@
    "ersetzt_bestand": true,
    "verbrauch_w": 72,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)"
   },
   "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
@@ -12253,7 +12262,8 @@
    "ersetzt_bestand": true,
    "verbrauch_w": 72,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)"
   },
   "ls_block_hallenleuchte_haengend_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
@@ -12281,7 +12291,8 @@
    "ersetzt_bestand": true,
    "verbrauch_w": 72,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)"
   },
   "ls_block_hallenleuchte_haengend_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_verwittert.glb",
@@ -12308,7 +12319,8 @@
    "licht_zustand": "an",
    "verbrauch_w": 72,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)"
   },
   "ls_block_hallenleuchte_haengend_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_beschaedigt.glb",
@@ -12335,7 +12347,8 @@
    "licht_zustand": "an",
    "verbrauch_w": 72,
    "strom_fallback": "keiner",
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)"
   },
   "ls_block_elektroherd_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_beschaedigt.glb",
@@ -12375,7 +12388,8 @@
     "standard": "aus",
     "defekt": false
    },
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/electric_stove (Original-Textur)"
   },
   "ls_block_elektroherd_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1.glb",
@@ -12416,7 +12430,8 @@
     "standard": "aus",
     "defekt": false
    },
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/electric_stove (Original-Textur)"
   },
   "ls_block_elektroherd_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_verwittert.glb",
@@ -12456,7 +12471,8 @@
     "standard": "aus",
     "defekt": false
    },
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/electric_stove (Original-Textur)"
   },
   "ls_block_elektroherd_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_zerstoert.glb",
@@ -12487,7 +12503,8 @@
     "defekt": true
    },
    "station_defekt": true,
-   "strom_knoten": "strom_in"
+   "strom_knoten": "strom_in",
+   "textur_quelle": "cc0:polyhaven/electric_stove (Original-Textur)"
   },
   "ls_block_zapfinsel_beton_ende_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfinsel_beton_ende_2x1_zerstoert.glb",
@@ -12530,7 +12547,8 @@
    "station": {
     "art": "werkbank",
     "stufe": 1
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/plywood, bench_vice_01, metal_toolbox + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_werkbank_rollschrank_2x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2.glb",
@@ -12563,7 +12581,8 @@
    "station": {
     "art": "werkbank",
     "stufe": 1
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/plywood, bench_vice_01, metal_toolbox + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_werkbank_rollschrank_2x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2_verwittert.glb",
@@ -12595,7 +12614,8 @@
    "station": {
     "art": "werkbank",
     "stufe": 1
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/plywood, bench_vice_01, metal_toolbox + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_werkbank_rollschrank_2x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2_zerstoert.glb",
@@ -12615,7 +12635,8 @@
     "art": "werkbank",
     "stufe": 1
    },
-   "station_defekt": true
+   "station_defekt": true,
+   "textur_quelle": "cc0:polyhaven/plywood, bench_vice_01, metal_toolbox + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_reifenregal_2x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kfz_reifenregal_2x2_beschaedigt.glb",
@@ -12631,7 +12652,8 @@
     "slots": 10,
     "beute": "werkstatt_reifen",
     "offen": true
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/old_tyre + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_reifenregal_2x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kfz_reifenregal_2x2.glb",
@@ -12648,7 +12670,8 @@
     "beute": "werkstatt_reifen",
     "offen": true
    },
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "textur_quelle": "cc0:polyhaven/old_tyre + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_reifenregal_2x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kfz_reifenregal_2x2_verwittert.glb",
@@ -12664,7 +12687,8 @@
     "slots": 10,
     "beute": "werkstatt_reifen",
     "offen": true
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/old_tyre + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_kfz_reifenregal_2x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kfz_reifenregal_2x2_zerstoert.glb",
@@ -12680,7 +12704,8 @@
     "slots": 5,
     "beute": "werkstatt_reifen",
     "offen": true
-   }
+   },
+   "textur_quelle": "cc0:polyhaven/old_tyre + eigene Lackkacheln (Original-Texturen beim PC angefragt)"
   },
   "ls_block_werkbank_rostig_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_beschaedigt.glb",
@@ -12695,7 +12720,8 @@
    "station": {
     "art": "werkbank",
     "stufe": 1
-   }
+   },
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
   },
   "ls_block_werkbank_rostig_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1.glb",
@@ -12711,7 +12737,8 @@
    "station": {
     "art": "werkbank",
     "stufe": 1
-   }
+   },
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
   },
   "ls_block_werkbank_rostig_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_verwittert.glb",
@@ -12726,7 +12753,8 @@
    "station": {
     "art": "werkbank",
     "stufe": 1
-   }
+   },
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
   },
   "ls_block_werkbank_rostig_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_zerstoert.glb",
@@ -12742,7 +12770,8 @@
     "art": "werkbank",
     "stufe": 1
    },
-   "station_defekt": true
+   "station_defekt": true,
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
   }
  }
 }
