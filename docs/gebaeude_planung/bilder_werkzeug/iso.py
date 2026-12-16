@@ -295,6 +295,19 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
                 poly([(x0,y0,t),(x1,y0,t),(x1,y1,t),(x0,y1,t)],shade(rc,1.0))
                 poly([(x0,y1,t),(x1,y1,t),(x1,y1,t+0.7),(x0,y1,t+0.7)],shade(wc,0.8)); poly([(x1,y0,t),(x1,y1,t),(x1,y1,t+0.7),(x1,y0,t+0.7)],shade(wc,0.55))
                 poly([(x0+0.7,y0+0.7,t+0.01),(x1-0.7,y0+0.7,t+0.01),(x1-0.7,y1-0.7,t+0.01),(x0+0.7,y1-0.7,t+0.01)],shade(rc,0.9),shade(rc,0.7))
+                import random as _r; rr_=_r.Random(int(x0*31+y0*17+x1*7+y1*3)); tt=t+0.02
+                for _ in range(max(2,int((x1-x0)*(y1-y0)/14))):  # Kiesflecken/Regenschmutz
+                    fx=rr_.uniform(x0+1,x1-1.6); fy=rr_.uniform(y0+1,y1-1.6); sz=rr_.uniform(0.6,1.6); k_=rr_.choice([0.78,0.86,1.08])
+                    poly([(fx,fy,tt),(fx+sz,fy,tt),(fx+sz,fy+sz*0.7,tt),(fx,fy+sz*0.7,tt)],shade(rc,k_))
+                if (x1-x0)>5 and (y1-y0)>5:
+                    for _ in range(min(5,int((x1-x0)*(y1-y0)/40)+1)):
+                        ax_=rr_.uniform(x0+1.2,x1-3.2); ay_=rr_.uniform(y0+1.2,y1-3.2); kd=rr_.choice('hlr')
+                        if kd=='h': w_,d_,h_=1.8,1.4,0.9; cc=(176,180,186)
+                        elif kd=='l': w_,d_,h_=2.0,1.4,0.35; cc=(150,205,232)
+                        else: w_,d_,h_=0.5,0.5,1.3; cc=(120,122,128)
+                        poly([(ax_,ay_,tt+h_),(ax_+w_,ay_,tt+h_),(ax_+w_,ay_+d_,tt+h_),(ax_,ay_+d_,tt+h_)],shade(cc,1.05))
+                        poly([(ax_,ay_+d_,tt),(ax_+w_,ay_+d_,tt),(ax_+w_,ay_+d_,tt+h_),(ax_,ay_+d_,tt+h_)],shade(cc,0.8))
+                        poly([(ax_+w_,ay_,tt),(ax_+w_,ay_+d_,tt),(ax_+w_,ay_+d_,tt+h_),(ax_+w_,ay_,tt+h_)],shade(cc,0.6))
             if rf=='gable' and ax=='y': moss([(x1+o,y0-o,t),(xm,y0-o,t+r),(xm,y1+o,t+r),(x1+o,y1+o,t)],int(v['h']//3)+1)
             elif rf=='gable': moss([(x0-o,y1+o,t),(x1+o,y1+o,t),(x1+o,ym,t+r),(x0-o,ym,t+r)],int(v['w']//3)+1)
             elif rf=='shed': moss([(x0,y1,t),(x1,y1,t),(x1,y0,t+r),(x0,y0,t+r)],3,0.4)
