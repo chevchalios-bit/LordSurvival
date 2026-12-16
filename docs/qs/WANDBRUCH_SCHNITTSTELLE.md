@@ -52,6 +52,7 @@ Schüsse **durch ein Loch** treffen nichts: Die Kollision des Lochblocks folgt d
 - Rechnung je Einschlag im Hintergrund: Rakete auf Ziegel 21–33 ms, Zombieschlag 0,3 ms.
 - Lochnetz 77 ms je Block (Hintergrund). Unveränderte Lochblöcke kommen aus dem Zwischenspeicher: Ein Neuaufbau nach dem zweiten Treffer dauert 0,16 s statt 1,44 s.
 - LOD: Lochblöcke liegen in eigenen Netzen je 8-m-Zelle. Ab 25 m wird das Fern-Netz gezeigt, mit 24–66 % der Dreiecke.
+- Dünne Wandsets (Holz/Blech, 4 cm, als Box-Teil): Lochnetz Holz ~35 ms, Blech ~93 ms je Block. Gitter ≤ Dicke/0,9 (sonst Spalt an der Blockgrenze); Blech wird flach vernetzt und danach als fertiges Netz gebogen (`Fracture.Field.Biegt/Biegung`), die Lappen am Lochrand biegen in Schlagrichtung auf. Test „dünne Platten“: kein Spalt, ≤ 120 ms je Block.
 - Auf dem PC noch nicht gemessen (Leistungsprüfer): Bildzeit, B je Bild und Speicher (~0,6 MB je Lochblock) in der Hordennacht.
 
 ## 7. Verfallsstufen für Gebäude (Gebäude-Bauer)
