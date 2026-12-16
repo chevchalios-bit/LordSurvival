@@ -905,9 +905,9 @@
   "ls_block_werkzeugwagen_gruen_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugwagen_gruen_1x1_verwittert.glb",
    "masse_m": [
-    1.273,
-    0.965,
-    0.754
+    0.98,
+    0.742,
+    0.58
    ],
    "zustand": "verwittert",
    "funktion": "container",
@@ -920,9 +920,9 @@
   "ls_block_werkzeugwagen_gruen_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugwagen_gruen_1x1_beschaedigt.glb",
    "masse_m": [
-    1.299,
-    0.977,
-    0.793
+    0.992,
+    0.775,
+    0.596
    ],
    "zustand": "beschaedigt",
    "funktion": "container",
@@ -935,9 +935,9 @@
   "ls_block_werkzeugwagen_gruen_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugwagen_gruen_1x1_zerstoert.glb",
    "masse_m": [
-    1.328,
-    0.978,
-    0.954
+    1.0,
+    0.876,
+    0.793
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -9992,6 +9992,22 @@
    "zustand": "zerstoert",
    "funktion": "statisch",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_werkzeugwagen_gruen_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugwagen_gruen_1x1.glb",
+   "masse_m": [
+    0.98,
+    0.742,
+    0.58
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 20,
+    "beute": "werkstatt_werkzeug"
+   },
+   "ersetzt_bestand": true
   }
  }
 }
