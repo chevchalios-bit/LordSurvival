@@ -304,10 +304,15 @@ def baue(v, w, fuell, zust, out):
     if zust == "zerstoert":
         for (nmf, B) in teile.items():
             if nmf != "blatt": continue
-            mk = ({}, 0); a = math.radians(rng.uniform(70, 85))
+            # Fluegel aus den Baendern gerissen, nach innen gedrueckt: steht unten an der Front, lehnt oben an der Rueckwand (bleibt in der Zelle, BB1 16.12.)
+            mk = ({}, 0); hb = max(p[1] for d in B.prims.values() for p in d["P"]) - min(p[1] for d in B.prims.values() for p in d["P"])
+            a = -math.asin(min(0.95, (D1 - D0 - 0.16) / hb)); yaw = math.radians(rng.uniform(-6, 6))
             Rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
-            B.xform(mk, Rx, (part_t[nmf][0], 0.0, D1 + 0.02))
-            lo = min(p[1] for d in B.prims.values() for p in d["P"]); B.xform(mk, None, (0, -lo, 0))
+            Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
+            B.xform(mk, Ry @ Rx, (part_t[nmf][0], 0.0, D1 - 0.08))
+            P_ = np.array([p for d in B.prims.values() for p in d["P"]])
+            B.xform(mk, None, (min(0.0, w / 2 - 0.02 - P_[:, 0].max()) + max(0.0, -w / 2 + 0.02 - P_[:, 0].min()), -P_[:, 1].min(),
+                               min(0.0, D1 - 0.02 - P_[:, 2].max()) + max(0.0, D0 + 0.02 - P_[:, 2].min())))
             for k_, d in B.prims.items():
                 if k_ in R.prims:
                     o = len(R.prims[k_]["P"])
