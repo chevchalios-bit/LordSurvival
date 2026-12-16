@@ -1,0 +1,132 @@
+[
+ {
+  "name": "ls_block_hoftor_doppel_3x2_mitte",
+  "dreiecke": 408,
+  "bytes": 204652
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_mitte_verwittert",
+  "dreiecke": 408,
+  "bytes": 204720
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_mitte_beschaedigt",
+  "dreiecke": 408,
+  "bytes": 204724
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_mitte_zerstoert",
+  "dreiecke": 3396,
+  "bytes": 189960
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_vorn",
+  "dreiecke": 408,
+  "bytes": 204640
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_vorn_verwittert",
+  "dreiecke": 408,
+  "bytes": 204708
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_vorn_beschaedigt",
+  "dreiecke": 408,
+  "bytes": 195720
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_vorn_zerstoert",
+  "dreiecke": 3308,
+  "bytes": 185452
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_hinten",
+  "dreiecke": 408,
+  "bytes": 204664
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_hinten_verwittert",
+  "dreiecke": 408,
+  "bytes": 204732
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_hinten_beschaedigt",
+  "dreiecke": 408,
+  "bytes": 200236
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2_hinten_zerstoert",
+  "dreiecke": 3220,
+  "bytes": 180972
+ },
+ {
+  "name": "ls_block_hoftor_doppel_3x2",
+  "dreiecke": 408,
+  "bytes": 204620
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_mitte",
+  "dreiecke": 224,
+  "bytes": 537292
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_mitte_verwittert",
+  "dreiecke": 224,
+  "bytes": 537360
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_mitte_beschaedigt",
+  "dreiecke": 224,
+  "bytes": 537368
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_mitte_zerstoert",
+  "dreiecke": 10732,
+  "bytes": 514276
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_vorn",
+  "dreiecke": 224,
+  "bytes": 537280
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_vorn_verwittert",
+  "dreiecke": 224,
+  "bytes": 537348
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_vorn_beschaedigt",
+  "dreiecke": 224,
+  "bytes": 537356
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_vorn_zerstoert",
+  "dreiecke": 10628,
+  "bytes": 508260
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_hinten",
+  "dreiecke": 224,
+  "bytes": 537300
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_hinten_verwittert",
+  "dreiecke": 224,
+  "bytes": 537368
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_hinten_beschaedigt",
+  "dreiecke": 224,
+  "bytes": 525376
+ },
+ {
+  "name": "ls_block_hoftor_eisen_3x3_hinten_zerstoert",
+  "dreiecke": 10732,
+  "bytes": 514276
+ },
+ {
+  "name": "ls_block_hoftor_eisen_1x1",
+  "dreiecke": 224,
+  "bytes": 537264
+ }
+]

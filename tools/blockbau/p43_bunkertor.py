@@ -20,6 +20,12 @@ BAUARTEN = {"tuer_1x2": (1, 2, 1), "tuer_2x2": (2, 2, 2), "tor_3x2": (3, 2, 2), 
 VARIANTEN = {"oliv": (74, 82, 58), "grau": (98, 102, 104), "sand": (168, 150, 112), "signal": (206, 160, 28)}
 LAGEN = {"mitte": 0.0, "vorn": 0.33, "hinten": -0.33}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
+VORREIBER = True
+AUSSTEIFUNG = True           # Haken p44: Sicherheitstuer hat eigene Querriegel
+BAND_Y = None                # Haken p44: Bandhoehen als Funktion von H
+DELLEN_FN = None             # Haken p44: eigene Beulenliste (zust, rng, xa, xb, H)
+ZERST_SACK = (1.5, 3.0)      # Haken p44: Absacken zerstoert in Grad
+ZERST_AUF = (8, 14)          # Haken p44: Spalt zerstoert in Grad
 ZW, ZT = 0.08, 0.24          # Zarge Ansicht / Tiefe
 BD = 0.12                    # Fluegeldicke
 
@@ -59,7 +65,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     xa, xb = (0.0, bw) if sg > 0 else (-bw, 0.0)
     schott = bauart.startswith("schott"); rad = 0.18 if schott else 0.0
     nd = {"heil": 0, "verwittert": 0, "beschaedigt": 3, "zerstoert": 6}[zust]
-    dellen = [(rng.uniform(xa + 0.15, xb - 0.15), rng.uniform(0.3, H - 0.3), rng.uniform(0.1, 0.25), rng.uniform(0.015, 0.04)) for _ in range(nd)]
+    dellen = DELLEN_FN(zust, rng, xa, xb, H) if DELLEN_FN else [(rng.uniform(xa + 0.15, xb - 0.15), rng.uniform(0.3, H - 0.3), rng.uniform(0.1, 0.25), rng.uniform(0.015, 0.04)) for _ in range(nd)]
     # Kern (Kasten) + Sichtbleche aussen/innen
     if not schott:
         B.box(m["lack"], xa, xb, 0.0, H, -BD / 2 + 0.006, BD / 2 - 0.006, ch=0.01, col=False)
@@ -82,7 +88,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
             for (a, b, c, d) in ((xa, xb, 0.0, 0.07), (xa, xb, H - 0.07, H), (xa, xa + 0.07, 0.07, H - 0.07), (xb - 0.07, xb, 0.07, H - 0.07)):   # Randrahmen
                 B.box(m["lack"] if v != "signal" else m["lack"], a, b, c, d, s * BD / 2 - (0.012 if s < 0 else 0), s * BD / 2 + (0.012 if s > 0 else 0), ch=0.004, col=False)
             # Aussteifung (Flachstahl) waagerecht in Drittelhoehe aussen
-            if s > 0:
+            if s > 0 and AUSSTEIFUNG:
                 for yy in (H / 3, 2 * H / 3):
                     B.box(m["lack"], xa + 0.07, xb - 0.07, yy - 0.04, yy + 0.04, BD / 2, BD / 2 + 0.01, ch=0.003, col=False)
         else:
@@ -95,8 +101,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
             x = x1; k += 1
     # Baender (3 bzw. 2) an der Bandseite aussen
     nb = 3 if H > 1.5 else 2
-    for i in range(nb):
-        y = 0.25 + (H - 0.5) * i / (nb - 1)
+    for y in (BAND_Y(H) if BAND_Y else [0.25 + (H - 0.5) * i / (nb - 1) for i in range(nb)]):
         B.tube(m["stahl"], (0.0, y - 0.09, hs * (BD / 2 + 0.022)), (0.0, y + 0.09, hs * (BD / 2 + 0.022)), 0.03, segs=14, col=False)
         B.box(m["stahl"], min(0.0, sg * 0.22), max(0.0, sg * 0.22), y - 0.05, y + 0.05, min(hs * BD / 2, hs * (BD / 2 + 0.02)), max(hs * BD / 2, hs * (BD / 2 + 0.02)), ch=0.003, col=False)
     # Verschluss: Vorreiber (Tuer/Tor) bzw. Handrad (Schott)
@@ -112,7 +117,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
                 a = 2 * math.pi * k / 3 + 0.3
                 B.tube(m["stahl"], (cx, cy, z), (cx + R * math.cos(a), cy + R * math.sin(a), z), 0.014, segs=6, col=False)
             B.tube(m["stahl"], (cx, cy, s * BD / 2), (cx, cy, z), 0.035, segs=12, col=False)
-    else:
+    elif VORREIBER:
         for y in ([0.35, H - 0.35] if H < 2.5 else [0.35, H / 2, H - 0.35]) + ([1.0] if H > 1.5 else []):
             for s in (1, -1):
                 z0 = s * (BD / 2 + 0.012); z1 = s * (BD / 2 + 0.05)
@@ -121,16 +126,33 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     B.cols.append(("box", (xa, xb, 0.0, H, -BD / 2, BD / 2)))
 
 
+TEXTUR_QUELLE = "cc0:blue_metal_plate (Lack) + metal_plate_02, Rost cc0:rusty_metal_02"   # p44 setzt fuer Remaster fab-angeglichen
+
+
+def NAME_FN(bauart, v, lage, zust):
+    return "ls_block_bunker_%s_%s_%s%s" % (bauart, v, lage, "" if zust == "heil" else "_" + zust)
+
+
+def ZARGE_EXTRA(M, m, w, h, zc, auf, bauart, v):      # Haken fuer p44 (alter Look): Warnstreifen, Bandrollen an der Zarge
+    pass
+
+
+FLUEGEL = None
+
+
 def baue(bauart, v, lage, zust, out):
+    global FLUEGEL
+    FLUEGEL = FLUEGEL or fluegel
     w, h, nf = BAUARTEN[bauart]; zc = LAGEN[lage]
-    nm = "ls_block_bunker_%s_%s_%s%s" % (bauart, v, lage, "" if zust == "heil" else "_" + zust)
+    nm = NAME_FN(bauart, v, lage, zust)
     rng = np.random.default_rng(zlib.crc32(repr((bauart, v, lage, zust)).encode()))
     m = mats(v, zust); M = Mesh()
     schott = bauart.startswith("schott"); sw = 0.25 if schott else 0.0          # Schott: hohe Schwelle
-    for (a, b, c, d) in ((-w / 2, -w / 2 + ZW, 0.0, h), (w / 2 - ZW, w / 2, 0.0, h), (-w / 2, w / 2, h - ZW, h)) + (((-w / 2, w / 2, 0.0, sw),) if schott else ()):
+    for (a, b, c, d) in ((-w / 2, -w / 2 + ZW, 0.0, h - ZW), (w / 2 - ZW, w / 2, 0.0, h - ZW), (-w / 2, w / 2, h - ZW, h)) + (((-w / 2, w / 2, 0.0, sw),) if schott else ()):
         M.box(m["stahl"], a, b, c, d, zc - ZT / 2, zc + ZT / 2, ch=0.006, col=False)
         M.cols.append(("box", (a, b, c, d, zc - ZT / 2, zc + ZT / 2)))
     auf = 1 if lage == "vorn" else -1                                               # vorn -> nach aussen, sonst nach innen
+    ZARGE_EXTRA(M, m, w, h, zc, auf, bauart, v)
     zf = zc + auf * (ZT / 2 - BD / 2 - 0.01)                                         # Fluegel am Anschlag auf der Aufschlagseite
     H = h - ZW - sw - 0.01; y0 = sw + 0.005
     za = zf - auf * (BD / 2 + 0.004)                                                 # Anschlag (Flachstahl 40x8) hinter dem Fluegel: kein Lichtspalt
@@ -144,18 +166,18 @@ def baue(bauart, v, lage, zust, out):
     lw = w - 2 * ZW - 0.012
     fl = [("blatt", -w / 2 + ZW + 0.004, +1, lw if nf == 1 else lw / 2 - 0.002)] + ([("blatt2", w / 2 - ZW - 0.004, -1, lw / 2 - 0.002)] if nf == 2 else [])
     extras = dict(block_masse=[w, h, 1], lage=lage, zustand=zust, variante=v, bauart=bauart, oeffnung_licht=[round(lw - 0.15, 3), round(H, 3)],
-                  aufschlag="aussen" if auf > 0 else "innen", quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"])
+                  aufschlag="aussen" if auf > 0 else "innen", quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"], textur_quelle=TEXTUR_QUELLE)
     Bs = []
     for (n_, xh, sg, bw) in fl:
-        B = Mesh(); fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=auf)
+        B = Mesh(); FLUEGEL(B, m, bw, H, sg, v, bauart, zust, rng, hs=auf)
         B.xform(({}, 0), None, (0.0, 0.0, -auf * (BD / 2 + 0.022)))                 # Drehpunkt = Bandachse vor der Aufschlagseite
         Bs.append((n_, B, xh, sg, bw))
     if zust == "zerstoert":
         raum = 0.47 + abs(zc)
         for i, (n_, B, xh, sg, bw) in enumerate(Bs):
             last = i == len(Bs) - 1
-            oa = -auf * sg * min(math.radians(rng.uniform(8, 14)), math.asin(min(0.95, (raum - 0.1) / bw))) if last else 0.0
-            sack = math.radians(rng.uniform(1.5, 3.0)) * sg if last else 0.0
+            oa = -auf * sg * min(math.radians(rng.uniform(*ZERST_AUF)), math.asin(min(0.95, (raum - 0.1) / bw))) if last else 0.0
+            sack = math.radians(rng.uniform(*ZERST_SACK)) * sg if last else 0.0
             Ry = np.array([[math.cos(oa), 0, math.sin(oa)], [0, 1, 0], [-math.sin(oa), 0, math.cos(oa)]])
             Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])
             mk = ({}, 0); B.xform(mk, Ry @ Rz, (xh, y0, zf + auf * (BD / 2 + 0.022)))

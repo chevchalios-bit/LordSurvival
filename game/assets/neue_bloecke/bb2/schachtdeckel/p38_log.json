@@ -1,0 +1,302 @@
+[
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_vorn",
+  "dreiecke": 776,
+  "bytes": 103316
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_vorn_verwittert",
+  "dreiecke": 776,
+  "bytes": 104972
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_vorn_beschaedigt",
+  "dreiecke": 776,
+  "bytes": 105048
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_vorn_zerstoert",
+  "dreiecke": 1272,
+  "bytes": 101916
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_mitte",
+  "dreiecke": 776,
+  "bytes": 103324
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_mitte_verwittert",
+  "dreiecke": 776,
+  "bytes": 104976
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_mitte_beschaedigt",
+  "dreiecke": 776,
+  "bytes": 105060
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_mitte_zerstoert",
+  "dreiecke": 1272,
+  "bytes": 101924
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_hinten",
+  "dreiecke": 588,
+  "bytes": 87760
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_hinten_verwittert",
+  "dreiecke": 588,
+  "bytes": 89412
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_hinten_beschaedigt",
+  "dreiecke": 588,
+  "bytes": 89496
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_schlitz_1x1_hinten_zerstoert",
+  "dreiecke": 1084,
+  "bytes": 86348
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_vorn",
+  "dreiecke": 776,
+  "bytes": 106672
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_vorn_verwittert",
+  "dreiecke": 776,
+  "bytes": 108324
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_vorn_beschaedigt",
+  "dreiecke": 776,
+  "bytes": 108404
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_vorn_zerstoert",
+  "dreiecke": 1320,
+  "bytes": 105272
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_mitte",
+  "dreiecke": 776,
+  "bytes": 106680
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_mitte_verwittert",
+  "dreiecke": 776,
+  "bytes": 108332
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_mitte_beschaedigt",
+  "dreiecke": 776,
+  "bytes": 108416
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_mitte_zerstoert",
+  "dreiecke": 1320,
+  "bytes": 105280
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_hinten",
+  "dreiecke": 588,
+  "bytes": 91112
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_hinten_verwittert",
+  "dreiecke": 588,
+  "bytes": 92768
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_hinten_beschaedigt",
+  "dreiecke": 588,
+  "bytes": 92848
+ },
+ {
+  "name": "ls_block_schachtdeckel_gully_masche_1x1_hinten_zerstoert",
+  "dreiecke": 1132,
+  "bytes": 89704
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn",
+  "dreiecke": 1448,
+  "bytes": 286456
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn_verwittert",
+  "dreiecke": 1448,
+  "bytes": 286528
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn_beschaedigt",
+  "dreiecke": 1448,
+  "bytes": 286604
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn_zerstoert",
+  "dreiecke": 3456,
+  "bytes": 283460
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte",
+  "dreiecke": 1448,
+  "bytes": 286464
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte_verwittert",
+  "dreiecke": 1448,
+  "bytes": 286532
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte_beschaedigt",
+  "dreiecke": 1448,
+  "bytes": 286612
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte_zerstoert",
+  "dreiecke": 3456,
+  "bytes": 283464
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten",
+  "dreiecke": 1388,
+  "bytes": 281372
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten_verwittert",
+  "dreiecke": 1388,
+  "bytes": 281440
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten_beschaedigt",
+  "dreiecke": 1388,
+  "bytes": 281524
+ },
+ {
+  "name": "ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten_zerstoert",
+  "dreiecke": 3396,
+  "bytes": 279104
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_vorn",
+  "dreiecke": 1448,
+  "bytes": 224340
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_vorn_verwittert",
+  "dreiecke": 1448,
+  "bytes": 224408
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_vorn_beschaedigt",
+  "dreiecke": 1448,
+  "bytes": 224492
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_vorn_zerstoert",
+  "dreiecke": 2688,
+  "bytes": 221332
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_mitte",
+  "dreiecke": 1448,
+  "bytes": 224344
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_mitte_verwittert",
+  "dreiecke": 1448,
+  "bytes": 224416
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_mitte_beschaedigt",
+  "dreiecke": 1448,
+  "bytes": 224488
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_mitte_zerstoert",
+  "dreiecke": 2688,
+  "bytes": 221344
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_hinten",
+  "dreiecke": 1388,
+  "bytes": 219252
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_hinten_verwittert",
+  "dreiecke": 1388,
+  "bytes": 219320
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_hinten_beschaedigt",
+  "dreiecke": 1388,
+  "bytes": 219400
+ },
+ {
+  "name": "ls_block_schachtdeckel_kanal_rund_1x1_hinten_zerstoert",
+  "dreiecke": 2628,
+  "bytes": 216988
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_vorn",
+  "dreiecke": 776,
+  "bytes": 92336
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_vorn_verwittert",
+  "dreiecke": 776,
+  "bytes": 92404
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_vorn_beschaedigt",
+  "dreiecke": 776,
+  "bytes": 92496
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_vorn_zerstoert",
+  "dreiecke": 1108,
+  "bytes": 87892
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_mitte",
+  "dreiecke": 776,
+  "bytes": 92344
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_mitte_verwittert",
+  "dreiecke": 776,
+  "bytes": 92412
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_mitte_beschaedigt",
+  "dreiecke": 776,
+  "bytes": 92508
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_mitte_zerstoert",
+  "dreiecke": 1108,
+  "bytes": 87900
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_hinten",
+  "dreiecke": 588,
+  "bytes": 76800
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_hinten_verwittert",
+  "dreiecke": 588,
+  "bytes": 76868
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_hinten_beschaedigt",
+  "dreiecke": 588,
+  "bytes": 76960
+ },
+ {
+  "name": "ls_block_schachtdeckel_schacht_beton_1x1_hinten_zerstoert",
+  "dreiecke": 920,
+  "bytes": 72312
+ }
+]

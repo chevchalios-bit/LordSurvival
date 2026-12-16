@@ -1,0 +1,1442 @@
+[
+ {
+  "name": "ls_block_rolltor_stahl_3x3_mitte",
+  "dreiecke": 2060,
+  "bytes": 252776
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_mitte_verwittert",
+  "dreiecke": 2060,
+  "bytes": 254996
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_mitte_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 370672
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_mitte_zerstoert",
+  "dreiecke": 7252,
+  "bytes": 333276
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_vorn",
+  "dreiecke": 2060,
+  "bytes": 252764
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_vorn_verwittert",
+  "dreiecke": 2060,
+  "bytes": 254988
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_vorn_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 370660
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_vorn_zerstoert",
+  "dreiecke": 7252,
+  "bytes": 333252
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_hinten",
+  "dreiecke": 2060,
+  "bytes": 252804
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_hinten_verwittert",
+  "dreiecke": 2060,
+  "bytes": 255028
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_hinten_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 370704
+ },
+ {
+  "name": "ls_block_rolltor_stahl_3x3_hinten_zerstoert",
+  "dreiecke": 7252,
+  "bytes": 333292
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_mitte",
+  "dreiecke": 2196,
+  "bytes": 258208
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_mitte_verwittert",
+  "dreiecke": 2196,
+  "bytes": 260428
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_mitte_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 438100
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_mitte_zerstoert",
+  "dreiecke": 9088,
+  "bytes": 382308
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_vorn",
+  "dreiecke": 2196,
+  "bytes": 258196
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_vorn_verwittert",
+  "dreiecke": 2196,
+  "bytes": 260420
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_vorn_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 438088
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_vorn_zerstoert",
+  "dreiecke": 9088,
+  "bytes": 382284
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_hinten",
+  "dreiecke": 2196,
+  "bytes": 258236
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_hinten_verwittert",
+  "dreiecke": 2196,
+  "bytes": 260460
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_hinten_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 438132
+ },
+ {
+  "name": "ls_block_rolltor_stahl_4x3_hinten_zerstoert",
+  "dreiecke": 9088,
+  "bytes": 382324
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_mitte",
+  "dreiecke": 2356,
+  "bytes": 264676
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_mitte_verwittert",
+  "dreiecke": 2356,
+  "bytes": 266900
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_mitte_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 485904
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_mitte_zerstoert",
+  "dreiecke": 10248,
+  "bytes": 413588
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_vorn",
+  "dreiecke": 2356,
+  "bytes": 264668
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_vorn_verwittert",
+  "dreiecke": 2356,
+  "bytes": 266892
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_vorn_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 485896
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_vorn_zerstoert",
+  "dreiecke": 10248,
+  "bytes": 413564
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_hinten",
+  "dreiecke": 2356,
+  "bytes": 264708
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_hinten_verwittert",
+  "dreiecke": 2356,
+  "bytes": 266932
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_hinten_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 485936
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x3_hinten_zerstoert",
+  "dreiecke": 10248,
+  "bytes": 413608
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_mitte",
+  "dreiecke": 2452,
+  "bytes": 283048
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_mitte_verwittert",
+  "dreiecke": 2452,
+  "bytes": 285276
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_mitte_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 592984
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_mitte_zerstoert",
+  "dreiecke": 12324,
+  "bytes": 471104
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_vorn",
+  "dreiecke": 2452,
+  "bytes": 283040
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_vorn_verwittert",
+  "dreiecke": 2452,
+  "bytes": 285264
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_vorn_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 592972
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_vorn_zerstoert",
+  "dreiecke": 12324,
+  "bytes": 471080
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_hinten",
+  "dreiecke": 2452,
+  "bytes": 283080
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_hinten_verwittert",
+  "dreiecke": 2452,
+  "bytes": 285304
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_hinten_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 593012
+ },
+ {
+  "name": "ls_block_rolltor_stahl_5x4_hinten_zerstoert",
+  "dreiecke": 12324,
+  "bytes": 471120
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_mitte",
+  "dreiecke": 2588,
+  "bytes": 288476
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_mitte_verwittert",
+  "dreiecke": 2588,
+  "bytes": 290700
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_mitte_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 684604
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_mitte_zerstoert",
+  "dreiecke": 14480,
+  "bytes": 527436
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_vorn",
+  "dreiecke": 2588,
+  "bytes": 288464
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_vorn_verwittert",
+  "dreiecke": 2588,
+  "bytes": 290692
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_vorn_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 684596
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_vorn_zerstoert",
+  "dreiecke": 14480,
+  "bytes": 527408
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_hinten",
+  "dreiecke": 2588,
+  "bytes": 288508
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_hinten_verwittert",
+  "dreiecke": 2588,
+  "bytes": 290732
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_hinten_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 684636
+ },
+ {
+  "name": "ls_block_rolltor_stahl_6x4_hinten_zerstoert",
+  "dreiecke": 14480,
+  "bytes": 527452
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_mitte",
+  "dreiecke": 2636,
+  "bytes": 290556
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_mitte_verwittert",
+  "dreiecke": 2636,
+  "bytes": 292780
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_mitte_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 744144
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_mitte_zerstoert",
+  "dreiecke": 16148,
+  "bytes": 570340
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_vorn",
+  "dreiecke": 2636,
+  "bytes": 290544
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_vorn_verwittert",
+  "dreiecke": 2636,
+  "bytes": 292772
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_vorn_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 744136
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_vorn_zerstoert",
+  "dreiecke": 16148,
+  "bytes": 570316
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_hinten",
+  "dreiecke": 2636,
+  "bytes": 290588
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_hinten_verwittert",
+  "dreiecke": 2636,
+  "bytes": 292812
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_hinten_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 744176
+ },
+ {
+  "name": "ls_block_rolltor_stahl_7x4_hinten_zerstoert",
+  "dreiecke": 16148,
+  "bytes": 570356
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_mitte",
+  "dreiecke": 2060,
+  "bytes": 289840
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_mitte_verwittert",
+  "dreiecke": 2060,
+  "bytes": 291020
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_mitte_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 399648
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_mitte_zerstoert",
+  "dreiecke": 7232,
+  "bytes": 332372
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_vorn",
+  "dreiecke": 2060,
+  "bytes": 289828
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_vorn_verwittert",
+  "dreiecke": 2060,
+  "bytes": 291012
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_vorn_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 399636
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_vorn_zerstoert",
+  "dreiecke": 7232,
+  "bytes": 332348
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_hinten",
+  "dreiecke": 2060,
+  "bytes": 289868
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_hinten_verwittert",
+  "dreiecke": 2060,
+  "bytes": 291052
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_hinten_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 399680
+ },
+ {
+  "name": "ls_block_rolltor_alu_3x3_hinten_zerstoert",
+  "dreiecke": 7232,
+  "bytes": 332388
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_mitte",
+  "dreiecke": 2196,
+  "bytes": 312828
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_mitte_verwittert",
+  "dreiecke": 2196,
+  "bytes": 314008
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_mitte_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 481100
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_mitte_zerstoert",
+  "dreiecke": 8768,
+  "bytes": 373076
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_vorn",
+  "dreiecke": 2196,
+  "bytes": 312816
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_vorn_verwittert",
+  "dreiecke": 2196,
+  "bytes": 314000
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_vorn_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 481088
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_vorn_zerstoert",
+  "dreiecke": 8768,
+  "bytes": 373052
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_hinten",
+  "dreiecke": 2196,
+  "bytes": 312856
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_hinten_verwittert",
+  "dreiecke": 2196,
+  "bytes": 314040
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_hinten_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 481128
+ },
+ {
+  "name": "ls_block_rolltor_alu_4x3_hinten_zerstoert",
+  "dreiecke": 8768,
+  "bytes": 373092
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_mitte",
+  "dreiecke": 2356,
+  "bytes": 336824
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_mitte_verwittert",
+  "dreiecke": 2356,
+  "bytes": 338008
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_mitte_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 543412
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_mitte_zerstoert",
+  "dreiecke": 10048,
+  "bytes": 408536
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_vorn",
+  "dreiecke": 2356,
+  "bytes": 336816
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_vorn_verwittert",
+  "dreiecke": 2356,
+  "bytes": 338000
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_vorn_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 543400
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_vorn_zerstoert",
+  "dreiecke": 10048,
+  "bytes": 408512
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_hinten",
+  "dreiecke": 2356,
+  "bytes": 336856
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_hinten_verwittert",
+  "dreiecke": 2356,
+  "bytes": 338040
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_hinten_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 543440
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x3_hinten_zerstoert",
+  "dreiecke": 10048,
+  "bytes": 408552
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_mitte",
+  "dreiecke": 2452,
+  "bytes": 355196
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_mitte_verwittert",
+  "dreiecke": 2452,
+  "bytes": 356380
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_mitte_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 650484
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_mitte_zerstoert",
+  "dreiecke": 12504,
+  "bytes": 475624
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_vorn",
+  "dreiecke": 2452,
+  "bytes": 355184
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_vorn_verwittert",
+  "dreiecke": 2452,
+  "bytes": 356368
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_vorn_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 650476
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_vorn_zerstoert",
+  "dreiecke": 12504,
+  "bytes": 475600
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_hinten",
+  "dreiecke": 2452,
+  "bytes": 355224
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_hinten_verwittert",
+  "dreiecke": 2452,
+  "bytes": 356412
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_hinten_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 650516
+ },
+ {
+  "name": "ls_block_rolltor_alu_5x4_hinten_zerstoert",
+  "dreiecke": 12504,
+  "bytes": 475640
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_mitte",
+  "dreiecke": 2588,
+  "bytes": 369428
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_mitte_verwittert",
+  "dreiecke": 2588,
+  "bytes": 370608
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_mitte_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 753428
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_mitte_zerstoert",
+  "dreiecke": 14660,
+  "bytes": 531572
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_vorn",
+  "dreiecke": 2588,
+  "bytes": 369416
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_vorn_verwittert",
+  "dreiecke": 2588,
+  "bytes": 370600
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_vorn_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 753416
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_vorn_zerstoert",
+  "dreiecke": 14660,
+  "bytes": 531544
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_hinten",
+  "dreiecke": 2588,
+  "bytes": 369460
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_hinten_verwittert",
+  "dreiecke": 2588,
+  "bytes": 370640
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_hinten_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 753456
+ },
+ {
+  "name": "ls_block_rolltor_alu_6x4_hinten_zerstoert",
+  "dreiecke": 14660,
+  "bytes": 531584
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_mitte",
+  "dreiecke": 2636,
+  "bytes": 389064
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_mitte_verwittert",
+  "dreiecke": 2636,
+  "bytes": 390252
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_mitte_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 827500
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_mitte_zerstoert",
+  "dreiecke": 16088,
+  "bytes": 568812
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_vorn",
+  "dreiecke": 2636,
+  "bytes": 389056
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_vorn_verwittert",
+  "dreiecke": 2636,
+  "bytes": 390240
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_vorn_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 827492
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_vorn_zerstoert",
+  "dreiecke": 16088,
+  "bytes": 568788
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_hinten",
+  "dreiecke": 2636,
+  "bytes": 389096
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_hinten_verwittert",
+  "dreiecke": 2636,
+  "bytes": 390280
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_hinten_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 827532
+ },
+ {
+  "name": "ls_block_rolltor_alu_7x4_hinten_zerstoert",
+  "dreiecke": 16088,
+  "bytes": 568828
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_mitte",
+  "dreiecke": 2060,
+  "bytes": 252816
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_mitte_verwittert",
+  "dreiecke": 2060,
+  "bytes": 247964
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_mitte_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 339448
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_mitte_zerstoert",
+  "dreiecke": 6672,
+  "bytes": 316768
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_vorn",
+  "dreiecke": 2060,
+  "bytes": 252804
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_vorn_verwittert",
+  "dreiecke": 2060,
+  "bytes": 247956
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_vorn_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 339440
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_vorn_zerstoert",
+  "dreiecke": 6672,
+  "bytes": 316744
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_hinten",
+  "dreiecke": 2060,
+  "bytes": 252844
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_hinten_verwittert",
+  "dreiecke": 2060,
+  "bytes": 247996
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_hinten_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 339480
+ },
+ {
+  "name": "ls_block_rolltor_industrie_3x3_hinten_zerstoert",
+  "dreiecke": 6672,
+  "bytes": 316784
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_mitte",
+  "dreiecke": 2196,
+  "bytes": 258248
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_mitte_verwittert",
+  "dreiecke": 2196,
+  "bytes": 253396
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_mitte_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 394776
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_mitte_zerstoert",
+  "dreiecke": 8308,
+  "bytes": 360764
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_vorn",
+  "dreiecke": 2196,
+  "bytes": 258236
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_vorn_verwittert",
+  "dreiecke": 2196,
+  "bytes": 253388
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_vorn_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 394768
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_vorn_zerstoert",
+  "dreiecke": 8308,
+  "bytes": 360740
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_hinten",
+  "dreiecke": 2196,
+  "bytes": 258276
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_hinten_verwittert",
+  "dreiecke": 2196,
+  "bytes": 253428
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_hinten_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 394808
+ },
+ {
+  "name": "ls_block_rolltor_industrie_4x3_hinten_zerstoert",
+  "dreiecke": 8308,
+  "bytes": 360780
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_mitte",
+  "dreiecke": 2356,
+  "bytes": 264716
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_mitte_verwittert",
+  "dreiecke": 2356,
+  "bytes": 259868
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_mitte_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 434520
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_mitte_zerstoert",
+  "dreiecke": 9448,
+  "bytes": 392312
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_vorn",
+  "dreiecke": 2356,
+  "bytes": 264708
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_vorn_verwittert",
+  "dreiecke": 2356,
+  "bytes": 259860
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_vorn_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 434512
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_vorn_zerstoert",
+  "dreiecke": 9448,
+  "bytes": 392284
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_hinten",
+  "dreiecke": 2356,
+  "bytes": 264748
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_hinten_verwittert",
+  "dreiecke": 2356,
+  "bytes": 259900
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_hinten_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 434552
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x3_hinten_zerstoert",
+  "dreiecke": 9448,
+  "bytes": 392328
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_mitte",
+  "dreiecke": 2452,
+  "bytes": 283088
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_mitte_verwittert",
+  "dreiecke": 2452,
+  "bytes": 275580
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_mitte_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 522304
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_mitte_zerstoert",
+  "dreiecke": 11084,
+  "bytes": 437584
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_vorn",
+  "dreiecke": 2452,
+  "bytes": 283080
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_vorn_verwittert",
+  "dreiecke": 2452,
+  "bytes": 275568
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_vorn_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 522292
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_vorn_zerstoert",
+  "dreiecke": 11084,
+  "bytes": 437556
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_hinten",
+  "dreiecke": 2452,
+  "bytes": 283120
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_hinten_verwittert",
+  "dreiecke": 2452,
+  "bytes": 275608
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_hinten_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 522336
+ },
+ {
+  "name": "ls_block_rolltor_industrie_5x4_hinten_zerstoert",
+  "dreiecke": 11084,
+  "bytes": 437600
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_mitte",
+  "dreiecke": 2588,
+  "bytes": 288516
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_mitte_verwittert",
+  "dreiecke": 2588,
+  "bytes": 281004
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_mitte_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 597292
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_mitte_zerstoert",
+  "dreiecke": 12280,
+  "bytes": 468572
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_vorn",
+  "dreiecke": 2588,
+  "bytes": 288504
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_vorn_verwittert",
+  "dreiecke": 2588,
+  "bytes": 280996
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_vorn_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 597284
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_vorn_zerstoert",
+  "dreiecke": 12280,
+  "bytes": 468544
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_hinten",
+  "dreiecke": 2588,
+  "bytes": 288548
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_hinten_verwittert",
+  "dreiecke": 2588,
+  "bytes": 281036
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_hinten_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 597324
+ },
+ {
+  "name": "ls_block_rolltor_industrie_6x4_hinten_zerstoert",
+  "dreiecke": 12280,
+  "bytes": 468588
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_mitte",
+  "dreiecke": 2636,
+  "bytes": 290596
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_mitte_verwittert",
+  "dreiecke": 2636,
+  "bytes": 283084
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_mitte_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 645744
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_mitte_zerstoert",
+  "dreiecke": 14148,
+  "bytes": 517668
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_vorn",
+  "dreiecke": 2636,
+  "bytes": 290584
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_vorn_verwittert",
+  "dreiecke": 2636,
+  "bytes": 283076
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_vorn_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 645732
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_vorn_zerstoert",
+  "dreiecke": 14148,
+  "bytes": 517640
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_hinten",
+  "dreiecke": 2636,
+  "bytes": 290628
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_hinten_verwittert",
+  "dreiecke": 2636,
+  "bytes": 283116
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_hinten_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 645776
+ },
+ {
+  "name": "ls_block_rolltor_industrie_7x4_hinten_zerstoert",
+  "dreiecke": 14148,
+  "bytes": 517684
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_mitte",
+  "dreiecke": 2060,
+  "bytes": 285632
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_mitte_verwittert",
+  "dreiecke": 2060,
+  "bytes": 286996
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_mitte_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 442996
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_mitte_zerstoert",
+  "dreiecke": 8472,
+  "bytes": 367484
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_vorn",
+  "dreiecke": 2060,
+  "bytes": 285620
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_vorn_verwittert",
+  "dreiecke": 2060,
+  "bytes": 286988
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_vorn_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 442984
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_vorn_zerstoert",
+  "dreiecke": 8472,
+  "bytes": 367460
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_hinten",
+  "dreiecke": 2060,
+  "bytes": 285664
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_hinten_verwittert",
+  "dreiecke": 2060,
+  "bytes": 287028
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_hinten_beschaedigt",
+  "dreiecke": 2060,
+  "bytes": 443024
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_3x3_hinten_zerstoert",
+  "dreiecke": 8472,
+  "bytes": 367500
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_mitte",
+  "dreiecke": 2196,
+  "bytes": 299836
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_mitte_verwittert",
+  "dreiecke": 2196,
+  "bytes": 301204
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_mitte_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 539352
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_mitte_zerstoert",
+  "dreiecke": 10568,
+  "bytes": 422300
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_vorn",
+  "dreiecke": 2196,
+  "bytes": 299828
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_vorn_verwittert",
+  "dreiecke": 2196,
+  "bytes": 301192
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_vorn_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 539340
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_vorn_zerstoert",
+  "dreiecke": 10568,
+  "bytes": 422276
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_hinten",
+  "dreiecke": 2196,
+  "bytes": 299868
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_hinten_verwittert",
+  "dreiecke": 2196,
+  "bytes": 301232
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_hinten_beschaedigt",
+  "dreiecke": 2196,
+  "bytes": 539384
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_4x3_hinten_zerstoert",
+  "dreiecke": 10568,
+  "bytes": 422316
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_mitte",
+  "dreiecke": 2356,
+  "bytes": 315060
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_mitte_verwittert",
+  "dreiecke": 2356,
+  "bytes": 316428
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_mitte_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 609016
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_mitte_zerstoert",
+  "dreiecke": 11988,
+  "bytes": 460520
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_vorn",
+  "dreiecke": 2356,
+  "bytes": 315052
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_vorn_verwittert",
+  "dreiecke": 2356,
+  "bytes": 316420
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_vorn_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 609008
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_vorn_zerstoert",
+  "dreiecke": 11988,
+  "bytes": 460492
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_hinten",
+  "dreiecke": 2356,
+  "bytes": 315092
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_hinten_verwittert",
+  "dreiecke": 2356,
+  "bytes": 316460
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_hinten_beschaedigt",
+  "dreiecke": 2356,
+  "bytes": 609048
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x3_hinten_zerstoert",
+  "dreiecke": 11988,
+  "bytes": 460536
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_mitte",
+  "dreiecke": 2452,
+  "bytes": 337880
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_mitte_verwittert",
+  "dreiecke": 2452,
+  "bytes": 339244
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_mitte_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 748252
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_mitte_zerstoert",
+  "dreiecke": 14784,
+  "bytes": 536944
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_vorn",
+  "dreiecke": 2452,
+  "bytes": 337868
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_vorn_verwittert",
+  "dreiecke": 2452,
+  "bytes": 339236
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_vorn_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 748244
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_vorn_zerstoert",
+  "dreiecke": 14784,
+  "bytes": 536920
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_hinten",
+  "dreiecke": 2452,
+  "bytes": 337908
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_hinten_verwittert",
+  "dreiecke": 2452,
+  "bytes": 339276
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_hinten_beschaedigt",
+  "dreiecke": 2452,
+  "bytes": 748284
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_5x4_hinten_zerstoert",
+  "dreiecke": 14784,
+  "bytes": 536960
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_mitte",
+  "dreiecke": 2588,
+  "bytes": 347724
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_mitte_verwittert",
+  "dreiecke": 2588,
+  "bytes": 349088
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_mitte_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 875036
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_mitte_zerstoert",
+  "dreiecke": 18020,
+  "bytes": 620492
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_vorn",
+  "dreiecke": 2588,
+  "bytes": 347712
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_vorn_verwittert",
+  "dreiecke": 2588,
+  "bytes": 349080
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_vorn_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 875024
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_vorn_zerstoert",
+  "dreiecke": 18020,
+  "bytes": 620468
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_hinten",
+  "dreiecke": 2588,
+  "bytes": 347752
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_hinten_verwittert",
+  "dreiecke": 2588,
+  "bytes": 349120
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_hinten_beschaedigt",
+  "dreiecke": 2588,
+  "bytes": 875064
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_6x4_hinten_zerstoert",
+  "dreiecke": 18020,
+  "bytes": 620508
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_mitte",
+  "dreiecke": 2636,
+  "bytes": 358584
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_mitte_verwittert",
+  "dreiecke": 2636,
+  "bytes": 359952
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_mitte_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 961504
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_mitte_zerstoert",
+  "dreiecke": 19928,
+  "bytes": 669444
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_vorn",
+  "dreiecke": 2636,
+  "bytes": 358576
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_vorn_verwittert",
+  "dreiecke": 2636,
+  "bytes": 359944
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_vorn_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 961496
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_vorn_zerstoert",
+  "dreiecke": 19928,
+  "bytes": 669420
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_hinten",
+  "dreiecke": 2636,
+  "bytes": 358616
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_hinten_verwittert",
+  "dreiecke": 2636,
+  "bytes": 359984
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_hinten_beschaedigt",
+  "dreiecke": 2636,
+  "bytes": 961536
+ },
+ {
+  "name": "ls_block_rolltor_dunkel_7x4_hinten_zerstoert",
+  "dreiecke": 19928,
+  "bytes": 669460
+ }
+]

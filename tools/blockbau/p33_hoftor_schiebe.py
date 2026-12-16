@@ -171,7 +171,7 @@ def baue(v, w, lage, zust, out):
     anims = [dict(name="open", node="blatt", path="translation", times=[k * T for k in ks], values=vals),
              dict(name="close", node="blatt", path="translation", times=[k * T for k in ks], values=vals[::-1])]
     return write_glb(os.path.join(out, nm + ".glb"), nm, R, parts={"blatt": B}, part_t={"blatt": [x0b, 0.0, zc]}, anims=anims,
-                     extras=dict(extras, funktion="animiert", clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=False))
+                     extras=dict(extras, funktion="animiert", clips=["open", "close"], ruhelage="zu", dauer_s=T, braucht_strom=False, strom_fallback="keiner", verbrauch_w=0))
 
 
 if __name__ == "__main__":

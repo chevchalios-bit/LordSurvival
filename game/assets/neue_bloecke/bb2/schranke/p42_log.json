@@ -1,0 +1,962 @@
+[
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_mitte",
+  "dreiecke": 320,
+  "bytes": 51940
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_mitte_verwittert",
+  "dreiecke": 320,
+  "bytes": 52016
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_mitte_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 52024
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_mitte_zerstoert",
+  "dreiecke": 537,
+  "bytes": 36532
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_vorn",
+  "dreiecke": 320,
+  "bytes": 51932
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_vorn_verwittert",
+  "dreiecke": 320,
+  "bytes": 52008
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_vorn_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 52012
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_vorn_zerstoert",
+  "dreiecke": 509,
+  "bytes": 35384
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_hinten",
+  "dreiecke": 320,
+  "bytes": 51952
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_hinten_verwittert",
+  "dreiecke": 320,
+  "bytes": 52028
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_hinten_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 52032
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_2x1_hinten_zerstoert",
+  "dreiecke": 509,
+  "bytes": 35404
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_mitte",
+  "dreiecke": 320,
+  "bytes": 63216
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_mitte_verwittert",
+  "dreiecke": 320,
+  "bytes": 63292
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_mitte_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 63300
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_mitte_zerstoert",
+  "dreiecke": 621,
+  "bytes": 39928
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_vorn",
+  "dreiecke": 320,
+  "bytes": 63208
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_vorn_verwittert",
+  "dreiecke": 320,
+  "bytes": 63284
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_vorn_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 63288
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_vorn_zerstoert",
+  "dreiecke": 677,
+  "bytes": 42156
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_hinten",
+  "dreiecke": 320,
+  "bytes": 63228
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_hinten_verwittert",
+  "dreiecke": 320,
+  "bytes": 63304
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_hinten_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 63312
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_3x1_hinten_zerstoert",
+  "dreiecke": 677,
+  "bytes": 42180
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_mitte",
+  "dreiecke": 320,
+  "bytes": 74496
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_mitte_verwittert",
+  "dreiecke": 320,
+  "bytes": 74572
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_mitte_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 74580
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_mitte_zerstoert",
+  "dreiecke": 901,
+  "bytes": 51200
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_vorn",
+  "dreiecke": 320,
+  "bytes": 74488
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_vorn_verwittert",
+  "dreiecke": 320,
+  "bytes": 74564
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_vorn_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 74572
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_vorn_zerstoert",
+  "dreiecke": 873,
+  "bytes": 50056
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_hinten",
+  "dreiecke": 320,
+  "bytes": 74508
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_hinten_verwittert",
+  "dreiecke": 320,
+  "bytes": 74584
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_hinten_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 74592
+ },
+ {
+  "name": "ls_block_schranke_schlagbaum_4x1_hinten_zerstoert",
+  "dreiecke": 789,
+  "bytes": 46692
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_mitte",
+  "dreiecke": 320,
+  "bytes": 49668
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_mitte_verwittert",
+  "dreiecke": 320,
+  "bytes": 49744
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_mitte_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 49748
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_mitte_zerstoert",
+  "dreiecke": 565,
+  "bytes": 37640
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_vorn",
+  "dreiecke": 320,
+  "bytes": 49648
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_vorn_verwittert",
+  "dreiecke": 320,
+  "bytes": 49724
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_vorn_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 49728
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_vorn_zerstoert",
+  "dreiecke": 509,
+  "bytes": 35372
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_hinten",
+  "dreiecke": 320,
+  "bytes": 49668
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_hinten_verwittert",
+  "dreiecke": 320,
+  "bytes": 49744
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_hinten_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 49748
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_2x1_hinten_zerstoert",
+  "dreiecke": 509,
+  "bytes": 35396
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_mitte",
+  "dreiecke": 320,
+  "bytes": 58692
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_mitte_verwittert",
+  "dreiecke": 320,
+  "bytes": 58768
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_mitte_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 58772
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_mitte_zerstoert",
+  "dreiecke": 649,
+  "bytes": 41020
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_vorn",
+  "dreiecke": 320,
+  "bytes": 58672
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_vorn_verwittert",
+  "dreiecke": 320,
+  "bytes": 58748
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_vorn_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 58752
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_vorn_zerstoert",
+  "dreiecke": 621,
+  "bytes": 39884
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_hinten",
+  "dreiecke": 320,
+  "bytes": 58692
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_hinten_verwittert",
+  "dreiecke": 320,
+  "bytes": 58768
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_hinten_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 58772
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_3x1_hinten_zerstoert",
+  "dreiecke": 621,
+  "bytes": 39912
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_mitte",
+  "dreiecke": 320,
+  "bytes": 67716
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_mitte_verwittert",
+  "dreiecke": 320,
+  "bytes": 67792
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_mitte_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 67796
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_mitte_zerstoert",
+  "dreiecke": 733,
+  "bytes": 44412
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_vorn",
+  "dreiecke": 320,
+  "bytes": 67696
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_vorn_verwittert",
+  "dreiecke": 320,
+  "bytes": 67772
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_vorn_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 67776
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_vorn_zerstoert",
+  "dreiecke": 817,
+  "bytes": 47788
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_hinten",
+  "dreiecke": 320,
+  "bytes": 67716
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_hinten_verwittert",
+  "dreiecke": 320,
+  "bytes": 67792
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_hinten_beschaedigt",
+  "dreiecke": 320,
+  "bytes": 67796
+ },
+ {
+  "name": "ls_block_schranke_parkhaus_4x1_hinten_zerstoert",
+  "dreiecke": 677,
+  "bytes": 42164
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_mitte",
+  "dreiecke": 416,
+  "bytes": 74232
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 74308
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 74312
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_mitte_zerstoert",
+  "dreiecke": 649,
+  "bytes": 45464
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_vorn",
+  "dreiecke": 416,
+  "bytes": 74220
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 74300
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 74300
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_vorn_zerstoert",
+  "dreiecke": 677,
+  "bytes": 46580
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_hinten",
+  "dreiecke": 416,
+  "bytes": 74244
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 74320
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 74324
+ },
+ {
+  "name": "ls_block_schranke_bahn_2x1_hinten_zerstoert",
+  "dreiecke": 677,
+  "bytes": 46600
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_mitte",
+  "dreiecke": 416,
+  "bytes": 85504
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 85580
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 85584
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_mitte_zerstoert",
+  "dreiecke": 817,
+  "bytes": 52240
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_vorn",
+  "dreiecke": 416,
+  "bytes": 85496
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 85572
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 85576
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_vorn_zerstoert",
+  "dreiecke": 873,
+  "bytes": 54476
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_hinten",
+  "dreiecke": 416,
+  "bytes": 85516
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 85592
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 85600
+ },
+ {
+  "name": "ls_block_schranke_bahn_3x1_hinten_zerstoert",
+  "dreiecke": 761,
+  "bytes": 49988
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_mitte",
+  "dreiecke": 416,
+  "bytes": 96788
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 96864
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 96868
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_mitte_zerstoert",
+  "dreiecke": 1013,
+  "bytes": 60132
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_vorn",
+  "dreiecke": 416,
+  "bytes": 96780
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 96856
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 96856
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_vorn_zerstoert",
+  "dreiecke": 873,
+  "bytes": 54480
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_hinten",
+  "dreiecke": 416,
+  "bytes": 96800
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 96876
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 96876
+ },
+ {
+  "name": "ls_block_schranke_bahn_4x1_hinten_zerstoert",
+  "dreiecke": 929,
+  "bytes": 56756
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_mitte",
+  "dreiecke": 416,
+  "bytes": 108064
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 108140
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 108144
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_mitte_zerstoert",
+  "dreiecke": 1069,
+  "bytes": 62388
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_vorn",
+  "dreiecke": 416,
+  "bytes": 108056
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 108132
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 108136
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_vorn_zerstoert",
+  "dreiecke": 1069,
+  "bytes": 62372
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_hinten",
+  "dreiecke": 416,
+  "bytes": 108076
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 108152
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 108160
+ },
+ {
+  "name": "ls_block_schranke_bahn_5x1_hinten_zerstoert",
+  "dreiecke": 1153,
+  "bytes": 65780
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_mitte",
+  "dreiecke": 416,
+  "bytes": 86544
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 86620
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 86624
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_mitte_zerstoert",
+  "dreiecke": 641,
+  "bytes": 49888
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_vorn",
+  "dreiecke": 416,
+  "bytes": 86536
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 86616
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 86620
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_vorn_zerstoert",
+  "dreiecke": 773,
+  "bytes": 59896
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_hinten",
+  "dreiecke": 416,
+  "bytes": 86556
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 86632
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 86640
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_2x1_hinten_zerstoert",
+  "dreiecke": 773,
+  "bytes": 59920
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_mitte",
+  "dreiecke": 416,
+  "bytes": 119916
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 119996
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 120000
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_mitte_zerstoert",
+  "dreiecke": 993,
+  "bytes": 76584
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_vorn",
+  "dreiecke": 416,
+  "bytes": 119912
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 119988
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 119992
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_vorn_zerstoert",
+  "dreiecke": 905,
+  "bytes": 69904
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_hinten",
+  "dreiecke": 416,
+  "bytes": 119932
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 120008
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 120016
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_3x1_hinten_zerstoert",
+  "dreiecke": 817,
+  "bytes": 63252
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_mitte",
+  "dreiecke": 416,
+  "bytes": 153288
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_mitte_verwittert",
+  "dreiecke": 416,
+  "bytes": 153364
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_mitte_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 153368
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_mitte_zerstoert",
+  "dreiecke": 1125,
+  "bytes": 86596
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_vorn",
+  "dreiecke": 416,
+  "bytes": 153280
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_vorn_verwittert",
+  "dreiecke": 416,
+  "bytes": 153360
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_vorn_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 153364
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_vorn_zerstoert",
+  "dreiecke": 1037,
+  "bytes": 79916
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_hinten",
+  "dreiecke": 416,
+  "bytes": 153300
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_hinten_verwittert",
+  "dreiecke": 416,
+  "bytes": 153376
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_hinten_beschaedigt",
+  "dreiecke": 416,
+  "bytes": 153384
+ },
+ {
+  "name": "ls_block_schranke_kontrollpunkt_4x1_hinten_zerstoert",
+  "dreiecke": 1213,
+  "bytes": 93272
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_mitte",
+  "dreiecke": 124,
+  "bytes": 44580
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_mitte_verwittert",
+  "dreiecke": 124,
+  "bytes": 44656
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_mitte_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 44660
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_mitte_zerstoert",
+  "dreiecke": 385,
+  "bytes": 28016
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_vorn",
+  "dreiecke": 124,
+  "bytes": 44568
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_vorn_verwittert",
+  "dreiecke": 124,
+  "bytes": 44644
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_vorn_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 44644
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_vorn_zerstoert",
+  "dreiecke": 441,
+  "bytes": 30256
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_hinten",
+  "dreiecke": 124,
+  "bytes": 44588
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_hinten_verwittert",
+  "dreiecke": 124,
+  "bytes": 44664
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_hinten_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 44668
+ },
+ {
+  "name": "ls_block_schranke_hand_2x1_hinten_zerstoert",
+  "dreiecke": 441,
+  "bytes": 30280
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_mitte",
+  "dreiecke": 124,
+  "bytes": 55860
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_mitte_verwittert",
+  "dreiecke": 124,
+  "bytes": 55936
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_mitte_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 55940
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_mitte_zerstoert",
+  "dreiecke": 525,
+  "bytes": 33660
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_vorn",
+  "dreiecke": 124,
+  "bytes": 55848
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_vorn_verwittert",
+  "dreiecke": 124,
+  "bytes": 55928
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_vorn_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 55928
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_vorn_zerstoert",
+  "dreiecke": 469,
+  "bytes": 31392
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_hinten",
+  "dreiecke": 124,
+  "bytes": 55868
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_hinten_verwittert",
+  "dreiecke": 124,
+  "bytes": 55944
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_hinten_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 55948
+ },
+ {
+  "name": "ls_block_schranke_hand_3x1_hinten_zerstoert",
+  "dreiecke": 581,
+  "bytes": 35920
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_mitte",
+  "dreiecke": 124,
+  "bytes": 67144
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_mitte_verwittert",
+  "dreiecke": 124,
+  "bytes": 67220
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_mitte_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 67224
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_mitte_zerstoert",
+  "dreiecke": 609,
+  "bytes": 37048
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_vorn",
+  "dreiecke": 124,
+  "bytes": 67132
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_vorn_verwittert",
+  "dreiecke": 124,
+  "bytes": 67208
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_vorn_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 67212
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_vorn_zerstoert",
+  "dreiecke": 581,
+  "bytes": 35904
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_hinten",
+  "dreiecke": 124,
+  "bytes": 67152
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_hinten_verwittert",
+  "dreiecke": 124,
+  "bytes": 67228
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_hinten_beschaedigt",
+  "dreiecke": 124,
+  "bytes": 67232
+ },
+ {
+  "name": "ls_block_schranke_hand_4x1_hinten_zerstoert",
+  "dreiecke": 581,
+  "bytes": 35924
+ }
+]
