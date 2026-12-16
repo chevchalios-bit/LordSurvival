@@ -354,7 +354,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                     mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and not stone and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
                     if at_mat is not None: mt = at_mat
                     D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[], S=[]))
-                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3); D_["S"].extend([d["S"][int(tri[0])] if d.get("S") and d["S"][int(tri[0])] is not None else ((-2, -2) if (at_mat is not None and ATLAS["var"]) else None)] * 3)
+                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3); D_["S"].extend([d["S"][int(tri[0])] if d.get("S") and d["S"][int(tri[0])] is not None else ((-2, -2) if (at_mat is not None and ATLAS["var"]) else ((-2, -3) if (at_mat is not None and mat.name.startswith("ls_innenputz")) else None))] * 3)
             items = [(mt, sd, d) for (mt, sd), d in acc.items()]
         for mat, sd, d in items:
             P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)

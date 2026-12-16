@@ -161,3 +161,10 @@ Spielnachweis: `wandset_stein.gdshader` + `WandsetStein.BodenHoehe` (in LandWate
 - Ankerkonen am Tafelraster (0,83 x 0,625 m, Weltkoordinaten); Rostlaeufer nur ca. 30 %, Laenge 0,08-0,58 m und Staerke zufaellig.
 - Feuchtesockel: `sockel_y` aus `Landscape.HeightAt` je Meshinstanz (Vorschau ohne Welt: 0).
 - Offen: Kantenabplatzungen als Geometrie, Echtfoto-Links/Tafel, Release-Messung, volle Suite. Selbstnote 6,5, nicht freigegeben.
+
+## Nachtrag v16 (16.12.) – Klinker-Rueckseite (Hintermauerwerk/Innenputz)
+Quellenpruefung: gesucht `_quellen\texturen` (Plaster001 CC0 ist die einzige lokale CC0-Putzquelle), gefunden Plaster001; Entscheidung: kein Download, Textur nur als Hochpass (Feinkorn), Farbe und Wolken aus Weltkoordinaten.
+Spielnachweis: GLB-Flaechen `ls_innenputz*` tragen UV2 (0,-3); `wandset_stein.gdshader` bildet sie in Weltkoordinaten ab (gespiegelte Wiederholung, Periode ca. 2,7 m, nahtlos), Bilder `bilder_wandsets_v3/klinker_v8_rueckseite_*.png`; NeueBloeckeTest+MusterhausTest 41 bestanden, 0 FEHLER. 48 Klinker-heil-GLBs neu gebaut.
+- Vorher: Blockweise gekachelter grauer Putz mit sichtbaren Naehten (Spielbild kl_rueck). Nachher: durchgehender warmer Putz ohne 1-m-Raster, ohne Naht.
+- Offen: Rueckseite ist noch glatt (kein Schmutz/Feuchte, kein Tapetenrest), Spiegelsymmetrie im Feinkorn bei Streiflicht schwach erkennbar; Release-Messung, volle Suite. Selbstnote 6,5, nicht freigegeben.
+Master v19 Kap. 04d/13d.

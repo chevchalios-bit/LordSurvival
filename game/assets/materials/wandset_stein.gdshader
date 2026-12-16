@@ -19,6 +19,7 @@ uniform int tile_per_row = 7;
 varying flat vec3 skey;
 varying flat float ist_stein;
 varying flat float ist_kachel;
+varying flat float ist_rueck;
 varying vec3 wpos;
 varying vec3 wnrm;
 varying flat float tile_c0_f;
@@ -38,6 +39,8 @@ float h31(vec3 p) {
 	return fract((p.x + p.y) * p.z);
 }
 
+vec2 mirr(vec2 w) { return 1.0 - abs(1.0 - 2.0 * fract(w * 0.5)); }   // gespiegelte Wiederholung: nie eine Naht, auch bei nicht kachelbarer Zelle
+
 float vn(vec3 p) {
 	vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	float a = h31(i), b = h31(i + vec3(1,0,0)), c = h31(i + vec3(0,1,0)), d = h31(i + vec3(1,1,0));
@@ -49,7 +52,8 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	ist_stein = UV2.y > -0.5 ? 1.0 : 0.0;
-	ist_kachel = UV2.y < -1.5 ? 1.0 : 0.0;
+	ist_kachel = (UV2.y < -1.5 && UV2.y > -2.5) ? 1.0 : 0.0;
+	ist_rueck = UV2.y < -2.5 ? 1.0 : 0.0;
 	{
 		vec2 pp = UV * atlas_px;
 		int cc = int(floor((pp.y - tile_y0) / tile_px)) * tile_per_row + int(floor(pp.x / tile_px));
@@ -59,7 +63,7 @@ void vertex() {
 	float lage = UV2.y;
 	float off = mod(lage, 2.0) > 0.5 ? 0.125 : 0.0;
 	vec3 loc = vec3(-0.75 + off + 0.25 * k, (lage + 0.5) / 12.0, 0.0);
-	skey = ist_kachel > 0.5 ? MODEL_MATRIX[3].xyz : (MODEL_MATRIX * vec4(loc, 1.0)).xyz;
+	skey = (ist_kachel > 0.5 || ist_rueck > 0.5) ? MODEL_MATRIX[3].xyz : (MODEL_MATRIX * vec4(loc, 1.0)).xyz;
 }
 
 void fragment() {
@@ -100,6 +104,23 @@ void fragment() {
 	}
 	vec2 dx = dFdx(UV);
 	vec2 dy = dFdy(UV);
+	float rueck_ton = 1.0;
+	if (ist_rueck > 0.5) {
+		// Rueckseite (Innenputz/Hintermauerwerk): Kachel in Weltkoordinaten abgebildet -> laeuft ueber Blockgrenzen, Periode ~3 m statt 1 m
+		vec3 anr = abs(wnrm);
+		vec2 wr = anr.z > 0.5 ? vec2(wpos.x, -wpos.y) : (anr.x > 0.5 ? vec2(wpos.z, -wpos.y) : vec2(wpos.x, wpos.z));
+		vec2 wq = wr * vec2(0.74, 0.62) + vec2(0.13, 0.57);
+		vec2 wq2 = wr * vec2(0.46, 0.54) + vec2(0.71, 0.29);
+		int cr = int(tile_c0_f);
+		vec2 orgr = vec2(float(cr % tile_per_row), float(cr / tile_per_row)) * tile_px + vec2(0.0, tile_y0) + vec2(8.0);
+		uv = (orgr + vec2(24.0) + mirr(wq) * 208.0) / atlas_px;
+		dx = dFdx(wq) * 208.0 / atlas_px; dy = dFdy(wq) * 208.0 / atlas_px;
+		// Hochpass: nur Feinkorn der Textur (Mittelwert aus 4 versetzten Proben abziehen), Farbe kommt vom warmen Grundton
+		vec2 o = vec2(22.0) / atlas_px;
+		float l0 = dot(textureGrad(alb, uv, dx, dy).rgb, vec3(0.333));
+		float lb = 0.25 * (dot(textureGrad(alb, uv + vec2(o.x, o.y), dx, dy).rgb, vec3(0.333)) + dot(textureGrad(alb, uv - vec2(o.x, o.y), dx, dy).rgb, vec3(0.333)) + dot(textureGrad(alb, uv + vec2(o.x, -o.y), dx, dy).rgb, vec3(0.333)) + dot(textureGrad(alb, uv - vec2(o.x, -o.y), dx, dy).rgb, vec3(0.333)));
+		rueck_ton = clamp(1.0 + (l0 - lb) * 1.0, 0.75, 1.25);
+	}
 	vec3 col_ = textureGrad(alb, uv, dx, dy).rgb;
 	if (ist_kachel > 0.5 && tile_nv > 1) {
 		// Anti-Kachel: zweite Probe der Grundkachel in Weltkoordinaten (anderer Massstab, gedreht) -> grosse Hell-/Dunkelstruktur ohne Blockraster
@@ -113,6 +134,11 @@ void fragment() {
 		vec3 dt = textureGrad(alb, uvd, dFdx(w) * 256.0 / atlas_px, dFdy(w) * 256.0 / atlas_px).rgb;
 		float l = dot(dt, vec3(0.333)) / 0.55;
 		col_ *= mix(1.0, clamp(l, 0.72, 1.35), detail_stark);
+	}
+	if (ist_rueck > 0.5) {
+		float nr = vn(wpos * 0.7) * 0.6 + vn(wpos * 2.3 + 3.0) * 0.4;
+		float fl = vn(wpos * 0.4 + 9.0);
+		col_ = vec3(0.70, 0.66, 0.58) * rueck_ton * (1.0 + (nr - 0.5) * 0.40) * (1.0 - 0.25 * smoothstep(0.55, 0.85, fl));
 	}
 	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum
 	float rgh_add = 0.0;
@@ -218,10 +244,11 @@ void fragment() {
 
 	ALBEDO = col_;
 	vec3 nm = textureGrad(nrm, uv, dx, dy).xyz;
+	if (ist_rueck > 0.5) nm = mix(vec3(0.5, 0.5, 1.0), nm, 0.45);
 	nm.xy = clamp(nm.xy + dn * 0.5, 0.0, 1.0);
 	NORMAL_MAP = nm;
 	vec3 o = textureGrad(orm, uv, dx, dy).rgb;
-	AO = o.r;
+	AO = ist_rueck > 0.5 ? mix(1.0, o.r, 0.3) : o.r;
 	ROUGHNESS = clamp(o.g + rgh_add, 0.2, 1.0);
 	METALLIC = o.b;
 }
