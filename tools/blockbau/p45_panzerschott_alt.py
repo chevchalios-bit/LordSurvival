@@ -90,6 +90,53 @@ def nt(M, m, x, y, z, r=0.02):
     M.tube(m["niet"], (x, y, z + 0.008), (x, y, z + 0.013), r * 0.72, segs=14, col=False)
 
 
+_ABP = {}
+def abplatzer_mat(art):
+    """Lackabplatzer an Beulen (Pruefstelle 23:52): zackiger blanker Kern (Stahl, angelaufen), Rostkranz, Lackrand hell.
+    Alphamaske, eigene Textur; Blech-Koernung aus CC0 rusty_metal_02."""
+    if art in _ABP: return _ABP[art]
+    import io
+    from PIL import Image
+    from glbbau import Mat
+    N = 512; rng = np.random.default_rng(zlib.crc32(("abp" + art).encode()))
+    yy, xx = (np.mgrid[0:N, 0:N].astype(np.float32) / N - 0.5) * 2
+    rr = np.hypot(xx, yy); ang = np.arctan2(yy, xx)
+    zack = sum(rng.uniform(0.04, 0.12) * np.sin(k * ang + rng.uniform(0, 6.3)) for k in (3, 5, 7, 11, 17))
+    fein = A._kachelrauschen(rng, N, 48) - 0.5
+    d = rr / (0.62 + zack + 0.18 * fein)
+    kern = d < 0.72; kranz = (d >= 0.72) & (d < 1.0); rand = (d >= 1.0) & (d < 1.08)
+    rb = np.asarray(Image.open(os.path.join(PH.ROOT, "rusty_metal_02_diff_2k.jpg")).convert("RGB").resize((N, N)), np.float32)
+    lum = rb.mean(2, keepdims=True) / max(float(rb.mean()), 1)
+    a = np.zeros((N, N, 3), np.float32)
+    a[kern] = (np.array((118, 116, 110)) * lum)[kern]
+    a[kranz] = (np.array((104, 58, 34)) * lum)[kranz]
+    a[rand] = np.array((150, 150, 140) if art == "hell" else (96, 92, 78))
+    alpha = (kern | kranz | rand).astype(np.uint8) * 255
+    b = io.BytesIO(); Image.fromarray(np.concatenate([np.clip(a, 0, 255).astype(np.uint8), alpha[..., None]], 2), "RGBA").save(b, "PNG")
+    o = np.zeros((N, N, 3), np.uint8); o[..., 0] = 255; o[..., 1] = np.where(kern, 120, 220); o[..., 2] = np.where(kern, 200, 0)
+    nm = Image.new("RGB", (8, 8), (128, 128, 255))
+    mt = Mat("ls_ps_abplatzer_%s" % art, "x", custom=(b.getvalue(), PH._jpg(nm, 8), PH._jpg(Image.fromarray(o), 256)), metal=1.0, rough=1.0, alpha="mask", uv=1.0)
+    mt.noatlas = True; _ABP[art] = mt
+    return mt
+
+
+def abplatzer(M, mat, dellen, z, s, rng, anteil=0.75):
+    """Decal auf dem Beulengrund, folgt der Beule (Profil wie P.platte: -t (1 - d/r)^2)."""
+    for (a, b, r, t) in dellen:
+        R = r * anteil * rng.uniform(0.8, 1.1); n = 12; rot = rng.uniform(0, 2 * math.pi); c, s_ = math.cos(rot), math.sin(rot)
+        P, UV = [], []
+        for j in range(n + 1):
+            row, ru = [], []
+            for i in range(n + 1):
+                u, v = i / n, j / n; x = a + (u - 0.5) * 2 * R; y = b + (0.5 - v) * 2 * R
+                dz = sum(-t_ * max(0.0, 1 - math.hypot(x - a_, y - b_) / r_) ** 2 for (a_, b_, r_, t_) in dellen)
+                row.append((x, y, z + s * (dz + 0.0014)))
+                uu, vv = (u - 0.5) * c - (v - 0.5) * s_ + 0.5, (u - 0.5) * s_ + (v - 0.5) * c + 0.5
+                ru.append((uu, vv))
+            P.append(row); UV.append(ru)
+        M.gitter(mat, P, UV, hint=np.array([0, 0, s * 1.0]))
+
+
 DELL = {}
 def rahmen(M, m, zf, zust):
     """Feste Teile: Sturzkasten, dunkles Band ueber den Platten, Laufschiene, Schwelle, Panzerplatten links/rechts (Taschen)."""
@@ -130,6 +177,7 @@ def rahmen(M, m, zf, zust):
         xa, xb = sorted((sg * (XO + 0.03), sg * B_ / 2))
         M.box(m["lack"], xa, xb, 0.08, YP, zv - 0.07, zv - 0.06, ch=0.0)                               # Vorderplatte (Tasche): Traeger
         A.P.platte(M, m["lack"], xa, xb, 0.08, YP, zv, 1, DELL.get(sg, []))                             # Sichtblech mit Beulen
+        if DELL.get(sg): abplatzer(M, abplatzer_mat("platte"), DELL[sg], zv, 1, np.random.default_rng(91 + sg), 0.75 if zust == "zerstoert" else 0.5)
         for (a_, b_, c_, d_) in ((xa, xb, 0.08, 0.09), (xa, xb, YP - 0.01, YP), (xa, xa + 0.01, 0.08, YP), (xb - 0.01, xb, 0.08, YP)):
             M.box(m["lack"], a_, b_, c_, d_, zv - 0.065, zv, ch=0.002, col=False)
         M.box(m["dunkel"], xa, xb, 0.08, YS, zh, zh + 0.06, ch=0.008)                                   # Rueckplatte
@@ -152,6 +200,7 @@ def fluegel(m, sg, zust, rng):
     xa2, xb2 = xa + (0.002 if sg > 0 else 0), xb - (0.002 if sg < 0 else 0)
     F.box(m["hell"], xa2, xb2, y0, y1, -zo, zo - 0.03, ch=0.004)
     A.P.platte(F, m["hell"], xa2, xb2, y0, y1, zo, 1, dl)
+    if dl: abplatzer(F, abplatzer_mat("hell"), dl, zo, 1, rng, 0.8 if zust == "zerstoert" else 0.55)
     for (a_, b_, c_, d_) in ((xa2, xb2, y0, y0 + 0.008), (xa2, xb2, y1 - 0.008, y1), (xa2, xa2 + 0.008, y0, y1), (xb2 - 0.008, xb2, y0, y1)):
         F.box(m["hell"], a_, b_, c_, d_, zo - 0.035, zo, ch=0.002, col=False)
     # unteres Fuellungsfeld (alt: von Grifftiefe bis unten, Rahmenleisten hell + flache Platte)
