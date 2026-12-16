@@ -23991,9 +23991,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt.glb",
@@ -24016,9 +24015,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert.glb",
@@ -24041,9 +24039,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert.glb",
@@ -24063,9 +24060,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte": {
@@ -24089,9 +24085,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt.glb",
@@ -24114,9 +24109,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert.glb",
@@ -24139,9 +24133,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert.glb",
@@ -24161,9 +24154,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn": {
@@ -24187,9 +24179,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt.glb",
@@ -24212,9 +24203,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert.glb",
@@ -24237,9 +24227,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert.glb",
@@ -24259,9 +24248,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_hinten": {
@@ -24801,9 +24789,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt.glb",
@@ -24826,9 +24813,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert.glb",
@@ -24851,9 +24837,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert.glb",
@@ -24873,9 +24858,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte": {
@@ -24899,9 +24883,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt.glb",
@@ -24924,9 +24907,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert.glb",
@@ -24949,9 +24931,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert.glb",
@@ -24971,9 +24952,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn": {
@@ -24997,9 +24977,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt.glb",
@@ -25022,9 +25001,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert.glb",
@@ -25047,9 +25025,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert.glb",
@@ -25069,9 +25046,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten": {
@@ -25611,9 +25587,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt.glb",
@@ -25636,9 +25611,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert.glb",
@@ -25661,9 +25635,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert.glb",
@@ -25683,9 +25656,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte": {
@@ -25709,9 +25681,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt.glb",
@@ -25734,9 +25705,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert.glb",
@@ -25759,9 +25729,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert.glb",
@@ -25781,9 +25750,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn": {
@@ -25807,9 +25775,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt.glb",
@@ -25832,9 +25799,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert.glb",
@@ -25857,9 +25823,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert.glb",
@@ -25879,9 +25844,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_hinten": {
@@ -26421,9 +26385,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt.glb",
@@ -26446,9 +26409,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert.glb",
@@ -26471,9 +26433,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert.glb",
@@ -26493,9 +26454,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte": {
@@ -26519,9 +26479,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt.glb",
@@ -26544,9 +26503,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert.glb",
@@ -26569,9 +26527,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert.glb",
@@ -26591,9 +26548,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn": {
@@ -26617,9 +26573,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt.glb",
@@ -26642,9 +26597,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert.glb",
@@ -26667,9 +26621,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert.glb",
@@ -26689,9 +26642,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_hinten": {
@@ -27231,9 +27183,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt.glb",
@@ -27256,9 +27207,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert.glb",
@@ -27281,9 +27231,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert.glb",
@@ -27303,9 +27252,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte": {
@@ -27329,9 +27277,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt.glb",
@@ -27354,9 +27301,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert.glb",
@@ -27379,9 +27325,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert.glb",
@@ -27401,9 +27346,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn": {
@@ -27427,9 +27371,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt.glb",
@@ -27452,9 +27395,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert.glb",
@@ -27477,9 +27419,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert.glb",
@@ -27499,9 +27440,8 @@
     1.88
    ],
    "aufschlag": "schiebend",
-   "braucht_strom": true,
-   "strom_fallback": "von_hand",
-   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "braucht_strom": false,
+   "strom_info": "Automatik-Schiebetuer; ohne Strom per Notentriegelung von Hand aufschiebbar (im Spiel ohne Strombedarf)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_hinten": {

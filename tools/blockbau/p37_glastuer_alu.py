@@ -47,7 +47,7 @@ def aufkleber(verw):
     y = 182
     for t in ("Mo–Fr  6–22 Uhr", "Sa       7–22 Uhr", "So       8–20 Uhr"):
         d.text((24, y), t, font=_font(36), fill=(40, 40, 40)); y += 52
-    d.rectangle((0, 380, n, 512), fill=(200, 30, 28)); d.text((60, 410), "DRÜCKEN", font=_font(64), fill=(255, 255, 250))
+    d.line((24, 392, n - 24, 392), fill=(170, 40, 36), width=3); d.text((110, 410), "DRÜCKEN", font=_font(56), fill=(170, 40, 36))   # dezent: rote Schrift statt Rotfeld (BB1-Spielbild)
     if verw:
         a = np.asarray(im, np.float32); rng = np.random.default_rng(7)
         a = a * 0.8 + 255 * 0.2 * np.array([0.95, 0.93, 0.85])                     # verblichen
@@ -66,7 +66,7 @@ def mats(v, zust):
     profil = PH.mat("metal_plate_02", 0.62, ausschnitt=AUS, name="ls_alu_%s%s" % (v, "_alt" if verw else ""), tint=t_, n=512, metal=1.0 if tint is None else 0.0,
                     ruhig=0.5 if not verw else 0.3, flach=0.75 if not verw else 0.45, rough_add=0.08 if tint is None else 0.22, dunkel=1.0 if not verw else 0.86)
     glas = PH.farbe("ls_glas_klar%s" % ("_alt" if verw else ""), (150, 168, 162) if not verw else (128, 132, 124), rough=0.05 if not verw else 0.3)
-    glas.alpha = 0.22 if not verw else 0.38; glas.double = True
+    glas.alpha = 0.3 if not verw else 0.42; glas.double = True
     riss = PH.farbe("ls_glas_riss", (236, 240, 238), rough=0.3); riss.alpha = 0.75; riss.double = True
     sockel = PH.mat("metal_plate_02", 0.62, ausschnitt=AUS, name="ls_alu_sockel%s" % ("_alt" if verw else ""), n=512, tint=(168, 170, 169), ruhig=0.4 if not verw else 0.2, flach=0.6 if not verw else 0.3, rough_add=0.05, dunkel=1.0 if not verw else 0.8,
 )
@@ -133,7 +133,7 @@ def scherben(M, m, gx0, gx1, gy0, gy1, z, rng):
         t += L
 
 
-def fluegel(B, m, x0, x1, y0, y1, z, zust, rng, griff_x=None, kleber=False):
+def fluegel(B, m, x0, x1, y0, y1, z, zust, rng, griff_x=None, kleber=False, riegel=False):
     """Rahmenfluegel: Profilrahmen, Sockelblech, Glasfeld; lokale Koordinaten, Fluegelebene z."""
     for (a, b, c, e) in ((x0, x0 + FB, y0, y1), (x1 - FB, x1, y0, y1), (x0 + FB, x1 - FB, y1 - FB, y1), (x0 + FB, x1 - FB, y0, y0 + 0.03), (x0 + FB, x1 - FB, y0 + SOCKEL - 0.03, y0 + SOCKEL)):
         B.box(m["profil"], a, b, c, e, z - FT / 2, z + FT / 2, ch=0.004, col=False)
@@ -149,17 +149,23 @@ def fluegel(B, m, x0, x1, y0, y1, z, zust, rng, griff_x=None, kleber=False):
         UV = [[(x * m["sockel"].uv * s, y * m["sockel"].uv) for x in xs] for y in ys]
         B.gitter(m["sockel"], P, UV, hint=np.array([0, 0, s * 1.0]))
     gx0, gx1, gy0, gy1 = x0 + FB, x1 - FB, y0 + SOCKEL, y1 - FB
-    for (a, b, c, e) in ((gx0, gx1, gy0, gy0 + 0.012), (gx0, gx1, gy1 - 0.012, gy1), (gx0, gx0 + 0.012, gy0, gy1), (gx1 - 0.012, gx1, gy0, gy1)):
-        B.box(m["gummi"], a, b, c, e, z - GD / 2 - 0.004, z + GD / 2 + 0.004, ch=0.0, col=False)        # Glasleisten / Dichtung
-    if zust == "zerstoert": scherben(B, m, gx0, gx1, gy0, gy1, z, rng)
-    else:
-        B.box(m["glas"], gx0, gx1, gy0, gy1, z - GD / 2, z + GD / 2, ch=0.0, col=False)
-        if zust == "beschaedigt": risse(B, m, gx0, gx1, gy0, gy1, z, rng)
-        if kleber:
-            kx = (gx0 + gx1) / 2; ky = 1.28; zk = z + GD / 2 + 0.0006; h_ = 0.14
-            A, Bp, C, D = (kx - h_, ky - h_, zk), (kx + h_, ky - h_, zk), (kx + h_, ky + h_, zk), (kx - h_, ky + h_, zk)
-            B.tri(m["kleber"], A, Bp, C, hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
-            B.tri(m["kleber"], A, C, D, hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
+    felder = [(gy0, gy1)]
+    if riegel:                                                 # Querriegel (Kaempfer) auf Griffhoehe: Ladentuer, Glas zweigeteilt
+        ry0, ry1 = 0.96, 1.06
+        B.box(m["profil"], gx0, gx1, ry0, ry1, z - FT / 2, z + FT / 2, ch=0.004, col=False)
+        felder = [(gy0, ry0), (ry1, gy1)]
+    for (fy0, fy1) in felder:
+        for (a, b, c, e) in ((gx0, gx1, fy0, fy0 + 0.012), (gx0, gx1, fy1 - 0.012, fy1), (gx0, gx0 + 0.012, fy0, fy1), (gx1 - 0.012, gx1, fy0, fy1)):
+            B.box(m["gummi"], a, b, c, e, z - GD / 2 - 0.004, z + GD / 2 + 0.004, ch=0.0, col=False)        # Glasleisten / Dichtung
+        if zust == "zerstoert": scherben(B, m, gx0, gx1, fy0, fy1, z, rng)
+        else:
+            B.box(m["glas"], gx0, gx1, fy0, fy1, z - GD / 2, z + GD / 2, ch=0.0, col=False)
+            if zust == "beschaedigt" and fy1 - fy0 > 0.6: risse(B, m, gx0, gx1, fy0, fy1, z, rng)
+    if kleber and zust != "zerstoert":
+        kx = (gx0 + gx1) / 2; ky = 1.36 if riegel else 1.28; zk = z + GD / 2 + 0.0006; h_ = 0.12
+        A, Bp, C, D = (kx - h_, ky - h_, zk), (kx + h_, ky - h_, zk), (kx + h_, ky + h_, zk), (kx - h_, ky + h_, zk)
+        B.tri(m["kleber"], A, Bp, C, hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
+        B.tri(m["kleber"], A, C, D, hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
     if griff_x is not None:                                   # Stossgriff Edelstahl beidseitig (Rohr 30 mm, 1,2 m lang, Stuetzen)
         for s in (1, -1):
             zg = z + s * (FT / 2 + 0.045)
@@ -209,9 +215,9 @@ def baue(v, bauart, lage, zust, out):
         nf = 1 if w == 1 else 2
         bw = (w - 2 * ZB - 0.008 - (0.004 if nf == 2 else 0.0)) / nf
         fl = []
-        B = Mesh(); fluegel(B, m, 0.0, bw, y0, y1, 0.0, zust, rng, griff_x=bw - 0.09, kleber=True); fl.append(("blatt", B, hx, 1))
+        B = Mesh(); fluegel(B, m, 0.0, bw, y0, y1, 0.0, zust, rng, griff_x=bw - 0.09, kleber=True, riegel=True); fl.append(("blatt", B, hx, 1))
         if nf == 2:
-            B2 = Mesh(); fluegel(B2, m, -bw, 0.0, y0, y1, 0.0, zust, rng, griff_x=-bw + 0.09, kleber=False); fl.append(("blatt2", B2, w / 2 - ZB - 0.004, -1))
+            B2 = Mesh(); fluegel(B2, m, -bw, 0.0, y0, y1, 0.0, zust, rng, griff_x=-bw + 0.09, kleber=False, riegel=True); fl.append(("blatt2", B2, w / 2 - ZB - 0.004, -1))
         for (n_, B_, x_, sg) in fl:                         # Obentuerschliesser innen (Gleitschiene)
             zi = -(FT / 2 + 0.03) if auf > 0 else (FT / 2 + 0.03)
             B_.box(m["profil"], sg * 0.05, sg * 0.32, y1 - 0.12, y1 - 0.06, zi - 0.025, zi + 0.025, ch=0.006, col=False)
@@ -257,8 +263,8 @@ def baue(v, bauart, lage, zust, out):
         B = Mesh(); a, b = (-lb, 0.0) if sg < 0 else (0.0, lb)
         fluegel(B, m, a + (0.002 if sg > 0 else 0.0), b - (0.002 if sg < 0 else 0.0), y0 + 0.01, ky0 - 0.004, 0.0, zust, rng, kleber=(sg < 0))
         fl.append((n_, B, sg))
-    extras.update(oeffnung_licht=[round(2 * (lb - 0.02) - 0.04, 3), round(ky0, 3)], aufschlag="schiebend", braucht_strom=True,
-                  strom_info="Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall", strom_fallback="von_hand")
+    extras.update(oeffnung_licht=[round(2 * (lb - 0.02) - 0.04, 3), round(ky0, 3)], aufschlag="schiebend", braucht_strom=False,
+                  strom_info="Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar -> im Spiel wie eine Tuer ohne Strombedarf (BB1 16.12.: von_hand unbekannt)")
     if zust == "zerstoert":          # Fluegel halb offen festgefahren, einer aus der Bodenfuehrung gedrueckt (unten 12 cm zur Zellmitte), Glas zerbrochen
         for (n_, B, sg) in fl:
             mk = ({}, 0); off = sg * rng.uniform(0.18, 0.5)
