@@ -29,16 +29,21 @@ def mats(zust):
     return dict(beton=PH.mat("concrete_wall_006", 2.0, name="ls_luke_alt_sockelbeton%s" % ("_alt" if verw else ""), n=1024, metal=0.0, tint=(132, 126, 110), rough_add=0.1, dunkel=0.95 if not verw else 0.82),
                 deckel=PH.mat("metal_plate_02", 1.2, name="ls_luke_alt_stahl_%s" % zust, n=1024, metal=0.0, rough_add=0.15, tint=STAHL, ausschnitt=AUS, ruhig=0.35,
                               dunkel=0.75, rost_von="rusty_metal_02", rost=r, rost_flecken=fl, saat=3, rost_farbe=(1.0, 0.75, 0.55), rost_fein=3, rost_ton=0.55),
+                klemm=PH.mat("metal_plate_02", 1.2, name="ls_luke_alt_klemm", n=512, metal=0.0, rough_add=0.15, tint=STAHL, ausschnitt=AUS, ruhig=0.2,   # heil: grauer Stahl, nur leichter Rostschleier
+                             dunkel=0.68, rost_von="rusty_metal_02", rost=0.3, rost_fein=3, rost_ton=0.45),
                 dunkel=PH.mat("metal_plate_02", 1.2, name="ls_luke_alt_riegel_%s" % zust, n=512, metal=0.0, rough_add=0.1, tint=STAHL, ausschnitt=AUS,
-                              dunkel=0.62, rost_von="rusty_metal_02", rost=min(0.8, max(0.4, r * 1.1)), rost_flecken=min(0.5, max(0.2, fl * 1.5)), saat=5, rost_farbe=(0.78, 0.6, 0.48), rost_fein=3, rost_ton=0.55),
+                              dunkel=0.62, rost_von="rusty_metal_02", rost=min(0.8, r * 1.1), rost_flecken=min(0.5, max(0.1, fl * 1.5)), saat=5, rost_farbe=(0.85, 0.65, 0.5), rost_fein=3, rost_ton=0.55),
                 # Warnstriche vergilbt/cremig (Original), drei Abnutzungsstufen; Pruefstelle 20:31 "wirkt wie Strassenmarkierung"
                 warn=PH.farbe("ls_luke_alt_warnstrich", (150, 140, 110), rough=0.8), warn2=PH.farbe("ls_luke_alt_warnstrich_alt", (122, 112, 86), rough=0.85),
                 warn3=PH.farbe("ls_luke_alt_warnstrich_ab", (90, 90, 80), rough=0.85),
                 schmutz=PH.mat("rusty_metal_02", 0.6, name="ls_luke_alt_schmutz", n=512, metal=0.0, tint=(46, 40, 32), dunkel=0.45, rough_add=0.3),
-                schild=PH.farbe("ls_luke_alt_schild", (168, 166, 152), rough=0.45, metal=0.7), schrift=PH.farbe("ls_luke_alt_schrift", (40, 40, 38), rough=0.7),
+                schild=PH.farbe("ls_luke_alt_schild", (66, 66, 58), rough=0.75, metal=0.4), schrift=PH.farbe("ls_luke_alt_schrift", (96, 94, 84), rough=0.8),
+                moos=PH.mat("rusty_metal_02", 0.4, name="ls_luke_alt_moos", n=256, metal=0.0, tint=(52, 60, 30), dunkel=0.5, rough_add=0.4),
                 # Alu-Handrad blank (Lord 19:20 "das schoene Alu-Rad oben drauf")
-                blank=PH.mat("metal_plate_02", 1.0, name="ls_luke_alt_alu", n=512, grau=1.0, dunkel=1.9, metal=1.0, rough_add=-0.35, flach=0.6),
-                griff=PH.farbe("ls_luke_alt_griff", (22, 22, 22), rough=0.6),
+                blank=PH.mat("metal_plate_02", 1.0, name="ls_luke_alt_alu", n=512, grau=1.0, dunkel=1.9, metal=1.0, rough_add=-0.35, flach=0.6) if not verw else
+                      PH.mat("metal_plate_02", 1.0, name="ls_luke_alt_alu_%s" % zust, n=512, grau=1.0, dunkel=1.5, metal=0.6, rough_add=0.0, flach=0.6,
+                             rost_von="rusty_metal_02", rost=0.55, rost_flecken=0.35, saat=7, rost_farbe=(0.9, 0.65, 0.5)),   # verwittert: rostbraunes Handrad
+                griff=PH.farbe("ls_luke_alt_griff", (22, 22, 22), rough=0.6) if not verw else PH.farbe("ls_luke_alt_griff_ab", (64, 60, 54), rough=0.5),   # abgegriffen
                 schacht=PH.farbe("ls_luke_alt_schacht", (14, 14, 13), rough=0.95))
 
 
@@ -57,7 +62,7 @@ def sockel_seite(k, yb, zust):
     box = [int(x0 * al.size[0]), int(y0 * al.size[1]), int((x0 + 0.5) * al.size[0]), int((y0 + 0.5 * yb) * al.size[1])]
     a = np.asarray(al.crop(box).resize((W, H), Image.LANCZOS), np.float32)
     lum = a.mean(2, keepdims=True); lum = lum / max(float(lum.mean()), 1e-3)
-    a = np.clip(lum * np.array((118, 112, 98), np.float32), 0, 255)                    # beigegrau wie altes Spielbild (dunkler, Pruefstelle 20:31)
+    a = np.clip(lum * np.array((150, 137, 108), np.float32), 0, 255)                    # beigegrau wie altes Spielbild (dunkler, Pruefstelle 20:31)
     st = {"heil": 2.0, "verwittert": 2.8, "beschaedigt": 3.2, "zerstoert": 3.8}[zust]   # Laeufer doppelt so kraeftig
     dunkel = np.zeros((H, W), np.float32); braun = np.zeros((H, W), np.float32)
     for _ in range(int(rng.integers(6, 11) * st)):                                       # Wasserlaeufer von oben
@@ -93,9 +98,17 @@ def sockel_seite(k, yb, zust):
     xs = np.arange(W)[None, :]; ysp = np.arange(H)[:, None]
     nest = np.exp(-(((xs - gx) / (0.07 * W)) ** 2 + ((ysp - gy) / (0.08 * H)) ** 2)) * (rng.random((H, W)) > 0.55)
     dunkel += 0.5 * nest
+    rost = np.zeros((H, W), np.float32)
+    if zust != "heil":                                                                    # Rostlaeufer vom Flansch auf den Sockel
+        for _ in range(int(rng.integers(3, 6))):
+            xc = rng.uniform(0.2, 0.8) * W; bw = rng.uniform(0.006, 0.014) * W; L = rng.uniform(0.25, 0.7) * H
+            xs_ = np.arange(W)[None, :]; ys_ = np.arange(H)[:, None]
+            rost += np.exp(-((xs_ - xc - 0.01 * W * np.sin(ys_ / H * 7)) ** 2) / (2 * bw ** 2)) * np.clip(1 - ys_ / L, 0, 1) ** 0.8
+    rost = np.clip(rost, 0, 1)[..., None]
     braun = np.clip(braun, 0, 1)[..., None]; dunkel = np.clip(dunkel, 0, 0.8)[..., None]
     a = a * (1 - 0.9 * braun) + np.array((46, 38, 28), np.float32) * 0.9 * braun        # braune Wasserlaeufer (kraeftig)
     a = a * (1 - dunkel)
+    a = a * (1 - 0.75 * rost) + np.array((112, 62, 30), np.float32) * 0.75 * rost
     a = a * (1 - 0.8 * np.clip(kn, 0, 1)[..., None]) * (1 - 0.35 * np.minimum(kn_w, 1)[..., None])           # Fuge/Riss dunkel, Abplatzung vertieft (weich)
     if k == 1: a = a * (1 - 0.25 * (kn_w[..., None] > 0.3)) + np.array((26, 22, 16), np.float32) * (kn_w[..., None] > 0.3)   # rauer Kernbeton
     if k == 1:                                                                            # Bewehrung im Abplatzungsfeld
@@ -129,7 +142,7 @@ def sockel_oben(yb, zust):
     box = [int(x0 * al.size[0]), int(y0 * al.size[1]), int((x0 + 0.5) * al.size[0]), int((y0 + 0.5) * al.size[1])]
     a = np.asarray(al.crop(box).resize((W, W), Image.LANCZOS), np.float32)
     lum = a.mean(2, keepdims=True); lum = lum / max(float(lum.mean()), 1e-3)
-    a = np.clip(lum * np.array((112, 107, 94), np.float32), 0, 255)
+    a = np.clip(lum * np.array((146, 133, 105), np.float32), 0, 255)
     st = {"heil": 1.0, "verwittert": 1.3, "beschaedigt": 1.4, "zerstoert": 1.6}[zust]
     ys, xs = np.mgrid[0:W, 0:W].astype(np.float32) / W - 0.5; r = np.hypot(xs, ys)
     t = np.arctan2(ys, xs)
@@ -208,7 +221,7 @@ def sockel(M, m, yb, zust="heil"):
     for k in range(8):                                                                            # Klemmbloecke aussen auf dem Flansch
         a = 2 * math.pi * k / 8
         if math.sin(a) * RR < ZH + 0.12: continue                                                 # nicht unter dem Scharnier
-        mk = M.mark(); M.box(m["dunkel"], RL + 0.005, RR - 0.005, yb + 0.03, yb + 0.075, -0.05, 0.05, ch=0.006, col=False)
+        mk = M.mark(); M.box(m["klemm"] if zust == "heil" else m["dunkel"], RL + 0.005, RR - 0.005, yb + 0.03, yb + 0.075, -0.05, 0.05, ch=0.006, col=False)
         M.xform(mk, rot_y(a), (0, 0, 0))
     for x in (-0.16, 0.16):                                                                       # Scharnierboecke hinten
         M.box(m["dunkel"], x - 0.05, x + 0.05, yb + 0.03, yb + 0.12, ZH - 0.05, ZH + 0.03, ch=0.008, col=False)
@@ -230,11 +243,11 @@ def deckel(m, zust, rng):
         mk = D.mark(); D.box(mw, RL - 0.001, RL + 0.0015, y0 + 0.03 + dy, y0 + 0.03 + dy + hh, -w / 2, w / 2, ch=0.0, col=False)
         D.xform(mk, rot_y(a), (0, 0, cz))
     mk = D.mark()                                                                                   # helles Typenschild, ausserhalb des Handrads zur Hauptansicht (Pruefstelle 20:31)
-    D.box(m["schild"], -0.045, 0.045, yt + 0.012, yt + 0.016, -0.065, 0.065, ch=0.001, col=False)  # radial 9 cm, tangential 13 cm
-    for i, zz in enumerate((-0.04, -0.015, 0.01, 0.035)):                                           # eingepraegte Schriftzeilen
-        D.box(m["schrift"], -0.028 if i else -0.035, 0.028 if i else 0.035, yt + 0.016, yt + 0.0168, zz, zz + (0.008 if i else 0.012), ch=0.0, col=False)
-    for (x, z) in ((-0.037, -0.057), (0.037, -0.057), (-0.037, 0.057), (0.037, 0.057)):
-        D.tube(m["dunkel"], (x, yt + 0.016, z), (x, yt + 0.019, z), 0.004, segs=6, col=False)
+    D.box(m["schild"], -0.03, 0.03, yt + 0.012, yt + 0.015, -0.045, 0.045, ch=0.001, col=False)    # radial 6 cm, tangential 9 cm, dunkel/verblasst
+    for i, zz in enumerate((-0.028, -0.01, 0.006, 0.022)):                                          # verblasste Praegung
+        D.box(m["schrift"], -0.018 if i else -0.022, 0.018 if i else 0.022, yt + 0.015, yt + 0.0155, zz, zz + (0.005 if i else 0.008), ch=0.0, col=False)
+    for (x, z) in ((-0.024, -0.038), (0.024, -0.038), (-0.024, 0.038), (0.024, 0.038)):
+        D.tube(m["dunkel"], (x, yt + 0.015, z), (x, yt + 0.018, z), 0.003, segs=6, col=False)
     asch = math.radians(67.5)                                                                       # zwischen zwei Riegeln, vorne rechts
     D.xform(mk, rot_y(asch), (0.268 * math.cos(asch), 0, cz + 0.268 * math.sin(asch)))
     for k in range(8):                                                                             # radiale Riegelbalken + Klaue ueber den Rand
@@ -242,6 +255,9 @@ def deckel(m, zust, rng):
         mk = D.mark()
         D.box(m["dunkel"], 0.075, RL + 0.02, yt + 0.012, yt + 0.045, -0.024, 0.024, ch=0.005, col=False)
         D.box(m["dunkel"], RL - 0.01, RL + 0.03, yt - 0.025, yt + 0.045, -0.03, 0.03, ch=0.005, col=False)   # flache Klaue ueber die Kante (alt: Balken liegen flach)
+        if zust != "heil":                                                                         # Moos/Schmutz in den Riegelfugen
+            for sz in (-1, 1):
+                D.box(m["moos"], 0.09, RL - 0.02 - rng.uniform(0, 0.12), yt + 0.012, yt + 0.019, sz * 0.024, sz * (0.024 + rng.uniform(0.008, 0.016)), ch=0.0, col=False)
         D.xform(mk, rot_y(a), (0, 0, cz))
     D.tube(m["dunkel"], (0, yt, cz), (0, yt + 0.05, cz), 0.085, segs=28, col=False)                # Nabe/Getriebekopf
     D.tube(m["dunkel"], (0, yt + 0.05, cz), (0, yt + 0.11, cz), 0.024, segs=14, col=False)         # Spindel
