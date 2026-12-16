@@ -27,7 +27,7 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 
 ## P – Leistung (Cloud, Software-Render, keine PC-Messung)
 - Berechne (Hintergrund): Dynamit 55–150 ms je Einschlag, Zombieschlag 1–5 ms. Lochnetz je Block ~90 ms (Hintergrund).
-- Hauptfaden: Übernahme, ConcavePolygon-Kollision je getroffenem Teil, Schutt-Starrkörper (≤ 64), Haufennetz (≤ 29×15 Punkte, ≤ 600 Brocken-Instanzen). **Nicht gemessen:** Bildzeit und B/Bild in der Hordennacht. Braucht den Leistungsprüfer (PC).
+- Hauptfaden: Übernahme, ConcavePolygon-Kollision je getroffenem Teil, Schutt-Starrkörper (≤ 64), Haufennetz (≤ 35×19 Punkte, ≤ 600 Brocken-Instanzen). **Nicht gemessen:** Bildzeit und B/Bild in der Hordennacht. Braucht den Leistungsprüfer (PC).
 
 ## V – Vorher/Nachher und Bilder
 `/mnt/project-files/block_katalog/wandbruch/bilder/`:
