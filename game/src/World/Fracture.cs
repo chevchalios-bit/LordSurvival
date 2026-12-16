@@ -961,9 +961,14 @@ public static class Fracture
         for (int i = 0; i < verts.Count; i++)
         {
             var q = verts[i];
-            brk[i] = f.IsBreak(q) || fallen[i];
+            // IsBreak ausgeschrieben, damit Krater- und Formabstand nur einmal gerechnet werden (gleiche Formel)
+            float kq = f.Craters.Count > 0 ? f.CraterSdf(q) : float.MaxValue, sq = f.ShapeSdf(q);
+            brk[i] = f.Craters.Count > 0 && -kq >= sq + (f.Dents.Count > 0 ? f.Dent(q) : 0) - 1e-4f || fallen[i];
             if (kantig && brk[i]) { nrm[i] = Vector3.Up; continue; }
-            var g = new Vector3(f.Sdf(q + new Vector3(e, 0, 0)) - f.Sdf(q - new Vector3(e, 0, 0)), f.Sdf(q + new Vector3(0, e, 0)) - f.Sdf(q - new Vector3(0, e, 0)), f.Sdf(q + new Vector3(0, 0, e)) - f.Sdf(q - new Vector3(0, 0, e)));
+            // Weit genug vom Krater (Abstand ist 1-lipschitz) gilt an allen 6 Proben Sdf = ShapeSdf exakt: Krater dort nicht abfragen
+            bool nurForm = f.Dents.Count == 0 && MathF.Abs(sq) <= 0.002f && kq > 2f * e + 0.003f;
+            Func<Vector3, float> F = nurForm ? f.ShapeSdf : f.Sdf;
+            var g = new Vector3(F(q + new Vector3(e, 0, 0)) - F(q - new Vector3(e, 0, 0)), F(q + new Vector3(0, e, 0)) - F(q - new Vector3(0, e, 0)), F(q + new Vector3(0, 0, e)) - F(q - new Vector3(0, 0, e)));
             nrm[i] = g.LengthSquared() > 1e-12f ? g.Normalized() : Vector3.Up;
             var na = nrm[i].Abs();
             if (!brk[i] && f.Innen != null && f.Craters.Count > 0 && MathF.Max(na.X, MathF.Max(na.Y, na.Z)) > 0.95f)   // nur Flächenpunkte der Teilgrenze, keine Kantenpunkte (deren schräge Normale zeigte von der Außenfläche in den Nachbarn → dunkles Kreuz)
@@ -1034,7 +1039,9 @@ public static class Fracture
         for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; (an[a] ??= new()).Add(i); (an[b] ??= new()).Add(i); (an[c] ??= new()).Add(i); }
         Vector3 Nrm(in (int a, int b, int c) x) => (verts[x.c] - verts[x.a]).Cross(verts[x.b] - verts[x.a]);
         var eben = new bool[nv];
-        var ring = new Dictionary<int, int>();
+        // Ring als Listen in Einfügereihenfolge (wie vorher die Dictionary-Aufzählung, aber ohne Hashing)
+        var ringK = new List<int>(16); var ringN = new List<int>(16);
+        void Ring(int u) { int k = ringK.IndexOf(u); if (k < 0) { ringK.Add(u); ringN.Add(1); } else ringN[k]++; }
         for (int pass = 0; pass < 12; pass++)
         {
             int weg = 0;
@@ -1044,23 +1051,23 @@ public static class Fracture
                 var inc = an[v];
                 for (int k = inc.Count - 1; k >= 0; k--) if (!lebt[inc[k]]) inc.RemoveAt(k);
                 if (inc.Count < 3) continue;
-                ring.Clear();
+                ringK.Clear(); ringN.Clear();
                 foreach (int i in inc)
                 {
                     var (a, b, c) = t[i];
-                    if (a != v) ring[a] = ring.GetValueOrDefault(a) + 1;
-                    if (b != v) ring[b] = ring.GetValueOrDefault(b) + 1;
-                    if (c != v) ring[c] = ring.GetValueOrDefault(c) + 1;
+                    if (a != v) Ring(a);
+                    if (b != v) Ring(b);
+                    if (c != v) Ring(c);
                 }
                 bool ok = true;
-                foreach (var kv in ring) if (kv.Value != 2 || brk[kv.Key] != brk[v]) { ok = false; break; }   // nur geschlossene Ringe (Netz ist dicht); neben Bruchpunkten nicht (sonst ziehen große Dreiecke die Bruchschattierung über die heile Wand)
+                for (int k = 0; k < ringK.Count; k++) if (ringN[k] != 2 || brk[ringK[k]] != brk[v]) { ok = false; break; }   // nur geschlossene Ringe (Netz ist dicht); neben Bruchpunkten nicht (sonst ziehen große Dreiecke die Bruchschattierung über die heile Wand)
                 if (!ok) continue;
                 // Ziel: jedes verbleibende Dreieck bleibt in seiner eigenen Ebene (Punkt u liegt darin), klappt nicht um, entartet nicht.
                 // So bleiben Flächen exakt eben und Kanten (zwei Ebenen) nur entlang ihrer Linie kollabierbar.
                 int ziel = -1; float zielFehler = 0f;
-                foreach (var kv in ring)
+                foreach (int u in ringK)
                 {
-                    int u = kv.Key; bool gut = true; float dmax = 0f;
+                    bool gut = true; float dmax = 0f;
                     foreach (int i in inc)
                     {
                         var (a, b, c) = t[i];
