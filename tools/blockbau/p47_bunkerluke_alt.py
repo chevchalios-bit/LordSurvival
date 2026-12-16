@@ -22,11 +22,13 @@ ZH = -0.41                   # Scharnierachse (Hinterkante)
 def mats(zust):
     verw = zust != "heil"; r = {"heil": 0.35, "verwittert": 0.55, "beschaedigt": 0.6, "zerstoert": 0.75}[zust]
     return dict(beton=PH.mat("concrete", 4.0, name="ls_luke_alt_beton%s" % ("_alt" if verw else ""), n=1024, metal=0.0, dunkel=1.0 if not verw else 0.88),
-                deckel=PH.mat("metal_plate_02", 2.0, name="ls_luke_alt_deckel_%s" % zust, n=1024, grau=0.5, dunkel=0.72, metal=0.6, rough_add=0.15,
-                              rost_von="rusty_metal_02", rost=r, rost_fein=4, rost_ton=0.65),
+                # Deckel im Militaer-Oliv wie alt (Lord 16.12. 19:20 "da fehlt noch das Gruen"), gleiche Werte wie Bunkertore (p44)
+                deckel=PH.mat("green_metal_rust", 2.0, name="ls_luke_alt_deckel_%s" % zust, n=1024, metal=0.0, rough_add=0.3, tint=PH.MILITAER_OLIV,
+                              dunkel=0.7, ruhig=0.0, rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6),
                 dunkel=PH.mat("metal_plate_02", 2.0, name="ls_luke_alt_ring%s" % ("_alt" if verw else ""), n=512, grau=0.7, dunkel=0.42,
                               rost_von="rusty_metal_02", rost=r * 0.8, rost_fein=3, rost_ton=0.6),
-                blank=PH.mat("metal_plate_02", 2.0, name="ls_luke_alt_blank", n=256, grau=0.85, dunkel=1.15, metal=1.0),
+                # Alu-Handrad blank gebuerstet (Lord 19:20 "das schoene Alu-Rad oben drauf")
+                blank=PH.mat("metal_plate_02", 1.0, name="ls_luke_alt_alu", n=512, grau=1.0, dunkel=1.9, metal=1.0, rough_add=-0.35, flach=0.6),
                 gummi=PH.farbe("ls_luke_alt_dichtung", (20, 20, 20), rough=0.85),
                 schacht=PH.farbe("ls_luke_alt_schacht", (14, 14, 13), rough=0.95))
 
@@ -69,13 +71,14 @@ def deckel(m, zust, rng):
         mk = D.mark(); D.box(m["dunkel"], 0.2, RL - 0.02, y0 + 0.06, y0 + 0.08, -0.018, 0.018, ch=0.004, col=False)
         D.xform(mk, np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]), (0, 0, cz))
     D.tube(m["dunkel"], (0, y0 + 0.085, cz), (0, y0 + 0.2, cz), 0.03, segs=14, col=False)               # Spindel
-    n = 28; yw = y0 + 0.18; rw = 0.17                                                                     # Handrad
+    D.tube(m["blank"], (0, y0 + 0.17, cz), (0, y0 + 0.21, cz), 0.045, segs=16, col=False)                 # Nabe Alu
+    n = 32; yw = y0 + 0.2; rw = 0.21                                                                     # Handrad
     for k in range(n):
         a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        D.tube(m["blank"], (rw * math.cos(a0), yw, cz + rw * math.sin(a0)), (rw * math.cos(a1), yw, cz + rw * math.sin(a1)), 0.013, segs=8, col=False)
+        D.tube(m["blank"], (rw * math.cos(a0), yw, cz + rw * math.sin(a0)), (rw * math.cos(a1), yw, cz + rw * math.sin(a1)), 0.017, segs=10, col=False)
     for k in range(4):
         a = math.pi / 4 + k * math.pi / 2
-        D.tube(m["blank"], (0, yw, cz), (rw * math.cos(a), yw, cz + rw * math.sin(a)), 0.01, segs=8, col=False)
+        D.tube(m["blank"], (0, yw - 0.02, cz), (rw * math.cos(a), yw, cz + rw * math.sin(a)), 0.012, segs=8, col=False)
     D.tube(m["dunkel"], (rw, yw, cz), (rw, yw + 0.07, cz), 0.012, segs=8, col=False)                     # Kurbelgriff
     D.box(m["dunkel"], -0.08, 0.08, y0 - 0.0, y0 + 0.045, -0.045, 0.06, ch=0.006, col=False)              # Scharnierlasche
     if zust in ("beschaedigt", "zerstoert"):
