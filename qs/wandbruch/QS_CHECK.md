@@ -45,6 +45,7 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 
 Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 - wb45_lod_nah_oben_fern_unten (LOD-Vergleich aus 5 m)
+- wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
 
 ## Tests
 - Volle Suite 16.12. ~07:45 Berlin (Kopf 5afbbcee, Zwischenspeicher): 339/339.
@@ -54,6 +55,6 @@ Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 - Volle Suite 16.12. ~03 Uhr Berlin (Kopf 16e95a40): 337/337. Rauchtest: „Motorfehler: 0 … alles ok“. (Vorher 335/336: VorbildHpTest erwartete Stahlbeton 5000, auf Lords Wert 7500 angepasst.)
 
 ## Offen bis 9/10
-Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen noch zu regelmäßig oval (Form), Beton-Krater auf der Schattenseite als dunkler weicher Fleck: Ursache ist die globale SSAO (Radius 1,2 m, EnvController) – Gegenprobe Vorderseite LS_AUS=ssao,ssil (wb44_ohneao_beton) deutlich heller; Abstimmung mit TA nötig, nicht im Wandbruch lösbar. Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
+Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen: seit 16.12. 08:45 schiefe Grundform, seitliches Abrutschen und 3 Nebenhügel je Seed (wb46, Note ~7, Haufen noch eher flach), Beton-Krater auf der Schattenseite als dunkler weicher Fleck: Ursache ist die globale SSAO (Radius 1,2 m, EnvController) – Gegenprobe Vorderseite LS_AUS=ssao,ssil (wb44_ohneao_beton) deutlich heller; Abstimmung mit TA nötig, nicht im Wandbruch lösbar. Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
 
 Anschlüsse (ruhende Threads, nicht geweckt): Spiel-Thread (Raketenwerfer, Dynamit, Schuss → `Structure.Einschlag`), Gegner-KI (Zombieschläge), Leistungsprüfer (Hordennacht-Budget), Feuer-Plan.

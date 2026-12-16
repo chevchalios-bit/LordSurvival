@@ -54,14 +54,33 @@ public readonly struct SchuttHaufen
         return h;
     }
 
-    /// <summary>Oberfläche über dem Boden an Weltstelle p (−1 außerhalb). Netz und Ablage der Einzelstücke benutzen dieselbe Funktion.</summary>
-    /// <summary>Radius-Faktor des Umrisses je Winkel (0,75–1,3): zwei Wellen mit Phasen aus dem Seed.</summary>
+    /// <summary>Radius-Faktor des Umrisses je Winkel (0,69–1,31): Wellen mit Phasen aus dem Seed, dazu eine schiefe Grundform (2θ).</summary>
     private float Umriss(float th)
     {
         uint h = (uint)Seed * 2654435761u; float p1 = (h & 0xFFF) / 4096f * MathF.Tau, p2 = ((h >> 12) & 0xFFF) / 4096f * MathF.Tau, p3 = ((h >> 24) & 0xFF) / 256f * MathF.Tau;
-        return 1f + 0.14f * MathF.Sin(3f * th + p1) + 0.09f * MathF.Sin(5f * th + p2) + 0.05f * MathF.Sin(8f * th + p3);
+        return 1f + 0.08f * MathF.Sin(2f * th + p3 + p1) + 0.12f * MathF.Sin(3f * th + p1) + 0.07f * MathF.Sin(5f * th + p2) + 0.04f * MathF.Sin(8f * th + p3);
     }
 
+    /// <summary>Seitliches Abrutschen (−0,2 … 0,2 je Weite), aus dem Seed.</summary>
+    private float Schief => ((((uint)Seed * 747796405u) >> 8) & 0xFF) / 255f * 0.4f - 0.2f;
+
+    /// <summary>Nebenhügel (Lord: Haufen zu regelmäßig): 3 flache Buckel an Stellen aus dem Seed, Höhe relativ zur Grundform (0 … ~0,3).</summary>
+    private float Buckel(float s, float t)
+    {
+        uint h = (uint)Seed * 2246822519u + 0x9E3779B9u;
+        float sum = 0f;
+        for (int i = 0; i < 3; i++)
+        {
+            h ^= h >> 15; h *= 2654435761u; h ^= h >> 13;
+            float bs = ((h & 0x3FF) / 1023f - 0.5f) * 1.3f, bt = ((h >> 10) & 0x3FF) / 1023f * (Frei ? 1.2f : 0.8f) - (Frei ? 0.6f : 0f);
+            float hb = 0.12f + ((h >> 20) & 0xFF) / 255f * 0.18f;
+            float r2 = ((s - bs) * (s - bs) + (t - bt) * (t - bt)) / 0.06f;
+            sum += hb * MathF.Exp(-r2);
+        }
+        return sum;
+    }
+
+    /// <summary>Oberfläche über dem Boden an Weltstelle p (−1 außerhalb). Netz und Ablage der Einzelstücke benutzen dieselbe Funktion.</summary>
     public float HoeheBei(Vector3 p)
     {
         var d = p - Fuss;
@@ -69,6 +88,8 @@ public readonly struct SchuttHaufen
         float s = d.Dot(Laengs) / L, t = d.Dot(Aussen) / D;
         if (!Frei && t < -0.2f) return -1;
         float tt = Frei ? t : MathF.Max(t, 0);
+        // Material rutscht seitlich ab: Grundform mit der Entfernung zur Wand seitlich verschoben (Richtung aus dem Seed)
+        s -= Schief * tt;
         // unregelmäßiger Umriss: Ausbuchtungen und Zungen (Material rollt ungleich weit), deterministisch aus dem Seed
         float rq = s * s + tt * tt, k = Umriss(MathF.Atan2(tt, s));
         float b = 1f - rq / (k * k);
@@ -76,13 +97,13 @@ public readonly struct SchuttHaufen
         float stein = Art == Fracture.Break.Ziegel ? 0.12f : Art == Fracture.Break.Holz ? 0.18f : 0.1f;
         stein = MathF.Min(stein, D * 0.5f);
         // Sockel bis zur Wand: hinter t = 0 bleibt die Höhe (liegt an der Wand an, Wand verdeckt den Rest)
-        return Hoehe * MathF.Pow(b, 0.65f) + Brocken(d.Dot(Laengs), d.Dot(Aussen), Seed, stein) * MathF.Min(1f, b * 4f);
+        return Hoehe * (MathF.Pow(b, 0.65f) + Buckel(s, tt) * MathF.Min(1f, b * 3f)) + Brocken(d.Dot(Laengs), d.Dot(Aussen), Seed, stein) * MathF.Min(1f, b * 4f);
     }
 
     /// <summary>Netz (lokal zu Fuss): Gitter über Länge × Weite, Ränder 2 cm in den Boden, UV2 = Bruchfläche.</summary>
     public ArrayMesh Netz(Material mat, out Vector3[] dreiecke)
     {
-        const int NS = 34, NT = 18;   // Umriss bis 1,3 × Weite
+        const int NS = 40, NT = 18;   // Umriss bis 1,31 × Weite, seitlich verschoben bis ±0,26
         float D = Weite, L = Laenge * 0.5f;
         var la = Laengs;
         var st = new SurfaceTool();
@@ -91,7 +112,7 @@ public readonly struct SchuttHaufen
         for (int j = 0; j <= NT; j++)
         for (int i = 0; i <= NS; i++)
         {
-            float s = -1.4f + 2.8f * i / NS, t = Frei ? -1.4f + 2.8f * j / NT : -0.12f + 1.52f * j / NT;
+            float s = -1.7f + 3.4f * i / NS, t = Frei ? -1.4f + 2.8f * j / NT : -0.12f + 1.52f * j / NT;
             var w = Fuss + la * (s * L) + Aussen * (t * D);
             float h = HoeheBei(w);
             pos[j * (NS + 1) + i] = la * (s * L) + Aussen * (t * D) + Vector3.Up * (h < 0 ? -0.02f : h);
@@ -149,6 +170,7 @@ public readonly struct SchuttHaufen
             // gleichmäßig im halben Ellipsoid-Fußabdruck
             float th = R() * (Frei ? MathF.Tau : MathF.PI), rr = MathF.Sqrt(R()) * 1.02f * Umriss(th);
             float s = MathF.Cos(th) * rr, t = MathF.Sin(th) * rr;
+            s += Schief * (Frei ? t : MathF.Max(t, 0f));   // wie die Grundform seitlich abgerutscht
             var lp = la * (s * L) + Aussen * (t * D);
             var g = Structure.Groesse(Art, rng);
             if (Art == Fracture.Break.Ziegel && R() < 0.2f) g = new Vector3(0.24f, WandBruch.Steine.ReiheH - 0.01f, 0.115f);
