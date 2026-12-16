@@ -281,6 +281,7 @@ public sealed partial class Structure
                 if (q.X > omn.X && q.Y > omn.Y && q.Z > omn.Z && q.X < omx.X && q.Y < omx.Y && q.Z < omx.Z) return true;
             return false;
         };
+        f.UntenOffen = q => f.Innen(q) && f.CraterSdf(q) < 0;
         f.BruchTiefe = q =>
         {
             float t = float.MaxValue;

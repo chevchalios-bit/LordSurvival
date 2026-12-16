@@ -127,6 +127,9 @@ public static class Fracture
         /// <summary>Wandbruch: liegt der Punkt in einem anderen stehenden Teil derselben Wand? Dann ist eine freiliegende Teilgrenzfläche
         /// innen (Mauerwerk geht dort weiter) und wird als Bruch schattiert statt als Wandfläche (helle Naht an Blockgrenzen).</summary>
         public Func<Vector3, bool> Innen;
+        /// <summary>Wandbruch: ist unter dem Punkt ein Nachbarteil, dessen Stoff dort herausgesprengt ist? Dann trägt der Blockboden an dieser
+        /// Stelle nicht (sonst schwebten Brettstummel und Steine über dem Loch des unteren Blocks). null = Blockboden trägt immer.</summary>
+        public Func<Vector3, bool> UntenOffen;
         /// <summary>Wandbruch-LOD: zweites, gröberes Netz für die Ferne (Bruchflächen mit Abweichung ≤ FernTol ausgedünnt), null = keins.</summary>
         public MeshBuilder Fern;
         public float FernTol = 0.015f;
@@ -574,6 +577,15 @@ public static class Fracture
             var sup = new byte[s.Length];   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
             int fy = -1;
             for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (S0(x, y, z) < 0) { fy = y; break; }
+            // je Säule einmal: Boden über einem Loch im unteren Nachbarn trägt nicht (0 = ungeprüft, 1 = trägt, 2 = offen)
+            var offen = f.UntenOffen != null && fy >= 0 ? new byte[nx * nz] : null;
+            bool Offen(int x, int z)
+            {
+                if (offen == null) return false;
+                ref byte o = ref offen[x + z * nx];
+                if (o == 0) o = f.UntenOffen(P(x, fy, z) - new Vector3(0, h * 1.5f, 0)) ? (byte)2 : (byte)1;
+                return o == 2;
+            }
             for (int y = 1; y < ny - 1; y++)
             {
                 for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
@@ -583,7 +595,7 @@ public static class Fracture
                     // Außenhaut trägt nur an Seiten mit Nachbarblock (Field.Held); frei stehend zählt allein der Boden
                     bool wall = f.Held != 0 && S0(x, y, z) > -h * 1.2f && ((f.Held & 1) != 0 && S0(x - 1, y, z) >= 0 || (f.Held & 2) != 0 && S0(x + 1, y, z) >= 0
                                 || (f.Held & 4) != 0 && S0(x, y, z - 1) >= 0 || (f.Held & 8) != 0 && S0(x, y, z + 1) >= 0);
-                    if (y <= fy + 1 || sup[i - nx] > 0 || wall) sup[i] = 1;
+                    if (y <= fy + 1 && !Offen(x, z) || sup[i - nx] > 0 || wall) sup[i] = 1;
                 }
                 for (int pass = 0; pass < 2; pass++)
                     for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
