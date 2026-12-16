@@ -21,6 +21,7 @@ from mathutils import Vector, Matrix
 OPT = {}   # Auftragsoptionen fuer verwittern (kante: "pointiness" | "bevel")
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
     "heil": (0.0, 0.0, 0.0, 0.0),
+    "gebraucht": (0.16, 0.30, 0.0, 0.0),    # Lord 16.12. 18:35: auch "heil" sieht benutzt aus (Kanten, Schmutz), nie fabrikneu
     "verwittert": (0.30, 0.40, 0.0, 0.0),
     "beschaedigt": (0.56, 0.60, 0.012, 2.5),
     "zerstoert": (0.74, 0.85, 0.030, 6.0),   # BB1-Befund 16.12.: Rost fleckig an Kanten/Hohlraeumen, nicht flaechig
@@ -506,7 +507,10 @@ def main(auftrag):
         hoehe = ob.dimensions.z
         fp = [max(1.0, math.ceil(d - 0.03)) for d in (ob.dimensions.x, ob.dimensions.y, ob.dimensions.z)]   # Zellen des heilen Blocks
         seed = a.get("seed", 7) + i * 13
-        verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
+        if z == "heil" and a.get("heil_gebraucht"):
+            verwittern(ob, "gebraucht", a["rost"], a.get("tex", 2048), seed, hoehe)
+        else:
+            verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
         dellen(ob, STUFE[z][2], seed, a.get("dellen", 1.0))
         fa = a.get("abbrechen", 1.0)   # 0 = keine Teile abbrechen (runde Kanten zerfallen sonst in Einzelstuecke)
         ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0) * fa, {"zerstoert": 0.30}.get(z, 0) * fa, seed)

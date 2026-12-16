@@ -10012,7 +10012,7 @@
   "ls_block_hallenleuchte_haengend_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1.glb",
    "masse_m": [
-    1.221,
+    0.981,
     0.42,
     0.166
    ],
@@ -10037,8 +10037,8 @@
   "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
    "masse_m": [
-    1.222,
-    0.529,
+    0.984,
+    0.497,
     0.166
    ],
    "zustand": "abgehaengt",
@@ -10062,7 +10062,7 @@
   "ls_block_hallenleuchte_haengend_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
    "masse_m": [
-    1.221,
+    0.981,
     0.42,
     0.166
    ],
@@ -10087,7 +10087,7 @@
   "ls_block_hallenleuchte_haengend_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_verwittert.glb",
    "masse_m": [
-    1.221,
+    0.981,
     0.42,
     0.166
    ],
@@ -10111,7 +10111,7 @@
   "ls_block_hallenleuchte_haengend_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_beschaedigt.glb",
    "masse_m": [
-    1.221,
+    0.981,
     0.42,
     0.166
    ],
@@ -10130,7 +10130,7 @@
     "reichweite_m": 9.0,
     "hoehe_rel": 0.62
    },
-   "licht_zustand": "flackert"
+   "licht_zustand": "an"
   },
   "ls_block_elektroherd_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_beschaedigt.glb",
@@ -10233,6 +10233,106 @@
    "zustand": "zerstoert",
    "funktion": "statisch",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_kfz_werkbank_rollschrank_2x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.984,
+    0.953
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "schublade_5"
+    ]
+   }
+  },
+  "ls_block_kfz_werkbank_rollschrank_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2.glb",
+   "masse_m": [
+    2.0,
+    1.96,
+    0.947
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "schublade_5"
+    ]
+   },
+   "ersetzt_bestand": true
+  },
+  "ls_block_kfz_werkbank_rollschrank_2x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.96,
+    0.947
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "schublade_5"
+    ]
+   }
+  },
+  "ls_block_kfz_werkbank_rollschrank_2x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.899,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
   }
  }
 }

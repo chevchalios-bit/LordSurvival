@@ -44,7 +44,7 @@ def bild_neu(daten, name, gmax, glack):
     return out.getvalue(), "image/jpeg"
 
 
-def verkleinern(pfad, gmax=2048, glack=512):
+def verkleinern(pfad, gmax=2048, glack=2048):   # Lord 16.12. 18:29 kein Limit: Lack nicht mehr 512 (Texeldichte < 200 px/m)
     js, bn = lesen(pfad)
     if not js.get("images"): return len(bn or b""), len(bn or b"")
     views = js["bufferViews"]
@@ -65,7 +65,7 @@ def verkleinern(pfad, gmax=2048, glack=512):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; gmax, glack = 2048, 512
+    a = sys.argv[1:]; gmax, glack = 2048, 2048
     if "--max" in a: i = a.index("--max"); gmax = int(a[i + 1]); del a[i:i + 2]
     if "--lack" in a: i = a.index("--lack"); glack = int(a[i + 1]); del a[i:i + 2]
     s0 = s1 = 0
