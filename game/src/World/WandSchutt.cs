@@ -91,7 +91,13 @@ public partial class WandSchutt : Node3D
             },
             Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f,
         };
-        if (ResourceLoader.Exists(d + "normal_gl.jpg")) { m.NormalEnabled = true; m.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
+        // Beton/Stahlbeton: Korn aus der Beton-Albedo (sonst glatte, schneeartige Kuppel); deren warmes Mittel (0,40/0,36/0,29) wird auf Grau ≈ 0,48 ausgeglichen
+        if (art is Fracture.Break.Beton or Fracture.Break.Stahlbeton && ResourceLoader.Exists(d + "albedo.jpg"))
+        {
+            m.AlbedoTexture = GD.Load<Texture2D>(d + "albedo.jpg");
+            m.AlbedoColor = new Color(1.3f, 1.46f, 1.86f);
+        }
+        if (ResourceLoader.Exists(d + "normal_gl.jpg")) { m.NormalEnabled = true; m.NormalScale = 1.8f; m.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
         _kern[art] = m;
         return m;
     }

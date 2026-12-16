@@ -132,7 +132,7 @@ public readonly struct SchuttHaufen
         var la = Laengs;
         float flaeche = MathF.PI * 0.5f * L * D;
         float fuss = Art switch { Fracture.Break.Ziegel => 0.022f, Fracture.Break.Holz => 0.04f, Fracture.Break.Metall => 0.012f, _ => 0.012f };
-        anzahl = Math.Clamp((int)(flaeche / fuss * (Art == Fracture.Break.Holz ? 1.1f : Art == Fracture.Break.Ziegel ? 1.4f : 2.4f)), 6, 600);
+        anzahl = Math.Clamp((int)(flaeche / fuss * (Art == Fracture.Break.Holz ? 1.1f : Art == Fracture.Break.Ziegel ? 1.4f : Art == Fracture.Break.Metall ? 2.4f : 4f)), 6, 600);
         var res = new Transform3D[anzahl];
         var rng = new Core.Rng((ulong)(uint)Seed * 0x9E3779B97F4A7C15UL + 99);
         float R() => (rng.NextU() & 0xFFFF) / 65535f;
@@ -144,6 +144,7 @@ public readonly struct SchuttHaufen
             var lp = la * (s * L) + Aussen * (t * D);
             var g = Structure.Groesse(Art, rng);
             if (Art == Fracture.Break.Ziegel && R() < 0.2f) g = new Vector3(0.24f, WandBruch.Steine.ReiheH - 0.01f, 0.115f);
+            else if (Art is Fracture.Break.Beton or Fracture.Break.Stahlbeton && R() < 0.6f) g *= 0.28f + 0.3f * R();   // Splitt und Grus: Beton zerfällt in viele kleine Körner
             else if (R() < 0.45f) g *= 0.45f + 0.4f * R();   // Bruchstücke und Mörtelbrocken zwischen den großen Teilen, dazwischen sieht der Staubkern durch
             float h = HoeheBei(Fuss + lp);
             if (h < 0) h = 0;
