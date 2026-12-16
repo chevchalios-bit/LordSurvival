@@ -571,12 +571,17 @@ GIE = [False]; FORM = [""]; ECK = [False]
 VAR = [""]      # Geometrie-Variante (Lord 15.12.: je Familie 4-5 Varianten): "", "_v2", "_v3", "_v4"
 
 
+FENSTER_MODE = [None]; FENSTER_HOOK = [None]; EXTRA_RUN = []
+
+
 def block(art, form, zust):
     ENDK[0] = art == "klinker" and form in ("ende", "stirn")
     ZS2[0] = art == "klinker" and form in ("stirn", "ecke", "krone_ecke")
     NOSCH[0] = form.startswith(("krone", "halb_", "viertel_"))
     if form.startswith("schutt_"): return schutt_block(art, form, zust)
     name = f"ls_block_wandset_{art}_{form}{VAR[0]}_1x1" + ("" if zust == "heil" else "_" + zust)
+    if form == "fenster" and FENSTER_MODE[0]:      # Fenster-in-Wand-Block: Laibung/Sturz/Bruestung = Wandmaterial, nur Rahmen+Fluegel sind Holz/PVC (Koordinator 16.12.)
+        _mat, _stil, _gz = FENSTER_MODE[0]; name = f"ls_block_wandset_{art}_fenster_{_mat}_{_stil}_1x1" + ("" if _gz == "heil" else "_" + _gz)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
     D = P.defs("beton" if art == "stahlbeton" else art, zust); m = Mesh(); v = "verwittert" if zust != "heil" else "heil"
     # Materialien fuer Querschnitt/Innen/Hintergrund
@@ -689,6 +694,7 @@ def block(art, form, zust):
         else:   # Rahmen ausgerissen: Fensterbank abgebrochen, Rahmenreste schief
             mk = m.mark(); m.box(sims, x0 - 0.05, x1 * 0.2, w0 - 0.045, w0 - 0.002, 0.44, 0.545, ch=0.006, col=False)
             m.xform(mk, p2.rot_z(-0.12), (0.0, 0.03, 0.0))
+    if form == "fenster" and FENSTER_HOOK[0]: FENSTER_HOOK[0](m, D, art, zust, name, rng)
     if form in ("ecke", "krone_ecke") or ENDK[0]:
         mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((name + "x").encode()) & 0xFFFFFFF)
         if art == "klinker":
@@ -757,6 +763,7 @@ def _main_lauf():
             VAR[0] = ""
         for form in TEILE:
             for z in P.ZUST: block(art, form, z)
+        for fn in EXTRA_RUN: fn(art)
         for form in BRUCH + SCHUTT:
             for z in ("verwittert", "beschaedigt", "zerstoert"): block(art, form, z)
     print(len(P.LOG), "Bloecke")

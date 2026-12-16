@@ -13,8 +13,8 @@ import cc0mat as C
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else r"E:\LordSurvival\_arbeit\wsf1"
 log = []
-FW = 0.075        # Blendrahmen-Breite
-SW = 0.052        # Fluegelrahmen-Breite
+FW = 0.065        # Blendrahmen-Breite
+SW = 0.048        # Fluegelrahmen-Breite
 H = 1.0
 YS = 0.04         # Oberkante Fensterbank
 
@@ -31,49 +31,109 @@ def _noise(rng, n, f):
 
 
 _gl = {}
+def _f(arr): return C._jpg(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), 90)
+
+
+def _streif(rng, n, zeilen, spalten):
+    """Streifen laengs u (Zeilen = Faserdichte quer, Spalten = Variation laengs)."""
+    g = rng.random((zeilen, spalten)).astype(np.float32)
+    return np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255.0
+
+
+_hl = {}
+def holzlack(verw, vertikal, farbe=None):
+    """Deckend lackiertes Holzprofil: feine Maserung in Laengsrichtung (u horizontal; vertikal=True dreht um 90 Grad),
+    verwittert: Lack blaettert in Flecken und kantennah ab (blankes graues Holz), Schmutz unten."""
+    key = (verw, vertikal, farbe)
+    if key in _hl: return _hl[key]
+    n = 512; rng = np.random.default_rng(77 + int(verw) * 5)
+    fein = _streif(rng, n, 150, 5) * 0.6 + _streif(rng, n, 60, 3) * 0.4
+    grob = _streif(rng, n, 14, 2)
+    jahr = _streif(rng, n, 7, 4)
+    lack = np.array(farbe or ((226, 222, 210) if verw else (236, 234, 228)), np.float32)
+    holz = np.array((142, 124, 100), np.float32)[None, None] * (0.7 + 0.5 * fein[..., None])
+    a = lack[None, None] * (0.97 + 0.045 * fein[..., None] - 0.03 * grob[..., None])
+    ab = np.zeros((n, n), np.float32)
+    if verw:
+        fl = _noise(rng, n, 7) * 0.55 + _noise(rng, n, 26) * 0.3 + _streif(rng, n, 80, 3) * 0.15
+        ab = np.clip((fl - 0.60) * 6.0, 0, 1)
+        a = a * (1 - ab[..., None]) + holz * ab[..., None]
+        smutz = np.linspace(0.0, 1.0, n)[:, None] ** 3 * 0.25 + _noise(rng, n, 12) * 0.12
+        a = a * (1 - smutz[..., None] * 0.9) + np.array((70, 62, 50), np.float32) * (smutz[..., None] * 0.9)
+        a = a * np.array((1.0, 0.99, 0.94))[None, None]
+    h = fein * 0.5 + grob * 0.2 + ab * 0.4 + jahr * 0.15
+    dx = np.gradient(h, axis=1); dy = np.gradient(h, axis=0)
+    nrm = np.stack([128 - dx * 160, 128 + dy * 160, np.full((n, n), 255.0)], -1)
+    orm = np.stack([np.full((n, n), 255.0), 125 + 70 * ab, np.zeros((n, n))], -1)
+    arrs = (a, nrm, orm)
+    if vertikal: arrs = tuple(np.transpose(x, (1, 0, 2)) for x in arrs)
+    nm = "ls_fensterlack_%s_%s" % ("alt" if verw else "neu", "v" if vertikal else "h")
+    m = Mat(nm, nm, custom=(_f(arrs[0]), _f(arrs[1]), _f(arrs[2])), metal=1.0, rough=1.0)
+    _hl[key] = m; return m
+
+
 def glas(schmutz, seed=0):
-    """Glas: Albedo mit Schmutz (Laufspuren von oben, Randdreck, Flecken), ORM: sauber glatt/spiegelnd, schmutzig rauh. Alpha je Schmutz."""
+    """Glas je Seed anders: Randdreck in 1-2 Ecken, einzelne Regenlaufspuren, Fingerabdruecke, Flecken; ORM: sauber glatt, schmutzig rauh."""
     key = (round(schmutz, 2), seed)
     if key in _gl: return _gl[key]
     n = 256; rng = np.random.default_rng(300 + seed)
-    blot = _noise(rng, n, 5) * 0.55 + _noise(rng, n, 17) * 0.45
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / (n - 1)
+    mask = _noise(rng, n, 6) * 0.25 * schmutz
+    for k in range(int(rng.integers(1, 3))):             # Ecken
+        cx, cy = float(rng.integers(0, 2)), float(rng.integers(0, 2))
+        d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+        mask += np.clip(1 - d / rng.uniform(0.25, 0.5), 0, 1) ** 1.5 * rng.uniform(0.5, 0.9) * (0.4 + schmutz)
+    mask += np.clip(1 - np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy)) / 0.07, 0, 1) * 0.45 * (0.3 + schmutz)
+    for k in range(int(rng.integers(2, 6 if schmutz > 0.3 else 3))):       # Laufspuren (nur einzelne)
+        cx = rng.uniform(0.05, 0.95); wd = rng.uniform(0.006, 0.02); top = rng.uniform(0.0, 0.5); ln = rng.uniform(0.2, 0.7)
+        wob = 0.01 * np.sin(yy * rng.uniform(8, 20) + rng.random() * 6)
+        mask += np.clip(1 - np.abs(xx - cx - wob) / wd, 0, 1) * ((yy > top) & (yy < top + ln)) * (1 - (yy - top) / ln * 0.7) * rng.uniform(0.35, 0.8) * (0.4 + schmutz)
+    for k in range(int(rng.integers(2, 6))):             # Fingerabdruecke
+        cx = rng.uniform(0.15, 0.85); cy = rng.uniform(0.35, 0.65); r = rng.uniform(0.012, 0.025)
+        e = ((xx - cx) / r) ** 2 + ((yy - cy) / (r * 1.4)) ** 2
+        mask += np.clip(1 - e, 0, 1) * rng.uniform(0.2, 0.45) * (0.3 + schmutz) * (0.6 + 0.4 * np.sin(xx * 300))
+    mask = np.clip(mask * (0.55 + 0.9 * schmutz), 0, 0.95)
     col = _noise(rng, n, 40)
-    colv = np.asarray(Image.fromarray((rng.random((1, 26)) * 255).astype(np.uint8)).resize((n, 1), Image.BICUBIC), np.float32)[0] / 255.0
-    runs = np.repeat(colv[None, :], n, 0) * (0.6 + 0.4 * _noise(rng, n, 6))
-    ygrad = np.linspace(1, 0, n)[:, None]
-    edge = np.zeros((n, n), np.float32); e = np.minimum.reduce([np.arange(n)[None, :] * np.ones((n, 1)), (n - 1 - np.arange(n))[None, :] * np.ones((n, 1)), np.arange(n)[:, None] * np.ones((1, n)), (n - 1 - np.arange(n))[:, None] * np.ones((1, n))])
-    edge = np.clip(1 - e / 30.0, 0, 1)
-    mask = np.clip((blot * 0.8 + np.clip((runs - 0.6) * 2.5, 0, 1) * (1 - ygrad) * 0.6 + edge * 0.7 + (1 - ygrad) * 0.25) * schmutz * 1.3 - 0.12, 0, 1) ** 0.8
     base = np.array([178, 208, 214], np.float32); dirt = np.array([88, 80, 64], np.float32)
     a = base[None, None] * (1 - mask[..., None]) + dirt[None, None] * mask[..., None] * (0.8 + 0.4 * col[..., None])
     nrm = np.zeros((n, n, 3), np.float32); nrm[..., 0] = 128; nrm[..., 1] = 128; nrm[..., 2] = 255
     orm = np.zeros((n, n, 3), np.float32); orm[..., 0] = 255; orm[..., 1] = 30 + mask * 200; orm[..., 2] = 0
-    f = lambda arr: C._jpg(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), 90)
-    m = Mat("ls_fensterglas_s%d" % int(schmutz * 100), "ls_fensterglas", custom=(f(a), f(nrm), f(orm)), metal=1.0, rough=1.0, alpha=0.16 + 0.40 * min(1.0, schmutz), double=True)
+    m = Mat("ls_fensterglas_s%d_%d" % (int(schmutz * 100), seed), "ls_fensterglas", custom=(_f(a), _f(nrm), _f(orm)), metal=1.0, rough=1.0, alpha=0.16 + 0.40 * min(1.0, schmutz), double=True)
     _gl[key] = m; return m
 
 
-def mats(material, zust):
+def mats(material, zust, seed=0):
     verw = zust != "heil"
     M = {}
     if material == "holz":
-        M["RAHMEN"] = C.mat("WoodFloor064", 1.2, "verwittert" if verw else "heil", tint=(196, 186, 166) if verw else (236, 232, 222), name="ls_fensterholz_" + ("verw" if verw else "heil"), strength=0.7 if verw else 1.0)
+        M["RAHMEN"] = holzlack(verw, False); M["RAHMEN_V"] = holzlack(verw, True)
     else:
         M["RAHMEN"] = C.flach((212, 204, 182) if verw else (236, 236, 232), "ls_pvc_" + ("vergilbt" if verw else "weiss"), 0.58 if verw else 0.42)
-    M["BESCHLAG"] = C.flach((74, 76, 80), "ls_beschlag", 0.45, 0.8)
+    M["BESCHLAG"] = C.flach((188, 190, 194), "ls_griff_edelstahl", 0.32, 0.9)
     M["DICHT"] = C.flach((30, 30, 32), "ls_fensterdichtung", 0.8)
+    M["FUGE"] = M["DICHT"]
     M["SILL"] = C.flach((142, 140, 134) if verw else (156, 154, 148), "ls_fensterbank" + ("_v" if verw else ""), 0.75)
-    M["BRETT"] = C.mat("Planks040", 0.5, "verwittert", tint=(150, 122, 92), name="ls_fenster_brett", strength=0.9)
-    M["GLAS"] = glas({"heil": 0.12, "verschmutzt": 0.75, "gesprungen": 0.5, "zerbrochen": 0.6, "zugenagelt": 0.7, "ausgerissen": 0.7}[zust], seed=3)
+    M["BRETT"] = C.mat("Planks040", 0.5, "verwittert", tint=(176, 146, 112), name="ls_fenster_brett", strength=0.9)
+    M["GLAS"] = glas({"heil": 0.12, "verschmutzt": 0.75, "gesprungen": 0.5, "zerbrochen": 0.6, "zugenagelt": 0.7, "ausgerissen": 0.7}[zust], seed=seed)
     M["RISS"] = C.flach((214, 226, 230), "ls_glasriss", 0.2)
+    import copy
+    for k in list(M):
+        c = copy.copy(M[k]); c.noatlas = True; M[k] = c      # Einbauteil: nicht in den Wandset-Atlas, nicht nach Seiten teilen
     return M
+
+
+def gehrung(m, M, x0, x1, y0, y1, fw, z):
+    """Gehrungsfugen: duenne dunkle Diagonale in den vier Ecken (Frontflaeche)."""
+    for (cx, cy, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        m.tube(M["FUGE"], (cx + sx * 0.003, cy + sy * 0.003, z), (cx + sx * (fw - 0.003), cy + sy * (fw - 0.003), z), 0.0011, segs=4, caps=False, col=False)
 
 
 def rahmen(m, M, x0, x1, y0, y1, fw, rng, ausriss=False):
     z0, z1 = -0.07, 0.065
-    R = M["RAHMEN"]
-    m.box(R, x0, x0 + fw, y0, y1, z0, z1, ch=0.004) if not ausriss else _stile_kaputt(m, M, x0, x0 + fw, y0, y1, z0, z1, rng)
-    m.box(R, x1 - fw, x1, y0, y1, z0, z1, ch=0.004)
+    R = M["RAHMEN"]; RV = M.get("RAHMEN_V", R)
+    m.box(RV, x0, x0 + fw, y0, y1, z0, z1, ch=0.004) if not ausriss else _stile_kaputt(m, M, x0, x0 + fw, y0, y1, z0, z1, rng)
+    m.box(RV, x1 - fw, x1, y0, y1, z0, z1, ch=0.004)
+    if not ausriss: gehrung(m, M, x0, x1, y0, y1, fw, z1 + 0.0005)
     m.box(R, x0 + fw, x1 - fw, y0, y0 + fw, z0, z1, ch=0.004)
     if not ausriss: m.box(R, x0 + fw, x1 - fw, y1 - fw, y1, z0, z1, ch=0.004)
     else:       # Sturz teilweise herausgerissen: nur ein Reststueck rechts
@@ -88,7 +148,7 @@ def rahmen(m, M, x0, x1, y0, y1, fw, rng, ausriss=False):
 def _stile_kaputt(m, M, a, b, y0, y1, z0, z1, rng):
     """Linker Pfosten bis ca. 60 % vorhanden, oben abgesplittert."""
     top = y0 + (y1 - y0) * 0.6
-    m.box(M["RAHMEN"], a, b, y0, top, z0, z1, ch=0.004)
+    m.box(M.get("RAHMEN_V", M["RAHMEN"]), a, b, y0, top, z0, z1, ch=0.004)
     for k in range(6):
         xx = a + (b - a) * (k + 0.5) / 6; ln = 0.05 + 0.12 * rng.random()
         m.tube(M["RAHMEN"], (xx, top, rng.uniform(z0 + 0.02, z1 - 0.02)), (xx + 0.01 * (rng.random() - 0.5), top + ln, rng.uniform(z0 + 0.02, z1 - 0.02)), 0.007, segs=5, r1=0.0012, col=False)
@@ -96,76 +156,100 @@ def _stile_kaputt(m, M, a, b, y0, y1, z0, z1, rng):
 
 def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=True, kol=True):
     """Fluegelrahmen + Glas + Sprossen. griff: 'r'/'l'/None Seite des Olive."""
-    R = M["RAHMEN"]; sw = SW
-    m.box(R, x0, x0 + sw, y0, y1, z0, z1, ch=0.003, col=kol)
-    m.box(R, x1 - sw, x1, y0, y1, z0, z1, ch=0.003, col=kol)
+    R = M["RAHMEN"]; RV = M.get("RAHMEN_V", R); sw = SW
+    m.box(RV, x0, x0 + sw, y0, y1, z0, z1, ch=0.003, col=kol)
+    m.box(RV, x1 - sw, x1, y0, y1, z0, z1, ch=0.003, col=kol)
+    gehrung(m, M, x0, x1, y0, y1, sw, z1 + 0.0005)
     m.box(R, x0 + sw, x1 - sw, y0, y0 + sw, z0, z1, ch=0.003, col=kol)
     m.box(R, x0 + sw, x1 - sw, y1 - sw, y1, z0, z1, ch=0.003, col=kol)
     gx0, gx1, gy0, gy1 = x0 + sw - 0.006, x1 - sw + 0.006, y0 + sw - 0.006, y1 - sw + 0.006
     if glas_ok: m.box(M["GLAS"], gx0, gx1, gy0, gy1, 0.003, 0.009, ch=0.0, col=kol)
     m.box(M["DICHT"], x0 + sw - 0.006, x1 - sw + 0.006, y0 + sw - 0.006, y0 + sw + 0.004, 0.012, 0.02, ch=0.0, col=False)
     nx, ny = spr
-    for i in range(1, nx): m.box(R, gx0 + (gx1 - gx0) * i / nx - 0.009, gx0 + (gx1 - gx0) * i / nx + 0.009, gy0, gy1, -0.005, 0.021, ch=0.002, col=False)
+    for i in range(1, nx): m.box(RV, gx0 + (gx1 - gx0) * i / nx - 0.009, gx0 + (gx1 - gx0) * i / nx + 0.009, gy0, gy1, -0.005, 0.021, ch=0.002, col=False)
     for j in range(1, ny): m.box(R, gx0, gx1, gy0 + (gy1 - gy0) * j / ny - 0.009, gy0 + (gy1 - gy0) * j / ny + 0.009, -0.005, 0.021, ch=0.002, col=False)
-    if griff:
-        gx = (x1 - sw * 0.5) if griff == "r" else (x0 + sw * 0.5); gy = (y0 + y1) / 2
-        m.box(M["BESCHLAG"], gx - 0.012, gx + 0.012, gy - 0.05, gy + 0.05, 0.042, 0.050, ch=0.002, col=False)
-        m.box(M["BESCHLAG"], gx - 0.007, gx + 0.007, gy - 0.012, gy + 0.075, 0.050, 0.075, ch=0.003, col=False)
+    if griff:      # schlanker Edelstahl-Olivengriff: flache Rosette, duenner Hebel nach unten
+        gx = (x1 - sw * 0.5) if griff == "r" else (x0 + sw * 0.5); gy = (y0 + y1) / 2 + 0.02
+        m.box(M["BESCHLAG"], gx - 0.009, gx + 0.009, gy - 0.05, gy + 0.05, z1, z1 + 0.005, ch=0.0025, col=False)
+        m.tube(M["BESCHLAG"], (gx, gy, z1 + 0.005), (gx, gy, z1 + 0.016), 0.0045, segs=8, col=False)
+        m.tube(M["BESCHLAG"], (gx, gy, z1 + 0.016), (gx, gy - 0.072, z1 + 0.016), 0.0042, segs=8, col=False)
 
 
 def risse(m, M, x0, x1, y0, y1, rng, z=0.012):
+    """Sprungbild: Einschlag am Rand oder in einer Ecke (je Seed anders), Radialrisse nur ins Glas, dazu Bogenrisse; ggf. zweiter kleiner Einschlag."""
     _t = m.tube
     def tube(mat, a, b, r, **kw):
         if (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2 > 1e-6: _t(mat, a, b, r, **kw)
-    """Sprungbild: Sternriss aus Einschlagpunkt + konzentrische Bruchlinien (duenne helle Stege vor dem Glas)."""
-    cx = rng.uniform(x0 + 0.3 * (x1 - x0), x1 - 0.3 * (x1 - x0)); cy = rng.uniform(y0 + 0.35 * (y1 - y0), y1 - 0.35 * (y1 - y0))
-    n = 11; ang0 = rng.random() * 6.28
-    for k in range(n):
-        a = ang0 + 2 * math.pi * k / n + rng.normal(0, 0.12); L = rng.uniform(0.25, 0.7)
-        p = np.array([cx, cy]); prev = p
-        segs = 4
-        for s in range(segs):
-            a2 = a + rng.normal(0, 0.18); step = L / segs
-            q = prev + step * np.array([math.cos(a2), math.sin(a2)])
-            q[0] = min(max(q[0], x0), x1); q[1] = min(max(q[1], y0), y1)
-            tube(M["RISS"], (prev[0], prev[1], z), (q[0], q[1], z), 0.0016 * (1.2 - 0.2 * s), segs=4, caps=False, col=False); prev = q
-            if rng.random() < 0.35:
-                b = a2 + rng.choice([-1, 1]) * rng.uniform(0.6, 1.1); q2 = prev + step * 0.6 * np.array([math.cos(b), math.sin(b)])
-                q2[0] = min(max(q2[0], x0), x1); q2[1] = min(max(q2[1], y0), y1)
-                tube(M["RISS"], (prev[0], prev[1], z), (q2[0], q2[1], z), 0.0012, segs=4, caps=False, col=False)
-    for r in (0.07, 0.15, 0.27):
-        for k in range(14):
-            a = 2 * math.pi * k / 14 + rng.normal(0, 0.1); b = a + 2 * math.pi / 14
-            p = (cx + r * math.cos(a), cy + r * math.sin(a)); q = (cx + r * math.cos(b), cy + r * math.sin(b))
-            if x0 < p[0] < x1 and x0 < q[0] < x1 and y0 < p[1] < y1 and y0 < q[1] < y1 and rng.random() < 0.6:
-                tube(M["RISS"], (p[0], p[1], z), (q[0], q[1], z), 0.001, segs=4, caps=False, col=False)
-
-
-def scherben(m, M, x0, x1, y0, y1, rng, dichte=1.0):
-    """Zackige Glasreste am Rahmen (Dreiecke ragen nach innen), einzelne liegen auf der Bank."""
-    G = M["GLAS"]
-    def zacken(p0, p1, nrm, n):
+    cl = lambda q: np.array([min(max(q[0], x0), x1), min(max(q[1], y0), y1)])
+    def stern(cx, cy, n, lmin, lmax, ang0, spread):
         for k in range(n):
-            t = (k + rng.random() * 0.6) / n; t2 = min(1.0, t + (0.5 + rng.random()) / n)
-            a = np.array(p0) + (np.array(p1) - np.array(p0)) * t; b = np.array(p0) + (np.array(p1) - np.array(p0)) * t2
-            tip = (a + b) / 2 + np.array(nrm) * rng.uniform(0.03, 0.2) * dichte
-            for z in (0.003, 0.009): pass
-            m.tri(G, (a[0], a[1], 0.006), (b[0], b[1], 0.006), (tip[0], tip[1], 0.006 + 0.004 * rng.random()), hint=(0, 0, 1))
-            m.tri(G, (a[0], a[1], 0.006), (tip[0], tip[1], 0.006), (b[0], b[1], 0.006), hint=(0, 0, -1))
-    w = x1 - x0; h = y1 - y0
-    zacken((x0, y0), (x1, y0), (0, 1), max(3, int(w * 9 * dichte)))
-    zacken((x0, y0), (x0, y1), (1, 0), max(3, int(h * 6 * dichte)))
-    zacken((x1, y0), (x1, y1), (-1, 0), max(3, int(h * 6 * dichte)))
-    zacken((x0, y1), (x1, y1), (0, -1), max(3, int(w * 6 * dichte)))
-    for k in range(5):      # Scherben auf der Bank (innen/aussen)
-        cx = rng.uniform(x0, x1); a = rng.random() * 6.28; s = rng.uniform(0.02, 0.05)
-        pts = [(cx + s * math.cos(a + q * 2.1), YS + 0.003, rng.uniform(0.02, 0.12) + s * math.sin(a + q * 2.1)) for q in range(3)]
+            a = ang0 + spread * (k + rng.uniform(-0.3, 0.3)) / max(1, n - 1) - spread / 2; L = rng.uniform(lmin, lmax)
+            prev = np.array([cx, cy]); segs = 5
+            for s_ in range(segs):
+                a2 = a + rng.normal(0, 0.16); q = cl(prev + (L / segs) * np.array([math.cos(a2), math.sin(a2)]))
+                tube(M["RISS"], (prev[0], prev[1], z), (q[0], q[1], z), 0.0016 * (1.25 - 0.2 * s_), segs=4, caps=False, col=False); prev = q
+                if rng.random() < 0.3:
+                    b = a2 + rng.choice([-1, 1]) * rng.uniform(0.5, 1.0); q2 = cl(prev + (L / segs) * 0.6 * np.array([math.cos(b), math.sin(b)]))
+                    tube(M["RISS"], (prev[0], prev[1], z), (q2[0], q2[1], z), 0.0011, segs=4, caps=False, col=False)
+    w, h = x1 - x0, y1 - y0
+    mode = int(rng.integers(0, 3))
+    if mode == 0:     # Ecke
+        cxs = int(rng.integers(0, 2)); cys = int(rng.integers(0, 2)); cx = x0 if cxs == 0 else x1; cy = y0 if cys == 0 else y1
+        base = math.atan2((0.5 * h) * (1 if cys == 0 else -1), (0.5 * w) * (1 if cxs == 0 else -1)); stern(cx, cy, int(rng.integers(6, 9)), 0.25 * min(w, h), 0.9 * min(w, h), base, math.pi * 0.55)
+        cc = (cx, cy)
+    else:             # Rand
+        side = int(rng.integers(0, 4))
+        if side in (0, 1): cy = y0 if side == 0 else y1; cx = rng.uniform(x0 + 0.2 * w, x1 - 0.2 * w); base = math.pi / 2 if side == 0 else -math.pi / 2
+        else: cx = x0 if side == 2 else x1; cy = rng.uniform(y0 + 0.2 * h, y1 - 0.2 * h); base = 0.0 if side == 2 else math.pi
+        stern(cx, cy, int(rng.integers(6, 10)), 0.2 * min(w, h), 0.8 * min(w, h), base, math.pi * 0.75); cc = (cx, cy)
+    for r in (rng.uniform(0.05, 0.09), rng.uniform(0.12, 0.2)):          # Bogenrisse um den Einschlag
+        a0 = rng.uniform(0, 6.28); n = 10
+        for k in range(n):
+            a = a0 + 0.35 * k; b = a + 0.35
+            p = cl((cc[0] + r * math.cos(a), cc[1] + r * math.sin(a))); q = cl((cc[0] + r * math.cos(b), cc[1] + r * math.sin(b)))
+            if rng.random() < 0.7: tube(M["RISS"], (p[0], p[1], z), (q[0], q[1], z), 0.001, segs=4, caps=False, col=False)
+    if rng.random() < 0.4:        # zweiter kleiner Einschlag
+        stern(rng.uniform(x0 + 0.2 * w, x1 - 0.2 * w), rng.uniform(y0 + 0.2 * h, y1 - 0.2 * h), 5, 0.04, 0.14, rng.uniform(0, 6.28), 6.28)
+
+
+def scherben(m, M, x0, x1, y0, y1, rng, dichte=1.0, sill_y=None, sill_z=(0.25, 0.5)):
+    """Wenige grosse, unregelmaessige Glasreste in 2-3 Ecken (gezackte Innenkante), kleine Splitter am Rand; Scherben liegen auf der Bank."""
+    G = M["GLAS"]; z = 0.006
+    w, h = x1 - x0, y1 - y0
+    def fan(pts, zz):
+        c = np.mean(pts, axis=0)
+        for k in range(len(pts)):
+            a = pts[k]; b = pts[(k + 1) % len(pts)]
+            m.tri(G, (a[0], a[1], zz), (b[0], b[1], zz), (c[0], c[1], zz), hint=(0, 0, 1)); m.tri(G, (a[0], a[1], zz), (c[0], c[1], zz), (b[0], b[1], zz), hint=(0, 0, -1))
+    ecken = [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]
+    for k in rng.permutation(4)[:int(rng.integers(2, 4))]:
+        cx, cy, sx, sy = ecken[k]; a = rng.uniform(0.12, 0.34) * min(w, h * 1.2) * dichte; b = rng.uniform(0.12, 0.34) * min(w, h * 1.2) * dichte
+        pts = [np.array([cx, cy]), np.array([cx + sx * a, cy])]
+        nz = int(rng.integers(3, 6))
+        for q in range(1, nz):        # gezackte Innenkante von (a,0) nach (0,b)
+            t = q / nz; px = a * (1 - t); py = b * t; j = rng.uniform(0.08, 0.35) * min(a, b)
+            pts.append(np.array([cx + sx * (px + j * rng.uniform(-1, 1)), cy + sy * (py + j * rng.uniform(-1, 1))]))
+        pts.append(np.array([cx, cy + sy * b]))
+        pts = [np.array([min(max(p[0], x0), x1), min(max(p[1], y0), y1)]) for p in pts]
+        fan(pts, z)
+    for _ in range(int(3 * dichte)):  # einzelne Splitter am Rand
+        side = int(rng.integers(0, 4)); t = rng.uniform(0.15, 0.85); L = rng.uniform(0.03, 0.09)
+        if side == 0: p = (x0 + t * w, y0, 0, 1)
+        elif side == 1: p = (x0 + t * w, y1, 0, -1)
+        elif side == 2: p = (x0, y0 + t * h, 1, 0)
+        else: p = (x1, y0 + t * h, -1, 0)
+        q = [np.array([p[0], p[1]]), np.array([p[0] + p[3] * 0 + (p[2] == 0) * L * 0.8, p[1] + (p[3] == 0) * L * 0.8]), np.array([p[0] + p[2] * L * rng.uniform(0.6, 1.4), p[1] + p[3] * L * rng.uniform(0.6, 1.4)])]
+        fan(q, z)
+    sy_ = sill_y if sill_y is not None else y0
+    for _ in range(int(7 * dichte)):  # Scherben auf der Fensterbank (aussen/innen)
+        cx = rng.uniform(x0 + 0.03, x1 - 0.03); cz = rng.uniform(*sill_z) * rng.choice([1, 1, -0.6]); a = rng.random() * 6.28; s_ = rng.uniform(0.012, 0.05)
+        pts = [(cx + s_ * math.cos(a + q * 2.2) * rng.uniform(0.6, 1.3), sy_ + 0.002, cz + s_ * math.sin(a + q * 2.2) * rng.uniform(0.6, 1.3)) for q in range(3)]
         m.tri(G, pts[0], pts[1], pts[2], hint=(0, 1, 0)); m.tri(G, pts[0], pts[2], pts[1], hint=(0, -1, 0))
 
 
-def bretter(m, M, x0, x1, y0, y1, rng):
-    """3 Bretter quer (leicht verdreht, Naegel), eines schraeg."""
-    B = M["BRETT"]; n = 3
+def bretter(m, M, x0, x1, y0, y1, rng, n=3):
+    """n Bretter quer (leicht verdreht, Naegel), eines schraeg."""
+    B = M["BRETT"]
     for k in range(n):
         yc = y0 + (y1 - y0) * (k + 0.5) / n + rng.normal(0, 0.02)
         ang = rng.normal(0, 0.035) + (0.28 if k == 1 and rng.random() < 0.5 else 0.0)
@@ -178,17 +262,18 @@ def bretter(m, M, x0, x1, y0, y1, rng):
             m.xform(mk, rot_z(ang), ((x0 + x1) / 2, yc, 0.095))
 
 
-def bauen(material, stil, w, zust):
+def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None):
     """-> (name, mesh, parts, part_t, anims, empties, extras)"""
     name = "ls_block_fenster_%s_%s_%dx1%s" % (material, stil, w, "" if zust == "heil" else "_" + zust)
     import zlib
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
-    M = mats(material, zust); m = Mesh()
+    M = mats(material, zust, seed=zlib.crc32((tag or name).encode()) % 997); m = Mesh()
     x0, x1 = -w / 2, w / 2
     y0, y1 = YS, H
+    if geo: x0, x1, y0, y1 = geo
     kaputt = zust in ("zerbrochen", "zugenagelt", "ausgerissen")
     # Bank
-    m.box(M["SILL"], x0 - 0.02, x1 + 0.02, 0.0, YS, -0.07, 0.14, ch=0.004)
+    if not geo: m.box(M["SILL"], x0 - 0.02, x1 + 0.02, 0.0, YS, -0.07, 0.14, ch=0.004)
     rahmen(m, M, x0, x1, y0, y1, FW, rng, ausriss=(zust == "ausgerissen"))
     ix0, ix1, iy0, iy1 = x0 + FW + 0.004, x1 - FW - 0.004, y0 + FW + 0.004, y1 - FW - 0.004
     blatts = {}; part_t = {}; anims = []
@@ -258,8 +343,10 @@ def bauen(material, stil, w, zust):
             pass
     # Zustandsdetails
     if zust == "gesprungen": risse(m, M, ix0 + 0.02, ix1 - 0.02, iy0 + 0.02, iy1 - 0.02, rng)
-    if kaputt: scherben(m, M, ix0, ix1, iy0, iy1, rng, dichte=1.1 if zust != "zugenagelt" else 0.6)
+    if kaputt: scherben(m, M, ix0, ix1, iy0, iy1, rng, dichte=1.0 if zust != "zugenagelt" else 0.6, sill_y=(y0 if geo else YS), sill_z=((0.12, 0.36) if geo else (0.02, 0.12)))
     if zust == "zugenagelt": bretter(m, M, x0, x1, y0, y1, rng)
+    if zoff:
+        m.xform(alles(m), None, (0, 0, zoff)); part_t = {k: (v[0], v[1], v[2] + zoff) for k, v in part_t.items()}
     extras = dict(art="fenster", material=material, bauart=stil, zustand=zust, breite_m=w, hoehe_m=H, oeffnungen=len(blatts), zerstoerbar=True,
                   atlas_materialien=len(m.prims) + len(set(k for b in blatts.values() for k in b.prims) - set(m.prims)))
     return name, m, blatts, part_t, anims, extras

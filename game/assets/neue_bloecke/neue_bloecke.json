@@ -8004,6 +8004,774 @@
     1.0,
     0.228
    ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_einfluegel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_einfluegel_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_fest_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_fest_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_fest_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_fest_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_fest_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_fest_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_fest_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_oberlicht_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_oberlicht_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_oberlicht_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_sprossen_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_sprossen_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_sprossen_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_sprossen_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.155
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_sprossen_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_sprossen_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_sprossen_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_sprossen_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_sprossen_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_sprossen_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.166
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_holz_sprossen_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_holz_sprossen_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.152
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_einfluegel_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_fest_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_fest_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_fest_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_fest_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_fest_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_fest_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_fest_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_fest_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_fest_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_fest_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_fest_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_fest_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_oberlicht_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_sprossen_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_klinker_fenster_pvc_sprossen_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_einfluegel_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_fest_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_fest_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.001,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_fest_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.028,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_oberlicht_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.001,
+    1.0,
+    1.155
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.166
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_holz_sprossen_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.017,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.152
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_einfluegel_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_fest_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_oberlicht_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_ausgerissen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_verschmutzt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
+  },
+  "ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_fenster_pvc_sprossen_1x1_zugenagelt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.145
+   ]
   }
  }
 }

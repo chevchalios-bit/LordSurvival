@@ -185,3 +185,17 @@ Spielnachweis: Weg `SpielVorschau` mit `scenes/vorschau/fenster_zustaende|stile1
 - Leistung: je Block 3-6 Materialien, 400-1100 Dreiecke, 55-260 KB; Rumpf+Blatt zusammen <= 14 Flaechen (Test). Vorher/Nachher-Messung im Spiel (Release) steht aus.
 - Offen: Echtfoto-Tafel, 400-%-Nahbild im Spiel mit Schmutzdetail, Einbau in Wandsets (Fensterform), Schaufenster Tankstelle/Werkstatt. Selbstnote 6,5, nicht freigegeben.
 Master v19 Kap. 04d/13d.
+
+## Nachtrag v19 (16.12.) – Fenster ersetzt Wandblock (Umbau nach Ober-QS-Note 5, `tools/blockbau/p24_fenster_wand.py`)
+Quellenpruefung: gesucht in `p21_wandsets_v2` (Form `fenster` mit Oeffnung, bisher aus FORMEN ausgenommen), `p22_fenster` (eigene Fensterteile), ambientCG-Pool; gefunden: Oeffnungslogik fuer Klinker/Stahlbeton vorhanden (Laibung, Rollschicht, Sims). Entscheidung: Oeffnung auf 0,72 x 0,68 m vergroessert (`P.FENSTER`), Fensterteile aus p22 eingebaut, Holzlack/Glas/Griff neu selbst gebaut (nichts Fremdes, kein Megascans).
+Spielnachweis: `scenes/vorschau/fenster_wand_k1|k3|k4|k5|s1|s2.tscn`, Bilder `bilder_wandsets_v3/fenster_wand_*.png` (Klinkerwand 3x3 mit Fenster in der Mitte aussen/nah/innen, Stahlbeton 3x3, zerbrochen, zugenagelt, gesprungen). Gegenprobe: Test prueft Atlas-Material der Wandflaechen und Blatt-Knoten nur bei heil/verschmutzt, nicht bei `fest`.
+Befunde der Note 5 und Stand:
+1. Bauweise: Fensterblock = Wandblock (1x1x1 m). Laibung, Sturz, Bruestung und aussen die Fensterbank sind Wandmaterial (gleicher Atlas/Shader wie die Nachbarn, Atlasname identisch `n38d10` bzw. Stahlbeton `n0d0_v4`). Nur Blendrahmen (6,5 cm) und Fluegel (4,8 cm) sind Holz/PVC, eingesetzt bei z = 0,17 (ca. 1/3 der Wanddicke von aussen); innen Fensterbank. Wandzustand ist unabhaengig vom Glaszustand (heil), nur `ausgerissen` nutzt die zerstoerte Wand. Alt: die 96 freistehenden Kasten-Fenster (e0745443) sind damit ersetzt, bleiben im Index bis zur Freigabe (Loeschen nur mit Lords Ja).
+2. Holzrahmen: eigene Lacktextur, Maserung laengs je Profil (senkrechte Teile um 90 Grad gedreht), Gehrungsfugen in den Ecken, bei Zustand alt Lack mit Abplatzern (graues Holz), Schmutz unten.
+3. Glas: Schmutz je Block per Seed anders (Ecken, einzelne Regenlaufspuren, Fingerabdruecke), Sprung geht von einem Rand oder einer Ecke aus (je Seed), mit Bogenrissen, teils zweiter Einschlag.
+4. zerbrochen: wenige grosse unregelmaessige Glasreste in 2-3 Ecken plus kleine Splitter; Scherben auf der Fensterbank.
+5. Griff: schlanker Edelstahl-Olivengriff (flache Rosette, duenner Hebel).
+- Familie: 2 Wandarten x 2 Rahmen (holz, pvc) x 4 Bauarten (einfluegel, sprossen, oberlicht, fest) x 6 Zustaende = 96 Blocks, IDs `ls_block_wandset_<klinker|stahlbeton>_fenster_<holz|pvc>_<bauart>_1x1[_<zustand>]`. Blatt-Knoten mit Animation open/close bei heil/verschmutzt (Ausnahme fest).
+- Leistung: je Block 14-16 Flaechen (7 Wand-Slots nach Seiten + 6-9 Einbauteil-Materialien, Einbauteile nicht seitengeteilt, nicht im Atlas); 1500-3000 Dreiecke. Vorher/Nachher im Spiel (Release) steht aus. Tests NeueBloecke+Musterhaus 43/43.
+- Offen: nur 1x1 (Oeffnung 0,72 m); 2x1-Fenster/Doppelfenster als Wandblock-Paar, Putzwand und Holzwand als Wandart, Schaufenster (gleiche Regel), 400-%-Nahbild/Foto-Tafel (Download braucht Lords Ja), Alt-Zustand der Wand (verwittert) als eigene Fensterblocks. Selbstnote 6,5, nicht freigegeben.
+Master v19 Kap. 04d/13d.

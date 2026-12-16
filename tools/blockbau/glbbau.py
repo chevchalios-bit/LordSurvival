@@ -222,7 +222,7 @@ def _pad(b, f=b"\0"):
 # modus None = alte Einzelmaterialien; "sammeln" = nur Materialien erfassen; "nutzen" = je Zustand EIN Atlas, alle Seiten-Slots teilen ihn.
 ATLAS = {"modus": None, "reg": {}, "fertig": {}, "var": False}      # var: Kachelzellen je Variante (_v2.._v4) verschoben/gespiegelt, damit gleiche Blöcke nebeneinander nicht kopiert wirken
 _SP, _TP = 4, 8      # Polster (Pixel) um Steinzellen / Kachelzellen gegen Mip-Bluten
-def _akey(name): return "verw" if name.endswith(("_verwittert", "_beschaedigt", "_zerstoert")) else "heil"
+def _akey(name): return "verw" if name.endswith(("_verwittert", "_beschaedigt", "_zerstoert", "_ausgerissen")) else "heil"
 
 def _fenster(n, rand=0.06, breite=0.14):
     """Gewichtsfenster: 0 am Kachelrand (Breite 'rand'), weicher Anstieg ueber 'breite', Plateau 1 in der Mitte."""
@@ -313,7 +313,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
     ATL = None
     if ATLAS["modus"]:
-        key = _akey(name); allm = [m for ms in [mesh] + list((parts or {}).values()) for m in ms.prims]
+        key = _akey(name); allm = [m for ms in [mesh] + list((parts or {}).values()) for m in ms.prims if not getattr(m, "noatlas", False)]
         if ATLAS["modus"] == "sammeln":
             ATLAS["reg"].setdefault(key, {}).update({m.name: m for m in allm}); return dict(name=name, dreiecke=0, bytes=0)
         ATL = _atlas_bauen(key)
@@ -350,6 +350,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 for k, tri in enumerate(Ia):
                     sd = ("p" if sg[k] else "n") + "xyz"[ax_[k]]
                     if mat.name.startswith(_BRUCH_MATS): sd = "bruch"
+                    if getattr(mat, "noatlas", False): sd = None      # Einbauteile (Fensterrahmen, Glas): ein Slot je Material, keine Seitenteilung
                     stone = sd == "px" and float(Pa[tri][:, 0].min()) >= 0.494 and float(np.linalg.norm(np.cross(Pa[tri[1]] - Pa[tri[0]], Pa[tri[2]] - Pa[tri[0]])) / 2) > 0.0025      # Sichtflaeche eines Steins an der Eck-Stirnseite behaelt den eigenen Steinmix (Bild-QS 15.12. 22:04)
                     mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and not stone and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
                     if at_mat is not None: mt = at_mat

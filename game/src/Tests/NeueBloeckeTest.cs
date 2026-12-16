@@ -275,6 +275,28 @@ public static class NeueBloeckeTest
             }
             return (fehlt == 0 && fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen, " + fehlt + " fehlen " + erste);
         });
+        Try("Fenster-in-Wand-Bloecke (P24): 96 Modelle (Klinker/Stahlbeton x Holz/PVC x 4 Bauarten x 6 Glaszustaende) laden, Wandmaterial-Atlas statt Fremdmaterial, Blatt-Knoten + Animation open nur bei heil/verschmutzt und nicht bei fest", () =>
+        {
+            int n = 0, fehl = 0; string erste = "";
+            foreach (var art in new[] { "klinker", "stahlbeton" }) foreach (var m in new[] { "holz", "pvc" }) foreach (var st in new[] { "einfluegel", "sprossen", "oberlicht", "fest" })
+            foreach (var z in new[] { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" })
+            {
+                string id = $"ls_block_wandset_{art}_fenster_{m}_{st}_1x1{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
+                var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
+                if (ps == null) { fehl++; if (erste == "") erste = id + ": fehlt/nicht ladbar"; continue; }
+                var node = ps.Instantiate(); n++;
+                bool atlas = false; int surf = 0;
+                foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi3 && mi3.Mesh != null)
+                    for (int s2 = 0; s2 < mi3.Mesh.GetSurfaceCount(); s2++) { surf++; var mt = mi3.Mesh.SurfaceGetMaterial(s2); if (mt != null && mt.ResourceName.StartsWith("ls_wandset_atlas")) atlas = true; }
+                bool blatt = node.FindChild("blatt", true, false) != null;
+                bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest";
+                bool anim = false; foreach (var a in node.FindChildren("*", "AnimationPlayer", true, false)) anim |= a is Godot.AnimationPlayer apl && apl.HasAnimation("open");
+                bool ok = atlas && surf >= 8 && surf <= 24 && blatt == erwartet && (!erwartet || anim);
+                if (!ok) { fehl++; if (erste == "") erste = $"{id}: Atlas {atlas}, Flaechen {surf}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
+                node.Free();
+            }
+            return (fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen " + erste);
+        });
         return res;
     }
 }

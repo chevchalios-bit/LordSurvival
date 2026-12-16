@@ -17,7 +17,7 @@ FORMEN = ["voll", "sockel", "ende", "ecke", "fenster"]
 ZUST = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 ZC = 0.49      # Kernflaeche (Fugen/Mauergrund), Reliefschicht liegt davor bis 0.5
 WBZ0, WBDEP = 0.462, 0.036    # Wellblech: Tal-Lage und Profiltiefe (Berg bei 0,498 m)
-FENSTER = (-0.28, 0.28, 0.22, 0.78)     # Oeffnung x0,x1,y0,y1
+FENSTER = (-0.36, 0.36, 0.16, 0.84)     # Oeffnung x0,x1,y0,y1
 
 
 def fertig(name, m):
