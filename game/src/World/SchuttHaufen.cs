@@ -21,13 +21,15 @@ public readonly struct SchuttHaufen
     public readonly Fracture.Break Art;
     public readonly int Block, Seed;
     public readonly bool Vorn;
+    /// <summary>Frei liegend (Ausläufer nach Explosion): ganzer Kegel statt an die Wand gelehnt.</summary>
+    public readonly bool Frei;
 
-    public SchuttHaufen(Vector3 fuss, Vector3 aussen, float volumen, float flach, Fracture.Break art, int block, int seed, bool vorn)
-    { Fuss = fuss; Aussen = aussen; Volumen = volumen; Flach = flach; Art = art; Block = block; Seed = seed; Vorn = vorn; }
+    public SchuttHaufen(Vector3 fuss, Vector3 aussen, float volumen, float flach, Fracture.Break art, int block, int seed, bool vorn, bool frei = false)
+    { Fuss = fuss; Aussen = aussen; Volumen = volumen; Flach = flach; Art = art; Block = block; Seed = seed; Vorn = vorn; Frei = frei; }
 
     public Vector3 Laengs => Vector3.Up.Cross(Aussen).Normalized();
     /// <summary>Weite D (von der Wand weg), Länge 2,6·D entlang der Wand, Höhe Flach·D; Volumen eines Viertel-Ellipsoids π/6·L·D·H.</summary>
-    public float Weite => MathF.Cbrt(Volumen / (MathF.PI / 6f * 2.6f * Flach));
+    public float Weite => MathF.Cbrt(Volumen / ((Frei ? MathF.PI / 3f : MathF.PI / 6f) * 2.6f * Flach));   // halbes bzw. Viertel-Ellipsoid
     public float Laenge => 2.6f * Weite;
     public float Hoehe => Flach * Weite;
 
@@ -58,8 +60,8 @@ public readonly struct SchuttHaufen
         var d = p - Fuss;
         float D = Weite, L = Laenge * 0.5f;
         float s = d.Dot(Laengs) / L, t = d.Dot(Aussen) / D;
-        if (t < -0.2f) return -1;
-        float tt = MathF.Max(t, 0);
+        if (!Frei && t < -0.2f) return -1;
+        float tt = Frei ? t : MathF.Max(t, 0);
         float b = 1f - s * s - tt * tt;
         if (b <= 0) return -1;
         float stein = Art == Fracture.Break.Ziegel ? 0.12f : Art == Fracture.Break.Holz ? 0.18f : 0.1f;
@@ -80,7 +82,7 @@ public readonly struct SchuttHaufen
         for (int j = 0; j <= NT; j++)
         for (int i = 0; i <= NS; i++)
         {
-            float s = -1.08f + 2.16f * i / NS, t = -0.12f + 1.2f * j / NT;
+            float s = -1.08f + 2.16f * i / NS, t = Frei ? -1.08f + 2.16f * j / NT : -0.12f + 1.2f * j / NT;
             var w = Fuss + la * (s * L) + Aussen * (t * D);
             float h = HoeheBei(w);
             pos[j * (NS + 1) + i] = la * (s * L) + Aussen * (t * D) + Vector3.Up * (h < 0 ? -0.02f : h);
@@ -112,10 +114,7 @@ public readonly struct SchuttHaufen
             // Tiefe im Bruch: oben frisch, unten staubig/dunkel (UV2.y)
             st.SetUV(new Vector2(v.X, v.Z));
             st.SetUV2(new Vector2(1f, Math.Clamp(0.25f + v.Y * 1.5f, 0f, 1f)));
-            // Staubflecken und Brocken-Ton (Wert-Rauschen ~15 cm): kein einfarbiger Kegel
-            uint hh = (uint)((int)MathF.Floor(v.X * 7f) * 73856093 ^ (int)MathF.Floor(v.Z * 7f) * 19349663 ^ Seed); hh ^= hh >> 13; hh *= 0x5bd1e995; hh ^= hh >> 15;
-            float fl = 0.86f + 0.24f * ((hh & 0xFFFF) / 65535f);
-            st.SetColor(new Color(ton.R * fl, ton.G * fl, ton.B * fl).Lerp(new Color(0.8f, 0.77f, 0.72f) * fl, ((hh >> 16) & 0xFF) / 255f * 0.3f));
+            st.SetColor(ton);
             st.AddVertex(v);
         }
         st.GenerateNormals();
@@ -130,16 +129,16 @@ public readonly struct SchuttHaufen
     {
         float D = Weite, L = Laenge * 0.5f;
         var la = Laengs;
-        float flaeche = MathF.PI * 0.5f * L * D;
+        float flaeche = MathF.PI * (Frei ? 1f : 0.5f) * L * D;
         float fuss = Art switch { Fracture.Break.Ziegel => 0.022f, Fracture.Break.Holz => 0.04f, Fracture.Break.Metall => 0.012f, _ => 0.012f };
-        anzahl = Math.Clamp((int)(flaeche / fuss * (Art == Fracture.Break.Holz ? 1.1f : Art == Fracture.Break.Ziegel ? 1.4f : Art == Fracture.Break.Metall ? 2.4f : 4f)), 6, 600);
+        anzahl = Math.Clamp((int)(flaeche / fuss * (Art == Fracture.Break.Holz ? 2.2f : Art == Fracture.Break.Ziegel ? 1.4f : Art == Fracture.Break.Metall ? 2.4f : 4f)), 6, 600);
         var res = new Transform3D[anzahl];
         var rng = new Core.Rng((ulong)(uint)Seed * 0x9E3779B97F4A7C15UL + 99);
         float R() => (rng.NextU() & 0xFFFF) / 65535f;
         for (int i = 0; i < anzahl; i++)
         {
             // gleichmäßig im halben Ellipsoid-Fußabdruck
-            float rr = MathF.Sqrt(R()) * 1.02f, th = R() * MathF.PI;
+            float rr = MathF.Sqrt(R()) * 1.02f, th = R() * (Frei ? MathF.Tau : MathF.PI);
             float s = MathF.Cos(th) * rr, t = MathF.Sin(th) * rr;
             var lp = la * (s * L) + Aussen * (t * D);
             var g = Structure.Groesse(Art, rng);
@@ -165,14 +164,14 @@ public readonly struct SchuttHaufen
         return res;
     }
 
-    public float[] Speichern() => new[] { Fuss.X, Fuss.Y, Fuss.Z, Aussen.X, Aussen.Y, Aussen.Z, Volumen, Flach, (float)Art, Block, Seed, Vorn ? 1 : 0 };
+    public float[] Speichern() => new[] { Fuss.X, Fuss.Y, Fuss.Z, Aussen.X, Aussen.Y, Aussen.Z, Volumen, Flach, (float)Art, Block, Seed, Vorn ? 1 : 0, Frei ? 1 : 0 };
     public static SchuttHaufen Laden(float[] a, int o = 0)
-        => new(new Vector3(a[o], a[o + 1], a[o + 2]), new Vector3(a[o + 3], a[o + 4], a[o + 5]), a[o + 6], a[o + 7], (Fracture.Break)(int)a[o + 8], (int)a[o + 9], (int)a[o + 10], a[o + 11] > 0.5f);
+        => new(new Vector3(a[o], a[o + 1], a[o + 2]), new Vector3(a[o + 3], a[o + 4], a[o + 5]), a[o + 6], a[o + 7], (Fracture.Break)(int)a[o + 8], (int)a[o + 9], (int)a[o + 10], a[o + 11] > 0.5f, a.Length > o + 12 && a[o + 12] > 0.5f);
 
     /// <summary>Gleiche Stelle (gleiche Wandseite, Abstand entlang der Wand kleiner als die halbe Haufenlänge)? Dann zusammenwachsen.</summary>
     public bool Gleich(in SchuttHaufen o)
     {
-        if (Aussen.Dot(o.Aussen) < 0.9f || Art != o.Art) return false;
+        if (Aussen.Dot(o.Aussen) < 0.9f || Art != o.Art || Frei != o.Frei) return false;
         var d = o.Fuss - Fuss;
         return MathF.Abs(d.Dot(Aussen)) < 0.15f && MathF.Abs(d.Y) < 0.3f && MathF.Abs(d.Dot(Laengs)) < 0.5f * MathF.Max(Laenge, o.Laenge);
     }
@@ -181,6 +180,6 @@ public readonly struct SchuttHaufen
     {
         float v = Volumen + o.Volumen;
         var f = (Fuss * Volumen + o.Fuss * o.Volumen) / v;
-        return new SchuttHaufen(f, Aussen, v, (Flach * Volumen + o.Flach * o.Volumen) / v, Art, Block, Seed, Vorn);
+        return new SchuttHaufen(f, Aussen, v, (Flach * Volumen + o.Flach * o.Volumen) / v, Art, Block, Seed, Vorn, Frei);
     }
 }

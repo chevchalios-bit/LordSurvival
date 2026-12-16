@@ -383,7 +383,7 @@ public sealed partial class Structure
             {
                 float anteil = seite == 0 ? vorn / (float)r.Schutt.Count : 1f - vorn / (float)r.Schutt.Count;
                 // Holz: Bretter brechen zu Spänen/Splittern und verteilen sich; der Haufen ist flacher und kleiner (Rest = Einzelstücke)
-                float hv = vol * 1.4f * (hitKind == Fracture.Break.Holz ? 0.22f : hitKind == Fracture.Break.Metall ? 0.12f : 0.35f) * anteil;
+                float hv = vol * 1.4f * (hitKind == Fracture.Break.Holz ? 0.12f : hitKind == Fracture.Break.Metall ? 0.12f : 0.35f) * anteil;   // Holz: kaum Feinanteil, Bretter liegen einzeln
                 if (hv < 0.0015f) continue;
                 var aussen = seite == 0 ? nh : -nh;
                 // Wandfläche: vorn N·x = Flaeche, hinten Flaeche − Dicke
@@ -392,7 +392,7 @@ public sealed partial class Structure
                 fuss.Y = hp.FloorY;
                 // Explosion wirft das Material auf der Abseite weit: flacher Haufen, etwas von der Wand weg
                 bool weit = e.Art == EinschlagArt.Explosion && seite == 1;
-                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.3f : 0.4f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
+                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.15f : 0.4f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
                 // Abseite nach Explosion: Material fliegt weit → ein flacher Hauptkegel an der Wand und 2–3 verstreute Ausläufer
                 int n = 3 + (int)(rng.NextU() % 2);
                 for (int i = 0; i < n; i++)
@@ -400,7 +400,7 @@ public sealed partial class Structure
                     float R() => (rng.NextU() & 0xFFFF) / 65535f;
                     float anteilI = i == 0 ? 0.45f : 0.55f / (n - 1);
                     var f = fuss + aussen * (i == 0 ? 0.1f : 0.6f + 1.8f * R() * MathF.Sqrt(e.Energie / 40f)) + la * ((R() - 0.5f) * (i == 0 ? 0.2f : 1.6f));
-                    r.Haufen.Add(new SchuttHaufen(f, aussen, hv * anteilI, i == 0 ? 0.35f : 0.25f, hitKind, hp.Block, e.Seed * 31 + seite + i * 7, false));
+                    r.Haufen.Add(new SchuttHaufen(f, aussen, hv * anteilI, (i == 0 ? 0.35f : 0.25f) * (hitKind == Fracture.Break.Holz ? 0.5f : 1f), hitKind, hp.Block, e.Seed * 31 + seite + i * 7, false, frei: i > 0));
                 }
             }
         }

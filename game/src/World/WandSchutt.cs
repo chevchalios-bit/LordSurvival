@@ -75,27 +75,22 @@ public partial class WandSchutt : Node3D
     }
 
     private static readonly Dictionary<Fracture.Break, StandardMaterial3D> _kern = new();
-    /// <summary>Kern des Haufens: feiner Schutt/Staub. Farbe aus den Ecken (SchuttHaufen.Netz: Baustoff + Staubflecken), Körnung aus der
-    /// Beton-Normalenkarte (Weltprojektion). Keine Beton-Albedo: die ist warm/dunkel und machte Beton- und Ziegelhaufen braun.</summary>
+    /// <summary>Kern des Haufens: feiner Schutt/Staub mit Körnung aus der Beton-Albedo und -Normalenkarte (Weltprojektion). Deren warmes
+    /// Mittel (0,40/0,36/0,29) wird je Baustoff auf die Staubfarbe ausgeglichen (vorher wirkte Beton braun, Holz weiß).</summary>
     private static StandardMaterial3D KernMaterial(Fracture.Break art)
     {
         if (_kern.TryGetValue(art, out var m)) return m;
         const string d = "res://assets/materials/blocks/beton/";
-        m = new StandardMaterial3D
+        var ziel = art switch
         {
-            VertexColorUseAsAlbedo = true,
-            AlbedoColor = art switch
-            {
-                Fracture.Break.Ziegel => new Color(0.72f, 0.62f, 0.58f), Fracture.Break.Beton or Fracture.Break.Stahlbeton => new Color(0.52f, 0.53f, 0.55f),
-                _ => new Color(0.8f, 0.8f, 0.8f),
-            },
-            Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f,
+            Fracture.Break.Ziegel => new Color(0.55f, 0.36f, 0.29f), Fracture.Break.Holz => new Color(0.42f, 0.34f, 0.25f),
+            Fracture.Break.Metall => new Color(0.45f, 0.42f, 0.39f), _ => new Color(0.52f, 0.53f, 0.54f),
         };
-        // Beton/Stahlbeton: Korn aus der Beton-Albedo (sonst glatte, schneeartige Kuppel); deren warmes Mittel (0,40/0,36/0,29) wird auf Grau ≈ 0,48 ausgeglichen
-        if (art is Fracture.Break.Beton or Fracture.Break.Stahlbeton && ResourceLoader.Exists(d + "albedo.jpg"))
+        m = new StandardMaterial3D { AlbedoColor = ziel, Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f };
+        if (ResourceLoader.Exists(d + "albedo.jpg"))
         {
             m.AlbedoTexture = GD.Load<Texture2D>(d + "albedo.jpg");
-            m.AlbedoColor = new Color(1.3f, 1.46f, 1.86f);
+            m.AlbedoColor = new Color(ziel.R / 0.40f, ziel.G / 0.36f, ziel.B / 0.29f);
         }
         if (ResourceLoader.Exists(d + "normal_gl.jpg")) { m.NormalEnabled = true; m.NormalScale = 1.8f; m.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
         _kern[art] = m;
