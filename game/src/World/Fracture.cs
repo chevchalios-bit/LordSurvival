@@ -949,12 +949,15 @@ public static class Fracture
         // Normalen aus dem Feld, Bruchmarke je Punkt
         var nrm = new Vector3[verts.Count]; var brk = new bool[verts.Count];
         float e = h * 0.5f;
+        // Wandbruch ohne Dellen: Bruchpunkte werden kantig schattiert (Flächennormale), ihr Feldgradient (6 Sdf-Abfragen) wird nicht gebraucht
+        bool kantig = f.EigeneFugen && f.Dents.Count == 0 && triList.Count > 64;
         for (int i = 0; i < verts.Count; i++)
         {
             var q = verts[i];
+            brk[i] = f.IsBreak(q) || fallen[i];
+            if (kantig && brk[i]) { nrm[i] = Vector3.Up; continue; }
             var g = new Vector3(f.Sdf(q + new Vector3(e, 0, 0)) - f.Sdf(q - new Vector3(e, 0, 0)), f.Sdf(q + new Vector3(0, e, 0)) - f.Sdf(q - new Vector3(0, e, 0)), f.Sdf(q + new Vector3(0, 0, e)) - f.Sdf(q - new Vector3(0, 0, e)));
             nrm[i] = g.LengthSquared() > 1e-12f ? g.Normalized() : Vector3.Up;
-            brk[i] = f.IsBreak(q) || fallen[i];
             var na = nrm[i].Abs();
             if (!brk[i] && f.Innen != null && f.Craters.Count > 0 && MathF.Max(na.X, MathF.Max(na.Y, na.Z)) > 0.95f)   // nur Flächenpunkte der Teilgrenze, keine Kantenpunkte (deren schräge Normale zeigte von der Außenfläche in den Nachbarn → dunkles Kreuz)
             {
