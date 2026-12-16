@@ -35,9 +35,15 @@ def mats(art, zust):
         m["blatt"] = PH.mat("blue_metal_plate", 2.5, name="ls_stt_ind_%s" % zust, tint=(150, 158, 160), grau=0.55, dunkel=0.8, n=1024, metal=0.0,
                             rough_add=0.3, rost_von="rusty_metal_02", rost=r * 1.4, rost_fein=6, rost_ton=0.6)
         m["tritt"] = PH.mat("metal_plate_02", 2.0, name="ls_stt_tritt", n=512, grau=0.6, dunkel=0.95, rost_von="rusty_metal_02", rost=0.2, rost_fein=4, rost_ton=0.6)
-    else:                        # dunkelblau-anthrazit, grosse Rostflecken wie alt
-        m["blatt"] = PH.mat("blue_metal_plate", 2.5, name="ls_stt_lager_%s" % zust, tint=(22, 28, 44), dunkel=0.7, n=1024, metal=0.0,
-                            rough_add=0.45, rost_von="rusty_metal_02", rost=min(1.0, r * 2.0), rost_fein=1, rost_ton=0.78)
+    else:                        # Lords Texturregel 20:04: Original-CC0 des alten Blocks (ls_stahl_verzinkt = stahl_verzinkt_rostadern, 2K-Fassung),
+        # Zarge ls_stahl_anthrazit, Stufe ls_beton (aus altem GLB); metallisch wie alt (spiegelt den Himmel = blau mit Rostwolken im Spiel)
+        fl = {"heil": 0.0, "verwittert": 0.1, "beschaedigt": 0.16, "zerstoert": 0.24}[zust]
+        ro = dict(rost_von="rusty_metal_02", rost=0.45, rost_flecken=fl, saat=13, rost_farbe=(0.8, 0.58, 0.44), rost_ton=0.5) if verw else {}
+        m["blatt"] = PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_stt_lager_%s" % zust, n=1024, metal=1.0, dunkel=0.72, rough_add=0.05 * verw, **ro)
+        m["dunkel"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_stt_lager_zarge%s" % ("_alt" if verw else ""), n=512, metal=1.0, ausschnitt=(0.2, 0.2, 0.8, 0.8),
+                             **(dict(rost_von="rusty_metal_02", rost=0.25, rost_fein=2, rost_ton=0.5) if verw else {}))
+        m["beton"] = PH.mat("ls_beton", 1.0, name="ls_stt_lager_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, dunkel=1.0 if not verw else 0.88)
+        m["stahl"] = m["niet"] = PH.mat("ls_chrom_matt", 1.0, name="ls_stt_lager_beschlag", n=256, metal=1.0)
         m["tritt"] = m["dunkel"]
     return m
 
@@ -126,7 +132,9 @@ def baue(art, lage, zust, out, offen=False, grund=False):
     extras = dict(block_masse=[1, 2, 1], lage=lage, zustand=zust, variante=art, bauart="stahltuer_1x2", remaster_von_alt=True,
                   oeffnung_licht=[round(bw - 0.01, 3), round(H - ZB - 0.02, 3)], aufschlag="aussen" if auf > 0 else "innen",
                   braucht_strom=False, strom_fallback="keiner", verbrauch_w=0,
-                  quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"])
+                  quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"],
+                  textur_quelle=("cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02" if art == "lager"
+                                 else "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"))
     if art == "lager": extras["alt_masse_m"] = [1.2, 2.1, 0.55]
     if zust == "zerstoert" or offen:
         mk = ({}, 0)

@@ -11,3 +11,5 @@ ls_rolltor_lamelle_*, ls_stahl_anthrazit_*, ls_dichtung_* = Bilder aus dem alten
 ## _hq-Fassungen (16.12. ~21 Uhr, BB2, Wunsch Prüfstelle)
 <set>_hq_* = dieselbe Originaltextur 2048² (Lanczos + leichte Schärfung), feine Metallkörnung und Normal-Detail aus Poly Haven CC0
 metal_plate_02 (5 % Helligkeit, 35 % Normal) eingemischt, Rauheit leicht mitmoduliert. Flecken/Farbe unverändert.
+ls_beton_*, ls_chrom_matt_* = aus altem ls_block_stahltuer_lager_1x2.glb (CC0-Sets der Welle 14/15, LIZENZEN.json). Türblatt der
+alten Lagertür = ls_stahl_verzinkt (= stahl_verzinkt_rostadern), Zarge ls_stahl_anthrazit.

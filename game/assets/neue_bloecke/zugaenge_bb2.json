@@ -85478,7 +85478,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten.glb",
@@ -85511,7 +85512,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten_beschaedigt.glb",
@@ -85544,7 +85546,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten_verwittert.glb",
@@ -85577,7 +85580,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_hinten_zerstoert.glb",
@@ -85604,7 +85608,8 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte.glb",
@@ -85637,7 +85642,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte_beschaedigt.glb",
@@ -85670,7 +85676,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte_verwittert.glb",
@@ -85703,7 +85710,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_mitte_zerstoert.glb",
@@ -85730,7 +85738,8 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn.glb",
@@ -85763,7 +85772,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn_beschaedigt.glb",
@@ -85796,7 +85806,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn_verwittert.glb",
@@ -85829,7 +85840,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_industrie_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_industrie_1x2_vorn_zerstoert.glb",
@@ -85856,7 +85868,8 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet",
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Original mat_fluegel_lack_* lokal, grau mit feinem Flugrost), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2.glb",
@@ -85894,7 +85907,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten.glb",
@@ -85932,7 +85946,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_beschaedigt.glb",
@@ -85970,7 +85985,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_hinten_offen": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_offen.glb",
@@ -86003,7 +86019,8 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "offen 67 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
-   "ruhelage": "offen"
+   "ruhelage": "offen",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_verwittert.glb",
@@ -86041,7 +86058,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_hinten_zerstoert.glb",
@@ -86073,7 +86091,8 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte.glb",
@@ -86111,7 +86130,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_beschaedigt.glb",
@@ -86149,7 +86169,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_mitte_offen": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_offen.glb",
@@ -86182,7 +86203,8 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "offen 32 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
-   "ruhelage": "offen"
+   "ruhelage": "offen",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_verwittert.glb",
@@ -86220,7 +86242,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_mitte_zerstoert.glb",
@@ -86252,7 +86275,8 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_offen": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_offen.glb",
@@ -86285,7 +86309,8 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "offen 32 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
-   "ruhelage": "offen"
+   "ruhelage": "offen",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn.glb",
@@ -86323,7 +86348,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_beschaedigt.glb",
@@ -86361,7 +86387,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_vorn_offen": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_offen.glb",
@@ -86394,7 +86421,8 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "offen 67 Grad (statisch, wie alt; so weit die Zelle erlaubt)",
-   "ruhelage": "offen"
+   "ruhelage": "offen",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_verwittert.glb",
@@ -86432,7 +86460,8 @@
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.872
+   "schwenkraum_m": 0.872,
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_stahltuer_lager_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/stahltuer_alt/ls_block_stahltuer_lager_1x2_vorn_zerstoert.glb",
@@ -86464,7 +86493,8 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet"
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet",
+   "textur_quelle": "cc0:stahl_verzinkt_rostadern_hq+ls_stahl_anthrazit+ls_beton+ls_chrom_matt (Original aus altem GLB), Rost cc0:rusty_metal_02"
   },
   "ls_block_bunker_luke_stahl_1x1": {
    "pfad": "res://assets/neue_bloecke/bb2/bunkerluke_alt/ls_block_bunker_luke_stahl_1x1.glb",
