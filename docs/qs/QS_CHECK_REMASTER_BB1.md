@@ -7,16 +7,19 @@ Tafeln (einspaltig, 1080 px, alt|neu mit gleicher Kamera): `docs/qs/bilder_remas
 
 ## Dachrinnen und Fallrohre (27 IDs x 4 Zustände)
 Form und Silhouette
-- [x] Halbrund, Kasten, Rund gross/klein, Ecken auf Gehrung, Ablaufstutzen, Fallrohr-Knie, Auslauf, Bodeneinlauf: Masse je ID wie vorgemerkt (masse_m unverändert)
+- [x] Halbrund, Kasten, Rund gross/klein, Ecken auf Gehrung, Ablaufstutzen, Fallrohr-Knie, Auslauf, Bodeneinlauf: Masse wie vorgemerkt (masse_m um höchstens 3 mm nachgeführt, weil Rundprofile jetzt echte Kreise sind)
 - [~] Halbrund hat zusätzlich einen hinteren Wasserfalz, Kasten eine Versteifungssicke (feine Linie)
-- [~] Fallrohre haben unten zusätzliche Wulstringe, die das Original nicht hat
+- [~] Fallrohre haben unten zusätzliche Wulstringe bzw. eine Steckmuffe, Rinnen einen Stossfalz, die das Original nicht hat
+- [x] Nachbesserung "sieht nach Low Poly aus": Ursache Segmentzahl (Rohr 14, Wulst 8/5/4, Drehkörper 14, Bögen 6 Schritte, Halbrund 16) und Normalen-Knick an der Ringnaht (einseitige Ableitung in netz()), nicht glbbau. Jetzt Vollumfang 32 (Halbrund 24, Gross/Klein 48), Bögen 12 Schritte, Normalen über die Naht geschlossen, harte Kanten erst ab 50 Grad, Kastenkanten mit 6 mm Biegeradius
+- [x] Wasserläufer/Patina am Ablaufstutzen; Blätter stechen nicht mehr durch den Rinnenboden
+- Nahbild (Vorschau, kein Spielbild, glatte Vertex-Normalen): `docs/qs/bilder_remaster_bb1/nah_dachrinne.jpg`. Die Aussage oben zur facettierten Vorschau gilt für dieses Bild nicht
 Details
 - [x] Rinnenhalter mit Wandlasche und Schraube, Rohrschelle mit Wandplatte, Revisionsdeckel, Muffen
 - [~] Laub in der Rinne schon im Zustand heil (einzelne Blätter), im Original nicht
 Farbe
-- [x] Zink: alt (138,151,147) std 5,3 -> neu (138,151,146) std 4,9 (vorher (150,156,160), neutralgrau); Rauheit 0,47 und Metall 0,76 wie alt
+- Texturquelle Original: Herkunft der Zinktextur nicht belegt (kein Erzeugerskript, keine Lizenzangabe), wie Fab behandelt, keine Pixel im Repo. Ersatz ambientCG Metal027 (CC0), an Kennzahlen angeglichen; textur_quelle="fab-angeglichen:Metal027 ..."
+- [x] Zinkblumen als eigene prozedurale Voronoi-Lage (Zelle 2,4 mm, Streuung am Original orientiert, auch in der Rauheit) über Metal027; Halter mit Rostflecken, Abrieb, Niet-/Schraubenköpfen und Fase; Stossfalz ohne Glanzkante mit feiner Schattenfuge
 - [x] Halter anthrazit: alt (31,31,34) -> neu (33,31,33) (vorher (47,51,54))
-- [~] Zink-Wolken etwas anders verteilt als im Original, feine Laufstreifen dazu
 Gebrauchsspuren
 - [x] braune Läufer im Anthrazitblech wie alt (an den schmalen Haltern kaum sichtbar)
 - [x] ab verwittert Schlamm, Laub, feiner Rost; beschädigt Dellen; zerstört Durchhang und Loch (alt hat keine Zustände)
@@ -85,7 +88,9 @@ Markise Ecke / Ende 1x1
 | Attika | 6 | 7 648 -> 3 714 | 596 -> 192 | 211,1 -> 0,68 MB |
 | Eckpfeiler + Blende | 6 | 2 844 -> 10 520 (3,7-fach) | 964 -> 120 | 65,0 -> 1,15 MB |
 
-Alle vier Zustände zusammen neu: Dachrinnen/Fallrohre 13,9 MB, Attika 4,5 MB, Eckpfeiler/Blende 5,9 MB.
+Nachbesserung Dachrinnen/Fallrohre, alle 108 GLB (vorher -> nachher): 197 200 -> 803 648 Dreiecke, GLB 13,9 -> 24,0 MB plus 2,1 MB gemeinsame Texturen, grösste GLB 0,21 -> 0,48 MB; nur heil: 46 582 -> 199400 Dreiecke, 5,82 MB GLB. LOD-Stufen erzeugt erst der Godot-Import (ungeprüft).
+
+Alle vier Zustände zusammen neu: Dachrinnen/Fallrohre siehe oben, Attika 4,5 MB, Eckpfeiler/Blende 5,9 MB.
 **Keine FPS-Messung erfolgt**, weder Draw Calls noch Speicher im Spiel. Die Regeln aus Kap. 10d/13d sind damit nicht nachgewiesen.
 
 ## Master-Abgleich (v19 Kap. 04d)
@@ -93,3 +98,27 @@ Alle vier Zustände zusammen neu: Dachrinnen/Fallrohre 13,9 MB, Attika 4,5 MB, E
 - [x] Vorabprüfung: Dachrinnen 108 GLB 0 Fehler, Attika 24 GLB 0 Fehler, Eckpfeiler/Blende 24 GLB 0 Fehler (1 Hinweis, s. o.)
 - [ ] Vorher/Nachher-Spielbilder, 7-Days-Vergleich, Godot-Import und Test: offen. Blöcke bleiben vorgemerkt bis zum Spieltest
 - [ ] Ausserhalb dieses Auftrags aufgefallen: die 12 Kiosk-GLBs haben am statischen Netz Knoten `-col` (vermutlich sichtbares Kollisionsnetz). Ursache: `familie.py` setzt `LS_COLNAME` standardmässig auf `-col`
+
+## Wellblech-Vordach (P1) und Stahlstützen (p45_vordach_stuetzen.py)
+92 GLB in `game/assets/neue_bloecke/bb1/vordach_p1/`, vorgemerkt in `vorgemerkt_bb1_vordach_p1.json`. Alte IDs mit je heil/verwittert/beschaedigt/zerstoert; `_truemmer`, `_schief`, `_abgeknickt` neu gebaut. `gerade_3x1` (p44) und die Stahl-Blende sind nicht angefasst.
+
+Texturquelle Original: selbst erzeugt (Wellblech `wbmat.wb_mat`, Stahl und Dichtung `cc0mat.flach`, einfarbig). Genau diese wiederverwendet, keine Fab-/Megascans-Daten, nichts aus alten GLBs.
+
+Merkmalliste (alt -> neu, gleiche Kamera, `bilder_remaster_bb1/tafel_vordach_p1.jpg`, Software-Vorschau):
+- [x] Wellblech 13 Wellen/m, 4 % Gefälle, 1 m tief, Wand bei z=0; Grundfarbe aus derselben Textur, grün/blaugrau/rost wie alt
+- [x] Wandwinkel stahlgrau (120,124,130) mit schwarzer Dichtung (28,28,30) und Schrauben
+- [x] Schraubenreihen im alten Raster 0,19 m auf den Wellenbergen
+- [x] Seitenrinne, Stirnblech (Ende), Seitenwand (Innenecke), Fallrohr mit dunklen Schellen (Aussenecke)
+- [x] Stützen: Rohr/rund/IPE, Fussplatte (62,66,72), vier Bolzen, Rippen, Kopfplatte, Gabel, Konsole; Rost-Stütze (118,78,52)
+- [~] neu: C-Pfetten, U-Sparren, Wandkonsolen mit Diagonalstrebe, Tropfkante, Kantenverschleiss, Schweissraupen
+- [~] Konsolen reichen bis y 0,60; Bauhöhe des Vordachs dadurch ca. 0,39 statt 0,23 m
+- [~] Rinne jetzt U-Profil mit Wulst wie p44; Blech endet in der Rinne statt darüber
+- [~] Rohrstütze mit runden Ecken (glatte Normalen), Rundteile an Stützen 32 Segmente; kleine Schrauben bleiben Sechskant
+- [~] Zustände: verwittert/beschaedigt sind jetzt sichtbar gealtert (alt `_beschaedigt` war blank); der Rost wirkt noch fleckig und unruhiger als gewünscht
+- [~] `_abgeknickt`: Bruch bei 2,0 statt 1,55 m, Oberteil steiler, damit es in der Zelle bleibt; aus manchen Blickwinkeln liegt es vor dem Schaft
+- [~] `_truemmer`: innerhalb der Grundfläche, dafür kleinere Tafeln und verrostet (alt blank)
+- [ ] Helligkeit passt nicht zum 3x1 aus p44 (dort dunkleres Zink und anthrazit): P1-Originaltextur hatte Vorrang
+- [ ] Tiefe 1,0 m gegen 0,78 m beim 3x1 (stand schon so im Original)
+
+Prüfung: `vorab_pruefung` 92 GLB, 0 Fehler, 11 Hinweise (alte Zustands-IDs ohne eigene vier Zustände, ein Überstand 0,049 m an der schrägen Konsole). Neue Ausnahmen: `stahlstuetze_rohr_gabel_1x3_verwittert/_beschaedigt` (Höhe 3,128 m wie das Original). Grösste GLB 399 788 Byte, zusammen 16,6 MB. Godot-Import, Spielbilder, 7-Days-Vergleich und FPS-Messung: offen.
+Leistung (21 gleichnamige IDs ohne Zustands-Zusatz, alt -> neu): sichtbare Dreiecke 47 660 -> 57 500, Kollisionsdreiecke 1 980 -> 528, GLB 5,06 -> 2,98 MB.
