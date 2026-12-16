@@ -54,7 +54,13 @@ def mats(v, zust):
     konsole = PH.mat("metal_plate_02", 2.0, name="ls_rolltor_konsole", n=256, ruhig=0.3, dunkel=0.8)
     motor = PH.mat("blue_metal_plate", 2.5, name="ls_rolltor_motor", n=256, tint=(70, 78, 86), ruhig=0.6)
     rueck = PH.mat("rusty_metal_sheet", 2.0, name="ls_rolltor_panzer_rueck" + ("_alt" if verw else ""), ruhig=0.85 if not verw else 0.2, dunkel=0.92 if not verw else 0.8, n=512, grau=0.85 if not verw else 0.3)
-    return dict(panzer=panzer, rueck=rueck, n=n, kachel=kachel, phase=PH.lamellen_phase(scan, n), schiene=schiene, blende=blende, konsole=konsole, motor=motor,
+    if not verw:
+        unten = [PH.mat(V["scan"], V["kachel"], name="ls_rolltor_panzer_%s_u%d" % (v, k), tint=V["tint"], ruhig=0.25, dunkel=d_, rost_von="rusty_metal_02", rost=r_, n=512)
+                 for k, (d_, r_) in enumerate(((0.80, 0.12), (0.88, 0.06)))]
+    else:
+        unten = [PH.mat(V["alt"], V["alt_kachel"], name="ls_rolltor_panzer_%s_alt_u%d" % (v, k), tint=tint, dunkel=d_ * (0.9 if zust == "verwittert" else 0.82), rost_von="rusty_metal_02", rost=r_, rough_add=0.08, n=512)
+                 for k, (d_, r_) in enumerate(((0.72, 0.7), (0.80, 0.55), (0.88, 0.45)))]
+    return dict(panzer=panzer, rueck=rueck, unten=unten, n=n, kachel=kachel, phase=PH.lamellen_phase(scan, n), schiene=schiene, blende=blende, konsole=konsole, motor=motor,
                 gummi=PH.farbe("ls_gummi_schwarz", (18, 18, 18), rough=0.85), buerste=PH.farbe("ls_buerste_schwarz", (24, 24, 26), rough=0.95),
                 chrom=PH.farbe("ls_beschlag_zink", (150, 152, 150), rough=0.35, metal=1.0), alu=PH.mat("painted_metal_shutter", 2.0, name="ls_rolltor_endleiste", tint=(176, 178, 176), ruhig=0.8, n=256),
                 glas=_glas(), kette=PH.farbe("ls_kette_stahl", (96, 96, 92), rough=0.5, metal=1.0), rot=PH.farbe("ls_haspel_rot", (150, 30, 24), rough=0.5))
@@ -116,7 +122,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
             xx = [sa] + [x for x in xs if sa < x < sb] + [sb]
             for side, off, hint in ((1, 0.0, 1.0), (-1, -V["dicke"], -1.0)):
                 if side < 0 and not rueck: continue
-                mt = m["panzer"] if side > 0 else m["rueck"]
+                mt = (m["unten"][min(i, len(m["unten"]) - 1)] if i < len(m["unten"]) else m["panzer"]) if side > 0 else m["rueck"]   # unterste Lamellen: Spritzwasser/Schmutz
                 for a in range(len(xx) - 1):
                     for k in range(len(ts) - 1):
                         pts = []; uvs = []
