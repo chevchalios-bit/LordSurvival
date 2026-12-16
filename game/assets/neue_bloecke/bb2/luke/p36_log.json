@@ -242,61 +242,61 @@
  {
   "name": "ls_block_luke_dach_isoliert_1x1_vorn",
   "dreiecke": 120,
-  "bytes": 28020
+  "bytes": 28112
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_vorn_verwittert",
   "dreiecke": 120,
-  "bytes": 28088
+  "bytes": 28180
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_vorn_beschaedigt",
   "dreiecke": 120,
-  "bytes": 52460
+  "bytes": 52552
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_vorn_zerstoert",
   "dreiecke": 1328,
-  "bytes": 49920
+  "bytes": 50012
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_mitte",
   "dreiecke": 120,
-  "bytes": 28028
+  "bytes": 28120
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_mitte_verwittert",
   "dreiecke": 120,
-  "bytes": 28096
+  "bytes": 28188
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_mitte_beschaedigt",
   "dreiecke": 120,
-  "bytes": 52464
+  "bytes": 52556
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_mitte_zerstoert",
   "dreiecke": 1328,
-  "bytes": 49916
+  "bytes": 50008
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_hinten",
   "dreiecke": 120,
-  "bytes": 28088
+  "bytes": 28180
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_hinten_verwittert",
   "dreiecke": 120,
-  "bytes": 28156
+  "bytes": 28248
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_hinten_beschaedigt",
   "dreiecke": 120,
-  "bytes": 52524
+  "bytes": 52616
  },
  {
   "name": "ls_block_luke_dach_isoliert_1x1_hinten_zerstoert",
   "dreiecke": 1328,
-  "bytes": 49980
+  "bytes": 50072
  }
 ]

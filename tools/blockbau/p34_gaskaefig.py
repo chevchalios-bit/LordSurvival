@@ -124,8 +124,8 @@ def mats(v, zust):
         lack = PH.mat("blue_metal_plate", 2.5, name="ls_gaskaefig_lack_%s%s" % (v, "_alt" if verw else ""), tint=tint, ruhig=0.6 if not verw else 0.2, n=512, metal=0.0,
                       rough_add=0.2, rost_von="rusty_metal_02" if verw else None, rost=r, rost_fein=4, rost_ton=0.6)
     else:
-        lack = PH.mat("metal_plate_02", 2.0, name="ls_gaskaefig_zink%s" % ("_alt" if verw else ""), n=512, grau=0.85, ruhig=0.4 if not verw else 0.0, dunkel=1.0 if not verw else 0.85,
-                      rost_von="rusty_metal_02" if verw else None, rost=r * 0.6, rost_fein=4, rost_ton=0.6)
+        lack = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_gaskaefig_zink%s" % ("_alt" if verw else ""), n=512, tint=(150, 152, 150), metal=1.0, ruhig=0.55 if not verw else 0.15, dunkel=1.0 if not verw else 0.85,
+                      rost_von="rusty_metal_02" if verw else None, rost=r *  0.3, rost_fein=4, rost_ton=0.6)
     return dict(lack=lack, art=art,
                 zink=PH.mat("metal_plate_02", 2.0, name="ls_gaskaefig_rost_boden%s" % ("_alt" if verw else ""), n=512, grau=0.85, dunkel=0.9 if not verw else 0.75),
                 dach=PH.mat("container_side", 2.4, name="ls_gaskaefig_dach%s" % ("_alt" if verw else ""), n=512, tint=(150, 154, 156), metal=0.0, rough_add=0.15,
