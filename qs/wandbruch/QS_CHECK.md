@@ -43,7 +43,7 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 - wb28_beton_sonne_hinten (flache Schale), wb31_beton_haufen (Splitt), wb34_holz_* (Bretter, freie Ausläufer), wb36_ziegel_hinten (Haufen in der Sonne)
 - wb20_risse_* (Treppenrisse Ziegel), wb21_naht_nah (Blockgrenzen im Bruch ohne helle Naht), wb23_haufen_schraeg (Haufen 35 %, gemischte Stückgrößen)
 
-Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
+Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, Blick von unten): kein Himmel durch heile Wand, keine Lichtspalte an Blockgrenzen. Es fehlt noch das 7-Days-Vergleichsbild.
 - wb45_lod_nah_oben_fern_unten (LOD-Vergleich aus 5 m)
 - wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
 
