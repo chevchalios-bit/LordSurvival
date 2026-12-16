@@ -1,0 +1,292 @@
+{
+ "teile": {
+  "ls_block_attika_gerade_1x1": {
+   "masse_m": [
+    1.0,
+    0.585,
+    0.397
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1.glb"
+  },
+  "ls_block_attika_gerade_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.585,
+    0.397
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1_verwittert.glb"
+  },
+  "ls_block_attika_gerade_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.585,
+    0.397
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_gerade_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.582,
+    0.853
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_gerade_b_1x1": {
+   "masse_m": [
+    1.0,
+    0.585,
+    0.397
+   ],
+   "zustand": "heil",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1.glb"
+  },
+  "ls_block_attika_gerade_b_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.585,
+    0.397
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1_verwittert.glb"
+  },
+  "ls_block_attika_gerade_b_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.585,
+    0.397
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_gerade_b_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.582,
+    0.857
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade_b",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_gerade_b_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_aussenecke_1x1": {
+   "masse_m": [
+    0.697,
+    0.585,
+    0.697
+   ],
+   "zustand": "heil",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1.glb"
+  },
+  "ls_block_attika_aussenecke_1x1_verwittert": {
+   "masse_m": [
+    0.697,
+    0.585,
+    0.697
+   ],
+   "zustand": "verwittert",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1_verwittert.glb"
+  },
+  "ls_block_attika_aussenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.697,
+    0.585,
+    0.697
+   ],
+   "zustand": "beschaedigt",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_aussenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.725,
+    0.585,
+    0.857
+   ],
+   "zustand": "zerstoert",
+   "variante": "aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_aussenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_innenecke_1x1": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.7
+   ],
+   "zustand": "heil",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1.glb"
+  },
+  "ls_block_attika_innenecke_1x1_verwittert": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.7
+   ],
+   "zustand": "verwittert",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1_verwittert.glb"
+  },
+  "ls_block_attika_innenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.7
+   ],
+   "zustand": "beschaedigt",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_innenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.999
+   ],
+   "zustand": "zerstoert",
+   "variante": "innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_innenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_ende_links_1x1": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.397
+   ],
+   "zustand": "heil",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1.glb"
+  },
+  "ls_block_attika_ende_links_1x1_verwittert": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.397
+   ],
+   "zustand": "verwittert",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1_verwittert.glb"
+  },
+  "ls_block_attika_ende_links_1x1_beschaedigt": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.397
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_ende_links_1x1_zerstoert": {
+   "masse_m": [
+    0.7,
+    0.582,
+    0.864
+   ],
+   "zustand": "zerstoert",
+   "variante": "ende_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_links_1x1_zerstoert.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.397
+   ],
+   "zustand": "heil",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1_verwittert": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.397
+   ],
+   "zustand": "verwittert",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1_verwittert.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1_beschaedigt": {
+   "masse_m": [
+    0.7,
+    0.585,
+    0.397
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1_beschaedigt.glb"
+  },
+  "ls_block_attika_ende_rechts_1x1_zerstoert": {
+   "masse_m": [
+    0.7,
+    0.582,
+    0.855
+   ],
+   "zustand": "zerstoert",
+   "variante": "ende_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/attika/ls_block_attika_ende_rechts_1x1_zerstoert.glb"
+  }
+ }
+}
