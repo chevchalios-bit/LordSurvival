@@ -950,17 +950,24 @@ public static class Fracture
             var g = new Vector3(f.Sdf(q + new Vector3(e, 0, 0)) - f.Sdf(q - new Vector3(e, 0, 0)), f.Sdf(q + new Vector3(0, e, 0)) - f.Sdf(q - new Vector3(0, e, 0)), f.Sdf(q + new Vector3(0, 0, e)) - f.Sdf(q - new Vector3(0, 0, e)));
             nrm[i] = g.LengthSquared() > 1e-12f ? g.Normalized() : Vector3.Up;
             brk[i] = f.IsBreak(q) || fallen[i];
-            if (!brk[i] && f.Innen != null && f.Craters.Count > 0)
+            var na = nrm[i].Abs();
+            if (!brk[i] && f.Innen != null && f.Craters.Count > 0 && MathF.Max(na.X, MathF.Max(na.Y, na.Z)) > 0.95f)   // nur Flächenpunkte der Teilgrenze, keine Kantenpunkte (deren schräge Normale zeigte von der Außenfläche in den Nachbarn → dunkles Kreuz)
             {
                 var qa = q + nrm[i] * 0.02f;   // knapp hinter der Teilgrenze: Nachbar-Mauerwerk, dort ausgebrochen?
                 if (f.Innen(qa) && f.CraterSdf(qa) < h) brk[i] = true;   // erst der billige Hüllentest
             }
         }
+        // Wandbruch: ebene heile Flächen ausdünnen (sonst ~10 000 Dreiecke je Lochblock auf glatten Außenflächen, Hordennacht-Budget)
+        bool[] eben = null;
+        if (f.EigeneFugen && triList.Count > 64) eben = EbenAusduennen(verts, triList, brk);
         var fresh = new Color(MathF.Min(1, col.R * 1.08f), MathF.Min(1, col.G * 1.06f), MathF.Min(1, col.B * 1.02f), col.A);
         foreach (var (ta, tb, tc) in triList)
         {
-            // Bruchflächen kantig (Flächennormale), heile Flächen und Dellen weich (Feldgradient)
-            bool flat = brk[ta] && brk[tb] && brk[tc];
+            // Bruchflächen kantig (Flächennormale), heile Flächen und Dellen weich (Feldgradient); ausgedünnte ebene Flächen kantig
+            // (große Dreiecke würden die gerundete Kantennormale über die ganze Fläche ziehen; heile Nachbarblöcke sind ebenfalls kantig).
+            // Wandbruch ohne Dellen: heile Flächen immer kantig – Feldgradient-Normalen am Kraterrand und an Blockgrenzen kippten und
+            // machten im Schatten weiche dunkle Flecken und ein Kreuz an der Blockecke (Beton 16.12.).
+            bool flat = brk[ta] && brk[tb] && brk[tc] || eben != null && (f.Dents.Count == 0 || (eben[ta] || eben[tb] || eben[tc]) && (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]).Length() > 2f * h * h);
             var fn = flat ? (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]) : Vector3.Zero;
             if (flat) fn = fn.LengthSquared() > 1e-14f ? fn.Normalized() : nrm[ta];
             foreach (var k in new[] { ta, tb, tc })
@@ -973,6 +980,80 @@ public static class Fracture
         int tris = triList.Count;
         if (Debug) { DebugVerts = verts; DebugTris = triList; }
         return tris;
+    }
+
+    /// <summary>Halbkanten-Kollaps heiler Punkte: ein Punkt wird auf einen Nachbarn gezogen, wenn jedes verbleibende Dreieck in seiner
+    /// Ebene bleibt, nicht umklappt und nicht entartet. Die Form bleibt exakt (Ebenen bleiben eben, Kanten gerade, Bruchpunkte stehen). Gibt je Punkt zurück, ob er Ziel eines Kollapses war (seine großen Dreiecke werden kantig schattiert).</summary>
+    internal static bool[] EbenAusduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk)
+    {
+        int nv = verts.Count, nt = tris.Count;
+        var t = tris.ToArray();
+        var lebt = new bool[nt]; Array.Fill(lebt, true);
+        var an = new List<int>[nv];
+        for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; (an[a] ??= new()).Add(i); (an[b] ??= new()).Add(i); (an[c] ??= new()).Add(i); }
+        Vector3 Nrm(in (int a, int b, int c) x) => (verts[x.c] - verts[x.a]).Cross(verts[x.b] - verts[x.a]);
+        var eben = new bool[nv];
+        var ring = new Dictionary<int, int>();
+        for (int pass = 0; pass < 12; pass++)
+        {
+            int weg = 0;
+            for (int v = 0; v < nv; v++)
+            {
+                if (brk[v] || an[v] == null) continue;
+                var inc = an[v];
+                inc.RemoveAll(i => !lebt[i]);
+                if (inc.Count < 3) continue;
+                ring.Clear();
+                foreach (int i in inc)
+                {
+                    var (a, b, c) = t[i];
+                    foreach (int u in new[] { a, b, c }) if (u != v) ring[u] = ring.GetValueOrDefault(u) + 1;
+                }
+                bool ok = true;
+                foreach (var kv in ring) if (kv.Value != 2 || brk[kv.Key]) { ok = false; break; }   // nur geschlossene Ringe (Netz ist dicht); neben Bruchpunkten nicht (sonst ziehen große Dreiecke die Bruchschattierung über die heile Wand)
+                if (!ok) continue;
+                // Ziel: jedes verbleibende Dreieck bleibt in seiner eigenen Ebene (Punkt u liegt darin), klappt nicht um, entartet nicht.
+                // So bleiben Flächen exakt eben und Kanten (zwei Ebenen) nur entlang ihrer Linie kollabierbar.
+                int ziel = -1;
+                foreach (var kv in ring)
+                {
+                    int u = kv.Key; bool gut = true;
+                    foreach (int i in inc)
+                    {
+                        var (a, b, c) = t[i];
+                        if (a == u || b == u || c == u) continue;   // fällt weg
+                        var alt = Nrm(t[i]);
+                        var neuT = (a == v ? u : a, b == v ? u : b, c == v ? u : c);
+                        if (alt.LengthSquared() < 1e-12f)
+                        {
+                            // Splitter (Fläche ~0, vom Einrasten): darf mitwandern, solange er nicht zu einer echten Fläche aufgeht
+                            if (Nrm(neuT).LengthSquared() > 1e-8f) { gut = false; break; }
+                            continue;
+                        }
+                        alt = alt.Normalized();
+                        if (MathF.Abs(alt.Dot(verts[u] - verts[v])) > 1e-5f) { gut = false; break; }
+                        var neu = Nrm(neuT);
+                        if (neu.LengthSquared() < 1e-12f || neu.Normalized().Dot(alt) < 0.999f) { gut = false; break; }
+                    }
+                    if (gut) { ziel = u; break; }
+                }
+                if (ziel < 0) continue;
+                eben[ziel] = true;
+                foreach (int i in inc)
+                {
+                    var (a, b, c) = t[i];
+                    if (a == ziel || b == ziel || c == ziel) { lebt[i] = false; continue; }
+                    t[i] = (a == v ? ziel : a, b == v ? ziel : b, c == v ? ziel : c);
+                    an[ziel].Add(i);
+                }
+                an[v] = null;
+                weg++;
+            }
+            if (weg == 0) break;
+        }
+        tris.Clear();
+        for (int i = 0; i < nt; i++) if (lebt[i]) tris.Add(t[i]);
+        return eben;
     }
 
     /// <summary>Kraterebenen, die fast in einer Außenfläche liegen (Bretter enden 2 mm hinter der Blockkante), um 3 cm nach außen schieben:
