@@ -3515,7 +3515,7 @@
    "masse_m": [
     3.85,
     4.0,
-    1.868
+    1.839
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -3536,7 +3536,7 @@
    "masse_m": [
     3.85,
     4.0,
-    2.021
+    1.971
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -3557,7 +3557,7 @@
    "masse_m": [
     3.85,
     4.0,
-    1.689
+    1.673
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -3578,7 +3578,7 @@
    "masse_m": [
     3.85,
     4.0,
-    1.868
+    1.839
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -3598,8 +3598,8 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2.glb",
    "masse_m": [
     3.85,
-    3.012,
-    1.941
+    3.0,
+    1.903
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -3620,7 +3620,7 @@
    "masse_m": [
     3.85,
     3.0,
-    1.941
+    1.903
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -3639,9 +3639,9 @@
   "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_beschaedigt.glb",
    "masse_m": [
-    3.841,
+    3.844,
     3.0,
-    2.0
+    1.983
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -3660,9 +3660,9 @@
   "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_zerstoert.glb",
    "masse_m": [
-    3.838,
-    2.979,
-    2.0
+    3.875,
+    2.967,
+    1.996
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -3673,7 +3673,7 @@
    "masse_m": [
     3.85,
     4.0,
-    1.868
+    1.839
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -3692,9 +3692,9 @@
   "ls_block_hebebuehne_2saeulen_enzianblau_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_beschaedigt.glb",
    "masse_m": [
-    3.841,
+    3.844,
     4.0,
-    1.936
+    1.913
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -3713,9 +3713,9 @@
   "ls_block_hebebuehne_2saeulen_enzianblau_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_zerstoert.glb",
    "masse_m": [
-    3.835,
+    3.875,
     3.911,
-    2.0
+    1.926
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -3726,7 +3726,7 @@
    "masse_m": [
     3.85,
     4.0,
-    2.0
+    1.971
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -3745,7 +3745,7 @@
   "ls_block_hebebuehne_2saeulen_feuerrot_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_beschaedigt.glb",
    "masse_m": [
-    3.841,
+    3.844,
     4.0,
     2.0
    ],
@@ -3766,7 +3766,7 @@
   "ls_block_hebebuehne_2saeulen_feuerrot_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_zerstoert.glb",
    "masse_m": [
-    3.835,
+    3.875,
     3.91,
     2.0
    ],
@@ -3779,7 +3779,7 @@
    "masse_m": [
     3.85,
     4.0,
-    1.868
+    1.839
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -3798,9 +3798,9 @@
   "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_beschaedigt.glb",
    "masse_m": [
-    3.841,
+    3.844,
     4.0,
-    1.936
+    1.913
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -3819,9 +3819,9 @@
   "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_zerstoert.glb",
    "masse_m": [
-    3.835,
+    3.875,
     3.911,
-    2.0
+    1.926
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -3832,7 +3832,7 @@
    "masse_m": [
     3.85,
     4.0,
-    1.689
+    1.673
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -3851,9 +3851,9 @@
   "ls_block_hebebuehne_2saeulen_signalgelb_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_beschaedigt.glb",
    "masse_m": [
-    3.841,
+    3.844,
     4.0,
-    1.748
+    1.737
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -3872,9 +3872,9 @@
   "ls_block_hebebuehne_2saeulen_signalgelb_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_zerstoert.glb",
    "masse_m": [
-    3.837,
+    3.876,
     3.911,
-    1.835
+    1.747
    ],
    "zustand": "zerstoert",
    "funktion": "station",

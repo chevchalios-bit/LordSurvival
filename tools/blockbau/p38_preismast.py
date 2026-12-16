@@ -233,6 +233,38 @@ def info_bild(marke, b_m, h_m):
     return _fertig(im, hm, f"info_{marke}_{B}x{H}")
 
 
+def service_bild(marke, b_m, h_m):
+    """Service-Piktogramme (2x2, weiss auf Markenfarbe, Folie): SHOP, BISTRO, WASCHEN, LUFT - nach Fotoreferenz Pylon-Unterteil."""
+    farbe = tuple(int(c * 255) for c in W.RAL[MARKEN[marke][2]])
+    B, H = int(b_m * PX_M), int(h_m * PX_M)
+    im = Image.new("RGB", (B, H), farbe); hm = Image.new("L", (B, H), 90)
+    d = ImageDraw.Draw(im); dh = ImageDraw.Draw(hm)
+    ws = (244, 244, 240); tw, th = B / 2, H / 2
+    for i, txt in enumerate(("SHOP", "BISTRO", "WASCHEN", "LUFT")):
+        cx, cy = tw * (i % 2) + tw / 2, th * (i // 2) + th / 2
+        s = min(tw, th) * 0.80; x0, y0 = cx - s / 2, cy - s / 2
+        d.rounded_rectangle([x0, y0, x0 + s, y0 + s], radius=s * 0.10, outline=ws, width=max(2, int(s * 0.025)))
+        dh.rounded_rectangle([x0, y0, x0 + s, y0 + s], radius=s * 0.10, outline=110, width=max(2, int(s * 0.025)))
+        k = s / 100.0; lw = max(2, int(5 * k)); P = lambda x, y: (x0 + x * k, y0 + y * k)
+        if i == 0:   # Einkaufswagen
+            d.line([P(14, 22), P(26, 22), P(34, 56), P(76, 56), P(84, 30), P(29, 30)], fill=ws, width=lw, joint="curve")
+            for x in (40, 70): d.ellipse([*P(x - 5, 61), *P(x + 5, 71)], fill=ws)
+        elif i == 1:   # Tasse mit Dampf
+            d.rectangle([*P(26, 34), *P(62, 66)], fill=ws); d.arc([*P(54, 40), *P(76, 58)], -90, 90, fill=ws, width=lw)
+            for x in (34, 44, 54): d.arc([*P(x - 4, 12), *P(x + 4, 30)], 100, 260, fill=ws, width=max(2, lw // 2))
+            d.rectangle([*P(20, 68), *P(70, 72)], fill=ws)
+        elif i == 2:   # Auto + Tropfen
+            d.rounded_rectangle([*P(14, 46), *P(86, 64)], radius=6 * k, fill=ws); d.polygon([P(28, 46), P(36, 34), P(64, 34), P(74, 46)], fill=ws)
+            for x in (30, 70): d.ellipse([*P(x - 7, 58), *P(x + 7, 72)], fill=farbe, outline=ws, width=lw)
+            for x, y in ((30, 14), (50, 10), (70, 14)): d.polygon([P(x, y), P(x - 4, y + 9), P(x + 4, y + 9)], fill=ws); d.ellipse([*P(x - 4, y + 5), *P(x + 4, y + 13)], fill=ws)
+        else:   # Reifen + Manometer
+            d.ellipse([*P(16, 16), *P(64, 64)], outline=ws, width=lw * 2); d.ellipse([*P(32, 32), *P(48, 48)], fill=ws)
+            d.ellipse([*P(58, 14), *P(86, 42)], outline=ws, width=lw); d.line([P(72, 28), P(80, 20)], fill=ws, width=lw)
+        f = _font_passend(txt, FONT_B, s * 0.92, s * 0.15)
+        _text(d, (cx, y0 + s * 0.88), txt, f, ws, h=dh, hw=110)
+    return _fertig(im, hm, f"service_{marke}_{B}x{H}")
+
+
 def mat_schild(nm, pa, pn, rau=0.32):
     m = bpy.data.materials.get(nm)
     if m: return m
@@ -363,7 +395,9 @@ def v_pylon(B, marke, lack, alu, L, H=5.0, Bw=0.96, D=0.34):
     B.box(alu, x0, x1, y0, y1, 0.10, 0.14, fase=0.004)                                   # Fussprofil
     for seite, y in ((-1, y0), (1, y1)):
         B.box(lack, x0 + 0.035, x1 - 0.035, y - 0.002 if seite < 0 else y - 0.002, y + 0.002, 0.14, zr, fase=0.0)
-        revisionsklappe(B, lack, alu, x0 + 0.12, x1 - 0.12, 0.35, 1.55, y, seite)
+        revisionsklappe(B, lack, alu, x0 + 0.12, x1 - 0.12, 0.30, 0.98, y, seite)
+        sa, sn = service_bild(marke, x1 - x0 - 0.16, 0.66); ms = mat_schild("schild_service", sa, sn, rau=0.30)   # Service-Piktogramme
+        feld(B, ms, x0 + 0.08, x1 - 0.08, 1.08, 1.74, y + seite * 0.004, seite); rahmen(B, alu, x0 + 0.08, x1 - 0.08, 1.08, 1.74, y + seite * 0.004, seite, br=0.016, vor=0.006)
         ak = W.mat_einfach("akzent_" + marke, MARKEN[marke][3], 0.45, 0.0)   # Markenstreifen (Folie)
         B.box(ak, x0 + 0.035, x1 - 0.035, y - 0.003 if seite < 0 else y, y if seite < 0 else y + 0.003, 1.82, 1.94, fase=0.0)
         B.box(ak, x0 + 0.035, x1 - 0.035, y - 0.003 if seite < 0 else y, y if seite < 0 else y + 0.003, 1.98, 2.01, fase=0.0)
