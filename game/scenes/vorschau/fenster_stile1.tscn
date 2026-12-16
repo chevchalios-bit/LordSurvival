@@ -1,0 +1,36 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x1.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x1.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x1.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x1.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x1.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x1.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x1.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x1.glb" id="8"]
+
+[node name="fenster_stile1" type="Node3D"]
+
+[node name="n0_0" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.3, 0)
+
+[node name="n0_1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.3, 0)
+
+[node name="n0_2" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.3, 0)
+
+[node name="n0_3" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.3, 0)
+
+[node name="n1_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, 0)
+
+[node name="n1_1" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 0)
+
+[node name="n1_2" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0)
+
+[node name="n1_3" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 0)

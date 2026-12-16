@@ -251,6 +251,30 @@ public static class NeueBloeckeTest
             System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
             return (ok && alt == 0, swapped + " Flaechen getauscht, Gegenprobe " + alt);
         });
+        Try("Fensterfamilie Holz/PVC (P22): 96 Modelle laden, je <= 7 Flaechen, Blatt-Knoten mit Animation open nur bei heil/verschmutzt (Gegenprobe: statische Zustaende und feste Verglasung haben keinen)", () =>
+        {
+            string[] mats = { "holz", "pvc" };
+            var stile = new Dictionary<int, string[]> { [1] = new[] { "einfluegel", "sprossen", "oberlicht", "fest" }, [2] = new[] { "zweifluegel", "zweifluegel_sprossen", "schiebe", "fest" } };
+            string[] zust = { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" };
+            int n = 0, fehl = 0, fehlt = 0; string erste = "";
+            foreach (var m in mats) foreach (var w in new[] { 1, 2 }) foreach (var st in stile[w]) foreach (var z in zust)
+            {
+                string id = $"ls_block_fenster_{m}_{st}_{w}x1{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
+                if (!Godot.ResourceLoader.Exists(pf)) { fehlt++; continue; }
+                var ps = Godot.GD.Load<Godot.PackedScene>(pf); if (ps == null) { fehl++; if (erste == "") erste = id + ": nicht ladbar"; continue; }
+                var node = ps.Instantiate(); n++;
+                int surf = 0; foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi3) surf += mi3.Mesh?.GetSurfaceCount() ?? 0;
+                bool blatt = node.FindChild("blatt", true, false) != null;
+                bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest";
+                bool anim = false;
+                var ap = node.FindChildren("*", "AnimationPlayer", true, false);
+                foreach (var a in ap) anim |= a is Godot.AnimationPlayer apl && apl.HasAnimation("open");
+                bool ok = surf >= 1 && surf <= 14 && blatt == erwartet && (!erwartet || anim);      // 14 = bis zu 7 Materialien in Rumpf und Blatt
+                if (!ok) { fehl++; if (erste == "") erste = $"{id}: Flaechen {surf}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
+                node.Free();
+            }
+            return (fehlt == 0 && fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen, " + fehlt + " fehlen " + erste);
+        });
         return res;
     }
 }
