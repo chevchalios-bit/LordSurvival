@@ -369,15 +369,21 @@ void fragment() {
 		vec2 tx = dFdx(t), ty = dFdy(t);
 		if (beton_verw > 0.5) t.x += floor(h31(vec3(floor(t.y), 17.0, 3.0)) * 8.0) / 8.0;      // Brettreihen je Hoehenabschnitt versetzt
 		vec3 ba, bn, bo;
+		float fern = smoothstep(4.0, 9.0, distance(CAMERA_POSITION_WORLD, wpos));      // aus der Ferne ruhig: Poren und Feinrelief aus, Brettbahnen bleiben
+		tx *= 1.0 + fern; ty *= 1.0 + fern;
 		// Bretter laufen in Weltkoordinaten durch (keine Stoesse an Blockgrenzen); zweiter, nur waagrecht versetzter Ausschnitt weich eingemischt gegen die Kachelwirkung
 		float misch = smoothstep(0.40, 0.60, vn(vec3(wpos.x * 0.4, wpos.y * 2.0, wpos.z * 0.4)));
 		vec2 t2 = t + vec2(0.437, 0.0);
 		if (beton_verw > 0.5) { ba = textureGrad(b_albv, t, tx, ty).rgb; bn = textureGrad(b_nrmv, t, tx, ty).rgb; bo = textureGrad(b_armv, t, tx, ty).rgb; }
 		else if (art < 0.5) { ba = mix(textureGrad(b_alb0, t, tx, ty).rgb, textureGrad(b_alb0, t2, tx, ty).rgb, misch); bn = mix(textureGrad(b_nrm0, t, tx, ty).rgb, textureGrad(b_nrm0, t2, tx, ty).rgb, misch); bo = mix(textureGrad(b_arm0, t, tx, ty).rgb, textureGrad(b_arm0, t2, tx, ty).rgb, misch); }
 		else { ba = textureGrad(b_alb1, t, tx, ty).rgb; bn = textureGrad(b_nrm1, t, tx, ty).rgb; bo = textureGrad(b_arm1, t, tx, ty).rgb; }
+		{   // dunkle Lunkerpunkte des Scans im Albedo stark daempfen (Tiefe kommt aus Normale und AO)
+			vec3 mittel = beton_verw > 0.5 ? textureGrad(b_albv, t, tx * 24.0, ty * 24.0).rgb : (art < 0.5 ? textureGrad(b_alb0, t, tx * 24.0, ty * 24.0).rgb : textureGrad(b_alb1, t, tx * 24.0, ty * 24.0).rgb);
+			ba = mix(ba, max(ba, mittel * 0.92), 0.65 + 0.2 * fern);
+		}
 		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
 		vec3 c = mix(vec3(lum), ba, 0.35);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
-		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * 1.3 + vec3(0.22));      // Maserung und Poren des Scans kraeftiger (Foto)
+		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * mix(1.3, 0.95, fern) + vec3(0.22));      // Maserung und Poren des Scans kraeftiger (Foto)
 		if (art < 0.5 && an.y < 0.5) {
 			// Ankerkonen (Brettscan hat keine): Reihe je 1,25 m Schalhoehe, Abstand 1,0 m, Durchmesser 4,5 cm, Grund beschattet, Unterrand hell
 			float au = an.x > 0.5 ? wpos.z : wpos.x;
@@ -385,9 +391,23 @@ void fragment() {
 			float r = length(dv);
 			float loch = 1.0 - smoothstep(0.020, 0.023, r);
 			float unten = clamp(-dv.y / 0.022, -1.0, 1.0);
-			c *= 1.0 - loch * (0.45 - 0.35 * unten);
+			c *= 1.0 - loch * (0.45 - 0.35 * unten) * (1.0 - 0.55 * fern);
 			c *= 1.0 - 0.18 * smoothstep(0.022, 0.027, r) * (1.0 - smoothstep(0.027, 0.04, r));
 			bn.xy = mix(bn.xy, clamp(vec2(0.5) - vec2(dv.x, -dv.y) / 0.022 * 0.38, 0.0, 1.0), loch);
+		}
+		if (beton_verw < 0.5 && art < 0.5) {      // Brettmaserung: Relief kraeftiger, feine Zweitmaserung (wall_007, 0,5 m) als Detail-Normale
+			vec2 td = wm / 0.5;
+			bn.xy = clamp(vec2(0.5) + (bn.xy - vec2(0.5)) * 1.7 + (textureGrad(b_nrmv, td, dFdx(td), dFdy(td)).xy - vec2(0.5)) * 0.5, 0.0, 1.0);
+		}
+		if (max(an.x, max(an.y, an.z)) < 0.96) c *= 1.05;      // Fase und Abplatzer: frische Bruchflaeche heller
+		bn.xy = mix(bn.xy, vec2(0.5), fern * 0.75); bo.r = mix(bo.r, 1.0, fern * 0.7);
+		if (beton_verw < 0.5 && art < 0.5 && an.y < 0.5) {      // Brettbahnen als ruhiges Makro: je Brett +-3,5 % Helligkeit, duenne Fuge genau auf den Fugen des Scans
+			float zeile = fract(t.y) * 2048.0, brett = floor(t.y) * 9.0, ab = 2048.0;
+			const float FUGEN[9] = { 14.0, 249.0, 429.0, 653.0, 889.0, 1128.0, 1361.0, 1595.0, 1828.0 };
+			for (int i = 0; i < 9; i++) { if (zeile >= FUGEN[i]) brett += 1.0; ab = min(ab, abs(zeile - FUGEN[i])); }
+			c *= 1.0 + (h31(vec3(brett, 5.0, 9.0)) - 0.5) * 0.075;
+			float breite = max(4.0, fwidth(t.y) * 2048.0);
+			c *= 1.0 - fern * (1.0 - smoothstep(0.0, breite, ab)) * 0.14 * clamp(12.0 / breite, 0.35, 1.0);
 		}
 		c *= 1.0 + (vn(wpos * 0.35) - 0.5) * 0.08;                              // +-4 % gegen Kachelwirkung
 		if (an.y < 0.5) {

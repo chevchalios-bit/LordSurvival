@@ -290,3 +290,11 @@ Nachweis `bilder_wandsets_v3/beton_kanten_400.png` (vorher/nachher, 400 %). Quel
 - A/M: NeueBloeckeTest + MusterhausTest 45/45.
 - P: noch nicht im Release gemessen (offen; neu: 2 Decals je Betonfenster, Blende ab 30 m).
 - V: Selbstnote Beton 8,5-9, Stahlbeton 8,5. Offen: gebrochene Wandkanten mit Abplatzern (Geometrie), Brettfugen/Holzmaserung bei Stahlbeton schwach. Deshalb kein Discord.
+
+## v34 (16.12.) Beton/Stahlbeton: Kanten, Fernbild – Master v19 Kap. 10e, 13d
+- Quellenpruefung: gesucht in vorhandenen Scans (Poly Haven CC0), gefunden concrete_wall_006 / concrete_layers_02 / wall_007, Entscheidung behalten; Abplatzer als eigene Geometrie (p29_betonkanten.py).
+- Spielnachweis: Weg spiel_vorschau r_grossk/r_betonk, aus 10 m und 20 m vorher/nachher; Gegenprobe: erster Lauf ohne sichtbare Abplatzer (Normalen nicht nachgefuehrt), danach behoben. Bilder: bilder_wandsets_v3/beton_fern_vorher_nachher.png, stahlbeton_ruhig_ecke.png.
+- G: Fase 11 mm + Abplatzer bis ca. 3 cm an Ecke/Krone (16 GLB, 4-11 Tsd. Dreiecke je Kantenblock); Fernbild: Poren im Albedo gedaempft, Feinrelief ab 4-9 m aus, Brettbahnen +-3,5 % auf den Scanfugen.
+- A/M: NeueBloeckeTest + MusterhausTest 45/45.
+- P: noch nicht im Release gemessen (offen; Kantenbloecke deutlich mehr Dreiecke).
+- V: Selbstnote Beton 8,5-9, Stahlbeton 8,5-9. Offen: Abplatzer wiederholen sich je Blockvariante, Beton ohne Kronenform (Oberkante = Blechabdeckung), Laibungskante ohne Fase. Kein Discord.

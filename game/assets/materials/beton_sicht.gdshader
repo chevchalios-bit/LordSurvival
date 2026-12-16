@@ -36,7 +36,10 @@ void fragment() {
 	vec2 t = vec2(wm.x, -wm.y) / mass;
 	vec2 tx = dFdx(t), ty = dFdy(t);
 	if (an.y < 0.5) t += vec2(h(id), h(id + 7.0));                  // Laibungsflaechen (Decke) ebenfalls weltfest
+	float fern = smoothstep(4.0, 9.0, distance(CAMERA_POSITION_WORLD, wpos));      // aus der Ferne ruhig: Poren und Feinrelief aus
+	tx *= 1.0 + fern; ty *= 1.0 + fern;
 	vec3 c = textureGrad(alb, t, tx, ty).rgb;
+	c = mix(c, max(c, textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb * 0.92), 0.6 + 0.25 * fern);      // dunkle Poren daempfen
 	vec3 bn = textureGrad(nrm, t, tx, ty).rgb;
 	vec3 o = textureGrad(arm, t, tx, ty).rgb;
 	float px = max(fwidth(wm.x), fwidth(wm.y));
@@ -64,11 +67,13 @@ void fragment() {
 		float spur = smoothstep(0.80, 0.87, vn(vec2(u * 17.0, wpos.y * 0.35))) * smoothstep(0.45, 0.6, vn(vec2(u * 0.9, wpos.y * 0.6)));
 		c *= 1.0 - spur * 0.14;
 	}
-	if (wnrm.y < -0.5) c *= 1.2;      // Sturzunterseite liegt im Schatten: Struktur lesbar halten
+	if (max(an.x, max(an.y, an.z)) < 0.96) c *= 1.07;      // Fase und Abplatzer: frische Bruchflaeche heller
+	if (wnrm.y < -0.5) { c *= 1.35; EMISSION = c * 0.07; }   // Sturzunterseite liegt im Schatten: Struktur lesbar halten
+	bn.xy = mix(bn.xy, vec2(0.5), fern * 0.75); o.r = mix(o.r, 1.0, fern * 0.7);
 	ALBEDO = c;
 	NORMAL_MAP = bn;
 	NORMAL_MAP_DEPTH = 0.45;      // glatter Sichtbeton: Scan-Relief zurueckhaltend (sonst liest es sich als Rauputz)
 	ROUGHNESS = o.g * 0.95;
-	AO = o.r;
+	AO = wnrm.y < -0.5 ? mix(1.0, o.r, 0.25) : o.r;
 	METALLIC = 0.0;
 }

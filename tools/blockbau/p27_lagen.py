@@ -116,7 +116,8 @@ def main():
     os.makedirs(aus, exist_ok=True)
     index = json.load(open(INDEX, encoding="utf-8"))
     teile = index["teile"]
-    alle = quellen()
+    # --zaun: gerade Zaun- und Endstuecke (R2-Texturen Poly Haven CC0 bzw. prozedural). Ecken brauchen eigene Armlaengen und bleiben aus.
+    alle = {os.path.basename(p)[:-4]: p for p in glob.glob(WURZEL + "/zaeune/glb/ls_block_zaun_*.glb") if "_ecke_" not in p} if "--zaun" in sys.argv else quellen()
     n = 0
     for name, pfad in sorted(alle.items()):
         m = ZUSTAND.search(name)
