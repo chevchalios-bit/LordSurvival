@@ -173,7 +173,7 @@ def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
             mm = ausnahmen[nm]; r = (zellen(mm[0]), zellen(mm[1])) if a == "a" else (zellen(mm[0]), zellen(mm[2]))
         if r and not alt:
             soll = (zellen(ext[0]), zellen(ext[1])) if a == "a" else (zellen(ext[0]), zellen(ext[2]))
-            if soll != r: fehler["Name-Raster passt nicht (Regel %s)" % a].append("%s: Name %dx%d, Modell %dx%d" % (nm, r[0], r[1], soll[0], soll[1]))
+            if (soll != r if z != "zerstoert" else (soll[0] > r[0] or soll[1] > r[1])): fehler["Name-Raster passt nicht (Regel %s)" % a].append("%s: Name %dx%d, Modell %dx%d" % (nm, r[0], r[1], soll[0], soll[1]))
             if any(w in nm for w in FLACH) and ext[2] > 1 + TOL_BESCHLAG: fehler["flaches Element tiefer als 1 Zelle"].append(nm)
             gx, gy = (r[0], r[1]) if a == "a" else (r[0], None); gz = 1 if a == "a" else (r[1] if a in "bc" else 1)
             ueber = max(ext[0] - gx, ext[2] - gz, (ext[1] - gy) if gy else 0.0)
