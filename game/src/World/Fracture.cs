@@ -471,9 +471,11 @@ public static class Fracture
         var raw = (float[])s.Clone();
         // Dünne Reste (unter etwa zwei Gitterzellen, ~10–15 cm) fallen weg, wo die heile Form dort dick ist (Bild-QS 17:36):
         // Öffnung (Erodieren + Dilatieren um eine Zelle) der beschädigten Form gegen die der heilen Form.
+        float[] s0 = null;   // heile Form je Gitterpunkt, einmal gerechnet (Halt/Zacken fragten sie vorher je Nachbar neu ab)
+        float S0(int x, int y, int z) => s0 != null ? s0[I(x, y, z)] : f.ShapeSdf(P(x, y, z));
         if (f.Craters.Count > 0 || f.Dents.Count > 0)
         {
-            var s0 = new float[s.Length];
+            s0 = new float[s.Length];
             for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s0[I(x, y, z)] = f.ShapeSdf(P(x, y, z));
             bool[] Open(float[] a)
             {
@@ -561,7 +563,7 @@ public static class Fracture
                     if (dx == 0 && dz == 0) continue;
                     int j = i + dx + dz * nx * ny;
                     if (arr[j] < 0) now++;
-                    if (f.ShapeSdf(P(x + dx, y, z + dz)) < 0) orig++;
+                    if (S0(x + dx, y, z + dz) < 0) orig++;
                 }
                 if (now <= 2 && orig >= 5) { n++; if (arr == s) s[i] = h * 0.5f; }
             }
@@ -571,7 +573,7 @@ public static class Fracture
         {
             var sup = new byte[s.Length];   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
             int fy = -1;
-            for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (f.ShapeSdf(P(x, y, z)) < 0) { fy = y; break; }
+            for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (S0(x, y, z) < 0) { fy = y; break; }
             for (int y = 1; y < ny - 1; y++)
             {
                 for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
@@ -579,8 +581,8 @@ public static class Fracture
                     int i = I(x, y, z);
                     if (s[i] >= 0) continue;
                     // Außenhaut trägt nur an Seiten mit Nachbarblock (Field.Held); frei stehend zählt allein der Boden
-                    bool wall = f.Held != 0 && f.ShapeSdf(P(x, y, z)) > -h * 1.2f && ((f.Held & 1) != 0 && f.ShapeSdf(P(x - 1, y, z)) >= 0 || (f.Held & 2) != 0 && f.ShapeSdf(P(x + 1, y, z)) >= 0
-                                || (f.Held & 4) != 0 && f.ShapeSdf(P(x, y, z - 1)) >= 0 || (f.Held & 8) != 0 && f.ShapeSdf(P(x, y, z + 1)) >= 0);
+                    bool wall = f.Held != 0 && S0(x, y, z) > -h * 1.2f && ((f.Held & 1) != 0 && S0(x - 1, y, z) >= 0 || (f.Held & 2) != 0 && S0(x + 1, y, z) >= 0
+                                || (f.Held & 4) != 0 && S0(x, y, z - 1) >= 0 || (f.Held & 8) != 0 && S0(x, y, z + 1) >= 0);
                     if (y <= fy + 1 || sup[i - nx] > 0 || wall) sup[i] = 1;
                 }
                 for (int pass = 0; pass < 2; pass++)
@@ -617,7 +619,7 @@ public static class Fracture
                 {
                     if (dx == 0 && dz == 0) continue;
                     if (arr[i + dx + dz * nx * ny] < 0) now++;
-                    if (f.ShapeSdf(P(x + dx, y, z + dz)) < 0) orig++;
+                    if (S0(x + dx, y, z + dz) < 0) orig++;
                 }
                 if (now <= 2 && orig >= 5) n++;
             }
@@ -807,15 +809,20 @@ public static class Fracture
             }
             planeStart[f.Craters.Count] = cplanes.Count;
             var bc = new List<(Vector3 n, float d, bool crater)>(8);
+            // Krater-Abstand je Punkt nur einmal je Krater rechnen (vorher je Ebene: 6× bei Kasten-Kratern)
+            var kSdf = new float[f.Craters.Count]; var kStempel = new int[f.Craters.Count]; int stempel = 0;
             void SnapBreak(int i)
             {
                 var q = verts[i];
                 if (f.Dents.Count > 0 && f.Dent(q) > 1e-4f) return;   // Blech: in Dellen ist die Fläche gekrümmt, dort nicht auf Ebenen legen
                 bc.Clear();
+                stempel++;
                 void Ebene(Vector3 n, float d, int kc)
                 {
                     float sd = -(n.Dot(q) - d);   // Abstand nach außen aus Sicht des Kraters (Material liegt außerhalb des Kraters)
-                    if (MathF.Abs(sd) < h * 1.05f && f.Craters[kc].Sdf(q) > -h * 1.05f) bc.Add((n, d, true));
+                    if (MathF.Abs(sd) >= h * 1.05f) return;
+                    if (kStempel[kc] != stempel) { kStempel[kc] = stempel; kSdf[kc] = f.Craters[kc].Sdf(q); }
+                    if (kSdf[kc] > -h * 1.05f) bc.Add((n, d, true));
                 }
                 if (f.Gitter != null)
                 {
