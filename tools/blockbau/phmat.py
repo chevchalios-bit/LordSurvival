@@ -45,12 +45,12 @@ def spiegelkachel(al, nm, arm, box):
     return tuple(out)
 
 
-def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0, rost_flecken=0.0, saat=0):
+def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0, rost_flecken=0.0, saat=0, rost_farbe=None):
     """kachel_m = Kantenlaenge der Scan-Kachel in Metern (Echtmass aus Poly Haven 'dimensions').
     tint: Zielfarbe, Helligkeitsverlauf des Scans bleibt (Lack in anderer Farbe).
     ruhig 0..1: mischt die Albedo zur weichgezeichneten Fassung (weniger Rostflecken, heiler Zustand) - der Scan bleibt die Quelle.
     rost_von/rost: zweiter Scan (z. B. rusty_metal_02), dessen Rostanteil mit Gewicht rost ueberblendet wird (verwittert)."""
-    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach, rost_flecken, saat)
+    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach, rost_flecken, saat, rost_farbe)
     if key in _cache: return _cache[key]
     al, nm, arm = lade(pid)
     if ausschnitt: al, nm, arm = spiegelkachel(al, nm, arm, ausschnitt)
@@ -82,7 +82,8 @@ def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, meta
             im = im.resize((al.size[0] * 3, al.size[1] * 3), Image.BICUBIC).filter(ImageFilter.GaussianBlur(al.size[0] / 40))
             w0, h0 = al.size; f = np.asarray(im, np.float32)[h0:2 * h0, w0:2 * w0]
             thr = np.quantile(f, 1 - rost_flecken); mk = np.clip((f - thr) / (0.6 * max(f.std(), 1e-3)), 0, 1)[..., None] ** 0.8   # weicher Rand: Fleck laeuft aus
-            sat = sat * mk
+            sat = np.maximum(sat, 0.75 * mk) * mk          # im Fleck geschlossen rostig, Scan-Struktur bleibt sichtbar
+        if rost_farbe is not None: r = r * np.array(rost_farbe, np.float32)   # Rostton z. B. orange-braun wie alt
         a = a * (1 - sat) + r * sat
         o[..., 1:2] = o[..., 1:2] * (1 - sat) + rr[..., 1:2] * sat
         o[..., 2:3] = o[..., 2:3] * (1 - sat)

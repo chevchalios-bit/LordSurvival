@@ -22,8 +22,8 @@ def mats(zust):
     r = {"heil": 0.34, "verwittert": 0.5, "beschaedigt": 0.55, "zerstoert": 0.7}[zust]
     # Originaltextur (CC0, Welle 16: ls_stahl_anthrazit = alu_profil_anthrazit_pulverlack) genau weiterverwendet (Lord 16.12. 20:04);
     # die orangen Rauschflecken des alten Spiels -> Scan-Rost (rusty_metal_02) als grosse Flecken
-    return dict(blech=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_kasten_alt_blech_%s" % zust, n=1024, rost_von="rusty_metal_02", rost=1.0, rost_fein=1, rost_ton=0.72, rost_flecken=r * 0.5, saat=w),
-                kopf=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_kasten_alt_kopf_%s" % zust, n=512, dunkel=0.9, rost_von="rusty_metal_02", rost=1.0, rost_fein=1, rost_ton=0.7, rost_flecken=r * 0.4, saat=w + 7),
+    return dict(blech=PH.mat("alu_profil_anthrazit_pulverlack", 2.0, name="ls_kasten_alt_blech_%s" % zust, n=1024, rost_von="rusty_metal_02", rost=1.0, rost_fein=1, rost_ton=0.8, rost_flecken=r * 0.4, saat=w, rost_farbe=(1.0, 0.72, 0.5)),
+                kopf=PH.mat("alu_profil_anthrazit_pulverlack", 1.0, name="ls_kasten_alt_kopf_%s" % zust, n=512, dunkel=0.9, rost_von="rusty_metal_02", rost=1.0, rost_fein=1, rost_ton=0.75, rost_flecken=r * 0.4, saat=w + 7, rost_farbe=(1.0, 0.72, 0.5)),
                 zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_kasten_alt_zink%s" % ("" if zust == "heil" else "_alt"), n=512),
                 schraube=PH.farbe("ls_kasten_alt_schraube", (40, 40, 40), rough=0.5, metal=1.0),
                 innen=PH.farbe("ls_kasten_alt_innen", (22, 22, 22), rough=0.9))
