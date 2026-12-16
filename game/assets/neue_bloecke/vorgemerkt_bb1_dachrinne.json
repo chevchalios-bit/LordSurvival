@@ -638,7 +638,7 @@
   },
   "ls_block_dachrinne_rund_bestand_gross_1x1_verwittert": {
    "masse_m": [
-    1.0,
+    1.014,
     0.503,
     1.0
    ],
@@ -662,7 +662,7 @@
   },
   "ls_block_dachrinne_rund_bestand_gross_1x1_zerstoert": {
    "masse_m": [
-    1.0,
+    1.005,
     0.513,
     1.0
    ],
@@ -784,7 +784,7 @@
    "masse_m": [
     0.12,
     0.991,
-    0.233
+    0.229
    ],
    "zustand": "verwittert",
    "variante": "fallrohr_auslauf_vollwand",
@@ -796,7 +796,7 @@
    "masse_m": [
     0.12,
     0.991,
-    0.229
+    0.236
    ],
    "zustand": "beschaedigt",
    "variante": "fallrohr_auslauf_vollwand",
@@ -831,7 +831,7 @@
   "ls_block_fallrohr_bodeneinlauf_dn110_1x1_verwittert": {
    "masse_m": [
     0.122,
-    1.0,
+    1.001,
     0.122
    ],
    "zustand": "verwittert",
@@ -1288,7 +1288,7 @@
    "masse_m": [
     0.12,
     1.0,
-    0.123
+    0.142
    ],
    "zustand": "zerstoert",
    "variante": "fallrohr_revision_vollwand",

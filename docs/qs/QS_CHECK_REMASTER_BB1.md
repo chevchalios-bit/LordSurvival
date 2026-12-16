@@ -13,6 +13,7 @@ Form und Silhouette
 - [x] Nachbesserung "sieht nach Low Poly aus": Ursache Segmentzahl (Rohr 14, Wulst 8/5/4, Drehkörper 14, Bögen 6 Schritte, Halbrund 16) und Normalen-Knick an der Ringnaht (einseitige Ableitung in netz()), nicht glbbau. Jetzt Vollumfang 32 (Halbrund 24, Gross/Klein 48), Bögen 12 Schritte, Normalen über die Naht geschlossen, harte Kanten erst ab 50 Grad, Kastenkanten mit 6 mm Biegeradius
 - [x] Wasserläufer/Patina am Ablaufstutzen; Blätter stechen nicht mehr durch den Rinnenboden
 - Nahbild (Vorschau, kein Spielbild): `docs/qs/bilder_remaster_bb1/nah_dachrinne.jpg`, Blender Cycles mit vollem PBR und HDRI (`E:\LordSurvival\_arbeit\pbr_vorschau.py`)
+- [~] Keine Alpha-Blend-Geometrie: Patina, Schmutzkante, Wolken in Albedo/Normal/ORM eigener Flächentexturen (`ls_zink_aussen/innen/wulst/rohr/kasten`, je Zustand) eingebacken, Halterrost deckend; Sediment als deckender Körper mit Höhe; Laub als MASK-Karten; Stossdellen 4-5,5 mm
 - [~] Gebrauchsspuren heil als weiche Alpha-Auflagen (BLEND, `ls_spur_*`): Patina-Läufer, Schmutzkante an der Wulst, Sediment, Kantenrost; dazu Moospolster, Lötwulst am Knie, zwei flache Stossdellen am Rohr, Schelle mit breiter Wandplatte und Rost. Transparenz-Sortierung und Kosten im Spiel ungeprüft
 Details
 - [x] Rinnenhalter mit Wandlasche und Schraube, Rohrschelle mit Wandplatte, Revisionsdeckel, Muffen
@@ -89,7 +90,7 @@ Markise Ecke / Ende 1x1
 | Attika | 6 | 7 648 -> 3 714 | 596 -> 192 | 211,1 -> 0,68 MB |
 | Eckpfeiler + Blende | 6 | 2 844 -> 10 520 (3,7-fach) | 964 -> 120 | 65,0 -> 1,15 MB |
 
-Nachbesserung Dachrinnen/Fallrohre, alle 108 GLB (vorher -> nachher): 197 200 -> 907656 Dreiecke, GLB 13,9 -> 27,09 MB plus 2,83 MB gemeinsame Texturen, grösste GLB 0,21 -> 0,50 MB; nur heil: 46 582 -> 225626 Dreiecke, 6,60 MB GLB. LOD-Stufen erzeugt erst der Godot-Import (ungeprüft).
+Nachbesserung Dachrinnen/Fallrohre, alle 108 GLB (vorher -> nachher): 197 200 -> 1024232 Dreiecke, GLB 13,9 -> 29,20 MB plus 5,53 MB gemeinsame Texturen, grösste GLB 0,21 -> 0,56 MB; nur heil: 46 582 -> 303004 Dreiecke, 8,31 MB GLB. LOD-Stufen erzeugt erst der Godot-Import (ungeprüft).
 
 Alle vier Zustände zusammen neu: Dachrinnen/Fallrohre siehe oben, Attika 4,5 MB, Eckpfeiler/Blende 5,9 MB.
 **Keine FPS-Messung erfolgt**, weder Draw Calls noch Speicher im Spiel. Die Regeln aus Kap. 10d/13d sind damit nicht nachgewiesen.
