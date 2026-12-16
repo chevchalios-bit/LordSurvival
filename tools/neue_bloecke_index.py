@@ -44,7 +44,8 @@ def main():
     if a.nur_zugaenge:
         alt = json.load(open(a.ausgabe, encoding="utf-8"))
         neu, geaendert, ohne = einmischen(alt["teile"], ziel)
-        schreiben(a.ausgabe, alt["quelle"], alt["teile"])
+        with open(a.ausgabe, "w", encoding="utf-8", newline="\n") as f:      # Format der bestehenden Datei beibehalten
+            json.dump(alt, f, ensure_ascii=False, indent=1); f.write("\n")
         print(f"Zugangslisten: neu {neu}, geaendert {geaendert}, ohne GLB/Mass uebersprungen: {ohne}")
         return 0
     if not a.voll and os.path.exists(a.ausgabe):
