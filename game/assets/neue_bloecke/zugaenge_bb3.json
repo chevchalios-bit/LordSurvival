@@ -10008,6 +10008,129 @@
     "beute": "werkstatt_werkzeug"
    },
    "ersetzt_bestand": true
+  },
+  "ls_block_hallenleuchte_haengend_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1.glb",
+   "masse_m": [
+    1.221,
+    0.42,
+    0.166
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "roehre",
+    "farbe": [
+     0.95,
+     0.97,
+     1.0
+    ],
+    "energie": 2.0,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "an",
+   "ersetzt_bestand": true
+  },
+  "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
+   "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
+   "masse_m": [
+    1.222,
+    0.529,
+    0.166
+   ],
+   "zustand": "abgehaengt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "roehre",
+    "farbe": [
+     0.95,
+     0.97,
+     1.0
+    ],
+    "energie": 2.0,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "flackert",
+   "ersetzt_bestand": true
+  },
+  "ls_block_hallenleuchte_haengend_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
+   "masse_m": [
+    1.221,
+    0.42,
+    0.166
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "roehre",
+    "farbe": [
+     0.95,
+     0.97,
+     1.0
+    ],
+    "energie": 2.0,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "aus",
+   "ersetzt_bestand": true
+  },
+  "ls_block_hallenleuchte_haengend_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_verwittert.glb",
+   "masse_m": [
+    1.221,
+    0.42,
+    0.166
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "roehre",
+    "farbe": [
+     0.95,
+     0.97,
+     1.0
+    ],
+    "energie": 2.0,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "an"
+  },
+  "ls_block_hallenleuchte_haengend_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.221,
+    0.42,
+    0.166
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "art": "roehre",
+    "farbe": [
+     0.95,
+     0.97,
+     1.0
+    ],
+    "energie": 2.0,
+    "reichweite_m": 9.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "flackert"
   }
  }
 }

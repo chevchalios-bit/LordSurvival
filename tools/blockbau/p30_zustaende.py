@@ -504,6 +504,8 @@ def main(auftrag):
         ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0), {"zerstoert": 0.30}.get(z, 0), seed)
         neigen(ob, STUFE[z][3] * a.get("neigen", 1.0), seed, umkippen=(z == "umgekippt"))
         if z != "umgekippt": raster_halten(ob, fp)
+        if a.get("z_versatz"):   # haengende Bloecke (Deckenleuchten): Unterkante wie im heilen Block, nicht auf den Zellboden
+            ob.data.transform(Matrix.Translation((0, 0, a["z_versatz"])))
         bid = a["id"] + ("" if z == "heil" else "_" + z)
         pfad, masse, knoten = exportieren(ob, bid, a["aus"], beweglich=z in ("heil", "verwittert", "beschaedigt"))
         ergebnis[bid] = {"pfad": pfad, "masse_m": masse, "zustand": z}
