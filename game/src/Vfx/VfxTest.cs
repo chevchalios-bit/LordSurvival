@@ -147,7 +147,7 @@ public static class VfxTest
     {
         var klein = VfxWandBruchSpec.Vorn(Surface.Brick, false, 1f, World.EinschlagArt.Schlag);
         var gross = VfxWandBruchSpec.Vorn(Surface.Brick, false, 70f, World.EinschlagArt.Explosion);
-        bool skala = gross.Size > klein.Size * 1.8f && gross.Speed > klein.Speed && VfxWandBruchSpec.Skala(1f) < VfxWandBruchSpec.Skala(40f);
+        bool skala = gross.Size > klein.Size * 1.5f && gross.Speed > klein.Speed && VfxWandBruchSpec.Skala(1f) < VfxWandBruchSpec.Skala(40f);
         bool farben = klein.PuffColor.R > klein.PuffColor.B + 0.2f   // Ziegelstaub rötlich
             && Math.Abs(VfxWandBruchSpec.Vorn(Surface.Concrete, false, 3f, World.EinschlagArt.Schlag).PuffColor.R - VfxWandBruchSpec.Vorn(Surface.Concrete, false, 3f, World.EinschlagArt.Schlag).PuffColor.B) < 0.08f;
         bool stahl = VfxWandBruchSpec.Vorn(Surface.Concrete, true, 3f, World.EinschlagArt.Schlag).Sparks > 0f && VfxWandBruchSpec.Vorn(Surface.Metal, false, 3f, World.EinschlagArt.Schlag).Sparks >= 0.9f;

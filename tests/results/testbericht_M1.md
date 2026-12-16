@@ -1,13 +1,13 @@
 # Testbericht M2-0.42.0-cp
 
-Datum: 2026-12-16 06:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 Threads · Modus: ohne Grafik
+Datum: 2026-12-16 06:09 · Rechner: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 Threads · Modus: ohne Grafik
 
 | Ergebnis | Prüfung | Messwert |
 |---|---|---|
 | bestanden | VFX Gore-Kanal packen | 12 Bereiche, Maske bis 4095, Blut in Hundertsteln; Abweichungen 0 |
 | bestanden | VFX Trefferzonen und Abtrennen | Zonen ok, Gore reduziert trennt nichts ab True, Klinge trennt Arm True, Bauch aufgerissen: stumpf 296/2000, Schrot 1888/2000 |
 | bestanden | VFX Ringpuffer-Obergrenzen | 10.000 Effekte bei 250/s: höchstens 96 gleichzeitig (Grenze 96), verdrängt 9904, nach Ablauf 0 aktiv |
-| bestanden | VFX Pools unter Dauerfeuer | 5.000 Treffer: Knoten 1170 → 1170 (gleich), aktiv 96/96 Ausstöße, 256/256 Decals, 64/64 Lachen, 31.8 µs je Treffer ohne Grafik, 0 B je Treffer |
+| bestanden | VFX Pools unter Dauerfeuer | 5.000 Treffer: Knoten 1170 → 1170 (gleich), aktiv 96/96 Ausstöße, 256/256 Decals, 64/64 Lachen, 39.0 µs je Treffer ohne Grafik, 0 B je Treffer |
 | bestanden | VFX Einstellungen vfx.json | Werte werden begrenzt (MaxBursts 256, Gore 2), Kommentare erlaubt, kaputte Datei → Startwerte |
 | bestanden | VFX Gore V3 Abtrennen und Platzhalter | Klinge→2, Gore1→-1, schwach→-1, Explosion unten→9, Platzhalter aus, Teile 48 |
 | bestanden | VFX Blut trocknet (matte Glanzkarten) | 17 matte Karten |
@@ -44,6 +44,6 @@ Datum: 2026-12-16 06:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 Th
 | bestanden | Generator-Baustoffe nicht im Formenmenü | Spieler-Baustoffe Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton; verboten darin: keine |
 | bestanden | Generator-Baustoffe ohne Herstellungsrezept | 163 Rezepte geprüft, mit Tapete/Vertäfelung/Stülpschalung/Schindel: keine |
 
-**38 bestanden, 1 fehlgeschlagen** · Laufzeit 44.5 s
+**38 bestanden, 1 fehlgeschlagen** · Laufzeit 22.4 s
 
 Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.
