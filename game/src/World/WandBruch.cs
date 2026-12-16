@@ -680,9 +680,12 @@ public static class WandBruch
                 float qa = i * bb + vers, qb = qa + bb, qc = (qa + qb) * 0.5f;
                 float dq = MathF.Abs(qc - q0);
                 // Halbsehne oben und unten getrennt (Umriss je Richtung), Brett bricht weiter als das Loch (Faser reißt)
-                float fo = rz * umriss.Faktor(MathF.Atan2(1f, (qc - q0) / MathF.Max(rz, 1e-3f))) * (1.0f + 0.35f * Hash(i, k, 1, e.Seed));
-                float fu = rz * umriss.Faktor(MathF.Atan2(-1f, (qc - q0) / MathF.Max(rz, 1e-3f))) * (1.0f + 0.35f * Hash(i, k, 2, e.Seed));
+                // Bretter reißen sehr verschieden weit (Faser), das Loch ist kein Kreis: 0,8–1,55 × Halbsehne je Ende
+                float fo = rz * umriss.Faktor(MathF.Atan2(1f, (qc - q0) / MathF.Max(rz, 1e-3f))) * (0.8f + 0.75f * Hash(i, k, 1, e.Seed));
+                float fu = rz * umriss.Faktor(MathF.Atan2(-1f, (qc - q0) / MathF.Max(rz, 1e-3f))) * (0.8f + 0.75f * Hash(i, k, 2, e.Seed));
                 if (dq >= MathF.Max(fo, fu)) continue;
+                // einzelne Bretter am Rand halten (zäh, nur angeknackst): bleiben quer über dem Loch stehen
+                if (dq > 0.45f * rz && Hash(i, k, 7, e.Seed) < 0.18f) continue;
                 float ho = MathF.Sqrt(MathF.Max(0, fo * fo - dq * dq)), hu = MathF.Sqrt(MathF.Max(0, fu * fu - dq * dq));
                 if (ho + hu < 0.03f) continue;
                 float fa = f0 - hu, fe = f0 + ho;
