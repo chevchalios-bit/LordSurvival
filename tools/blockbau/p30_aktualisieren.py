@@ -24,7 +24,7 @@ def main(repo, dateien):
         X.auslagern(ziel, tex)
         t["masse_m"] = e["masse_m"]
         k, an = A.glb_knoten(ziel)
-        if "open" in an: t["animiert"] = {"clips": ["open", "close"], "knoten": sorted(x for x in k if x.startswith(("tuer_", "schublade_")))}
+        if "open" in an: t["animiert"] = {"clips": ["open", "close"], "knoten": sorted(x for x in k if x.startswith(("tuer_", "schublade_", "hub_")))}
         else: t.pop("animiert", None)
         n += 1
     json.dump(z, open(zp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -36,3 +36,10 @@ Vorher: Kasten-Requisiten bzw. Fab-Theken nur lokal (Note 6–8). Nachher: `docs
 
 ## Master-Abgleich
 S21 (Katalog-/Deko-Index, ganze Zellen), S23 (Werkstatt/Shop-Ausstattung, keine Kasten-Requisiten), S19 (AAA, Lampen ohne Emission, Licht über Marker), Lord-Regeln 15./16.12. (Varianten 4–5 + ≥3 Zustände, Container, Funktionsblöcke, Lampenregel, nur CC0 pushen). Lizenzen: `docs/LIZENZEN.md` Abschnitt „Block-Bauer 3“.
+
+## Nachtrag 16.12.: Zweisäulen-Hebebühne (p37_hebebuehne.py)
+- Eigenbau (kein Fremdmodell), Texturen Poly Haven CC0 (rusty_metal_02, rust_coarse_01). Quellenprüfung: 7DtD hat keine Hebebühne als Block, Poly Haven/ambientCG ohne passendes Modell → Eigenbau.
+- Varianten: enzianblau, feuerrot, signalgelb, lichtgrau (Portal 4,00 m) + bodenplatte_enzianblau (3,00 m, ohne Portal); je heil/verwittert/beschaedigt/zerstoert = 20 Blöcke.
+- Maß M: 3,85 × 4,00 × 1,87 m (Zellen 4×4×2), Säulenabstand 3,24 m, passt für Pkw laut MASSPRUEFUNG Werkstatt.
+- Funktion: station, animiert (hub_1/hub_2 heben Schlitten + Arme 1,80 m, Clips open/close, Ruhelage unten). Kollision nur Säulen + Traverse (Auto fährt durch).
+- Ehrliche Note: heil 8, Zustände 7,5. Spielnachweis offen (BB1-Bündellauf).
