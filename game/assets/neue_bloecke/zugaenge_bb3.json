@@ -34,9 +34,9 @@
   "ls_block_fass_explosiv_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_fass_explosiv_1x1_zerstoert.glb",
    "masse_m": [
-    0.762,
+    0.645,
     0.929,
-    0.691
+    0.581
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -146,9 +146,9 @@
   "ls_block_gas_tank_klein_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_gas_tank_klein_1x1_zerstoert.glb",
    "masse_m": [
-    0.525,
+    0.417,
     0.647,
-    0.587
+    0.426
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -179,9 +179,9 @@
   "ls_block_generator_tragbar_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_generator_tragbar_1x1_beschaedigt.glb",
    "masse_m": [
-    0.833,
-    0.585,
-    0.598
+    0.83,
+    0.596,
+    0.596
    ],
    "zustand": "beschaedigt",
    "funktion": "statisch",
@@ -190,9 +190,9 @@
   "ls_block_generator_tragbar_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_generator_tragbar_1x1_zerstoert.glb",
    "masse_m": [
-    0.827,
-    0.57,
-    0.629
+    0.884,
+    0.636,
+    0.61
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -201,9 +201,9 @@
   "ls_block_generator_tragbar_1x1_umgekippt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_generator_tragbar_1x1_umgekippt.glb",
    "masse_m": [
-    0.852,
+    0.828,
     0.564,
-    0.662
+    0.584
    ],
    "zustand": "umgekippt",
    "funktion": "statisch",
@@ -317,9 +317,9 @@
   "ls_block_kanister_kunststoff_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kanister_kunststoff_1x1_zerstoert.glb",
    "masse_m": [
-    0.493,
-    0.318,
-    0.567
+    0.301,
+    0.307,
+    0.423
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -392,9 +392,9 @@
   "ls_block_kanister_metall_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kanister_metall_1x1_zerstoert.glb",
    "masse_m": [
-    0.438,
-    0.441,
-    0.451
+    0.383,
+    0.433,
+    0.252
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -901,9 +901,9 @@
   "ls_block_schraubstock_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schraubstock_1x1_zerstoert.glb",
    "masse_m": [
-    0.443,
-    0.286,
-    0.791
+    0.246,
+    0.278,
+    0.576
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -1016,9 +1016,9 @@
   "ls_block_tischbohrmaschine_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_tischbohrmaschine_1x1_zerstoert.glb",
    "masse_m": [
-    0.68,
-    0.846,
-    0.96
+    0.443,
+    0.835,
+    0.774
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -1143,9 +1143,9 @@
   "ls_block_werkzeugkiste_klein_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugkiste_klein_1x1_zerstoert.glb",
    "masse_m": [
-    0.746,
-    0.316,
-    0.703
+    0.53,
+    0.305,
+    0.464
    ],
    "zustand": "zerstoert",
    "funktion": "container",
