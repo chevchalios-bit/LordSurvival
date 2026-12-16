@@ -24,8 +24,7 @@ def shot(name, loc, tgt):
     L = Vector((loc[0], -loc[2], loc[1])); T = Vector((tgt[0], -tgt[2], tgt[1]))
     co.location = L; co.rotation_euler = (T - L).to_track_quat("-Z", "Y").to_euler(); sc.camera = co
     sc.render.filepath = os.path.join(dst, "blender_" + name + ".png"); bpy.ops.render.render(write_still=True)
-shot("aussenecke", (3.6, 1.7, 4.6), (0, 1.6, 0))
 shot("innenecke", (9.5, 1.7, 5.2), (7, 1.6, 1.2))
-shot("giebel", (15.6, 2.0, 4.2), (13.5, 3.0, 0))
 shot("wandende", (6.4, 1.5, 5.4), (6, 1.4, 3.5))
 shot("innenecke_nah", (8.2, 1.3, 2.6), (6.6, 1.5, 0.6))
+shot("fuge1m", (8.0, 1.0, 2.2), (7.2, 1.0, 0.0))

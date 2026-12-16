@@ -12,6 +12,7 @@ import cc0mat as C
 
 import glbbau
 glbbau.SEITEN[0] = True
+NOSCH = [False]      # Krone/Halb/Viertel: kein Sockelschmutz (sonst rhythmische Dunkelsteine je Block)
 ZS2 = [False]      # beidseitiger Stirnverband (Klinker: stirn, ecke, krone_ecke)
 ENDK = [False]      # Klinker-Wandende: Stirnseite mit echtem Verband aus Koepfen/Laeufern wie die Aussenecke (Koordinator 16.12.)
 ZC = 0.490; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
@@ -201,10 +202,10 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
         x = -0.5 - 0.25 + off; lst = []
         while x < 0.5:
             b0 = max(x, -0.5); b1 = min(x + BRICK_L, 0.5); x += BRICK_L + FUGE
-            if b1 - b0 >= 0.03: lst.append((b0, b1))
+            if b1 - b0 >= 0.03: lst.append((b0, b1, b0 if b0 > -0.5 + 1e-9 and b1 < 0.5 - 1e-9 else x - (BRICK_L + FUGE)))
         if ECK[0] and len(lst) > 2:                      # Eckverband an der Stirnseite (x=-0,5 = Ecke): Kopf/Laeufer gegenlaeufig zur Vorderseite, danach Standardraster -> Anschluss an den Nachbarblock bleibt phasengleich
-            lst = ([(-0.5, -0.385), (-0.375, -0.26)] + lst[1:]) if i % 2 == 0 else ([(-0.5, -0.26), (-0.25, -0.135)] + lst[2:])
-        for (bx0, bx1) in lst:
+            lst = ([(-0.5, -0.385, -0.5), (-0.375, -0.26, -0.375)] + lst[1:]) if i % 2 == 0 else ([(-0.5, -0.26, -0.5), (-0.25, -0.135, -0.25)] + lst[2:])
+        for (bx0, bx1, xo) in lst:
             R = REG[0]; pieces = [(max(bx0, R[0]), min(bx1, R[1]), max(by0, R[2]), min(by1, R[3]))]
             if pieces[0][1] - pieces[0][0] < 0.015 or pieces[0][3] - pieces[0][2] < 0.012: continue
             bx0, bx1, by0, by1 = pieces[0]
@@ -234,8 +235,14 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                     if rx1 - rx0 > 0.02 and not remF(rxc, yc) and not remF(rx0 + 0.01, yc) and not remF(rx1 - 0.01, yc):
                         m.box(D["M"][int(rng.integers(len(D["M"])))], rx0, rx1, qy0 + 0.003, qy1 - 0.003, ZC - 0.004, ZC + 0.002 + rng.random() * 0.006, ch=0.0015, col=False)
                 mt = pickM(D, rng, i, xc)
-                if i < 2 and "MD" in D and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
-                m.box(mt, max(qx0, -0.4994), min(qx1, 0.4994), qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
+                if i < 2 and "MD" in D and not NOSCH[0] and rng.random() < D["SCHMUTZ"]: mt = D["MD"][int(rng.integers(len(D["MD"])))]
+                gr_l = (not ECK[0]) and (not WIN_ON[0]) and (not ZS2[0]) and (not ENDK[0]) and xo < -0.5 - 1e-9 and abs(qx0 + 0.5) < 1e-9       # Stein laeuft ueber die linke Blockgrenze
+                gr_r = (not ECK[0]) and (not WIN_ON[0]) and (not ZS2[0]) and (not ENDK[0]) and xo + BRICK_L > 0.5 + 1e-9 and abs(qx1 - 0.5) < 1e-9       # ... rechte Blockgrenze
+                if gr_l or gr_r: mt = D["GR"][i]       # nur nach Lage gewaehlt (Nachbarlagen verschieden, keine Dunkelsteine -> keine senkrechten Ketten)
+                ex0, ex1 = (qx0 - 0.003 if gr_l else max(qx0, -0.4994)), (qx1 + 0.003 if gr_r else min(qx1, 0.4994))       # Schnittseite ueber die Grenze hinaus: Fase liegt im Nachbarn, keine Kerbe an der Naht
+                m._u0 = (ex0 - xo) / BRICK_L if (gr_l or gr_r) else 0.0
+                m.box(mt, ex0, ex1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
+                m._u0 = 0.0
 
 
 def beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, armiert):
@@ -566,6 +573,7 @@ VAR = [""]      # Geometrie-Variante (Lord 15.12.: je Familie 4-5 Varianten): ""
 def block(art, form, zust):
     ENDK[0] = art == "klinker" and form in ("ende", "stirn")
     ZS2[0] = art == "klinker" and form in ("stirn", "ecke", "krone_ecke")
+    NOSCH[0] = form.startswith(("krone", "halb_", "viertel_"))
     if form.startswith("schutt_"): return schutt_block(art, form, zust)
     name = f"ls_block_wandset_{art}_{form}{VAR[0]}_1x1" + ("" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
@@ -578,6 +586,8 @@ def block(art, form, zust):
         pool = _steinpool(); boxes = [e[1] for e in pool][:6]
         sel = [pool[k] for k in rng.permutation(len(pool))[:24]]        # je Block 24 aus >= 30 fleckenfreien Einzelsteinen (GLB-Groesse)
         D["M"] = [C.crop_mat("Bricks097", bx, "ls_klinker2_%s_%s" % (nm_, v), 0.24, tint=tn, zust=v) for nm_, bx, tn, gr in sel]; D["MG"] = [gr for _, _, _, gr in sel]
+        nd_ = [e for e in pool if e[3] != "dunkel" and (e[2] is None or sum(e[2]) >= 285)]      # Grenzsteine: feste Zuordnung Lage -> Stein, in ALLEN Bloecken gleich (Koordinator 16.12.: Steinmix je Block ist zufaellig, Grenzstein nicht)
+        D["GR"] = [C.crop_mat("Bricks097", nd_[(k * 7 + 3) % len(nd_)][1], "ls_klinker2_%s_%s" % (nd_[(k * 7 + 3) % len(nd_)][0], v), 0.24, tint=nd_[(k * 7 + 3) % len(nd_)][2], zust=v) for k in range(12)]
         D["KERN"] = C.mat("Concrete034", 0.5, v, (116, 108, 96) if v == "heil" else (130, 122, 106), name="ls_moertel_pbr_" + v, rough_add=0.2, strength=0.7)     # eigenes PBR-Moertelmaterial: Korn, Farbstreuung, Schmutz (Bild-QS 15.12.)
         D["MD"] = [C.crop_mat("Bricks097", boxes[k % len(boxes)], "ls_klinker_dreck_%d_%s" % (k, v), 0.24, tint=t, zust="verwittert") for k, t in enumerate([(104, 66, 52), (82, 60, 52), (96, 72, 60), (70, 56, 50)])]
         D["SCHMUTZ"] = 0.25 if v == "heil" else 0.75

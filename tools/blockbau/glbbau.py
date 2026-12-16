@@ -65,8 +65,9 @@ class Mesh:
         ax = int(np.argmax(np.abs(n))); u, v = [(p[2], p[1]), (p[0], p[2]), (p[0], p[1])][ax]      # x-Flaechen: u entlang Tiefe, v Hoehe -> Lagen waagerecht (Bild-QS 15.12.)
         if getattr(mat, "brick", False) and getattr(self, "_inbox", False) and getattr(self, "_fit", None) is not None:      # Einzelziegel: UV 0..1 ueber den eigenen Stein (Laenge 0,24, Hoehe 0,0733), Teilstuecke zeigen den passenden Ausschnitt
             lo = self._fit[0]; hz = (2, 0, 0)[ax] if ax != 1 else 0     # horizontale Achse der Flaeche
-            if ax == 1: return (float(p[0] - lo[0]) / 0.24, float(p[2] - lo[2]) / 0.0733)
-            return (float(p[hz] - lo[hz]) / 0.24, float(1.0 - (p[1] - lo[1]) / 0.0733))
+            u0 = getattr(self, "_u0", 0.0) if ax != 0 else 0.0       # Grenzstein: Teilstueck zeigt den passenden Ausschnitt des ganzen Steins
+            if ax == 1: return (float(p[0] - lo[0]) / 0.24 + u0, float(p[2] - lo[2]) / 0.0733)
+            return (float(p[hz] - lo[hz]) / 0.24 + u0, float(1.0 - (p[1] - lo[1]) / 0.0733))
         return (float(u) * mat.uv * getattr(mat, "uxs", 1.0), float(-v) * (getattr(mat, "uvv", None) or mat.uv))
     def _add(self, mat, ps, ns, uvs):
         d = self._p(mat); i = len(d["P"])
@@ -223,6 +224,19 @@ ATLAS = {"modus": None, "reg": {}, "fertig": {}, "var": False}      # var: Kache
 _SP, _TP = 4, 8      # Polster (Pixel) um Steinzellen / Kachelzellen gegen Mip-Bluten
 def _akey(name): return "verw" if name.endswith(("_verwittert", "_beschaedigt", "_zerstoert")) else "heil"
 
+def _ton(a, seed):
+    """Beton: periodische (kachelbare) Tonmodulation des Albedos: weiche Wolken +-9 % und senkrechte Wasser-/Laufspuren +-4 %, damit grosse Flaechen nicht gleichfoermig/wiederholt wirken."""
+    r = np.random.default_rng(1000 + seed); n = 256; y, x = np.mgrid[0:n, 0:n] / n * 2 * np.pi
+    f = np.zeros((n, n))
+    for _ in range(6): f += np.sin(int(r.integers(1, 4)) * x + int(r.integers(-3, 4)) * y + r.random() * 6.28) * r.random()
+    f /= max(np.abs(f).max(), 1e-6); s = np.zeros(n)
+    xs = np.arange(n) / n * 2 * np.pi
+    for k in range(4, 14): s += np.sin(k * xs + r.random() * 6.28) * r.random() / k
+    s /= max(np.abs(s).max(), 1e-6); streak = s[None, :] * (0.5 + 0.5 * np.sin(y * 1 + r.random() * 6.28))
+    g = 1.0 + 0.09 * f + 0.04 * streak
+    return np.clip(a.astype(np.float32) * g[..., None], 0, 255).astype(np.uint8)
+
+
 def _atlas_bauen(key):
     if key in ATLAS["fertig"]: return ATLAS["fertig"][key]
     mats = sorted(ATLAS["reg"][key].values(), key=lambda m: (not getattr(m, "brick", False), m.name))
@@ -257,9 +271,10 @@ def _atlas_bauen(key):
         for v in range(NV):
             idx = i * NV + v; x = (idx % nt) * ct[0]; y = y0 + (idx // nt) * ct[1]; rects[(m.name, v) if NV > 1 else m.name] = ("tile", x, y)
             arrs = []
-            for im in base:      # Variante: zyklische Verschiebung (bleibt kachelbar) und Spiegelung
+            for bi, im in enumerate(base):      # Variante: zyklische Verschiebung (bleibt kachelbar) und Spiegelung
                 a = np.roll(np.asarray(im), (v * 83 % 256, v * 151 % 256), axis=(0, 1))
                 if v == 2: a = a[:, ::-1]
+                if NV > 1 and bi == 0: a = _ton(a, i * 7 + v)       # grossflaechige Tonwolken + senkrechte Laufspuren (kachelbar), je Variante anders
                 arrs.append(Image.fromarray(np.ascontiguousarray(a)))
             paste(arrs, x, y, 256, 256, _TP, "wrap")
     am = Mat("ls_wandset_atlas_" + key, "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)

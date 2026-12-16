@@ -37,6 +37,27 @@ def pruefe(f):
             l1 = ((b[1] - c[1]) * (gx - c[0]) + (c[0] - b[0]) * (gy - c[1])) / d; l2 = ((c[1] - a[1]) * (gx - c[0]) + (a[0] - c[0]) * (gy - c[1])) / d
             cov[iy0:iy1, ix0:ix1] |= (l1 >= -1e-6) & (l2 >= -1e-6) & (1 - l1 - l2 >= -1e-6)
         if "_voll_" in name and not any(k in name for k in ("zerstoert", "beschaedigt")) and not cov.all(): out.append("Loecher in der Vorderansicht: %d von %d Zellen" % ((~cov).sum(), n * n))
+    if "klinker" in name and any(k in name for k in ("_voll_", "_krone_")) and "_ecke" not in name and not any(k in name for k in ("zerstoert", "beschaedigt")):
+        out += fugenzug(T)
+    return out
+def fugenzug(T):
+    """Grenzsteine: je Lage meldet die Vorderflaeche (z > 0,4945), ob ein Stein bis an die rechte/linke Blockgrenze reicht. Regeln: (1) Ein Stein links reicht genau dann bis an die Grenze, wenn rechts einer reicht
+    (gleiche Phase aller Varianten, Paarung in jeder Kombination), (2) kein senkrechter Fugenzug (Grenze ohne Stein) ueber mehr als 2 Lagen."""
+    n = 12; r = [False] * n; l = [False] * n
+    for t in T:
+        if not (t[:, 2].min() > 0.4945 and np.ptp(t[:, 2]) < 0.0003): continue
+        for i in range(n):
+            ym = (i + 0.5) / 12
+            if t[:, 1].min() <= ym <= t[:, 1].max():
+                if t[:, 0].max() >= 0.4995: r[i] = True
+                if t[:, 0].min() <= -0.4995: l[i] = True
+    out = []
+    if r != l: out.append("Grenzsteine links/rechts ungleich phasig (L %s R %s)" % ("".join("1" if x else "0" for x in l), "".join("1" if x else "0" for x in r)))
+    for arr, s in ((r, "rechts"), (l, "links")):
+        run = 0
+        for i, f in enumerate(arr):
+            run = 0 if f else run + 1
+            if run > 2: out.append("senkrechter Fugenzug an Grenze %s ueber >2 Lagen (ab Lage %d)" % (s, i - 2)); break
     return out
 if __name__ == "__main__":
     d = sys.argv[1]; pat = sys.argv[2] if len(sys.argv) > 2 else ""
