@@ -114,9 +114,12 @@ def feld(M, m, x0, x1, zf, rng, zust, variante, bleche):
                 delle = lambda xx, yy, d0=d0, ex_=ex_: d0(xx, yy) + 0.16 * max(0.0, 1 - math.hypot((xx - ex_) / 0.45, yy / 0.6)) ** 2
         x_a = x - (0.03 if k > 0 else 0.0)           # Ueberlappung eine Sicke
         mk = M.mark()
-        blech(M, m[b], kachel, n, amp, max(x0 - 0.005, x_a), min(x1 + 0.005, x + bw), y0, top + slope, top - slope, zo, rng, delle, loch)
+        bx0 = x0 - 0.012 if k == 0 else max(x0, x_a)          # Randbleche laufen 12 mm ueber die Blockkante: Stoss zum Nachbarn geschlossen (Spalt 0)
+        bx1 = x1 + 0.012 if x + bw >= x1 - 0.01 else x + bw
+        blech(M, m[b], kachel, n, amp, bx0, bx1, y0, top + slope, top - slope, zo, rng, delle, loch)
         # jedes Blech leicht schief: in der Ebene (+-1,2 Grad) und oben nach aussen/innen gekippt (+-1,5 Grad), um die Unterkante
-        az = math.radians(rng.uniform(-1.2, 1.2)); ax = math.radians(rng.uniform(-1.5, 1.5) * (1.6 if zust != "heil" else 1.0))
+        rand_l, rand_r = (x <= x0 + 0.01), (x + bw >= x1 - 0.01)
+        az = 0.0 if (rand_l or rand_r) else math.radians(rng.uniform(-1.2, 1.2)); ax = math.radians(rng.uniform(-1.5, 1.5) * (1.6 if zust != "heil" else 1.0))
         cxm = (max(x0, x_a) + x + bw) / 2
         Rz = np.array([[math.cos(az), -math.sin(az), 0], [math.sin(az), math.cos(az), 0], [0, 0, 1]])
         Rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])

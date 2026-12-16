@@ -315,7 +315,7 @@ def baue(v, w, h, lage, zust, out):
     T = 2.4 if w <= 4 else 3.2
     ks = [0.0, 0.25, 0.5, 0.75, 1.0]
     sc = [(1, max(0.025, 1 - k), 1) for k in ks]
-    hub = [(0.0, ytop + k * (h_zu - 0.07), zc) for k in ks]   # "blatt" (Endleiste + Kollision) faehrt nur nach oben (BB1/Spielvertrag: keine Skalierung an Kollision)
+    hub = [(0.0, ytop + k * h_zu, zc) for k in ks]   # offen: Unterkante der Kollision genau an der Wickelkante (lichte Hoehe = ytop)   # "blatt" (Endleiste + Kollision) faehrt nur nach oben (BB1/Spielvertrag: keine Skalierung an Kollision)
     anims = [dict(name="open", kanaele=[dict(node="blatt", path="translation", values=hub), dict(node="panzer", path="scale", values=sc)], times=[k * T for k in ks]),
              dict(name="close", kanaele=[dict(node="blatt", path="translation", values=hub[::-1]), dict(node="panzer", path="scale", values=sc[::-1])], times=[k * T for k in ks])]
     res = write_glb(os.path.join(out, nm + ".glb"), nm, root, parts={"panzer": pz, "blatt": blatt}, part_t={"panzer": [0.0, ytop, zc], "blatt": [0.0, ytop, zc]}, anims=anims,

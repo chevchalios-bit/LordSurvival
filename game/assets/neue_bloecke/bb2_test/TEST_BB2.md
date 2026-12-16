@@ -8,3 +8,7 @@
 4. Zaun `ls_block_zaun_wellblech_flicken_*`: Reihe gerade_2x2 + Ecke + um 90° gedrehtes gerade_2x2 + Ende: Ecken geschlossen (Spalt ≤ 2 cm), nichts schwebt; Lagen vorn/hinten an der Grundstücksgrenze.
 5. Material im Spiel = Blender-Vorschau (kein Überschreiben durch den Lader, keine weißen Kollisionsnetze).
 Ergebnis bitte an Block-Bauer 2 (Thread „Türen, Tore und Zäune als Blöcke bauen“).
+
+## Runde 2 (nach Spieltest 1, 16.12.)
+- Rolltor: Kollision "blatt" fährt jetzt um die volle Panzerhöhe → lichte Höhe offen = 2,63 m. Bitte zusätzlich prüfen: Clip `close` (Tor schließt wieder, Kollision unten), Spielfigur geht durch das offene Tor und wird vom geschlossenen gestoppt.
+- Zaun: Randbleche laufen 12 mm über die Blockkante und stehen senkrecht (keine Drehung am Rand) → Stoß gerade/Ecke ohne Schlitz. Bitte Ecke mitte und vorn erneut aus der Nähe.
