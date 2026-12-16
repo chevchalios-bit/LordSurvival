@@ -20,7 +20,7 @@ def main(repo, dateien):
         if t is None: continue
         ziel = os.path.join(repo, "game", t["pfad"][len("res://"):])
         shutil.copy(e["pfad"], ziel)
-        V.verkleinern(ziel, 1024 if max(e["masse_m"]) <= 2.01 else 2048)
+        V.verkleinern(ziel, 1024 if max(e["masse_m"]) <= 1.0 else 2048)   # Lord 16.12. 18:29 kein Limit: ab 1 m wieder 2K
         X.auslagern(ziel, tex)
         t["masse_m"] = e["masse_m"]
         k, an = A.glb_knoten(ziel)
