@@ -79,7 +79,8 @@ public static class NeueBloeckeTest
             var host = new Godot.Node3D();
             try
             {
-                foreach (var id in DekoModelle.NeueBloeckeIds().Where(DekoModelle.IstVorhanden).OrderBy(x => x, StringComparer.Ordinal))
+                var nur = (System.Environment.GetEnvironmentVariable("LS_BLOECKE") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);   // gezielt prüfen: Namensteile, spart RAM (alle Modelle = 4,7 GB)
+                foreach (var id in DekoModelle.NeueBloeckeIds().Where(i => nur.Length == 0 || nur.Any(i.Contains)).Where(DekoModelle.IstVorhanden).OrderBy(x => x, StringComparer.Ordinal))
                 {
                     var node = DekoModelle.PlaceId(host, id, Godot.Vector3.Zero, 0f); n++;
                     if (node == null) { errs.Add("null " + id); continue; }

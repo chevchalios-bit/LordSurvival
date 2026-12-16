@@ -2220,9 +2220,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2233,9 +2233,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2246,9 +2246,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_verwittert.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2259,9 +2259,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.12,
+    0.88,
+    0.59
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2272,9 +2272,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2285,9 +2285,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2298,9 +2298,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_verwittert.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2311,8 +2311,8 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
+    0.56,
+    1.02,
     1.0
    ],
    "funktion": "statisch",
@@ -2364,8 +2364,8 @@
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ecke_1x1_vorn_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.0,
-    1.0
+    1.26,
+    1.38
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2376,9 +2376,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2389,9 +2389,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2402,9 +2402,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2415,9 +2415,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.93,
+    0.49
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2428,9 +2428,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2441,9 +2441,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2454,9 +2454,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2467,9 +2467,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.89,
+    0.57
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2480,9 +2480,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2493,9 +2493,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2506,9 +2506,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2519,9 +2519,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_ende_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.91,
+    0.54
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2532,9 +2532,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2545,9 +2545,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2558,9 +2558,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2571,9 +2571,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.89,
+    0.58
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2584,9 +2584,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2597,9 +2597,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.16
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2610,9 +2610,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2623,9 +2623,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.85,
+    0.64
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2636,9 +2636,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2649,9 +2649,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2662,9 +2662,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2675,9 +2675,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.83,
+    0.67
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2688,9 +2688,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2701,9 +2701,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2714,9 +2714,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2727,9 +2727,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_hinten_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.86,
+    0.63
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2740,9 +2740,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2753,9 +2753,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.2
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2766,9 +2766,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2779,9 +2779,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_mitte_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.84,
+    0.66
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2792,9 +2792,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2805,9 +2805,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2818,9 +2818,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2831,9 +2831,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_gerade_2x1_vorn_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.86,
+    0.63
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2844,9 +2844,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2857,9 +2857,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.16
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2870,9 +2870,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2883,9 +2883,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.88,
+    0.72
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -2896,9 +2896,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2909,9 +2909,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.02,
+    0.18
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2922,9 +2922,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2935,9 +2935,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.97,
+    0.55
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -2948,9 +2948,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2961,9 +2961,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.2
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2974,9 +2974,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -2987,9 +2987,9 @@
   "ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_blech_verzinkt_wand_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.96,
+    0.58
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3000,9 +3000,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3013,9 +3013,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3026,9 +3026,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_verwittert.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3039,9 +3039,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.12,
+    0.9,
+    0.55
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3052,9 +3052,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3065,9 +3065,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.65
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3078,9 +3078,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_verwittert.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3091,9 +3091,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.56,
+    0.93,
+    0.94
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3144,8 +3144,8 @@
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ecke_1x1_vorn_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.0,
-    1.0
+    1.4,
+    1.04
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3156,9 +3156,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3169,9 +3169,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3182,9 +3182,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3195,9 +3195,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.9,
+    0.55
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3208,9 +3208,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3221,9 +3221,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.21
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3234,9 +3234,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3247,9 +3247,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.89,
+    0.58
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3260,9 +3260,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3273,9 +3273,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3286,9 +3286,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3299,9 +3299,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_ende_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.91,
+    0.54
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3312,9 +3312,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3325,9 +3325,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3338,9 +3338,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3351,9 +3351,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.93,
+    0.49
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3364,9 +3364,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3377,9 +3377,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3390,9 +3390,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3403,9 +3403,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.85,
+    0.64
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3416,9 +3416,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3429,9 +3429,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3442,9 +3442,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3455,9 +3455,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.91,
+    0.53
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3468,9 +3468,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3481,9 +3481,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3494,9 +3494,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3507,9 +3507,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_hinten_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.86,
+    0.63
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3520,9 +3520,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3533,9 +3533,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3546,9 +3546,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3559,9 +3559,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_mitte_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.92,
+    0.53
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3572,9 +3572,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3585,9 +3585,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.21
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3598,9 +3598,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3611,9 +3611,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_gerade_2x1_vorn_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.89,
+    0.58
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3624,9 +3624,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3637,9 +3637,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.17
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3650,9 +3650,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3663,9 +3663,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.95,
+    0.6
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3676,9 +3676,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3689,9 +3689,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.17
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3702,9 +3702,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3715,9 +3715,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.92,
+    0.66
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3728,9 +3728,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3741,9 +3741,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.02,
+    0.2
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3754,9 +3754,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3767,9 +3767,9 @@
   "ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_gelb_wand_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.95,
+    0.59
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3780,9 +3780,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3793,9 +3793,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3806,9 +3806,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_verwittert.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3819,9 +3819,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.12,
+    0.87,
+    0.61
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3832,9 +3832,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3845,9 +3845,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3858,9 +3858,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_verwittert.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3871,9 +3871,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.56,
+    0.85,
+    1.04
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -3924,8 +3924,8 @@
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ecke_1x1_vorn_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.0,
-    1.0
+    0.9,
+    1.37
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -3936,9 +3936,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3949,9 +3949,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.16
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3962,9 +3962,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3975,9 +3975,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.9,
+    0.56
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -3988,9 +3988,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4001,9 +4001,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4014,9 +4014,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4027,9 +4027,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.9,
+    0.57
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4040,9 +4040,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4053,9 +4053,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.2
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4066,9 +4066,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4079,9 +4079,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_ende_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.93,
+    0.49
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4092,9 +4092,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4105,9 +4105,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4118,9 +4118,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4131,9 +4131,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.89,
+    0.57
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4144,9 +4144,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4157,9 +4157,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4170,9 +4170,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4183,9 +4183,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.86,
+    0.62
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4196,9 +4196,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4209,9 +4209,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4222,9 +4222,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4235,9 +4235,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.84,
+    0.65
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4248,9 +4248,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4261,9 +4261,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4274,9 +4274,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4287,9 +4287,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_hinten_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.83,
+    0.66
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4300,9 +4300,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4313,9 +4313,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.2
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4326,9 +4326,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4339,9 +4339,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_mitte_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.84,
+    0.66
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4352,9 +4352,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4365,9 +4365,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.21
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4378,9 +4378,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4391,9 +4391,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_gerade_2x1_vorn_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.9,
+    0.55
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4404,9 +4404,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4417,9 +4417,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.02,
+    0.21
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4430,9 +4430,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4443,9 +4443,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.88,
+    0.71
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4456,9 +4456,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4469,9 +4469,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.18
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4482,9 +4482,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4495,9 +4495,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.97,
+    0.54
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4508,9 +4508,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4521,9 +4521,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.18
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4534,9 +4534,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4547,9 +4547,9 @@
   "ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_rohr_verzinkt_wand_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.93,
+    0.63
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4560,9 +4560,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4573,9 +4573,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4586,9 +4586,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_verwittert.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4599,9 +4599,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.12,
+    0.86,
+    0.63
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4612,9 +4612,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4625,9 +4625,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4638,9 +4638,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_verwittert.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4651,9 +4651,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.56,
+    1.02,
+    1.02
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4704,8 +4704,8 @@
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ecke_1x1_vorn_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.0,
-    1.0
+    1.23,
+    1.35
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4716,9 +4716,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4729,9 +4729,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4742,9 +4742,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4755,9 +4755,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.93,
+    0.5
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4768,9 +4768,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4781,9 +4781,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.2
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4794,9 +4794,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4807,9 +4807,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.91,
+    0.54
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4820,9 +4820,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4833,9 +4833,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.21
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4846,9 +4846,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4859,9 +4859,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_ende_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.93,
+    0.5
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4872,9 +4872,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4885,9 +4885,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4898,9 +4898,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4911,9 +4911,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.93,
+    0.51
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -4924,9 +4924,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4937,9 +4937,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4950,9 +4950,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4963,9 +4963,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.91,
+    0.55
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -4976,9 +4976,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -4989,9 +4989,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5002,9 +5002,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5015,9 +5015,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.87,
+    0.62
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5028,9 +5028,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5041,9 +5041,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5054,9 +5054,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5067,9 +5067,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_hinten_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.92,
+    0.53
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5080,9 +5080,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5093,9 +5093,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.21
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5106,9 +5106,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5119,9 +5119,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_mitte_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.92,
+    0.52
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5132,9 +5132,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5145,9 +5145,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.21
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5158,9 +5158,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5171,9 +5171,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_gerade_2x1_vorn_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.85,
+    0.64
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5184,9 +5184,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5197,9 +5197,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.02,
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5210,9 +5210,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5223,9 +5223,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.9,
+    0.69
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5236,9 +5236,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5249,9 +5249,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.17
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5262,9 +5262,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5275,9 +5275,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.91,
+    0.66
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5288,9 +5288,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5301,9 +5301,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.18
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5314,9 +5314,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5327,9 +5327,9 @@
   "ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_anthrazit_wand_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.9,
+    0.69
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5340,9 +5340,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5353,9 +5353,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5366,9 +5366,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_verwittert.glb",
    "masse_m": [
+    0.12,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5379,9 +5379,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    0.12,
+    0.85,
+    0.65
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5392,9 +5392,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5405,9 +5405,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5418,9 +5418,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_verwittert.glb",
    "masse_m": [
+    0.56,
     1.0,
-    1.0,
-    1.0
+    0.56
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5431,8 +5431,8 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
+    0.56,
+    1.02,
     1.0
    ],
    "funktion": "statisch",
@@ -5484,8 +5484,8 @@
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ecke_1x1_vorn_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.0,
-    1.0
+    1.4,
+    1.28
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5496,9 +5496,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5509,9 +5509,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5522,9 +5522,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5535,9 +5535,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.87,
+    0.61
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5548,9 +5548,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5561,9 +5561,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5574,9 +5574,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5587,9 +5587,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.92,
+    0.52
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5600,9 +5600,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5613,9 +5613,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.18
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5626,9 +5626,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.02,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5639,9 +5639,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_ende_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.02,
+    0.84,
+    0.65
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5652,9 +5652,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5665,9 +5665,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.16
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5678,9 +5678,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5691,9 +5691,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.91,
+    0.53
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5704,9 +5704,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5717,9 +5717,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5730,9 +5730,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5743,9 +5743,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.92,
+    0.51
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5756,9 +5756,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5769,9 +5769,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_beschaedigt.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5782,9 +5782,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_verwittert.glb",
    "masse_m": [
+    1.01,
     1.0,
-    1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5795,9 +5795,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.85,
+    0.63
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5808,9 +5808,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5821,9 +5821,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.19
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5834,9 +5834,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5847,9 +5847,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_hinten_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.92,
+    0.52
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5860,9 +5860,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5873,9 +5873,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.17
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5886,9 +5886,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5899,9 +5899,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_mitte_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.91,
+    0.54
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -5912,9 +5912,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5925,9 +5925,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_beschaedigt.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.2
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5938,9 +5938,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_verwittert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     1.0,
-    1.0
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5951,9 +5951,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_gerade_2x1_vorn_zerstoert.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.0
+    2.01,
+    0.87,
+    0.6
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -5964,9 +5964,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5977,9 +5977,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.02,
+    0.19
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -5990,9 +5990,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -6003,9 +6003,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_hinten_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.91,
+    0.67
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -6016,9 +6016,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -6029,9 +6029,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.17
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -6042,9 +6042,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -6055,9 +6055,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_mitte_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.91,
+    0.67
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -6068,9 +6068,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -6081,9 +6081,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.02,
+    0.2
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -6094,9 +6094,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_verwittert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    1.03,
+    0.12
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -6107,9 +6107,9 @@
   "ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/gelaender_stahl/ls_block_gelaender_stahl_stab_verzinkt_wand_1x1_vorn_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.0
+    1.01,
+    0.94,
+    0.62
    ],
    "funktion": "statisch",
    "lage": "vorn",
