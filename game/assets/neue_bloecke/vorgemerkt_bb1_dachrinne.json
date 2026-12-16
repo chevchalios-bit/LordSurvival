@@ -1,0 +1,1300 @@
+{
+ "teile": {
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.146,
+    0.18
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_gerade_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_verwittert": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_beschaedigt": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.18
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_zerstoert": {
+   "masse_m": [
+    0.5,
+    0.139,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_verwittert": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_beschaedigt": {
+   "masse_m": [
+    0.5,
+    0.137,
+    0.178
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_zerstoert": {
+   "masse_m": [
+    0.5,
+    0.137,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.136,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.146,
+    0.181
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_ende_voll",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_verwittert": {
+   "masse_m": [
+    0.5,
+    0.136,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_beschaedigt": {
+   "masse_m": [
+    0.5,
+    0.137,
+    0.176
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_zerstoert": {
+   "masse_m": [
+    0.5,
+    0.138,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_ende_halb",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1": {
+   "masse_m": [
+    1.0,
+    0.517,
+    0.181
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.517,
+    0.181
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.517,
+    0.181
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.512,
+    0.176
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_bestand_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_bestand_ablauf_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1": {
+   "masse_m": [
+    0.687,
+    0.136,
+    0.687
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1_verwittert": {
+   "masse_m": [
+    0.687,
+    0.136,
+    0.687
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.687,
+    0.136,
+    0.686
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_aussenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.682,
+    0.142,
+    0.682
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_aussenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_aussenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1": {
+   "masse_m": [
+    0.494,
+    0.136,
+    0.494
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1_verwittert": {
+   "masse_m": [
+    0.494,
+    0.136,
+    0.494
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1_beschaedigt": {
+   "masse_m": [
+    0.494,
+    0.137,
+    0.494
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_halbrund_innenecke_1x1_zerstoert": {
+   "masse_m": [
+    0.494,
+    0.143,
+    0.494
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_halbrund_innenecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_halbrund_innenecke_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.151
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.151
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.151
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_gerade_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.135,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_gerade_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.151
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.151
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.125,
+    0.151
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ende_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.135,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_ende",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ende_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1": {
+   "masse_m": [
+    1.0,
+    0.125,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.125,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.125,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_ecke_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.129,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_ecke",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_ecke_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.151
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.151
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.151
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.153,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_traufe_1",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_1_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.151
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.151
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.145,
+    0.151
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.153,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_kasten_bestand_traufe_2",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_kasten_bestand_traufe_2_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1": {
+   "masse_m": [
+    1.0,
+    0.503,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.503,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.503,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_gross_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.513,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_rund_bestand_gross",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_gross_1x1_zerstoert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1": {
+   "masse_m": [
+    1.0,
+    0.253,
+    0.5
+   ],
+   "zustand": "heil",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.253,
+    0.5
+   ],
+   "zustand": "verwittert",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1_verwittert.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.253,
+    0.5
+   ],
+   "zustand": "beschaedigt",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1_beschaedigt.glb"
+  },
+  "ls_block_dachrinne_rund_bestand_klein_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.263,
+    0.5
+   ],
+   "zustand": "zerstoert",
+   "variante": "dachrinne_rund_bestand_klein",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_dachrinne_rund_bestand_klein_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1": {
+   "masse_m": [
+    0.1,
+    0.99,
+    0.229
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1_verwittert": {
+   "masse_m": [
+    0.1,
+    0.99,
+    0.229
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.1,
+    0.99,
+    0.229
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_auslauf_duennwand_1x1_zerstoert": {
+   "masse_m": [
+    0.095,
+    0.99,
+    0.229
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_auslauf_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_duennwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1": {
+   "masse_m": [
+    0.1,
+    0.99,
+    0.229
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.1,
+    0.99,
+    0.233
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.1,
+    0.99,
+    0.229
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_auslauf_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.095,
+    0.99,
+    0.229
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_auslauf_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_auslauf_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1": {
+   "masse_m": [
+    0.122,
+    1.0,
+    0.122
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1_verwittert": {
+   "masse_m": [
+    0.122,
+    1.0,
+    0.122
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1_beschaedigt": {
+   "masse_m": [
+    0.122,
+    1.0,
+    0.122
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_bodeneinlauf_dn110_1x1_zerstoert": {
+   "masse_m": [
+    0.122,
+    1.0,
+    0.122
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_bodeneinlauf_dn110",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_bodeneinlauf_dn110_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.103
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1_verwittert": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.103
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1_beschaedigt": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.103
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_frei_dn100_1x1_zerstoert": {
+   "masse_m": [
+    0.106,
+    1.0,
+    0.103
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_frei_dn100",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_frei_dn100_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.108
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1_verwittert": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.108
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.108
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_gerade_duennwand_1x1_zerstoert": {
+   "masse_m": [
+    0.097,
+    1.0,
+    0.108
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_gerade_duennwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_duennwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.108
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.108
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.108
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_gerade_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.097,
+    1.0,
+    0.108
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_gerade_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_gerade_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.151
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.151
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1_beschaedigt": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.151
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_kastenrinne_ablauf_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.996,
+    0.151
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_kastenrinne_ablauf",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_kastenrinne_ablauf_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1": {
+   "masse_m": [
+    0.098,
+    0.698,
+    0.653
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_verwittert": {
+   "masse_m": [
+    0.098,
+    0.698,
+    0.653
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_beschaedigt": {
+   "masse_m": [
+    0.098,
+    0.698,
+    0.653
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_zerstoert": {
+   "masse_m": [
+    0.1,
+    0.698,
+    0.653
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_duennwand_vorderzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_vorderzelle_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1": {
+   "masse_m": [
+    0.096,
+    0.437,
+    0.367
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1_verwittert": {
+   "masse_m": [
+    0.096,
+    0.437,
+    0.367
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1_beschaedigt": {
+   "masse_m": [
+    0.096,
+    0.437,
+    0.367
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_duennwand_wandzelle_1x1_zerstoert": {
+   "masse_m": [
+    0.096,
+    0.437,
+    0.367
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_duennwand_wandzelle",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_duennwand_wandzelle_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.959
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1_verwittert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.959
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1_beschaedigt": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.959
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_kastenrinne_1x1_zerstoert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.959
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_kastenrinne",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_kastenrinne_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.639
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.639
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.639
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_knie_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.098,
+    1.015,
+    0.639
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_knie_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_knie_vollwand_1x1_zerstoert.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.123
+   ],
+   "zustand": "heil",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1_verwittert": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.123
+   ],
+   "zustand": "verwittert",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1_verwittert.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1_beschaedigt": {
+   "masse_m": [
+    0.1,
+    1.0,
+    0.123
+   ],
+   "zustand": "beschaedigt",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1_beschaedigt.glb"
+  },
+  "ls_block_fallrohr_revision_vollwand_1x1_zerstoert": {
+   "masse_m": [
+    0.097,
+    1.0,
+    0.123
+   ],
+   "zustand": "zerstoert",
+   "variante": "fallrohr_revision_vollwand",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0 (Metal063, Ground110); eigene Texturen",
+   "pfad": "res://assets/neue_bloecke/bb1/dachrinne/ls_block_fallrohr_revision_vollwand_1x1_zerstoert.glb"
+  }
+ }
+}
