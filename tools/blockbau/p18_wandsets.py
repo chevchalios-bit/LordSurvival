@@ -93,7 +93,8 @@ def defs(art, zust):
         D["P"] = C.mat("Plaster001", 2.0, v, t, name="ls_%s_%s" % (art, v), strength=0.55); D["SOCKEL"] = C.mat("Concrete034", 2.0, v, (140, 138, 134), name="ls_putzsockel_" + v, strength=0.6)
         D["M"] = [C.mat("Concrete034", 0.5, v, t2, name="ls_unterbrick_%d" % k, seed=k) for k, t2 in enumerate([(140, 64, 44), (126, 56, 40), (152, 78, 54)])]
     elif art == "beton":
-        D["P"] = C.mat("Concrete034", 2.0, v, (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)
+        _cid = os.environ.get("LS_BETON", "Concrete042A")      # neuer CC0-Pool 16.12. (Sichtbeton mit senkrechter Schalungsstruktur, Referenz Dingleton)
+        D["P"] = C.mat(_cid, 2.0, v, (214, 212, 206) if _cid == "Concrete042A" else (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)
     elif art == "holz":
         segs = C.plank_crops("Planks040", n=5)
         tints = [(176, 138, 98), (190, 150, 108), (160, 124, 90), (182, 140, 100), (150, 118, 84)] if v == "heil" else [(146, 128, 104), (118, 102, 82), (160, 142, 116), (100, 86, 68), (136, 120, 96)]
