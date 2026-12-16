@@ -1,0 +1,292 @@
+{
+ "teile": {
+  "ls_block_eckpfeiler_ziegel_1x1": {
+   "masse_m": [
+    0.76,
+    1.096,
+    0.76
+   ],
+   "zustand": "heil",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1.glb"
+  },
+  "ls_block_eckpfeiler_ziegel_1x1_verwittert": {
+   "masse_m": [
+    0.76,
+    1.096,
+    0.76
+   ],
+   "zustand": "verwittert",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1_verwittert.glb"
+  },
+  "ls_block_eckpfeiler_ziegel_1x1_beschaedigt": {
+   "masse_m": [
+    0.76,
+    1.096,
+    0.76
+   ],
+   "zustand": "beschaedigt",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1_beschaedigt.glb"
+  },
+  "ls_block_eckpfeiler_ziegel_1x1_zerstoert": {
+   "masse_m": [
+    0.69,
+    0.825,
+    0.684
+   ],
+   "zustand": "zerstoert",
+   "variante": "std",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Bricks059, Bricks102, Plaster001, Concrete034, Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_eckpfeiler_ziegel_1x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1": {
+   "masse_m": [
+    1.0,
+    0.39,
+    0.064
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1_verwittert": {
+   "masse_m": [
+    1.0,
+    0.39,
+    0.064
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1_beschaedigt": {
+   "masse_m": [
+    0.995,
+    0.399,
+    0.172
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_1x1_zerstoert": {
+   "masse_m": [
+    1.0,
+    0.442,
+    0.302
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_1x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1": {
+   "masse_m": [
+    2.0,
+    0.39,
+    0.064
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1_verwittert": {
+   "masse_m": [
+    2.0,
+    0.39,
+    0.064
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1_beschaedigt": {
+   "masse_m": [
+    1.995,
+    0.407,
+    0.179
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_2x1_zerstoert": {
+   "masse_m": [
+    2.0,
+    0.5,
+    0.324
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_2x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_3x1": {
+   "masse_m": [
+    3.0,
+    0.39,
+    0.064
+   ],
+   "zustand": "heil",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1.glb"
+  },
+  "ls_block_vordach_stahl_blende_3x1_verwittert": {
+   "masse_m": [
+    3.0,
+    0.39,
+    0.064
+   ],
+   "zustand": "verwittert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_3x1_beschaedigt": {
+   "masse_m": [
+    2.995,
+    0.407,
+    0.18
+   ],
+   "zustand": "beschaedigt",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_3x1_zerstoert": {
+   "masse_m": [
+    3.0,
+    0.493,
+    0.368
+   ],
+   "zustand": "zerstoert",
+   "variante": "gerade",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_3x1_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links": {
+   "masse_m": [
+    1.012,
+    0.39,
+    0.919
+   ],
+   "zustand": "heil",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links_verwittert": {
+   "masse_m": [
+    1.012,
+    0.39,
+    0.919
+   ],
+   "zustand": "verwittert",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links_beschaedigt": {
+   "masse_m": [
+    1.012,
+    0.41,
+    0.907
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_links_zerstoert": {
+   "masse_m": [
+    1.012,
+    0.442,
+    0.907
+   ],
+   "zustand": "zerstoert",
+   "variante": "ecke_links",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_links_zerstoert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts": {
+   "masse_m": [
+    1.012,
+    0.39,
+    0.919
+   ],
+   "zustand": "heil",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts_verwittert": {
+   "masse_m": [
+    1.012,
+    0.39,
+    0.919
+   ],
+   "zustand": "verwittert",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts_verwittert.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts_beschaedigt": {
+   "masse_m": [
+    1.011,
+    0.409,
+    0.907
+   ],
+   "zustand": "beschaedigt",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts_beschaedigt.glb"
+  },
+  "ls_block_vordach_stahl_blende_ecke_1x1_rechts_zerstoert": {
+   "masse_m": [
+    1.012,
+    0.442,
+    0.907
+   ],
+   "zustand": "zerstoert",
+   "variante": "ecke_rechts",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0: Metal063",
+   "pfad": "res://assets/neue_bloecke/bb1/pfeiler_blende/ls_block_vordach_stahl_blende_ecke_1x1_rechts_zerstoert.glb"
+  }
+ }
+}
