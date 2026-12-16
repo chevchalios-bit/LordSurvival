@@ -25,7 +25,9 @@ STROM_FALLBACK = ("keiner", "handkurbel", "gas", "feuer", "von_hand")
 GERAET_WORTE = ("herd", "toaster", "mikrowelle", "kuehl", "kaffee", "spuel", "waschmaschine", "werkbank", "zapf", "automat",
                 "schrank", "regal_tuer", "theke", "kiste", "spind", "truhe", "kommode", "tresor")   # BB1 16.12. / Lord 18:47: klingt nach Geraet oder Behaelter
 CONTAINER_KNOTEN = ("tuer_", "klappe_", "schublade_")
-AN_AUS = ("an_aus", "licht_zustand", "licht")   # Kennzeichen eines an/aus-Zustands im Index/extras (oder Clips an/aus)
+AN_AUS = ("an_aus", "licht_zustand", "licht")
+DAUERBETRIEB = ("leuchte", "lampe", "licht", "strahler", "kuehl", "herd", "automat", "zapfsaeule", "kasse", "bohrmaschine", "drehbank", "saege", "schleif", "kompressor")   # BB1 16.12.: nur diese brauchen an/aus
+KEIN_GERAET = ("zapfinsel", "insel", "sockel", "fundament", "buegel")   # BB1 16.12.: Ausnahmen von den Geraete-Woertern   # Kennzeichen eines an/aus-Zustands im Index/extras (oder Clips an/aus)
 DICHTE_MIN = 200            # Richtwert Werkzeug-Recherche 16.12.: ~407 Texel/m bei 1024 px; darunter wirkt es aus 1-2 m matschig
 FLACH = ("fenster", "tuer", "tor_", "rolltor", "hoftor", "fluegeltor", "bunker", "zaun", "gelaender", "schranke", "schild", "wandset", "gitter", "bruestung", "paneel")
 LIEGEND = ("schachtdeckel", "gully", "luke")
@@ -145,11 +147,11 @@ def pruefe_funktion(nm, e, z, fehler, hinweise, g=None, alt=False):
     if e.get("braucht_strom") is True:
         if not (e.get("verbrauch_w") or 0) > 0: fehler["braucht_strom ohne verbrauch_w > 0"].append(nm)
         if e.get("strom_fallback") not in STROM_FALLBACK: fehler["braucht_strom ohne gueltigen strom_fallback"].append("%s: %s" % (nm, e.get("strom_fallback")))
-    if c is not None and g is not None and not (any(k.startswith(CONTAINER_KNOTEN) for k in knoten) and {"open", "close"} <= clips):
-        fehler["Container ohne Knoten tuer_/klappe_/schublade_ mit Clips open/close"].append(nm)
-    if e.get("braucht_strom") is True and not ({"an", "aus"} <= clips or any(e.get(k) is not None for k in AN_AUS)):
-        fehler["Strom-Geraet ohne an/aus-Zustand (Clips an/aus oder an_aus/licht_zustand)"].append(nm)
-    if any(w in nm.replace("schranke", "") for w in GERAET_WORTE) and st is None and c is None:
+    if c is not None and g is not None and not (isinstance(c, dict) and c.get("offen")) and not (any(k.startswith(CONTAINER_KNOTEN) for k in knoten) and {"open", "close"} <= clips):
+        fehler["Container ohne Knoten tuer_/klappe_/schublade_ mit Clips open/close (offenes Fach: container.offen=true)"].append(nm)
+    if e.get("braucht_strom") is True and any(w in nm for w in DAUERBETRIEB) and not ({"an", "aus"} <= clips or any(e.get(k) is not None for k in AN_AUS)):
+        fehler["Dauerbetrieb-Geraet ohne an/aus-Zustand (Clips an/aus oder an_aus/licht_zustand)"].append(nm)
+    if any(w in nm.replace("schranke", "") for w in GERAET_WORTE) and not any(w in nm for w in KEIN_GERAET) and st is None and c is None:
         (hinweise if alt else fehler)["klingt nach Geraet/Behaelter, aber ohne station/container" + (" (bestehende ID)" if alt else "")].append(nm)
 
 
