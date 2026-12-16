@@ -127,6 +127,231 @@
     1.0,
     1.0
    ]
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "heil",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "verwittert",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "beschaedigt",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.41
+   ],
+   "zustand": "zerstoert",
+   "variante": "schiebefenster",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0; eigene Texturen"
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "heil",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "verwittert",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "beschaedigt",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.35
+   ],
+   "zustand": "zerstoert",
+   "variante": "schiebefenster",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0; eigene Texturen"
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "heil",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "verwittert",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "beschaedigt",
+   "variante": "schiebefenster",
+   "funktion": "animiert",
+   "quelle": "ambientCG CC0; eigene Texturen",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "fluegel"
+    ]
+   }
+  },
+  "ls_block_kiosk_schiebefenster_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb1/kiosk/ls_block_kiosk_schiebefenster_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.3
+   ],
+   "zustand": "zerstoert",
+   "variante": "schiebefenster",
+   "funktion": "statisch",
+   "quelle": "ambientCG CC0; eigene Texturen"
   }
  }
 }

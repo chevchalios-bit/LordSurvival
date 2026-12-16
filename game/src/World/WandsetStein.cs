@@ -213,7 +213,7 @@ public static class WandsetStein
         if (name == null || !(name.StartsWith("ls_pvcprofil") || name.StartsWith("ls_fensterlack"))) return null;
         if (_profil.TryGetValue(name, out var m)) return m;
         m = (BaseMaterial3D)bm.Duplicate();
-        m.AlbedoColor = bm.AlbedoColor * new Color(0.82f, 0.82f, 0.81f);
+        m.AlbedoColor = bm.AlbedoColor * new Color(0.74f, 0.74f, 0.73f);
         return _profil[name] = m;
     }
     /// <summary>Beton-Wandset (Lords Wahl 16.12.): Sichtbeton-Shader in Weltkoordinaten (Schaltafeln 2,5 x 1,25 m); verwittert = concrete_wall_007.</summary>
