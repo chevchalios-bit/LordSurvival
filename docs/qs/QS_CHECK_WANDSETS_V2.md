@@ -341,3 +341,7 @@ Fuer die Stadt spaeter beachten: Klinker/Fenster-Wand fern 4,2-4,4 Mio Dreiecke 
 - V: Selbstnote Klinker 8 (50 m flaechig), Beton 8,5, Stahlbeton 8 (Lunkernester wiederholen sich aus der Naehe). Kein Discord.
 - v37: Klinker fern dunkler und koerniger; Stahlbeton ohne wiederholte Lunkernester (zwei Scan-Brettzeilen umgelenkt). Selbstnote Klinker 8,5, Beton 8,5, Stahlbeton 9. Release-Messung dieser Fassung offen.
 - v38 (10e): Fernansicht Runde 2 - Stahlbeton Brettstufen ab 8 m, Beton 4/6/8 Ankerloecher je Tafel, Klinker gefilterte Lagerfugen. Nachweis bilder_wandsets_v3/fern_runde2_1zu1.png (1:1). Selbstnote Klinker 8,5, Beton 8,5, Stahlbeton 8,5.
+
+## P: Release-Messung nach der Fernansicht (16.12. 13:21, gleicher Aufbau wie oben, Stand 27455c6d)
+Mittel ms (vorher 12:45 -> jetzt): leer 1,97 -> 1,94-1,99; Klinker 2,65-2,75 -> 2,64-2,74; Beton 2,06-2,20 -> 2,01-2,20; Stahlbeton 2,40-2,96 -> 2,48-3,24 (+0,3 ms nah, neue Brettschalung); Fenster 2,69-2,75 -> 2,63-2,71.
+p99 hoechstens 3,6 ms, max 6,0 ms, 0 Bilder ueber 13,99 ms, 0 B je Bild. Draw Calls und Dreiecke unveraendert.
