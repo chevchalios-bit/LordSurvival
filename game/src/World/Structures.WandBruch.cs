@@ -135,14 +135,20 @@ public sealed partial class Structure
         var kind = p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
         foreach (var l in loecher) l.In(f);
         // Bruchtiefe ab der Wandfläche (vorn oder hinten), nicht ab der Blockgrenze: keine hellen Randlinien an inneren Blockgrenzen
+        // Nachbarn einmal je Teil sammeln (Hülle + 5 cm), nicht je Punkt über alle Teile des Baus
+        var (pmn, pmx) = Bounds(p);
+        var nachbarn = new List<(Vector3 mn, Vector3 mx)>();
+        foreach (var o in pieces)
+        {
+            if (o == p || !o.Alive || o.Mat == Mat.Glass) continue;
+            var (omn, omx) = Bounds(o);
+            if (omn.X > pmx.X + 0.05f || omn.Y > pmx.Y + 0.05f || omn.Z > pmx.Z + 0.05f || omx.X < pmn.X - 0.05f || omx.Y < pmn.Y - 0.05f || omx.Z < pmn.Z - 0.05f) continue;
+            nachbarn.Add((omn, omx));
+        }
         f.Innen = q =>
         {
-            foreach (var o in pieces)
-            {
-                if (o == p || !o.Alive || o.Mat == Mat.Glass) continue;
-                var (omn, omx) = Bounds(o);
+            foreach (var (omn, omx) in nachbarn)
                 if (q.X > omn.X && q.Y > omn.Y && q.Z > omn.Z && q.X < omx.X && q.Y < omx.Y && q.Z < omx.Z) return true;
-            }
             return false;
         };
         f.BruchTiefe = q =>
@@ -301,7 +307,7 @@ public sealed partial class Structure
             var smn = mn.Max(lmn); var smx = mx.Min(lmx);
             if (smn.X >= smx.X || smn.Y >= smx.Y || smn.Z >= smx.Z) { smn = mn; smx = mx; }
             var size = smx - smn;
-            int nx = Math.Clamp((int)MathF.Ceiling(size.X / 0.025f), 2, 28), ny = Math.Clamp((int)MathF.Ceiling(size.Y / 0.025f), 2, 28), nz = Math.Clamp((int)MathF.Ceiling(size.Z / 0.025f), 2, 28);
+            int nx = Math.Clamp((int)MathF.Ceiling(size.X / 0.025f), 2, 20), ny = Math.Clamp((int)MathF.Ceiling(size.Y / 0.025f), 2, 20), nz = Math.Clamp((int)MathF.Ceiling(size.Z / 0.025f), 2, 20);   // ≤ 8000 Stichproben je Teil (Blechwürfel 28³: 0,5 s)
             float cell = size.X * size.Y * size.Z / (nx * ny * nz);
             float formVol = p.Kind == PieceKind.Shaped ? Blocks.Volume(p.ShapeId) : p.S.X * p.S.Y * p.S.Z;
             int gone = 0, goneNew = 0, inside = 0;

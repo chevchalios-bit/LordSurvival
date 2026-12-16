@@ -953,7 +953,7 @@ public static class Fracture
             if (!brk[i] && f.Innen != null && f.Craters.Count > 0)
             {
                 var qa = q + nrm[i] * 0.02f;   // knapp hinter der Teilgrenze: Nachbar-Mauerwerk, dort ausgebrochen?
-                if (f.CraterSdf(qa) < h && f.Innen(qa)) brk[i] = true;
+                if (f.Innen(qa) && f.CraterSdf(qa) < h) brk[i] = true;   // erst der billige Hüllentest
             }
         }
         var fresh = new Color(MathF.Min(1, col.R * 1.08f), MathF.Min(1, col.G * 1.06f), MathF.Min(1, col.B * 1.02f), col.A);

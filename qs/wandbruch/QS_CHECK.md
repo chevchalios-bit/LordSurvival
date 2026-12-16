@@ -26,7 +26,7 @@ Branch `claude/project-thread-bsgyaw`. Thread „Wände dynamisch zerstörbar ma
 Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dupliziert), die Fugenkarte der Ziegeltextur, der Prototyp des Block-Bauers 58d0c7ba (nicht übernommen, weil sein Steinmaß nicht zur Textur passt; nur Ideen), 7DtD materials.xml (Haltbarkeit) und der VFX-Thread (eingemischt).
 
 ## P – Leistung (Cloud, Software-Render, keine PC-Messung)
-- Berechne (Hintergrund): Dynamit 55–150 ms je Einschlag, Zombieschlag 1–5 ms. Lochnetz je Block ~90 ms (Hintergrund).
+- Berechne (Hintergrund), Cloud 16.12. 03:40: Rakete auf Ziegel 25–33 ms (vorher 62), Blech-Würfelwand Rakete ~200 ms (vorher 553; Volumen-Stichproben ≤ 20³ je Teil), Zombieschlag 0,3 ms. Lochnetz je Block 111–135 ms (Hintergrund, Grenze im Test 120 ms als Bestwert aus 2 Läufen: knapp, ~122 000 Dreiecke für 11 Blöcke). **Offen:** Dreieckszahl je Lochblock für die Hordennacht senken (LOD ab 25 m) und Messung auf dem PC.
 - Hauptfaden: Übernahme, ConcavePolygon-Kollision je getroffenem Teil, Schutt-Starrkörper (≤ 64), Haufennetz (≤ 35×19 Punkte, ≤ 600 Brocken-Instanzen). **Nicht gemessen:** Bildzeit und B/Bild in der Hordennacht. Braucht den Leistungsprüfer (PC).
 
 ## V – Vorher/Nachher und Bilder
