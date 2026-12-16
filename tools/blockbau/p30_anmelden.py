@@ -50,14 +50,14 @@ GERAETE = [
     ("eistruhe", "kuehlen", 300, "keiner", {"kuehlt_inhalt": True, "tiefkuehl": True}),
     ("kfz_werkbank", "werkbank", 0, None, {}),
     ("werkbank", "werkbank", 0, None, {}),
-    ("saeulenbohrmaschine", "bohren", 750, "keiner", {}), ("tischbohrmaschine", "bohren", 350, "keiner", {}),
+    ("saeulenbohrmaschine", "werkbank", 750, "keiner", {"spezial": "bohren"}), ("tischbohrmaschine", "werkbank", 350, "keiner", {"spezial": "bohren"}),
     ("schraubstock", "werkbank", 0, None, {}),
-    ("hebebuehne", "fahrzeug", 3000, "keiner", {}),
-    ("schweisswagen", "schweissen", 0, "gas", {}),
-    ("kompressor", "druckluft", 2200, "keiner", {}),
-    ("generator_tragbar", "generator", 0, None, {"erzeugt_strom_w": 2000, "treibstoff": "benzin"}),
-    ("zapfsaeule", "tanken", 750, "keiner", {}),
-    ("kassentheke_gerade", "kasse", 60, "keiner", {}),
+    ("hebebuehne", "werkbank", 3000, "keiner", {"spezial": "fahrzeug"}),
+    ("schweisswagen", "schmiede", 0, "gas", {"spezial": "schweissen"}),
+    ("kompressor", None, 2200, "keiner", {"spezial": "druckluft"}),
+    ("generator_tragbar", None, 0, None, {"erzeugt_strom_w": 2000, "treibstoff": "benzin"}),
+    ("zapfsaeule", None, 750, "keiner", {"spezial": "tanken"}),
+    ("kassentheke_gerade", None, 60, "keiner", {"spezial": "kasse"}),
     ("hallenleuchte", None, 72, "keiner", {}), ("kaefigleuchte", None, 60, "keiner", {}), ("sicherheitsleuchte", None, 50, "keiner", {}),
     ("wandleuchte", None, 40, "keiner", {}), ("rohrleuchte", None, 40, "keiner", {}), ("tankdach_feld_leuchte", None, 150, "keiner", {}),
     ("schild_tankstelle_dach", None, 200, "keiner", {}), ("preismast", None, 300, "keiner", {}), ("preisstele", None, 150, "keiner", {}),
@@ -77,6 +77,10 @@ def geraet_felder(bid, t):
             t["braucht_strom"] = True; t["verbrauch_w"] = watt; t["strom_fallback"] = fb
         elif fb == "gas":
             t["braucht_strom"] = False; t["strom_fallback"] = "gas"
+        if extra.get("spezial"): t["spezial"] = extra["spezial"]   # Funktion ausserhalb StationKind (Spiel-Thread: tanken, kasse, druckluft ...)
+        if not art:
+            t.pop("station", None)
+            if t.get("funktion") == "station": t["funktion"] = "container" if t.get("container") else "statisch"
         for x in ("kuehlt_inhalt", "tiefkuehl", "erzeugt_strom_w", "treibstoff"):
             if x in extra: t[x] = extra[x]
         if watt and "licht_zustand" not in t:   # an/aus vorbereitet: Standard aus, zerstoert dauerhaft aus (Emissionsmaterial "_an" folgt je Geraet)
@@ -127,7 +131,7 @@ def main(repo, dateien, ersetzen):
     print(f"neu/ersetzt {neu}, vorhanden belassen {alt}, Zugaenge {len(teile)}")
 
 
-OFFEN = ("ladenregal", "regal_", "lagerwagen", "kassentheke_ecke", "kassentheke_ende", "kassentheke_gerade")   # offene Faecher ohne Tuer
+OFFEN = ("werkzeugwagen", "ladenregal", "regal_", "lagerwagen", "kassentheke_ecke", "kassentheke_ende", "kassentheke_gerade")   # offene Faecher ohne Tuer
 DECKEL = ("fass_", "kanister", "werkzeugkasten", "werkzeugkiste", "schweisswagen", "zapfsaeule", "generator", "kompressor")   # Zugang per Deckel/Klappe im UI
 
 
