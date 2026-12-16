@@ -68,6 +68,8 @@ P = dict(
     rahmen_farbe='schwarz', # schwarz (pulverbeschichtet) | roh
     sitzbezug='braun',      # braun | gruen | schwarz
     sitze=2,
+    lichtleiste=0,          # 1 = LED-Leiste am Dach (Zubehör)
+    antenne=0,              # 1 = Peitschenantenne mit Fahne
     textur=1024,
     seed=7,
     masse_leer=1950.0,      # kg
@@ -707,7 +709,7 @@ def masse():
     G['yF'] = P['radstand'] / 2; G['yR'] = -P['radstand'] / 2
     G['xw'] = P['spur'] / 2
     G['y_front'] = G['yF'] + P['vorn_ueberhang']; G['y_rear'] = G['yR'] - P['hinten_ueberhang']
-    G['Rr'] = R + 0.035; G['RR'] = 0.07; G['a_front'] = math.radians(62); G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
+    G['Rr'] = R + 0.035; G['RR'] = 0.07; G['yse'] = G['yF'] + 0.12; G['a_front'] = math.acos(0.12 / G['Rr']);  G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
     G['yc_f'] = G['yF'] - 0.95; G['yh'] = G['yc_f'] - 1.05; G['yc_r'] = G['yh'] - 0.30; G['yB'] = (G['yc_f'] + G['yh']) / 2
     G['z_tuer'] = P['tuerlinie']; G['tuer_v'] = G['yc_f'] - 0.05; G['tuer_h'] = G['yh'] + 0.06
     G['z_achse'] = R + (P['portal_versatz'] if P['portalachse'] else 0.0)  # Achsrohrmitte
@@ -1286,7 +1288,7 @@ def side_outline():
     Rr = G['Rr']
     door_f, door_r, door_b = G['tuer_v'], G['tuer_h'], zlow + 0.06
     RR = G['RR']
-    pts = [(y, top_z(y) - RR) for y in np.linspace(yfe, yre + RR, 70)]
+    pts = [(y, top_z(y) - RR) for y in np.linspace(G['yse'], yre + RR, 64)]
     pts += [(yre + RR, zb - 0.34)]
     zr = zb - 0.34
     # Hinterer Radlauf: von hinten (Höhe zr) über das Rad bis zur Schwelle (zlow)
@@ -1295,9 +1297,7 @@ def side_outline():
     # Schweller bis zum vorderen Radlauf
     pts += [(yR + Rr * math.cos(a_l), zlow), (yF - Rr * math.cos(a_l), zlow)]
     a_e = G['a_front']
-    pts += arch_pts(yF, Rr, math.pi - a_l, a_e)
-    # vor dem Rad zieht das Blech nach unten (Reifen stehen außen, wie auf den Fotos)
-    pts += [(yfe - 0.05, G['zf'] + 0.34), (yfe, G['zf'] + 0.38)]
+    pts += arch_pts(yF, Rr, math.pi - a_l, a_e)    # Seitenwand endet vorn im hohen Radlauf, die Haube läuft weiter (Fotos)
     out = []
     for p in pts:
         if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > 1e-4: out.append((float(p[0]), float(p[1])))
@@ -1369,10 +1369,16 @@ def build_body(variant):
     yfe, yre_ = body_ends(); ycf = G['yc_f']
     def hood(u, v):
         y = lerp(ycf + 0.01, yfe, u)
-        RR = G['RR']; zt_ = top_z(y)
-        x = v * (xs_(zt_ - RR) - RR)
-        xa = abs(v)
-        z = zt_ + 0.05 * (1 - xa ** 2) - 0.06 * sstep(0.88, 1.0, u) ** 2
+        RR = G['RR']; zt_ = top_z(y); yse = G['yse']
+        w_in, w_out = xs_(zt_ - RR) - RR, xs_(zt_ - RR) + 0.012
+        f = sstep(yse - 0.08, yse + 0.06, y)                     # vor dem Radlauf: Haube deckt die volle Breite
+        t = min(1.0, max(0.0, (y - yse) / (yfe - yse)))
+        plan = max(0.0, 1 - t ** 2.6) ** 0.42                   # vorn rund zulaufende Nase (Draufsicht)
+        W = max(0.02, lerp(w_in, w_out, f) * plan)
+        xa = abs(v); x = v * W
+        e = min(0.9, RR / W); q = max(0.0, xa - (1 - e)) / e
+        drop = RR * 0.9 * f * (1 - math.sqrt(max(0.0, 1 - q * q)))   # Kante rund nach unten gerollt
+        z = zt_ + 0.05 * (1 - xa ** 2) - drop - 0.05 * sstep(0.90, 1.0, u) ** 2
         return V((x, y, z + 0.001))
     fb, F0 = p_surface(lambda u, v: hood(u, 2 * v - 1), 16, 14, 0.0025)
     tgt = Teil('Haube', frame_z(V((0, ycf + 0.02, zb)), V((0, 0, 1))), parent='Fahrgestell', gruppe='karosserie')
@@ -1389,7 +1395,7 @@ def build_body(variant):
         def roll(u, v, y0, y1, s=s):    # Viertelrund oben an der Wanne (Fotos: stark gerundete Oberkante)
             y = lerp(y0, y1, u); th = v * math.pi / 2; zt_ = top_z(y)
             return V((s * (xs_(zt_ - RR) - RR + RR * math.cos(th)), y, zt_ - RR + RR * math.sin(th)))
-        for (y0, y1, n_) in ((yfe, df, 16), (dr, yre_ + RR, 22)):
+        for (y0, y1, n_) in ((G['yse'], df, 14), (dr, yre_ + RR, 22)):
             rb_, _ = p_surface(lambda u, v, y0=y0, y1=y1: roll(u, v, y0, y1), n_, 5, 0.0025)
             kar.add(rb_, 'karosserie')
         # Heckecke: senkrechtes Viertelrohr + Kugelachtel oben
@@ -1422,6 +1428,26 @@ def build_body(variant):
                 return V((s * (x_side - 0.045 - 0.26 * v), cy + Rr * math.cos(a), G['R'] + Rr * math.sin(a)))
             lb, _ = p_surface(liner, 20, 2, 0.002)
             kar.add(lb, 'pulver_schwarz')
+    rk = P['rohr_klein'] / 2
+    # Griffleiter an der B-Säule (Fotos): Parallelholm hinter der Säule mit 4 Sprossen
+    for sfx in ('r', 'l'):
+        hb, bt = NODES['HB.' + sfx], NODES['BT.' + sfx]
+        off = V((0, -0.085, 0))
+        p0, p1 = hb.lerp(bt, 0.12), hb.lerp(bt, 0.88)
+        T('Rahmen').add(p_sweep(fillet([p0, p0 + off, p1 + off, p1], 0.03), rk, 8), 'rahmen', uv='keep')
+        for k in range(1, 5):
+            q = p0.lerp(p1, k / 5)
+            T('Rahmen').add(p_tube(q, q + off, rk * 0.8, 8), 'rahmen', uv='keep')
+    # Schweller-Fachwerk unter der Tür (Zickzack-Rohre wie auf den Fotos)
+    rk = P['rohr_klein'] / 2
+    for s in (1, -1):
+        ys = np.linspace(G['yc_f'] + 0.12, G['yc_r'] - 0.05, 7)
+        top = [V((s * (x_side - 0.01), y, G['zf'] + 0.12)) for y in ys]
+        bot = [V((s * (x_side + 0.08), y, G['zf'] + 0.02)) for y in ys]
+        T('Rahmen').add(p_sweep(top, rk * 1.2, 10), 'rahmen', uv='keep')
+        for i in range(len(ys) - 1):
+            a_, b_ = (top[i], bot[i + 1]) if i % 2 == 0 else (bot[i], top[i + 1])
+            T('Rahmen').add(p_tube(a_, b_, rk, 8), 'rahmen', uv='keep')
     # Windlauf (Spritzwand oben) + Spritzwand
     kar.add(p_box(V((0, ycf - 0.06, zb - 0.002)), (2 * hk + 0.07, 0.14, 0.003)), 'karosserie')
     fw_out = [(-hk + 0.02, G['zf'] + 0.05), (hk - 0.02, G['zf'] + 0.05), (hk - 0.02, zb - 0.01), (-hk + 0.02, zb - 0.01)]
@@ -1443,8 +1469,8 @@ def build_body(variant):
     holes = []
     TL = []
     for s in (1, -1):
-        for dxl in (0.0, 0.13):
-            czl = zb - 0.14; cxl = s * (xs_r(czl) - 0.07 - dxl)
+        for dxl in (0.0,):          # eine große runde Rückleuchte je Seite (Fotos)
+            czl = zb - 0.14; cxl = s * (xs_r(czl) - 0.09 - dxl)
             holes.append([(cxl + 0.047 * math.cos(2 * math.pi * k / 24), czl + 0.047 * math.sin(2 * math.pi * k / 24)) for k in range(24)])
             TL.append(V((cxl, yre, czl)))
     Mr = Matrix.Identity(4)
@@ -1752,20 +1778,23 @@ def build_interior():
 def build_lights(TL, variant):
     li = T('Lichter'); em = T('Lichter_Leuchtmittel')
     AT = NODES['AT.r']
-    # LED-Leiste vorn am Dach
+    # LED-Leiste vorn am Dach (Zubehör, auf den Fotos nicht vorhanden → Standard aus)
     bar_c = V((0, AT.y + 0.06, G['zd'] + 0.07))
-    li.add(p_box(bar_c, (1.02, 0.07, 0.085), bevel=0.012, bseg=2), 'pulver_schwarz')
-    for k in range(24):
+    if P['lichtleiste']:
+      li.add(p_box(bar_c, (1.02, 0.07, 0.085), bevel=0.012, bseg=2), 'pulver_schwarz')
+    for k in (range(24) if P['lichtleiste'] else []):
         x = -0.46 + k * 0.04
         p = bar_c + V((x, 0.036, 0))
         li.add(p_cone(p - V((0, 0.03, 0)), p, 0.004, 0.017, 12), 'reflektor')
         if not (variant == 'wrack' and k % 3 == 0):
             em.add(p_sphere(p - V((0, 0.026, 0)), 0.0045, 8, 6), 'led_weiss')
-    if variant != 'wrack':
-        li.add(p_box(bar_c + V((0, 0.037, 0)), (0.99, 0.003, 0.07)), 'glas')
-    for s in (1, -1):
-        li.add(p_box(bar_c + V((s * 0.45, -0.04, -0.06)), (0.02, 0.06, 0.07)), 'pulver_schwarz')
-    DATA.setdefault('lichter', {})['Lichtleiste'] = list(bar_c + V((0, 0.05, 0)))
+    DATA.setdefault('lichter', {})
+    if P['lichtleiste']:
+        if variant != 'wrack':
+            li.add(p_box(bar_c + V((0, 0.037, 0)), (0.99, 0.003, 0.07)), 'glas')
+        for s in (1, -1):
+            li.add(p_box(bar_c + V((s * 0.45, -0.04, -0.06)), (0.02, 0.06, 0.07)), 'pulver_schwarz')
+        DATA['lichter']['Lichtleiste'] = list(bar_c + V((0, 0.05, 0)))
     # Runde Zusatzscheinwerfer vorn (auf Stoßfänger)
     for s in (1, -1):
         p = NODES['UF0.r' if s > 0 else 'UF0.l'] + V((-s * 0.10, 0.06, -0.16))
@@ -1780,8 +1809,8 @@ def build_lights(TL, variant):
     for k, p in enumerate(TL):
         li.add(p_lathe([(0.0001, 0.03), (0.042, 0.03), (0.05, 0.0), (0.05, -0.008), (0.044, -0.012)], p, V((0, -1, 0)), segs=24), 'chrom', uv='keep')
         if not (variant == 'wrack' and k == 0):
-            li.add(p_lathe([(0.0001, 0.036), (0.025, 0.034), (0.041, 0.028), (0.043, 0.02)], p, V((0, -1, 0)), segs=24), 'glas_rot' if k % 2 == 0 else 'glas_orange', uv='keep')
-        em.add(p_sphere(p + V((0, -0.02, 0)), 0.02, 10, 6), 'led_rot' if k % 2 == 0 else 'led_weiss')
+            li.add(p_lathe([(0.0001, 0.036), (0.025, 0.034), (0.041, 0.028), (0.043, 0.02)], p, V((0, -1, 0)), segs=24), 'glas_rot', uv='keep')
+        em.add(p_sphere(p + V((0, -0.02, 0)), 0.02, 10, 6), 'led_rot')
     DATA['lichter']['Heck'] = [list(p) for p in TL]
     # Seilwinde vorn
     w = T('Anbauteile')
@@ -1799,7 +1828,8 @@ def build_lights(TL, variant):
     for (p, d) in ((NODES['ST'], V((0, 1, 0))), (NODES['STH'], V((0, -1, 0)))):
         w.add(p_box(p + d * 0.05, (0.012, 0.08, 0.08), bevel=0.004), 'stahl_roh')
         w.add(p_torus(p + d * 0.10, V((0, 0, 1)), 0.03, 0.008, 20, 6), 'eloxal_rot')
-    # Peitschenantenne mit Fahne hinten links
+    # Peitschenantenne mit Fahne hinten links (Zubehör, Standard aus)
+    if not P['antenne']: return
     base = NODES['CT.l'] + V((0, -0.02, 0.02))
     w.add(p_tube(base, base + V((0, -0.05, 1.3)), 0.004, 6), 'kunststoff_schwarz')
     fl = base + V((0, -0.05, 1.3))
