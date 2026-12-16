@@ -12856,9 +12856,9 @@
   "ls_block_reifenmontiermaschine_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2.glb",
    "masse_m": [
-    0.88,
-    1.811,
-    0.92
+    0.882,
+    1.815,
+    0.95
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -12881,9 +12881,9 @@
   "ls_block_reifenmontiermaschine_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2_beschaedigt.glb",
    "masse_m": [
-    0.921,
-    1.812,
-    0.939
+    0.891,
+    1.82,
+    0.949
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -12906,9 +12906,9 @@
   "ls_block_reifenmontiermaschine_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2_verwittert.glb",
    "masse_m": [
-    0.88,
-    1.811,
-    0.92
+    0.882,
+    1.815,
+    0.95
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -12931,9 +12931,9 @@
   "ls_block_reifenmontiermaschine_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2_zerstoert.glb",
    "masse_m": [
-    0.974,
-    1.704,
-    0.967
+    0.96,
+    1.698,
+    0.875
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13357,6 +13357,787 @@
    },
    "station_defekt": true,
    "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_1x2.glb",
+   "masse_m": [
+    0.923,
+    1.24,
+    0.83
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.931,
+    1.244,
+    0.832
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_1x2_verwittert.glb",
+   "masse_m": [
+    0.923,
+    1.24,
+    0.83
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_1x2_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.183,
+    0.82
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": true
+   },
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_blau_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_blau_1x2.glb",
+   "masse_m": [
+    0.923,
+    1.328,
+    0.943
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_blau_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_blau_1x2_verwittert.glb",
+   "masse_m": [
+    0.923,
+    1.328,
+    0.943
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_blau_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_blau_1x2_zerstoert.glb",
+   "masse_m": [
+    0.967,
+    1.27,
+    1.003
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": true
+   },
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_rot_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2.glb",
+   "masse_m": [
+    0.923,
+    1.328,
+    0.943
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_rot_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.942,
+    1.336,
+    0.931
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_rot_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_verwittert.glb",
+   "masse_m": [
+    0.923,
+    1.328,
+    0.943
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_rot_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.249,
+    0.93
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": true
+   },
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gruen_alt_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2.glb",
+   "masse_m": [
+    0.923,
+    1.328,
+    0.943
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gruen_alt_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.934,
+    1.328,
+    0.961
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gruen_alt_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2_verwittert.glb",
+   "masse_m": [
+    0.923,
+    1.328,
+    0.943
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gruen_alt_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gruen_alt_1x2_zerstoert.glb",
+   "masse_m": [
+    0.995,
+    1.234,
+    0.957
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": true
+   },
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gelb_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2.glb",
+   "masse_m": [
+    0.923,
+    1.24,
+    0.83
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gelb_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.947,
+    1.243,
+    0.858
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gelb_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2_verwittert.glb",
+   "masse_m": [
+    0.923,
+    1.24,
+    0.83
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": false
+   },
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_wuchtmaschine_gelb_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_gelb_1x2_zerstoert.glb",
+   "masse_m": [
+    1.004,
+    1.181,
+    0.884
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 400,
+   "strom_fallback": "keiner",
+   "spezial": "auswuchten",
+   "an_aus": {
+    "standard": "aus",
+    "defekt": true
+   },
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
+  },
+  "ls_block_oelfass_rack_einfach_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.777,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_einfach_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1.glb",
+   "masse_m": [
+    1.99,
+    0.768,
+    0.99
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_einfach_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1_verwittert.glb",
+   "masse_m": [
+    1.99,
+    0.768,
+    0.99
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_einfach_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    0.766,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.773,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1.glb",
+   "masse_m": [
+    0.99,
+    0.768,
+    0.99
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1_verwittert.glb",
+   "masse_m": [
+    0.99,
+    0.768,
+    0.99
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.747,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_oliv_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.795,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_oliv_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1.glb",
+   "masse_m": [
+    1.99,
+    0.768,
+    0.99
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_oliv_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1_verwittert.glb",
+   "masse_m": [
+    1.99,
+    0.768,
+    0.99
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_oliv_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    0.802,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2.glb",
+   "masse_m": [
+    1.99,
+    1.428,
+    0.99
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_2x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2_beschaedigt.glb",
+   "masse_m": [
+    2.005,
+    1.458,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_2x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2_verwittert.glb",
+   "masse_m": [
+    1.99,
+    1.428,
+    0.99
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_2x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.475,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_verzinkt_2x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2.glb",
+   "masse_m": [
+    1.99,
+    1.428,
+    0.99
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_verzinkt_2x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.46,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_verzinkt_2x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_verwittert.glb",
+   "masse_m": [
+    1.99,
+    1.428,
+    0.99
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
+  },
+  "ls_block_oelfass_rack_verzinkt_2x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.474,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_oel",
+    "offen": true
+   }
   }
  }
 }
