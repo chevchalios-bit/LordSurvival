@@ -69,10 +69,9 @@ def mats(v, zust):
         m["griff"] = PH.farbe("ls_sitb_hebel", (30, 30, 28), rough=0.55)
     if CUR.get("bauart") == "tor_3x2":    # Bunkertor 3x2: Original-Lack lack_gruen (CC0 green_metal_rust, aus altem GLB) unveraendert
         rr = {"heil": 0.0, "verwittert": 0.3, "beschaedigt": 0.38, "zerstoert": 0.55}[zust]
-        m["lack"] = PH.mat("lack_gruen", 1.01, name="ls_bt32_lack_%s" % zust, n=1024, metal=0.0, rough_add=0.1,
-                           rost_von="rusty_metal_02" if verw else None, rost=rr, rost_flecken=0.18 if verw else 0.0, saat=21, rost_farbe=(0.6, 0.42, 0.33), rost_fein=3, rost_ton=0.6)
-        m["platte"] = PH.mat("lack_gruen", 1.01, name="ls_bt32_platte_%s" % zust, n=1024, metal=0.0, rough_add=0.1, dunkel=1.12,
-                             rost_von="rusty_metal_02" if verw else None, rost=rr, rost_flecken=0.18 if verw else 0.0, saat=22, rost_farbe=(0.6, 0.42, 0.33), rost_fein=3, rost_ton=0.6)
+        m["lack"] = dt_lack(zust, basis="lack_gruen", wolke_st=0.62)          # Originalset + kraeftige dunkle Schmutzwolken, Rost braun an Punkten/Laeufern
+        m["platte"] = m["lack"]
+        m["kante"] = PH.mat("lack_gruen", 1.01, name="ls_bt32_kante", n=512, metal=0.0, dunkel=1.45, rough_add=-0.05)   # helle Lichtkante der Stege
         m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_bt32_zarge_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=(38, 43, 52), ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              ruhig=0.3, dunkel=1.0, rost_von="rusty_metal_02", rost=0.04 + rr * 0.5, rost_flecken=0.12 * verw, saat=23, rost_farbe=(0.7, 0.5, 0.4), rost_fein=3, rost_ton=0.5)
         m["stahl"] = m["dunkel"]
@@ -187,32 +186,44 @@ def _kachelrauschen(rng, n, zellen):
     return big[o:o + n, o:o + n]
 
 
-def dt_lack(zust):
+def dt_lack(zust, basis=None, wolke_st=0.42):
     """Doppeltuer-Lack nach altem Spielbild (Pruefstelle 21:18): kuehles dunkles Graugruen mit dunklen Schmutzwolken; Grundstruktur
     aus CC0 green_metal_rust (Leuchtdichte, Lackspuren), Kachel 1 m nahtlos. Rost je Zustand braun/dunkelorange als Punkte + Laeufer
     (kein gelbes Gesprenkel)."""
-    if zust in _DTL: return _DTL[zust]
+    if (zust, basis) in _DTL: return _DTL[(zust, basis)]
     import zlib
     from PIL import Image, ImageFilter
     from glbbau import Mat
     rng = np.random.default_rng(zlib.crc32(("dtl" + zust).encode()))
-    N = 1024
-    al, nm, arm = PH.lade("green_metal_rust")
-    al = al.resize((N, N), Image.LANCZOS); nm = nm.resize((N, N), Image.LANCZOS); arm = arm.resize((N, N), Image.LANCZOS)
+    N = 2048 if basis else 1024
+    al, nm, arm = PH.lade(basis or "green_metal_rust")
+    if basis:                                                                   # Originalset 2x2 gekachelt: Schmutzwolken ueber 2 m, keine 1-m-Wiederholung
+        def k2(im):
+            im = im.resize((1024, 1024), Image.LANCZOS); t = Image.new("RGB", (2048, 2048))
+            for i in range(2):
+                for j in range(2): t.paste(im, (i * 1024, j * 1024))
+            return t
+        al, nm, arm = k2(al), k2(nm), k2(arm)
+    else:
+        al = al.resize((N, N), Image.LANCZOS); nm = nm.resize((N, N), Image.LANCZOS); arm = arm.resize((N, N), Image.LANCZOS)
     L = np.asarray(al.convert("L"), np.float32); L = L / max(L.mean(), 1)
     L = 1 + (L - 1) * 0.55                                                      # Scanstruktur gedaempft
     ton = np.array(DT_TON, np.float32)
     wolke = _kachelrauschen(rng, N, 5) * 0.6 + _kachelrauschen(rng, N, 11) * 0.4
-    dunkel = np.clip((wolke - 0.45) / 0.3, 0, 1) ** 1.3                           # dunkle Schmutzwolken (alt: grosse weiche Flecken)
-    a = ton[None, None] * L[..., None] * (1 - 0.42 * dunkel[..., None])
+    sw = 0.38 if basis else 0.45
+    dunkel = np.clip((wolke - sw) / 0.3, 0, 1) ** 1.2                             # dunkle Schmutzwolken (alt: grosse weiche Flecken)
+    if basis:                                                                   # Originalfarbe des Sets behalten (CC0-Original, Lord 20:04)
+        a = np.asarray(al, np.float32) * (1 - wolke_st * dunkel[..., None])
+    else:
+        a = ton[None, None] * L[..., None] * (1 - wolke_st * dunkel[..., None])
     st = {"heil": 0.4, "verwittert": 1.0, "beschaedigt": 1.2, "zerstoert": 1.8}[zust]
     # Rostpunkte (fein, braun) - wenige, je Zustand mehr; Laeufer ab verwittert
-    pk = _kachelrauschen(rng, N, 90)
+    pk = _kachelrauschen(rng, N, 90 * N // 1024)
     punkte = np.clip((pk - (0.955 - 0.04 * st)) / 0.03, 0, 1)
     ys = np.arange(N, dtype=np.float32)[:, None]; xs = np.arange(N, dtype=np.float32)[None, :]
     lauf = np.zeros((N, N), np.float32)
     for _ in range(int(4 * st) if zust != "heil" else 1):
-        x0, y0 = rng.uniform(0, N), rng.uniform(0, N); Ll = rng.uniform(0.1, 0.4) * N; bw_ = rng.uniform(4, 10)
+        x0, y0 = rng.uniform(0, N), rng.uniform(0, N); Ll = rng.uniform(0.1, 0.4) * 1024; bw_ = rng.uniform(4, 10)
         for xo in (-N, 0, N):
             for yo in (-N, 0):
                 dy = ys - (y0 + yo); taper = np.clip(1 - dy / Ll, 0, 1) ** 0.7 * (dy > 0)
@@ -226,8 +237,8 @@ def dt_lack(zust):
         a = a * (1 - 0.06 * st) + np.array((96, 100, 94), np.float32) * 0.06 * st   # leicht ausgeblichen
     o = np.asarray(arm, np.float32).copy(); o[..., 1] = np.clip(o[..., 1] * 0.8 + 70 + 60 * rost + 25 * dunkel, 0, 255); o[..., 2] = 0
     jp = lambda x, q=88: PH._jpg(Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)), N, q)
-    mt = Mat("ls_bdt_lack_%s" % zust, "x", custom=(jp(a), PH._jpg(nm, N, 88), jp(o)), metal=1.0, rough=1.0, uv=1.0)
-    mt.noatlas = True; _DTL[zust] = mt
+    mt = Mat("ls_bdt_lack_%s%s" % (zust, "_" + basis if basis else ""), "x", custom=(jp(a), PH._jpg(nm, N, 88), jp(o)), metal=1.0, rough=1.0, uv=1.0 / (2.02 if basis else 1.0))
+    mt.noatlas = True; _DTL[(zust, basis)] = mt
     return mt
 
 
@@ -532,25 +543,33 @@ def bt32_fluegel(B, m, bw, H, sg, zust, xa, xb, xfrei, xband, z, s):
     """Bunkertor 3x2 nach altem Spielbild (Merkmalliste tore_bb2/MERKMALE_bunkertor_3x2.md): je Fluegel 2x2 vertiefte Felder mit
     erhabenen Rahmenleisten, Einsatzplatte mit 4 Schrauben je Feld, Treibstange mittig auf der Mittelleiste, Hebelriegel unten an
     der Stange, 3 lange dunkle Baender mit Bandzylinder; kein Handrad, kein Schild, keine Warnstreifen."""
-    xm = (xa + xb) / 2; lb = 0.065; hr = 0.018
-    for x in (xa + lb / 2, xm, xb - lb / 2):                                         # senkrechte Rahmenleisten
-        B.box(m["lack"], x - lb / 2, x + lb / 2, 0.02, H - 0.02, z - 0.01, z + hr, ch=0.006, col=False)
-    for y in (0.05, H / 2, H - 0.05):                                                # waagerechte Rahmenleisten
-        B.box(m["lack"], xa + 0.01, xb - 0.01, y - lb / 2, y + lb / 2, z - 0.01, z + hr, ch=0.006, col=False)
-    for (x0, x1) in ((xa + lb, xm - lb / 2), (xm + lb / 2, xb - lb)):                 # Einsatzplatten mit 4 Schrauben
-        for (y0, y1) in ((0.05 + lb / 2, H / 2 - lb / 2), (H / 2 + lb / 2, H - 0.05 - lb / 2)):
-            px0, px1, py0, py1 = x0 + 0.07, x1 - 0.07, y0 + 0.07, y1 - 0.07
-            B.box(m["platte"], px0, px1, py0, py1, z - 0.01, z + 0.008, ch=0.004, col=False)
-            for (bx, by) in ((px0 + 0.04, py0 + 0.04), (px1 - 0.04, py0 + 0.04), (px0 + 0.04, py1 - 0.04), (px1 - 0.04, py1 - 0.04)):
-                niet(B, m, bx, by, z + 0.008, s, 0.014)
+    xm = (xa + xb) / 2; hr = 0.016; sb = 0.032; sp = 0.028                     # Doppelstege: je 3,2 cm breit, 1,6 cm hoch, Abstand 2,8 cm
+    def steg(x0, x1, y0, y1):
+        B.box(m["lack"], x0, x1, y0, y1, z - 0.01, z + hr, ch=0.004, col=False)
+        if x1 - x0 > y1 - y0: B.box(m["kante"], x0 + 0.004, x1 - 0.004, y1 - 0.006, y1 - 0.001, z + hr - 0.002, z + hr + 0.0008, ch=0.0, col=False)   # Lichtkante oben
+        else: B.box(m["kante"], x0 + 0.001, x0 + 0.006, y0 + 0.004, y1 - 0.004, z + hr - 0.002, z + hr + 0.0008, ch=0.0, col=False)               # Lichtkante links
+    for x in (xa + 0.05, xm, xb - 0.05):                                             # senkrechte Doppelstege
+        for d in (-1, 1): steg(x + d * (sp / 2) - (sb if d < 0 else 0), x + d * (sp / 2) + (sb if d > 0 else 0), 0.02, H - 0.02)
+    for y in (0.06, H / 2, H - 0.06):                                                # waagerechte Doppelstege zwischen den senkrechten
+        for (x0, x1) in ((xa + 0.05 + sp / 2 + sb, xm - sp / 2 - sb), (xm + sp / 2 + sb, xb - 0.05 - sp / 2 - sb)):
+            for d in (-1, 1): steg(x0, x1, y + d * (sp / 2) - (sb if d < 0 else 0), y + d * (sp / 2) + (sb if d > 0 else 0))
+    for (x0, x1) in ((xa + 0.05 + sp / 2 + sb, xm - sp / 2 - sb), (xm + sp / 2 + sb, xb - 0.05 - sp / 2 - sb)):   # Einsatzplatten flach mit 4 Schrauben
+        for (y0, y1) in ((0.06 + sp / 2 + sb, H / 2 - sp / 2 - sb), (H / 2 + sp / 2 + sb, H - 0.06 - sp / 2 - sb)):
+            px0, px1, py0, py1 = x0 + 0.06, x1 - 0.06, y0 + 0.06, y1 - 0.06
+            B.box(m["platte"], px0, px1, py0, py1, z - 0.01, z + 0.005, ch=0.003, col=False)
+            for (bx, by) in ((px0 + 0.035, py0 + 0.035), (px1 - 0.035, py0 + 0.035), (px0 + 0.035, py1 - 0.035), (px1 - 0.035, py1 - 0.035)):
+                niet(B, m, bx, by, z + 0.005, s, 0.013)
     treibstange(B, m, xm, 0.06, H - 0.06, z + hr, s)
     # Hebelriegel unten an der Stange, Hebel zum Stoss
     cx, cy = xm, H * 0.3
-    B.box(m["dunkel"], cx - 0.1, cx + 0.1, cy - 0.11, cy + 0.11, z + hr, z + hr + 0.035, ch=0.006, col=False)
-    B.box(m["dunkel"], cx - 0.035, cx + 0.035, cy - 0.035, cy + 0.035, z + hr + 0.035, z + hr + 0.07, ch=0.004, col=False)
+    B.box(m["dunkel"], cx - 0.12, cx + 0.12, cy - 0.15, cy + 0.15, z + hr, z + hr + 0.05, ch=0.008, col=False)         # Kastenschloss
+    for (bx, by) in ((cx - 0.09, cy - 0.12), (cx + 0.09, cy - 0.12), (cx - 0.09, cy + 0.12), (cx + 0.09, cy + 0.12)): niet(B, m, bx, by, z + hr + 0.05, s, 0.011)
+    B.tube(m["dunkel"], (cx, cy, z + hr + 0.05), (cx, cy, z + hr + 0.075), 0.045, segs=20, col=False)                 # runder Knauf
+    B.tube(m["dunkel"], (cx, cy, z + hr + 0.075), (cx, cy, z + hr + 0.09), 0.03, segs=16, col=False)
     if zust != "zerstoert" or sg > 0:
-        x0_, x1_ = (cx, cx + sg * 0.3) if True else (0, 0)
-        B.box(m["dunkel"], min(x0_, x1_), max(x0_, x1_), cy - 0.022, cy + 0.022, z + hr + 0.055, z + hr + 0.08, ch=0.004, col=False)
+        x0_, x1_ = (cx + sg * 0.05, cx + sg * 0.3)
+        B.box(m["dunkel"], min(x0_, x1_), max(x0_, x1_), cy - 0.022, cy + 0.022, z + hr + 0.07, z + hr + 0.095, ch=0.004, col=False)
+        B.tube(m["dunkel"], (x1_, cy, z + hr + 0.05), (x1_, cy, z + hr + 0.11), 0.016, segs=12, col=False)              # Griffzapfen am Hebelende
         B.box(m["dunkel"], min(cx + sg * 0.27, cx + sg * 0.34), max(cx + sg * 0.27, cx + sg * 0.34), cy - 0.05, cy + 0.05, z + hr, z + hr + 0.05, ch=0.005, col=False)
     else:                                                                            # Hebel abgebrochen
         mk = B.mark(); B.box(m["dunkel"], 0.0, 0.09, -0.022, 0.022, 0.0, 0.025, ch=0.004, col=False)
@@ -579,8 +598,12 @@ def zarge_extra(M, m, w, h, zc, auf, bauart, v):
     for x in (-w / 2 + P.ZW / 2, w / 2 - P.ZW / 2):                                   # Nietreihen auf der Zarge
         if bauart == "tuer_1x2":                                                     # Sicherheitstuer: grosse blanke Schraubkoepfe wie alt
             for y in np.arange(0.25, h - 0.1, 0.45): bolzen(M, m["band"], x, y, zf, 0.02)
+        elif bauart == "tor_3x2":                                                    # alt: Bolzen dicht entlang der ganzen Front
+            for y in np.arange(0.08, h - 0.05, 0.16): bolzen(M, m["niet"], x, y, zf, 0.016)
         else:
             nietreihe(M, m, (x, 0.1, 0), (x, h - 0.1, 0), zf, 1, 0.2)
+    if bauart == "tor_3x2":
+        for xx in np.arange(-w / 2 + 0.1, w / 2 - 0.05, 0.16): bolzen(M, m["niet"], xx, h - P.ZW / 2, zf, 0.016)
     if bauart == "tor_3x3":                                                          # Warnstreifen oben (Sturz) und unten (Schwelle) aussen (alt nur 3x3)
         for (y0, y1) in ((h - P.ZW, h), (0.0, 0.06)):
             M.box(m["gelb"], -w / 2 + 0.01, w / 2 - 0.01, y0, y1, zf, zf + 0.004, ch=0.0, col=False)
