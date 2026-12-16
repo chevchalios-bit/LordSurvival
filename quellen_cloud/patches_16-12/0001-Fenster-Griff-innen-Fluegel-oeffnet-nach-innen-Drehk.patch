@@ -1,0 +1,95 @@
+From d699ba98901cf850fd161edcd02c4a326326877e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 14:07:21 +0000
+Subject: [PATCH] Fenster: Griff innen (Fluegel oeffnet nach innen),
+ Drehkipp-Lager, PVC-Griff weiss, Schiebefluegel innen, Rahmen weniger grell
+ (PVC 222, Lack 218) (Master v19 Kap. 04d)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0135YUND3k49RfRCZQEiqE3r
+---
+ tools/blockbau/p22_fenster.py | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
+
+diff --git a/tools/blockbau/p22_fenster.py b/tools/blockbau/p22_fenster.py
+index fffde059..3ed6fe12 100644
+--- a/tools/blockbau/p22_fenster.py
++++ b/tools/blockbau/p22_fenster.py
+@@ -50,7 +50,7 @@ def holzlack(verw, vertikal, farbe=None):
+     fein = _streif(rng, n, 150, 5) * 0.6 + _streif(rng, n, 60, 3) * 0.4
+     grob = _streif(rng, n, 14, 2)
+     jahr = _streif(rng, n, 7, 4)
+-    lack = np.array(farbe or ((226, 222, 210) if verw else (236, 234, 228)), np.float32)
++    lack = np.array(farbe or ((206, 200, 186) if verw else (218, 215, 206)), np.float32)   # nicht reinweiss (Lord 12:46 grell)
+     holz = np.array((142, 124, 100), np.float32)[None, None] * (0.7 + 0.5 * fein[..., None])
+     a = lack[None, None] * (0.97 + 0.045 * fein[..., None] - 0.03 * grob[..., None])
+     ab = np.zeros((n, n), np.float32)
+@@ -86,13 +86,13 @@ def pvcprofil(verw, vertikal):
+     ende = np.clip(1.0 - np.minimum(u, 1 - u) / 0.10, 0, 1) ** 2
+     gelb = (0.10 if not verw else 0.25) * (_noise(rng, n, 6) * 0.6 + 0.4) + ende * (0.10 if not verw else 0.15)
+     sm = ende * 0.12 + (np.linspace(0, 1, n)[:, None] ** 4) * (0.05 if not verw else 0.10) + _noise(rng, n, 14) * (0.03 if not verw else 0.05)
+-    base = np.stack([np.full((n, n), 240.0), np.full((n, n), 238.0), np.full((n, n), 232.0)], -1) * rund[..., None]
++    base = np.stack([np.full((n, n), 222.0), np.full((n, n), 220.0), np.full((n, n), 213.0)], -1) * rund[..., None]   # RAL 9016 gealtert, Albedo ~0,72 lin (Lord 12:46: Fenster weiss grell)
+     base = base * (1 - gelb[..., None] * np.array((0.05, 0.12, 0.45))[None, None]) 
+     base = base * (1 - sm[..., None] * 0.8) * (1 - rille[..., None] * 0.35) * (0.97 + 0.04 * sp[..., None])
+     h = rund * 0.5 - rille * 0.8
+     dx = np.gradient(h, axis=1); dy = np.gradient(h, axis=0)
+     nrm = np.stack([128 - dx * 90, 128 + dy * 90, np.full((n, n), 255.0)], -1)
+-    orm = np.stack([np.full((n, n), 255.0) * (1 - rille * 0.5), np.full((n, n), 150.0 + 60 * sm), np.zeros((n, n))], -1)
++    orm = np.stack([np.full((n, n), 255.0) * (1 - rille * 0.5), np.full((n, n), 172.0 + 60 * sm), np.zeros((n, n))], -1)
+     arrs = (base, nrm, orm)
+     if vertikal: arrs = tuple(np.transpose(x, (1, 0, 2)) for x in arrs)
+     nm = "ls_pvcprofil_%s_%s" % ("alt" if verw else "neu", "v" if vertikal else "h")
+@@ -141,7 +141,8 @@ def mats(material, zust, seed=0):
+         M["RAHMEN"] = holzlack(verw, False); M["RAHMEN_V"] = holzlack(verw, True)
+     else:
+         M["RAHMEN"] = pvcprofil(verw, False); M["RAHMEN_V"] = pvcprofil(verw, True)
+-    M["BESCHLAG"] = C.flach((188, 190, 194), "ls_griff_edelstahl", 0.32, 0.9)
++    M["BESCHLAG"] = C.flach((188, 190, 194), "ls_griff_edelstahl", 0.32, 0.9) if material == "holz" else C.flach((212, 210, 204), "ls_griff_weiss", 0.45, 0.0)
++    M["BESCHLAG_D"] = C.flach((92, 94, 98), "ls_beschlag_lager", 0.5, 0.6)
+     M["DICHT"] = C.flach((30, 30, 32), "ls_fensterdichtung", 0.8)
+     M["FUGE"] = M["DICHT"]
+     M["SILL"] = C.flach((142, 140, 134) if verw else (156, 154, 148), "ls_fensterbank" + ("_v" if verw else ""), 0.75)
+@@ -202,11 +203,15 @@ def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=T
+     nx, ny = spr
+     for i in range(1, nx): m.box(RV, gx0 + (gx1 - gx0) * i / nx - 0.009, gx0 + (gx1 - gx0) * i / nx + 0.009, gy0, gy1, -0.005, 0.021, ch=0.002, col=False)
+     for j in range(1, ny): m.box(R, gx0, gx1, gy0 + (gy1 - gy0) * j / ny - 0.009, gy0 + (gy1 - gy0) * j / ny + 0.009, -0.005, 0.021, ch=0.002, col=False)
+-    if griff:      # schlanker Edelstahl-Olivengriff: flache Rosette, duenner Hebel nach unten
++    if griff:      # schlanker Olivengriff auf der INNENSEITE (z0, Fluegel oeffnet nach innen): flache Rosette, Hebel nach unten
+         gx = (x1 - sw * 0.5) if griff == "r" else (x0 + sw * 0.5); gy = (y0 + y1) / 2 + 0.02
+-        m.box(M["BESCHLAG"], gx - 0.009, gx + 0.009, gy - 0.05, gy + 0.05, z1, z1 + 0.005, ch=0.0025, col=False)
+-        m.tube(M["BESCHLAG"], (gx, gy, z1 + 0.005), (gx, gy, z1 + 0.016), 0.0045, segs=8, col=False)
+-        m.tube(M["BESCHLAG"], (gx, gy, z1 + 0.016), (gx, gy - 0.072, z1 + 0.016), 0.0042, segs=8, col=False)
++        m.box(M["BESCHLAG"], gx - 0.009, gx + 0.009, gy - 0.05, gy + 0.05, z0 - 0.005, z0, ch=0.0025, col=False)
++        m.tube(M["BESCHLAG"], (gx, gy, z0 - 0.005), (gx, gy, z0 - 0.016), 0.0045, segs=8, col=False)
++        m.tube(M["BESCHLAG"], (gx, gy, z0 - 0.016), (gx, gy - 0.072, z0 - 0.016), 0.0042, segs=8, col=False)
++        # Drehkipp-Beschlag: Ecklager unten und Scherenlager oben an der Bandseite (innen sichtbar, dunkel)
++        bx = (x0 + sw * 0.5) if griff == "r" else (x1 - sw * 0.5)
++        for by in (y0 + 0.03, y1 - 0.03):
++            m.box(M["BESCHLAG_D"], bx - 0.008, bx + 0.008, by - 0.025, by + 0.025, z0 - 0.004, z0, ch=0.002, col=False)
+ 
+ 
+ def risse(m, M, x0, x1, y0, y1, rng, z=0.012):
+@@ -370,16 +375,16 @@ def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None, fw=None, sill_z
+         if animiert: anim_dreh("blatt", "l"); anim_dreh("blatt_r", "r")
+     elif stil == "schiebe":
+         xm = 0.0
+-        sash_bauen("blatt_fest", ix0, xm + 0.04, iy0, iy1, (1, 1), None, "l", sash_z=(-0.03, 0.04), glas_ok=glas_ok)
++        sash_bauen("blatt_fest", ix0, xm + 0.04, iy0, iy1, (1, 1), None, "l", sash_z=(0.043, 0.100), glas_ok=glas_ok)
+         if "blatt_fest" in blatts:
+             fest = blatts.pop("blatt_fest"); part_t.pop("blatt_fest"); fest.xform(alles(fest), None, (ix0, 0, 0))
+             for mat_, d in fest.prims.items():
+                 dd = m._p(mat_); i0 = len(dd["P"]); dd["P"].extend(d["P"]); dd["N"].extend(d["N"]); dd["T"].extend(d["T"]); dd["I"].extend([i0 + k for k in d["I"]])
+             m.cols.extend(fest.cols)
+-        # Schiebefluegel (aussen vor dem festen): gleitet nach links
++        # Schiebefluegel (innen hinter dem festen, Griff innen erreichbar): gleitet nach links
+         tgt = Mesh() if animiert else m
+         sx0, sx1 = xm - 0.04, ix1
+-        fluegel(tgt, M, sx0, sx1, iy0, iy1, (1, 1), "l", z0=0.043, z1=0.100, glas_ok=glas_ok, kol=(zust != "zerbrochen"))
++        fluegel(tgt, M, sx0, sx1, iy0, iy1, (1, 1), "l", z0=-0.03, z1=0.04, glas_ok=glas_ok, kol=(zust != "zerbrochen"))
+         if animiert:
+             tgt.xform(alles(tgt), None, (0, 0, 0)); blatts["blatt"] = tgt; part_t["blatt"] = (0, 0, 0)
+             anims.append(dict(name="open", node="blatt", path="translation", times=[0, 1.2], values=[[0, 0, 0], [-0.88, 0, 0]]))
+-- 
+2.43.0
+
