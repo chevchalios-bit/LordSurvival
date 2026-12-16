@@ -20,6 +20,7 @@ BAUARTEN = {"tuer_1x2": (1, 2, 1), "tuer_2x2": (2, 2, 2), "tor_3x2": (3, 2, 2), 
 VARIANTEN = {"oliv": (74, 82, 58), "grau": (98, 102, 104), "sand": (168, 150, 112), "signal": (206, 160, 28)}
 LAGEN = {"mitte": 0.0, "vorn": 0.33, "hinten": -0.33}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
+VORREIBER = True
 ZW, ZT = 0.08, 0.24          # Zarge Ansicht / Tiefe
 BD = 0.12                    # Fluegeldicke
 
@@ -112,7 +113,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
                 a = 2 * math.pi * k / 3 + 0.3
                 B.tube(m["stahl"], (cx, cy, z), (cx + R * math.cos(a), cy + R * math.sin(a), z), 0.014, segs=6, col=False)
             B.tube(m["stahl"], (cx, cy, s * BD / 2), (cx, cy, z), 0.035, segs=12, col=False)
-    else:
+    elif VORREIBER:
         for y in ([0.35, H - 0.35] if H < 2.5 else [0.35, H / 2, H - 0.35]) + ([1.0] if H > 1.5 else []):
             for s in (1, -1):
                 z0 = s * (BD / 2 + 0.012); z1 = s * (BD / 2 + 0.05)
@@ -121,9 +122,22 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     B.cols.append(("box", (xa, xb, 0.0, H, -BD / 2, BD / 2)))
 
 
+def NAME_FN(bauart, v, lage, zust):
+    return "ls_block_bunker_%s_%s_%s%s" % (bauart, v, lage, "" if zust == "heil" else "_" + zust)
+
+
+def ZARGE_EXTRA(M, m, w, h, zc, auf, bauart, v):      # Haken fuer p44 (alter Look): Warnstreifen, Bandrollen an der Zarge
+    pass
+
+
+FLUEGEL = None
+
+
 def baue(bauart, v, lage, zust, out):
+    global FLUEGEL
+    FLUEGEL = FLUEGEL or fluegel
     w, h, nf = BAUARTEN[bauart]; zc = LAGEN[lage]
-    nm = "ls_block_bunker_%s_%s_%s%s" % (bauart, v, lage, "" if zust == "heil" else "_" + zust)
+    nm = NAME_FN(bauart, v, lage, zust)
     rng = np.random.default_rng(zlib.crc32(repr((bauart, v, lage, zust)).encode()))
     m = mats(v, zust); M = Mesh()
     schott = bauart.startswith("schott"); sw = 0.25 if schott else 0.0          # Schott: hohe Schwelle
@@ -131,6 +145,7 @@ def baue(bauart, v, lage, zust, out):
         M.box(m["stahl"], a, b, c, d, zc - ZT / 2, zc + ZT / 2, ch=0.006, col=False)
         M.cols.append(("box", (a, b, c, d, zc - ZT / 2, zc + ZT / 2)))
     auf = 1 if lage == "vorn" else -1                                               # vorn -> nach aussen, sonst nach innen
+    ZARGE_EXTRA(M, m, w, h, zc, auf, bauart, v)
     zf = zc + auf * (ZT / 2 - BD / 2 - 0.01)                                         # Fluegel am Anschlag auf der Aufschlagseite
     H = h - ZW - sw - 0.01; y0 = sw + 0.005
     za = zf - auf * (BD / 2 + 0.004)                                                 # Anschlag (Flachstahl 40x8) hinter dem Fluegel: kein Lichtspalt
@@ -147,7 +162,7 @@ def baue(bauart, v, lage, zust, out):
                   aufschlag="aussen" if auf > 0 else "innen", quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"])
     Bs = []
     for (n_, xh, sg, bw) in fl:
-        B = Mesh(); fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=auf)
+        B = Mesh(); FLUEGEL(B, m, bw, H, sg, v, bauart, zust, rng, hs=auf)
         B.xform(({}, 0), None, (0.0, 0.0, -auf * (BD / 2 + 0.022)))                 # Drehpunkt = Bandachse vor der Aufschlagseite
         Bs.append((n_, B, xh, sg, bw))
     if zust == "zerstoert":
