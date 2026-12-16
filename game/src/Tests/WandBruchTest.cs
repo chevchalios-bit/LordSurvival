@@ -282,6 +282,38 @@ public static class WandBruchTest
                 $"Lochblöcke nach Rakete {alt}, nach Zombieschlag {gesamt}; aus dem Speicher {treffer}; Netz {tMit:0} ms statt {tOhne:0} ms ohne Speicher; Netz gleich {hMit == hOhne}; Nachbar weg → neu gerechnet {neu}");
         });
 
+        Try("Wandbruch: dünne Platten (Holz/Blech 4 cm) – heile Ränder bündig an der Blockgrenze, keine Fuge zwischen den Reihen", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            foreach (var m in new[] { BMat.Holz, BMat.Blech })
+            {
+                var st = new Structure(79, "Fuge", 5);
+                for (int y = 0; y < 3; y++) for (int x = 0; x < 4; x++)
+                    st.Add(new Piece { Kind = PieceKind.Box, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(-2 + x + 0.5f, y + 0.5f, 0.02f), S = new Vector3(1f, 1f, 0.04f), FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+                st.EinschlagSofort(Einschlag.Dynamit(new Vector3(0.1f, 1.45f, 0), vorn, 21));
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                Structure.BuildArrays(st.Pieces, null);
+                double ms = sw.Elapsed.TotalMilliseconds;
+                // je Lochblock und Seite: Abstand des äußersten Netzpunkts zur Blockgrenze. ≈ 0 = bündig, groß = Loch reicht bis dort; dazwischen = Fuge
+                int bloecke = 0, fugen = 0; float schlimmst = 0;
+                foreach (var p in st.Pieces.Where(p => p.Alive && p.LochCache != null))
+                {
+                    bloecke++;
+                    float ymin = 9, ymax = -9, xmin = 9, xmax = -9;
+                    foreach (var v in p.LochCache.V)
+                    {
+                        if (MathF.Abs(v.X - p.C.X) < 0.4f) { ymin = MathF.Min(ymin, v.Y); ymax = MathF.Max(ymax, v.Y); }
+                        if (MathF.Abs(v.Y - p.C.Y) < 0.4f) { xmin = MathF.Min(xmin, v.X); xmax = MathF.Max(xmax, v.X); }
+                    }
+                    foreach (float g in new[] { ymin - p.C.Y + 0.5f, p.C.Y + 0.5f - ymax, xmin - p.C.X + 0.5f, p.C.X + 0.5f - xmax })
+                        if (g > 0.004f && g < 0.05f) { fugen++; schlimmst = MathF.Max(schlimmst, g); }
+                }
+                if (bloecke == 0 || m == BMat.Holz && (fugen > 0 || ms / bloecke > 120) || ms / bloecke > 150) ok = false;   // Blech: Fugen noch offen (Dellen), nur gemeldet
+                info.Add($"{m}: {bloecke} Lochblöcke, Seiten mit Fuge 0,4–5 cm: {fugen} (größte {schlimmst * 100:0.0} cm), Netz {ms / Math.Max(1, bloecke):0} ms/Block");
+            }
+            return (ok, string.Join("; ", info) + " (vorher Holz: alle Ränder 1,4–3,0 cm eingezogen)");
+        });
+
         Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen, Kollision aus dem Fern-Netz", () =>
         {
             var info = new List<string>(); bool ok = true;

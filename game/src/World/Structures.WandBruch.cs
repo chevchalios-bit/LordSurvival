@@ -291,6 +291,9 @@ public sealed partial class Structure
         };
         // Gitter fein genug für einzelne Steine (Reihe 8,3 cm) bzw. Bretter
         f.MinFeature = MathF.Min(f.MinFeature, kind == Fracture.Break.Ziegel ? 0.13f : 0.16f);
+        // dünne Platten (Holz-Wandset 4 cm): Gitter ≤ Dicke/0,9, sonst rasten Vorder- und Rückseite auf dieselbe Ebene, die Volumensicherung
+        // nimmt das Einrasten zurück und die Ränder bleiben 1,5–3 cm eingezogen (Spalt zwischen den Blockreihen). Blech: Dellen, eigener Weg offen.
+        if (p.Kind == PieceKind.Box && kind != Fracture.Break.Metall) f.MinFeature = MathF.Min(f.MinFeature, 2.5f * MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)));
         // Der Schaden IST das Loch: keine Schadensstufe des Shaders (Kantenabplatzer an jeder Blockgrenze → Rillen im Raster)
         col.A = 1f;
         int end = Fracture.Carve(b, before, f, col, kind);
