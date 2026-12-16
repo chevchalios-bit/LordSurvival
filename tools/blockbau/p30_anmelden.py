@@ -25,6 +25,9 @@ REGELN = [
     ("werkzeugkasten", "container", 12, "werkstatt_werkzeug"),
     ("werkzeugkiste", "container", 8, "werkstatt_werkzeug"),
     ("schweisswagen", "container", 9, "werkstatt_schweissen"),
+    ("zapfsaeule", "container", 2, "treibstoff"),           # Lord 18:47: Behaelter-Moeglichkeit vorbereiten (Kraftstoff im Geraet)
+    ("generator_tragbar", "container", 1, "treibstoff"),
+    ("kompressor", "container", 2, "werkstatt_druckluft"),
     ("regal", "container", 24, "werkstatt_lager"),
     ("elektroherd", "container", 8, "kueche"),   # Backofen (Tuer klappt nach unten) + Schublade, Audit C6
     ("kanister", "container", 4, "treibstoff"),
@@ -36,6 +39,49 @@ ZERSTOERT_SLOTS = 0.5   # zerstoerte Behaelter: halbe Slotzahl (Fach/Tuer weg), 
 
 ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen", "ls_block_werkzeugwagen_gruen_1x1", "ls_block_hallenleuchte_haengend_1x1", "ls_block_hallenleuchte_haengend_1x1_abgehaengt", "ls_block_hallenleuchte_haengend_1x1_zerbrochen", "ls_block_elektroherd_1x1", "ls_block_kfz_werkbank_rollschrank_2x2"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
 EIGENBAU = ("werkbank", "kassentheke", "kuehlschrank", "eistruhe", "ladenregal", "hebebuehne_2saeulen", "preismast", "preisstele", "schild_")
+
+
+# Lord 16.12. 18:47: alles, was Container oder Crafting-Station sein koennte, vorbereiten (Spiellogik macht der Spiel-Thread).
+# Schema (BB1/vorab_pruefung): "station": {"art", "stufe"}, "braucht_strom", "strom_fallback": keiner|handkurbel|gas|feuer,
+# "verbrauch_w" (realistisch), Kuehlgeraete "kuehlt_inhalt": true. (Schluessel, Station-Art oder None, Strom-Watt oder 0, Fallback, Zusatz)
+GERAETE = [
+    ("elektroherd", "kochen", 2000, "keiner", {"station_auch": ["backen"]}),
+    ("kuehlschrank", "kuehlen", 350, "keiner", {"kuehlt_inhalt": True}),
+    ("eistruhe", "kuehlen", 300, "keiner", {"kuehlt_inhalt": True, "tiefkuehl": True}),
+    ("kfz_werkbank", "werkbank", 0, None, {}),
+    ("werkbank", "werkbank", 0, None, {}),
+    ("saeulenbohrmaschine", "bohren", 750, "keiner", {}), ("tischbohrmaschine", "bohren", 350, "keiner", {}),
+    ("schraubstock", "werkbank", 0, None, {}),
+    ("hebebuehne", "fahrzeug", 3000, "keiner", {}),
+    ("schweisswagen", "schweissen", 0, "gas", {}),
+    ("kompressor", "druckluft", 2200, "keiner", {}),
+    ("generator_tragbar", "generator", 0, None, {"erzeugt_strom_w": 2000, "treibstoff": "benzin"}),
+    ("zapfsaeule", "tanken", 750, "keiner", {}),
+    ("kassentheke_gerade", "kasse", 60, "keiner", {}),
+    ("hallenleuchte", None, 72, "keiner", {}), ("kaefigleuchte", None, 60, "keiner", {}), ("sicherheitsleuchte", None, 50, "keiner", {}),
+    ("wandleuchte", None, 40, "keiner", {}), ("rohrleuchte", None, 40, "keiner", {}), ("tankdach_feld_leuchte", None, 150, "keiner", {}),
+    ("schild_tankstelle_dach", None, 200, "keiner", {}), ("preismast", None, 300, "keiner", {}), ("preisstele", None, 150, "keiner", {}),
+]
+
+
+def geraet_felder(bid, t):
+    """Station-/Strom-Felder nach Schema setzen (rueckwirkend auf alle Zugaenge anwendbar)."""
+    for k, art, watt, fb, extra in GERAETE:
+        if k not in bid: continue
+        tot = t.get("zustand") == "zerstoert"
+        if art:
+            t["station"] = {"art": art, "stufe": 1}
+            if extra.get("station_auch"): t["station"]["auch"] = extra["station_auch"]
+            if t.get("funktion") in (None, "statisch"): t["funktion"] = "station"
+        if watt:
+            t["braucht_strom"] = True; t["verbrauch_w"] = watt; t["strom_fallback"] = fb
+        elif fb == "gas":
+            t["braucht_strom"] = False; t["strom_fallback"] = "gas"
+        for x in ("kuehlt_inhalt", "tiefkuehl", "erzeugt_strom_w", "treibstoff"):
+            if x in extra: t[x] = extra[x]
+        if tot: t["station_defekt"] = True   # zerstoert: Station/Geraet ohne Funktion, Container bleibt (halbe Slots)
+        return t
+    return t
 
 
 def funktion(bid):
@@ -74,11 +120,26 @@ def main(repo, dateien, ersetzen):
             for k in ("braucht_strom", "licht", "licht_zustand", "tausch", "einbaulage"):
                 if k in e: t[k] = e[k]
             if bid in bestand: t["ersetzt_bestand"] = True
-            teile[bid] = t; neu += 1
+            teile[bid] = geraet_felder(bid, t); neu += 1
     json.dump(idx, open(ip, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"neu/ersetzt {neu}, vorhanden belassen {alt}, Zugaenge {len(teile)}")
 
 
+def alle_nachziehen(repo):
+    """Rueckwirkend: Station-/Strom-/Container-Felder fuer alle Zugaenge neu setzen (Lord 16.12. 18:47)."""
+    ip = os.path.join(repo, "game/assets/neue_bloecke/zugaenge_bb3.json"); idx = json.load(open(ip, encoding="utf-8"))
+    for bid, t in idx["teile"].items():
+        f, slots, beute = funktion(bid)
+        if slots and "container" not in t:
+            t["container"] = {"slots": max(1, int(slots * (ZERSTOERT_SLOTS if t.get("zustand") == "zerstoert" else 1))), "beute": beute}
+            if t.get("funktion") in (None, "statisch"): t["funktion"] = "container"
+        geraet_felder(bid, t)
+    json.dump(idx, open(ip, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Felder nachgezogen", len(idx["teile"]))
+
+
 if __name__ == "__main__":
+    if "--nachziehen" in sys.argv:
+        alle_nachziehen([x for x in sys.argv[1:] if not x.startswith("--")][0]); sys.exit(0)
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     main(a[0], a[1:], "--ersetzen" in sys.argv)

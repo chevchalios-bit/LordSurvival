@@ -132,8 +132,18 @@
     0.564
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "generator",
+    "stufe": 1
+   },
+   "erzeugt_strom_w": 2000,
+   "treibstoff": "benzin"
   },
   "ls_block_generator_tragbar_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_generator_tragbar_1x1_beschaedigt.glb",
@@ -143,8 +153,18 @@
     0.596
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "generator",
+    "stufe": 1
+   },
+   "erzeugt_strom_w": 2000,
+   "treibstoff": "benzin"
   },
   "ls_block_generator_tragbar_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_generator_tragbar_1x1_zerstoert.glb",
@@ -154,8 +174,19 @@
     0.61
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "generator",
+    "stufe": 1
+   },
+   "erzeugt_strom_w": 2000,
+   "treibstoff": "benzin",
+   "station_defekt": true
   },
   "ls_block_kanister_gruen_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kanister_gruen_1x1_verwittert.glb",
@@ -330,8 +361,20 @@
     1.675
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 2,
+    "beute": "werkstatt_druckluft"
+   },
+   "station": {
+    "art": "druckluft",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kompressor_alt_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kompressor_alt_1x2_beschaedigt.glb",
@@ -341,8 +384,20 @@
     1.681
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 2,
+    "beute": "werkstatt_druckluft"
+   },
+   "station": {
+    "art": "druckluft",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kompressor_alt_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_kompressor_alt_1x2_zerstoert.glb",
@@ -352,8 +407,21 @@
     1.724
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 1,
+    "beute": "werkstatt_druckluft"
+   },
+   "station": {
+    "art": "druckluft",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_lagerwagen_industrie_2x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_lagerwagen_industrie_2x2.glb",
@@ -640,7 +708,15 @@
    ],
    "zustand": "verwittert",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_saeulenbohrmaschine_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_saeulenbohrmaschine_1x1_beschaedigt.glb",
@@ -651,7 +727,15 @@
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_saeulenbohrmaschine_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_saeulenbohrmaschine_1x1_zerstoert.glb",
@@ -662,7 +746,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schraubstock_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schraubstock_1x1.glb",
@@ -673,7 +766,11 @@
    ],
    "zustand": "heil",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   }
   },
   "ls_block_schraubstock_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schraubstock_1x1_verwittert.glb",
@@ -684,7 +781,11 @@
    ],
    "zustand": "verwittert",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   }
   },
   "ls_block_schraubstock_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schraubstock_1x1_beschaedigt.glb",
@@ -695,7 +796,11 @@
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   }
   },
   "ls_block_schraubstock_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schraubstock_1x1_zerstoert.glb",
@@ -706,7 +811,12 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   },
   "ls_block_schweisswagen_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schweisswagen_1x1_verwittert.glb",
@@ -721,7 +831,13 @@
    "container": {
     "slots": 9,
     "beute": "werkstatt_schweissen"
-   }
+   },
+   "station": {
+    "art": "schweissen",
+    "stufe": 1
+   },
+   "braucht_strom": false,
+   "strom_fallback": "gas"
   },
   "ls_block_schweisswagen_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schweisswagen_1x1_beschaedigt.glb",
@@ -736,7 +852,13 @@
    "container": {
     "slots": 9,
     "beute": "werkstatt_schweissen"
-   }
+   },
+   "station": {
+    "art": "schweissen",
+    "stufe": 1
+   },
+   "braucht_strom": false,
+   "strom_fallback": "gas"
   },
   "ls_block_schweisswagen_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_schweisswagen_1x1_zerstoert.glb",
@@ -751,7 +873,14 @@
    "container": {
     "slots": 4,
     "beute": "werkstatt_schweissen"
-   }
+   },
+   "station": {
+    "art": "schweissen",
+    "stufe": 1
+   },
+   "braucht_strom": false,
+   "strom_fallback": "gas",
+   "station_defekt": true
   },
   "ls_block_tischbohrmaschine_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_tischbohrmaschine_1x1.glb",
@@ -762,7 +891,15 @@
    ],
    "zustand": "heil",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_tischbohrmaschine_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_tischbohrmaschine_1x1_verwittert.glb",
@@ -773,7 +910,15 @@
    ],
    "zustand": "verwittert",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_tischbohrmaschine_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_tischbohrmaschine_1x1_beschaedigt.glb",
@@ -784,7 +929,15 @@
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_tischbohrmaschine_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_tischbohrmaschine_1x1_zerstoert.glb",
@@ -795,7 +948,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "station": {
+    "art": "bohren",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_werkzeugkasten_metall_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_werkzeugkasten_metall_1x1_verwittert.glb",
@@ -968,7 +1130,10 @@
     "reichweite_m": 9,
     "hoehe_rel": 0.1
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hallenleuchte_emaille_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_emaille_1x1_zerbrochen.glb",
@@ -991,7 +1156,10 @@
     "reichweite_m": 9,
     "hoehe_rel": 0.1
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hallenleuchte_emaille_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_emaille_1x1_zerstoert.glb",
@@ -1014,7 +1182,11 @@
     "reichweite_m": 9,
     "hoehe_rel": 0.11
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_haengend_2x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_haengend_2x1.glb",
@@ -1037,7 +1209,10 @@
     "reichweite_m": 8,
     "hoehe_rel": 0.27
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_haengend_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_haengend_2x1_verwittert.glb",
@@ -1060,7 +1235,10 @@
     "reichweite_m": 8,
     "hoehe_rel": 0.27
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_haengend_2x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_haengend_2x1_zerbrochen.glb",
@@ -1083,7 +1261,10 @@
     "reichweite_m": 8,
     "hoehe_rel": 0.27
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_haengend_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_haengend_2x1_zerstoert.glb",
@@ -1106,7 +1287,11 @@
     "reichweite_m": 8,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_industrie_1x1": {
    "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1.glb",
@@ -1130,7 +1315,10 @@
     "hoehe_rel": 0.26
    },
    "licht_zustand": "intakt",
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_industrie_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_industrie_1x1_verwittert.glb",
@@ -1153,7 +1341,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_industrie_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1_zerbrochen.glb",
@@ -1177,7 +1368,10 @@
     "hoehe_rel": 0.26
    },
    "licht_zustand": "flackernd",
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_industrie_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_industrie_1x1_zerstoert.glb",
@@ -1200,7 +1394,11 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.31
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_a_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_a_1x1.glb",
@@ -1223,7 +1421,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_a_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_a_1x1_verwittert.glb",
@@ -1246,7 +1447,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_a_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_a_1x1_zerbrochen.glb",
@@ -1269,7 +1473,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_a_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_a_1x1_zerstoert.glb",
@@ -1292,7 +1499,11 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.31
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_b_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_b_1x1.glb",
@@ -1315,7 +1526,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_b_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_b_1x1_verwittert.glb",
@@ -1338,7 +1552,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_b_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_b_1x1_zerbrochen.glb",
@@ -1361,7 +1578,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_b_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_b_1x1_zerstoert.glb",
@@ -1384,7 +1604,11 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.31
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_doppelt_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_doppelt_1x1.glb",
@@ -1407,7 +1631,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_doppelt_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_doppelt_1x1_verwittert.glb",
@@ -1430,7 +1657,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_doppelt_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_doppelt_1x1_zerbrochen.glb",
@@ -1453,7 +1683,10 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.26
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kaefigleuchte_wand_doppelt_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_kaefigleuchte_wand_doppelt_1x1_zerstoert.glb",
@@ -1476,7 +1709,11 @@
     "reichweite_m": 7,
     "hoehe_rel": 0.34
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_rohrleuchte_wand_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_rohrleuchte_wand_1x1.glb",
@@ -1499,7 +1736,10 @@
     "reichweite_m": 5,
     "hoehe_rel": 0.82
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_rohrleuchte_wand_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_rohrleuchte_wand_1x1_verwittert.glb",
@@ -1522,7 +1762,10 @@
     "reichweite_m": 5,
     "hoehe_rel": 0.82
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_rohrleuchte_wand_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_rohrleuchte_wand_1x1_zerbrochen.glb",
@@ -1545,7 +1788,10 @@
     "reichweite_m": 5,
     "hoehe_rel": 0.82
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_rohrleuchte_wand_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_rohrleuchte_wand_1x1_zerstoert.glb",
@@ -1568,7 +1814,11 @@
     "reichweite_m": 5,
     "hoehe_rel": 0.82
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_sicherheitsleuchte_wand_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_sicherheitsleuchte_wand_1x1_verwittert.glb",
@@ -1591,7 +1841,10 @@
     "reichweite_m": 12,
     "hoehe_rel": 0.6
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 50,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_sicherheitsleuchte_wand_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_sicherheitsleuchte_wand_1x1_zerstoert.glb",
@@ -1614,7 +1867,11 @@
     "reichweite_m": 12,
     "hoehe_rel": 0.62
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 50,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_wandleuchte_industrie_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_wandleuchte_industrie_1x1.glb",
@@ -1637,7 +1894,10 @@
     "reichweite_m": 6,
     "hoehe_rel": 0.5
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_wandleuchte_industrie_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_wandleuchte_industrie_1x1_verwittert.glb",
@@ -1660,7 +1920,10 @@
     "reichweite_m": 6,
     "hoehe_rel": 0.5
    },
-   "licht_zustand": "intakt"
+   "licht_zustand": "intakt",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_wandleuchte_industrie_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_wandleuchte_industrie_1x1_zerbrochen.glb",
@@ -1683,7 +1946,10 @@
     "reichweite_m": 6,
     "hoehe_rel": 0.5
    },
-   "licht_zustand": "flackernd"
+   "licht_zustand": "flackernd",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_wandleuchte_industrie_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_wandleuchte_industrie_1x1_zerstoert.glb",
@@ -1706,7 +1972,11 @@
     "reichweite_m": 6,
     "hoehe_rel": 0.51
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 40,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_werkbank_container_2x1": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_container_2x1.glb",
@@ -1733,6 +2003,10 @@
      "schublade_3",
      "schublade_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_doppelcontainer_2x1": {
@@ -1761,6 +2035,10 @@
      "schublade_4",
      "tuer_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_lochwand_2x1": {
@@ -1788,6 +2066,10 @@
      "schublade_3",
      "schublade_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_kurz_1x1": {
@@ -1814,6 +2096,10 @@
      "schublade_2",
      "tuer_3"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_lang_3x1": {
@@ -1842,6 +2128,10 @@
      "schublade_4",
      "tuer_1"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_container_2x1_verwittert": {
@@ -1869,6 +2159,10 @@
      "schublade_3",
      "schublade_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_container_2x1_beschaedigt": {
@@ -1896,6 +2190,10 @@
      "schublade_3",
      "schublade_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_container_2x1_zerstoert": {
@@ -1911,7 +2209,12 @@
    "container": {
     "slots": 12,
     "beute": "werkstatt_werkzeug"
-   }
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   },
   "ls_block_werkbank_doppelcontainer_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_doppelcontainer_2x1_verwittert.glb",
@@ -1939,6 +2242,10 @@
      "schublade_4",
      "tuer_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_doppelcontainer_2x1_beschaedigt": {
@@ -1967,6 +2274,10 @@
      "schublade_4",
      "tuer_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_doppelcontainer_2x1_zerstoert": {
@@ -1982,7 +2293,12 @@
    "container": {
     "slots": 12,
     "beute": "werkstatt_werkzeug"
-   }
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   },
   "ls_block_werkbank_kurz_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_kurz_1x1_verwittert.glb",
@@ -2008,6 +2324,10 @@
      "schublade_2",
      "tuer_3"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_kurz_1x1_beschaedigt": {
@@ -2034,6 +2354,10 @@
      "schublade_2",
      "tuer_3"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_kurz_1x1_zerstoert": {
@@ -2049,7 +2373,12 @@
    "container": {
     "slots": 12,
     "beute": "werkstatt_werkzeug"
-   }
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   },
   "ls_block_werkbank_lang_3x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_lang_3x1_verwittert.glb",
@@ -2077,6 +2406,10 @@
      "schublade_4",
      "tuer_1"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_lang_3x1_beschaedigt": {
@@ -2105,6 +2438,10 @@
      "schublade_4",
      "tuer_1"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_lang_3x1_zerstoert": {
@@ -2120,7 +2457,12 @@
    "container": {
     "slots": 12,
     "beute": "werkstatt_werkzeug"
-   }
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   },
   "ls_block_werkbank_lochwand_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_lochwand_2x1_verwittert.glb",
@@ -2147,6 +2489,10 @@
      "schublade_3",
      "schublade_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_lochwand_2x1_beschaedigt": {
@@ -2174,6 +2520,10 @@
      "schublade_3",
      "schublade_4"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_werkbank_lochwand_2x1_zerstoert": {
@@ -2189,7 +2539,12 @@
    "container": {
     "slots": 12,
     "beute": "werkstatt_werkzeug"
-   }
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   },
   "ls_block_ladenregal_wand_hoch_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_ladenregal_wand_hoch_1x1.glb",
@@ -2513,7 +2868,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_graphit_2x1": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_2x1.glb",
@@ -2538,7 +2901,15 @@
      "schublade_1",
      "schublade_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_ende_graphit_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_ende_graphit_1x1.glb",
@@ -2622,7 +2993,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_perlweiss_1x1.glb",
@@ -2646,7 +3025,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_ecke_graphit_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_ecke_graphit_1x1_verwittert.glb",
@@ -2778,7 +3165,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_graphit_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_1x1_beschaedigt.glb",
@@ -2802,7 +3197,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_graphit_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_1x1_zerstoert.glb",
@@ -2817,7 +3220,16 @@
    "container": {
     "slots": 8,
     "beute": "laden_kasse"
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_graphit_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_2x1_verwittert.glb",
@@ -2842,7 +3254,15 @@
      "schublade_1",
      "schublade_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_graphit_2x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_2x1_beschaedigt.glb",
@@ -2867,7 +3287,15 @@
      "schublade_1",
      "schublade_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_graphit_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_2x1_zerstoert.glb",
@@ -2882,7 +3310,16 @@
    "container": {
     "slots": 8,
     "beute": "laden_kasse"
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_perlweiss_1x1_verwittert.glb",
@@ -2906,7 +3343,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_perlweiss_1x1_beschaedigt.glb",
@@ -2930,7 +3375,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_perlweiss_1x1_zerstoert.glb",
@@ -2945,7 +3398,16 @@
    "container": {
     "slots": 8,
     "beute": "laden_kasse"
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_verkehrsrot_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_verkehrsrot_1x1_verwittert.glb",
@@ -2969,7 +3431,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_verkehrsrot_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_verkehrsrot_1x1_beschaedigt.glb",
@@ -2993,7 +3463,15 @@
     "knoten": [
      "schublade_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_gerade_verkehrsrot_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_verkehrsrot_1x1_zerstoert.glb",
@@ -3008,7 +3486,16 @@
    "container": {
     "slots": 8,
     "beute": "laden_kasse"
-   }
+   },
+   "station": {
+    "art": "kasse",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 60,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kassentheke_klappe_graphit_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_klappe_graphit_1x1_verwittert.glb",
@@ -3085,7 +3572,16 @@
     "knoten": [
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_2tuer_2x1": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_2tuer_2x1.glb",
@@ -3110,7 +3606,16 @@
      "tuer_1",
      "tuer_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_3tuer_2x1": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_3tuer_2x1.glb",
@@ -3136,7 +3641,16 @@
      "tuer_2",
      "tuer_3"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_gelb_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_gelb_1x1.glb",
@@ -3160,7 +3674,16 @@
     "knoten": [
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_eistruhe_glasdeckel_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_eistruhe_glasdeckel_1x1.glb",
@@ -3185,7 +3708,17 @@
      "tuer_1",
      "tuer_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "tiefkuehl": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_eistruhe_glasdeckel_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_eistruhe_glasdeckel_1x1_verwittert.glb",
@@ -3210,7 +3743,17 @@
      "tuer_1",
      "tuer_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "tiefkuehl": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_eistruhe_glasdeckel_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_eistruhe_glasdeckel_1x1_beschaedigt.glb",
@@ -3235,7 +3778,17 @@
      "tuer_1",
      "tuer_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "tiefkuehl": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_eistruhe_glasdeckel_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_eistruhe_glasdeckel_1x1_zerstoert.glb",
@@ -3250,7 +3803,18 @@
    "container": {
     "slots": 10,
     "beute": "laden_tiefkuehl"
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "tiefkuehl": true,
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_1x1_verwittert.glb",
@@ -3274,7 +3838,16 @@
     "knoten": [
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_1x1_beschaedigt.glb",
@@ -3298,7 +3871,16 @@
     "knoten": [
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_1x1_zerstoert.glb",
@@ -3313,7 +3895,17 @@
    "container": {
     "slots": 9,
     "beute": "laden_kuehlung"
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_2tuer_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_2tuer_2x1_verwittert.glb",
@@ -3338,7 +3930,16 @@
      "tuer_1",
      "tuer_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_2tuer_2x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_2tuer_2x1_beschaedigt.glb",
@@ -3363,7 +3964,16 @@
      "tuer_1",
      "tuer_2"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_2tuer_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_2tuer_2x1_zerstoert.glb",
@@ -3378,7 +3988,17 @@
    "container": {
     "slots": 15,
     "beute": "laden_kuehlung"
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_3tuer_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_3tuer_2x1_verwittert.glb",
@@ -3404,7 +4024,16 @@
      "tuer_2",
      "tuer_3"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_3tuer_2x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_3tuer_2x1_beschaedigt.glb",
@@ -3430,7 +4059,16 @@
      "tuer_2",
      "tuer_3"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_3tuer_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_3tuer_2x1_zerstoert.glb",
@@ -3445,7 +4083,17 @@
    "container": {
     "slots": 21,
     "beute": "laden_kuehlung"
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_gelb_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_gelb_1x1_verwittert.glb",
@@ -3469,7 +4117,16 @@
     "knoten": [
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_gelb_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_gelb_1x1_beschaedigt.glb",
@@ -3493,7 +4150,16 @@
     "knoten": [
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_kuehlschrank_glastuer_gelb_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/kuehlung/ls_block_kuehlschrank_glastuer_gelb_1x1_zerstoert.glb",
@@ -3508,7 +4174,17 @@
    "container": {
     "slots": 9,
     "beute": "laden_kuehlung"
-   }
+   },
+   "station": {
+    "art": "kuehlen",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 350,
+   "strom_fallback": "keiner",
+   "kuehlt_inhalt": true,
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_enzianblau_4x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2.glb",
@@ -3529,7 +4205,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_feuerrot_4x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2.glb",
@@ -3550,7 +4234,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_signalgelb_4x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2.glb",
@@ -3571,7 +4263,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_lichtgrau_4x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2.glb",
@@ -3592,7 +4292,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2.glb",
@@ -3613,7 +4321,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_verwittert.glb",
@@ -3634,7 +4350,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_beschaedigt.glb",
@@ -3655,7 +4379,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_zerstoert.glb",
@@ -3666,7 +4398,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_enzianblau_4x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_verwittert.glb",
@@ -3687,7 +4428,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_enzianblau_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_beschaedigt.glb",
@@ -3708,7 +4457,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_enzianblau_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_zerstoert.glb",
@@ -3719,7 +4476,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_feuerrot_4x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_verwittert.glb",
@@ -3740,7 +4506,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_feuerrot_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_beschaedigt.glb",
@@ -3761,7 +4535,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_feuerrot_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_zerstoert.glb",
@@ -3772,7 +4554,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_verwittert.glb",
@@ -3793,7 +4584,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_beschaedigt.glb",
@@ -3814,7 +4613,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_zerstoert.glb",
@@ -3825,7 +4632,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_signalgelb_4x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_verwittert.glb",
@@ -3846,7 +4662,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_signalgelb_4x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_beschaedigt.glb",
@@ -3867,7 +4691,15 @@
      "hub_1",
      "hub_2"
     ]
-   }
+   },
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hebebuehne_2saeulen_signalgelb_4x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_zerstoert.glb",
@@ -3878,7 +4710,16 @@
    ],
    "zustand": "zerstoert",
    "funktion": "station",
-   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "station": {
+    "art": "fahrzeug",
+    "stufe": 1
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 3000,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_pylon_1x5": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5.glb",
@@ -3909,7 +4750,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_rohr_1x5": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5.glb",
@@ -3940,7 +4784,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_zweibein_2x6": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6.glb",
@@ -3972,7 +4819,10 @@
      "schild_preis",
      "schild_info"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_1x3": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3.glb",
@@ -4003,7 +4853,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_beton_1x3": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3.glb",
@@ -4034,7 +4887,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_rohr_1x5_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_zerstoert.glb",
@@ -4065,7 +4921,11 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_1x3_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_beschaedigt.glb",
@@ -4096,7 +4956,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_pylon_1x5_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_verwittert.glb",
@@ -4127,7 +4990,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_1x3_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_verwittert.glb",
@@ -4158,7 +5024,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_rohr_1x5_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_verwittert.glb",
@@ -4189,7 +5058,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_pylon_1x5_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_zerstoert.glb",
@@ -4220,7 +5092,11 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_zweibein_2x6_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_zerstoert.glb",
@@ -4252,7 +5128,11 @@
      "schild_preis",
      "schild_info"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_beton_1x3_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_beschaedigt.glb",
@@ -4283,7 +5163,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_1x3_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_zerstoert.glb",
@@ -4314,7 +5197,11 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_rohr_1x5_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_beschaedigt.glb",
@@ -4345,7 +5232,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_beton_1x3_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_verwittert.glb",
@@ -4376,7 +5266,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_pylon_1x5_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_beschaedigt.glb",
@@ -4407,7 +5300,10 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_zweibein_2x6_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_verwittert.glb",
@@ -4439,7 +5335,10 @@
      "schild_preis",
      "schild_info"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_preisstele_beton_1x3_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_zerstoert.glb",
@@ -4470,7 +5369,11 @@
      "schild_logo",
      "schild_preis"
     ]
-   }
+   },
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_preismast_zweibein_2x6_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_beschaedigt.glb",
@@ -4502,7 +5405,10 @@
      "schild_preis",
      "schild_info"
     ]
-   }
+   },
+   "verbrauch_w": 300,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte.glb",
@@ -4533,7 +5439,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn.glb",
@@ -4564,7 +5473,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten.glb",
@@ -4595,7 +5507,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_verwittert.glb",
@@ -4626,7 +5541,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_verwittert.glb",
@@ -4657,7 +5575,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_verwittert.glb",
@@ -4688,7 +5609,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_beschaedigt.glb",
@@ -4719,7 +5643,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_beschaedigt.glb",
@@ -4750,7 +5677,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_beschaedigt.glb",
@@ -4781,7 +5711,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_zerstoert.glb",
@@ -4812,7 +5745,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_zerstoert.glb",
@@ -4843,7 +5780,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_2x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_zerstoert.glb",
@@ -4874,7 +5815,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte.glb",
@@ -4905,7 +5850,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn.glb",
@@ -4936,7 +5884,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten.glb",
@@ -4967,7 +5918,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_verwittert.glb",
@@ -4998,7 +5952,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_verwittert.glb",
@@ -5029,7 +5986,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_verwittert.glb",
@@ -5060,7 +6020,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_beschaedigt.glb",
@@ -5091,7 +6054,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_beschaedigt.glb",
@@ -5122,7 +6088,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_beschaedigt.glb",
@@ -5153,7 +6122,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_zerstoert.glb",
@@ -5184,7 +6156,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_zerstoert.glb",
@@ -5215,7 +6191,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_3x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_zerstoert.glb",
@@ -5246,7 +6226,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte.glb",
@@ -5277,7 +6261,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn.glb",
@@ -5308,7 +6295,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten.glb",
@@ -5339,7 +6329,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_verwittert.glb",
@@ -5370,7 +6363,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_verwittert.glb",
@@ -5401,7 +6397,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_verwittert.glb",
@@ -5432,7 +6431,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_beschaedigt.glb",
@@ -5463,7 +6465,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_beschaedigt.glb",
@@ -5494,7 +6499,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_beschaedigt.glb",
@@ -5525,7 +6533,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_zerstoert.glb",
@@ -5556,7 +6567,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_zerstoert.glb",
@@ -5587,7 +6602,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_4x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_zerstoert.glb",
@@ -5618,7 +6637,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte.glb",
@@ -5649,7 +6672,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn.glb",
@@ -5680,7 +6706,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten.glb",
@@ -5711,7 +6740,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_verwittert.glb",
@@ -5742,7 +6774,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_verwittert.glb",
@@ -5773,7 +6808,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_verwittert.glb",
@@ -5804,7 +6842,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_beschaedigt.glb",
@@ -5835,7 +6876,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_beschaedigt.glb",
@@ -5866,7 +6910,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_beschaedigt.glb",
@@ -5897,7 +6944,10 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_zerstoert.glb",
@@ -5928,7 +6978,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "mitte"
+   "einbaulage": "mitte",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_zerstoert.glb",
@@ -5959,7 +7013,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "vorn"
+   "einbaulage": "vorn",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_24h_1x1_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_zerstoert.glb",
@@ -5990,7 +7048,11 @@
      "schild_logo"
     ]
    },
-   "einbaulage": "hinten"
+   "einbaulage": "hinten",
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1.glb",
@@ -6020,7 +7082,10 @@
     "slots": [
      "schild_logo"
     ]
-   }
+   },
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_verwittert.glb",
@@ -6050,7 +7115,10 @@
     "slots": [
      "schild_logo"
     ]
-   }
+   },
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_beschaedigt.glb",
@@ -6080,7 +7148,10 @@
     "slots": [
      "schild_logo"
     ]
-   }
+   },
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_tankstelle_dach_ecke_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_zerstoert.glb",
@@ -6110,7 +7181,11 @@
     "slots": [
      "schild_logo"
     ]
-   }
+   },
+   "verbrauch_w": 200,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte.glb",
@@ -8774,7 +9849,10 @@
     "hoehe_rel": 0.0,
     "richtung": "unten"
    },
-   "licht_zustand": "an"
+   "licht_zustand": "an",
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_tankdach_rand_landtank_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1.glb",
@@ -8975,7 +10053,10 @@
     "hoehe_rel": 0.0,
     "richtung": "unten"
    },
-   "licht_zustand": "an"
+   "licht_zustand": "an",
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_tankdach_rand_landtank_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1_verwittert.glb",
@@ -9176,7 +10257,10 @@
     "hoehe_rel": 0.0,
     "richtung": "unten"
    },
-   "licht_zustand": "flackert"
+   "licht_zustand": "flackert",
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_tankdach_rand_landtank_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1_beschaedigt.glb",
@@ -9377,7 +10461,11 @@
     "hoehe_rel": 0.0,
     "richtung": "unten"
    },
-   "licht_zustand": "aus"
+   "licht_zustand": "aus",
+   "verbrauch_w": 150,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_tankdach_rand_landtank_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_tankdach_rand_landtank_1x1_zerstoert.glb",
@@ -9552,9 +10640,20 @@
     0.554
    ],
    "zustand": "heil",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_diesel_landtank_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_diesel_landtank_1x2.glb",
@@ -9564,9 +10663,20 @@
     0.514
    ],
    "zustand": "heil",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_propan_landtank_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_propan_landtank_1x2.glb",
@@ -9576,9 +10686,20 @@
     0.5
    ],
    "zustand": "heil",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2.glb",
@@ -9588,9 +10709,20 @@
     0.554
    ],
    "zustand": "heil",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2.glb",
@@ -9600,9 +10732,20 @@
     0.554
    ],
    "zustand": "heil",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_diesel_landtank_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_diesel_landtank_1x2_beschaedigt.glb",
@@ -9612,9 +10755,20 @@
     0.529
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_diesel_landtank_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_diesel_landtank_1x2_verwittert.glb",
@@ -9624,9 +10778,20 @@
     0.514
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_diesel_landtank_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_diesel_landtank_1x2_zerstoert.glb",
@@ -9636,9 +10801,21 @@
     0.902
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_propan_landtank_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_propan_landtank_1x2_beschaedigt.glb",
@@ -9648,9 +10825,20 @@
     0.515
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_propan_landtank_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_propan_landtank_1x2_verwittert.glb",
@@ -9660,9 +10848,20 @@
     0.5
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_propan_landtank_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_propan_landtank_1x2_zerstoert.glb",
@@ -9672,9 +10871,21 @@
     0.829
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2_beschaedigt.glb",
@@ -9684,9 +10895,20 @@
     0.569
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2_verwittert.glb",
@@ -9696,9 +10918,20 @@
     0.554
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_freie_tankstelle_1x2_zerstoert.glb",
@@ -9708,9 +10941,21 @@
     0.728
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_landtank_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_landtank_1x2_beschaedigt.glb",
@@ -9720,9 +10965,20 @@
     0.569
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_landtank_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_landtank_1x2_verwittert.glb",
@@ -9732,9 +10988,20 @@
     0.554
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_landtank_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_landtank_1x2_zerstoert.glb",
@@ -9744,9 +11011,21 @@
     0.728
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2_beschaedigt.glb",
@@ -9756,9 +11035,20 @@
     0.569
    ],
    "zustand": "beschaedigt",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2_verwittert.glb",
@@ -9768,9 +11058,20 @@
     0.554
    ],
    "zustand": "verwittert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfsaeule_mpd_super_tank_und_rast_1x2_zerstoert.glb",
@@ -9780,9 +11081,21 @@
     0.728
    ],
    "zustand": "zerstoert",
-   "funktion": "statisch",
+   "funktion": "container",
    "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
-   "braucht_strom": true
+   "braucht_strom": true,
+   "container": {
+    "slots": 1,
+    "beute": "treibstoff"
+   },
+   "station": {
+    "art": "tanken",
+    "stufe": 1
+   },
+   "verbrauch_w": 750,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfinsel_beton_gerade_2x1": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfinsel_beton_gerade_2x1.glb",
@@ -10032,7 +11345,10 @@
     "hoehe_rel": 0.62
    },
    "licht_zustand": "an",
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
@@ -10057,7 +11373,10 @@
     "hoehe_rel": 0.62
    },
    "licht_zustand": "flackert",
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hallenleuchte_haengend_1x1_zerbrochen": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
@@ -10082,7 +11401,10 @@
     "hoehe_rel": 0.62
    },
    "licht_zustand": "aus",
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hallenleuchte_haengend_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_verwittert.glb",
@@ -10106,7 +11428,10 @@
     "reichweite_m": 9.0,
     "hoehe_rel": 0.62
    },
-   "licht_zustand": "an"
+   "licht_zustand": "an",
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_hallenleuchte_haengend_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_beschaedigt.glb",
@@ -10130,7 +11455,10 @@
     "reichweite_m": 9.0,
     "hoehe_rel": 0.62
    },
-   "licht_zustand": "an"
+   "licht_zustand": "an",
+   "verbrauch_w": 72,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_elektroherd_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_beschaedigt.glb",
@@ -10155,7 +11483,18 @@
      "schublade_1",
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kochen",
+    "stufe": 1,
+    "auch": [
+     "backen"
+    ]
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_elektroherd_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1.glb",
@@ -10181,7 +11520,18 @@
      "tuer_1"
     ]
    },
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "station": {
+    "art": "kochen",
+    "stufe": 1,
+    "auch": [
+     "backen"
+    ]
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_elektroherd_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_verwittert.glb",
@@ -10206,7 +11556,18 @@
      "schublade_1",
      "tuer_1"
     ]
-   }
+   },
+   "station": {
+    "art": "kochen",
+    "stufe": 1,
+    "auch": [
+     "backen"
+    ]
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2000,
+   "strom_fallback": "keiner",
+   "strom_knoten": "strom_in"
   },
   "ls_block_elektroherd_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/haushalt/ls_block_elektroherd_1x1_zerstoert.glb",
@@ -10221,7 +11582,19 @@
    "container": {
     "slots": 4,
     "beute": "kueche"
-   }
+   },
+   "station": {
+    "art": "kochen",
+    "stufe": 1,
+    "auch": [
+     "backen"
+    ]
+   },
+   "braucht_strom": true,
+   "verbrauch_w": 2000,
+   "strom_fallback": "keiner",
+   "station_defekt": true,
+   "strom_knoten": "strom_in"
   },
   "ls_block_zapfinsel_beton_ende_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfinsel_beton_ende_2x1_zerstoert.glb",
@@ -10260,6 +11633,10 @@
      "schublade_4",
      "schublade_5"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_kfz_werkbank_rollschrank_2x2": {
@@ -10289,7 +11666,11 @@
      "schublade_5"
     ]
    },
-   "ersetzt_bestand": true
+   "ersetzt_bestand": true,
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   }
   },
   "ls_block_kfz_werkbank_rollschrank_2x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_kfz_werkbank_rollschrank_2x2_verwittert.glb",
@@ -10317,6 +11698,10 @@
      "schublade_4",
      "schublade_5"
     ]
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
    }
   },
   "ls_block_kfz_werkbank_rollschrank_2x2_zerstoert": {
@@ -10332,7 +11717,12 @@
    "container": {
     "slots": 12,
     "beute": "werkstatt_werkzeug"
-   }
+   },
+   "station": {
+    "art": "werkbank",
+    "stufe": 1
+   },
+   "station_defekt": true
   }
  }
 }
