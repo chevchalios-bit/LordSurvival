@@ -116,6 +116,112 @@ public sealed partial class Structure
         }
     }
 
+    // ------------------------------------------------------------------ Verfallsstufen (Gebäude-Varianten)
+
+    /// <summary>Verfall eines Baus mit demselben Bruch wie im Spiel (Lord 15.12. 21:09, Planer VERFALLSSTUFEN.md):
+    /// Stufe 1 „leicht“ = Abplatzer und Schlagspuren an ~4 % der Außenwandteile (Zombieschläge, kaum Durchbrüche),
+    /// Stufe 2 „mittel“ = Wandlöcher an ~10 % (Vorschlaghammer-Serien, je ~40 Teile ein Sprengloch), Schutthaufen am Wandfuß.
+    /// Teileinsturz (V3/V4) ist Sache des Gebäude-Bauers. Gleicher Seed = gleiches Bild; die Einschläge stehen in <see cref="Einschlaege"/>
+    /// und werden mit dem Spielstand gespeichert (Laden setzt den Bau vorher mit <see cref="WandBruchZuruecksetzen"/> zurück).
+    /// Gibt die Zahl der Einschläge zurück.</summary>
+    public int Verfallen(int stufe, int seed)
+    {
+        if (stufe <= 0) return 0;
+        var rng = new Core.Rng((ulong)(uint)seed * 0x9E3779B97F4A7C15UL + 0x5EED);
+        var kand = new List<(int id, Vector3 aussen, float halb)>();
+        var mitte = Vector3.Zero; int mz = 0;
+        foreach (var p in Pieces) if (p.Alive && !p.Detail) { mitte += p.C; mz++; }
+        if (mz > 0) mitte /= mz;
+        foreach (var p in Pieces)
+        {
+            if (!p.Alive || p.Detail || p.Indestructible || p.Block < 0 || p.Mat == Mat.Glass) continue;
+            if (p.Kind != PieceKind.Shaped && p.Kind != PieceKind.Box) continue;
+            if (p.Kind == PieceKind.Shaped && !Blocks.CraterOk(p.ShapeId)) continue;
+            var a = AussenSeite(p, mitte);
+            if (a.halb > 0) kand.Add((p.Id, a.n, a.halb));
+        }
+        if (kand.Count == 0) return 0;
+        // gemischt nach Seed (Fisher-Yates), dann die ersten n
+        for (int i = kand.Count - 1; i > 0; i--) { int j = rng.Int(0, i + 1); (kand[i], kand[j]) = (kand[j], kand[i]); }
+        int n = Math.Max(1, (int)MathF.Ceiling(kand.Count * (stufe == 1 ? 0.04f : 0.10f)));
+        int einschlaege = 0;
+        for (int k = 0; k < n && k < kand.Count; k++)
+        {
+            var (id, aussen, halb) = kand[k];
+            var p = Pieces[id];
+            if (!p.Alive) continue;
+            var la = Vector3.Up.Cross(aussen).Normalized();
+            var ort = p.C + aussen * halb + la * rng.Range(-0.3f, 0.3f) + Vector3.Up * rng.Range(-0.3f, 0.3f);
+            var dir = (-aussen + la * rng.Range(-0.25f, 0.25f) + Vector3.Up * rng.Range(-0.15f, 0.1f)).Normalized();
+            int s0 = rng.Int(1, int.MaxValue);
+            if (stufe >= 2 && k % 40 == 0) { EinschlagSofort(World.Einschlag.Dynamit(ort, dir, s0)); einschlaege++; continue; }
+            int schlaege = stufe == 1 ? rng.Int(2, 5) : rng.Int(3, 7);
+            for (int h = 0; h < schlaege; h++)
+            {
+                var o = ort + la * rng.Range(-0.06f, 0.06f) + Vector3.Up * rng.Range(-0.06f, 0.06f);
+                EinschlagSofort(stufe == 1 ? World.Einschlag.Zombie(o, dir, s0 + h) : World.Einschlag.Vorschlaghammer(o, dir, s0 + h));
+                einschlaege++;
+            }
+        }
+        return einschlaege;
+    }
+
+    /// <summary>Freie Außenseite eines Wandteils (waagrecht, dort steht kein anderes Teil): Richtung und halbe Dicke; halb 0 = keine.</summary>
+    private (Vector3 n, float halb) AussenSeite(Piece p, Vector3 mitte)
+    {
+        Span<Vector3> dirs = stackalloc Vector3[4];
+        Span<float> halbe = stackalloc float[4];
+        if (p.Kind == PieceKind.Box)
+        {
+            // Kasten: nur die beiden großen Seiten (dünne Achse waagrecht)
+            var r = p.Rot;
+            bool xDuenn = p.S.X < p.S.Z;
+            var ax = (xDuenn ? r.Column0 : r.Column2); ax.Y = 0;
+            if (ax.LengthSquared() < 0.5f || MathF.Min(p.S.X, p.S.Z) > 1.2f || p.S.Y < 0.5f) return (Vector3.Zero, 0);
+            ax = ax.Normalized();
+            float hd = (xDuenn ? p.S.X : p.S.Z) * 0.5f;
+            dirs[0] = ax; dirs[1] = -ax; halbe[0] = halbe[1] = hd;
+            return Frei(p, dirs[..2], halbe[..2], mitte);
+        }
+        dirs[0] = Vector3.Right; dirs[1] = Vector3.Left; dirs[2] = Vector3.Back; dirs[3] = Vector3.Forward;
+        halbe.Fill(0.5f);
+        return Frei(p, dirs, halbe, mitte);
+    }
+
+    private (Vector3 n, float halb) Frei(Piece p, ReadOnlySpan<Vector3> dirs, ReadOnlySpan<float> halbe, Vector3 mitte)
+    {
+        // nur Seiten, die von der Mitte des Baus weg zeigen (außen; innen frei ist der Raum)
+        var weg = p.C - mitte; weg.Y = 0;
+        if (weg.LengthSquared() > 0.01f) weg = weg.Normalized();
+        for (int k = 0; k < dirs.Length * 2; k++)
+        {
+            // erster Durchgang: nur Seiten weg von der Mitte; zweiter (gerade Einzelwand, Teil in der Mitte): jede freie Seite
+            bool streng = k < dirs.Length;
+            int d = k % dirs.Length;
+            if (streng && dirs[d].Dot(weg) <= 0.3f) continue;
+            if (!streng && dirs[d].Dot(weg) < -0.3f) continue;
+            var q = p.C + dirs[d] * (halbe[d] + 0.3f);
+            bool belegt = false;
+            foreach (var o in Pieces)
+            {
+                if (o == p || !o.Alive || o.Detail || o.Kind == PieceKind.Rubble) continue;
+                var (mn, mx) = Bounds(o);
+                if (q.X > mn.X && q.Y > mn.Y && q.Z > mn.Z && q.X < mx.X && q.Y < mx.Y && q.Z < mx.Z) { belegt = true; break; }
+            }
+            if (!belegt) return (dirs[d], halbe[d]);
+        }
+        return (Vector3.Zero, 0);
+    }
+
+    /// <summary>Wandbruch-Zustand eines Baus löschen (vor dem Wiederholen eines Spielstands: Verfall aus der Erzeugung steht dort mit drin).</summary>
+    public void WandBruchZuruecksetzen()
+    {
+        _bruchTask?.Wait(); _bruchTask = null; _einschlagWarte.Clear();
+        Einschlaege.Clear(); Haufen.Clear(); SchuttLiegt.Clear();
+        foreach (var p in Pieces)
+            if (p.Loecher != null) { p.Loecher = null; p.LochCache = null; Touch(p.Id); }
+    }
+
     /// <summary>Haufen anlegen oder mit einem an derselben Stelle zusammenwachsen lassen.</summary>
     public void HaufenAdd(in SchuttHaufen h)
     {

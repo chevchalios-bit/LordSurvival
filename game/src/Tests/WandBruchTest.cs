@@ -29,6 +29,21 @@ public static class WandBruchTest
         return st;
     }
 
+    /// <summary>Einfacher Ring aus Würfeln (b × t Grundriss, h hoch), Mitte bei (0, 0, 0).</summary>
+    public static Structure Haus(BMat m, int b, int t, int h)
+    {
+        var st = new Structure(78, "Verfall", 6);
+        int cube = Blocks.Find("cube"); if (cube < 0) cube = 0;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < b; x++)
+                for (int z = 0; z < t; z++)
+                {
+                    if (x != 0 && x != b - 1 && z != 0 && z != t - 1) continue;
+                    st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Rot4 = 0, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(x - b * 0.5f + 0.5f, y + 0.5f, z - t * 0.5f + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+                }
+        return st;
+    }
+
     private static float Strahl(Structure st, Vector3 o, Vector3 d, float max)
     {
         float best = max;
@@ -293,6 +308,33 @@ public static class WandBruchTest
                 info.Add($"{m}: nah {tn}, fern {tf} ({anteil * 100:0} %), Kollision {tk}, Abstand max {maxD * 100:0.0} cm");
             }
             return (ok, string.Join("; ", info) + $"; Umschalten ab {Structure.LochLod} m (Zellmitte)");
+        });
+
+        Try("Wandbruch: Verfallsstufen – Stufe 1 Schlagspuren außen, Stufe 2 Löcher + Haufen, gleicher Seed gleiches Bild, Spielstand-Wiederholung gleich", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            foreach (var m in new[] { BMat.Ziegel, BMat.Beton })
+            {
+                var a = Haus(m, 10, 8, 3);
+                int n1 = a.Verfallen(1, 5);
+                int innen = a.Einschlaege.Count(e => new Vector3(e.Punkt.X, 0, e.Punkt.Z).Dot(new Vector3(-e.Richtung.X, 0, -e.Richtung.Z)) <= 0);
+                int loch1 = a.Pieces.Count(p => p.Loecher != null), durch1 = 0;
+                var b = Haus(m, 10, 8, 3); int n2 = b.Verfallen(2, 5);
+                int loch2 = b.Pieces.Count(p => p.Loecher != null), weg2 = b.Pieces.Count(p => !p.Alive);
+                var c = Haus(m, 10, 8, 3); c.Verfallen(2, 5);
+                ulong hb = NetzHash(b), hc = NetzHash(c);
+                var d = Haus(m, 10, 8, 3); d.Verfallen(2, 6);
+                ulong hd = NetzHash(d);
+                // Spielstand: Liste sichern, zurücksetzen, wiederholen → gleiches Netz
+                var liste = b.Einschlaege.ToList();
+                b.WandBruchZuruecksetzen();
+                bool leer = b.Einschlaege.Count == 0 && b.Haufen.Count == 0 && b.Pieces.All(p => p.Loecher == null);
+                foreach (var e in liste) b.EinschlagSofort(e, wiederholen: true);
+                ulong hr = NetzHash(b);
+                if (n1 == 0 || loch1 == 0 || innen > 0 || n2 <= n1 || loch2 <= loch1 || hb != hc || hb == hd || !leer || hr != hb || c.Haufen.Count == 0) ok = false;
+                info.Add($"{m}: Stufe 1 {n1} Einschläge, {loch1} Teile mit Spuren, von innen {innen}; Stufe 2 {n2} Einschläge, {loch2} Teile, {weg2} weg, Haufen {c.Haufen.Count}; gleicher Seed {(hb == hc ? "gleich" : "VERSCHIEDEN")}, anderer Seed {(hb == hd ? "GLEICH" : "verschieden")}; Zurücksetzen leer {leer}, Wiederholung gleich {hr == hb}");
+            }
+            return (ok, string.Join("; ", info));
         });
 
         Try("Wandbruch: Durchschuss je Material (Gewehr durch Holz 25 cm ja, Ziegel 25 cm nein, Blech 2 mm ja)", () =>

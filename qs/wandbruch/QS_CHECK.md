@@ -47,8 +47,10 @@ Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, B
 - wb45_lod_nah_oben_fern_unten (LOD-Vergleich aus 5 m)
 - wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
 - wb48_haufen_steiler (Haufen an der Wand steiler, Übersicht + Seite)
+- wb49_verfall_v2_v1_v0 (Verfallsstufen mit demselben Bruch: links mittel, Mitte leicht, rechts heil)
 
 ## Tests
+- Neu 16.12. 11 Uhr: `Structure.Verfallen(stufe, seed)` (Stufe 1 Schlagspuren außen, Stufe 2 Wandlöcher + Haufen), `WandBruchZuruecksetzen` beim Laden. Test „Verfallsstufen“: Ziegel/Beton, nur von außen, Seed gleich → Netz gleich, anderer Seed verschieden, Zurücksetzen + Wiederholung gleich. Schnittstelle: docs/qs/WANDBRUCH_SCHNITTSTELLE.md.
 - 16.12. ~10:30 Berlin: Netzaufbau ~105 → 77 ms/Block (Halt/Zacken aus dem Formgitter, Krater-Abstand einmal je Krater, Normalen weit vom Krater nur aus der Form, Ring ohne Dictionary), Netz bitgleich: Hash-Vergleich 5 Baustoffe × 3 Einschlagarten gegen den alten Stand. Volle Suite auf 1f01f793: 340/340.
 - Volle Suite 16.12. ~09:35 Berlin (Kopf eeee7fcc): 338/340. Rot: Blutmond-Pulk (Rauschen) und Wandbruch-Netzzeit 123 ms/Block gegen Grenze 120 (einzeln 108–110). **Offen:** Netzzeit wirklich senken (Profil Carve/SDF), nicht die Grenze anheben.
 - Volle Suite 16.12. ~09 Uhr Berlin (Kopf 6415ac32, LOD + Haufen): 339/340, einziger Fehler Blutmond-Pulk (Zeitmessung, Cloud-Rauschen; bei 5afbbcee grün). Rauchtest: „Motorfehler: 0 … alles ok“.

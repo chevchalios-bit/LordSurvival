@@ -24,6 +24,29 @@ public partial class WandBruchSchau : Node3D
         if (float.TryParse(System.Environment.GetEnvironmentVariable("LS_WB_LOD"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var lod)) Structure.LochLodWeite = lod;
         var schutt = new WandSchutt { Name = "WandSchutt" };
         AddChild(schutt);
+        // LS_WB_VERFALL=0,1,2: je Stufe ein Haus-Ring 8 × 6 × 3 aus dem ersten Baustoff, Verfall mit Seed 5
+        var verfall = System.Environment.GetEnvironmentVariable("LS_WB_VERFALL");
+        if (!string.IsNullOrEmpty(verfall) && Enum.TryParse<BMat>(mats[0].Trim(), true, out var vm))
+        {
+            var stufen = verfall.Split(',');
+            int cube = Blocks.Find("cube"); if (cube < 0) cube = 0;
+            for (int i = 0; i < stufen.Length; i++)
+            {
+                int stufe = int.Parse(stufen[i]);
+                float x0 = (i - (stufen.Length - 1) * 0.5f) * 11f;
+                var st = new Structure(600 + i, "Verfall " + stufe, (ulong)(9 + i));
+                for (int y = 0; y < 3; y++) for (int x = 0; x < 8; x++) for (int z = 0; z < 6; z++)
+                {
+                    if (x != 0 && x != 7 && z != 0 && z != 5) continue;
+                    st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Mat = BaseBuilder.PieceMat(vm), Block = (sbyte)vm, C = new Vector3(x0 + x - 3.5f, y + 0.5f, z - 2.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+                }
+                int n = st.Verfallen(stufe, 5);
+                GD.Print($"VERFALL {vm} Stufe {stufe}: {n} Einschläge, {st.Haufen.Count} Haufen");
+                AddChild(st.Instantiate());
+                schutt.HaufenZeigen(st);
+            }
+            return;
+        }
         for (int i = 0; i < mats.Length; i++)
         {
             if (!Enum.TryParse<BMat>(mats[i].Trim(), true, out var m)) continue;

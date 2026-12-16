@@ -54,7 +54,18 @@ Schüsse **durch ein Loch** treffen nichts: Die Kollision des Lochblocks folgt d
 - LOD: Lochblöcke liegen in eigenen Netzen je 8-m-Zelle. Ab 25 m wird das Fern-Netz gezeigt, mit 24–66 % der Dreiecke.
 - Auf dem PC noch nicht gemessen (Leistungsprüfer): Bildzeit, B je Bild und Speicher (~0,6 MB je Lochblock) in der Hordennacht.
 
-## 7. Offene Anschlüsse (die Threads ruhen, nicht geweckt)
+## 7. Verfallsstufen für Gebäude (Gebäude-Bauer)
+
+`structure.Verfallen(stufe, seed)` nutzt denselben Bruch wie das Spiel (VERFALLSSTUFEN.md des Planers):
+- Stufe 1 „leicht“: Abplatzer und Schlagspuren an ~4 % der Außenwandteile, durch Zombieschläge von außen.
+- Stufe 2 „mittel“: Wandlöcher an ~10 % der Außenwandteile (Vorschlaghammer-Serien, je ~40 Teile ein Sprengloch), dazu Schutthaufen.
+- Teileinsturz (V3/V4) bleibt beim Gebäude-Bauer.
+
+Gleicher Seed ergibt dasselbe Bild. Die Einschläge stehen in `Einschlaege` und landen im Spielstand. Beim Laden setzt `Main.WandBruchLaden` jeden Bau mit gespeicherten Einschlägen zuerst zurück (`WandBruchZuruecksetzen`) und wiederholt dann die Liste, so wird nichts doppelt.
+In die Welterzeugung ist das noch **nicht** eingebaut. Das darf erst mit einer neuen `ls-gen`-Version passieren, weil sich sonst alte Seeds ändern. Achtung Ladezeit: etwa 77 ms je Lochblock (Hintergrund).
+Vorschau: `LS_WB_MAT=ziegel LS_WB_VERFALL=0,1,2` (Bild wb49).
+
+## 8. Offene Anschlüsse (die Threads ruhen, nicht geweckt)
 
 - Spiel-Thread: Raketenwerfer, Dynamit und Schuss rufen `Structure.Einschlag` auf.
 - Gegner-KI: Zombieschläge auf Wandblöcke rufen `Einschlag.Zombie` auf, zusätzlich zum bisherigen `Damage`, solange es beide Wege gibt.

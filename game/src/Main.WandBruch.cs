@@ -55,6 +55,11 @@ public partial class Main
     /// <summary>Vor PieceHp: Löcher aus der Einschlagliste wiederholen (gleiches Bruchbild, kein zweiter Schaden).</summary>
     private void WandBruchLaden(SaveData d, HashSet<Structure> touched)
     {
+        // Verfall aus der Welterzeugung steckt in der gespeicherten Liste: diese Bauten erst zurücksetzen, sonst doppelt
+        var zurueck = new HashSet<int>();
+        if (d.Einschlaege != null) foreach (var a in d.Einschlaege) if (a.Length >= 10 && a[0] >= 0 && a[0] < _structs.Count) zurueck.Add((int)a[0]);
+        if (d.Haufen != null) foreach (var a in d.Haufen) if (a.Length >= 13 && a[0] >= 0 && a[0] < _structs.Count) zurueck.Add((int)a[0]);
+        foreach (int i in zurueck) if (_structs[i].Einschlaege.Count > 0 || _structs[i].Haufen.Count > 0) _structs[i].WandBruchZuruecksetzen();
         if (d.Einschlaege != null)
             foreach (var a in d.Einschlaege)
             {
