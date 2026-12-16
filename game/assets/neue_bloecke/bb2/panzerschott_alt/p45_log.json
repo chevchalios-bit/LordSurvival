@@ -1,67 +1,67 @@
 [
  {
   "name": "ls_block_bunker_panzerschott_2x2_mitte",
-  "dreiecke": 5108,
-  "bytes": 464144
+  "dreiecke": 7276,
+  "bytes": 545228
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_mitte_verwittert",
-  "dreiecke": 5108,
-  "bytes": 464228
+  "dreiecke": 7276,
+  "bytes": 545304
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_mitte_beschaedigt",
-  "dreiecke": 5108,
-  "bytes": 482576
+  "dreiecke": 8280,
+  "bytes": 600280
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_mitte_zerstoert",
-  "dreiecke": 10912,
-  "bytes": 499940
+  "dreiecke": 13900,
+  "bytes": 594752
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_vorn",
-  "dreiecke": 5108,
-  "bytes": 464192
+  "dreiecke": 7276,
+  "bytes": 545264
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_vorn_verwittert",
-  "dreiecke": 5108,
-  "bytes": 464276
+  "dreiecke": 7276,
+  "bytes": 545340
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_vorn_beschaedigt",
-  "dreiecke": 5108,
-  "bytes": 482620
+  "dreiecke": 8280,
+  "bytes": 600316
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_vorn_zerstoert",
-  "dreiecke": 10912,
-  "bytes": 499960
+  "dreiecke": 13900,
+  "bytes": 594756
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_hinten",
-  "dreiecke": 5108,
-  "bytes": 464184
+  "dreiecke": 7276,
+  "bytes": 545252
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_hinten_verwittert",
-  "dreiecke": 5108,
-  "bytes": 464268
+  "dreiecke": 7276,
+  "bytes": 545332
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_hinten_beschaedigt",
-  "dreiecke": 5108,
-  "bytes": 482620
+  "dreiecke": 8280,
+  "bytes": 600304
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2_hinten_zerstoert",
-  "dreiecke": 10912,
-  "bytes": 499960
+  "dreiecke": 13900,
+  "bytes": 594760
  },
  {
   "name": "ls_block_bunker_panzerschott_2x2",
-  "dreiecke": 5108,
-  "bytes": 464112
+  "dreiecke": 7276,
+  "bytes": 545196
  }
 ]
