@@ -28673,6 +28673,6381 @@
    "deckel_m": 0.8,
    "schacht_tief_m": 0.9,
    "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_mitte.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_vorn.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_hinten.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_natur_4x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_natur_4x4_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "natur",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_mitte.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_vorn.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_hinten.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "scheunenrot",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_mitte.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_vorn.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_hinten.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_tannengruen_4x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_tannengruen_4x4_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "tannengruen",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_mitte.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_vorn.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_hinten.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_taubenblau_4x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_taubenblau_4x4_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "taubenblau",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    1.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_3x3",
+   "clips": [],
+   "oeffnung_licht": [
+    2.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x3",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_5x3",
+   "clips": [],
+   "oeffnung_licht": [
+    4.66,
+    2.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/fluegeltor_holz/ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau_verwittert",
+   "bauart": "fluegeltor_4x4",
+   "clips": [],
+   "oeffnung_licht": [
+    3.66,
+    3.85
+   ],
+   "aufschlag": "innen"
   }
  }
 }
