@@ -79,6 +79,8 @@ def geraet_felder(bid, t):
             t["braucht_strom"] = False; t["strom_fallback"] = "gas"
         for x in ("kuehlt_inhalt", "tiefkuehl", "erzeugt_strom_w", "treibstoff"):
             if x in extra: t[x] = extra[x]
+        if watt and "licht_zustand" not in t:   # an/aus vorbereitet: Standard aus, zerstoert dauerhaft aus (Emissionsmaterial "_an" folgt je Geraet)
+            t["an_aus"] = {"standard": "aus", "defekt": tot}
         if tot: t["station_defekt"] = True   # zerstoert: Station/Geraet ohne Funktion, Container bleibt (halbe Slots)
         return t
     return t
@@ -125,6 +127,10 @@ def main(repo, dateien, ersetzen):
     print(f"neu/ersetzt {neu}, vorhanden belassen {alt}, Zugaenge {len(teile)}")
 
 
+OFFEN = ("ladenregal", "regal_", "lagerwagen", "kassentheke_ecke", "kassentheke_ende", "kassentheke_gerade")   # offene Faecher ohne Tuer
+DECKEL = ("fass_", "kanister", "werkzeugkasten", "werkzeugkiste", "schweisswagen", "zapfsaeule", "generator", "kompressor")   # Zugang per Deckel/Klappe im UI
+
+
 def alle_nachziehen(repo):
     """Rueckwirkend: Station-/Strom-/Container-Felder fuer alle Zugaenge neu setzen (Lord 16.12. 18:47)."""
     ip = os.path.join(repo, "game/assets/neue_bloecke/zugaenge_bb3.json"); idx = json.load(open(ip, encoding="utf-8"))
@@ -134,6 +140,10 @@ def alle_nachziehen(repo):
             t["container"] = {"slots": max(1, int(slots * (ZERSTOERT_SLOTS if t.get("zustand") == "zerstoert" else 1))), "beute": beute}
             if t.get("funktion") in (None, "statisch"): t["funktion"] = "container"
         geraet_felder(bid, t)
+        c = t.get("container")
+        if c and "animiert" not in t:
+            if any(k in bid for k in OFFEN): c["offen"] = True
+            elif any(k in bid for k in DECKEL): c["zugang"] = "deckel"
     json.dump(idx, open(ip, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("Felder nachgezogen", len(idx["teile"]))
 
