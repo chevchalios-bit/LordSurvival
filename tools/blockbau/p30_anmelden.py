@@ -38,7 +38,7 @@ REGELN = [
 ]
 ZERSTOERT_SLOTS = 0.5   # zerstoerte Behaelter: halbe Slotzahl (Fach/Tuer weg), umgekippt bleibt voll
 
-ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen", "ls_block_werkzeugwagen_gruen_1x1", "ls_block_hallenleuchte_haengend_1x1", "ls_block_hallenleuchte_haengend_1x1_abgehaengt", "ls_block_hallenleuchte_haengend_1x1_zerbrochen", "ls_block_elektroherd_1x1", "ls_block_kfz_werkbank_rollschrank_2x2", "ls_block_kfz_reifenregal_2x2"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
+ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen", "ls_block_werkzeugwagen_gruen_1x1", "ls_block_hallenleuchte_haengend_1x1", "ls_block_hallenleuchte_haengend_1x1_abgehaengt", "ls_block_hallenleuchte_haengend_1x1_zerbrochen", "ls_block_elektroherd_1x1", "ls_block_kfz_werkbank_rollschrank_2x2", "ls_block_kfz_reifenregal_2x2", "ls_block_werkbank_rostig_1x1"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
 EIGENBAU = ("werkbank", "kassentheke", "kuehlschrank", "eistruhe", "ladenregal", "hebebuehne_2saeulen", "preismast", "preisstele", "schild_")
 
 

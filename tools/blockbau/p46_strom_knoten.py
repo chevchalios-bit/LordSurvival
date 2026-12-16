@@ -37,12 +37,28 @@ def setzen(pfad, bid):
     glb_schreiben(pfad, g, rest); return True
 
 
+def licht_marker(pfad, licht, bid=""):
+    """Marker ls_light (Lichtquelle, Lampenregel 15.12.) fehlt in Zustaenden aus p30 (nur Netze) -> hier nachsetzen:
+    x/z Mitte, Hoehe = unten + hoehe_rel * Hoehe (Leuchten unten an der Leuchtflaeche)."""
+    g, rest = glb_lesen(pfad)
+    if any(n.get("name", "").startswith("ls_light") for n in g["nodes"]): return False
+    p = punkte(g, rest); lo, hi = p.min(0), p.max(0); m = (lo + hi) / 2
+    hr = (licht or {}).get("hoehe_rel", 0.0) if isinstance(licht, dict) else 0.0
+    pos = [float(m[0]), float(lo[1] + hr * (hi[1] - lo[1])), float(m[2])]
+    if any(k in bid for k in OBEN): pos[1] = float(lo[1] + 0.04)   # Haengeleuchten: knapp ueber der Unterkante (Roehren), wie p43
+    wurzel = g["scenes"][g.get("scene", 0)]["nodes"][0]
+    g["nodes"].append({"name": "ls_light", "translation": [round(v, 4) for v in pos]})
+    g["nodes"][wurzel].setdefault("children", []).append(len(g["nodes"]) - 1)
+    glb_schreiben(pfad, g, rest); return True
+
+
 def main(repo):
     nb = os.path.join(repo, "game/assets/neue_bloecke"); ip = os.path.join(nb, "zugaenge_bb3.json")
     idx = json.load(open(ip, encoding="utf-8")); n = 0
     for bid, t in idx["teile"].items():
-        if not t.get("braucht_strom"): continue
         p = os.path.join(repo, "game", t["pfad"][len("res://"):])
+        if "licht" in t: licht_marker(p, t["licht"], bid)
+        if not t.get("braucht_strom"): continue
         if setzen(p, bid): n += 1
         t["strom_knoten"] = "strom_in"
     json.dump(idx, open(ip, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

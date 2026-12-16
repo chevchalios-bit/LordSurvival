@@ -21,7 +21,7 @@ from mathutils import Vector, Matrix
 OPT = {}   # Auftragsoptionen fuer verwittern (kante: "pointiness" | "bevel")
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
     "heil": (0.0, 0.0, 0.0, 0.0),
-    "gebraucht": (0.16, 0.30, 0.0, 0.0),    # Lord 16.12. 18:35: auch "heil" sieht benutzt aus (Kanten, Schmutz), nie fabrikneu
+    "gebraucht": (0.24, 0.45, 0.0, 0.0),    # Lord 16.12. 18:35: auch "heil" sieht benutzt aus (Kanten, Schmutz), nie fabrikneu
     "verwittert": (0.30, 0.40, 0.0, 0.0),
     "beschaedigt": (0.56, 0.60, 0.012, 2.5),
     "zerstoert": (0.74, 0.85, 0.030, 6.0),   # BB1-Befund 16.12.: Rost fleckig an Kanten/Hohlraeumen, nicht flaechig
