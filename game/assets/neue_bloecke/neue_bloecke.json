@@ -153,14 +153,6 @@
     1.0
    ]
   },
-  "bb_block_tafel_holz_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb_block_tafel_holz_mitte.glb",
-   "masse_m": [
-    1.0,
-    1.0,
-    1.0
-   ]
-  },
   "bb_block_tafel_holz_rand_l": {
    "pfad": "res://assets/neue_bloecke/bb_block_tafel_holz_rand_l.glb",
    "masse_m": [
@@ -219,14 +211,6 @@
   },
   "bb_block_tafel_stahl_ecke_ur": {
    "pfad": "res://assets/neue_bloecke/bb_block_tafel_stahl_ecke_ur.glb",
-   "masse_m": [
-    1.0,
-    1.0,
-    1.0
-   ]
-  },
-  "bb_block_tafel_stahl_mitte": {
-   "pfad": "res://assets/neue_bloecke/bb_block_tafel_stahl_mitte.glb",
    "masse_m": [
     1.0,
     1.0,
@@ -7242,15 +7226,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.955,
+    0.902
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_gesprungen": {
@@ -7258,7 +7242,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_verschmutzt": {
@@ -7266,7 +7250,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_zerbrochen": {
@@ -7274,15 +7258,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x1_zugenagelt.glb",
    "masse_m": [
+    1.204,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1": {
@@ -7290,15 +7274,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.955,
+    0.317
    ]
   },
   "ls_block_fenster_holz_fest_1x1_gesprungen": {
@@ -7306,7 +7290,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_verschmutzt": {
@@ -7314,7 +7298,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_zerbrochen": {
@@ -7322,15 +7306,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x1_zugenagelt.glb",
    "masse_m": [
+    1.218,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1": {
@@ -7338,15 +7322,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.156
+    2.001,
+    0.955,
+    0.334
    ]
   },
   "ls_block_fenster_holz_fest_2x1_gesprungen": {
@@ -7354,7 +7338,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_verschmutzt": {
@@ -7362,7 +7346,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_zerbrochen": {
@@ -7370,15 +7354,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.212,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1": {
@@ -7386,15 +7370,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.955,
+    0.905
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_gesprungen": {
@@ -7402,7 +7386,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_verschmutzt": {
@@ -7410,7 +7394,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_zerbrochen": {
@@ -7418,15 +7402,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x1_zugenagelt.glb",
    "masse_m": [
+    1.246,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1": {
@@ -7434,15 +7418,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_schiebe_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.002,
+    0.955,
+    0.304
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_gesprungen": {
@@ -7450,7 +7434,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_verschmutzt": {
@@ -7458,7 +7442,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_zerbrochen": {
@@ -7466,15 +7450,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_schiebe_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.245,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1": {
@@ -7482,15 +7466,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.155
+    1.002,
+    0.956,
+    0.925
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_gesprungen": {
@@ -7498,7 +7482,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_verschmutzt": {
@@ -7506,7 +7490,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_zerbrochen": {
@@ -7514,15 +7498,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.166
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x1_zugenagelt.glb",
    "masse_m": [
+    1.229,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1": {
@@ -7530,15 +7514,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.001,
+    0.955,
+    1.103
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_gesprungen": {
@@ -7546,7 +7530,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_verschmutzt": {
@@ -7554,7 +7538,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_zerbrochen": {
@@ -7562,15 +7546,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.215,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1": {
@@ -7578,15 +7562,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.002,
+    0.955,
+    1.103
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_gesprungen": {
@@ -7594,7 +7578,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_verschmutzt": {
@@ -7602,7 +7586,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_zerbrochen": {
@@ -7610,15 +7594,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.195,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1": {
@@ -7626,15 +7610,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.955,
+    0.85
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_gesprungen": {
@@ -7642,7 +7626,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_verschmutzt": {
@@ -7650,7 +7634,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_zerbrochen": {
@@ -7658,15 +7642,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.152
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x1_zugenagelt.glb",
    "masse_m": [
+    1.231,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1": {
@@ -7674,15 +7658,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.955,
+    0.244
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_gesprungen": {
@@ -7690,7 +7674,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_verschmutzt": {
@@ -7698,7 +7682,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_zerbrochen": {
@@ -7706,15 +7690,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x1_zugenagelt.glb",
    "masse_m": [
+    1.256,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1": {
@@ -7722,15 +7706,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.002,
+    0.955,
+    0.338
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_gesprungen": {
@@ -7738,7 +7722,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_verschmutzt": {
@@ -7746,7 +7730,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_zerbrochen": {
@@ -7754,15 +7738,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.215,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1": {
@@ -7770,15 +7754,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.955,
+    0.899
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_gesprungen": {
@@ -7786,7 +7770,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_verschmutzt": {
@@ -7794,7 +7778,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_zerbrochen": {
@@ -7802,15 +7786,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x1_zugenagelt.glb",
    "masse_m": [
+    1.212,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1": {
@@ -7818,15 +7802,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_schiebe_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.002,
+    0.955,
+    0.31
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_gesprungen": {
@@ -7834,7 +7818,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_verschmutzt": {
@@ -7842,7 +7826,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_zerbrochen": {
@@ -7850,15 +7834,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_schiebe_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.19,
+    1.003,
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1": {
@@ -7866,15 +7850,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x1_ausgerissen.glb",
    "masse_m": [
-    1.0,
-    1.0,
-    1.15
+    1.002,
+    0.956,
+    0.903
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_gesprungen": {
@@ -7882,7 +7866,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_verschmutzt": {
@@ -7890,7 +7874,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_zerbrochen": {
@@ -7898,15 +7882,15 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x1_zugenagelt.glb",
    "masse_m": [
+    1.239,
     1.0,
-    1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1": {
@@ -7914,15 +7898,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.15
+    2.002,
+    0.955,
+    1.103
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_gesprungen": {
@@ -7930,7 +7914,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_verschmutzt": {
@@ -7938,7 +7922,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_zerbrochen": {
@@ -7946,15 +7930,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.21,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1": {
@@ -7962,15 +7946,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x1_ausgerissen.glb",
    "masse_m": [
-    2.0,
-    1.0,
-    1.163
+    2.002,
+    0.957,
+    1.103
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_gesprungen": {
@@ -7978,7 +7962,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_verschmutzt": {
@@ -7986,7 +7970,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_zerbrochen": {
@@ -7994,15 +7978,15 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x1_zugenagelt.glb",
    "masse_m": [
-    2.0,
+    2.219,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2": {
@@ -8010,15 +7994,15 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_ausgerissen.glb",
    "masse_m": [
     2.0,
-    2.0,
-    1.15
+    1.955,
+    0.99
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_gesprungen": {
@@ -8026,7 +8010,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_verschmutzt": {
@@ -8034,7 +8018,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_zerbrochen": {
@@ -8042,15 +8026,15 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_zugenagelt.glb",
    "masse_m": [
+    2.21,
     2.0,
-    2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2": {
@@ -8058,15 +8042,15 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_ausgerissen.glb",
    "masse_m": [
     3.0,
-    2.0,
-    1.15
+    1.955,
+    1.023
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_gesprungen": {
@@ -8074,7 +8058,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_verschmutzt": {
@@ -8082,7 +8066,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_zerbrochen": {
@@ -8090,15 +8074,15 @@
    "masse_m": [
     3.0,
     2.0,
-    1.156
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_zugenagelt.glb",
    "masse_m": [
-    3.0,
+    3.229,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3": {
@@ -8106,15 +8090,15 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_ausgerissen.glb",
    "masse_m": [
     4.0,
-    3.0,
-    1.15
+    2.955,
+    0.953
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_gesprungen": {
@@ -8122,7 +8106,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_verschmutzt": {
@@ -8130,7 +8114,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_zerbrochen": {
@@ -8138,15 +8122,15 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_zugenagelt.glb",
    "masse_m": [
-    4.0,
+    4.219,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2": {
@@ -8154,15 +8138,15 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_ausgerissen.glb",
    "masse_m": [
     2.0,
-    2.0,
-    1.15
+    1.955,
+    0.989
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_gesprungen": {
@@ -8170,7 +8154,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_verschmutzt": {
@@ -8178,7 +8162,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_zerbrochen": {
@@ -8186,15 +8170,15 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_zugenagelt.glb",
    "masse_m": [
+    2.246,
     2.0,
-    2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2": {
@@ -8202,15 +8186,15 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_ausgerissen.glb",
    "masse_m": [
-    3.0,
-    2.0,
-    1.15
+    3.001,
+    1.955,
+    0.986
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_gesprungen": {
@@ -8218,7 +8202,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_verschmutzt": {
@@ -8226,7 +8210,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_zerbrochen": {
@@ -8234,15 +8218,15 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_zugenagelt.glb",
    "masse_m": [
-    3.0,
+    3.205,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3": {
@@ -8250,15 +8234,15 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_ausgerissen": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_ausgerissen.glb",
    "masse_m": [
     4.0,
-    3.0,
-    1.15
+    2.955,
+    0.995
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_gesprungen": {
@@ -8266,7 +8250,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_verschmutzt": {
@@ -8274,7 +8258,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_zerbrochen": {
@@ -8282,15 +8266,15 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_zugenagelt": {
    "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_zugenagelt.glb",
    "masse_m": [
-    4.0,
+    4.22,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_hinten": {
@@ -8298,7 +8282,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_hinten_gesprungen": {
@@ -8306,7 +8290,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_hinten_zerbrochen": {
@@ -8314,7 +8298,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.139
+    1.082
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_mitte": {
@@ -8322,7 +8306,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_mitte_gesprungen": {
@@ -8330,7 +8314,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_mitte_zerbrochen": {
@@ -8338,7 +8322,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_vorn": {
@@ -8346,7 +8330,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_vorn_gesprungen": {
@@ -8354,7 +8338,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_vorn_zerbrochen": {
@@ -8362,7 +8346,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.295
+    1.028
    ]
   },
   "ls_block_fenster_holz_fest_1x1_hinten": {
@@ -8370,7 +8354,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_fest_1x1_hinten_gesprungen": {
@@ -8378,7 +8362,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_fest_1x1_hinten_zerbrochen": {
@@ -8386,7 +8370,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.163
+    1.092
    ]
   },
   "ls_block_fenster_holz_fest_1x1_mitte": {
@@ -8394,7 +8378,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_mitte_gesprungen": {
@@ -8402,7 +8386,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_mitte_zerbrochen": {
@@ -8410,7 +8394,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_vorn": {
@@ -8418,7 +8402,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_vorn_gesprungen": {
@@ -8426,7 +8410,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_1x1_vorn_zerbrochen": {
@@ -8434,7 +8418,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.362
+    1.032
    ]
   },
   "ls_block_fenster_holz_fest_2x1_hinten": {
@@ -8442,7 +8426,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_fest_2x1_hinten_gesprungen": {
@@ -8450,7 +8434,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_fest_2x1_hinten_zerbrochen": {
@@ -8458,7 +8442,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.128
+    1.07
    ]
   },
   "ls_block_fenster_holz_fest_2x1_mitte": {
@@ -8466,7 +8450,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_mitte_gesprungen": {
@@ -8474,7 +8458,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_mitte_zerbrochen": {
@@ -8482,7 +8466,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_vorn": {
@@ -8490,7 +8474,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_vorn_gesprungen": {
@@ -8498,7 +8482,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_fest_2x1_vorn_zerbrochen": {
@@ -8506,7 +8490,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.357
+    1.022
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_hinten": {
@@ -8514,7 +8498,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_hinten_gesprungen": {
@@ -8522,7 +8506,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_hinten_zerbrochen": {
@@ -8530,7 +8514,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_mitte": {
@@ -8538,7 +8522,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_mitte_gesprungen": {
@@ -8546,7 +8530,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_mitte_zerbrochen": {
@@ -8554,7 +8538,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_vorn": {
@@ -8562,7 +8546,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_vorn_gesprungen": {
@@ -8570,7 +8554,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_vorn_zerbrochen": {
@@ -8578,7 +8562,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.289
+    1.023
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_hinten": {
@@ -8586,7 +8570,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_hinten_gesprungen": {
@@ -8594,7 +8578,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_hinten_zerbrochen": {
@@ -8602,7 +8586,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.142
+    1.08
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_mitte": {
@@ -8610,7 +8594,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_mitte_gesprungen": {
@@ -8618,7 +8602,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_mitte_zerbrochen": {
@@ -8626,7 +8610,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_vorn": {
@@ -8634,7 +8618,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_vorn_gesprungen": {
@@ -8642,7 +8626,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_vorn_zerbrochen": {
@@ -8650,7 +8634,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.334
+    1.034
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_hinten": {
@@ -8658,7 +8642,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_hinten_gesprungen": {
@@ -8666,7 +8650,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_hinten_zerbrochen": {
@@ -8674,7 +8658,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.202
+    1.115
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_mitte": {
@@ -8682,7 +8666,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_mitte_gesprungen": {
@@ -8690,7 +8674,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_mitte_zerbrochen": {
@@ -8698,7 +8682,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_vorn": {
@@ -8706,7 +8690,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_vorn_gesprungen": {
@@ -8714,7 +8698,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_vorn_zerbrochen": {
@@ -8722,7 +8706,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.396
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_hinten": {
@@ -8730,7 +8714,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_hinten_gesprungen": {
@@ -8738,7 +8722,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_hinten_zerbrochen": {
@@ -8746,7 +8730,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.222
+    1.127
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_mitte": {
@@ -8754,7 +8738,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_mitte_gesprungen": {
@@ -8762,7 +8746,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_mitte_zerbrochen": {
@@ -8770,7 +8754,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_vorn": {
@@ -8778,7 +8762,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_vorn_gesprungen": {
@@ -8786,7 +8770,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_vorn_zerbrochen": {
@@ -8794,7 +8778,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.349
+    1.027
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_hinten": {
@@ -8802,7 +8786,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_hinten_gesprungen": {
@@ -8810,7 +8794,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_hinten_zerbrochen": {
@@ -8818,7 +8802,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.207
+    1.123
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_mitte": {
@@ -8826,7 +8810,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_mitte_gesprungen": {
@@ -8834,7 +8818,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_mitte_zerbrochen": {
@@ -8842,7 +8826,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_vorn": {
@@ -8850,7 +8834,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_vorn_gesprungen": {
@@ -8858,7 +8842,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_vorn_zerbrochen": {
@@ -8866,7 +8850,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.349
+    1.043
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_hinten": {
@@ -8874,7 +8858,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_hinten_gesprungen": {
@@ -8882,7 +8866,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_hinten_zerbrochen": {
@@ -8890,7 +8874,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.135
+    1.082
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_mitte": {
@@ -8898,7 +8882,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_mitte_gesprungen": {
@@ -8906,7 +8890,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_mitte_zerbrochen": {
@@ -8914,7 +8898,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_vorn": {
@@ -8922,7 +8906,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_vorn_gesprungen": {
@@ -8930,7 +8914,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_vorn_zerbrochen": {
@@ -8938,7 +8922,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.382
+    1.039
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_hinten": {
@@ -8946,7 +8930,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_hinten_gesprungen": {
@@ -8954,7 +8938,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_hinten_zerbrochen": {
@@ -8962,7 +8946,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.209
+    1.12
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_mitte": {
@@ -8970,7 +8954,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_mitte_gesprungen": {
@@ -8978,7 +8962,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_mitte_zerbrochen": {
@@ -8986,7 +8970,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_vorn": {
@@ -8994,7 +8978,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_vorn_gesprungen": {
@@ -9002,7 +8986,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_vorn_zerbrochen": {
@@ -9010,7 +8994,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.369
+    1.035
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_hinten": {
@@ -9018,7 +9002,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_hinten_gesprungen": {
@@ -9026,7 +9010,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_hinten_zerbrochen": {
@@ -9034,7 +9018,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.174
+    1.095
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_mitte": {
@@ -9042,7 +9026,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_mitte_gesprungen": {
@@ -9050,7 +9034,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_mitte_zerbrochen": {
@@ -9058,7 +9042,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_vorn": {
@@ -9066,7 +9050,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_vorn_gesprungen": {
@@ -9074,7 +9058,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_vorn_zerbrochen": {
@@ -9082,7 +9066,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.37
+    1.037
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_hinten": {
@@ -9090,7 +9074,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_hinten_gesprungen": {
@@ -9098,7 +9082,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_hinten_zerbrochen": {
@@ -9106,7 +9090,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.198
+    1.109
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_mitte": {
@@ -9114,7 +9098,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_mitte_gesprungen": {
@@ -9122,7 +9106,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_mitte_zerbrochen": {
@@ -9130,7 +9114,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_vorn": {
@@ -9138,7 +9122,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_vorn_gesprungen": {
@@ -9146,7 +9130,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_vorn_zerbrochen": {
@@ -9154,7 +9138,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.332
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_hinten": {
@@ -9162,7 +9146,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_hinten_gesprungen": {
@@ -9170,7 +9154,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_hinten_zerbrochen": {
@@ -9178,7 +9162,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.21
+    1.12
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_mitte": {
@@ -9186,7 +9170,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_mitte_gesprungen": {
@@ -9194,7 +9178,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_mitte_zerbrochen": {
@@ -9202,7 +9186,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_vorn": {
@@ -9210,7 +9194,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_vorn_gesprungen": {
@@ -9218,7 +9202,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_vorn_zerbrochen": {
@@ -9226,7 +9210,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.314
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_hinten": {
@@ -9234,7 +9218,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_hinten_gesprungen": {
@@ -9242,7 +9226,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_hinten_zerbrochen": {
@@ -9250,7 +9234,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.184
+    1.099
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_mitte": {
@@ -9258,7 +9242,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_mitte_gesprungen": {
@@ -9266,7 +9250,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_mitte_zerbrochen": {
@@ -9274,7 +9258,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_vorn": {
@@ -9282,7 +9266,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_vorn_gesprungen": {
@@ -9290,7 +9274,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_vorn_zerbrochen": {
@@ -9298,7 +9282,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.359
+    1.029
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_hinten": {
@@ -9306,7 +9290,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_hinten_gesprungen": {
@@ -9314,7 +9298,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_hinten_zerbrochen": {
@@ -9322,7 +9306,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_mitte": {
@@ -9330,7 +9314,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_mitte_gesprungen": {
@@ -9338,7 +9322,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_mitte_zerbrochen": {
@@ -9346,7 +9330,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_vorn": {
@@ -9354,7 +9338,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_vorn_gesprungen": {
@@ -9362,7 +9346,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_vorn_zerbrochen": {
@@ -9370,7 +9354,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.379
+    1.049
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_hinten": {
@@ -9378,7 +9362,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_hinten_gesprungen": {
@@ -9386,7 +9370,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_hinten_zerbrochen": {
@@ -9394,7 +9378,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.182
+    1.102
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_mitte": {
@@ -9402,7 +9386,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_mitte_gesprungen": {
@@ -9410,7 +9394,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_mitte_zerbrochen": {
@@ -9418,7 +9402,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_vorn": {
@@ -9426,7 +9410,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_vorn_gesprungen": {
@@ -9434,7 +9418,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_vorn_zerbrochen": {
@@ -9442,7 +9426,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.335
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_hinten": {
@@ -9450,7 +9434,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_hinten_gesprungen": {
@@ -9458,7 +9442,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_hinten_zerbrochen": {
@@ -9466,7 +9450,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.21
+    1.12
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_mitte": {
@@ -9474,7 +9458,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_mitte_gesprungen": {
@@ -9482,7 +9466,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_mitte_zerbrochen": {
@@ -9490,7 +9474,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_vorn": {
@@ -9498,7 +9482,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_vorn_gesprungen": {
@@ -9506,7 +9490,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_vorn_zerbrochen": {
@@ -9514,7 +9498,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.317
+    1.03
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_hinten": {
@@ -9522,7 +9506,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_hinten_gesprungen": {
@@ -9530,7 +9514,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_hinten_zerbrochen": {
@@ -9538,7 +9522,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.125
+    1.073
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_mitte": {
@@ -9546,7 +9530,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_mitte_gesprungen": {
@@ -9554,7 +9538,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_mitte_zerbrochen": {
@@ -9562,7 +9546,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_vorn": {
@@ -9570,7 +9554,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_vorn_gesprungen": {
@@ -9578,7 +9562,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_vorn_zerbrochen": {
@@ -9586,7 +9570,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.386
+    1.039
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_hinten": {
@@ -9594,7 +9578,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_hinten_gesprungen": {
@@ -9602,7 +9586,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_hinten_zerbrochen": {
@@ -9610,7 +9594,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.191
+    1.099
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_mitte": {
@@ -9618,7 +9602,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_mitte_gesprungen": {
@@ -9626,7 +9610,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_mitte_zerbrochen": {
@@ -9634,7 +9618,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.03
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_vorn": {
@@ -9642,7 +9626,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_vorn_gesprungen": {
@@ -9650,7 +9634,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_vorn_zerbrochen": {
@@ -9658,7 +9642,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.313
+    1.036
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_hinten": {
@@ -9666,7 +9650,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_hinten_gesprungen": {
@@ -9674,7 +9658,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_hinten_zerbrochen": {
@@ -9682,7 +9666,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.155
+    1.087
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_mitte": {
@@ -9690,7 +9674,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_mitte_gesprungen": {
@@ -9698,7 +9682,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_mitte_zerbrochen": {
@@ -9706,7 +9690,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_vorn": {
@@ -9714,7 +9698,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_vorn_gesprungen": {
@@ -9722,7 +9706,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_vorn_zerbrochen": {
@@ -9730,7 +9714,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.338
+    1.031
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_hinten": {
@@ -9738,7 +9722,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_hinten_gesprungen": {
@@ -9746,7 +9730,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_hinten_zerbrochen": {
@@ -9754,7 +9738,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.156
+    1.086
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_mitte": {
@@ -9762,7 +9746,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_mitte_gesprungen": {
@@ -9770,7 +9754,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_mitte_zerbrochen": {
@@ -9778,7 +9762,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_vorn": {
@@ -9786,7 +9770,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_vorn_gesprungen": {
@@ -9794,7 +9778,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_vorn_zerbrochen": {
@@ -9802,7 +9786,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.219
+    1.027
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_hinten": {
@@ -9810,7 +9794,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_hinten_gesprungen": {
@@ -9818,7 +9802,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.05
+    1.07
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_hinten_zerbrochen": {
@@ -9826,7 +9810,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.195
+    1.11
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_mitte": {
@@ -9834,7 +9818,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_mitte_gesprungen": {
@@ -9842,7 +9826,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_mitte_zerbrochen": {
@@ -9850,7 +9834,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_vorn": {
@@ -9858,7 +9842,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_vorn_gesprungen": {
@@ -9866,7 +9850,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.15
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_vorn_zerbrochen": {
@@ -9874,7 +9858,4389 @@
    "masse_m": [
     4.0,
     3.0,
-    1.378
+    1.042
+   ]
+  },
+  "ls_block_bahnuebergang_schranke_2m_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_2m_1x1_mitte.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    2.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_2m_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_2m_1x1_vorn.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    2.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_2m_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_2m_1x1_hinten.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    2.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_3m_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_3m_1x1_mitte.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    3.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_3m_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_3m_1x1_vorn.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    3.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_3m_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_3m_1x1_hinten.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    3.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_4m_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_4m_1x1_mitte.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    4.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_4m_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_4m_1x1_vorn.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    4.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bahnuebergang_schranke_4m_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bahnuebergang_schranke_4m_1x1_hinten.glb",
+   "masse_m": [
+    0.68,
+    2.49,
+    4.3
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_balkontuer_doppel_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_balkontuer_doppel_2x2_mitte.glb",
+   "masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ]
+  },
+  "ls_block_balkontuer_doppel_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_balkontuer_doppel_2x2_vorn.glb",
+   "masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ]
+  },
+  "ls_block_balkontuer_doppel_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_balkontuer_doppel_2x2_hinten.glb",
+   "masse_m": [
+    2.04,
+    2.0,
+    0.204
+   ]
+  },
+  "ls_block_balkontuer_glas_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_balkontuer_glas_1x2_mitte.glb",
+   "masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ]
+  },
+  "ls_block_balkontuer_glas_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_balkontuer_glas_1x2_vorn.glb",
+   "masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ]
+  },
+  "ls_block_balkontuer_glas_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_balkontuer_glas_1x2_hinten.glb",
+   "masse_m": [
+    1.04,
+    2.0,
+    0.204
+   ]
+  },
+  "ls_block_bunkertuer_doppel_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bunkertuer_doppel_2x2_mitte.glb",
+   "masse_m": [
+    2,
+    2.0,
+    0.465
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bunkertuer_doppel_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bunkertuer_doppel_2x2_vorn.glb",
+   "masse_m": [
+    2,
+    2.0,
+    0.465
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_bunkertuer_doppel_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_bunkertuer_doppel_2x2_hinten.glb",
+   "masse_m": [
+    2,
+    2.0,
+    0.465
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_doppeltuer_laden_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_doppeltuer_laden_2x2_mitte.glb",
+   "masse_m": [
+    2,
+    2.0,
+    0.198
+   ]
+  },
+  "ls_block_doppeltuer_laden_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_doppeltuer_laden_2x2_vorn.glb",
+   "masse_m": [
+    2,
+    2.0,
+    0.198
+   ]
+  },
+  "ls_block_doppeltuer_laden_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_doppeltuer_laden_2x2_hinten.glb",
+   "masse_m": [
+    2,
+    2.0,
+    0.198
+   ]
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_flugplatz_hangar_schiebetor_4x3_mitte.glb",
+   "masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_flugplatz_hangar_schiebetor_4x3_vorn.glb",
+   "masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_flugplatz_hangar_schiebetor_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_flugplatz_hangar_schiebetor_4x3_hinten.glb",
+   "masse_m": [
+    4.24,
+    3.0,
+    0.37
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 20,
+    "kurbel_sekunden_pro_umdrehung": 2.1,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_friedhof_tor_doppel_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_friedhof_tor_doppel_3x2_mitte.glb",
+   "masse_m": [
+    3.06,
+    1.99,
+    0.36
+   ]
+  },
+  "ls_block_friedhof_tor_doppel_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_friedhof_tor_doppel_3x2_vorn.glb",
+   "masse_m": [
+    3.06,
+    1.99,
+    0.36
+   ]
+  },
+  "ls_block_friedhof_tor_doppel_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_friedhof_tor_doppel_3x2_hinten.glb",
+   "masse_m": [
+    3.06,
+    1.99,
+    0.36
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_garagentor_schwingtor_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_garagentor_schwingtor_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_garagentor_schwingtor_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_garagentor_sektional_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 6,
+    "kurbel_sekunden_pro_umdrehung": 1.54,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_garagentor_sektional_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_garagentor_sektional_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 6,
+    "kurbel_sekunden_pro_umdrehung": 1.54,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_garagentor_sektional_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_garagentor_sektional_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 6,
+    "kurbel_sekunden_pro_umdrehung": 1.54,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_glasfassade_showroom_tuer_3x4_mitte.glb",
+   "masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ]
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_glasfassade_showroom_tuer_3x4_vorn.glb",
+   "masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ]
+  },
+  "ls_block_glasfassade_showroom_tuer_3x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_glasfassade_showroom_tuer_3x4_hinten.glb",
+   "masse_m": [
+    3.08,
+    4.0,
+    0.22
+   ]
+  },
+  "ls_block_haustuer_holz_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_haustuer_holz_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ]
+  },
+  "ls_block_haustuer_holz_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_haustuer_holz_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ]
+  },
+  "ls_block_haustuer_holz_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_haustuer_holz_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.187
+   ]
+  },
+  "ls_block_innentuer_holz_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_innentuer_holz_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ]
+  },
+  "ls_block_innentuer_holz_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_innentuer_holz_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ]
+  },
+  "ls_block_innentuer_holz_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_innentuer_holz_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ]
+  },
+  "ls_block_jva_sicherheitstuer_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_jva_sicherheitstuer_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_jva_sicherheitstuer_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_jva_sicherheitstuer_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_jva_sicherheitstuer_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_jva_sicherheitstuer_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.24
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_kellertuer_doppel_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kellertuer_doppel_mitte.glb",
+   "masse_m": [
+    2.009,
+    0.979,
+    1.0
+   ]
+  },
+  "ls_block_kellertuer_doppel_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kellertuer_doppel_vorn.glb",
+   "masse_m": [
+    2.009,
+    0.979,
+    1.0
+   ]
+  },
+  "ls_block_kellertuer_doppel_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kellertuer_doppel_hinten.glb",
+   "masse_m": [
+    2.009,
+    0.979,
+    1.0
+   ]
+  },
+  "ls_block_kellertuer_holz_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kellertuer_holz_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ]
+  },
+  "ls_block_kellertuer_holz_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kellertuer_holz_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ]
+  },
+  "ls_block_kellertuer_holz_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kellertuer_holz_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.22
+   ]
+  },
+  "ls_block_kuehlraum_tuer_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlraum_tuer_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.1,
+    0.23
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_kuehlraum_tuer_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlraum_tuer_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.1,
+    0.23
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_kuehlraum_tuer_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlraum_tuer_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.1,
+    0.23
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_kuehlraum_tuer_2x2_mitte_offen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlraum_tuer_2x2_mitte_offen.glb",
+   "masse_m": [
+    2.0,
+    2.1,
+    1.721
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_kuehlraum_tuer_2x2_vorn_offen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlraum_tuer_2x2_vorn_offen.glb",
+   "masse_m": [
+    2.0,
+    2.1,
+    1.721
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_kuehlraum_tuer_2x2_hinten_offen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlraum_tuer_2x2_hinten_offen.glb",
+   "masse_m": [
+    2.0,
+    2.1,
+    1.721
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_polizei_zellentuer_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_polizei_zellentuer_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.21
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_polizei_zellentuer_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_polizei_zellentuer_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.21
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_polizei_zellentuer_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_polizei_zellentuer_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.21
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rollladen_tuer_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rollladen_tuer_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.007,
+    0.27
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rollladen_tuer_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rollladen_tuer_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.007,
+    0.27
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rollladen_tuer_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rollladen_tuer_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.007,
+    0.27
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    0.42
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 6,
+    "kurbel_sekunden_pro_umdrehung": 1.54,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    0.42
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 6,
+    "kurbel_sekunden_pro_umdrehung": 1.54,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    0.42
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 6,
+    "kurbel_sekunden_pro_umdrehung": 1.54,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_mitte.glb",
+   "masse_m": [
+    4.18,
+    3.0,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 8,
+    "kurbel_sekunden_pro_umdrehung": 1.62,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_vorn.glb",
+   "masse_m": [
+    4.18,
+    3.0,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 8,
+    "kurbel_sekunden_pro_umdrehung": 1.62,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_hinten.glb",
+   "masse_m": [
+    4.18,
+    3.0,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 8,
+    "kurbel_sekunden_pro_umdrehung": 1.62,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_4x3_mitte_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_mitte_ausgerissen.glb",
+   "masse_m": [
+    4.424,
+    3.0,
+    3.379
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_4x3_vorn_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_vorn_ausgerissen.glb",
+   "masse_m": [
+    4.424,
+    3.0,
+    3.379
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_4x3_hinten_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_hinten_ausgerissen.glb",
+   "masse_m": [
+    4.424,
+    3.0,
+    3.379
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_4x3_mitte_halboffen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_mitte_halboffen.glb",
+   "masse_m": [
+    4.356,
+    4.461,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 8,
+    "kurbel_sekunden_pro_umdrehung": 1.62,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_4x3_vorn_halboffen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_vorn_halboffen.glb",
+   "masse_m": [
+    4.356,
+    4.461,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 8,
+    "kurbel_sekunden_pro_umdrehung": 1.62,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_4x3_hinten_halboffen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_4x3_hinten_halboffen.glb",
+   "masse_m": [
+    4.356,
+    4.461,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 8,
+    "kurbel_sekunden_pro_umdrehung": 1.62,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_rolltor_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_5x4_mitte.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    0.433
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 12,
+    "kurbel_sekunden_pro_umdrehung": 1.78,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_rolltor_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_5x4_vorn.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    0.433
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 12,
+    "kurbel_sekunden_pro_umdrehung": 1.78,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_rolltor_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_5x4_hinten.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    0.433
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 12,
+    "kurbel_sekunden_pro_umdrehung": 1.78,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_rolltor_7x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_7x4_mitte.glb",
+   "masse_m": [
+    7.18,
+    4.0,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 16,
+    "kurbel_sekunden_pro_umdrehung": 1.94,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_rolltor_7x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_7x4_vorn.glb",
+   "masse_m": [
+    7.18,
+    4.0,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 16,
+    "kurbel_sekunden_pro_umdrehung": 1.94,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_rolltor_7x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_7x4_hinten.glb",
+   "masse_m": [
+    7.18,
+    4.0,
+    0.175
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 16,
+    "kurbel_sekunden_pro_umdrehung": 1.94,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   }
+  },
+  "ls_block_rolltor_kasten_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_3x1_mitte.glb",
+   "masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_3x1_vorn.glb",
+   "masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_3x1_hinten.glb",
+   "masse_m": [
+    3.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_4x1_mitte.glb",
+   "masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_4x1_vorn.glb",
+   "masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_4x1_hinten.glb",
+   "masse_m": [
+    4.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_5x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_5x1_mitte.glb",
+   "masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_5x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_5x1_vorn.glb",
+   "masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_5x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_5x1_hinten.glb",
+   "masse_m": [
+    5.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_7x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_7x1_mitte.glb",
+   "masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_7x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_7x1_vorn.glb",
+   "masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_rolltor_kasten_7x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rolltor_kasten_7x1_hinten.glb",
+   "masse_m": [
+    7.22,
+    0.62,
+    0.375
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_scheunentor_doppel_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_scheunentor_doppel_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ]
+  },
+  "ls_block_scheunentor_doppel_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_scheunentor_doppel_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ]
+  },
+  "ls_block_scheunentor_doppel_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_scheunentor_doppel_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    0.277
+   ]
+  },
+  "ls_block_schiebetor_werkstatt_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schiebetor_werkstatt_3x3_mitte.glb",
+   "masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 10,
+    "kurbel_sekunden_pro_umdrehung": 1.7,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_schiebetor_werkstatt_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schiebetor_werkstatt_3x3_vorn.glb",
+   "masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 10,
+    "kurbel_sekunden_pro_umdrehung": 1.7,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_schiebetor_werkstatt_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schiebetor_werkstatt_3x3_hinten.glb",
+   "masse_m": [
+    6.21,
+    2.98,
+    0.32
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "kurbel": {
+    "umdrehungen_gesamt": 10,
+    "kurbel_sekunden_pro_umdrehung": 1.7,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   }
+  },
+  "ls_block_schiebetuer_automatik_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schiebetuer_automatik_2x2_mitte.glb",
+   "masse_m": [
+    3.8,
+    2.0,
+    0.23
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_schiebetuer_automatik_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schiebetuer_automatik_2x2_vorn.glb",
+   "masse_m": [
+    3.8,
+    2.0,
+    0.23
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_schiebetuer_automatik_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schiebetuer_automatik_2x2_hinten.glb",
+   "masse_m": [
+    3.8,
+    2.0,
+    0.23
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_schranke_komplett_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schranke_komplett_4x1_mitte.glb",
+   "masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_schranke_komplett_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schranke_komplett_4x1_vorn.glb",
+   "masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_schranke_komplett_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schranke_komplett_4x1_hinten.glb",
+   "masse_m": [
+    3.952,
+    0.96,
+    0.6
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_sicherheitstuer_bunker_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sicherheitstuer_bunker_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.98,
+    0.31
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_sicherheitstuer_bunker_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sicherheitstuer_bunker_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.98,
+    0.31
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_sicherheitstuer_bunker_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sicherheitstuer_bunker_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.98,
+    0.31
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_industrie_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_industrie_1x2_mitte.glb",
+   "masse_m": [
+    1.01,
+    2.0,
+    0.189
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_industrie_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_industrie_1x2_vorn.glb",
+   "masse_m": [
+    1.01,
+    2.0,
+    0.189
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_industrie_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_industrie_1x2_hinten.glb",
+   "masse_m": [
+    1.01,
+    2.0,
+    0.189
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_lager_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_lager_1x2_mitte.glb",
+   "masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_lager_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_lager_1x2_vorn.glb",
+   "masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_lager_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_lager_1x2_hinten.glb",
+   "masse_m": [
+    1.2,
+    2.1,
+    0.55
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_lager_1x2_mitte_offen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_lager_1x2_mitte_offen.glb",
+   "masse_m": [
+    1.2,
+    2.1,
+    0.982
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_lager_1x2_vorn_offen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_lager_1x2_vorn_offen.glb",
+   "masse_m": [
+    1.2,
+    2.1,
+    0.982
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_stahltuer_lager_1x2_hinten_offen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_stahltuer_lager_1x2_hinten_offen.glb",
+   "masse_m": [
+    1.2,
+    2.1,
+    0.982
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_tresortuer_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tresortuer_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.6
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_tresortuer_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tresortuer_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.6
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_tresortuer_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tresortuer_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.6
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zauntor_holz_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_holz_1x1_mitte.glb",
+   "masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ]
+  },
+  "ls_block_zauntor_holz_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_holz_1x1_vorn.glb",
+   "masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ]
+  },
+  "ls_block_zauntor_holz_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_holz_1x1_hinten.glb",
+   "masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ]
+  },
+  "ls_block_zauntor_holz_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_holz_2x1_mitte.glb",
+   "masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ]
+  },
+  "ls_block_zauntor_holz_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_holz_2x1_vorn.glb",
+   "masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ]
+  },
+  "ls_block_zauntor_holz_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_holz_2x1_hinten.glb",
+   "masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ]
+  },
+  "ls_block_zauntor_maschendraht_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_maschendraht_1x1_mitte.glb",
+   "masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ]
+  },
+  "ls_block_zauntor_maschendraht_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_maschendraht_1x1_vorn.glb",
+   "masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ]
+  },
+  "ls_block_zauntor_maschendraht_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_maschendraht_1x1_hinten.glb",
+   "masse_m": [
+    1.06,
+    1.0,
+    0.12
+   ]
+  },
+  "ls_block_zauntor_maschendraht_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_maschendraht_2x1_mitte.glb",
+   "masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ]
+  },
+  "ls_block_zauntor_maschendraht_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_maschendraht_2x1_vorn.glb",
+   "masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ]
+  },
+  "ls_block_zauntor_maschendraht_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_maschendraht_2x1_hinten.glb",
+   "masse_m": [
+    2.06,
+    1.0,
+    0.12
+   ]
+  },
+  "ls_block_zauntor_metall_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_metall_1x1_mitte.glb",
+   "masse_m": [
+    1.06,
+    1.0,
+    0.159
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zauntor_metall_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_metall_1x1_vorn.glb",
+   "masse_m": [
+    1.06,
+    1.0,
+    0.159
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zauntor_metall_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_metall_1x1_hinten.glb",
+   "masse_m": [
+    1.06,
+    1.0,
+    0.159
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zauntor_metall_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_metall_2x1_mitte.glb",
+   "masse_m": [
+    2.06,
+    1.0,
+    0.159
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zauntor_metall_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_metall_2x1_vorn.glb",
+   "masse_m": [
+    2.06,
+    1.0,
+    0.159
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zauntor_metall_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zauntor_metall_2x1_hinten.glb",
+   "masse_m": [
+    2.06,
+    1.0,
+    0.159
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zellentuer_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zellentuer_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.209
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zellentuer_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zellentuer_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.209
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zellentuer_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zellentuer_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.209
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zellentuer_stahl_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zellentuer_stahl_1x1_mitte.glb",
+   "masse_m": [
+    1.1,
+    2.2,
+    0.262
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zellentuer_stahl_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zellentuer_stahl_1x1_vorn.glb",
+   "masse_m": [
+    1.1,
+    2.2,
+    0.262
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_zellentuer_stahl_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_zellentuer_stahl_1x1_hinten.glb",
+   "masse_m": [
+    1.1,
+    2.2,
+    0.262
+   ],
+   "braucht_strom": true,
+   "strom_fallback": "nein"
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.082
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_einfluegel_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.028
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.092
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.032
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_hinten_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_mitte_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_vorn_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_fest_2x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_fest_2x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.022
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_oberlicht_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_oberlicht_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.023
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.115
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_sprossen_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_sprossen_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.05
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_hinten_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.127
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_mitte_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_vorn_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_2x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_2x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.027
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.123
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.043
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.082
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_einfluegel_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_einfluegel_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.039
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.12
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_hinten_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.095
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_mitte_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_vorn_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_fest_2x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_fest_2x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.037
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.109
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_oberlicht_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_oberlicht_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.099
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_sprossen_1x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_sprossen_1x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.029
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_hinten_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_mitte_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_vorn_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_2x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_2x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.049
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.102
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_sturz_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_3x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_3x1.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_4x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_4x1.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_4x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_4x1_verwittert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_5x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_5x1.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_sturz_5x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sturz_5x1_verwittert.glb",
+   "masse_m": [
+    5.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.073
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.054
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_hinten_gesprungen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.108
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_mitte_gesprungen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_vorn_gesprungen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_5x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_5x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.031
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.086
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.028
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_hinten_gesprungen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.094
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_mitte_gesprungen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.037
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_vorn_gesprungen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_5x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_5x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.049
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.093
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_1x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_1x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.022
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.108
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x1_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x1_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.108
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.108
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_3x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_3x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_hinten_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.103
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_mitte_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_vorn_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_4x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_4x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.037
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.093
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_1x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_1x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.022
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.108
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x1_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x1_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.108
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.108
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_3x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_3x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.035
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_hinten_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.103
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_mitte_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_vorn_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_holz_band_sprossen_4x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_holz_band_sprossen_4x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.037
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.084
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_1x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_1x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.031
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.117
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x1_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x1_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.053
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.117
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.053
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.117
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_3x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_3x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.053
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_hinten_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.103
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_mitte_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_vorn_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_4x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_4x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.042
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_hinten_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.084
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_mitte_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_vorn_gesprungen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_1x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_1x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.031
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.117
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x1_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x1_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    1.053
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.117
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x2_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x2_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.053
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_hinten_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.117
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_mitte_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_vorn_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_3x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_3x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.053
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_hinten_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_hinten_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.07
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_hinten_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_hinten_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.103
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_mitte_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_mitte_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_mitte_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_mitte_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_vorn_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_vorn_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.02
+   ]
+  },
+  "ls_block_fenster_pvc_band_sprossen_4x3_vorn_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fenster_pvc_band_sprossen_4x3_vorn_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.042
    ]
   }
  }

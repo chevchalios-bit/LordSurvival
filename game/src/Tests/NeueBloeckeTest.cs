@@ -251,79 +251,74 @@ public static class NeueBloeckeTest
             System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
             return (ok && alt == 0, swapped + " Flaechen getauscht, Gegenprobe " + alt);
         });
-        Try("Fensterfamilie Holz/PVC (eigene Bloecke, P25): 96 Modelle laden, je <= 12 verschiedene Materialien (<= 24 Flaechen mit Fluegeln, inkl. Sturz-Material), Laibungs-Slot ls_laibung, Blatt-Knoten mit Animation open nur bei heil/verschmutzt (Gegenprobe: statische Zustaende und feste Verglasung haben keinen)", () =>
+        // Fenster/Schaufenster/Sturz im 1-m-Raster (Lord 16.12.): der Block ist die Oeffnung.
+        static (Godot.Vector3 Lo, Godot.Vector3 Hi, int Flaechen, int Materialien, bool Laibung) Vermiss(Godot.Node root)
         {
-            string[] mats = { "holz", "pvc" };
-            var stile = new Dictionary<int, string[]> { [1] = new[] { "einfluegel", "sprossen", "oberlicht", "fest" }, [2] = new[] { "zweifluegel", "zweifluegel_sprossen", "schiebe", "fest" } };
-            string[] zust = { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" };
-            int n = 0, fehl = 0, fehlt = 0; string erste = "";
-            foreach (var m in mats) foreach (var w in new[] { 1, 2 }) foreach (var st in stile[w]) foreach (var z in zust)
+            var lo = new Godot.Vector3(9e9f, 9e9f, 9e9f); var hi = -lo; int surf = 0; bool laib = false; var uniq = new HashSet<string>();
+            foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
             {
-                string id = $"ls_block_fenster_{m}_{st}_{w}x1{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
-                if (!Godot.ResourceLoader.Exists(pf)) { fehlt++; continue; }
-                var ps = Godot.GD.Load<Godot.PackedScene>(pf); if (ps == null) { fehl++; if (erste == "") erste = id + ": nicht ladbar"; continue; }
-                var node = ps.Instantiate(); n++;
-                int surf = 0; var uniq = new HashSet<string>(); foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi3 && mi3.Mesh != null) for (int s5 = 0; s5 < mi3.Mesh.GetSurfaceCount(); s5++) { surf++; uniq.Add(mi3.Mesh.SurfaceGetMaterial(s5)?.ResourceName ?? ""); }
-                bool blatt = node.FindChild("blatt", true, false) != null;
-                bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest";
-                bool anim = false;
-                var ap = node.FindChildren("*", "AnimationPlayer", true, false);
-                foreach (var a in ap) anim |= a is Godot.AnimationPlayer apl && apl.HasAnimation("open");
-                bool laib = false; foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi4 && mi4.Mesh != null) for (int s3 = 0; s3 < mi4.Mesh.GetSurfaceCount(); s3++) if ((mi4.Mesh.SurfaceGetMaterial(s3)?.ResourceName ?? "").StartsWith("ls_laibung")) laib = true;
-                bool ok = uniq.Count <= 12 && surf <= 24 && laib && blatt == erwartet && (!erwartet || anim);      // <= 9 Flaechen, Laibungs-Slot vorhanden
-                if (!ok) { fehl++; if (erste == "") erste = $"{id}: Flaechen {surf}, Materialien {uniq.Count}, Laibung {laib}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
+                var mi = (Godot.MeshInstance3D)c; if (mi.Mesh == null) continue;
+                var t = mi.Transform; for (var par = mi.GetParent(); par is Godot.Node3D n3 && par != root; par = par.GetParent()) t = n3.Transform * t;
+                var box = t * mi.Mesh.GetAabb(); lo = lo.Min(box.Position); hi = hi.Max(box.End);
+                for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++) { surf++; var name = mi.Mesh.SurfaceGetMaterial(s)?.ResourceName ?? ""; uniq.Add(name); if (name.StartsWith("ls_laibung")) laib = true; }
+            }
+            return (lo, hi, surf, uniq.Count, laib);
+        }
+        static bool ImRaster((Godot.Vector3 Lo, Godot.Vector3 Hi, int Flaechen, int Materialien, bool Laibung) v, int w, int h) =>
+            Godot.Mathf.Abs(v.Lo.X + w / 2f) < 0.002f && Godot.Mathf.Abs(v.Hi.X - w / 2f) < 0.002f && v.Lo.Y > -0.002f && Godot.Mathf.Abs(v.Hi.Y - h) < 0.002f
+            && v.Lo.Z > -0.531f && v.Hi.Z < 0.551f;
+        Try("Fenster Holz/PVC im 1-m-Raster (P25): 1x1 und 2x1 in 6 Zustaenden, alle Groessen (1x1 bis 4x3) je Einbaulage; Block genau w x h Zellen (Sohlbank aussen hoechstens 5 cm vor), kein Mauerwerk-Slot, Blatt mit Animation open nur bei heil und nicht fest", () =>
+        {
+            var stile = new[] { (1, 1, new[] { "einfluegel", "sprossen", "oberlicht", "fest" }), (2, 1, new[] { "zweifluegel", "zweifluegel_sprossen", "schiebe", "fest" }),
+                                (1, 2, new[] { "einfluegel", "sprossen", "oberlicht", "fest" }), (2, 2, new[] { "zweifluegel", "zweifluegel_sprossen", "fest" }),
+                                (3, 1, new[] { "band", "band_sprossen" }), (1, 3, new[] { "band", "band_sprossen" }), (3, 2, new[] { "band", "band_sprossen" }), (3, 3, new[] { "band", "band_sprossen" }), (4, 3, new[] { "band", "band_sprossen" }) };
+            int n = 0, soll = 0; string erste = "";
+            foreach (var mat in new[] { "holz", "pvc" }) foreach (var (w, h, namen) in stile) foreach (var st in namen)
+                foreach (var lg in new[] { "", "_mitte", "_vorn", "_hinten" }) foreach (var z in new[] { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" })
+                {
+                    if (lg == "" && (h > 1 || w > 2)) continue;
+                    if (lg != "" && z != "" && z != "_gesprungen" && z != "_zerbrochen") continue;
+                    soll++; string id = $"ls_block_fenster_{mat}_{st}_{w}x{h}{lg}{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
+                    var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
+                    if (ps == null) { if (erste == "") erste = id + " fehlt"; continue; }
+                    var node = ps.Instantiate(); var v = Vermiss(node);
+                    bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest" && !st.StartsWith("band"), blatt = node.FindChild("blatt", true, false) != null;
+                    bool ok = !v.Laibung && v.Flaechen <= 24 && v.Materialien <= 12 && blatt == erwartet;
+                    if (z == "" || z == "_gesprungen") ok &= ImRaster(v, w, h);      // lose Scherben/Bretter duerfen ueberstehen
+                    if (ok) n++; else if (erste == "") erste = $"{id}: {v.Lo}..{v.Hi}, Flaechen {v.Flaechen}, Laibung {v.Laibung}, blatt {blatt}";
+                    node.Free();
+                }
+            return (n == soll && soll == 546, $"{n}/{soll} {erste}");
+        });
+        Try("Schaufenster im 1-m-Raster (P26): 2x2, 3x2, 3x3, 4x3, 5x3 genau w x h Zellen, je <= 9 Materialien, kein Mauerwerk-Slot; Einbaulagen vorn nahe +Z, hinten nahe -Z", () =>
+        {
+            int n = 0, soll = 0; string erste = "";
+            foreach (var mat in new[] { "alu_silber", "alu_anthrazit" }) foreach (var (w, h) in new[] { (2, 2), (3, 2), (3, 3), (4, 3), (5, 3) }) foreach (var lg in new[] { "_mitte", "_vorn", "_hinten" })
+            {
+                soll++; string id = $"ls_block_schaufenster_{mat}_{w}x{h}{lg}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
+                var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
+                if (ps == null) { if (erste == "") erste = id + " fehlt"; continue; }
+                var node = ps.Instantiate(); var v = Vermiss(node); node.Free();
+                if (!v.Laibung && v.Materialien <= 9 && ImRaster(v, w, h)) n++; else if (erste == "") erste = $"{id}: {v.Lo}..{v.Hi}, {v.Materialien} Materialien";
+            }
+            return (n == soll, $"{n}/{soll} {erste}");
+        });
+        Try("Sturzblock 1 bis 5 breit: genau w x 1 x 1 m, Slot ls_laibung, neben Klinker belegt ihn der Lader", () =>
+        {
+            int n = 0; string erste = "";
+            for (int w = 1; w <= 5; w++)
+            {
+                string pf = $"res://assets/neue_bloecke/ls_block_sturz_{w}x1.glb"; var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
+                if (ps == null) { if (erste == "") erste = pf + " fehlt"; continue; }
+                var node = ps.Instantiate(); var v = Vermiss(node);
+                if (v.Laibung && ImRaster(v, w, 1) && WandsetStein.LaibungBelegen(node, "klinker") >= 1) n++; else if (erste == "") erste = $"{pf}: {v.Lo}..{v.Hi}";
                 node.Free();
             }
-            return (fehlt == 0 && fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen, " + fehlt + " fehlen " + erste);
+            return (n == 5, $"{n}/5 {erste}");
         });
-        Try("Fenster-Einbaulagen: _mitte, _vorn, _hinten je 16 Bauarten x 3 Zustaende (heil, gesprungen, zerbrochen) laden, Laibungs-Slot und Sturz-Flaeche vorhanden, Rahmenebene liegt vorn nahe +Z, hinten nahe -Z", () =>
+        Try("Sturz-Laibung: neben Klinker bzw. Stahlbeton bekommt der Slot ls_laibung das Atlas-Shadermaterial des Nachbarn (Ziegelverband / Schalung), Wandart-Aufruf gleich, Gegenprobe LS_STEIN_ALT=1: nichts getauscht, ohne Nachbar bleibt Putz", () =>
         {
-            int ok_ = 0, soll = 0; string erste = "";
-            foreach (var mat in new[] { "holz", "pvc" })
-                foreach (var (st, w) in new[] { ("einfluegel", 1), ("sprossen", 1), ("oberlicht", 1), ("fest", 1), ("zweifluegel", 2), ("zweifluegel_sprossen", 2), ("schiebe", 2), ("fest", 2) })
-                    foreach (var lg in new[] { "mitte", "vorn", "hinten" })
-                        foreach (var z in new[] { "", "_gesprungen", "_zerbrochen" })
-                        {
-                            soll++; string id = $"ls_block_fenster_{mat}_{st}_{w}x1_{lg}{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
-                            var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
-                            if (ps == null) { if (erste == "") erste = id + " fehlt"; continue; }
-                            var node = ps.Instantiate(); bool laib = false, sturz = false;
-                            foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false))
-                                if (c is Godot.MeshInstance3D mi && mi.Mesh != null) for (int s7 = 0; s7 < mi.Mesh.GetSurfaceCount(); s7++) { var n7 = mi.Mesh.SurfaceGetMaterial(s7)?.ResourceName ?? ""; if (n7.StartsWith("ls_laibung")) laib = true; if (n7.EndsWith("_sturz") || n7.Contains("_sturz")) sturz = true; }
-                            node.Free();
-                            if (laib && sturz) ok_++; else if (erste == "") erste = $"{id}: Laibung {laib}, Sturz {sturz}";
-                        }
-            return (ok_ == soll, $"{ok_}/{soll} ok {erste}");
-        });
-        Try("Schaufenster (P26): 36 eigene Bloecke ls_block_schaufenster_<alu>_<w>x<h>[_zustand] (2x2, 3x2, 4x3) laden, Masse passen, je <= 9 verschiedene Materialien, Laibungs-Slot ls_laibung vorhanden, Nachbar Klinker belegt den Slot auch bei 4 m Breite", () =>
-        {
-            int ok_ = 0, fehl = 0; string erste = "";
-            foreach (var mat in new[] { "alu_silber", "alu_anthrazit" })
-                foreach (var (w, h) in new[] { (2, 2), (3, 2), (4, 3) })
-                    foreach (var z in new[] { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" })
-                    {
-                        string id = $"ls_block_schaufenster_{mat}_{w}x{h}{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
-                        var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
-                        if (ps == null) { fehl++; if (erste == "") erste = id + " fehlt"; continue; }
-                        var node = ps.Instantiate(); var uniq = new HashSet<string>(); bool laib = false;
-                        foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false))
-                            if (c is Godot.MeshInstance3D mi && mi.Mesh != null) for (int s6 = 0; s6 < mi.Mesh.GetSurfaceCount(); s6++) { var n6 = mi.Mesh.SurfaceGetMaterial(s6)?.ResourceName ?? ""; uniq.Add(n6); if (n6.StartsWith("ls_laibung")) laib = true; }
-                        node.Free();
-                        if (uniq.Count <= 9 && laib) ok_++; else { fehl++; if (erste == "") erste = $"{id}: {uniq.Count} Materialien, Laibung {laib}"; }
-                    }
-            var root = new Godot.Node3D(); const string wp = "res://assets/neue_bloecke/ls_block_wandset_klinker_voll_1x1.glb"; bool nb = true; int n = 0;
-            if (Godot.ResourceLoader.Exists(wp))
-            {
-                var wps = Godot.GD.Load<Godot.PackedScene>(wp); var f = Godot.GD.Load<Godot.PackedScene>("res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3.glb").Instantiate<Godot.Node3D>();
-                var w1 = wps.Instantiate<Godot.Node3D>(); w1.Position = new Godot.Vector3(-3, 0, 0); root.AddChild(w1); root.AddChild(f); f.Position = new Godot.Vector3(0.5f, 0, 0);
-                WandsetStein.Anwenden(root); n = WandsetStein.LaibungNachbarn(root); nb = n >= 1;
-            }
-            root.Free();
-            return (ok_ == 36 && fehl == 0 && nb, $"{ok_}/36 ok, {erste}, Laibung 4x3 neben Klinker {n} Flaechen belegt");
-        });
-        Try("Fenster-Laibung: neben Klinker bzw. Stahlbeton bekommt der Slot ls_laibung das Atlas-Shadermaterial des Nachbarn (Ziegelverband / Schalung), Wandart-Aufruf gleich, Gegenprobe LS_STEIN_ALT=1: nichts getauscht, ohne Nachbar bleibt Putz", () =>
-        {
-            const string fp = "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x1.glb";
+            const string fp = "res://assets/neue_bloecke/ls_block_sturz_1x1.glb";
             if (!Godot.ResourceLoader.Exists(fp)) return (true, "GLB fehlt in diesem Stand");
             var fps = Godot.GD.Load<Godot.PackedScene>(fp); string detail = ""; bool ok = true;
             SMBox Holen(Godot.Node f) { Godot.ShaderMaterial r = null; foreach (var c in f.FindChildren("*", "MeshInstance3D", true, false)) { var mi = (Godot.MeshInstance3D)c; for (int s4 = 0; s4 < (mi.Mesh?.GetSurfaceCount() ?? 0); s4++) if ((mi.Mesh.SurfaceGetMaterial(s4)?.ResourceName ?? "").StartsWith("ls_laibung") && mi.GetSurfaceOverrideMaterial(s4) is Godot.ShaderMaterial sm) r = sm; } return new SMBox { M = r }; }

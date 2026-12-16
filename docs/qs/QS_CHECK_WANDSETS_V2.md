@@ -241,3 +241,12 @@ Spielnachweis: `scenes/vorschau/fl_*.tscn`, `sf_l_*.tscn`, Bilder `bilder_wandse
 - Oeffnung je Seite 25 cm vom Blockrand (1x1: 0,50 m breit), Sturz reicht damit 1 Stein ins Auflager; Sturz ohne dunkle Steine. Blendrahmen 58 mm, Fluegel 43 mm.
 - Schaufenster: Sturz, Sohlbank, Innenputz, Profil 75 mm mit Deckleiste, Riegel bei 3 m Hoehe, Lagen _mitte/_vorn/_hinten (3 Zustaende), 90 Bloecke.
 - Offen: PVC-Dichtung/Griff im Detail, Scherben in der Laibung, Tueren/Tore/Zaeune je Lage, Katalog/Istzahlen, Release-Messung. Selbstnote 7.
+
+## Nachtrag v26 (16.12.) – Fenster im 1-m-Raster (Lord 08:23/08:24, Master v19 Kap. 04d)
+Lord: "Fenster sollten auch dem 1x1 Block Raster halten" (auch groesser). Umsetzung: der Fensterblock ist die Oeffnung (w x h ganze Bloecke), kein Mauerwerk im Fensterblock; ersetzt die 75-cm-Oeffnung aus der Pruefung d0f86094.
+Quellenpruefung: gesucht in p22/p25/p26 und Lader; gefunden: Rahmenbau mit `geo` wiederverwendbar. Entscheidung: kein neues Modellpaket.
+Spielnachweis: `scenes/vorschau/r_*.tscn`, Bilder `bilder_wandsets_v3/raster_*.png`; Gegenprobe: Raster-Tests messen die Huelle auf 2 mm.
+- Fenster 1x1, 2x1, 1x2, 2x2 (366), Schaufenster 2x2 bis 5x3 (126), Sturzblock 1-5 breit (10). Sohlbank aussen 5 cm vor der Wandflaeche.
+- Laibung = Stirnseiten der Nachbarbloecke; Sturz ist ein eigener Block.
+- Tueren/Tore/Rolltore in drei Lagen (p27, 150 GLB, lokal in welle47, nicht im Repo; Index-Eintraege ja).
+- Offen: Stirnseiten der Wandsets nachbessern, Zaeune/Gelaender je Lage, Katalog/Istzahlen, Release-Messung.

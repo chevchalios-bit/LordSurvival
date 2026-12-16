@@ -1,9 +1,9 @@
-"""P25 Fensterfamilie als EIGENE Bloecke (Lord 15.12.: Fenster/Tueren/Tore nie Wandbloecke mit Oeffnung), Koordinator 16.12.:
-unabhaengig vom Wandmaterial, Laibung als ein Slot `ls_laibung*`, den der Lader (WandsetStein.LaibungBelegen) beim Platzieren mit dem Material des
-Nachbar-Wandblocks belegt (Klinker-Atlas mit Welt-Steinwahl, Stahlbeton-Schalung); ohne Nachbar bleibt Putz.
-Block 1 m dick (z -0,5..0,5), Oeffnung 0,14 m Rand, Blendrahmen 6,5 cm bei z = 0,17 (ca. 1/3 der Wanddicke von aussen), Fensterbank aussen/innen im Laibungs-Slot.
-IDs: ls_block_fenster_<holz|pvc>_<bauart>_<w>x1[_<zustand>]; 1x1: einfluegel, sprossen, oberlicht, fest; 2x1: zweifluegel, zweifluegel_sprossen, schiebe, fest.
-Aufruf: python p25_fenster_block.py <ausgabeordner>"""
+"""P25 Fensterfamilie als EIGENE Bloecke im 1-m-Raster (Lord 16.12. 08:23/08:24): der Fensterblock ist die Oeffnung. Er misst genau w x h ganze
+Bloecke, der Blendrahmen sitzt an den Zellkanten, im Fensterblock ist KEIN Mauerwerk. Laibung = Stirnseiten der Nachbar-Wandbloecke, der Sturz ist
+ein eigener Block (ls_block_sturz_<w>x1, Grenadierschicht unten; Material vom Nachbarblock ueber den Slot `ls_laibung*`).
+Sohlbank aussen (bis 5 cm vor der Wandflaeche) und Fensterbank innen liegen im unteren Rand der Zelle.
+IDs: ls_block_fenster_<holz|pvc>_<bauart>_<w>x<h>[_<lage>][_<zustand>]; Lagen ohne Suffix (bisherige Ebene), _mitte, _vorn, _hinten.
+Aufruf: python p25_fenster_block.py <ausgabeordner> [alt,mitte,vorn,hinten]"""
 import os, sys, copy
 import p22_fenster as F
 import p24_fenster_wand as WD
@@ -43,34 +43,80 @@ def rumpf(m, L, LS, PL, w, h, gx, y0, y1, zsplit, e=0.005):
     m.box(LS, -w / 2, w / 2, h - 0.25, h, 0.49, 0.5, ch=0.0)
 
 
-def sohlbank(m, L, hx0, hx1, y0, z_von, z_bis):
-    """Sohlbank vorstehend mit Tropfkante: oberer Stein 4,5 cm, darunter schmalerer Absatz 3 cm (Schattenfuge)."""
-    m.box(L, hx0 - 0.04, hx1 + 0.04, y0 - 0.045, y0 + 0.012, z_von, z_bis, ch=0.004, col=False)
-    m.box(L, hx0 - 0.03, hx1 + 0.03, y0 - 0.075, y0 - 0.045, z_von, z_bis - 0.025, ch=0.002, col=False)
+YB = 0.045      # Unterkante Blendrahmen: darunter liegen Sohlbank und Fensterbank
 
 
-def bauen(material, stil, w, zust, lage="alt"):
+def baenke(m, w, zoff, stein):
+    """Fensterbank innen (Kunststein, gefast) und Sohlbank aussen (Kunststein bei Holz, Alu-Blech mit Abkantung sonst), beide genau zellbreit."""
+    B = copy.copy(C.mat("Concrete034", 1.0, "heil", (214, 208, 196), name="ls_fensterbank_innen", strength=0.4)); B.name = "ls_fensterbank_innen"; B.noatlas = True
+    zf0, zf1 = zoff - 0.07, zoff + 0.065
+    x0, x1 = -w / 2, w / 2
+    m.box(B, x0, x1, YB - 0.032, YB, max(-0.52, min(zf0 - 0.04, -0.47)), zf0 + 0.01, ch=0.005, col=False)
+    if stein:
+        S = copy.copy(C.mat("Concrete034", 1.0, "heil", (168, 162, 152), name="ls_sohlbank_stein", strength=0.7)); S.name = "ls_sohlbank_stein"; S.noatlas = True
+        m.box(S, x0, x1, 0.0, YB, zf1 - 0.01, 0.55, ch=0.006, col=False)
+    else:
+        A = copy.copy(C.flach((150, 154, 158), "ls_sohlbank_alu", 0.35)); A.noatlas = True
+        m.box(A, x0, x1, YB - 0.012, YB, zf1 - 0.01, 0.55, ch=0.002, col=False)
+        m.box(A, x0, x1, 0.0, YB, 0.538, 0.55, ch=0.002, col=False)
+
+
+def teilung(m, material, w, h, zust, zoff, sprossen):
+    """Grosse Fenster: Pfosten an jeder Blockgrenze, Riegel ab 2 Bloecken Hoehe, wahlweise Sprossen je Feld."""
+    R = F.mats(material, zust, seed=3)["RAHMEN"]
+    z0, z1 = zoff - 0.05, zoff + 0.065
+    ys = [YB + 0.05, h - 0.05]
+    for k in range(1, w):
+        x = -w / 2 + k
+        m.box(R, x - 0.035, x + 0.035, ys[0], ys[1], z0, z1, ch=0.004, col=False)
+    if w == 1 and h >= 3:                                    # Treppenhaus: Riegel an jeder Blockgrenze
+        for k in range(1, h):
+            m.box(R, -w / 2 + 0.05, w / 2 - 0.05, k - 0.035, k + 0.035, z0, z1 - 0.004, ch=0.004, col=False)
+        if sprossen: m.box(R, -0.011, 0.011, ys[0], ys[1], zoff - 0.004, zoff + 0.022, ch=0.002, col=False)
+        return
+    if h >= 2:
+        ym = h - 0.62
+        m.box(R, -w / 2 + 0.05, w / 2 - 0.05, ym - 0.033, ym + 0.033, z0, z1 - 0.004, ch=0.004, col=False)
+    if sprossen:
+        oben = h - 0.62 if h >= 2 else ys[1]
+        for k in range(w):
+            x = -w / 2 + k + 0.5
+            m.box(R, x - 0.011, x + 0.011, ys[0], ys[1], zoff - 0.004, zoff + 0.022, ch=0.002, col=False)
+        y = ys[0] + (oben - ys[0]) / 2
+        m.box(R, -w / 2 + 0.05, w / 2 - 0.05, y - 0.011, y + 0.011, zoff - 0.004, zoff + 0.022, ch=0.002, col=False)
+
+
+def bauen(material, stil, w, zust, lage="alt", h=1):
     zoff = LAGEN[lage]
-    gx = w / 2 - 0.25                                     # Oeffnungskante auf dem Raster; 25 cm Auflager = 1 Stein ueber die Oeffnung hinaus (Sturz)
-    geo = (-gx, gx, 1.0 / 6, 0.75)                        # Unterkante 2 Lagen, Oberkante 9 Lagen, darueber 0,25 m Sturz (3 Lagen)
-    name, wm, blatts, part_t, anims, extras = F.bauen(material, stil, w, zust, geo=geo, zoff=zoff)
-    if lage != "alt":
-        name = name.replace("_%dx1" % w, "_%dx1_%s" % (w, lage), 1) if zust == "heil" else name.replace("_%dx1_" % w, "_%dx1_%s_" % (w, lage), 1)
-    m = Mesh(); L = laibung(zust != "heil"); LS = laibung(zust != "heil", sturz=True); e = 0.005
-    hx0, hx1, hy0, hy1 = -gx - e, gx + e, geo[2] - e, geo[3] + e
-    zf0, zf1 = zoff - 0.05, zoff + 0.075                  # Rahmentiefe
-    PL = innenputz(zust != "heil")
-    rumpf(m, L, LS, PL, w, 1.0, gx, geo[2], geo[3], zoff)
-    if lage in ("alt", "mitte", "hinten"): sohlbank(m, L, hx0, hx1, hy0, min(zf1 - 0.02, 0.44) if lage != "hinten" else zf1 - 0.01, 0.55)           # aussen
-    if lage == "vorn": sohlbank(m, L, hx0, hx1, hy0, 0.44, 0.55)                    # vorn bündig: nur kleiner Ueberstand aussen
-    if lage in ("alt", "mitte", "vorn"): m.box(PL, hx0, hx1, hy0, hy0 + 0.03, -0.6, zf0 + 0.02, ch=0.004, col=False)         # innere Fensterbank (Innenputz)
+    geo = (-w / 2, w / 2, YB, float(h))                                     # Rahmen fuellt die Zelle
+    name, wm, blatts, part_t, anims, extras = F.bauen(material, "glas" if stil.startswith("band") else stil, w, zust, geo=geo, zoff=zoff, tag="%s_%s_%dx%d_%s" % (material, stil, w, h, zust),
+                                                      sill_z=(0.09, min(0.2, 0.54 - zoff)))
+    name = "ls_block_fenster_%s_%s_%dx%d%s%s" % (material, stil, w, h, "" if lage == "alt" else "_" + lage, "" if zust == "heil" else "_" + zust)
+    m = Mesh()
     WD.merge(m, wm)
-    extras = dict(extras, art="fenster", lage=lage, laibung_slot="ls_laibung", wandmaterial="vom Lader (Nachbarblock), ersatzweise Putz", breite_m=w, hoehe_m=1.0)
+    if stil in ("band", "band_sprossen") and zust != "ausgerissen": teilung(m, material, w, h, zust, zoff, stil == "band_sprossen")
+    if zust != "ausgerissen": baenke(m, w, zoff, material == "holz")
+    extras = dict(extras, art="fenster", lage=lage, raster=[w, h], breite_m=w, hoehe_m=h)
     return name, m, blatts, part_t, anims, extras
 
 
-def schreiben(material, stil, w, zust, lage="alt"):
-    name, m, blatts, part_t, anims, extras = bauen(material, stil, w, zust, lage)
+def sturz(w, verw):
+    """Sturzblock w x 1 x 1: Mauerkoerper mit Grenadierschicht (0,25 m) unten, aussen Laibungs-Slot (Nachbar-Wandmaterial), innen Innenputz."""
+    m = Mesh(); L = laibung(verw); LS = laibung(verw, sturz=True); PL = innenputz(verw)
+    m.box(L, -w / 2, w / 2, 0.0, 1.0, 0.0, 0.49, ch=0.0)
+    m.box(L, -w / 2, w / 2, 0.25, 1.0, 0.49, 0.5, ch=0.0)
+    m.box(PL, -w / 2, w / 2, 0.0, 1.0, -0.5, 0.0, ch=0.0)
+    m.box(LS, -w / 2, w / 2, 0.0, 0.25, 0.49, 0.5, ch=0.0)
+    return "ls_block_sturz_%dx1%s" % (w, "_verwittert" if verw else ""), m
+
+
+GROESSEN = {(1, 1): ("einfluegel", "sprossen", "oberlicht", "fest"), (2, 1): ("zweifluegel", "zweifluegel_sprossen", "schiebe", "fest"),
+            (1, 2): ("einfluegel", "sprossen", "oberlicht", "fest"), (2, 2): ("zweifluegel", "zweifluegel_sprossen", "fest"),
+            (3, 1): ("band", "band_sprossen"), (1, 3): ("band", "band_sprossen"), (3, 2): ("band", "band_sprossen"), (3, 3): ("band", "band_sprossen"), (4, 3): ("band", "band_sprossen")}
+
+
+def schreiben(material, stil, w, zust, lage="alt", h=1):
+    name, m, blatts, part_t, anims, extras = bauen(material, stil, w, zust, lage, h)
     os.environ["LS_COLNAME"] = "-col" if blatts else "-colonly"
     r = write_glb(os.path.join(OUT, name + ".glb"), name, m, parts=blatts or None, part_t=part_t or None, anims=anims or None, extras=extras)
     os.environ["LS_COLNAME"] = "-colonly"; return r
@@ -78,12 +124,17 @@ def schreiben(material, stil, w, zust, lage="alt"):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True); n = 0
-    for w in (1, 2):
+    for (w, h), stile in GROESSEN.items():
         for mat in ("holz", "pvc"):
-            for st in F.STILE[w]:
+            for st in stile:
                 for z in F.ZUSTAENDE:
                     for lg in (LAGEN_AUS if LAGEN_AUS else ("alt",)):
+                        if lg == "alt" and (h > 1 or w > 2): continue                                   # neue Groessen nur mit Einbaulage
                         if lg != "alt" and z not in ("heil", "gesprungen", "zerbrochen"): continue      # Einbaulagen: 3 Zustaende (Repo-Groesse)
-                        r = schreiben(mat, st, w, z, lg); n += 1
-                        print(r["name"], r["dreiecke"], "Dreiecke", round(r["bytes"] / 1e3), "KB", flush=True)
+                        r = schreiben(mat, st, w, z, lg, h); n += 1
     print(n, "Fenster")
+    for w in range(1, 6):
+        for verw in (False, True):
+            name, m = sturz(w, verw); os.environ["LS_COLNAME"] = "-colonly"
+            write_glb(os.path.join(OUT, name + ".glb"), name, m, extras=dict(art="sturz", breite_m=w, hoehe_m=1, raster=[w, 1]))
+    print(10, "Stuerze")

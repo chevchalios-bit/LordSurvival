@@ -304,7 +304,7 @@ def bretter(m, M, x0, x1, y0, y1, rng, n=3):
             m.xform(mk, rot_z(ang), ((x0 + x1) / 2, yc, 0.095))
 
 
-def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None, fw=None):
+def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None, fw=None, sill_z=None):
     """-> (name, mesh, parts, part_t, anims, empties, extras)"""
     name = "ls_block_fenster_%s_%s_%dx1%s" % (material, stil, w, "" if zust == "heil" else "_" + zust)
     import zlib
@@ -388,7 +388,7 @@ def bauen(material, stil, w, zust, geo=None, zoff=0.0, tag=None, fw=None):
             pass
     # Zustandsdetails
     if zust == "gesprungen": risse(m, M, ix0 + 0.02, ix1 - 0.02, iy0 + 0.02, iy1 - 0.02, rng)
-    if kaputt: scherben(m, M, ix0, ix1, iy0, iy1, rng, dichte=1.0 if zust != "zugenagelt" else 0.6, sill_y=(y0 if geo else YS), sill_z=((0.12, 0.36) if geo else (0.02, 0.12)))
+    if kaputt: scherben(m, M, ix0, ix1, iy0, iy1, rng, dichte=1.0 if zust != "zugenagelt" else 0.6, sill_y=(y0 if geo else YS), sill_z=(sill_z or ((0.12, 0.36) if geo else (0.02, 0.12))))
     if zust == "zugenagelt": bretter(m, M, x0, x1, y0, y1, rng)
     if zoff:
         m.xform(alles(m), None, (0, 0, zoff)); part_t = {k: (v[0], v[1], v[2] + zoff) for k, v in part_t.items()}
