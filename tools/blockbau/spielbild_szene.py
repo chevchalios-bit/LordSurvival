@@ -20,9 +20,10 @@ put("krone_ecke", 0, 3, 0)
 for k in (1, 2): put("krone", 0, 3, -k, 90)
 # B: Innenecke: Wand E (+z) ab x=7, Wand F (+x-Flaeche) bei x=6 Richtung Betrachter
 for j in range(3):
-    for x in (7, 8, 9): put("voll", x, j, 0, 0, "_v2" if (x + j) % 2 else "")
-    for k in (1, 2, 3): put("voll", 6, j, k, 90, "_v3" if (k + j) % 2 else "")
-for x in (7, 8, 9): put("krone", x, 3, 0)
+    for x in (6, 7, 8, 9): put("voll", x, j, 0, 0, "_v2" if (x + j) % 2 else "")      # Eckzelle (6,0) geschlossen: kein Spalt in der Innenecke
+    for k in (1, 2): put("voll", 6, j, k, 90, "_v3" if (k + j) % 2 else "")
+    put("stirn", 6, j, 3, 90)                                                         # freies Wandende mit echtem Verband
+for x in (6, 7, 8, 9): put("krone", x, 3, 0)
 for k in (1, 2, 3): put("krone", 6, 3, k, 90)
 # C: Giebel
 for j in range(3):

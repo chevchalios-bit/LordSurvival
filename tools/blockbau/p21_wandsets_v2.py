@@ -12,6 +12,7 @@ import cc0mat as C
 
 import glbbau
 glbbau.SEITEN[0] = True
+ENDK = [False]      # Klinker-Wandende: Stirnseite mit echtem Verband aus Koepfen/Laeufern wie die Aussenecke (Koordinator 16.12.)
 ZC = 0.490; RZ = 0.33                       # Mauerwerk-/Moertelflaeche, Hintermauerwerk-Ebene (Recess 16 cm)
 FEN = P.FENSTER
 FORMEN = ["voll", "krone", "sockel", "ende", "ecke", "krone_ecke", "giebel_links", "giebel_rechts", "giebel_spitze"]     # Lord 15.12. 20:06: Fenster sind eigene Bloecke, nicht Teil des Wandsets
@@ -123,9 +124,11 @@ def schnitt_mats(D, art):
     return D["SCHNITT"]
 
 
-def XPD(form, x1, kx1, D):
+def XPD(form, x1, kx1, D, x0=9.0):
     """Aussenecke: Stirnflaeche an der Ecke bekommt Moertelfarbe statt Schnittmaterial (Fugen im Relief sonst braun)."""
-    return {"xp": D["KERN"]} if form in ("ecke", "krone_ecke") and x1 >= kx1 - 1e-6 else {}
+    r = {"xp": D["KERN"]} if (form in ("ecke", "krone_ecke") or ENDK[0]) and x1 >= kx1 - 1e-6 else {}
+    if form == "stirn" and x0 <= -kx1 + 1e-6: r["xm"] = D["KERN"]
+    return r
 
 
 def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
@@ -134,28 +137,28 @@ def kern(m, D, art, y1, remF, remT, front_solid, form, zf=ZC):
     if ZELLEN:      # Hybrid-Bruch: Kernzellen = Hintermauerwerk-Ziegel, Ziegelinneres porös ohne Fugenzeichnung (Metallic 0, rau)
         kf = [C.flach(c, "ls_ziegelkern_%d" % i, 0.92, 0.0) for i, c in enumerate(((112, 64, 52), (98, 58, 48), (124, 74, 58), (88, 54, 46), (132, 118, 104)))]
         _kr = np.random.default_rng(7)
-    kx1 = ZC if form in ("ecke", "krone_ecke") else 0.5
+    kx1 = ZC if (form in ("ecke", "krone_ecke") or ENDK[0]) else 0.5
     for (a, b, xe) in grid_rows(art, y1):
         ym = (a + b) / 2
         cellsT = []; cellsF = []
         for k in range(len(xe) - 1):
             xm = (xe[k] + xe[k + 1]) / 2
-            if xm > kx1 + 1e-6: cellsT.append(False); cellsF.append(False); continue
+            if xm > kx1 + 1e-6 or (form == "stirn" and xm < -kx1 - 1e-6): cellsT.append(False); cellsF.append(False); continue
             t = remT(xm, ym); fr = remF(xm, ym)
             if GIE[0] and SHAPE[0]:                      # Giebel: Kernzelle nie ueber die Schraege hinaus (untere Ecke der Zelle gilt)
                 lo = xe[k] if "rechts" in FORM[0] else xe[k + 1] if "links" in FORM[0] else (xe[k] if xm < 0 else xe[k + 1])
                 if SHAPE[0](lo, b): t = True; fr = True
             cellsT.append(not t); cellsF.append(not fr)
         for (x0, x1) in runs(cellsT, xe):
-            fbox(m, dict(**XPD(form, x1, kx1, D), a=(kf[int(_kr.integers(5))] if ZELLEN else sch), zm=(kf[int(_kr.integers(5))] if ZELLEN else innen), zp=(kf[int(_kr.integers(5))] if ZELLEN else zp_base), yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else (kf[int(_kr.integers(5))] if ZELLEN else sch)), x0, min(x1, kx1), a, b, -0.5, RZ, col=False)
+            fbox(m, dict(**XPD(form, x1, kx1, D, x0), a=(kf[int(_kr.integers(5))] if ZELLEN else sch), zm=(kf[int(_kr.integers(5))] if ZELLEN else innen), zp=(kf[int(_kr.integers(5))] if ZELLEN else zp_base), yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else (kf[int(_kr.integers(5))] if ZELLEN else sch)), max(x0, -kx1 if form == 'stirn' else -9), min(x1, kx1), a, b, -0.5, RZ, col=False)
         if front_solid:
             for (x0, x1) in runs(cellsF, xe):
-                fbox(m, dict(**XPD(form, x1, kx1, D), a=(kf[int(_kr.integers(5))] if ZELLEN else sch), zm=(kf[int(_kr.integers(5))] if ZELLEN else None), zp=zp_front, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), x0, min(x1, kx1), a, b, RZ, zf, col=False)
+                fbox(m, dict(**XPD(form, x1, kx1, D, x0), a=(kf[int(_kr.integers(5))] if ZELLEN else sch), zm=(kf[int(_kr.integers(5))] if ZELLEN else None), zp=zp_front, yp=D.get('KRONE', sch) if b >= y1 - 1e-6 else sch), max(x0, -kx1 if form == 'stirn' else -9), min(x1, kx1), a, b, RZ, zf, col=False)
     # Kollision: ganzes Wandstueck, bei Durchbruch/Fenster zeilenweise
     for (a, b, xe) in grid_rows(art, y1):
         ym = (a + b) / 2
-        cellsT = [(not remT((xe[k] + xe[k + 1]) / 2, ym)) and (xe[k] + xe[k + 1]) / 2 < kx1 + 1e-6 for k in range(len(xe) - 1)]
-        for (x0, x1) in runs(cellsT, xe): m.cols.append(("box", (x0, min(x1, kx1), a, b, -0.5, ZC)))
+        cellsT = [(not remT((xe[k] + xe[k + 1]) / 2, ym)) and -kx1 - 1e-6 * (form != "stirn") - (9 if form != "stirn" else 0) < (xe[k] + xe[k + 1]) / 2 < kx1 + 1e-6 for k in range(len(xe) - 1)]
+        for (x0, x1) in runs(cellsT, xe): m.cols.append(("box", (max(x0, -kx1 if form == 'stirn' else -9), min(x1, kx1), a, b, -0.5, ZC)))
 
 
 # ---------------------------------------------------------------- Klinker
@@ -183,6 +186,8 @@ _RECENT = []
 def pickM(D, rng, i, xc):
     """Steinausschnitt waehlen: gleicher Ausschnitt nie innerhalb 2 Steinen (0,55 m) in derselben/Nachbarlage."""
     n = len(D["M"]); ok = [k for k in range(n) if not any(ki == k and abs(i - ci) <= 1 and abs(xc - xi) < 0.55 for ci, xi, ki in _RECENT[-60:])]
+    dk = [k for k in ok if D["MG"][k] == "dunkel" and any(D["MG"][ki] == "dunkel" and abs(i - ci) <= 2 and abs(xc - xi) < 0.42 for ci, xi, ki in _RECENT[-120:])]      # keine Dunkelstein-Ketten (schraege Reihen)
+    ok = [k for k in ok if k not in dk] or ok
     ok = ok if ok else list(range(n)); w = np.array([0.35 if D["MG"][k] == "dunkel" else 1.0 for k in ok]); k = int(rng.choice(ok, p=w / w.sum())); _RECENT.append((i, xc, k)); return D["M"][k]
 
 
@@ -558,6 +563,7 @@ VAR = [""]      # Geometrie-Variante (Lord 15.12.: je Familie 4-5 Varianten): ""
 
 
 def block(art, form, zust):
+    ENDK[0] = art == "klinker" and form in ("ende", "stirn")
     if form.startswith("schutt_"): return schutt_block(art, form, zust)
     name = f"ls_block_wandset_{art}_{form}{VAR[0]}_1x1" + ("" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
@@ -641,7 +647,7 @@ def block(art, form, zust):
     if art == "klinker":
         kern(m, D, art, y1, remF, remT, True, form)
         klinker_relief(m, D, rng, remF, remT, y0, y1)
-        if zust in ("beschaedigt", "zerstoert") and form in ("voll", "sockel", "ende", "krone") and y0 <= 0.0: schutt(m, D, rng, blobs[:1], n=7)
+        if zust in ("beschaedigt", "zerstoert") and form in ("voll", "sockel", "ende", "krone", "stirn") and y0 <= 0.0: schutt(m, D, rng, blobs[:1], n=7)
         if form != "ecke" or True: pass
     elif art in ("beton", "stahlbeton"):
         kern(m, D, "klinker", y1, remF, remT, True, form)
@@ -668,7 +674,7 @@ def block(art, form, zust):
         else:   # Rahmen ausgerissen: Fensterbank abgebrochen, Rahmenreste schief
             mk = m.mark(); m.box(sims, x0 - 0.05, x1 * 0.2, w0 - 0.045, w0 - 0.002, 0.44, 0.545, ch=0.006, col=False)
             m.xform(mk, p2.rot_z(-0.12), (0.0, 0.03, 0.0))
-    if form in ("ecke", "krone_ecke"):
+    if form in ("ecke", "krone_ecke") or ENDK[0]:
         mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((name + "x").encode()) & 0xFFFFFFF)
         if art == "klinker":
             ECK[0] = True; klinker_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, 0.0, 1.0); ECK[0] = False
@@ -676,6 +682,10 @@ def block(art, form, zust):
         elif art in ("beton", "stahlbeton"): beton_relief(m, D, rng2, lambda x, y: False, lambda x, y: False, [], 0.0, 1.0, zust, False)
         else: wb_ecke_winkel(m, D, zust)
         if art != "wellblech": m.xform(mk, p2.rot_y(math.pi / 2), (0.0, 0.0, 0.0))
+        if form == "stirn":          # freies Wandende: auch die Gegenseite (-X) bekommt Verband aus Koepfen/Laeufern
+            mk = m.mark(); rng3 = np.random.default_rng(zlib.crc32((name + "y").encode()) & 0xFFFFFFF)
+            ECK[0] = True; klinker_relief(m, D, rng3, lambda x, y: False, lambda x, y: False, 0.0, 1.0); ECK[0] = False
+            m.xform(mk, p2.rot_y(-math.pi / 2), (0.0, 0.0, 0.0))
         elif False: pass
     # Ortgang: Rollschicht aus hochkant gestellten Ziegeln (Klinker) bzw. Abdeckplatten mit Stossfugen (andere), ueber Mauerstufen
     if form.startswith("giebel_"):
@@ -722,12 +732,12 @@ def main():
 def _main_lauf():
     arten = [a for a in sys.argv[1:] if a in ("klinker", "holz", "wellblech", "beton", "stahlbeton")] or ["klinker", "holz", "wellblech"]
     for art in arten:
-        for form in FORMEN:
+        for form in FORMEN + (["stirn"] if art == "klinker" else []):
             for z in P.ZUST: block(art, form, z)
         if os.environ.get("LS_VARIANTEN", "1") == "1":
             for v in ("_v2", "_v3", "_v4"):
                 VAR[0] = v
-                for form in FORMEN:
+                for form in FORMEN + (["stirn"] if art == "klinker" else []):
                     for z in P.ZUST: block(art, form, z)
             VAR[0] = ""
         for form in TEILE:
