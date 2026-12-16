@@ -143,3 +143,6 @@ Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.
 ## Klinker-Wandsets heil (16.12.2026, Block-Bauer)
 - Im Repo und in den GLB (`ls_block_wandset_klinker_*`): nur CC0. Steinpool aus ambientCG Bricks101, Bricks005 und Bricks034 (1K-JPG, CC0 1.0, Freigabe durch Lord), Auswahl `tools/blockbau/steinpool_cc0.json`, Mörtel ambientCG Concrete034.
 - Lokales Overlay (nie im Git): Megascans Brick_Wall_uckneatfw und Dark_Brick_Wall_ucmlbhgg (Fab Standard License, Lords Konto), nur mit `LS_POOL=lokal`; Koordinaten `steinpool_uck.json`. Bricks097 (CC0) ist nicht mehr im Pool.
+
+### Nachtrag 16.12.2026 – Beton-Pool (Freigabe Lord 16.12. 06:43, Download durch Block-Bauer)
+ambientCG Concrete031, Concrete019, Concrete042A (CC0 1.0, keine Namensnennung nötig), 2K-JPG lokal unter `_quellen\texturen\ambientcg_cc0\neu_beton_16-12\`, 1K-Kopien in `entpackt\`. Verwendung: Pool für Beton/Stahlbeton (Sichtbeton, Altbeton), im GLB auf 512 px eingebettet. Ampel: grün. Wikimedia-Commons-Referenzfotos (Sichtbeton/Bretterschalung) liegen nur lokal unter `referenz`, nie im Repo.
