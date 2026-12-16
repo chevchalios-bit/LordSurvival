@@ -149,7 +149,7 @@ TEXTUR_QUELLE = {
     "ls_block_hallenleuchte_haengend": "cc0:eigene Lackkacheln aus polyhaven-Scans (Original-Texturen beim PC angefragt)",
     "ls_block_kfz_werkbank_rollschrank": "cc0:polyhaven/plywood, bench_vice_01, metal_toolbox + eigene Lackkacheln (Original-Texturen beim PC angefragt)",
     "ls_block_kfz_reifenregal": "cc0:polyhaven/old_tyre + eigene Lackkacheln (Original-Texturen beim PC angefragt)",
-    "ls_block_werkbank_rostig": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)",
+    "ls_block_werkbank_rostig": "fab-angeglichen:polyhaven/rusty_metal_02 (p49_texturen.py: Platte rot abgeplatzt, Beine grau; Messwerte HERKUNFT.md BB1)",
 }
 
 

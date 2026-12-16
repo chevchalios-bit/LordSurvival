@@ -11495,11 +11495,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11524,11 +11520,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11553,11 +11545,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11582,11 +11570,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11611,11 +11595,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11640,11 +11620,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11669,11 +11645,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11700,10 +11672,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11728,11 +11696,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11757,11 +11721,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11788,10 +11748,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11816,11 +11772,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11845,11 +11797,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11876,10 +11824,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11904,11 +11848,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11933,11 +11873,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11964,10 +11900,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11992,11 +11924,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -12021,11 +11949,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -12052,10 +11976,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -12790,9 +12710,9 @@
   "ls_block_werkbank_rostig_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_beschaedigt.glb",
    "masse_m": [
-    0.995,
-    0.849,
-    0.76
+    0.986,
+    0.835,
+    0.749
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -12801,7 +12721,7 @@
     "art": "werkbank",
     "stufe": 1
    },
-   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (p49_texturen.py: Platte rot abgeplatzt, Beine grau; Messwerte HERKUNFT.md BB1)"
   },
   "ls_block_werkbank_rostig_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1.glb",
@@ -12818,7 +12738,7 @@
     "art": "werkbank",
     "stufe": 1
    },
-   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (p49_texturen.py: Platte rot abgeplatzt, Beine grau; Messwerte HERKUNFT.md BB1)"
   },
   "ls_block_werkbank_rostig_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_verwittert.glb",
@@ -12834,14 +12754,14 @@
     "art": "werkbank",
     "stufe": 1
    },
-   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (p49_texturen.py: Platte rot abgeplatzt, Beine grau; Messwerte HERKUNFT.md BB1)"
   },
   "ls_block_werkbank_rostig_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    0.893,
-    0.982
+    0.83,
+    0.896
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -12851,7 +12771,7 @@
     "stufe": 1
    },
    "station_defekt": true,
-   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (vorlaeufig, Histogramm-Abgleich mit Fab Rusty_Metal_Workbench offen)"
+   "textur_quelle": "fab-angeglichen:polyhaven/rusty_metal_02 (p49_texturen.py: Platte rot abgeplatzt, Beine grau; Messwerte HERKUNFT.md BB1)"
   },
   "ls_block_reifenmontiermaschine_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2.glb",
@@ -13531,7 +13451,7 @@
   "ls_block_wuchtmaschine_rot_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2.glb",
    "masse_m": [
-    0.923,
+    0.933,
     1.328,
     0.943
    ],
@@ -13555,9 +13475,9 @@
   "ls_block_wuchtmaschine_rot_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_beschaedigt.glb",
    "masse_m": [
-    0.942,
-    1.336,
-    0.931
+    0.918,
+    1.34,
+    0.977
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -13579,7 +13499,7 @@
   "ls_block_wuchtmaschine_rot_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_verwittert.glb",
    "masse_m": [
-    0.923,
+    0.933,
     1.328,
     0.943
    ],
@@ -13603,9 +13523,9 @@
   "ls_block_wuchtmaschine_rot_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_zerstoert.glb",
    "masse_m": [
-    1.0,
-    1.249,
-    0.93
+    0.954,
+    1.098,
+    0.835
    ],
    "zustand": "zerstoert",
    "funktion": "station",
