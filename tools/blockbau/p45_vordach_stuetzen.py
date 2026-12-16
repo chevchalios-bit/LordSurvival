@@ -63,6 +63,17 @@ def mat(art, zust, fuss=False):
 
 STAERKE = {"heil": 0.3, "verwittert": 0.65, "beschaedigt": 0.85, "zerstoert": 1.0}
 SCHRAUB_Z = (0.085, 0.52, 0.885)
+SCHRAUB_J = (0, 3, 5, 8, 10)          # Wellenberge je Meter mit Schraube: Geometrie und Rost-Textur nutzen dieselben Stellen
+
+
+def schraub_x(a, b):
+    return [m_ + j / 13 for m_ in range(int(math.floor(a)) - 1, int(math.ceil(b)) + 1) for j in SCHRAUB_J if a + 0.015 < m_ + j / 13 < b - 0.015]
+
+
+def schrauben_reihen(R, zust, Y, a, b, zmax):
+    for x in schraub_x(a, b):
+        for z in SCHRAUB_Z:
+            if z < zmax(x) - 0.03: schraube(R, (x, Y(x, z) - 0.001, z), zust, 0.008)
 
 
 def blechfarbe(farbe, zust):
@@ -70,9 +81,10 @@ def blechfarbe(farbe, zust):
     (Hof + Laeufer gefaelleabwaerts), Traufkante, Tropfkante (v 0..0,013) und Ueberlappungsstoss. UV: u = x, v = z in Metern."""
     key = ("wb", farbe, zust)
     if key in _M: return _M[key]
-    h = W.wb_mat("verwittert" if farbe == "rost" else "heil", 0, tint=TINT[farbe], dach=True)
+    h = W.wb_mat("heil", 0, tint=TINT[farbe], dach=True)
     A, Nm, O = (np.asarray(Image.open(io.BytesIO(h.custom[i])).convert("RGB"), np.float32).copy() for i in range(3))
     n = A.shape[0]; L = STAERKE[zust]; st = ZNR[zust]
+    if farbe == "rost": L = min(1.0, L + 0.35); A = A * np.array((0.97, 0.93, 0.88), np.float32)     # die Rostfarbe altert am staerksten
     u = (np.arange(n)[None, :] + 0.5) / n; v = (np.arange(n)[:, None] + 0.5) / n
     fein = P._noise(8100, n, n, 160, 160); korn = P._noise(8101, n, n, 64, 64)
     lauf = P._noise(8102, n, n, 110, 4)
@@ -80,34 +92,37 @@ def blechfarbe(farbe, zust):
     rost = np.zeros((n, n), np.float32)
     rng = np.random.default_rng(8103)
     n1 = P._noise(8106, n, n, 90, 90) - 0.5; n2 = P._noise(8107, n, n, 34, 34) - 0.5
-    for j in range(13):
+    riss = np.clip((P._noise(8115, n, n, 60, 26) - 0.18) * 2.2, 0, 1)                 # Fahnen koernig, stellenweise unterbrochen
+    for j in SCHRAUB_J:
         for z in SCHRAUB_Z:
-            w = rng.random()
-            if w > 0.2 + 0.7 * L: continue
-            gr = rng.choice((0.35, 0.6, 1.0, 1.5), p=(0.3, 0.3, 0.28, 0.12))        # viele klein, wenige gross
-            du = (u - j / 13 + 0.5) % 1.0 - 0.5 + 0.022 * n2 + 0.010 * n1; dz = v - z + 0.026 * n1 * gr
-            r = (0.008 + 0.010 * L) * gr
-            off = rng.uniform(-0.6, 0.6) * r
-            d_ = np.hypot((du - off) * rng.uniform(0.9, 1.7), (dz - 0.5 * r) * np.where(dz > 0, rng.uniform(0.45, 0.75), 1.5))
-            hof = np.clip((r - d_ + 0.022 * n1 * gr + 0.010 * (fein - 0.5)) / 0.004, 0, 1) * rng.uniform(0.55, 1.0)
-            rost = np.maximum(rost, hof)
-            for _ in range(int(rng.integers(0, 3))):                                  # 0..2 duenne, krumme Laeufer
-                ln = (0.02 + 0.24 * rng.random() ** 1.6) * L; vers = rng.uniform(-0.8, 0.8) * r
-                t = np.clip(dz / max(ln, 1e-3), 0, 1)
-                br = (0.0022 + 0.0042 * rng.random() * gr) * (1 - 0.7 * t)
-                fahne = np.clip((br - np.abs(du - vers + 0.012 * n2 * t)) / 0.0022, 0, 1) * (dz > 0) * (dz < ln) * (1 - t) ** 0.4
-                rost = np.maximum(rost, fahne * rng.uniform(0.45, 0.9))
+            du = (u - j / 13 + 0.5) % 1.0 - 0.5; dz = v - z
+            stark = rng.uniform(0.45, 1.0)
+            # Kranz eng um den Schraubenkopf, ausgefranst und hangabwaerts gezogen
+            d_ = np.hypot(du + 0.007 * n2, (dz + 0.012 * n1) * np.where(dz > 0, 0.55, 1.35))
+            hof = np.clip((0.0125 + 0.004 * L + 0.012 * n1 - d_) / 0.004, 0, 1) * stark
+            # Fahne: vom Kopf ins Wellental, dann gefaelleabwaerts (+v)
+            seite = 1 if rng.random() < 0.5 else -1
+            ln = (0.08 + 0.34 * rng.random() ** 1.2) * (0.45 + 0.55 * L)
+            t = np.clip(dz / ln, 0, 1); ein = np.clip(dz / 0.035, 0, 1); ein = ein * ein * (3 - 2 * ein)
+            mitte = seite * (0.5 / 13) * ein + 0.006 * n2 * ein
+            br = (0.0085 + 0.0085 * rng.random() * L) * (1 - 0.6 * t)
+            fahne = np.clip((br - np.abs(du - mitte)) / 0.0045, 0, 1) * (dz > -0.004) * (dz < ln) * (1 - t) ** 0.35 * stark
+            fahne = fahne * (0.6 + 0.4 * np.maximum(riss, 1 - ein))
+            rost = np.maximum(rost, np.maximum(hof, fahne))
     lage = P._noise(8104, n, n, 11, 1); klein = P._noise(8108, n, n, 41, 1)          # entlang u: Nester und blanke Abschnitte
     da = np.clip((0.65 * lage + 0.35 * klein - (0.56 - 0.16 * L)) / 0.10, 0, 1)
-    saum = (0.004 + 0.045 * L * P._noise(8109, n, n, 57, 1) ** 2.2) * da + 0.022 * n1 * (da > 0.05)
+    tal = 0.5 - 0.5 * np.cos(2 * math.pi * 13 * u)                                    # 1 im Wellental: dort sammelt sich Wasser
+    saum = (0.003 + 0.045 * L * P._noise(8109, n, n, 57, 1) ** 2.2) * da * (0.35 + 1.1 * tal) + 0.022 * n1 * (da > 0.05)
     rost = np.maximum(rost, np.clip((v - (0.977 - saum)) / 0.005, 0, 1) * (v < 0.995) * da * np.clip(0.55 + 2.2 * (korn - 0.35), 0, 1))
     zunge = np.clip((P._noise(8110, n, n, 120, 1) - 0.72) / 0.12, 0, 1)                # einzelne Laeufer in die Traufe
     zl = 0.03 + 0.11 * L * P._noise(8111, n, n, 120, 1)
     rost = np.maximum(rost, zunge * da * np.clip(1 - (0.97 - v) / zl, 0, 1) * (v < 0.975) * 0.8)
     tda = np.clip((0.6 * P._noise(8112, n, n, 13, 1) + 0.4 * P._noise(8113, n, n, 47, 1) - (0.55 - 0.14 * L)) / 0.09, 0, 1)
     rost = np.maximum(rost, np.clip((0.017 - v) / 0.004, 0, 1) * tda * np.clip(0.5 + 2.5 * (korn - 0.35), 0, 1))  # Tropfkante
-    stoss = np.minimum(np.abs((u - 0.014 + 0.5) % 1.0 - 0.5), np.abs((u - 0.514 + 0.5) % 1.0 - 0.5))
-    if st: rost = np.maximum(rost, np.clip((0.0035 + 0.004 * L * korn - stoss) / 0.003, 0, 1) * np.clip(P._noise(8105, n, n, 2, 14) * 2.4 - 1.3 + L, 0, 1))
+    stoss = (u - 0.014 + 0.5) % 1.0 - 0.5 + 0.006 * n2                              # Ueberlappstoss: ein Stoss je Meter, unterbrochen
+    teil = np.clip((0.6 * P._noise(8105, n, n, 2, 9) + 0.4 * P._noise(8116, n, n, 3, 31) - (0.56 - 0.12 * L)) / 0.07, 0, 1)
+    breit = 0.002 + 0.016 * L * P._noise(8117, n, n, 3, 23) ** 2
+    rost = np.maximum(rost, np.clip((breit - np.abs(stoss + 0.3 * breit)) / 0.003, 0, 1) * teil * np.clip(0.6 + 2 * (korn - 0.35), 0, 1))
     rost = np.clip(rost * (0.62 + 0.55 * fein), 0, 0.92)
     ton = np.clip((P._noise(8114, n, n, 23, 23) - 0.5) * 2.4 + (korn - 0.5) * 0.9 + 0.45, 0, 1)[..., None]
     farb = (np.array((52, 32, 23), np.float32) * (1 - ton) + np.array((138, 74, 32), np.float32) * ton) * (0.8 + 0.4 * fein)[..., None]
@@ -157,11 +172,6 @@ def schraube(R, p, zust, r=0.010, achse=(0, 1, 0)):
     if ZNR[zust] and abs(a[2]) > 0.9:                                        # Rosthof + kurzer Laeufer unter Wandschrauben
         R.poly(mat("kante", zust), [p + a * 0.0012 + r * 1.9 * (math.cos(i * math.pi / 4) * u + math.sin(i * math.pi / 4) * v) for i in range(8)], hint=a)
         R.tri(mat("kante", zust), p + a * 0.0014 + (-r, -r, 0), p + a * 0.0014 + (r, -r, 0), p + a * 0.0014 + (0.002, -r - 0.012 * ZNR[zust] - 0.008, 0), hint=a)
-    elif ZNR[zust]:
-        h = math.sin(p[0] * 911.7 + p[2] * 377.3) * 43758.5; h -= math.floor(h)           # je Schraube anders, ohne Zufallsstrom
-        if h < 0.65:
-            R.poly(mat("kante", zust), [p + a * 0.0012 + r * (1.05 + 1.15 * abs(math.sin(h * 57 + i * 2.4))) * (math.cos(i * math.pi / 3.5) * u + math.sin(i * math.pi / 3.5) * v)
-                                        for i in range(7)], hint=a)
     R.poly(mat("dichtung", zust), [p + a * 0.002 + r * 1.5 * (math.cos(i * math.pi / 3) * u + math.sin(i * math.pi / 3) * v) for i in range(6)], hint=a)
     V4.rohr(R, mat("stuetze", zust), p + a * 0.002, p + a * 0.011, r, 6)
 
@@ -207,7 +217,7 @@ def blech(R, m, x0, x1, ze=None, dmg=None, z0=0.02, je=13 * 5, tropf=True):
 
 
 def pfette(R, m, x0, x1, c, fn=None, n=1):
-    t = ysh(c) - 0.017; b = t - 0.055; a, e = c - 0.025, c + 0.025
+    t = ysh(c) - 0.023; b = t - 0.055; a, e = c - 0.025, c + 0.025
     V4.strang(R, m, x0, x1, [(a, b), (e, b), (e, b + 0.012), (e - 0.006, b + 0.012), (e - 0.006, b + 0.006), (a + 0.006, b + 0.006),
                              (a + 0.006, t - 0.006), (e - 0.006, t - 0.006), (e - 0.006, t - 0.012), (e, t - 0.012), (e, t), (a, t)], fn=fn, n=n)
 
@@ -237,7 +247,7 @@ def konsole(R, zust, x, strebe=True, haengt=False):
 def rinne_vorn(R, m, x0, x1, fn=None, n=1, kappen=True):
     b, t = 0.792, 0.866
     V4.strang(R, m, x0, x1, [(0.926, b + 0.006), (0.932, b), (0.988, b), (0.994, b + 0.006), (0.994, t - 0.008), (0.988, t - 0.008),
-                             (0.988, b + 0.006), (0.932, b + 0.006), (0.932, t + 0.006), (0.926, t + 0.006)], fn=fn, n=n)
+                             (0.988, b + 0.006), (0.932, b + 0.006), (0.932, t - 0.004), (0.926, t - 0.004)], fn=fn, n=n)
     V4.strang(R, m, x0, x1, [(0.985, t - 0.012), (0.990, t - 0.017), (0.996, t - 0.017), (1.000, t - 0.012), (1.000, t - 0.006), (0.996, t - 0.001),
                              (0.990, t - 0.001), (0.985, t - 0.006)], fn=fn, n=n)
     if kappen:
@@ -321,15 +331,11 @@ def baue_vordach(k, w, farbe, form, seite):
         return 0.975 - (1 - d / 0.34) * (0.05 + 0.13 * (zacken[i] + (zacken[j] - zacken[i]) * (t - i)))
     Y = blech(R, bm, bx0, bx1, ze, dmg, je=13 * (4 if w > 3 else 5))
     # Laengsueberlappung der Tafeln (1 m)
-    for x in np.arange(x0 + 1.0, x1 - 0.5, 1.0):
+    for x in [float(i_) for i_ in range(-2, 3) if x0 + 0.1 < i_ < x1 - 0.1]:     # Stoss bei ganzen Metern, passend zur Textur
         blech(R, bm, x - 0.04, x + 0.014, dmg=lambda xx, z: dmg(xx, z) + 0.0045, je=13 * 5, z0=0.022)
     # Blechschrauben auf den Wellenbergen
-    anz = max(2, int(round(w / 0.19)))
-    for i in range(anz):
-        x = round((x0 + 0.05 + (w - 0.1) * i / (anz - 1)) * 13) / 13
-        if not bx0 + 0.015 < x < bx1 - 0.015: continue
-        for z in (0.085, 0.52, 0.885):
-            if st >= 1 and rng.random() < 0.06 * st * st: continue
+    for x in schraub_x(bx0, bx1):
+        for z in SCHRAUB_Z:
             if st == 2 and eck(x) > 0.55 and z > 0.5: continue
             schraube(R, (x, Y(x, z) - 0.001, z), zust, 0.008)
     # Kantenverschleiss Blechkante
@@ -391,7 +397,8 @@ def ruine(R, k, w, bm, rm, form, ax, sg):
         zk = rng.uniform(0, 1, 9)
         ze = lambda x, L=L, a=a, b=b, zk=zk: L - 0.15 * min(L, 0.6) * float(np.interp((x - a) / (b - a), np.linspace(0, 1, 9), zk))
         mk = R.mark()
-        blech(R, bm, a + 0.015, b - 0.015, ze, lambda x, z, a=a: -0.02 * math.sin(6 * z + 3 * x) * z, je=13 * 5, tropf=False)
+        Yb = blech(R, bm, a + 0.015, b - 0.015, ze, lambda x, z, a=a: -0.02 * math.sin(6 * z + 3 * x) * z, je=13 * 5, tropf=False)
+        schrauben_reihen(R, zust, Yb, a + 0.015, b - 0.015, ze)
         if haengt and j == (0 if sg < 0 else n - 1):                              # Rest der Rinne haengt an der Tafel
             y, z = ysh(L - 0.17) - 0.045, L - 0.17
             rinne_vorn(R, rm, a + 0.03, a + 0.03 + 0.66 * (b - a), fn=lambda p, y=y, z=z: p + np.array([0, y - 0.83, z - 0.96]))
@@ -424,8 +431,9 @@ def baue_truemmer(k, w):
     for i, (cx, cz, dreh, kipp) in enumerate(lagen):
         mk = R.mark(); zk = rng.uniform(0, 1, 9)
         ze = lambda x, zk=zk: 0.95 - 0.05 * float(np.interp(x, np.linspace(-bx, bx, 9), zk))
-        blech(R, zink, -bx, bx, ze, lambda x, z, i=i: -(ysh(z) - 0.9) + 0.07 * max(0.0, x - 0.1) ** 1.3 * (1 + 4 * z) * (0.4 + 0.6 * i)
+        Yt = blech(R, zink, -bx, bx, ze, lambda x, z, i=i: -(ysh(z) - 0.9) + 0.07 * max(0.0, x - 0.1) ** 1.3 * (1 + 4 * z) * (0.4 + 0.6 * i)
               + 0.018 * math.sin(5 * z + i) * (x + bx), z0=0.02, tropf=False)
+        schrauben_reihen(R, zust, Yt, -bx, bx, ze)
         R.xform(mk, None, (0, -0.9, -0.485))
         V4.drehen(R, mk, P.dreh_y(math.radians(dreh)) @ P.dreh_z(math.radians(kipp)), (0, 0, 0))
         R.xform(mk, None, (cx, 0.055 + 0.05 * i, cz))
@@ -563,22 +571,24 @@ def stauchfalte(R, m, rostm, dunkel, profil, yb, th, rb, ri):
     def achse(phi): return up * yb + d * rb * (1 - math.cos(phi)) + up * rb * math.sin(phi)
     nt = 16
     for um in querschnitte(profil):
-        amax = max(abs(x * d[0] + z * d[2]) for x, z in um); bmax = max(abs(x * e[0] + z * e[2]) for x, z in um)
+        amax = max(abs(x * d[0] + z * d[2]) for x, z in um)
         ringe = []
         for i in range(nt + 1):
             t = i / nt; phi = th * t; A = achse(phi); innen = d * math.cos(phi) - up * math.sin(phi); ring = []
+            druck = math.sin(math.pi * t) ** 1.3                                     # Querschnitt eingedrueckt: flach und oval
+            falte = 0.012 * math.exp(-((t - 0.28) / 0.12) ** 2) - 0.009 * math.exp(-((t - 0.50) / 0.10) ** 2) + 0.009 * math.exp(-((t - 0.72) / 0.12) ** 2)
             for x, z in um:
-                p = np.array((x, 0.0, z)); a = float(p @ d); b = float(p @ e); an = (max(a, 0.0) / max(amax, 0.03)) ** 0.3; bn = b / max(bmax, 0.03)
-                falte = 0.036 * math.exp(-((t - 0.24) / 0.15) ** 2) - 0.026 * math.exp(-((t - 0.52) / 0.11) ** 2) + 0.030 * math.exp(-((t - 0.80) / 0.14) ** 2)
-                bauch = 0.034 * (1 - 0.6 * an) * math.sin(math.pi * t) * bn
-                f = falte * 9.0 * (0.45 + 0.55 * an)                                 # Wulstkragen: Querschnitt weitet/schnuert, keine Spitzen
-                ring.append(A + innen * (a * (1 + f)) + e * (b * (1 + 0.8 * f) + 0.3 * bauch))
+                p = np.array((x, 0.0, z)); a = float(p @ d); b = float(p @ e); an = (max(a, 0.0) / max(amax, 0.03)) ** 0.5
+                r_ = math.hypot(a, b); rund = min(1.0, 0.062 / max(r_, 1e-6)); f_ = 1 - druck * (1 - rund)    # Ecken runden sich
+                a2 = a * f_ * (1 - (0.27 if a > 0 else 0.30) * druck) + falte * an
+                b2 = b * f_ * (1 + 0.50 * druck)
+                ring.append(A + innen * a2 + e * b2)
             ringe.append(ring)
         for i in range(nt):
             for j in range(len(um)):
                 k_ = (j + 1) % len(um); q = [ringe[i][j], ringe[i][k_], ringe[i + 1][k_], ringe[i + 1][j]]
-                mitte = sum(q) / 4; h = mitte - achse(th * (i + 0.5) / nt)
-                stoff = dunkel if i in (7, 8) and float(h @ d) > 0.005 else rostm if 3 <= i <= 12 and (float(h @ d) > 0.025 or (i * 5 + j) % 4 == 0) else m
+                mitte = sum(q) / 4; t_ = (i + 0.5) / nt; h = mitte - achse(th * t_); innen_ = d * math.cos(th * t_) - up * math.sin(th * t_)
+                stoff = rostm if abs(t_ - 0.5) < 0.08 and float(h @ innen_) > 0.012 else m
                 for tri in ((0, 1, 2), (0, 2, 3)):
                     R.tri(stoff, *[q[n_] for n_ in tri], hint=h, uvs=[((j + (n_ in (1, 2))) * 0.026, yb + 0.013 * (i + (n_ in (2, 3)))) for n_ in tri])
     return achse(th)
@@ -603,7 +613,7 @@ def baue_stuetze(k, profil, basis, kopf, form):
             z = 0.0 if profil == "rund" else rng.uniform(0.036, 0.046) if profil == "ipe" else rng.uniform(0.042, 0.05)
             R.quad(mat("kante", zust), (sx * r, y, z), (sx * r, y + L, z), (sx * r, y + L * 0.7, z + 0.006), (sx * r, y + L * 0.2, z + 0.005), hint=(sx, 0, 0))
     if form == "abgeknickt":
-        yb = 2.18; th = math.radians(62); rb = 0.14; ri = (math.sqrt(0.5), math.sqrt(0.5))
+        yb = 2.16; th = math.radians(60); rb = 0.14; ri = (math.sqrt(0.5), math.sqrt(0.5))
         unten(yb); abplatzer(yb - 0.1)
         ende = stauchfalte(R, m, mat("kante", zust), mat("dichtung", zust), profil, yb, th, rb, ri)
         L = H - 0.012 - yb - rb * th

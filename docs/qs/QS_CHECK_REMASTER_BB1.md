@@ -116,8 +116,8 @@ Merkmalliste (alt -> neu, gleiche Kamera, `bilder_remaster_bb1/tafel_vordach_p1.
 - [x] Konsolen: Wandplatte mit Knotenblech und Untergurt, Unterkante y 0,755, Bauhöhe 0,23 m wie im Original
 - [~] Rinne jetzt U-Profil mit Wulst wie p44; Blech endet in der Rinne statt darüber
 - [~] Rohrstütze mit runden Ecken (glatte Normalen), Rundteile an Stützen 32 Segmente; kleine Schrauben bleiben Sechskant
-- [x] Zustände: Rost nur an Schrauben (Hof + Läufer), Trauf- und Tropfkante, Überlappungsstoß und Stützenfuß, in die Texturen eingebacken (keine Flecken, keine Alpha-Blend-Geometrie); Heil leicht gebraucht
-- [x] `_abgeknickt`: Knick bei 2,18 m um 62 Grad in der Zellendiagonale mit Stauchfalte; bleibt in der Zelle (Original knickt bei 1,55 m stärker und ragt hinaus)
+- [x] Zustände: Rost gewachsen: Fahne von jeder Schraube ins Wellental hangabwärts, unterbrochen an Tropfkante und Überlappstoß, dazu Stützenfuß; Farbvariante rost = stärkste Stufe davon statt der alten runden Flecken, in die Texturen eingebacken (keine Flecken, keine Alpha-Blend-Geometrie); Heil leicht gebraucht
+- [x] `_abgeknickt`: Knick bei 2,16 m um 60 Grad in der Zellendiagonale als gestauchtes Profil (Querschnitt oval eingedrückt, Falte innen, weicher Bogen); bleibt in der Zelle (Original knickt bei 1,55 m stärker und ragt hinaus)
 - [x] `_truemmer`: Tafeln so groß wie im Original (ca. 1,0 x 0,92 m), in der Grundfläche, Rost an Kanten und Schraublöchern
 - [ ] Helligkeit passt nicht zum 3x1 aus p44 (dort dunkleres Zink und anthrazit): P1-Originaltextur hatte Vorrang
 - [x] Leistung: höchstens 8000 Dreiecke je Block (4x1 verwittert); Vorabprüfung 0 Fehler; `extras.textur_quelle` = selbst erzeugt, kein Fab/Megascans
