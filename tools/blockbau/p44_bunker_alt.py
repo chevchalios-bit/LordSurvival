@@ -40,13 +40,68 @@ def mats(v, zust):
     # stahlgrau = Scan grau; heil ruhiger, verwittert/zerstoert mit vollem Scan + zusaetzlichem Rost
     r = {"heil": 0.18, "verwittert": 0.4, "beschaedigt": 0.45, "zerstoert": 0.6}[zust]          # auch heil benutzt (Lord 18:35: Charakter, kein Neuzustand)
     m["lack"] = PH.mat("green_metal_rust", 2.0, name="ls_bunker_altlack_%s%s" % (v, "_" + zust if verw else ""), n=1024, metal=0.0, rough_add=0.1,
-                       tint=(78, 76, 48) if v == "oliv" else None, grau=0.0 if v == "oliv" else 0.92, dunkel=0.9 if v == "oliv" else 1.05, ruhig=0.0,
+                       tint=PH.MILITAER_OLIV if v == "oliv" else None, grau=0.0 if v == "oliv" else 0.92, dunkel=0.55 if v == "oliv" else 0.8, ruhig=0.0,
                        rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6)
     m["niet"] = PH.mat("metal_plate_02", 2.0, name="ls_bunker_niet", n=128, grau=0.8, dunkel=0.35)
-    m["gelb"] = PH.mat("blue_metal_plate", 2.5, name="ls_bunker_warn_gelb%s" % ("_alt" if verw else ""), tint=(214, 162, 30), ruhig=0.4, n=256, metal=0.0, flach=0.3,
+    m["gelb"] = PH.mat("blue_metal_plate", 2.5, name="ls_bunker_warn_gelb%s" % ("_alt" if verw else ""), tint=(214, 162, 30), ruhig=0.4, n=512, metal=0.0, flach=0.3,
                        rost_von="rusty_metal_02" if verw else None, rost=0.3, rost_fein=3, rost_ton=0.6)
-    m["schild"] = PH.farbe("ls_bunker_typenschild", (150, 148, 138), rough=0.5)
+    m["schild"] = PH.farbe("ls_bunker_typenschild_rand", (118, 116, 108), rough=0.55, metal=0.6)
+    m["schild_tex"] = typenschild()
     return m
+
+
+_SCHILD = {}
+def typenschild():
+    """Typenschild 2:1 mit eingeschlagener Schrift, Schmutz in den Kanten (eigene Textur, keine Fremdquelle)."""
+    if "m" in _SCHILD: return _SCHILD["m"]
+    import io
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    W, H = 512, 256; rng = np.random.default_rng(417)
+    base = np.full((H, W, 3), (118, 116, 106), np.float32)
+    base += rng.normal(0, 6, (H, W, 1))                                             # gebuersteter Grund
+    base += np.repeat(rng.normal(0, 4, (1, W, 1)), H, axis=0)
+    yy, xx = np.mgrid[0:H, 0:W]; rand = np.minimum.reduce([xx, W - 1 - xx, yy, H - 1 - yy]).astype(np.float32)
+    dreck = np.clip(1 - rand / 40.0, 0, 1) ** 1.5 * 0.55                           # Schmutz zum Rand
+    fleck = np.asarray(Image.fromarray((rng.random((16, 32)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    dreck = np.clip(dreck + (fleck - 0.6) * 0.5, 0, 0.75)
+    base = base * (1 - dreck[..., None]) + np.array((52, 46, 36), np.float32) * dreck[..., None]
+    im = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 34)
+    fn = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 22)
+    d.rectangle((10, 10, W - 11, H - 11), outline=(60, 58, 52), width=3)
+    d.text((W // 2, 46), "SCHUTZRAUMTUER", font=fb, fill=(38, 36, 32), anchor="mm")
+    for i, t in enumerate(("TYP SR-12  DRUCKSTUFE 3 bar", "Nr. 0417 / 1972", "NUR VON INNEN VERRIEGELN")):
+        d.text((W // 2, 104 + i * 40), t, font=fn, fill=(44, 42, 36), anchor="mm")
+    for x, y in ((24, 24), (W - 24, 24), (24, H - 24), (W - 24, H - 24)):
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(88, 84, 76), outline=(40, 38, 34))
+    a = np.asarray(im, np.float32)
+    kratz = np.zeros((H, W), np.float32)
+    for _ in range(40):
+        x0, y0 = rng.integers(0, W), rng.integers(0, H); L = rng.integers(10, 60); ang = rng.uniform(0, np.pi)
+        for t in np.linspace(0, 1, L):
+            xi, yi = int(x0 + np.cos(ang) * L * t), int(y0 + np.sin(ang) * L * t)
+            if 0 <= xi < W and 0 <= yi < H: kratz[yi, xi] = 1
+    a = a * (1 - 0.25 * kratz[..., None]) + 200 * 0.25 * kratz[..., None]
+    alb = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    hgt = np.asarray(alb.convert("L").filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
+    gx = np.gradient(hgt, axis=1) * 3; gy = np.gradient(hgt, axis=0) * 3
+    nz = 1 / np.sqrt(1 + gx * gx + gy * gy)
+    nm = np.stack([(-gx * nz * 0.5 + 0.5) * 255, (gy * nz * 0.5 + 0.5) * 255, nz * 255], 2).astype(np.uint8)
+    o = np.stack([np.full((H, W), 255.0), 120 + 110 * dreck, 170 * (1 - dreck)], 2).astype(np.uint8)
+    def jp(x):
+        b = io.BytesIO(); Image.fromarray(x) if not isinstance(x, Image.Image) else x
+        (x if isinstance(x, Image.Image) else Image.fromarray(x)).convert("RGB").save(b, "JPEG", quality=90); return b.getvalue()
+    from glbbau import Mat
+    m = Mat("ls_bunker_typenschild", "ls_bunker_typenschild", custom=(jp(alb), jp(nm), jp(o)), metal=1.0, rough=1.0, uv=1.0)
+    m.noatlas = True; _SCHILD["m"] = m; return m
+
+
+def schild(B, m, x0, x1, y0, y1, z):
+    """Schildkoerper + Vorderseite mit voller Textur (UV 0..1)."""
+    B.box(m["schild"], x0, x1, y0, y1, z, z + 0.004, ch=0.001, col=False)
+    zf = z + 0.0041; a, b, c, d = (x0, y0, zf), (x1, y0, zf), (x1, y1, zf), (x0, y1, zf)
+    B.tri(m["schild_tex"], a, b, c, hint=np.array((0, 0, 1.0)), uvs=[(0, 1), (1, 1), (1, 0)])
+    B.tri(m["schild_tex"], a, c, d, hint=np.array((0, 0, 1.0)), uvs=[(0, 1), (1, 0), (0, 0)])
 
 
 def niet(B, m, x, y, z, s, r=0.011):
@@ -89,7 +144,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
         for x in np.arange(xa + 0.14, xb - 0.1, 0.11):
             B.box(m["lack"], x - 0.02, x + 0.02, 0.18, H - 0.18, z - 0.002, z + 0.012, ch=0.006, col=False)
         handrad(B, m, (xa + xb) / 2, H * 0.48, z + 0.012, s, R=0.14, speichen=4)
-        B.box(m["schild"], (xa + xb) / 2 - 0.1, (xa + xb) / 2 + 0.06, H * 0.66, H * 0.66 + 0.07, z + 0.012, z + 0.016, ch=0.001, col=False)
+        schild(B, m, (xa + xb) / 2 - 0.15, (xa + xb) / 2 + 0.15, H * 0.66, H * 0.66 + 0.15, z + 0.012)
         for y in (0.3, H - 0.35):
             B.box(m["dunkel"], min(xband, xband + sg * 0.3), max(xband, xband + sg * 0.3), y - 0.05, y + 0.05, z, z + 0.022, ch=0.004, col=False)
         nietreihe(B, m, (xa + 0.04, 0.05, 0), (xb - 0.04, 0.05, 0), z, s, 0.12); nietreihe(B, m, (xa + 0.04, H - 0.05, 0), (xb - 0.04, H - 0.05, 0), z, s, 0.12)
@@ -115,6 +170,9 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
                 mk = B.mark(); B.box(m["lack"], -L / 2, L / 2, -0.02, 0.02, z - 0.004, z + 0.004, ch=0.0, col=False)
                 Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
                 B.xform(mk, Rz, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0.0))
+    if sg > 0:                                            # erster Fluegel: Typenschild im oberen Feld
+        xm = (xa + xb) / 2; yb = H * 0.74
+        schild(B, m, xm - 0.17, xm + 0.17, yb, yb + 0.17, z + 0.004)
     if sg < 0:                                            # zweiter Fluegel: Mittelleiste, Handrad, Querriegel ueber den Stoss
         B.box(m["dunkel"], xfrei - 0.06, xfrei + 0.07, 0.03, H - 0.03, z, z + 0.03, ch=0.006, col=False)
         nietreihe(B, m, (xfrei + 0.005, 0.1, 0), (xfrei + 0.005, H - 0.1, 0), z + 0.03, s, 0.16)

@@ -59262,7 +59262,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte_verwittert.glb",
@@ -59285,7 +59292,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte_beschaedigt.glb",
@@ -59308,7 +59322,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_mitte_zerstoert.glb",
@@ -59327,7 +59348,12 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn.glb",
@@ -59350,7 +59376,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn_verwittert.glb",
@@ -59373,7 +59406,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn_beschaedigt.glb",
@@ -59396,7 +59436,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_vorn_zerstoert.glb",
@@ -59415,7 +59462,12 @@
     0.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten.glb",
@@ -59438,7 +59490,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten_verwittert.glb",
@@ -59461,7 +59520,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten_beschaedigt.glb",
@@ -59484,7 +59550,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_sicherheitstuer_bunker_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2_hinten_zerstoert.glb",
@@ -59503,7 +59576,12 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_sicherheitstuer_bunker_1x2": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_sicherheitstuer_bunker_1x2.glb",
@@ -59526,7 +59604,14 @@
     0.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.763
   },
   "ls_block_bunkertuer_doppel_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte.glb",
@@ -59549,7 +59634,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertuer_doppel_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte_verwittert.glb",
@@ -59572,7 +59664,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertuer_doppel_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte_beschaedigt.glb",
@@ -59595,7 +59694,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertuer_doppel_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_mitte_zerstoert.glb",
@@ -59614,7 +59720,12 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertuer_doppel_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn.glb",
@@ -59637,7 +59748,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.193
   },
   "ls_block_bunkertuer_doppel_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn_verwittert.glb",
@@ -59660,7 +59778,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.193
   },
   "ls_block_bunkertuer_doppel_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn_beschaedigt.glb",
@@ -59683,7 +59808,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.193
   },
   "ls_block_bunkertuer_doppel_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_vorn_zerstoert.glb",
@@ -59702,7 +59834,12 @@
     1.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertuer_doppel_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten.glb",
@@ -59725,7 +59862,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertuer_doppel_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten_verwittert.glb",
@@ -59748,7 +59892,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertuer_doppel_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten_beschaedigt.glb",
@@ -59771,7 +59922,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertuer_doppel_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2_hinten_zerstoert.glb",
@@ -59790,7 +59948,12 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertuer_doppel_2x2": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertuer_doppel_2x2.glb",
@@ -59813,7 +59976,14 @@
     1.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.21
   },
   "ls_block_bunkertor_doppel_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte.glb",
@@ -59836,7 +60006,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte_verwittert.glb",
@@ -59859,7 +60036,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte_beschaedigt.glb",
@@ -59882,7 +60066,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_mitte_zerstoert.glb",
@@ -59901,7 +60092,12 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertor_doppel_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn.glb",
@@ -59924,7 +60120,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.693
   },
   "ls_block_bunkertor_doppel_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn_verwittert.glb",
@@ -59947,7 +60150,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.693
   },
   "ls_block_bunkertor_doppel_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn_beschaedigt.glb",
@@ -59970,7 +60180,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.693
   },
   "ls_block_bunkertor_doppel_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_vorn_zerstoert.glb",
@@ -59989,7 +60206,12 @@
     2.598,
     1.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertor_doppel_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten.glb",
@@ -60012,7 +60234,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten_verwittert.glb",
@@ -60035,7 +60264,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten_beschaedigt.glb",
@@ -60058,7 +60294,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2_hinten_zerstoert.glb",
@@ -60077,7 +60320,12 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertor_doppel_3x2": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x2.glb",
@@ -60100,7 +60348,14 @@
     2.598,
     1.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte.glb",
@@ -60123,7 +60378,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte_verwittert.glb",
@@ -60146,7 +60408,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte_beschaedigt.glb",
@@ -60169,7 +60438,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_mitte_zerstoert.glb",
@@ -60188,7 +60464,12 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertor_doppel_3x3_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn.glb",
@@ -60211,7 +60492,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.693
   },
   "ls_block_bunkertor_doppel_3x3_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn_verwittert.glb",
@@ -60234,7 +60522,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.693
   },
   "ls_block_bunkertor_doppel_3x3_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn_beschaedigt.glb",
@@ -60257,7 +60552,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.693
   },
   "ls_block_bunkertor_doppel_3x3_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_vorn_zerstoert.glb",
@@ -60276,7 +60578,12 @@
     2.598,
     2.87
    ],
-   "aufschlag": "aussen"
+   "aufschlag": "aussen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertor_doppel_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten.glb",
@@ -60299,7 +60606,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten_verwittert.glb",
@@ -60322,7 +60636,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten_beschaedigt.glb",
@@ -60345,7 +60666,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   },
   "ls_block_bunkertor_doppel_3x3_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3_hinten_zerstoert.glb",
@@ -60364,7 +60692,12 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "clips": [],
+   "zustand_info": "oberes Band abgesprengt, Fluegel abgesackt und verkantet, Beulen"
   },
   "ls_block_bunkertor_doppel_3x3": {
    "pfad": "res://assets/neue_bloecke/bb2/bunker_alt/ls_block_bunkertor_doppel_3x3.glb",
@@ -60387,7 +60720,14 @@
     2.598,
     2.87
    ],
-   "aufschlag": "innen"
+   "aufschlag": "innen",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.705
   }
  }
 }
