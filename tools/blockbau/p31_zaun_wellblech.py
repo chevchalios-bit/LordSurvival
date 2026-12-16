@@ -62,18 +62,13 @@ def blech(M, mat, kachel, n, amp, x0, x1, y0, y1l, y1r, z, rng, delle=None, loch
         if delle: zz += delle(x, y)
         return np.array([x, y, zz]), y
     for off, sgn in ((0.0, 1.0), (-0.0009, -1.0)):
-        for i in range(nx):
-            for j in range(ny):
-                ta, tb = j / ny, (j + 1) / ny
-                if loch and loch((xs[i] + xs[i + 1]) / 2, y0 + (ta + tb) / 2 * (y1l - y0)): continue
-                q = [p(xs[i], ta, off), p(xs[i + 1], ta, off), p(xs[i + 1], tb, off), p(xs[i], tb, off)]
-                pts = [a for a, _ in q]
-                uvs = [((pp[0]) / kachel + du, -(yy / kachel + dv)) for pp, yy in q]
-                nn = np.cross(pts[1] - pts[0], pts[3] - pts[0]); l = np.linalg.norm(nn)
-                if l < 1e-12: continue
-                nn /= l
-                if nn[2] * sgn < 0: pts = pts[::-1]; uvs = uvs[::-1]; nn = -nn
-                M._add(mat, pts, [nn] * 4, uvs)
+        P_ = []; UV_ = []; skip = False
+        for j in range(ny + 1):
+            rowp = []; rowu = []
+            for i in range(nx + 1):
+                pp, yy = p(xs[i], j / ny, off); rowp.append(pp); rowu.append((pp[0] / kachel + du, -(yy / kachel + dv)))
+            P_.append(rowp); UV_.append(rowu)
+        M.gitter(mat, P_, UV_, hint=np.array([0, 0, sgn]))
     M.cols.append(("box", (x0, x1, y0, max(y1l, y1r), z - 0.02, z + 0.02)))
 
 

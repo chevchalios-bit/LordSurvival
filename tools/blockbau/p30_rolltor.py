@@ -124,19 +124,15 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
             for side, off, hint in ((1, 0.0, 1.0), (-1, -V["dicke"], -1.0)):
                 if side < 0 and not rueck: continue
                 mt = (m["unten"][min(i, len(m["unten"]) - 1)] if i < len(m["unten"]) else m["panzer"]) if side > 0 else m["rueck"]   # unterste Lamellen: Spritzwasser/Schmutz
-                for a in range(len(xx) - 1):
-                    for k in range(len(ts) - 1):
-                        pts = []; uvs = []
-                        for (xa, tk) in ((xx[a], k), (xx[a + 1], k), (xx[a + 1], k + 1), (xx[a], k + 1)):
-                            y = yb + ts[tk] * P; z = zs[tk] + off
-                            if delle: z += delle(xa, y)
-                            pts.append(np.array([xa, y, z]))
-                            uvs.append((xa / kachel, -((i + ts[tk]) / m["n"] + ph)))
-                        n_ = np.cross(pts[1] - pts[0], pts[3] - pts[0]); l_ = np.linalg.norm(n_)
-                        if l_ < 1e-12: continue
-                        n_ = n_ / l_
-                        if n_[2] * hint < 0: pts = pts[::-1]; uvs = uvs[::-1]; n_ = -n_
-                        M._add(mt, pts, [n_] * 4, uvs)
+                P_ = []; UV_ = []
+                for tk in range(len(ts)):
+                    rowp = []; rowu = []
+                    for xa in xx:
+                        y = yb + ts[tk] * P; z = zs[tk] + off
+                        if delle: z += delle(xa, y)
+                        rowp.append((xa, y, z)); rowu.append((xa / kachel, -((i + ts[tk]) / m["n"] + ph)))
+                    P_.append(rowp); UV_.append(rowu)
+                M.gitter(mt, P_, UV_, hint=np.array([0, 0, hint]))
     return nl
 
 

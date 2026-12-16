@@ -75,6 +75,21 @@ class Mesh:
         d.setdefault("C", []).extend([self._bid] * len(ps)); d.setdefault("S", []).extend([self._stone] * len(ps))
         d["P"].extend([tuple(map(float, p)) for p in ps]); d["N"].extend([tuple(map(float, n)) for n in ns]); d["T"].extend(uvs)
         for k in range(1, len(ps) - 1): d["I"].extend([i, i + k, i + k + 1])
+    def gitter(self, mat, P, UV, hint=None):
+        """Flaechenraster mit geteilten Eckpunkten (P: [nv][nu][3], UV: [nv][nu][2]) und glatten Normalen (Block-Bauer 2, 16.12.):
+        ein Viertel der Punkte gegenueber Einzelvierecken, weiche Lamellen-/Sickenprofile. hint: Normalen zeigen in diese Richtung."""
+        P = np.asarray(P, float); UV = np.asarray(UV, float); nv, nu = P.shape[:2]
+        du = np.gradient(P, axis=1); dv = np.gradient(P, axis=0)
+        N = np.cross(du, dv); l = np.linalg.norm(N, axis=2, keepdims=True); N = N / np.maximum(l, 1e-12)
+        flip = hint is not None and float(np.sum(N[..., 0] * hint[0] + N[..., 1] * hint[1] + N[..., 2] * hint[2])) < 0
+        if flip: N = -N
+        d = self._p(mat); i0 = len(d["P"]); self._bid += 1
+        d["P"].extend([tuple(map(float, p)) for p in P.reshape(-1, 3)]); d["N"].extend([tuple(map(float, n)) for n in N.reshape(-1, 3)])
+        d["T"].extend([tuple(map(float, t)) for t in UV.reshape(-1, 2)]); d["C"].extend([self._bid] * (nu * nv)); d["S"].extend([self._stone] * (nu * nv))
+        for j in range(nv - 1):
+            for i in range(nu - 1):
+                a, b, c, e = i0 + j * nu + i, i0 + j * nu + i + 1, i0 + (j + 1) * nu + i + 1, i0 + (j + 1) * nu + i
+                d["I"].extend([a, c, b, a, e, c] if flip else [a, b, c, a, c, e])
     def poly(self, mat, pts, hint=None):
         pts = [np.asarray(p, float) for p in pts]
         for k in range(1, len(pts) - 1): self.tri(mat, pts[0], pts[k], pts[k + 1], hint)
@@ -331,6 +346,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
         accs.append(a); return len(accs) - 1
     img_idx = {}
     def add_tex(data, key):
+        key = key.rsplit("_", 1)[-1] + __import__("hashlib").md5(data).hexdigest()       # gleiche Bilddaten nur einmal einbetten (z. B. gleiche Normalkarte in mehreren Materialien)
         if key in img_idx: return img_idx[key]
         v = add_view(data); images.append(dict(bufferView=v, mimeType="image/jpeg", name="t" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + key.rsplit("_", 1)[-1][:1])); textures.append(dict(source=len(images) - 1, sampler=0))
         img_idx[key] = len(textures) - 1; return img_idx[key]
