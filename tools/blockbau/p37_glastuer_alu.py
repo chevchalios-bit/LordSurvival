@@ -60,21 +60,89 @@ def aufkleber(verw):
     return m
 
 
+_GM = {}
+
+
+def glasschmutz(zust):
+    """Alphamaske fuer das Glasfeld (UV 0..1 ueber das Feld): Staubsaum unten, Fingerabdruecke/Wischer in Hand- und Ellbogenhoehe,
+    eingetrocknete Regentropfen (verwittert). Eigene Textur, keine Fremdquelle."""
+    if zust in _GM: return _GM[zust]
+    import io
+    W = 512; rng = np.random.default_rng(zlib.crc32(("glas" + zust).encode()))
+    yy, xx = np.mgrid[0:W, 0:W].astype(np.float32) / W; Y = 1 - yy
+    def rs(c, sd):
+        r = np.random.default_rng(sd).random((c, c)).astype(np.float32)
+        return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((W, W), Image.BICUBIC), np.float32) / 255
+    st = {"heil": 0.25, "verwittert": 0.55, "beschaedigt": 0.7, "zerstoert": 0.8}[zust]
+    v = np.clip((0.025 + 0.06 * st * (0.4 + rs(6, 1)) - Y) / 0.05, 0, 1.3)                       # Staub-/Spritzsaum unten
+    for _ in range(int(8 * st) + 2):                                                           # Fingerabdruecke (kleine Ovale, gehaeuft)
+        cx, cy = rng.uniform(0.05, 0.95), rng.uniform(0.15, 0.7)
+        for _k in range(int(rng.integers(2, 5))):
+            px, py = cx + rng.normal(0, 0.03), cy + rng.normal(0, 0.03)
+            v += 0.9 * np.exp(-(((xx - px) / 0.012) ** 2 + ((Y - py) / 0.017) ** 2))
+    if st >= 0.5:
+        for _ in range(2):                                                                      # Wischer (Bogen)
+            cx, cy, r = rng.uniform(0.2, 0.8), rng.uniform(0.3, 0.8), rng.uniform(0.15, 0.3)
+            d = np.abs(np.hypot(xx - cx, Y - cy) - r); v += 0.6 * np.exp(-(d / 0.012) ** 2) * (rs(10, 5) > 0.45)
+        v += 0.7 * (rs(160, 9) > 0.965) * (rs(4, 11) > 0.5)                                     # eingetrocknete Tropfen
+    v *= 0.5 + 0.8 * rs(50, 3)
+    alpha = (v > 0.55 + 0.7 * np.random.default_rng(4).random((W, W))).astype(np.uint8)
+    rgb = np.zeros((W, W, 3), np.uint8); rgb[:] = (168, 166, 158)
+    dunkel = Y < 0.15; rgb[dunkel] = (112, 104, 90)
+    b = io.BytesIO(); Image.fromarray(np.concatenate([rgb, alpha[..., None] * 255], 2), "RGBA").save(b, "PNG")
+    nm = Image.new("RGB", (8, 8), (128, 128, 255)); o = Image.new("RGB", (8, 8), (255, 210, 0))
+    m = Mat("ls_glas_schmutz_%s" % zust, "x", custom=(b.getvalue(), PH._jpg(nm, 8), PH._jpg(o, 8)), metal=0.0, rough=1.0, alpha="mask", uv=1.0)
+    m.noatlas = True; _GM[zust] = m
+    return m
+
+
+def kleber_leiste(verw, art):
+    """Kleine Aufkleber (selbst gezeichnet, erfundene Zeichen): art 'zahlung' = Kartenzahlung/Videoueberwachung, 'auto' = runder
+    Hinweis Automatische Tuer."""
+    k = ("kl", verw, art)
+    if k in _GM: return _GM[k]
+    if art == "zahlung":
+        im = Image.new("RGB", (512, 256), (236, 236, 232)); d = ImageDraw.Draw(im)
+        for i, (bg, fg, t) in enumerate((((24, 60, 140), (250, 250, 250), "KARTE"), ((200, 40, 36), (250, 250, 250), "PAY"), ((30, 30, 30), (250, 210, 40), "TANK+"))):
+            x0 = 14 + i * 120; d.rounded_rectangle((x0, 20, x0 + 108, 110), 12, fill=bg); d.text((x0 + 10, 48), t, font=_font(28), fill=fg)
+        d.rounded_rectangle((376, 20, 498, 236), 14, fill=(250, 200, 30)); d.ellipse((398, 40, 476, 118), outline=(20, 20, 20), width=8)
+        d.rectangle((420, 70, 470, 92), fill=(20, 20, 20)); d.text((388, 140), "VIDEO", font=_font(28), fill=(20, 20, 20)); d.text((394, 176), "ÜBERW.", font=_font(24), fill=(20, 20, 20))
+        d.text((16, 140), "Wir akzeptieren", font=_font(30), fill=(40, 40, 40)); d.text((16, 186), "alle Karten", font=_font(30), fill=(40, 40, 40))
+    else:
+        im = Image.new("RGB", (256, 256), (236, 236, 232)); d = ImageDraw.Draw(im)
+        d.ellipse((4, 4, 252, 252), fill=(200, 40, 36)); d.ellipse((30, 30, 226, 226), fill=(240, 240, 236))
+        d.text((44, 92), "AUTOMATIK", font=_font(28), fill=(200, 40, 36)); d.text((80, 132), "TÜR", font=_font(34), fill=(30, 30, 30))
+    if verw:
+        a = np.asarray(im, np.float32) * 0.82 + 255 * 0.18 * np.array([0.95, 0.92, 0.82]); im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    nm = Image.new("RGB", (8, 8), (128, 128, 255)); o = Image.new("RGB", (8, 8), (255, 160, 0))
+    m = Mat("ls_glastuer_kleber_%s%s" % (art, "_alt" if verw else ""), "x", custom=(PH._jpg(im, im.size[0], 90), PH._jpg(nm, 8), PH._jpg(o, 8)), metal=0.0, rough=1.0, uv=1.0)
+    m.noatlas = True; _GM[k] = m
+    return m
+
+
+def _quad_uv(B, mat, x0, x1, y0, y1, z, s):
+    A, Bp, C, D = (x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)
+    u0, u1 = (0, 1) if s > 0 else (1, 0)
+    B.tri(mat, A, Bp, C, hint=np.array([0, 0, float(s)]), uvs=[(u0, 1), (u1, 1), (u1, 0)])
+    B.tri(mat, A, C, D, hint=np.array([0, 0, float(s)]), uvs=[(u0, 1), (u1, 0), (u0, 0)])
+
+
 def mats(v, zust):
     verw = zust != "heil"; tint = VARIANTEN[v]
     t_ = (178, 181, 183) if tint is None else tint           # Eloxal natur = helles Silber, sonst Pulverlack
-    profil = PH.mat("metal_plate_02", 0.62, ausschnitt=AUS, name="ls_alu_%s%s" % (v, "_alt" if verw else ""), tint=t_, n=512, metal=1.0 if tint is None else 0.0,
-                    ruhig=0.5 if not verw else 0.3, flach=0.75 if not verw else 0.45, rough_add=0.08 if tint is None else 0.22, dunkel=1.0 if not verw else 0.86)
+    # Profil: Originalset der alten Alu-Bloecke (CC0, alt_texturen_cc0), fleckenfreier Ausschnitt gespiegelt; Eloxal = gleiche Struktur, silbern, leicht metallisch
+    profil = PH.mat("alu_profil_anthrazit_pulverlack", 0.5, ausschnitt=(0.1, 0.35, 0.9, 0.9), name="ls_alu_%s%s" % (v, "_alt" if verw else ""), tint=t_, n=512,
+                    metal=0.75 if tint is None else 0.0, flach=(0.85 if tint is None else 0.55) if not verw else (0.7 if tint is None else 0.35), rough_add=(0.0 if tint is None else 0.1) + (0.1 if verw else 0.0), dunkel=1.0 if not verw else 0.9)
     glas = PH.farbe("ls_glas_klar%s" % ("_alt" if verw else ""), (150, 168, 162) if not verw else (128, 132, 124), rough=0.05 if not verw else 0.3)
     glas.alpha = 0.3 if not verw else 0.42; glas.double = True
     riss = PH.farbe("ls_glas_riss", (236, 240, 238), rough=0.3); riss.alpha = 0.75; riss.double = True
-    sockel = PH.mat("metal_plate_02", 0.62, ausschnitt=AUS, name="ls_alu_sockel%s" % ("_alt" if verw else ""), n=512, tint=(168, 170, 169), ruhig=0.4 if not verw else 0.2, flach=0.6 if not verw else 0.3, rough_add=0.05, dunkel=1.0 if not verw else 0.8,
-)
+    sockel = PH.mat("alu_profil_anthrazit_pulverlack", 0.5, ausschnitt=(0.1, 0.35, 0.9, 0.9), name="ls_alu_sockel%s" % ("_alt" if verw else ""), n=512, tint=(168, 170, 169),
+                    metal=0.7, flach=0.85 if not verw else 0.7, rough_add=0.05 if not verw else 0.15, dunkel=1.0 if not verw else 0.85)
     return dict(profil=profil, glas=glas, riss=riss, sockel=sockel,
                 edel=PH.farbe("ls_beschlag_edelstahl", (168, 170, 168), rough=0.28, metal=1.0),
                 schwarz=PH.farbe("ls_kunststoff_schwarz", (22, 22, 22), rough=0.6),
                 gummi=PH.farbe("ls_dichtung_schwarz", (16, 16, 16), rough=0.9),
-                kleber=aufkleber(verw))
+                kleber=aufkleber(verw), schmutz=glasschmutz(zust), zahlung=kleber_leiste(verw, "zahlung"), auto=kleber_leiste(verw, "auto"))
 
 
 def risse(M, m, gx0, gx1, gy0, gy1, z, rng, stark=False):
@@ -160,12 +228,20 @@ def fluegel(B, m, x0, x1, y0, y1, z, zust, rng, griff_x=None, kleber=False, rieg
         if zust == "zerstoert": scherben(B, m, gx0, gx1, fy0, fy1, z, rng)
         else:
             B.box(m["glas"], gx0, gx1, fy0, fy1, z - GD / 2, z + GD / 2, ch=0.0, col=False)
+            for s_ in (1, -1):                                 # Fingerabdruecke, Staubsaum, Tropfen (Alphamaske) beidseitig
+                _quad_uv(B, m["schmutz"], gx0 + 0.003, gx1 - 0.003, fy0 + 0.003, fy1 - 0.003, z + s_ * (GD / 2 + 0.0007), s_)
             if zust == "beschaedigt" and fy1 - fy0 > 0.6: risse(B, m, gx0, gx1, fy0, fy1, z, rng)
-    if kleber and zust != "zerstoert":
+    if kleber is True and zust != "zerstoert":
         kx = (gx0 + gx1) / 2; ky = 1.36 if riegel else 1.28; zk = z + GD / 2 + 0.0006; h_ = 0.12
         A, Bp, C, D = (kx - h_, ky - h_, zk), (kx + h_, ky - h_, zk), (kx + h_, ky + h_, zk), (kx - h_, ky + h_, zk)
         B.tri(m["kleber"], A, Bp, C, hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
         B.tri(m["kleber"], A, C, D, hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
+    if kleber == "auto" and zust != "zerstoert":              # Hinweis Automatiktuer, rund 120 mm, beidseitig
+        kx = (gx0 + gx1) / 2
+        for s_ in (1, -1): _quad_uv(B, m["auto"], kx - 0.06, kx + 0.06, 1.05, 1.17, z + s_ * (GD / 2 + 0.0012), s_)
+    if griff_x is not None and zust != "zerstoert":           # Zahlungs-/Videoaufkleber neben dem Griff, aussen
+        kx0 = gx0 + 0.03 if griff_x > (gx0 + gx1) / 2 else gx1 - 0.23
+        _quad_uv(B, m["zahlung"], kx0, kx0 + 0.2, 1.1, 1.2, z + GD / 2 + 0.0012, 1)
     if griff_x is not None:                                   # Stossgriff Edelstahl beidseitig (Rohr 30 mm, 1,2 m lang, Stuetzen)
         for s in (1, -1):
             zg = z + s * (FT / 2 + 0.045)
@@ -205,7 +281,7 @@ def baue(v, bauart, lage, zust, out):
     rng = np.random.default_rng(zlib.crc32(repr((v, bauart, lage, zust)).encode()))
     m = mats(v, zust); R = Mesh()
     extras = dict(block_masse=[w, 2, 1], lage=lage, zustand=zust, variante=v, bauart=bauart,
-                  quellen=["Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"])
+                  textur_quelle="cc0:alu_profil_anthrazit_pulverlack", quellen=["CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"])
     y0, y1 = 0.008, 2.0 - ZB - 0.004
     if bauart.startswith("dreh"):
         zarge(R, m, w, zc)
@@ -261,7 +337,7 @@ def baue(v, bauart, lage, zust, out):
     fl = []
     for n_, sg in (("blatt", -1), ("blatt2", 1)):
         B = Mesh(); a, b = (-lb, 0.0) if sg < 0 else (0.0, lb)
-        fluegel(B, m, a + (0.002 if sg > 0 else 0.0), b - (0.002 if sg < 0 else 0.0), y0 + 0.01, ky0 - 0.004, 0.0, zust, rng, kleber=(sg < 0))
+        fluegel(B, m, a + (0.002 if sg > 0 else 0.0), b - (0.002 if sg < 0 else 0.0), y0 + 0.01, ky0 - 0.004, 0.0, zust, rng, kleber=(True if sg < 0 else "auto"))
         fl.append((n_, B, sg))
     extras.update(oeffnung_licht=[round(2 * (lb - 0.02) - 0.04, 3), round(ky0, 3)], aufschlag="schiebend", braucht_strom=zust != "zerstoert",
                   strom_fallback="von_hand", verbrauch_w=150 if zust != "zerstoert" else 0,

@@ -2,901 +2,901 @@
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte",
   "dreiecke": 156,
-  "bytes": 68028
+  "bytes": 71612
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 68104
+  "bytes": 71700
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 148100
+  "bytes": 151700
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_zerstoert",
   "dreiecke": 2928,
-  "bytes": 120232
+  "bytes": 120324
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn",
   "dreiecke": 156,
-  "bytes": 68016
+  "bytes": 71604
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 68096
+  "bytes": 71692
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 150328
+  "bytes": 153928
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_zerstoert",
   "dreiecke": 2928,
-  "bytes": 120220
+  "bytes": 120308
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten",
   "dreiecke": 156,
-  "bytes": 68036
+  "bytes": 71624
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 68116
+  "bytes": 71712
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 142504
+  "bytes": 146104
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_zerstoert",
   "dreiecke": 2906,
-  "bytes": 117988
+  "bytes": 118080
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte",
   "dreiecke": 156,
-  "bytes": 112868
+  "bytes": 118956
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 112948
+  "bytes": 119044
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 271152
+  "bytes": 277260
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_zerstoert",
   "dreiecke": 5664,
-  "bytes": 216384
+  "bytes": 216472
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn",
   "dreiecke": 156,
-  "bytes": 112860
+  "bytes": 118944
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 112936
+  "bytes": 119032
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 267224
+  "bytes": 273332
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_zerstoert",
   "dreiecke": 5656,
-  "bytes": 215552
+  "bytes": 215644
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten",
   "dreiecke": 156,
-  "bytes": 112880
+  "bytes": 118964
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 112956
+  "bytes": 119052
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 265284
+  "bytes": 271392
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_zerstoert",
   "dreiecke": 5654,
-  "bytes": 215376
+  "bytes": 215468
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte",
-  "dreiecke": 804,
-  "bytes": 124908
+  "dreiecke": 812,
+  "bytes": 131012
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert",
-  "dreiecke": 804,
-  "bytes": 124988
+  "dreiecke": 812,
+  "bytes": 131100
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 249844
+  "dreiecke": 812,
+  "bytes": 255964
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert",
   "dreiecke": 9714,
-  "bytes": 329780
+  "bytes": 329872
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn",
-  "dreiecke": 804,
-  "bytes": 124848
+  "dreiecke": 812,
+  "bytes": 130948
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert",
-  "dreiecke": 804,
-  "bytes": 124928
+  "dreiecke": 812,
+  "bytes": 131036
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 257628
+  "dreiecke": 812,
+  "bytes": 263740
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert",
   "dreiecke": 9724,
-  "bytes": 330780
+  "bytes": 330872
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten",
-  "dreiecke": 836,
-  "bytes": 127380
+  "dreiecke": 844,
+  "bytes": 133480
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert",
-  "dreiecke": 836,
-  "bytes": 127460
+  "dreiecke": 844,
+  "bytes": 133568
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt",
-  "dreiecke": 836,
-  "bytes": 252316
+  "dreiecke": 844,
+  "bytes": 258432
  },
  {
   "name": "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert",
   "dreiecke": 9752,
-  "bytes": 332900
+  "bytes": 332992
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte",
   "dreiecke": 156,
-  "bytes": 68008
+  "bytes": 71592
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 68084
+  "bytes": 71680
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 148356
+  "bytes": 151956
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_zerstoert",
   "dreiecke": 2916,
-  "bytes": 118980
+  "bytes": 119072
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn",
   "dreiecke": 156,
-  "bytes": 67996
+  "bytes": 71580
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 68072
+  "bytes": 71668
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 144424
+  "bytes": 148024
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_zerstoert",
   "dreiecke": 2912,
-  "bytes": 118560
+  "bytes": 118648
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten",
   "dreiecke": 156,
-  "bytes": 68016
+  "bytes": 71600
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 68092
+  "bytes": 71688
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 148368
+  "bytes": 151968
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_zerstoert",
   "dreiecke": 2924,
-  "bytes": 119808
+  "bytes": 119896
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte",
   "dreiecke": 156,
-  "bytes": 112848
+  "bytes": 118932
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 112924
+  "bytes": 119020
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 267212
+  "bytes": 273320
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_zerstoert",
   "dreiecke": 5628,
-  "bytes": 212688
+  "bytes": 212776
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn",
   "dreiecke": 156,
-  "bytes": 112836
+  "bytes": 118924
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 112916
+  "bytes": 119012
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 267200
+  "bytes": 273308
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_zerstoert",
   "dreiecke": 5664,
-  "bytes": 216352
+  "bytes": 216444
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten",
   "dreiecke": 156,
-  "bytes": 112860
+  "bytes": 118944
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 112936
+  "bytes": 119032
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 269184
+  "bytes": 275292
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_zerstoert",
   "dreiecke": 5640,
-  "bytes": 213920
+  "bytes": 214008
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte",
-  "dreiecke": 804,
-  "bytes": 124888
+  "dreiecke": 812,
+  "bytes": 130988
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert",
-  "dreiecke": 804,
-  "bytes": 124964
+  "dreiecke": 812,
+  "bytes": 131076
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 247864
+  "dreiecke": 812,
+  "bytes": 253980
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert",
   "dreiecke": 9716,
-  "bytes": 329964
+  "bytes": 330056
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn",
-  "dreiecke": 804,
-  "bytes": 124828
+  "dreiecke": 812,
+  "bytes": 130928
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert",
-  "dreiecke": 804,
-  "bytes": 124908
+  "dreiecke": 812,
+  "bytes": 131016
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 247808
+  "dreiecke": 812,
+  "bytes": 253920
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert",
   "dreiecke": 9728,
-  "bytes": 331172
+  "bytes": 331260
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten",
-  "dreiecke": 836,
-  "bytes": 127360
+  "dreiecke": 844,
+  "bytes": 133460
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert",
-  "dreiecke": 836,
-  "bytes": 127436
+  "dreiecke": 844,
+  "bytes": 133548
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt",
-  "dreiecke": 836,
-  "bytes": 254256
+  "dreiecke": 844,
+  "bytes": 260372
  },
  {
   "name": "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert",
   "dreiecke": 9724,
-  "bytes": 330024
+  "bytes": 330116
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_mitte",
   "dreiecke": 156,
-  "bytes": 67980
+  "bytes": 71564
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 68056
+  "bytes": 71652
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 150288
+  "bytes": 153888
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_zerstoert",
   "dreiecke": 2908,
-  "bytes": 118140
+  "bytes": 118232
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_vorn",
   "dreiecke": 156,
-  "bytes": 67968
+  "bytes": 71552
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 68044
+  "bytes": 71640
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 142436
+  "bytes": 146036
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_zerstoert",
   "dreiecke": 2924,
-  "bytes": 119756
+  "bytes": 119848
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_hinten",
   "dreiecke": 156,
-  "bytes": 67988
+  "bytes": 71572
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 68064
+  "bytes": 71660
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 148340
+  "bytes": 151940
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_zerstoert",
   "dreiecke": 2904,
-  "bytes": 117740
+  "bytes": 117832
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_mitte",
   "dreiecke": 156,
-  "bytes": 112820
+  "bytes": 118904
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 112896
+  "bytes": 118992
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 267184
+  "bytes": 273292
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_zerstoert",
   "dreiecke": 5678,
-  "bytes": 217764
+  "bytes": 217856
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_vorn",
   "dreiecke": 156,
-  "bytes": 112808
+  "bytes": 118896
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 112888
+  "bytes": 118984
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 267176
+  "bytes": 273284
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_zerstoert",
   "dreiecke": 5628,
-  "bytes": 212648
+  "bytes": 212740
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_hinten",
   "dreiecke": 156,
-  "bytes": 112832
+  "bytes": 118916
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 112908
+  "bytes": 119004
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 274476
+  "bytes": 280584
  },
  {
   "name": "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_zerstoert",
   "dreiecke": 5644,
-  "bytes": 214300
+  "bytes": 214392
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte",
-  "dreiecke": 804,
-  "bytes": 124860
+  "dreiecke": 812,
+  "bytes": 130960
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert",
-  "dreiecke": 804,
-  "bytes": 124936
+  "dreiecke": 812,
+  "bytes": 131048
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 247836
+  "dreiecke": 812,
+  "bytes": 253952
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert",
   "dreiecke": 9704,
-  "bytes": 328712
+  "bytes": 328800
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn",
-  "dreiecke": 804,
-  "bytes": 124800
+  "dreiecke": 812,
+  "bytes": 130900
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert",
-  "dreiecke": 804,
-  "bytes": 124880
+  "dreiecke": 812,
+  "bytes": 130988
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 247780
+  "dreiecke": 812,
+  "bytes": 253892
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert",
   "dreiecke": 9704,
-  "bytes": 328692
+  "bytes": 328780
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten",
-  "dreiecke": 836,
-  "bytes": 127332
+  "dreiecke": 844,
+  "bytes": 133432
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert",
-  "dreiecke": 836,
-  "bytes": 127408
+  "dreiecke": 844,
+  "bytes": 133520
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt",
-  "dreiecke": 836,
-  "bytes": 251988
+  "dreiecke": 844,
+  "bytes": 258104
  },
  {
   "name": "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert",
   "dreiecke": 9728,
-  "bytes": 330404
+  "bytes": 330496
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_mitte",
   "dreiecke": 156,
-  "bytes": 67984
+  "bytes": 71572
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 68064
+  "bytes": 71660
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 148336
+  "bytes": 151936
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_zerstoert",
   "dreiecke": 2906,
-  "bytes": 117940
+  "bytes": 118028
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_vorn",
   "dreiecke": 156,
-  "bytes": 67976
+  "bytes": 71560
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 68052
+  "bytes": 71648
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 150288
+  "bytes": 153888
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_zerstoert",
   "dreiecke": 2904,
-  "bytes": 117716
+  "bytes": 117808
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_hinten",
   "dreiecke": 156,
-  "bytes": 67996
+  "bytes": 71580
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 68072
+  "bytes": 71668
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 148344
+  "bytes": 151944
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_zerstoert",
   "dreiecke": 2920,
-  "bytes": 119376
+  "bytes": 119464
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_mitte",
   "dreiecke": 156,
-  "bytes": 112828
+  "bytes": 118912
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 112904
+  "bytes": 119000
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 266908
+  "bytes": 273016
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_zerstoert",
   "dreiecke": 5624,
-  "bytes": 212260
+  "bytes": 212352
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_vorn",
   "dreiecke": 156,
-  "bytes": 112816
+  "bytes": 118900
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 112896
+  "bytes": 118988
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 263260
+  "bytes": 269368
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_zerstoert",
   "dreiecke": 5670,
-  "bytes": 216944
+  "bytes": 217032
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_hinten",
   "dreiecke": 156,
-  "bytes": 112836
+  "bytes": 118924
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 112916
+  "bytes": 119012
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 269164
+  "bytes": 275272
  },
  {
   "name": "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_zerstoert",
   "dreiecke": 5648,
-  "bytes": 214716
+  "bytes": 214804
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte",
-  "dreiecke": 804,
-  "bytes": 124868
+  "dreiecke": 812,
+  "bytes": 130968
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert",
-  "dreiecke": 804,
-  "bytes": 124944
+  "dreiecke": 812,
+  "bytes": 131056
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 245884
+  "dreiecke": 812,
+  "bytes": 252000
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert",
   "dreiecke": 9722,
-  "bytes": 330556
+  "bytes": 330648
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn",
-  "dreiecke": 804,
-  "bytes": 124808
+  "dreiecke": 812,
+  "bytes": 130908
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert",
-  "dreiecke": 804,
-  "bytes": 124884
+  "dreiecke": 812,
+  "bytes": 130996
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 251704
+  "dreiecke": 812,
+  "bytes": 257816
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert",
   "dreiecke": 9726,
-  "bytes": 330944
+  "bytes": 331036
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten",
-  "dreiecke": 836,
-  "bytes": 127340
+  "dreiecke": 844,
+  "bytes": 133440
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert",
-  "dreiecke": 836,
-  "bytes": 127416
+  "dreiecke": 844,
+  "bytes": 133528
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt",
-  "dreiecke": 836,
-  "bytes": 252276
+  "dreiecke": 844,
+  "bytes": 258388
  },
  {
   "name": "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert",
   "dreiecke": 9766,
-  "bytes": 334288
+  "bytes": 334380
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_mitte",
   "dreiecke": 156,
-  "bytes": 67964
+  "bytes": 71548
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 68044
+  "bytes": 71636
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 140192
+  "bytes": 143792
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_mitte_zerstoert",
   "dreiecke": 2910,
-  "bytes": 118332
+  "bytes": 118420
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_vorn",
   "dreiecke": 156,
-  "bytes": 67952
+  "bytes": 71540
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 68032
+  "bytes": 71628
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 146344
+  "bytes": 149944
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_vorn_zerstoert",
   "dreiecke": 2944,
-  "bytes": 121780
+  "bytes": 121872
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_hinten",
   "dreiecke": 156,
-  "bytes": 67972
+  "bytes": 71560
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 68052
+  "bytes": 71648
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 146364
+  "bytes": 149964
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_1x2_hinten_zerstoert",
   "dreiecke": 2916,
-  "bytes": 118956
+  "bytes": 119044
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_mitte",
   "dreiecke": 156,
-  "bytes": 112804
+  "bytes": 118892
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_mitte_verwittert",
   "dreiecke": 156,
-  "bytes": 112884
+  "bytes": 118980
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_mitte_beschaedigt",
   "dreiecke": 156,
-  "bytes": 276696
+  "bytes": 282804
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_mitte_zerstoert",
   "dreiecke": 5636,
-  "bytes": 213464
+  "bytes": 213552
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_vorn",
   "dreiecke": 156,
-  "bytes": 112796
+  "bytes": 118880
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_vorn_verwittert",
   "dreiecke": 156,
-  "bytes": 112872
+  "bytes": 118968
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_vorn_beschaedigt",
   "dreiecke": 156,
-  "bytes": 271084
+  "bytes": 277192
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_vorn_zerstoert",
   "dreiecke": 5652,
-  "bytes": 215076
+  "bytes": 215164
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_hinten",
   "dreiecke": 156,
-  "bytes": 112816
+  "bytes": 118900
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_hinten_verwittert",
   "dreiecke": 156,
-  "bytes": 112896
+  "bytes": 118988
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_hinten_beschaedigt",
   "dreiecke": 156,
-  "bytes": 265220
+  "bytes": 271328
  },
  {
   "name": "ls_block_glastuer_alu_rot_dreh_2x2_hinten_zerstoert",
   "dreiecke": 5642,
-  "bytes": 214080
+  "bytes": 214172
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_mitte",
-  "dreiecke": 804,
-  "bytes": 124844
+  "dreiecke": 812,
+  "bytes": 130948
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert",
-  "dreiecke": 804,
-  "bytes": 124924
+  "dreiecke": 812,
+  "bytes": 131036
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 251744
+  "dreiecke": 812,
+  "bytes": 257860
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert",
   "dreiecke": 9718,
-  "bytes": 330124
+  "bytes": 330212
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_vorn",
-  "dreiecke": 804,
-  "bytes": 124788
+  "dreiecke": 812,
+  "bytes": 130884
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert",
-  "dreiecke": 804,
-  "bytes": 124864
+  "dreiecke": 812,
+  "bytes": 130972
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt",
-  "dreiecke": 804,
-  "bytes": 247764
+  "dreiecke": 812,
+  "bytes": 253876
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert",
   "dreiecke": 9700,
-  "bytes": 328268
+  "bytes": 328356
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_hinten",
-  "dreiecke": 836,
-  "bytes": 127316
+  "dreiecke": 844,
+  "bytes": 133416
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert",
-  "dreiecke": 836,
-  "bytes": 127396
+  "dreiecke": 844,
+  "bytes": 133504
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt",
-  "dreiecke": 836,
-  "bytes": 260092
+  "dreiecke": 844,
+  "bytes": 266208
  },
  {
   "name": "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert",
   "dreiecke": 9730,
-  "bytes": 330596
+  "bytes": 330684
  }
 ]

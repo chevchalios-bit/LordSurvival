@@ -36948,12 +36948,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_beschaedigt.glb",
@@ -36977,12 +36978,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_verwittert.glb",
@@ -37006,12 +37008,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_zerstoert.glb",
@@ -37033,8 +37036,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte.glb",
@@ -37058,12 +37062,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_beschaedigt.glb",
@@ -37087,12 +37092,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_verwittert.glb",
@@ -37116,12 +37122,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_zerstoert.glb",
@@ -37143,8 +37150,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn.glb",
@@ -37168,12 +37176,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_beschaedigt.glb",
@@ -37197,12 +37206,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_verwittert.glb",
@@ -37226,12 +37236,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_zerstoert.glb",
@@ -37253,8 +37264,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten.glb",
@@ -37278,12 +37290,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_beschaedigt.glb",
@@ -37307,12 +37320,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_verwittert.glb",
@@ -37336,12 +37350,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_zerstoert.glb",
@@ -37363,8 +37378,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte.glb",
@@ -37388,12 +37404,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_beschaedigt.glb",
@@ -37417,12 +37434,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_verwittert.glb",
@@ -37446,12 +37464,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_zerstoert.glb",
@@ -37473,8 +37492,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn.glb",
@@ -37498,12 +37518,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_beschaedigt.glb",
@@ -37527,12 +37548,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_verwittert.glb",
@@ -37556,12 +37578,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_zerstoert.glb",
@@ -37583,8 +37606,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten.glb",
@@ -37610,14 +37634,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt.glb",
@@ -37643,14 +37668,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert.glb",
@@ -37676,14 +37702,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert.glb",
@@ -37707,10 +37734,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte.glb",
@@ -37736,14 +37764,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt.glb",
@@ -37769,14 +37798,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert.glb",
@@ -37802,14 +37832,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert.glb",
@@ -37833,10 +37864,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn.glb",
@@ -37862,14 +37894,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt.glb",
@@ -37895,14 +37928,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert.glb",
@@ -37928,14 +37962,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert.glb",
@@ -37959,10 +37994,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten.glb",
@@ -37986,12 +38022,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten_beschaedigt.glb",
@@ -38015,12 +38052,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten_verwittert.glb",
@@ -38044,12 +38082,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten_zerstoert.glb",
@@ -38071,8 +38110,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte.glb",
@@ -38096,12 +38136,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte_beschaedigt.glb",
@@ -38125,12 +38166,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte_verwittert.glb",
@@ -38154,12 +38196,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte_zerstoert.glb",
@@ -38181,8 +38224,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn.glb",
@@ -38206,12 +38250,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn_beschaedigt.glb",
@@ -38235,12 +38280,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn_verwittert.glb",
@@ -38264,12 +38310,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn_zerstoert.glb",
@@ -38291,8 +38338,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten.glb",
@@ -38316,12 +38364,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten_beschaedigt.glb",
@@ -38345,12 +38394,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten_verwittert.glb",
@@ -38374,12 +38424,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten_zerstoert.glb",
@@ -38401,8 +38452,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte.glb",
@@ -38426,12 +38478,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte_beschaedigt.glb",
@@ -38455,12 +38508,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte_verwittert.glb",
@@ -38484,12 +38538,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte_zerstoert.glb",
@@ -38511,8 +38566,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn.glb",
@@ -38536,12 +38592,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn_beschaedigt.glb",
@@ -38565,12 +38622,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn_verwittert.glb",
@@ -38594,12 +38652,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn_zerstoert.glb",
@@ -38621,8 +38680,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten.glb",
@@ -38648,14 +38708,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt.glb",
@@ -38681,14 +38742,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert.glb",
@@ -38714,14 +38776,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert.glb",
@@ -38745,10 +38808,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte.glb",
@@ -38774,14 +38838,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt.glb",
@@ -38807,14 +38872,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert.glb",
@@ -38840,14 +38906,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert.glb",
@@ -38871,10 +38938,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn.glb",
@@ -38900,14 +38968,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt.glb",
@@ -38933,14 +39002,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert.glb",
@@ -38966,14 +39036,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert.glb",
@@ -38997,10 +39068,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten.glb",
@@ -39024,12 +39096,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_beschaedigt.glb",
@@ -39053,12 +39126,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_verwittert.glb",
@@ -39082,12 +39156,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_zerstoert.glb",
@@ -39109,8 +39184,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte.glb",
@@ -39134,12 +39210,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_beschaedigt.glb",
@@ -39163,12 +39240,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_verwittert.glb",
@@ -39192,12 +39270,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_zerstoert.glb",
@@ -39219,8 +39298,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn.glb",
@@ -39244,12 +39324,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_beschaedigt.glb",
@@ -39273,12 +39354,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_verwittert.glb",
@@ -39302,12 +39384,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_zerstoert.glb",
@@ -39329,8 +39412,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten.glb",
@@ -39354,12 +39438,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_beschaedigt.glb",
@@ -39383,12 +39468,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_verwittert.glb",
@@ -39412,12 +39498,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_zerstoert.glb",
@@ -39439,8 +39526,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte.glb",
@@ -39464,12 +39552,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_beschaedigt.glb",
@@ -39493,12 +39582,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_verwittert.glb",
@@ -39522,12 +39612,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_zerstoert.glb",
@@ -39549,8 +39640,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn.glb",
@@ -39574,12 +39666,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_beschaedigt.glb",
@@ -39603,12 +39696,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_verwittert.glb",
@@ -39632,12 +39726,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_zerstoert.glb",
@@ -39659,8 +39754,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten.glb",
@@ -39686,14 +39782,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt.glb",
@@ -39719,14 +39816,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert.glb",
@@ -39752,14 +39850,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert.glb",
@@ -39783,10 +39882,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte.glb",
@@ -39812,14 +39912,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt.glb",
@@ -39845,14 +39946,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert.glb",
@@ -39878,14 +39980,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert.glb",
@@ -39909,10 +40012,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn.glb",
@@ -39938,14 +40042,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt.glb",
@@ -39971,14 +40076,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert.glb",
@@ -40004,14 +40110,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert.glb",
@@ -40035,10 +40142,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten.glb",
@@ -40062,12 +40170,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten_beschaedigt.glb",
@@ -40091,12 +40200,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten_verwittert.glb",
@@ -40120,12 +40230,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten_zerstoert.glb",
@@ -40147,8 +40258,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte.glb",
@@ -40172,12 +40284,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte_beschaedigt.glb",
@@ -40201,12 +40314,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte_verwittert.glb",
@@ -40230,12 +40344,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte_zerstoert.glb",
@@ -40257,8 +40372,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn.glb",
@@ -40282,12 +40398,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn_beschaedigt.glb",
@@ -40311,12 +40428,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn_verwittert.glb",
@@ -40340,12 +40458,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn_zerstoert.glb",
@@ -40367,8 +40486,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten.glb",
@@ -40392,12 +40512,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten_beschaedigt.glb",
@@ -40421,12 +40542,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten_verwittert.glb",
@@ -40450,12 +40572,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten_zerstoert.glb",
@@ -40477,8 +40600,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte.glb",
@@ -40502,12 +40626,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte_beschaedigt.glb",
@@ -40531,12 +40656,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte_verwittert.glb",
@@ -40560,12 +40686,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte_zerstoert.glb",
@@ -40587,8 +40714,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn.glb",
@@ -40612,12 +40740,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn_beschaedigt.glb",
@@ -40641,12 +40770,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn_verwittert.glb",
@@ -40670,12 +40800,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_dreh_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn_zerstoert.glb",
@@ -40697,8 +40828,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten.glb",
@@ -40724,14 +40856,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt.glb",
@@ -40757,14 +40890,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert.glb",
@@ -40790,14 +40924,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert.glb",
@@ -40821,10 +40956,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte.glb",
@@ -40850,14 +40986,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt.glb",
@@ -40883,14 +41020,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert.glb",
@@ -40916,14 +41054,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert.glb",
@@ -40947,10 +41086,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn.glb",
@@ -40976,14 +41116,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt.glb",
@@ -41009,14 +41150,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert.glb",
@@ -41042,14 +41184,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert.glb",
@@ -41073,10 +41216,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten.glb",
@@ -41100,12 +41244,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten_beschaedigt.glb",
@@ -41129,12 +41274,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten_verwittert.glb",
@@ -41158,12 +41304,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten_zerstoert.glb",
@@ -41185,8 +41332,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte.glb",
@@ -41210,12 +41358,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte_beschaedigt.glb",
@@ -41239,12 +41388,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte_verwittert.glb",
@@ -41268,12 +41418,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte_zerstoert.glb",
@@ -41295,8 +41446,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn.glb",
@@ -41320,12 +41472,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn_beschaedigt.glb",
@@ -41349,12 +41502,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn_verwittert.glb",
@@ -41378,12 +41532,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.912
+   "schwenkraum_m": 0.912,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn_zerstoert.glb",
@@ -41405,8 +41560,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten.glb",
@@ -41430,12 +41586,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten_beschaedigt.glb",
@@ -41459,12 +41616,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten_verwittert.glb",
@@ -41488,12 +41646,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten_zerstoert.glb",
@@ -41515,8 +41674,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte.glb",
@@ -41540,12 +41700,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte_beschaedigt.glb",
@@ -41569,12 +41730,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte_verwittert.glb",
@@ -41598,12 +41760,13 @@
    ],
    "aufschlag": "innen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte_zerstoert.glb",
@@ -41625,8 +41788,9 @@
    "aufschlag": "innen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn.glb",
@@ -41650,12 +41814,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn_beschaedigt.glb",
@@ -41679,12 +41844,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn_verwittert.glb",
@@ -41708,12 +41874,13 @@
    ],
    "aufschlag": "aussen",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "ruhelage": "zu",
    "dauer_s": 1.2,
    "oeffnet": "drehen",
-   "schwenkraum_m": 0.954
+   "schwenkraum_m": 0.954,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn_zerstoert.glb",
@@ -41735,8 +41902,9 @@
    "aufschlag": "aussen",
    "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
-   ]
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
+   ],
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten.glb",
@@ -41762,14 +41930,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt.glb",
@@ -41795,14 +41964,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert.glb",
@@ -41828,14 +41998,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert.glb",
@@ -41859,10 +42030,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte.glb",
@@ -41888,14 +42060,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt.glb",
@@ -41921,14 +42094,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert.glb",
@@ -41954,14 +42128,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert.glb",
@@ -41985,10 +42160,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn.glb",
@@ -42014,14 +42190,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt.glb",
@@ -42047,14 +42224,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert.glb",
@@ -42080,14 +42258,15 @@
    "braucht_strom": true,
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
    "verbrauch_w": 150,
    "ruhelage": "zu",
    "dauer_s": 1.6,
    "oeffnet": "schieben",
-   "schwenkraum_m": 0.0
+   "schwenkraum_m": 0.0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert.glb",
@@ -42111,10 +42290,11 @@
    "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom per Notentriegelung von Hand aufschiebbar (Strom-Schema BB1 16.12. 18:47)",
    "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung",
    "quellen": [
-    "Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02; Aufkleber selbst gezeichnet"
+    "CC0: alu_profil_anthrazit_pulverlack (Originalset alte Alu-Bloecke, alt_texturen_cc0); Aufkleber und Glasspuren selbst gezeichnet"
    ],
    "strom_fallback": "von_hand",
-   "verbrauch_w": 0
+   "verbrauch_w": 0,
+   "textur_quelle": "cc0:alu_profil_anthrazit_pulverlack"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_masche_1x1_hinten.glb",
