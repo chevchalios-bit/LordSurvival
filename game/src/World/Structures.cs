@@ -12,7 +12,8 @@ public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Ca
 public enum PieceKind : byte { Box, Gable, Rubble, Shaped }
 
 /// <summary>Zwischenspeicher eines Lochnetzes (unveränderlich, Austausch per Zuweisung).</summary>
-internal sealed record LochNetzSpeicher(List<WandBruch.Loch> Loecher, ulong Sig, Color Col, Vector3[] V, Vector3[] N, Color[] C, Vector2[] U2);
+internal sealed record LochNetzSpeicher(List<WandBruch.Loch> Loecher, ulong Sig, Color Col, Vector3[] V, Vector3[] N, Color[] C, Vector2[] U2,
+    Vector3[] FV, Vector3[] FN, Color[] FC, Vector2[] FU2);
 
 /// <summary>Ein zerstörbares Bauteil (Wandabschnitt, Sturz, Decke, Dach ...). Statik über Träger-Liste.</summary>
 public sealed class Piece
@@ -343,8 +344,17 @@ public sealed partial class Structure
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
-            var key = (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
+            // Lochblöcke (Wandbruch) in eigene Netze je 8-m-Zelle: nah fein, ab LochLod gröber (LOD je Zelle über Sichtweite)
+            bool loch = p.Loecher != null && !p.Detail && (p.Kind == PieceKind.Shaped ? Blocks.CraterOk(p.ShapeId) : p.Kind == PieceKind.Box && p.Mat != Mat.Glass);
+            var key = loch ? (p.Group, LochKey(p, false)) : (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
+            MeshBuilder fern = null; int fstart = 0;
+            if (loch)
+            {
+                var fk = (p.Group, LochKey(p, true));
+                if (!res.TryGetValue(fk, out fern)) res[fk] = fern = new MeshBuilder();
+                fstart = fern.Count;
+            }
             int start = b.Count;
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
@@ -360,11 +370,12 @@ public sealed partial class Structure
                     if (!res.TryGetValue(tkey, out var tb)) res[tkey] = tb = new MeshBuilder();
                     int tstart = tb.Count;
                     Blocks.Mesh(tb, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), tf);
+                    if (fern != null) LochFernFertig(b, start, fern, fstart, p, pieces, ref aussen);
                     if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); aussen.Markiere(tb, tstart, p.Haus); } else { b.Custom0(start, 0, p.Haus, 0, 0); tb.Custom0(tstart, 0, p.Haus, 0, 0); } }
                     continue;
                 }
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (p.Loecher != null && Blocks.CraterOk(p.ShapeId)) LochNetz(b, before, p, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), pieces, StageColor(stg));
+                if (p.Loecher != null && Blocks.CraterOk(p.ShapeId)) LochNetz(b, before, p, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), pieces, StageColor(stg), fern);
                 else if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
             }
             else
@@ -376,7 +387,7 @@ public sealed partial class Structure
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
                 // Glas (Fensterscheibe) bekommt kein Bruchnetz: kein Betonkrater, die Scheibe ist beim Zerstören weg (Code-QS P2)
-                if (p.Loecher != null && p.Kind == PieceKind.Box && p.Mat != Mat.Glass) LochNetz(b, before, p, Fracture.ForBox(p.C, p.S, p.Rot), pieces, col);
+                if (p.Loecher != null && p.Kind == PieceKind.Box && p.Mat != Mat.Glass) LochNetz(b, before, p, Fracture.ForBox(p.C, p.S, p.Rot), pieces, col, fern);
                 else if (stg > 0 && maxDim <= 3.2f && p.Mat != Mat.Glass)
                 {
                     var fb = Fracture.ForBox(p.C, p.S, p.Rot);
@@ -389,10 +400,35 @@ public sealed partial class Structure
                     ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
                 }
             }
+            if (fern != null) LochFernFertig(b, start, fern, fstart, p, pieces, ref aussen);
             if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); } else b.Custom0(start, 0, p.Haus, 0, 0); }
         }
         return res;
     }
+
+    /// <summary>Fern-Netz eines Lochblocks abschließen: ohne eigenes (kein Lochnetz entstanden) das nahe übernehmen; Hauskennung wie nah.</summary>
+    private static void LochFernFertig(MeshBuilder b, int start, MeshBuilder fern, int fstart, Piece p, IReadOnlyList<Piece> pieces, ref AussenFlaechen aussen)
+    {
+        if (fern.Count == fstart) Kopiere(b, start, fern);
+        if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(fern, fstart, p.Haus); } else fern.Custom0(fstart, 0, p.Haus, 0, 0); }
+    }
+
+    // ------------------------------------------------------------------ Lochblock-LOD
+    /// <summary>Ab dieser Entfernung (Zellmitte) zeigt ein Lochblock sein gröberes Netz.</summary>
+    public const float LochLod = 25f;
+    /// <summary>Umschaltweite zur Laufzeit (Vorschau/Einstellungen; Standard LochLod).</summary>
+    public static float LochLodWeite = LochLod;
+    private const int LochKeyNah = 100_000, LochKeyFern = 1_000_000, LochZelle = 8;
+    /// <summary>Schlüssel: Basis + Zelle (8 m in der 96-m-Gruppe) · 1000 + Baustoff; MatFor(key % 1000) bleibt der Baustoff.</summary>
+    private static int LochKey(Piece p, bool fernNetz)
+    {
+        int n = (int)(GroupSize / LochZelle);
+        int cx = Math.Clamp((int)MathF.Floor((p.C.X - MathF.Floor(p.C.X / GroupSize) * GroupSize) / LochZelle), 0, n - 1);
+        int cz = Math.Clamp((int)MathF.Floor((p.C.Z - MathF.Floor(p.C.Z / GroupSize) * GroupSize) / LochZelle), 0, n - 1);
+        return (fernNetz ? LochKeyFern : LochKeyNah) + (cx * n + cz) * 1000 + MatKey(p);
+    }
+    private static bool IstLochKey(int m) => m >= LochKeyNah;
+    private static bool IstLochFern(int m) => m >= LochKeyFern;
 
     // ------------------------------------------------------------------ Verdeckungs-Culling (Optik T9)
     // Große feste Kästen (Wände, Decken, Böden, Bunkerwände) werden je Gruppe zu einem ArrayOccluder3D zusammengefasst.
@@ -450,16 +486,23 @@ public sealed partial class Structure
             if (key.m == OccluderKey) { UploadOccluder(key.g, b); continue; }
             if (!_groupMeshes.TryGetValue(key, out var mi))
             {
+                bool detail = key.m >= DetailKey && !IstLochKey(key.m);
                 mi = new MeshInstance3D
                 {
-                    CastShadow = CastShadow && (key.m < DetailKey || DetailSchatten) ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
-                    VisibilityRangeEnd = key.m >= DetailKey ? MathF.Min(VisibilityEnd > 0 ? VisibilityEnd : float.MaxValue, key.m >= DetailInnenKey ? DetailInnenEnd : DetailEnd) : VisibilityEnd,
-                    VisibilityRangeEndMargin = key.m >= DetailKey ? 6f : 0f,
+                    CastShadow = CastShadow && (!detail || DetailSchatten) ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+                    VisibilityRangeEnd = detail ? MathF.Min(VisibilityEnd > 0 ? VisibilityEnd : float.MaxValue, key.m >= DetailInnenKey ? DetailInnenEnd : DetailEnd) : VisibilityEnd,
+                    VisibilityRangeEndMargin = detail ? 6f : 0f,
                 };
+                if (IstLochKey(key.m))
+                {
+                    // Lochblock-LOD: nah bis LochLod, fern ab LochLod; 2 m Rand gegen Flackern an der Grenze
+                    if (IstLochFern(key.m)) { mi.VisibilityRangeBegin = LochLodWeite; mi.VisibilityRangeBeginMargin = 2f; }
+                    else { mi.VisibilityRangeEnd = VisibilityEnd > 0 ? MathF.Min(VisibilityEnd, LochLodWeite) : LochLodWeite; mi.VisibilityRangeEndMargin = 2f; }
+                }
                 Root.AddChild(mi);
                 _groupMeshes[key] = mi;
             }
-            mi.Mesh = b.Commit(MatFor(key.m % DetailKey));
+            mi.Mesh = b.Commit(MatFor(IstLochKey(key.m) ? key.m % 1000 : key.m % DetailKey));
             mi.Visible = true;
         }
     }

@@ -127,7 +127,7 @@ public sealed partial class Structure
     // ------------------------------------------------------------------ Netz und Kollision
 
     /// <summary>Netz eines Teils mit Löchern (Netz-Task): Krater aller Einschläge ins Bruchfeld, Vernetzung wie die Schadensstufen.</summary>
-    internal static void LochNetz(MeshBuilder b, int before, Piece p, Fracture.Field f, IReadOnlyList<Piece> pieces, Color col)
+    internal static void LochNetz(MeshBuilder b, int before, Piece p, Fracture.Field f, IReadOnlyList<Piece> pieces, Color col, MeshBuilder fern = null)
     {
         var loecher = p.Loecher;
         var colEin = col;   // Schlüssel des Zwischenspeichers (col.A wird unten überschrieben)
@@ -158,9 +158,17 @@ public sealed partial class Structure
             if (b.U2.Count > before) b.U2.RemoveRange(before, b.U2.Count - before);
             while (b.U2.Count < before) b.U2.Add(Vector2.Zero);
             b.V.AddRange(alt.V); b.N.AddRange(alt.N); b.C.AddRange(alt.C); b.U2.AddRange(alt.U2);
+            if (fern != null && alt.FV != null)
+            {
+                fern.U2 ??= new List<Vector2>();
+                while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero);
+                fern.V.AddRange(alt.FV); fern.N.AddRange(alt.FN); fern.C.AddRange(alt.FC); fern.U2.AddRange(alt.FU2);
+            }
             LochCacheTreffer++;
             return;
         }
+        int fs = fern?.Count ?? 0;
+        f.Fern = fern;
         f.Innen = q =>
         {
             foreach (var (omn, omx) in nachbarn)
@@ -179,6 +187,7 @@ public sealed partial class Structure
         // Der Schaden IST das Loch: keine Schadensstufe des Shaders (Kantenabplatzer an jeder Blockgrenze → Rillen im Raster)
         col.A = 1f;
         int end = Fracture.Carve(b, before, f, col, kind);
+        if (fern != null) Kopiere(b, end, fern);   // Bewehrung, Splitter: auch in der Ferne
         var kol = new Vector3[end - before];
         b.V.CopyTo(before, kol, 0, kol.Length);
         p.BruchKollision = kol;
@@ -194,6 +203,7 @@ public sealed partial class Structure
                 b.U2 ??= new List<Vector2>();
                 while (b.U2.Count < v0) b.U2.Add(Vector2.Zero);
                 for (int i = v0; i < b.V.Count; i++) b.U2.Add(new Vector2(1f, 0.02f));
+                if (fern != null) Kopiere(b, v0, fern);
             }
         // Treppenrisse: dunkle Linien 0,8 mm vor der Fläche, nur wo die Wand dort noch steht
         var riss = new Color(col.R * 0.22f, col.G * 0.19f, col.B * 0.17f, 1f);
@@ -212,9 +222,23 @@ public sealed partial class Structure
                 b.Quad(p0, p1, p2, p3, riss, false);
             }
         if (b.U2 != null) while (b.U2.Count < b.V.Count) b.U2.Add(Vector2.Zero);
-        int n = b.V.Count - before;
+        int n = b.V.Count - before, fn = fern != null ? fern.Count - fs : 0;
+        if (fern != null) { fern.U2 ??= new List<Vector2>(); while (fern.U2.Count < fern.V.Count) fern.U2.Add(Vector2.Zero); }
         p.LochCache = new LochNetzSpeicher(loecher, sig, colEin, b.V.GetRange(before, n).ToArray(), b.N.GetRange(before, n).ToArray(),
-            b.C.GetRange(before, n).ToArray(), b.U2 != null ? b.U2.GetRange(before, n).ToArray() : new Vector2[n]);
+            b.C.GetRange(before, n).ToArray(), b.U2 != null ? b.U2.GetRange(before, n).ToArray() : new Vector2[n],
+            fern?.V.GetRange(fs, fn).ToArray(), fern?.N.GetRange(fs, fn).ToArray(), fern?.C.GetRange(fs, fn).ToArray(), fern?.U2.GetRange(fs, fn).ToArray());
+    }
+
+    /// <summary>Punkte ab <paramref name="von"/> (mit UV2) in einen zweiten Baukasten anhängen.</summary>
+    internal static void Kopiere(MeshBuilder a, int von, MeshBuilder ziel)
+    {
+        ziel.U2 ??= new List<Vector2>();
+        while (ziel.U2.Count < ziel.V.Count) ziel.U2.Add(Vector2.Zero);
+        for (int i = von; i < a.V.Count; i++)
+        {
+            ziel.V.Add(a.V[i]); ziel.N.Add(a.N[i]); ziel.C.Add(a.C[i]);
+            ziel.U2.Add(a.U2 != null && i < a.U2.Count ? a.U2[i] : Vector2.Zero);
+        }
     }
 
     /// <summary>Zähler für Tests: Lochnetze aus dem Zwischenspeicher.</summary>

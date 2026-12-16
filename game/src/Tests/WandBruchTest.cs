@@ -222,7 +222,7 @@ public static class WandBruchTest
             sw.Restart();
             Structure.BuildArrays(st.Pieces, null);
             tN = Math.Min(tN, sw.Elapsed.TotalMilliseconds);
-            int tris = arr.Values.Sum(b => b.Count) / 3;
+            int tris = arr.Where(kv => kv.Key.m < 1_000_000).Sum(kv => kv.Value.Count) / 3;
             double jeBlock = tN / Math.Max(1, bl);
             return (tR <= 250 && tZ <= 20 && jeBlock <= 120, $"Rakete {tR:0} ms ({r.Zuweisung.Count} Teile), Zombieschlag {tZ:0.0} ms, Netz {tN:0} ms für {bl} Blöcke mit Loch ({jeBlock:0} ms/Block), {tris} Dreiecke gesamt");
         });
@@ -262,6 +262,33 @@ public static class WandBruchTest
             bool neu = !ReferenceEquals(vorher, lp.LochCache);
             return (treffer == alt && hMit == hOhne && tMit < tOhne * 0.6 && neu,
                 $"Lochblöcke nach Rakete {alt}, nach Zombieschlag {gesamt}; aus dem Speicher {treffer}; Netz {tMit:0} ms statt {tOhne:0} ms ohne Speicher; Netz gleich {hMit == hOhne}; Nachbar weg → neu gerechnet {neu}");
+        });
+
+        Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            foreach (var m in Mats)
+            {
+                var st = Wand(m, 4, 3);
+                st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, 0), vorn, 81));
+                var arr = Structure.BuildArrays(st.Pieces, null);
+                var nah = arr.Where(kv => kv.Key.m >= 100_000 && kv.Key.m < 1_000_000).SelectMany(kv => kv.Value.V).ToList();
+                var fern = arr.Where(kv => kv.Key.m >= 1_000_000).SelectMany(kv => kv.Value.V).ToList();
+                int tn = nah.Count / 3, tf = fern.Count / 3;
+                // Stichprobe: Mittelpunkte ferner Dreiecke liegen nah am nahen Netz
+                float maxD = 0; var rng = new Random(5);
+                for (int k = 0; k < 200 && tf > 0; k++)
+                {
+                    int i = rng.Next(tf) * 3; var q = (fern[i] + fern[i + 1] + fern[i + 2]) / 3f;
+                    float d = float.MaxValue;
+                    for (int j = 0; j + 2 < nah.Count; j += 3) { var mn = nah[j].Min(nah[j + 1]).Min(nah[j + 2]) - Vector3.One * 0.05f; var mx = nah[j].Max(nah[j + 1]).Max(nah[j + 2]) + Vector3.One * 0.05f; if (q.X < mn.X || q.Y < mn.Y || q.Z < mn.Z || q.X > mx.X || q.Y > mx.Y || q.Z > mx.Z) continue; float dd = Fracture.TriDist(q, nah[j], nah[j + 1], nah[j + 2]); if (dd >= 0) d = MathF.Min(d, dd); }
+                    maxD = MathF.Max(maxD, d);
+                }
+                float anteil = tn > 0 ? (float)tf / tn : 1f;
+                if (tn == 0 || tf == 0 || anteil > 0.75f || maxD > 0.02f) ok = false;
+                info.Add($"{m}: nah {tn}, fern {tf} ({anteil * 100:0} %), Abstand max {maxD * 100:0.0} cm");
+            }
+            return (ok, string.Join("; ", info) + $"; Umschalten ab {Structure.LochLod} m (Zellmitte)");
         });
 
         Try("Wandbruch: Durchschuss je Material (Gewehr durch Holz 25 cm ja, Ziegel 25 cm nein, Blech 2 mm ja)", () =>

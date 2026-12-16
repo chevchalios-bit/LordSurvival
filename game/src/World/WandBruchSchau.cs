@@ -20,6 +20,8 @@ public partial class WandBruchSchau : Node3D
         var mats = (System.Environment.GetEnvironmentVariable("LS_WB_MAT") ?? "ziegel").Split(',');
         string art = System.Environment.GetEnvironmentVariable("LS_WB_ART") ?? "dynamit";
         bool innen = System.Environment.GetEnvironmentVariable("LS_WB_INNEN") == "1";
+        // LS_WB_LOD=0.01: nur das Fern-Netz zeigen (LOD-Vergleich aus der Nähe)
+        if (float.TryParse(System.Environment.GetEnvironmentVariable("LS_WB_LOD"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var lod)) Structure.LochLodWeite = lod;
         var schutt = new WandSchutt { Name = "WandSchutt" };
         AddChild(schutt);
         for (int i = 0; i < mats.Length; i++)

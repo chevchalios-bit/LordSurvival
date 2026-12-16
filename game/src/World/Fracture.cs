@@ -127,6 +127,9 @@ public static class Fracture
         /// <summary>Wandbruch: liegt der Punkt in einem anderen stehenden Teil derselben Wand? Dann ist eine freiliegende Teilgrenzfläche
         /// innen (Mauerwerk geht dort weiter) und wird als Bruch schattiert statt als Wandfläche (helle Naht an Blockgrenzen).</summary>
         public Func<Vector3, bool> Innen;
+        /// <summary>Wandbruch-LOD: zweites, gröberes Netz für die Ferne (Bruchflächen mit Abweichung ≤ FernTol ausgedünnt), null = keins.</summary>
+        public MeshBuilder Fern;
+        public float FernTol = 0.015f;
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
         public float MinFeature = float.MaxValue;
@@ -963,6 +966,25 @@ public static class Fracture
         bool[] eben = null;
         if (f.EigeneFugen && triList.Count > 64) eben = EbenAusduennen(verts, triList, brk);
         var fresh = new Color(MathF.Min(1, col.R * 1.08f), MathF.Min(1, col.G * 1.06f), MathF.Min(1, col.B * 1.02f), col.A);
+        if (f.Fern != null)
+        {
+            // Fern-Netz: alle Flächen kantig, Bruchflächen mit begrenzter Abweichung zusammengefasst; Grenze heil/Bruch bleibt exakt
+            var grob = new List<(int a, int b, int c)>(triList);
+            Ausduennen(verts, grob, brk, f.FernTol);
+            var fb = f.Fern;
+            fb.U2 ??= new List<Vector2>();
+            while (fb.U2.Count < fb.V.Count) fb.U2.Add(Vector2.Zero);
+            foreach (var (ta, tb, tc) in grob)
+            {
+                var fn = (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]);
+                fn = fn.LengthSquared() > 1e-14f ? fn.Normalized() : nrm[ta];
+                foreach (var k in new[] { ta, tb, tc })
+                {
+                    fb.V.Add(verts[k]); fb.N.Add(fn); fb.C.Add(brk[k] ? fresh : col);
+                    fb.U2.Add(new Vector2(brk[k] ? 1f : 0f, brk[k] ? Math.Clamp((f.BruchTiefe != null ? f.BruchTiefe(verts[k]) : -f.ShapeSdf(verts[k])) / 0.25f, 0f, 1f) : 0f));
+                }
+            }
+        }
         foreach (var (ta, tb, tc) in triList)
         {
             // Bruchflächen kantig (Flächennormale), heile Flächen und Dellen weich (Feldgradient); ausgedünnte ebene Flächen kantig
@@ -986,8 +1008,15 @@ public static class Fracture
 
     /// <summary>Halbkanten-Kollaps heiler Punkte: ein Punkt wird auf einen Nachbarn gezogen, wenn jedes verbleibende Dreieck in seiner
     /// Ebene bleibt, nicht umklappt und nicht entartet. Die Form bleibt exakt (Ebenen bleiben eben, Kanten gerade, Bruchpunkte stehen). Gibt je Punkt zurück, ob er Ziel eines Kollapses war (seine großen Dreiecke werden kantig schattiert).</summary>
-    internal static bool[] EbenAusduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk)
+    internal static bool[] EbenAusduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk) => Ausduennen(verts, tris, brk, 0f);
+
+    /// <summary>Wie <see cref="EbenAusduennen"/>; mit tol &gt; 0 (Fern-Netz) auch Bruchpunkte, deren Ring ganz Bruch ist, und Abweichung
+    /// bis tol (aufsummiert je Punkt), Dreiecke kippen höchstens ~25°. Die Grenze heil/Bruch bleibt stehen.</summary>
+    internal static bool[] Ausduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk, float tol)
     {
+        bool grob = tol > 0f;
+        float[] fehler = grob ? new float[verts.Count] : null;
+        float eps = grob ? tol : 1e-5f, minDot = grob ? 0.9f : 0.999f;
         int nv = verts.Count, nt = tris.Count;
         var t = tris.ToArray();
         var lebt = new bool[nt]; Array.Fill(lebt, true);
@@ -1001,7 +1030,7 @@ public static class Fracture
             int weg = 0;
             for (int v = 0; v < nv; v++)
             {
-                if (brk[v] || an[v] == null) continue;
+                if ((brk[v] && !grob) || an[v] == null) continue;
                 var inc = an[v];
                 inc.RemoveAll(i => !lebt[i]);
                 if (inc.Count < 3) continue;
@@ -1012,14 +1041,14 @@ public static class Fracture
                     foreach (int u in new[] { a, b, c }) if (u != v) ring[u] = ring.GetValueOrDefault(u) + 1;
                 }
                 bool ok = true;
-                foreach (var kv in ring) if (kv.Value != 2 || brk[kv.Key]) { ok = false; break; }   // nur geschlossene Ringe (Netz ist dicht); neben Bruchpunkten nicht (sonst ziehen große Dreiecke die Bruchschattierung über die heile Wand)
+                foreach (var kv in ring) if (kv.Value != 2 || brk[kv.Key] != brk[v]) { ok = false; break; }   // nur geschlossene Ringe (Netz ist dicht); neben Bruchpunkten nicht (sonst ziehen große Dreiecke die Bruchschattierung über die heile Wand)
                 if (!ok) continue;
                 // Ziel: jedes verbleibende Dreieck bleibt in seiner eigenen Ebene (Punkt u liegt darin), klappt nicht um, entartet nicht.
                 // So bleiben Flächen exakt eben und Kanten (zwei Ebenen) nur entlang ihrer Linie kollabierbar.
-                int ziel = -1;
+                int ziel = -1; float zielFehler = 0f;
                 foreach (var kv in ring)
                 {
-                    int u = kv.Key; bool gut = true;
+                    int u = kv.Key; bool gut = true; float dmax = 0f;
                     foreach (int i in inc)
                     {
                         var (a, b, c) = t[i];
@@ -1033,14 +1062,17 @@ public static class Fracture
                             continue;
                         }
                         alt = alt.Normalized();
-                        if (MathF.Abs(alt.Dot(verts[u] - verts[v])) > 1e-5f) { gut = false; break; }
+                        float dist = MathF.Abs(alt.Dot(verts[u] - verts[v]));
+                        if (grob) { dist += fehler[v]; dmax = MathF.Max(dmax, dist); }
+                        if (dist > eps) { gut = false; break; }
                         var neu = Nrm(neuT);
-                        if (neu.LengthSquared() < 1e-12f || neu.Normalized().Dot(alt) < 0.999f) { gut = false; break; }
+                        if (neu.LengthSquared() < 1e-12f || neu.Normalized().Dot(alt) < minDot) { gut = false; break; }
                     }
-                    if (gut) { ziel = u; break; }
+                    if (gut) { ziel = u; zielFehler = dmax; break; }
                 }
                 if (ziel < 0) continue;
                 eben[ziel] = true;
+                if (grob) fehler[ziel] = MathF.Max(fehler[ziel], zielFehler);
                 foreach (int i in inc)
                 {
                     var (a, b, c) = t[i];

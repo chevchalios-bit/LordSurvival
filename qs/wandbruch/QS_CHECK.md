@@ -26,7 +26,9 @@ Branch `claude/project-thread-bsgyaw`. Thread „Wände dynamisch zerstörbar ma
 Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dupliziert), die Fugenkarte der Ziegeltextur, der Prototyp des Block-Bauers 58d0c7ba (nicht übernommen, weil sein Steinmaß nicht zur Textur passt; nur Ideen), 7DtD materials.xml (Haltbarkeit) und der VFX-Thread (eingemischt).
 
 ## P – Leistung (Cloud, Software-Render, keine PC-Messung)
-- Berechne (Hintergrund), Cloud 16.12. 03:40: Rakete auf Ziegel 25–33 ms (vorher 62), Blech-Würfelwand Rakete ~200 ms (vorher 553; Volumen-Stichproben ≤ 20³ je Teil), Zombieschlag 0,3 ms. Lochnetz je Block ~97 ms (Hintergrund, Bestwert aus 2 Läufen, Grenze 120). Dreiecke: heile ebene Flächen werden formtreu ausgedünnt (Fracture.EbenAusduennen, nur Wandbruch-Pfad): 122 000 → 43 000 Dreiecke für 11 Lochblöcke (Ziegel-Rakete). **Offen:** LOD ab 25 m, Messung auf dem PC.
+- Berechne (Hintergrund), Cloud 16.12. 03:40: Rakete auf Ziegel 25–33 ms (vorher 62), Blech-Würfelwand Rakete ~200 ms (vorher 553; Volumen-Stichproben ≤ 20³ je Teil), Zombieschlag 0,3 ms. Lochnetz je Block ~97 ms (Hintergrund, Bestwert aus 2 Läufen, Grenze 120). Dreiecke: heile ebene Flächen werden formtreu ausgedünnt (Fracture.EbenAusduennen, nur Wandbruch-Pfad): 122 000 → 43 000 Dreiecke für 11 Lochblöcke (Ziegel-Rakete).
+- 16.12. ~08 Uhr: **Lochnetz-Zwischenspeicher** je Teil (jeder Treffer baut die 96-m-Gruppe neu; unveränderte Lochblöcke nehmen ihr fertiges Netz): Neuaufbau nach zweitem Treffer 1,44 s → 0,16 s (13 Lochblöcke), Netz bitgleich zum Neubau. Speicher ~0,6 MB je Lochblock (100 Lochblöcke ~60 MB, auf dem PC prüfen). Nebenbei behoben: geteilte Loch-Krater wurden beim Vernetzen verschoben (PushCoplanar), das Netz hing von der Baureihenfolge ab.
+- **LOD:** Lochblöcke liegen in eigenen Netzen je 8-m-Zelle (nah) plus Fern-Netz ab 25 m (Sichtweite der Zellmitte, 2 m Rand). Fern-Netz: Bruchflächen formtreu ausgedünnt, Abweichung ≤ 1,5 cm (gemessen max. 0,8 cm), Grenze heil/Bruch exakt. Dreiecke fern: Ziegel 55 %, Beton 57 %, Stahlbeton 66 %, Holz 51 %, Blech 24 % des nahen Netzes. Bild wb45 (oben nah, unten fern, aus 5 m): kein sichtbarer Unterschied. Mehr Draw Calls: je Zelle mit Löchern +2 je Baustoff. **Offen:** Messung auf dem PC.
 - Hauptfaden: Übernahme, ConcavePolygon-Kollision je getroffenem Teil, Schutt-Starrkörper (≤ 64), Haufennetz (≤ 35×19 Punkte, ≤ 600 Brocken-Instanzen). **Nicht gemessen:** Bildzeit und B/Bild in der Hordennacht. Braucht den Leistungsprüfer (PC).
 
 ## V – Vorher/Nachher und Bilder
@@ -42,14 +44,16 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 - wb20_risse_* (Treppenrisse Ziegel), wb21_naht_nah (Blockgrenzen im Bruch ohne helle Naht), wb23_haufen_schraeg (Haufen 35 %, gemischte Stückgrößen)
 
 Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
+- wb45_lod_nah_oben_fern_unten (LOD-Vergleich aus 5 m)
 
 ## Tests
-- `WandBruchTest` 9/9 (40 in der Gruppe): Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung, freie Haufen-Ausläufer (ganzer Kegel, Volumen ±35 %, Spielstand-Kennung).
+- Volle Suite 16.12. ~07:45 Berlin (Kopf 5afbbcee, Zwischenspeicher): 339/339.
+- `WandBruchTest` 43/43 in der Gruppe (16.12. 08 Uhr), neu: Lochnetz-Zwischenspeicher (bitgleich, Nachbar weg → neu), Lochblock-LOD (Anteil, Abstand ≤ 2 cm). Vorher: Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung, freie Haufen-Ausläufer (ganzer Kegel, Volumen ±35 %, Spielstand-Kennung).
 - `GameDesignTest` R-Z1/R-Z2 (Stahlbeton).
 - Volle Suite 16.12. ~04 Uhr Berlin (Kopf 1e569559): 336/337, einziger Fehler Blutmond-Pulk (reine Zeitmessung der Zombie-KI, Code unberührt seit f507792c; bekanntes Cloud-Rauschen, einzeln wiederholt ebenfalls knapp rot: p99,9 3,1 ms). Auf dem PC zu bestätigen.
 - Volle Suite 16.12. ~03 Uhr Berlin (Kopf 16e95a40): 337/337. Rauchtest: „Motorfehler: 0 … alles ok“. (Vorher 335/336: VorbildHpTest erwartete Stahlbeton 5000, auf Lords Wert 7500 angepasst.)
 
 ## Offen bis 9/10
-Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen noch zu regelmäßig oval (Form), Beton-Krater auf der Schattenseite als dunkler weicher Fleck: Ursache ist die globale SSAO (Radius 1,2 m, EnvController) – Gegenprobe Vorderseite LS_AUS=ssao,ssil (wb44_ohneao_beton) deutlich heller; Abstimmung mit TA nötig, nicht im Wandbruch lösbar. Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
+Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen noch zu regelmäßig oval (Form), Beton-Krater auf der Schattenseite als dunkler weicher Fleck: Ursache ist die globale SSAO (Radius 1,2 m, EnvController) – Gegenprobe Vorderseite LS_AUS=ssao,ssil (wb44_ohneao_beton) deutlich heller; Abstimmung mit TA nötig, nicht im Wandbruch lösbar. Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
 
 Anschlüsse (ruhende Threads, nicht geweckt): Spiel-Thread (Raketenwerfer, Dynamit, Schuss → `Structure.Einschlag`), Gegner-KI (Zombieschläge), Leistungsprüfer (Hordennacht-Budget), Feuer-Plan.
