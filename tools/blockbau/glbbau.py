@@ -108,6 +108,7 @@ class Mesh:
         """Quader mit Fase ch (m)."""
         lo = np.array([x0, y0, z0], float); hi = np.array([x1, y1, z1], float); bnd = [lo, hi]; self._fit = (lo, hi)
         c = min(ch, (hi - lo).min() / 2.5)
+        if c < 0.0025: c = 0.0          # Fase unter 2,5 mm ist ab 1 m nicht zu sehen: schlichter Quader (12 statt 44 Dreiecke, Budget 2 GB)
         def face_pts(a, s):   # inset-Rechteck der Flaeche (Achse a, Seite s)
             o = [k for k in range(3) if k != a]; pts = []
             for (iu, iv) in ((0, 0), (1, 0), (1, 1), (0, 1)):
@@ -168,13 +169,27 @@ class Mesh:
         r1 = r if r1 is None else r1
         ring0 = [p0 + r * (math.cos(2 * math.pi * k / segs) * u + math.sin(2 * math.pi * k / segs) * v) for k in range(segs + 1)]
         ring1 = [p1 + r1 * (math.cos(2 * math.pi * k / segs) * u + math.sin(2 * math.pi * k / segs) * v) for k in range(segs + 1)]
+        # Mantel mit geteilten Ringpunkten (Budget 2 GB, BB2 16.12.: halbe Punktzahl gegenueber Einzelvierecken, gleiche Normalen/UVs)
+        dd_ = self._p(mat); i0 = len(dd_["P"])
+        if not self._inbox: self._bid += 1
+        ns = [(ring0[k] - p0) / r for k in range(segs + 1)]
+        for ring, vv in ((ring0, 0.0), (ring1, L * mat.uv)):
+            dd_["P"].extend([tuple(map(float, q)) for q in ring]); dd_["N"].extend([tuple(map(float, n)) for n in ns])
+            dd_["T"].extend([(k / segs * 2 * math.pi * r * mat.uv, vv) for k in range(segs + 1)])
+        dd_.setdefault("C", []).extend([self._bid] * (2 * segs + 2)); dd_.setdefault("S", []).extend([self._stone] * (2 * segs + 2))
+        a0, a1 = i0, i0 + segs + 1
         for k in range(segs):
-            ns = [(ring0[q] - p0) / r for q in (k, k + 1)]
-            self._add(mat, [ring0[k], ring0[k + 1], ring1[k + 1], ring1[k]], [ns[0], ns[1], ns[1], ns[0]],
-                      [(k / segs * 2 * math.pi * r * mat.uv, 0), ((k + 1) / segs * 2 * math.pi * r * mat.uv, 0), ((k + 1) / segs * 2 * math.pi * r * mat.uv, L * mat.uv), (k / segs * 2 * math.pi * r * mat.uv, L * mat.uv)])
+            dd_["I"].extend([a0 + k, a0 + k + 1, a1 + k + 1, a0 + k, a1 + k + 1, a1 + k])
         if caps:
             for pc, ring, dd in ((p0, ring0, -d), (p1, ring1, d)):
-                for k in range(segs): self.tri(mat, pc, ring[k], ring[k + 1], hint=dd)
+                j0 = len(dd_["P"]); pts = [pc] + ring[:segs]
+                dd_["P"].extend([tuple(map(float, q)) for q in pts]); dd_["N"].extend([tuple(map(float, dd))] * (segs + 1))
+                dd_["T"].extend([(float(np.dot(q, u)) * mat.uv, float(np.dot(q, v)) * mat.uv) for q in pts])
+                dd_["C"].extend([self._bid] * (segs + 1)); dd_["S"].extend([self._stone] * (segs + 1))
+                for k in range(segs):
+                    a, b = j0 + 1 + k, j0 + 1 + (k + 1) % segs
+                    n_ = np.cross(np.asarray(pts[1 + k]) - pc, np.asarray(pts[1 + (k + 1) % segs]) - pc)
+                    dd_["I"].extend([j0, a, b] if np.dot(n_, dd) >= 0 else [j0, b, a])
         if col:
             pad = r * np.sqrt(np.clip(1 - d * d, 0, 1)); lo = np.minimum(p0, p1) - pad; hi = np.maximum(p0, p1) + pad; self.cols.append(("box", (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])))
     def mark(self):

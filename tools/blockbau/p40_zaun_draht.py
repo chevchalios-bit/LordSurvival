@@ -63,6 +63,10 @@ class Bau:
         self.M.xform(mk, self.R, self.p(c))
 
 
+def NULL_D(q): return np.zeros(3)
+NULL_D.eben = True
+
+
 def pfosten(b, x, H, typ, industrie=False):
     if typ == "stab":       # Rechteckrohr 60x40, Kappe, Fuss im Boden (Betonfundament buendig)
         b.kasten(x - 0.03, x + 0.03, -0.02, H + 0.02, -0.02, 0.02)
@@ -98,7 +102,10 @@ def feld(b, x0, x1, H, m, riss=None):
         g = m["geflecht"]; uv = g.uv
         for y in (0.05, H / 2, H - 0.05):                                               # Spanndraehte
             b.rohr((x0, y, -0.006), (x1, y, -0.006), 0.0018, mat=m["draht"], stueck=0.25, segs=5)
-        xs = np.arange(x0 + 0.025, x1 - 0.024, 0.05); ys = np.arange(0.04, H - 0.02 + 1e-6, 0.05)
+        eben = riss is None and getattr(b.D, "eben", False)
+        st = 0.05 if riss is not None else (0.1 if not eben else 10.0)                  # ebenes Geflecht: ein Viereck (Budget 2 GB, BB1 16.12.)
+        xs = np.arange(x0 + 0.025, x1 - 0.024, st); ys = np.arange(0.04, H - 0.02 + 1e-6, st)
+        xs = np.append(xs, x1 - 0.025) if (len(xs) == 0 or xs[-1] < x1 - 0.03) else xs; ys = np.append(ys, H - 0.02) if ys[-1] < H - 0.025 else ys
         if len(xs) < 2: xs = np.array([x0 + 0.025, x1 - 0.025])
         P = [[tuple(b.p((x, y, 0.0))) for x in xs] for y in ys]
         UV = [[(x * uv, -y * uv) for x in xs] for y in ys]
@@ -144,7 +151,7 @@ def tor(b, x0, x1, H, m, sg):
     sub = Bau(b.M, m, b.D, b.R, b.t)
     if m["typ"] == "masch":
         g = m["geflecht"]; uv = g.uv
-        xs = np.linspace(xa + 0.02, xb - 0.02, max(2, int(L / 0.05)) + 1); ys = np.linspace(y0 + 0.02, y1 - 0.02, max(2, int((y1 - y0) / 0.05)) + 1)
+        xs = np.array([xa + 0.02, xb - 0.02]); ys = np.array([y0 + 0.02, y1 - 0.02])          # Torfuellung eben: ein Viereck
         P = [[tuple(b.p((x, y, 0.0))) for x in xs] for y in ys]
         b.M.gitter(g, P, [[(x * uv, -y * uv) for x in xs] for y in ys], hint=b.R @ np.array([0, 0, 1.0]))
     else:
@@ -167,7 +174,7 @@ def baue(art, form, lage, zust, out):
     nm = "ls_block_zaun_draht_%s_%s_%s%s" % (art, form, lage, "" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(repr((art, form, lage, zust)).encode()))
     m = mats(art, zust); M = Mesh(); typ = m["typ"]; ind = art == "industrie"
-    D = lambda q: np.zeros(3)
+    D = NULL_D
     riss = None
     if zust == "beschaedigt":        # eingedrueckt (Anprall), Geflecht/Matte beult aus
         cx = rng.uniform(-w / 2 + 0.25, w / 2 - 0.25); cy = rng.uniform(0.35, H * 0.6); amp = rng.uniform(0.06, 0.1) * (1 if rng.random() < 0.5 else -1)
@@ -179,7 +186,7 @@ def baue(art, form, lage, zust, out):
     parts, pt, anims = None, None, None
     if form.startswith("tor"):
         os.environ["LS_COLNAME"] = "-col"
-        bx = Bau(M, m, lambda q: np.zeros(3), t=(0, 0, zf))
+        bx = Bau(M, m, NULL_D, t=(0, 0, zf))
         pfosten(bx, -w / 2 + 0.05, H, typ, ind); pfosten(bx, w / 2 - 0.05, H, typ, ind)
         if ind: stacheldraht(bx, -w / 2 + 0.05, w / 2 - 0.05, H)
         M.cols.append(("box", (-w / 2, -w / 2 + 0.09, 0.0, float(h), zf - 0.04, zf + 0.04))); M.cols.append(("box", (w / 2 - 0.09, w / 2, 0.0, float(h), zf - 0.04, zf + 0.04)))
@@ -192,7 +199,7 @@ def baue(art, form, lage, zust, out):
         T = 1.6; ks = [0.0, 0.25, 0.5, 0.75, 1.0]
         for (n_, a, c, sg) in fl:
             B = Mesh(); L = c - a
-            bb = Bau(B, m, lambda q: np.zeros(3))
+            bb = Bau(B, m, NULL_D)
             tor(bb, 0.0, L, H, m, sg)
             B.cols.append(("box", (min(0.0, sg * L), max(0.0, sg * L), 0.04, H, -0.025, 0.025)))
             x_ = a if sg > 0 else c
@@ -247,7 +254,7 @@ def baue(art, form, lage, zust, out):
             b.rohr((xc, H * 0.62, 0.0), (xc - min(0.42, 0.5 * H / 1.92), 0.0, 0.0), 0.017, stueck=0.2, segs=8)
         L = zf + 0.5
         R = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float)                       # lokales x -> Welt -z
-        b2 = Bau(M, m, lambda q: np.zeros(3), R=R, t=(xc, 0.0, zf))
+        b2 = Bau(M, m, NULL_D, R=R, t=(xc, 0.0, zf))
         if L > 0.1:
             feld(b2, 0.0, L + 0.05, H, m)
             if ind: stacheldraht(b2, 0.0, L + 0.05, H)

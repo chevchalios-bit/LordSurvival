@@ -37,7 +37,9 @@ def mats(v, zust):
 
 def platte(B, mat, x0, x1, y0, y1, z, s, dellen, rad=0.0):
     """Sichtblech als Raster (5 cm) mit Beulen: dellen = [(x, y, r, tiefe)], s = Normalenrichtung z; rad > 0: Ecken gerundet (Schott)."""
-    xs = np.linspace(x0, x1, max(2, int((x1 - x0) / 0.05)) + 1); ys = np.linspace(y0, y1, max(2, int((y1 - y0) / 0.05)) + 1)
+    st = 0.05 if dellen else (0.1 if rad > 0 else 10.0)                              # ebenes Blech: ein Viereck (Budget 2 GB, BB1 16.12.)
+    xs = np.linspace(x0, x1, max(2, int((x1 - x0) / st)) + 1); ys = np.linspace(y0, y1, max(2, int((y1 - y0) / st)) + 1)
+    if not dellen and rad == 0: xs, ys = np.array([x0, x1]), np.array([y0, y1])
     P, UV = [], []
     for y in ys:
         row, ru = [], []
