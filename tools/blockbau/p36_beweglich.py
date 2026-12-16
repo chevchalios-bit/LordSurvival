@@ -13,7 +13,7 @@ import math
 import bpy
 from mathutils import Vector
 
-PRAEFIX = ("tuer_", "schublade_")
+PRAEFIX = ("tuer_", "schublade_", "hub_")   # hub_: Hebebuehnen-Schlitten mit Armen (senkrecht)
 SCHIEBEN = ("eistruhe",)   # Glasschiebedeckel: seitlich
 
 
@@ -63,6 +63,8 @@ def bewegung(ob, block_id):
     hi = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
     d = hi - lo; mitte = (lo + hi) / 2
     n = basis(ob.name)
+    if n.startswith("hub_"):   # Hebebuehne: Schlitten + Arme fahren 1,80 m hoch (Arbeitshoehe unter dem Fahrzeug), 4 s
+        return "schub", mitte, Vector((0, 0, 1.80)), 4.0
     if n.startswith("schublade_"):
         richtung = 1 if mitte.y > 0.05 else -1   # Schublade auf der Rueckseite (Theke, Personalseite +y) faehrt nach hinten
         return "schub", mitte, Vector((0, richtung * min(0.8 * d.y, 0.45), 0)), 0.5

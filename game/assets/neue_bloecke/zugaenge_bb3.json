@@ -3867,6 +3867,376 @@
     "slots": 9,
     "beute": "laden_kuehlung"
    }
+  },
+  "ls_block_hebebuehne_2saeulen_enzianblau_4x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    1.868
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_feuerrot_4x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    2.021
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_signalgelb_4x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    1.689
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_lichtgrau_4x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    1.868
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2.glb",
+   "masse_m": [
+    3.85,
+    3.012,
+    1.941
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_verwittert.glb",
+   "masse_m": [
+    3.85,
+    3.0,
+    1.941
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_beschaedigt.glb",
+   "masse_m": [
+    3.841,
+    3.0,
+    2.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_bodenplatte_enzianblau_4x2_zerstoert.glb",
+   "masse_m": [
+    3.838,
+    2.979,
+    2.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+  },
+  "ls_block_hebebuehne_2saeulen_enzianblau_4x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_verwittert.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    1.868
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_enzianblau_4x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_beschaedigt.glb",
+   "masse_m": [
+    3.841,
+    4.0,
+    1.936
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_enzianblau_4x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_enzianblau_4x2_zerstoert.glb",
+   "masse_m": [
+    3.835,
+    3.911,
+    2.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+  },
+  "ls_block_hebebuehne_2saeulen_feuerrot_4x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_verwittert.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    2.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_feuerrot_4x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_beschaedigt.glb",
+   "masse_m": [
+    3.841,
+    4.0,
+    2.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_feuerrot_4x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_feuerrot_4x2_zerstoert.glb",
+   "masse_m": [
+    3.835,
+    3.91,
+    2.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+  },
+  "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_verwittert.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    1.868
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_beschaedigt.glb",
+   "masse_m": [
+    3.841,
+    4.0,
+    1.936
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_lichtgrau_4x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_lichtgrau_4x2_zerstoert.glb",
+   "masse_m": [
+    3.835,
+    3.911,
+    2.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+  },
+  "ls_block_hebebuehne_2saeulen_signalgelb_4x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_verwittert.glb",
+   "masse_m": [
+    3.85,
+    4.0,
+    1.689
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_signalgelb_4x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_beschaedigt.glb",
+   "masse_m": [
+    3.841,
+    4.0,
+    1.748
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "hub_1",
+     "hub_2"
+    ]
+   }
+  },
+  "ls_block_hebebuehne_2saeulen_signalgelb_4x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_hebebuehne_2saeulen_signalgelb_4x2_zerstoert.glb",
+   "masse_m": [
+    3.837,
+    3.911,
+    1.835
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
   }
  }
 }

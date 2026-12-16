@@ -34,6 +34,9 @@ def reset():
     sc.render.bake.margin = 6
 
 
+KOLL, KOLL_QUELLE = [], [False]
+
+
 def ruhelage(aktionen=None):
     """Behaelter mit Clips: der Import setzt die erste Animation (close beginnt offen) -> Clip open bei Bild 1 = zu, dann Animation weg."""
     offen = [a for a in (aktionen if aktionen is not None else bpy.data.actions) if a.name.startswith("open")]
@@ -62,8 +65,13 @@ def laden(pfad, drehung_z, knoten=None):
         for o in [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name.split(".")[0] not in knoten]:
             bpy.data.objects.remove(o)
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and "col" not in o.name.lower()]
+    meshes = [o for o in meshes if not o.name.startswith("kq_")]
+    KOLL.clear()
     for o in [o for o in bpy.context.scene.objects if o.type == "MESH" and "col" in o.name.lower()]:
-        bpy.data.objects.remove(o)
+        if KOLL_QUELLE[0]:   # Kollision aus dem heilen Modell uebernehmen (Hebebuehne: nur Saeulen, Arme ueberfahrbar)
+            mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw; o.name = "kq_" + o.name; KOLL.append(o)
+        else:
+            bpy.data.objects.remove(o)
     bpy.ops.object.select_all(action="DESELECT")
     for o in meshes:
         o.select_set(True)
@@ -75,7 +83,7 @@ def laden(pfad, drehung_z, knoten=None):
         bpy.ops.object.join()
     ob = bpy.context.view_layer.objects.active
     for o in list(bpy.context.scene.objects):
-        if o != ob:
+        if o != ob and o not in KOLL:
             bpy.data.objects.remove(o)
     ob.rotation_mode = "XYZ"   # glTF-Import setzt Quaternion, sonst wirkt rotation_euler nicht
     ob.rotation_euler[2] += math.radians(drehung_z)
@@ -424,7 +432,12 @@ def exportieren(ob, block_id, aus, beweglich=True):
     root = bpy.data.objects.new(block_id, None); bpy.context.scene.collection.objects.link(root)
     vs = [ob.matrix_world @ v.co for v in ob.data.vertices]
     masse = [max(v.x for v in vs) - min(v.x for v in vs), max(v.z for v in vs) - min(v.z for v in vs), max(v.y for v in vs) - min(v.y for v in vs)]
-    co = kollision(ob, block_id); co.parent = root
+    if KOLL:
+        for i, k in enumerate(KOLL):
+            k.name = f"{block_id}_{i}-colonly"; mw = k.matrix_world.copy(); k.parent = root; k.matrix_world = mw
+        co = KOLL[0]; extra = KOLL[1:]
+    else:
+        co = kollision(ob, block_id); co.parent = root; extra = []
     teile = BW.trennen(ob) if beweglich else []
     if not beweglich:
         for v in list(ob.vertex_groups): ob.vertex_groups.remove(v)
@@ -432,10 +445,11 @@ def exportieren(ob, block_id, aus, beweglich=True):
     for t in teile: t.parent = root
     info = BW.animieren(teile, block_id) if teile else {}
     bpy.ops.object.select_all(action="DESELECT")
-    for o in [root, ob, co] + teile: o.select_set(True)
+    for o in [root, ob, co] + teile + extra: o.select_set(True)
     pfad = os.path.join(aus, block_id + ".glb")
     BW.export_gltf(pfad, export_image_format="AUTO", export_apply=True)   # AUTO: Alpha (Glas/Lochwand) bleibt; JPEG erst in p30_verkleinern
-    for o in [root, co] + teile: bpy.data.objects.remove(o)
+    for o in [root, co] + teile + extra: bpy.data.objects.remove(o)
+    KOLL.clear()
     return pfad, [round(x, 3) for x in masse], sorted(info)
 
 
@@ -473,6 +487,7 @@ def main(auftrag):
     ergebnis = {}
     for i, z in enumerate(a.get("zustaende", ["heil", "verwittert", "beschaedigt", "zerstoert"])):
         reset()
+        KOLL_QUELLE[0] = bool(a.get("kollision_quelle"))
         ob = laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
         massstab(ob, a.get("skala", 1.0), a.get("zellen"))
         dezimieren(ob, a.get("ziel_dreiecke", 20000))
