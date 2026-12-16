@@ -185,8 +185,23 @@ public static class Fracture
         internal void Prepare() { foreach (var p in Parts) p.Bounds(); foreach (var c in Craters) c.Bounds(); }
         public float Sdf(Vector3 q)
         {
-            float s = ShapeSdf(q);
-            if (Dents.Count > 0) s += Dent(q);
+            float s;
+            if (Dents.Count > 0 && EigeneFugen && Parts.Count == 1 && Parts[0].IsBox)
+            {
+                // Wandbruch, dünne Platte: die Delle drückt nur Vorder-/Rückseite ein (dünnste Achse), die Seitenkanten bleiben an der
+                // Blockgrenze. Vorher zog sie die ganze Platte zusammen → Spalt zum Nachbarblock (bis 3,6 cm).
+                var b = Parts[0]; var l = b.InvRot * (q - b.C);
+                var e = new Vector3(MathF.Abs(l.X) - b.H.X, MathF.Abs(l.Y) - b.H.Y, MathF.Abs(l.Z) - b.H.Z);
+                float d = Dent(q);
+                if (b.H.X <= b.H.Y && b.H.X <= b.H.Z) e.X += d; else if (b.H.Y <= b.H.Z) e.Y += d; else e.Z += d;
+                var o = new Vector3(MathF.Max(e.X, 0), MathF.Max(e.Y, 0), MathF.Max(e.Z, 0));
+                s = o.Length() + MathF.Min(MathF.Max(e.X, MathF.Max(e.Y, e.Z)), 0);
+            }
+            else
+            {
+                s = ShapeSdf(q);
+                if (Dents.Count > 0) s += Dent(q);
+            }
             return Craters.Count == 0 ? s : MathF.Max(s, -CraterSdf(q));
         }
         /// <summary>Seiten mit tragendem Nachbarn (Bild-QS 0.42: Rest aus Stufe 4 schwebt): Bit 0 −X, 1 +X, 2 −Z, 3 +Z.

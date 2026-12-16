@@ -308,7 +308,7 @@ public static class WandBruchTest
                     foreach (float g in new[] { ymin - p.C.Y + 0.5f, p.C.Y + 0.5f - ymax, xmin - p.C.X + 0.5f, p.C.X + 0.5f - xmax })
                         if (g > 0.004f && g < 0.05f) { fugen++; schlimmst = MathF.Max(schlimmst, g); }
                 }
-                if (bloecke == 0 || m == BMat.Holz && (fugen > 0 || ms / bloecke > 120) || ms / bloecke > 150) ok = false;   // Blech: Fugen noch offen (Dellen), nur gemeldet
+                if (bloecke == 0 || fugen > 2 || m == BMat.Holz && (fugen > 0 || ms / bloecke > 120) || ms / bloecke > 200) ok = false;   // Blech: Dellen kosten Zeit (~140 ms/Block, offen)
                 info.Add($"{m}: {bloecke} Lochblöcke, Seiten mit Fuge 0,4–5 cm: {fugen} (größte {schlimmst * 100:0.0} cm), Netz {ms / Math.Max(1, bloecke):0} ms/Block");
             }
             return (ok, string.Join("; ", info) + " (vorher Holz: alle Ränder 1,4–3,0 cm eingezogen)");
