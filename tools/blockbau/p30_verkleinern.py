@@ -40,7 +40,7 @@ def bild_neu(daten, name, gmax, glack):
     out = io.BytesIO()
     if alpha:
         im.save(out, "PNG"); return out.getvalue(), "image/png"
-    im.convert("RGB").save(out, "JPEG", quality=88, subsampling=0 if "nor" in name.lower() or "nrm" in name.lower() else 2)
+    im.convert("RGB").save(out, "JPEG", quality=88, icc_profile=None, exif=b"", subsampling=0 if "nor" in name.lower() or "nrm" in name.lower() else 2)
     return out.getvalue(), "image/jpeg"
 
 
