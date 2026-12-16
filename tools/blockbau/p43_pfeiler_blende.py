@@ -1,22 +1,23 @@
 """Alter Look, neu auf AAA (Master v19 Kap. 04d): ls_block_eckpfeiler_ziegel_1x1 und ls_block_vordach_stahl_blende_*
 (1x1, 2x1, 3x1, Ecke links/rechts), je 4 Zustaende, gleiche IDs und Masse. Alt: welle14 (Pfeiler), p1_vordach_stuetzen.py (Blende).
 Pfeiler: glatter Schaft mit gerundeten Ecken und der ORIGINAL-Klinkertextur (1 m Kachel wie alt); Fehlstellen an deren echten
-Steinen ausgeschnitten. Gesims und Stahl mit Originaltextur. Sockel: Fugenbild/Steingroesse wie alt, Stein aus CC0, Farbe angeglichen.
+Steinen ausgeschnitten. Gesims und Stahl mit Originaltextur. Sockel: CC0-Bruchstein mit geometrisch tiefen Fugen und CC0-Moos, Farbverteilung wie alt.
 Blende: gekantetes Blech mit Deckfalz, Schrauben, Kratzern und Rost an den Kanten.
 Texturen: industrie_klinker_rotbraun (Poly Haven CC0 brick_wall_001), amt_fassadenputz_hellgrau (Poly Haven CC0 white_stucco_02),
-stahl_verzinkt_rostadern (selbst erzeugt, welle14), ambientCG CC0 (Concrete034, Metal063). Der alte Sockel enthielt Megascans-Moos:
-seine Pixel werden NICHT uebernommen (nur Fugenlage und Farbstatistik).
+stahl_verzinkt_rostadern (selbst erzeugt, welle14), ambientCG CC0 (Bricks102, Moss001, Concrete034, Metal063). Der alte Sockel enthielt
+Megascans-Moos: seine Pixel werden NICHT uebernommen (nur Farbstatistik).
 Aufruf: python p43_pfeiler_blende.py <ausgabe>"""
 import io, os, sys, math
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-from scipy.spatial import cKDTree
 os.environ["LS_COLNAME"] = "-colonly"
 from familie import Familie, Teil
 from glbbau import Mat
 import cc0mat as C
 from glatt import glaetten, runden
+import bruch as BR
+from bruch import rausch3 as _rausch3
 
 PBR = "I:/LordSurvival/_neue_bloecke/gebaeude_texturen_pbr/"
 W14 = "I:/LordSurvival/_neue_bloecke/welle14_fassade_vordach_markise/texturen/"
@@ -132,52 +133,58 @@ def _angleichen(a, ziel, maske_a, maske_z):
     return a
 
 
+KU = 8 * 0.34 / 4                                # Kachel des Sockels: Umfang 2,72 m = 4 Kacheln, unregelmaessige Steine wie alt
+MOOS = "I:/LordSurvival/_quellen/texturen/boden_cc0/Moss001/Moss001_2K-JPG_Color.jpg"
+
+
 def _sockel_grund():
-    """Albedo + Hoehe: Steinumrisse (Fugenlage) und Tonwert je Stein wie die alte Textur, Koernung aus CC0-Scans."""
+    """CC0-Bruchstein (Bricks102): Albedo mit Farbverteilung des alten Sockels, Hoehe 0..1 (0 = Fuge), Fugenmaske, Normalen."""
     if "sg" in _M: return _M["sg"]
-    n = 1024; alt = _orig(PBR, "altbau_sockel_bruchstein", "albedo", n); g = alt.mean(2)
-    g1 = ndi.gaussian_filter(g, 1.2, mode="wrap")
-    fuge = (g1 < ndi.gaussian_filter(g, 22, mode="wrap") * 0.80) | (g1 < 50)
-    # Steinmitten = Stellen mit groesstem Abstand zur dunklen Fuge; daraus kantige Vielecke (periodisch, leicht verzogen)
-    d = ndi.gaussian_filter(np.minimum(ndi.distance_transform_edt(~ndi.binary_opening(fuge, iterations=1)), 60), 11, mode="wrap")
-    gross = _noise(83, n, n, 4, 4) > 0.5
-    mitten = np.argwhere(np.where(gross, d == ndi.maximum_filter(d, 93, mode="wrap"), d == ndi.maximum_filter(d, 53, mode="wrap")) & (d > 6)).astype(float)
-    alle = np.concatenate([mitten + (i * n, j * n) for i in (-1, 0, 1) for j in (-1, 0, 1)])
-    yy, xx = np.mgrid[0:n, 0:n].astype(float)
-    q = np.stack([yy + (_noise(84, n, n, 22, 22) - 0.5) * 18 + (_noise(85, n, n, 80, 80) - 0.5) * 7,
-                  xx + (_noise(86, n, n, 22, 22) - 0.5) * 18 + (_noise(87, n, n, 80, 80) - 0.5) * 7], -1).reshape(-1, 2)
-    dd, idx = cKDTree(alle).query(q, 2)
-    p1, p2 = alle[idx[:, 0]], alle[idx[:, 1]]
-    rand = ((dd[:, 1] ** 2 - dd[:, 0] ** 2) / (2 * np.maximum(np.linalg.norm(p2 - p1, axis=1), 1e-6))).reshape(n, n)    # Abstand zur Mittelsenkrechten
-    stein = rand > 1.2 + 5.5 * _noise(88, n, n, 26, 26)
-    stein = ndi.binary_opening(stein, iterations=3)
-    lab, nr = ndi.label(stein)
-    ton = np.stack([np.r_[0.0, ndi.mean(alt[..., c], lab, np.arange(1, nr + 1))] for c in range(3)], -1)
-    l = _arr("Concrete034", "Color", n, n).mean(2); l /= l.mean(); korn = _arr("Granite002A", "Color", n, n).mean(2); korn /= korn.mean()
-    fleck = _noise(90, n, n, 36, 36) + 0.6 * _noise(91, n, n, 110, 110)
-    a = ton[lab] * (1 + (l - 1) * 1.4 + (korn - 1) * 0.35 + (fleck - 0.8) * 0.45)[..., None]
-    a[~stein] = (l[~stein] * (0.55 + 0.9 * _noise(93, n, n, 170, 170)[~stein]))[:, None] * np.array([50, 42, 32])
-    fugen_ziel = ndi.binary_erosion(fuge, iterations=1) if fuge.mean() > 0.1 else fuge
-    a = _angleichen(a, alt, stein, ~fugen_ziel); a = _angleichen(a, alt, ~stein, fugen_ziel)
-    a *= (0.86 + 0.14 * np.clip(ndi.distance_transform_edt(stein) / 9, 0, 1))[..., None] / 0.99            # Kantenschatten: Steine zeichnen sich ab
-    dist = ndi.distance_transform_edt(stein)
-    hoehe = np.clip(dist / 14, 0, 1) ** 0.5 * 9 + (l - 1) * 5 + fleck * 3 + (korn - 1) * 1.0 + _noise(94, n, n, 14, 14) * 6 * stein
-    _M["sg"] = (a, ndi.gaussian_filter(hoehe, 0.8, mode="wrap"), ~stein)
+    n = 1024; alt = _orig(PBR, "altbau_sockel_bruchstein", "albedo", n)
+    a = _arr("Bricks102", "Color", n, n, "RGB").copy(); alle = np.ones((n, n), bool)
+    a = _angleichen(a, alt, alle, alle)
+    h = ndi.gaussian_filter(_arr("Bricks102", "Displacement", n, n, "L"), 2.0, mode="wrap")
+    lo, hi = np.percentile(h, (10, 64)); h = np.clip((h - lo) / max(hi - lo, 1), 0, 1)
+    fuge = np.clip((0.55 - h) / 0.4, 0, 1)
+    a = a * 0.86 + a.mean(2, keepdims=True) * 0.14
+    a *= (1 - 0.62 * fuge)[..., None]
+    nm = _arr("Bricks102", "NormalGL", n, n, "RGB") / 127.5 - 1
+    nm[..., :2] *= 1.5; nm /= np.linalg.norm(nm, axis=2, keepdims=True)
+    _M["sg"] = (a, h, fuge, nm * 127.5 + 127.5)
     return _M["sg"]
+
+
+def _moos(n):
+    if "moos" not in _M:
+        m = np.asarray(Image.open(MOOS).convert("RGB").resize((n // 2, n // 2), Image.LANCZOS), np.float32)
+        m = np.tile(m, (2, 2, 1))
+        _M["moos"] = m / np.maximum(m.mean((0, 1)), 1) * np.array([66, 74, 34], np.float32)
+    return _M["moos"]
+
+
+def moos_mat(zust):
+    key = ("moos", zust)
+    if key not in _M:
+        _M[key] = _mat(_name("ls_w14_moos", zust), _moos(1024)[:256, :256], _normal(_moos(1024)[:256, :256].mean(2), 0.05), np.full((256, 256), 242.0), uv=2.0)
+    return _M[key]
 
 
 def sockel(zust):
     key = ("so", zust)
     if key not in _M:
-        st = ZNR[zust]; n = 1024; a, hoehe, fuge = _sockel_grund(); a = a.copy()
-        y = (1 - (np.arange(n) + 0.5)[:, None] / n)
-        dreck = np.clip(1 - y / 0.06, 0, 1) * (0.2 + 0.15 * st) * (0.4 + _noise(31, n, n, 30, 30))
+        st = ZNR[zust]; n = 1024; a, h, fuge, nm = _sockel_grund(); a = a.copy()
+        y = 1 - (np.arange(n) + 0.5)[:, None] / n
+        unten = np.clip((y - 0.72) / 0.06, 0, 1) * np.clip((0.80 - y) / 0.08 + 1, 0, 1)        # Bildzeilen am Boden (v = -y / KU)
+        boden = np.clip(1 - ((y - (1 - 0.0)) % 1.0) / 0.09, 0, 1) if False else np.clip((0.09 - ((y - (1 - 1e-6)) % 1.0)) / 0.09, 0, 1)
+        dreck = boden * (0.3 + 0.15 * st) * (0.5 + _noise(31, n, n, 30, 30))
         a = _misch(a, (68, 56, 42), np.clip(dreck, 0, 0.8))
-        if st:
-            moos = np.clip((_noise(37, n, n, 12, 12) + 0.6 * _noise(41, n, n, 100, 100) + 0.35 * fuge - (0.98 - 0.08 * st)) * 3, 0, 1)
-            a = _misch(a, (62, 70, 34), moos * 0.6); a *= 1 - 0.04 * st
+        wolke = _noise(37, n, n, 9, 9) + 0.5 * _noise(41, n, n, 40, 40) - 0.75
+        moos = np.clip((fuge * 0.75 + wolke * 0.9 + boden * 0.35 - 0.58 + 0.07 * st) * 3.2, 0, 1)
+        a = a * (1 - moos[..., None]) + _moos(n) * moos[..., None]
+        a *= 1 - 0.04 * st
+        nm = nm * (1 - 0.4 * moos[..., None]) + _normal(_moos(n).mean(2), 0.04) * 0.4 * moos[..., None]
         fein = _noise(91, n, n, 300, 300)
-        _M[key] = _mat(_name("ls_w14_sockel", zust), a, _normal(hoehe, 0.7), np.clip(214 + 30 * (fein - 0.5), 180, 248), qa=74, qn=60, size=(768, 768))
+        _M[key] = _mat(_name("ls_w14_sockel", zust), a, nm, np.clip(214 + 30 * (fein - 0.5) + 24 * moos, 180, 248), qa=76, qn=64, size=(768, 768))
     return _M[key]
 
 
@@ -196,11 +203,7 @@ def putz(zust):
 
 
 def bruch():
-    if "br" not in _M:
-        n = 256; a = _arr("Concrete034", "Color", n, n) * np.array([0.40, 0.34, 0.29], np.float32); korn = _noise(67, n, n, 60, 60)
-        a *= (1 + (korn - 0.5) * 0.45)[..., None]
-        _M["br"] = _mat("ls_w14_bruch", a, _normal(korn * 4 + a.mean(2) / 40, 0.8), np.full((n, n), 240.0), uv=2.0, qa=72, qn=62)
-    return _M["br"]
+    return BR.beton("ls_w14_betonbruch")
 
 
 def stahl(zust):
@@ -273,80 +276,148 @@ def steinloch(seite, reihe, halb=False, start=0):
     return (a, a + (b - a) * 0.5 if halb else b, y0, y1)
 
 
-def schaft(R, mat, mm, loecher, hoehe):
-    """Aussenhaut des Schafts (0,6 x 0,6, Ecken 18 mm gerundet). u/v der Textur = Umfang/Hoehe in Metern.
-    loecher: ausgebrochene Steine (25 mm tief, Flanken Moertel); hoehe(u): Bruchoberkante. Gibt die Oberkante als Ring zurueck."""
-    h, r, tief = 0.3, 0.018, 0.045
-    us = set(stuetzstellen(0, 2.4, h, r))
-    for k in range(5):
-        for d in (-r * 0.75, -r * 0.25, r * 0.25, r * 0.75):
-            if 0 < k * 2 * h + d < 2.4: us.add(k * 2 * h + d)
-    us |= {round(i * 0.15, 4) for i in range(17)}
-    for u0, u1, _, _ in loecher: us |= {u0, u1}
-    us = sorted(us)
-    ys = {0.2, 1.0} | set(FUGE)
-    for _, _, y0, y1 in loecher: ys |= {max(y0, 0.2), min(y1, 1.0)}
-    ys = sorted(ys)
-    spalten = []                                                    # (u0, u1, Oberkante)
-    for a, b in zip(us, us[1:]):
-        if b - a > 1e-5: spalten.append((a, b, float(hoehe((a + b) / 2))))
-
-    def p(u, y, d=0.0):
-        q = umriss(u, h, r, -d); return np.array([q[0], y, q[1]])
-
-    def loch(u, y): return any(u0 < u < u1 and y0 < y < y1 for u0, u1, y0, y1 in loecher)
-
-    def rechteck(m, P, U, hint):
-        for t in ((0, 1, 2), (0, 2, 3)):
-            R.tri(m, *[P[i] for i in t], hint=hint, uvs=[U[i] for i in t])
-
-    for i, (a, b, top) in enumerate(spalten):
-        n = umriss((a + b) / 2, h, r, 1) - umriss((a + b) / 2, h, r, 0); aus = np.array([n[0], 0, n[1]])
-        for y0, y1 in zip(ys, ys[1:]):
-            y1 = min(y1, top)
-            if y1 - y0 < 1e-5: continue
-            d = tief if loch((a + b) / 2, (y0 + y1) / 2) else 0.0
-            rechteck(mm if d else mat, [p(a, y0, d), p(b, y0, d), p(b, y1, d), p(a, y1, d)], [(a, -y0), (b, -y0), (b, -y1), (a, -y1)], aus)
-    for u0, u1, y0, y1 in loecher:                                  # Flanken der Fehlstellen
-        y0, y1 = max(y0, 0.2), min(y1, hoehe((u0 + u1) / 2))
-        if y1 <= y0: continue
-        t = np.array([TANG[int(u0 // FACE) % 4][0], 0, TANG[int(u0 // FACE) % 4][1]], float)
-        for u, sg in ((u0, 1), (u1, -1)):
-            rechteck(mm, [p(u, y0), p(u, y0, tief), p(u, y1, tief), p(u, y1)], [(0, -y0), (tief, -y0), (tief, -y1), (0, -y1)], t * sg)
-        for y, sg in ((y0, 1), (y1, -1)):
-            rechteck(mm, [p(u0, y), p(u1, y), p(u1, y, tief), p(u0, y, tief)], [(u0, 0), (u1, 0), (u1, tief), (u0, tief)], np.array([0, sg, 0.0]))
-    ring = []
-    for a, b, top in spalten:
-        ring += [p(a, top), p(b, top)]
-    return ring
+def _fein(lo, hi, fenster, schritt=0.021, grob=0.2):
+    """Rasterlinien lo..hi: grob, in den Fenstern fein."""
+    s = set(np.round(np.arange(lo, hi, grob), 5)) | {hi}
+    for a, b in fenster:
+        a, b = max(a, lo), min(b, hi)
+        if b > a: s |= set(np.round(np.linspace(a, b, int((b - a) / schritt) + 2), 5))
+    out = [lo]
+    for x in sorted(s):
+        if x - out[-1] > 0.002: out.append(float(x))
+    out[-1] = hi
+    return out
 
 
-def deckel_bruch(R, deckmat, ring, rng):
-    """Raue Bruchflaeche oben auf dem abgebrochenen Schaft (Stufen der Schichten bleiben sichtbar)."""
-    mitte = np.array([rng.uniform(-0.05, 0.05), float(np.mean([q[1] for q in ring])) + 0.02, rng.uniform(-0.05, 0.05)])
-    innen = [mitte + (q - mitte) * 0.55 + _rausch3(q, 0.06) * (0.0, 0.03, 0.0) for q in ring]
-    for i in range(len(ring)):
-        j = (i + 1) % len(ring)
-        for t in ((ring[i], ring[j], innen[j]), (ring[i], innen[j], innen[i]), (innen[i], innen[j], mitte)):
-            if np.linalg.norm(np.cross(t[1] - t[0], t[2] - t[0])) < 1e-9: continue
-            fein_tri(R, deckmat, t, 2, lambda q: q + _rausch3(q, 0.045) * (0.0, 0.02, 0.0) * min(1.0, max(0.0, 0.285 - math.hypot(q[0], q[2])) * 9), (0, 1, 0))
+def schaft(R, mat, mz, loecher, oben):
+    """Aussenhaut des Schafts (0,6 x 0,6, Ecken 18 mm gerundet) bis zur Hoehe oben, u/v der Textur = Umfang/Hoehe in Metern.
+    loecher: an Steinen abgeplatzt (ausgefranster, gerundeter Rand, innen Ziegelrot)."""
+    h, r = 0.3, 0.018
+    felder = [(u0, u1, y0, y1, BR.fleck((u0 + u1) / 2, (max(y0, 0.2) + y1) / 2, (u1 - u0) * 0.53, (y1 - y0) * 0.60, i * 1.37, 0.30)) for i, (u0, u1, y0, y1) in enumerate(loecher)]
+    ys = _fein(0.2, oben, [(f[2] - 0.035, f[3] + 0.035) for f in felder])
 
+    def p(u, y):
+        q = umriss(u, h, r); return np.array([q[0], y, q[1]])
 
-def ring_band(R, mat, h, r, profil, kachel_u, kachel_v):
-    """Profil [(o, y)] rund um ein Quadrat ziehen (flache Facetten, UV = Umfang / Bogenlaenge)."""
-    us = stuetzstellen(0, 8 * h, h, r)
-    bogen = [0.0]
-    for p, q in zip(profil, profil[1:]): bogen.append(bogen[-1] + math.dist(p, q))
-    for k in range(len(profil) - 1):
-        (o0, y0), (o1, y1) = profil[k], profil[k + 1]
-        for a, b in zip(us, us[1:]):
+    for k in range(4):
+        hier = [f for f in felder if int(((f[0] + f[1]) / 2) // FACE) % 4 == k]
+        a0, a1 = k * FACE + r, (k + 1) * FACE - r
+        us = _fein(a0, a1, [(f[0] - 0.04, f[1] + 0.04) for f in hier])
+        feld = (lambda u, y, hier=hier: min(f[4](u, y) for f in hier)) if hier else None
+        aus = (NORM[k][0], 0, NORM[k][1])
+        BR.flaeche(R, p, aus, us, ys, lambda u, y: (u, y), feld, mat, lambda u, y: (u, -y), mz, lambda u, y: (u * 2, -y * 2), d0=0.009, d1=0.018, seed=k)
+        ecke = [a1 + 2 * r * i / 6 for i in range(7)]                 # Rundung zur naechsten Seite
+        for a, b in zip(ecke, ecke[1:]):
             m = umriss((a + b) / 2, h, r, 1) - umriss((a + b) / 2, h, r, 0)
-            P = [np.array([umriss(u, h, r, o)[0], y, umriss(u, h, r, o)[1]]) for u, o, y in ((a, o0, y0), (b, o0, y0), (b, o1, y1), (a, o1, y1))]
-            uv = [(u / kachel_u, -(profil[0][1] + s) / kachel_v) for u, s in ((a, bogen[k]), (b, bogen[k]), (b, bogen[k + 1]), (a, bogen[k + 1]))]
-            n = (o1 - o0)
-            hint = (m[0] * (y1 - y0), -n, m[1] * (y1 - y0))
+            for y0, y1 in zip(ys, ys[1:]):
+                P = [p(a, y0), p(b, y0), p(b, y1), p(a, y1)]; U = [(a, -y0), (b, -y0), (b, -y1), (a, -y1)]
+                for t in ((0, 1, 2), (0, 2, 3)):
+                    R.tri(mat, *[P[i] for i in t], hint=(m[0], 0, m[1]), uvs=[U[i] for i in t])
+
+
+def stumpfhoehe(x, z):
+    """Bruchoberkante des zerstoerten Pfeilers: hinten links traegt das Gesimsstueck, nach vorn rechts abgestuft."""
+    if x < -0.03 and z < -0.03: return 0.93
+    t = (x + z) / 0.6 + 0.35 * BR.rau2(x * 1.3, z * 1.3, 2.2)
+    return float(np.clip(0.67 - 0.26 * t, 0.52, 0.87))
+
+
+def _reihe_fuer(y0, y1):
+    return min(ZIEGEL.values(), key=lambda r: abs(((r[0] + r[1]) / 2 - (y0 + y1) / 2 + 0.5) % 1.0 - 0.5))
+
+
+def mauerwerk(R, MK, MZ, MM, rng):
+    """Einzelne, rau gebrochene Ziegel ueber dem geschlossenen Sockelschaft; Aussenflaechen tragen die Originaltextur."""
+    def aussen_uv(p, n):
+        if abs(n[1]) > 0.5: return (p[0] * 2, p[2] * 2)
+        for k, (nx, nz) in enumerate(NORM):
+            if n[0] == nx and n[2] == nz:
+                if p[0] * nx + p[2] * nz > 0.29: return (k * FACE + p[0] * TANG[k][0] + p[2] * TANG[k][1] + 0.3, -p[1])
+        return ((p[0] + p[2]) * 2, -p[1] * 2)
+
+    def mat_fn(m, n):
+        if abs(n[1]) < 0.5 and m[0] * n[0] + m[2] * n[2] > 0.29: return MK
+        return MZ
+
+    def fest(p, a):
+        return a != 1 and abs(abs(p[a]) - 0.3) < 1e-4
+
+    MF_ = BR.beton("ls_w14_mauermoertel")
+    unten = [(-0.3, 0.3, -0.3, 0.3)]                                 # Lage darunter: nur aufliegende Steine, nichts schwebt
+    for k in range(3, len(FUGE) - 1):
+        lage = []
+        y0, y1 = FUGE[k], FUGE[k + 1]
+        if y0 >= 0.916: break
+        steine = []                                                  # (x0, x1, z0, z1)
+        reihe = _reihe_fuer(y0, y1)
+        for s in range(4):
+            quer = (s % 2) == (k % 2)                                # diese Seiten laufen bis in die Ecke
+            t0, t1 = (-0.3, 0.3) if quer else (-0.2, 0.2)
+            fugen = []
+            st_ = sorted((a + d - s * FACE - 0.3, b + d - s * FACE - 0.3) for d in range(-1, 4) for a, b in reihe[2])
+            for (_, b), (a, _) in zip(st_, st_[1:]):
+                m = (a + b) / 2
+                if t0 + 0.06 < m < t1 - 0.06: fugen.append(m)
+            g = [t0] + fugen + [t1]
+            n, t = np.array(NORM[s], float), np.array(TANG[s], float)
+            for a, b in zip(g, g[1:]):
+                pts = np.array([n * 0.3 + t * a, n * 0.2 + t * b])
+                steine.append((pts[:, 0].min(), pts[:, 0].max(), pts[:, 1].min(), pts[:, 1].max()))
+        for ix in (-1, 1):
+            for iz in (-1, 1):
+                steine.append(tuple(sorted((0.004 * ix, 0.198 * ix))) + tuple(sorted((0.004 * iz, 0.198 * iz))))
+        for x0, x1, z0, z1 in steine:
+            x0, x1, z0, z1 = float(x0), float(x1), float(z0), float(z1)
+            cx, cz = (x0 + x1) / 2, (z0 + z1) / 2; h = stumpfhoehe(cx, cz)
+            if h < y1 - 0.02: continue
+            auf = sum(max(0.0, min(x1, b1) - max(x0, a1)) * max(0.0, min(z1, d1) - max(z0, c1)) for a1, b1, c1, d1 in unten)
+            if auf < 0.55 * (x1 - x0) * (z1 - z0): continue
+            L = [x0 + 0.004, x1 - 0.004, z0 + 0.004, z1 - 0.004]
+            if h < y1 + 0.075 and y0 < 0.91 and rng.random() < 0.55:      # oberste Lage: abgebrochene Enden
+                i = 0 if (x1 - x0) > (z1 - z0) else 2
+                weg = (L[i + 1] - L[i]) * rng.uniform(0.2, 0.45)
+                if rng.random() < 0.5: L[i] += weg
+                else: L[i + 1] -= weg
+            for j in range(4):                                       # Sichtflaechen bleiben buendig
+                v = (x0, x1, z0, z1)[j]
+                if abs(abs(v) - 0.3) < 1e-4 and abs(L[j] - v) < 0.01: L[j] = v
+            lage.append((L[0], L[1], L[2], L[3]))
+            BR.quader(R, (L[0], y0 + 0.004, L[2]), (L[1], y1 - 0.004, L[3]), mat_fn, aussen_uv, fest, amp=0.006, rund=0.008, zelle=0.075 if max(abs(x0 + x1), abs(z0 + z1)) < 0.25 else 0.045, seed=k * 0.13)
+            R.box(MF_, L[0] + 0.003, L[1] - 0.003, y0 - 0.006, y0 + 0.007, L[2] + 0.003, L[3] - 0.003, ch=0.002, col=False)
+            if h < y1 + 0.075 and rng.random() < 0.6:                # Mortelreste und Splitter obenauf
+                BR.brocken(R, MM if rng.random() < 0.5 else MZ, rng, (rng.uniform(L[0] + 0.02, L[1] - 0.02), y1 - 0.01, rng.uniform(L[2] + 0.02, L[3] - 0.02)), rng.uniform(0.02, 0.045), 1)
+        unten = lage
+    y = FUGE[3]
+    R.quad(MF_, (-0.29, y - 0.002, -0.29), (0.29, y - 0.002, -0.29), (0.29, y - 0.002, 0.29), (-0.29, y - 0.002, 0.29), hint=(0, 1, 0))
+
+
+def sockelring(R, mat):
+    """Bruchsteinsockel: Aussenhaut dem Hoehenbild der CC0-Textur nach modelliert (Steine stehen vor, Fugen bis 18 mm tief)."""
+    hoehe = _sockel_grund()[1]; n = hoehe.shape[0]; h, r = 0.34, 0.016
+    us = sorted(set(np.round(np.r_[np.linspace(0, 8 * h, 129), stuetzstellen(0, 8 * h, h, r)], 5)))
+    prof = [(-0.004, 0.0)] + [(0.0, float(y)) for y in np.linspace(0.006, 0.186, 10)] + [(-0.004, 0.196), (-0.012, 0.2), (-0.048, 0.2)]
+    bogen = [0.0]
+    for p, q in zip(prof, prof[1:]): bogen.append(bogen[-1] + math.dist(p, q))
+    V, U = [], []
+    for j, (o, y) in enumerate(prof):
+        zv, zu = [], []
+        for u in us:
+            uu, vv = u / KU, -bogen[j] / KU
+            t = float(hoehe[int((vv % 1.0) * n) % n, int((uu % 1.0) * n) % n])
+            d = (t - 0.8) * 0.02
+            oben = y > 0.195 and o < -0.008
+            q = umriss(u, h, r, o if oben else o + min(d, 0.004))
+            dy = (t - 0.6) * 0.012 * (1 if o > -0.045 else 0) if oben else 0.0
+            zv.append(np.array([q[0], max(0.0, y + dy), q[1]])); zu.append((uu, vv))
+        V.append(zv); U.append(zu)
+    for j in range(len(prof) - 1):
+        for i in range(len(us) - 1):
+            m = umriss((us[i] + us[i + 1]) / 2, h, r, 1) - umriss((us[i] + us[i + 1]) / 2, h, r, 0)
+            do, dy = prof[j + 1][0] - prof[j][0], prof[j + 1][1] - prof[j][1]
+            hint = (m[0] * dy, -do, m[1] * dy)
+            P = [V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]]; Q = [U[j][i], U[j][i + 1], U[j + 1][i + 1], U[j + 1][i]]
             for t in ((0, 1, 2), (0, 2, 3)):
-                R.tri(mat, *[P[i] for i in t], hint=hint, uvs=[uv[i] for i in t])
+                R.tri(mat, *[P[k] for k in t], hint=hint, uvs=[Q[k] for k in t])
 
 
 def platte(R, mat, poly, y0, y1, bruchkanten=(), ch=0.012, kachel=1.0):
@@ -380,7 +451,19 @@ def platte(R, mat, poly, y0, y1, bruchkanten=(), ch=0.012, kachel=1.0):
     for i in range(n):
         j = (i + 1) % n; L = float(np.linalg.norm(P[j] - P[i])); m = bruch() if i in bruchkanten else mat
         ka = 2.0 if i in bruchkanten else 1 / kachel
+        if i in bruchkanten:                                        # raue, ausgebrochene Flanke
+            def rand(q, f):
+                y = y0 + ch + (y1 - y0 - 2 * ch) * f
+                w = math.sin(math.pi * f) ** 0.6
+                d = (0.006 + 0.011 * _rausch3((q[0], y, q[1]), 0.03)[0] + 0.005 * _rausch3((q[0], y, q[1]), 0.012)[1]) * w
+                return np.array([q[0] - en[i][0] * d, y, q[1] - en[i][1] * d])
+            for k in range(5):
+                Q = [rand(P[i], k / 5), rand(P[j], k / 5), rand(P[j], (k + 1) / 5), rand(P[i], (k + 1) / 5)]
+                uv = [(u * ka, -Q[0][1] * ka), ((u + L) * ka, -Q[1][1] * ka), ((u + L) * ka, -Q[2][1] * ka), (u * ka, -Q[3][1] * ka)]
+                for t in ((0, 1, 2), (0, 2, 3)):
+                    R.tri(m, *[Q[n_] for n_ in t], hint=(en[i][0], 0, en[i][1]), uvs=[uv[n_] for n_ in t])
         for (A, B, ya), (D, E, yb), hy in (((P[i], P[j], y0 + ch), (P[i], P[j], y1 - ch), 0), ((P[i], P[j], y1 - ch), (I[i], I[j], y1), 1), ((P[i], P[j], y0 + ch), (I[i], I[j], y0), -1)):
+            if i in bruchkanten and hy == 0: continue
             Q = [v3(A, ya), v3(B, ya), v3(E, yb), v3(D, yb)]
             uv = [(u * ka, -ya * ka), ((u + L) * ka, -ya * ka), ((u + L) * ka, -(yb + 0.01 * abs(hy)) * ka), (u * ka, -(yb + 0.01 * abs(hy)) * ka)]
             for t in ((0, 1, 2), (0, 2, 3)):
@@ -388,59 +471,17 @@ def platte(R, mat, poly, y0, y1, bruchkanten=(), ch=0.012, kachel=1.0):
         u += L
 
 
-_G = np.random.default_rng(977).random((16, 16, 16, 3)) * 2 - 1
-
-
-def _rausch3(p, zelle):
-    """Glattes 3D-Wertrauschen (-1..1 je Achse), nur vom Ort abhaengig: gemeinsame Kanten bleiben dicht."""
-    q = np.asarray(p, float) / zelle; i = np.floor(q).astype(int); f = q - i; f = f * f * (3 - 2 * f); out = np.zeros(3)
-    for dx in (0, 1):
-        for dy in (0, 1):
-            for dz in (0, 1):
-                w = (f[0] if dx else 1 - f[0]) * (f[1] if dy else 1 - f[1]) * (f[2] if dz else 1 - f[2])
-                out += w * _G[(i[0] + dx) % 16, (i[1] + dy) % 16, (i[2] + dz) % 16]
-    return out
-
-
-def fein_tri(R, mat, ecken, n, verschieb, hint):
-    """Dreieck in n*n Teildreiecke, jeden Punkt durch verschieb(p) versetzen."""
-    a, b, c = (np.asarray(x, float) for x in ecken)
-    P = {(i, j): verschieb(a + (b - a) * (i / n) + (c - a) * (j / n)) for i in range(n + 1) for j in range(n + 1 - i)}
-    for i in range(n):
-        for j in range(n - i):
-            R.tri(mat, P[i, j], P[i + 1, j], P[i, j + 1], hint=hint)
-            if i + j < n - 1: R.tri(mat, P[i + 1, j], P[i + 1, j + 1], P[i, j + 1], hint=hint)
-
-
-def brocken(R, mat, rng, c, g, n=2):
-    E = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float) * rng.uniform(0.55, 1.0, (8, 3)) * g / 2
-    a = rng.uniform(0, math.pi); E = E @ np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
-    E[:, 1] -= E[:, 1].min(); E += np.asarray(c, float); m = E.mean(0); rad = float(np.linalg.norm(E - m, axis=1).mean()) * 0.78
-
-    def form(p):                                                   # Kanten gerundet (halb zur Kugel) + Rauschen
-        d = p - m; l = float(np.linalg.norm(d)) + 1e-9
-        q = m + d * (0.6 + 0.4 * rad / l) + _rausch3(p, g * 0.3) * g * 0.11
-        q[1] = max(q[1], float(c[1]))
-        return q
-    for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
-        for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3])):
-            if n == 1: R.tri(mat, *E[list(t)], hint=E[list(t)].mean(0) - m)
-            else: fein_tri(R, mat, E[list(t)], n, form, E[list(t)].mean(0) - m)
-
-
 def dreh_y(w): return np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]])
 def dreh_x(w): return np.array([[1, 0, 0], [0, math.cos(w), -math.sin(w)], [0, math.sin(w), math.cos(w)]])
 def dreh_z(w): return np.array([[math.cos(w), -math.sin(w), 0], [math.sin(w), math.cos(w), 0], [0, 0, 1]])
 
 
-def loser_stein(R, mat, reihe, i, ziel, drehung):
-    """Herausgefallener ganzer Ziegel; die Sichtseite zeigt genau einen Stein der Originaltextur."""
+def loser_stein(R, mat, mz, reihe, i, ziel, drehung):
+    """Herausgefallener Ziegel, rau gebrochen; die Sichtseite zeigt genau einen Stein der Originaltextur."""
     y0, y1, xs = ZIEGEL[reihe]; x0, x1 = xs[i % len(xs)]
-    mk = R.mark(); R.box(mat, x0, x1, y0, y1, 0.0, 0.095, ch=0.006, col=False)
-    R.xform(mk, None, (-(x0 + x1) / 2, -(y0 + y1) / 2, -0.0475))
-    R.xform(mk, drehung)
-    pts = np.array([p for m, d in R.prims.items() for p in d["P"][mk[0].get(m, 0):]])
-    R.xform(mk, None, (ziel[0], ziel[1] - pts[:, 1].min(), ziel[2]))
+    BR.quader(R, (x0, y0, 0.0), (x1, y1, 0.095), lambda m, n: mat if n[2] > 0.5 else mz,
+              lambda p, n: (p[0], -p[1]) if n[2] > 0.5 else ((p[0] + p[2]) * 2, -(p[1] + p[2] * abs(n[1])) * 2),
+              amp=0.008, rund=0.009, zelle=0.032, seed=i * 0.7, dreh=(drehung, (ziel[0], ziel[1] + (y1 - y0) / 2 + 0.006, ziel[2])))
 
 
 def in_breite(R, mk, lo, hi, achsen=(0,)):
@@ -465,7 +506,7 @@ class Pfeiler(Familie):
 
 
 P_F = Pfeiler("ls_block_eckpfeiler_ziegel", varianten=["std"], groessen=["1x1"], lagen=(), tiefe=0.76,
-              quellen=["Poly Haven CC0: brick_wall_001, white_stucco_02", "ambientCG CC0: Concrete034, Granite002A", "eigen: welle14 stahl_verzinkt_rostadern"])
+              quellen=["Poly Haven CC0: brick_wall_001, white_stucco_02", "ambientCG CC0: Bricks102, Moss001, Concrete034, Granite002A", "eigen: welle14 stahl_verzinkt_rostadern"])
 
 
 @P_F.bauen
@@ -474,32 +515,27 @@ def baue_pfeiler(k):
     st = ZNR[k.zust]; R = Mesh(); rng = np.random.default_rng(4300 + st)
     MK, MM, MS, MP, MA = klinker(k.zust), mortel(k.zust), sockel(k.zust), putz(k.zust), stahl(k.zust)
 
-    def hoehe(u):
-        if st < 3: return 1.0
-        ub = (math.floor(u / 0.15) + 0.5) * 0.15
-        x, z = umriss(ub, 0.3, 0.018)
-        t = (x + z) / 0.6 + 0.12 * math.sin(ub * 9.0) + 0.07 * math.sin(ub * 23.0)        # Ecke vorn rechts am tiefsten
-        if x < 0.06 and z < 0.03: return FUGE[10]                    # hinten links traegt das restliche Gesimsstueck
-        return FUGE[int(np.clip(round(6.4 - 3.0 * t), 3, 9))]
+    MZ = BR.ziegel()
 
     # Schaft
     L = []
     if st == 1: L = [steinloch(0, "G", halb=True, start=1)]
-    if st == 2: L = [steinloch(0, "K", start=1), steinloch(0, "J", halb=True, start=0), steinloch(1, "H"), steinloch(0, "I", start=1), steinloch(1, "B", halb=True), steinloch(3, "C", halb=True)]
-    if st == 3: L = [steinloch(0, "B", start=0), steinloch(3, "C", halb=True), steinloch(0, "E", halb=True, start=1)]
-    ring = schaft(R, MK, MM, L, hoehe)
-    if st == 3: deckel_bruch(R, bruch(), ring, rng)
+    if st == 2: L = [steinloch(0, "K", start=1), steinloch(0, "J", halb=True, start=0), steinloch(1, "H"), steinloch(0, "I", start=1), steinloch(1, "B", halb=True), steinloch(3, "C", halb=True), steinloch(0, "B", halb=True, start=2)]
+    if st == 3: L = [steinloch(0, "B", start=0), steinloch(3, "C", halb=True)]
+    schaft(R, MK, MZ, L, 1.0 if st < 3 else FUGE[3])
+    if st == 3: mauerwerk(R, MK, MZ, MM, rng)
+    else: R.quad(MM, (-0.29, 0.999, -0.29), (0.29, 0.999, -0.29), (0.29, 0.999, 0.29), (-0.29, 0.999, 0.29), hint=(0, 1, 0))
 
     # Sockel
-    ring_band(R, MS, 0.34, 0.016, [(-0.004, 0.0), (0.0, 0.006), (0.0, 0.186), (-0.004, 0.196), (-0.012, 0.2), (-0.048, 0.2)], 1.0, 1.0)
+    sockelring(R, MS)
     for t, y, hy in ((0, 0.2, 1), (1, 0.001, -1)):
         h = 0.292 if hy > 0 else 0.336
         R.quad(MS, (-h, y, -h), (h, y, -h), (h, y, h), (-h, y, h), hint=(0, hy, 0))
 
     if st:
-        for i in range(18 + 8 * st):                              # Moospolster am Ziegelfuss
+        for i in range(14 + 7 * st):                              # Moospolster am Ziegelfuss
             u = rng.uniform(0, 2.4); x, z = umriss(u, 0.3, 0.014, 0.006 + rng.uniform(0, 0.016))
-            brocken(R, C.flach((58, 76, 28), "ls_w14_moos", 0.95), rng, (x, 0.196, z), rng.uniform(0.01, 0.022), n=1)
+            BR.brocken(R, moos_mat(k.zust), rng, (x, 0.195, z), rng.uniform(0.014, 0.032), 1)
 
     # Gesims
     q = 0.38
@@ -532,29 +568,29 @@ def baue_pfeiler(k):
 
     # Schutt
     if st >= 2:
-        for x, z, g in ((0.42, 0.3, 0.07), (0.3, 0.44, 0.05), (0.45, 0.45, 0.035), (-0.1, 0.43, 0.04), (0.44, 0.05, 0.05)):
-            brocken(R, bruch(), rng, (x, 0.0, z), g, n=3)
-        loser_stein(R, MK, "C", 1, (0.2, 0.0, 0.42), dreh_y(0.4))
+        for x, z, g in ((0.42, 0.3, 0.085), (0.3, 0.44, 0.06), (0.45, 0.45, 0.04), (-0.1, 0.43, 0.045), (0.44, 0.05, 0.055)):
+            BR.brocken(R, bruch(), rng, (x, 0.0, z), g)
+        loser_stein(R, MK, MZ, "C", 1, (0.2, 0.0, 0.42), dreh_y(0.4))
+        for i in range(14 * st):
+            u = rng.uniform(0, 2.4); x, z = umriss(u, 0.34, 0.02, rng.uniform(0.02, 0.13))
+            if x < 0.05 and z < 0.05: continue
+            BR.brocken(R, (MZ, bruch(), MM)[i % 3], rng, (x, 0.0, z), rng.uniform(0.012, 0.035), 1)
     if st == 3:
-        loser_stein(R, MK, "A", 2, (0.41, 0.0, -0.3), dreh_y(1.9))
-        loser_stein(R, MK, "H", 0, (-0.22, 0.0, 0.43), dreh_y(-0.25))
-        for i in range(34):                                      # Bruchschutt auf dem Stumpf
-            u = rng.uniform(0, 2.4); t = rng.uniform(0.3, 0.95); x, z = umriss(u, 0.3, 0.014) * t
-            if x + z < -0.3: continue
-            y = FUGE[int(np.clip(round(6.4 - 3.0 * (x + z) / 0.6), 3, 9))] - 0.02
-            brocken(R, bruch() if i % 3 else MK, rng, (x, y, z), rng.uniform(0.045, 0.11))
-        for x, z, g in ((0.38, 0.2, 0.09), (-0.42, -0.25, 0.06), (0.1, 0.45, 0.06), (0.44, -0.42, 0.05), (-0.4, 0.42, 0.04)):
-            brocken(R, bruch(), rng, (x, 0.0, z), g)
+        loser_stein(R, MK, MZ, "A", 2, (0.41, 0.0, -0.3), dreh_y(1.9))
+        loser_stein(R, MK, MZ, "H", 0, (-0.22, 0.0, 0.43), dreh_y(-0.25))
+        loser_stein(R, MK, MZ, "E", 1, (0.43, 0.0, 0.17), dreh_y(1.3))
+        for x, z, g in ((0.38, 0.28, 0.1), (-0.42, -0.25, 0.07), (0.05, 0.44, 0.075), (0.43, -0.42, 0.06), (-0.4, 0.42, 0.05)):
+            BR.brocken(R, MZ if x > 0 else bruch(), rng, (x, 0.0, z), g)
 
     in_breite(R, ({}, 0), -0.5, 0.5, achsen=(0, 2))
-    glaetten(R, [MK, MS, MP], 38.0)
-    glaetten(R, [bruch()], 55.0)
+    glaetten(R, [MK, MS, MP], 42.0)
+    glaetten(R, [bruch(), MZ, MM], 55.0)
     R.cols.clear()
     R.cols.append(("box", (-0.34, 0.34, 0.0, 0.2, -0.34, 0.34)))
     R.cols.append(("box", (-0.3, 0.3, 0.2, 1.0 if st < 3 else 0.6, -0.3, 0.3)))
     if st < 3: R.cols.append(("box", (-0.38, 0.38, 1.0, 1.08, -0.38, 0.38)))
     return Teil(R, extras=dict(textur_quelle="cc0:brick_wall_001, cc0:white_stucco_02 (Originaltexturen); eigen:welle14 (Stahl); "
-                                         "fab-angeglichen:Concrete034+Granite002A (Sockel)"))
+                                         "fab-angeglichen:Bricks102 (Sockel); cc0:Moss001, cc0:Concrete034+Granite002A (Bruch)"))
 
 
 # ====================================================================== Blende
@@ -572,7 +608,7 @@ def blech(zust, falz=False):
     key = ("bl", zust, falz)
     if key in _M: return _M[key]
     st = ZNR[zust]; L = BOGEN[-1]; rng = np.random.default_rng(91)
-    a = np.array([62, 66, 72], np.float32) * (1 + (_noise(93, TH, TW, 14, 6) - 0.5) * 0.07 + (_noise(94, TH, TW, 300, 110) - 0.5) * 0.05)[..., None]
+    a = np.array([62, 66, 72], np.float32) * (1 + (_noise(93, TH, TW, 14, 6) - 0.5) * 0.045 + (_noise(94, TH, TW, 300, 110) - 0.5) * 0.05)[..., None]
     v = (np.arange(TH) + 0.5) / TH * L
     ecken = np.array(PROFIL + [PROFIL[0]])
     s_v = np.interp(v, BOGEN, ecken[:, 0])[:, None]; y_v = np.interp(v, BOGEN, ecken[:, 1])[:, None]
@@ -588,11 +624,12 @@ def blech(zust, falz=False):
     a = a * (1 - rost[..., None]) + rton * rost[..., None]
     lauf = np.clip((_noise(101, TH, TW, 190, 2) - 0.68) * 3.5, 0, 1) * np.clip(1 - (y_v - 0.6) / 0.22, 0, 1)
     a = _misch(a, (96, 64, 42), lauf * 0.1 * st)
-    staub = np.clip((_noise(103, TH, TW, 20, 8) - 0.45) * 2, 0, 1) * (0.05 + 0.09 * st)
+    staub = np.clip((_noise(103, TH, TW, 20, 8) - 0.45) * 2, 0, 1) * (0.05 + 0.035 * st)
     a = _misch(a, (122, 112, 94), staub); a *= 1 - 0.03 * st
-    ro = 127 + 60 * staub / 0.3 + 100 * rost + 30 * kratz + 8 * st
+    ro = 132 + 14 * staub / 0.3 + 100 * rost + 30 * kratz + 8 * st
     me = 204 * (1 - 0.8 * rost)
     nm = _normal(-ndi.gaussian_filter(kratz, 0.7, mode="wrap") + rost * fein * 0.8, 0.9)
+    a = a * 0.86                                                       # Ton wie das Original im Bild (dunkles Anthrazit)
     if falz: a = a * 1.08; ro = ro - 6
     _M[key] = _mat(_name("ls_stahl_falz" if falz else "ls_stahl_anthrazit2", zust), a, nm, ro, me, qa=80, qn=66)
     return _M[key]
@@ -625,8 +662,21 @@ def rostfleck(R, mat, x, y, z, rng, lauf):
     R.poly(mat, pts, hint=(0, 0, 1))
 
 
-def blech_zug(R, mat, pts, ua=0.0, ub=None, verform=None, schritt=9.0, u_tex=0.0):
-    """PROFIL entlang der Achse pts [(x, z)] (Gehrung), von ua bis ub; aussen = (-tz, tx). verform(u, s, y) -> (s, y)."""
+def blech_zug(R, mat, pts, ua=0.0, ub=None, verform=None, schritt=9.0, u_tex=0.0, riss=(0, 0), fein=0.0):
+    """PROFIL entlang der Achse pts [(x, z)] (Gehrung), von ua bis ub; aussen = (-tz, tx). verform(u, s, y) -> (s, y).
+    riss[k] != 0: Ende k ausgerissen (Saat). fein > 0: Profilkanten auf diese Laenge unterteilen (fuer Beulen)."""
+    prof, bog, grenz = PROFIL, BOGEN, None
+    if fein or riss[0] or riss[1]:
+        kante = fein or 0.02
+        trenn = next(i for i in range(len(PROFIL) // 3, len(PROFIL)) if PROFIL[i][0] < -0.004 and PROFIL[i][1] < 0.981)
+        prof, bog = [], []
+        for k, p in enumerate(PROFIL):
+            if k == trenn: grenz = len(prof)
+            q = PROFIL[(k + 1) % len(PROFIL)]; m = max(1, int(math.ceil(math.dist(p, q) / kante)))
+            for j in range(m):
+                prof.append((p[0] + (q[0] - p[0]) * j / m, p[1] + (q[1] - p[1]) * j / m))
+                bog.append(BOGEN[k] + (BOGEN[k + 1] - BOGEN[k]) * j / m)
+        bog.append(BOGEN[-1])
     V = [np.array([x, 0, z], float) for x, z in pts]
     seg = []; u = 0.0
     for a, b in zip(V, V[1:]):
@@ -634,24 +684,38 @@ def blech_zug(R, mat, pts, ua=0.0, ub=None, verform=None, schritt=9.0, u_tex=0.0
     ub = u if ub is None else ub
     mi = [seg[0][5]] + [(p[5] + q[5]) / (1 + float(p[5] @ q[5])) for p, q in zip(seg, seg[1:])] + [seg[-1][5]]
     vf = verform or (lambda u, s, y: (s, y))
+
     def pos(i, u, s, y):
-        u0, u1, a, b, t, n = seg[i]; f = (u - u0) / (u1 - u0); s2, y2 = vf(u, s, y)
+        u0, u1, a, b, t, n = seg[i]
+        for k, ende in enumerate((ua, ub)):
+            if riss[k] and abs(u - ende) < 1e-6:
+                u = u + float(BR.rausch3((y, s, riss[k] * 0.37), 0.075)[0] * 0.028 + BR.rausch3((y, s, riss[k]), 0.022)[1] * 0.007)
+        f = (u - u0) / (u1 - u0); s2, y2 = vf(u, s, y)
         return (a + mi[i] * s2) * (1 - f) + (b + mi[i + 1] * s2) * f + np.array([0, y2, 0])
-    n = len(PROFIL); teile = [i for i, g in enumerate(seg) if min(g[1], ub) - max(g[0], ua) > 1e-6]
+    n = len(prof); teile = [i for i, g in enumerate(seg) if min(g[1], ub) - max(g[0], ua) > 1e-6]
     for i in teile:
         a0, b0 = max(ua, seg[i][0]), min(ub, seg[i][1])
         us = np.linspace(a0, b0, max(2, int(math.ceil((b0 - a0) / schritt)) + 1))
         for a, b in zip(us, us[1:]):
             for k in range(n):
-                p, q = PROFIL[k], PROFIL[(k + 1) % n]
+                p, q = prof[k], prof[(k + 1) % n]
                 hint = seg[i][5] * (q[1] - p[1]) + np.array([0, -(q[0] - p[0]), 0])
                 Q = [pos(i, a, *p), pos(i, b, *p), pos(i, b, *q), pos(i, a, *q)]
-                uv = [((w + u_tex) / 2.0, BOGEN[j] / BOGEN[-1]) for w, j in ((a, k), (b, k), (b, k + 1), (a, k + 1))]
+                uv = [((w + u_tex) / 2.0, bog[j] / bog[-1]) for w, j in ((a, k), (b, k), (b, k + 1), (a, k + 1))]
                 for t in ((0, 1, 2), (0, 2, 3)):
                     R.tri(mat, *[Q[j] for j in t], hint=hint, uvs=[uv[j] for j in t])
-    for i, u, sg in ((teile[0], ua, -1), (teile[-1], ub, 1)):
-        for t in ohren(PROFIL):
-            R.tri(mat, *[pos(i, u, *PROFIL[j]) for j in t], hint=seg[i][4] * sg, uvs=[(PROFIL[j][0] + 0.3, PROFIL[j][1]) for j in t])
+    for i, u, sg, k in ((teile[0], ua, -1, 0), (teile[-1], ub, 1, 1)):
+        if riss[k]:                                                  # Rissflanke als Band (kein Faecher)
+            A = list(range(grenz)); I_ = list(range(grenz, n))[::-1]; a = b = 0
+            while a < len(A) - 1 or b < len(I_) - 1:
+                wa = b >= len(I_) - 1 or (a < len(A) - 1 and (a + 1) / (len(A) - 1) <= (b + 1) / (len(I_) - 1))
+                drei = (A[a], A[a + 1] if wa else I_[b + 1], I_[b])
+                R.tri(mat, *[pos(i, u, *prof[j]) for j in drei], hint=seg[i][4] * sg, uvs=[(prof[j][0] + 0.3, prof[j][1]) for j in drei])
+                if wa: a += 1
+                else: b += 1
+            continue
+        for t in ohren(prof):
+            R.tri(mat, *[pos(i, u, *prof[j]) for j in t], hint=seg[i][4] * sg, uvs=[(prof[j][0] + 0.3, prof[j][1]) for j in t])
 
 
 def schraube(R, mz, dicht, p, richtung):
@@ -724,13 +788,18 @@ def baue_blende(k):
         a, b = (x0, x0 + sl) if links_gebogen else (x1 - sl, x1)
         grenze = (start + a - x0, start + b - x0)
         def delle(u, s, y):
-            g = max(0.0, 1 - ((u - lang * 0.38) / 0.2) ** 2) if u > 0 else 0.0
-            h = max(0.0, 1 - ((y - 0.75) / 0.17) ** 2)
-            return (s - 0.022 * g * h, y)
+            beule = 0.0
+            for uc_, yc, ra, tiefe in ((lang * 0.38, 0.74, 0.17, 0.028), (lang * 0.38 + 0.1, 0.86, 0.09, 0.012), (lang * 0.7, 0.66, 0.07, 0.011)):
+                d = math.hypot((u - uc_) / ra, (y - yc) / (ra * 0.9))
+                if d < 1: beule += tiefe * (1 - d * d) ** 2
+            return (s - beule, y)
         for ua, ub in ((0.0, grenze[0]), (grenze[1], lang)):
-            if ub - ua > 0.01: blech_zug(R, MB, pfad, ua, ub, verform=delle, schritt=0.05)
+            if ub - ua > 0.01: blech_zug(R, MB, pfad, ua, ub, verform=delle, schritt=0.022, fein=0.03,
+                                         riss=(3 if ua > 0.01 else 0, 5 if ub < lang - 0.01 else 0))
         zier(x0 + (sl if links_gebogen else 0), x1 - (0 if links_gebogen else sl))
-        mk = R.mark(); blech_zug(R, MB, pfad, grenze[0], grenze[1] - 0.004); zier(a, b - 0.004)
+        mk = R.mark(); blech_zug(R, MB, pfad, grenze[0], grenze[1] - 0.004, schritt=0.03, fein=0.035,
+                                 verform=lambda u, s, y: (s + 0.003 * BR.rau2(u * 0.5, y * 0.5, 9.0), y),
+                                 riss=(7 if grenze[0] > 0.01 else 0, 9 if grenze[1] < lang - 0.01 else 0)); zier(a, b - 0.004)
         piv = np.array([(a + b) / 2, 0.99, ZF])
         kipp = dreh_x(-0.19 if ecke else -0.38) @ dreh_z(0.05 if links_gebogen else -0.05)
         R.xform(mk, kipp, piv - kipp @ piv)
@@ -741,15 +810,17 @@ def baue_blende(k):
         front = (start, start + w - (0.022 if ecke else 0.0))
         anteil = 0.45
         if ecke == "rechts":
-            blech_zug(R, MB, pfad, front[1], lang); seite(fehlt=True)
+            blech_zug(R, MB, pfad, front[1], lang, riss=(11, 0)); seite(fehlt=True)
         if ecke == "links":
-            blech_zug(R, MB, pfad, 0.0, front[0]); seite(fehlt=True)
+            blech_zug(R, MB, pfad, 0.0, front[0], riss=(0, 13)); seite(fehlt=True)
         haengt_rechts = ecke == "rechts"
         L = front[1] - front[0]; lh = L * anteil
         h_ab = (front[1] - lh, front[1]) if haengt_rechts else (front[0], front[0] + lh)
         boden = (front[0], front[1] - lh - 0.03) if haengt_rechts else (front[0] + lh + 0.03, front[1])
         xa = x0 + h_ab[0] - start
-        mk = R.mark(); blech_zug(R, MB, pfad, *h_ab); zier(xa, xa + lh)
+        def wellig(u, s, y):
+            return (s + 0.005 * BR.rau2(u * 0.4, y * 0.4, 12.0), y)
+        mk = R.mark(); blech_zug(R, MB, pfad, *h_ab, schritt=0.03, fein=0.035, verform=wellig, riss=(0, 15) if not haengt_rechts else (17, 0)); zier(xa, xa + lh)
         mit = [x for x in stellen if xa + 0.03 < x < xa + lh - 0.03]
         halter(mit)                                           # haengen hinter dem Blech und kippen mit
         piv = np.array([x0 + h_ab[1] - start if haengt_rechts else xa, 0.975, ZF])
@@ -757,7 +828,9 @@ def baue_blende(k):
         R.xform(mk, kipp, piv - kipp @ piv)
         schieb_hinein(R, mk, x0, x1)
         mk = R.mark()
-        blech_zug(R, MB, pfad, *boden, verform=lambda u, s, y: (s + 0.04 * max(0.0, 1 - ((u - sum(boden) / 2) / 0.18) ** 2) * (y - 0.6) / 0.39, y), schritt=0.06)
+        blech_zug(R, MB, pfad, *boden, verform=lambda u, s, y: (s + 0.045 * max(0.0, 1 - ((u - sum(boden) / 2) / 0.2) ** 2) * (y - 0.6) / 0.39
+                                                               + 0.0045 * BR.rau2(u * 0.5, y * 0.5, 14.0), y), schritt=0.025, fein=0.03,
+                  riss=(19, 0) if not haengt_rechts else (0, 21))
         pts = np.array([p for m, d in R.prims.items() for p in d["P"][mk[0].get(m, 0):]])
         mitte = (pts.min(0) + pts.max(0)) / 2
         R.xform(mk, None, -mitte)
@@ -766,7 +839,7 @@ def baue_blende(k):
         R.xform(mk, None, (mitte[0], 0.001 - pts[:, 1].min(), 0.58))
         schieb_hinein(R, mk, x0, x1)
         for i, (dx, dz) in enumerate(((-0.3, 0.83), (0.1, 0.3), (0.34, 0.76))):
-            R.tube(MZ, (dx * min(w, 2), 0.0, dz), (dx * min(w, 2) + 0.004 * i, 0.008, dz), 0.0085, segs=6, col=False)
+            R.tube(MZ, (dx * min(w, 2), 0.009, dz), (dx * min(w, 2) + 0.004 * i, 0.017, dz), 0.0085, segs=6, col=False)
         for i, x in enumerate([x for x in stellen if x not in mit]):                  # abgerissene Halter liegen am Boden
             mk = R.mark(); R.box(MZ, -0.025, 0.025, 0.0, 0.03, -0.06, 0.06, ch=0.003, col=False)
             R.xform(mk, dreh_y(0.7 + 1.9 * i), (float(np.clip(x, x0 + 0.08, x1 - 0.08)), 0.001, 0.2 + 0.07 * (i % 2)))
@@ -774,7 +847,7 @@ def baue_blende(k):
     if ecke:
         a, b = (x1 - 0.022, x1) if ecke == "rechts" else (x0, x0 + 0.022)
         cols.append(("box", (a, b, 0.6, 0.99, 0.02, ZF)))
-    glaetten(R, [MB, MF], 40.0)
+    glaetten(R, [MB, MF], 50.0)
     R.cols.clear(); R.cols.extend(cols)
     return Teil(R, extras=dict(textur_quelle="eigen:p1_vordach_stuetzen.py (Anthrazit einfarbig wie alt); cc0:Metal063 (Schrauben)"))
 

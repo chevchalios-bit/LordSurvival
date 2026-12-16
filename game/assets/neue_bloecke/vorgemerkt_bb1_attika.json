@@ -40,7 +40,7 @@
    "masse_m": [
     1.0,
     0.581,
-    0.853
+    0.858
    ],
    "zustand": "zerstoert",
    "variante": "gerade",
@@ -88,7 +88,7 @@
    "masse_m": [
     1.0,
     0.581,
-    0.857
+    0.867
    ],
    "zustand": "zerstoert",
    "variante": "gerade_b",
@@ -134,9 +134,9 @@
   },
   "ls_block_attika_aussenecke_1x1_zerstoert": {
    "masse_m": [
-    0.724,
+    0.696,
     0.584,
-    0.857
+    0.866
    ],
    "zustand": "zerstoert",
    "variante": "aussenecke",
@@ -184,7 +184,7 @@
    "masse_m": [
     0.7,
     0.584,
-    0.999
+    0.998
    ],
    "zustand": "zerstoert",
    "variante": "innenecke",
@@ -232,7 +232,7 @@
    "masse_m": [
     0.7,
     0.581,
-    0.863
+    0.853
    ],
    "zustand": "zerstoert",
    "variante": "ende_links",
@@ -280,7 +280,7 @@
    "masse_m": [
     0.7,
     0.581,
-    0.855
+    0.86
    ],
    "zustand": "zerstoert",
    "variante": "ende_rechts",

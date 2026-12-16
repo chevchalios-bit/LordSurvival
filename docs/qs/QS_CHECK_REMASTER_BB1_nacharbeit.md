@@ -54,3 +54,30 @@ Keine FPS-Messung.
 - [x] vorab_pruefung: Attika 24 GLB 0 Fehler, Eckpfeiler/Blende 24 GLB 0 Fehler (Hinweis: Ecke links beschädigt 30 mm Überstand)
 - [ ] Godot-Import, Test, Spielbilder, 7-Days-Vergleich
 - [ ] Zerstört: Bruchfläche des Pfeilers fächerförmig, Attika-Brocken würfelig, Putzausbrüche eckig
+
+## Zweite Nacharbeit 16.12. (ersetzt oben die offenen Punkte zu Putz, Sockel, Bruch und die Leistungszahlen)
+Nur PBR-Vorschau (Blender Cycles, `pbr_vorschau.py`), **kein Godot, kein Spielbild**. Bilder neu: `nah_attika.jpg`, `nah_pfeiler_blende.jpg` (inkl. beschädigt/zerstört). Bruchgeometrie und Bruchtexturen: `tools/blockbau/bruch.py`.
+
+### A / G / M
+- [x] Attikaputz: Herkunft der Originaltextur weiter nicht belegt, daher keine Pixel. Radiales Spektrum (Korn, Kontrast) und Werteverteilung von Albedo/Normal/Rauheit angeglichen, Phase aus CC0 Plaster001; Blech und Kappleiste ebenso (Metal063). Kappleiste nicht mehr fleckig
+- [x] Sockel: CC0 ambientCG Bricks102 (Bruchstein) + CC0 Moss001 in Fugen und unten; Farbverteilung wie alt (nur Statistik, keine Megascans-Pixel); Steine auch in der Geometrie vorstehend, Fugen tief
+- [x] Abplatzer mit ausgefranstem, gerundetem Rand; Beton grau mit Kies, Ziegel rot; Schutt aus gerundeten rauen Stücken
+- [x] Pfeiler zerstört: einzelne gebrochene Ziegel mit Mörtel in Lagen (nur aufliegende), keine Fächerfläche mehr
+- [x] Blende beschädigt/zerstört: ausgerissene Ränder, weiche Beulen; Staubflecken zurückgenommen
+- [x] `masse_m` nachgeführt (sonst nichts in den vorgemerkt-Dateien geändert), extras `textur_quelle` angepasst, vorab_pruefung je 24 GLB 0 Fehler
+- [~] Sockelsteine etwas rundlicher und grüner als das Original
+- [~] Blech: runde statt gefaste Kanten wie alt; Stosslasche breiter als die alte Naht
+- [~] Attika zerstört: Blechenden am Riss wirken noch leicht geknittert
+- [~] Blende Ecke links: Schraubenköpfe 12 mm über der Zellgrenze (wie vorher); beschädigt 30 mm Überstand (Hinweis)
+
+### P (Leistung), Summe je Familie, sichtbare Dreiecke (vorige Fassung -> jetzt)
+| Familie | heil | beschädigt | zerstört | GLB alle Zustände |
+|---|---|---|---|---|
+| Attika (6) | 7 812 -> 7 812 | -> 85 104 (max. 14 834 je Block) | -> 116 740 (max. 20 174) | 8,2 -> 28,9 MB |
+| Eckpfeiler + Blende (6) | 6 402 -> 9 180 | -> 83 242 (max. 21 774) | -> 78 618 (max. 33 966) | 8,4 -> 22,2 MB |
+
+- [ ] Schadenszustände und GLB-Größen sind deutlich gewachsen; Texturen sind je GLB eingebettet (`glb_texturen_teilen.py` wäre der nächste Schritt). Keine FPS-Messung
+
+### V / Offen, Master-Abgleich v19 Kap. 04d
+- [x] gleiche IDs, je 4 Zustände, PBR, CC0 bzw. eigen, nie fabrikneu
+- [ ] Godot-Import, Test, Spielbilder, 7-Days-Vergleich; Blöcke bleiben vorgemerkt
