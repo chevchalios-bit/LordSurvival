@@ -17,8 +17,8 @@ B_, H_, T_ = 2.0, 2.0, 0.6
 LAGEN = {"mitte": 0.0, "vorn": 0.19, "hinten": -0.19}        # Tiefe 0,6 -> +-0,19 bleibt in der Zelle
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 XO = 0.48           # halbe lichte Oeffnung (alt: schmale Mitteltuer zwischen breiten Panzerplatten)
-YS = 1.74           # Unterkante Sturzkasten (alt 1,74)
-YP = 1.53           # Oberkante Panzerplatten (alt: dunkles Band darueber bis zum Kasten)
+YS = 1.82           # Unterkante Sturzkasten (Pruefstelle 23:41: dunkles Band ~1/3 niedriger)
+YP = 1.69           # Oberkante Panzerplatten (darueber nur schmale Blende bis zum Kasten)
 FL_B = 0.52         # Fluegelbreite (4 cm Ueberdeckung in Mitte/Pfosten)
 WEG = 0.445         # Fahrweg: offen bleibt der Fluegel in der Zelle (bis x 0,965, Stirn ab 0,975)
 # Toene am alten Spielbild gemessen (Lord-Regel 19:44), Render-Faktor ~0,7 (3x3: tint 70 -> Bild 48):
@@ -76,6 +76,7 @@ def mats(zust):
     m["lack"] = ps_lack("platte", zust)
     m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_sturz_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=TON_STURZ, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                          ruhig=0.3, rost_von="rusty_metal_02", rost=0.04 + r * 0.4, rost_flecken=0.1 * verw, saat=47, rost_farbe=(0.6, 0.45, 0.36), rost_fein=3, rost_ton=0.5)
+    m["kante"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_kante", n=256, grau=1.0, dunkel=1.25, metal=0.7, flach=0.5)   # abgegriffene helle Kante
     m["stahl"] = m["dunkel"]
     m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(22, 24, 27), dunkel=1.0, metal=0.3, flach=0.3, rough_add=0.1)
     m["blank"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_blank_%s" % ("alt" if verw else "neu"), n=256, grau=1.0, dunkel=1.5, metal=0.85, rough_add=-0.1, flach=0.5,
@@ -96,15 +97,17 @@ def rahmen(M, m, zf, zust):
     rg = np.random.default_rng(77 + len(zust)); DELL.clear()                                           # Beulen/Einschlaege in den Platten
     if zust in ("beschaedigt", "zerstoert"):
         for sg in (-1, 1):
-            DELL[sg] = [(sg * rg.uniform(XO + 0.14, B_ / 2 - 0.12), rg.uniform(0.3, YP - 0.2), rg.uniform(0.07, 0.13), rg.uniform(0.022, 0.037))
-                        for _ in range(2 if zust == "beschaedigt" else 4)]
-    M.box(m["dunkel"], -B_ / 2, B_ / 2, YS, H_, zh, zv, ch=0.02)                                       # Sturzkasten, volle Tiefe
-    M.box(m["dunkel"], -B_ / 2 + 0.01, B_ / 2 - 0.01, YS - 0.02, YS + 0.01, zv - 0.02, zv, ch=0.005, col=False)   # Tropfkante vorn
+            DELL[sg] = []
+            for _ in range(2 if zust == "beschaedigt" else 5):
+                r_ = rg.uniform(0.08, 0.13)
+                DELL[sg].append((sg * rg.uniform(XO + 0.06 + r_, B_ / 2 - 0.03 - r_), rg.uniform(0.1 + r_, YP - 0.03 - r_), r_, (rg.uniform(0.04, 0.056) if zust == "zerstoert" else rg.uniform(0.026, 0.038))))
+    M.box(m["dunkel"], -B_ / 2, B_ / 2, YS, H_, zh, zv - 0.06, ch=0.02)                                # Sturzkasten, 6 cm hinter der Plattenflucht
+    M.box(m["dunkel"], -B_ / 2 + 0.01, B_ / 2 - 0.01, YS - 0.02, YS + 0.01, zv - 0.08, zv - 0.06, ch=0.005, col=False)   # Tropfkante vorn
     M.box(m["dunkel"], -B_ / 2, B_ / 2, YP, YS, zh, zf - 0.02, ch=0.006)                                # dunkles Band (zurueckgesetzt)
     for sg in (-1, 1):                                                                                 # Blende ueber den Platten bis unter den Sturz (geschlossen)
         xa, xb = sorted((sg * (XO + 0.03), sg * B_ / 2))
-        M.box(m["dunkel"], xa, xb, YP - 0.01, YS + 0.005, zv - 0.06, zv - 0.01, ch=0.006, col=False)
-        for x in np.linspace(xa + 0.06, xb - 0.06, 4): nt(M, m, x, (YP + YS) / 2, zv - 0.01, 0.017)
+        M.box(m["dunkel"], xa, xb, YP - 0.01, YS + 0.005, zv - 0.08, zv - 0.035, ch=0.006, col=False)   # schmale Blende
+        for x in np.linspace(xa + 0.06, xb - 0.06, 4): nt(M, m, x, (YP + YS) / 2, zv - 0.035, 0.016)
     if zust != "zerstoert":
         M.box(m["blank"], -B_ / 2 + 0.03, B_ / 2 - 0.03, YS - 0.045, YS - 0.01, zf + 0.02, zf + 0.055, ch=0.006, col=False)   # Laufschiene blank
     else:                                                                                              # Laufschiene in der Mitte durchgebogen
@@ -115,18 +118,20 @@ def rahmen(M, m, zf, zust):
             M.xform(mk, np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1.0]]), (x0, YS - 0.0275 + d0, 0.0))
     for sg in (-1, 1):                                                                                 # Rollengehaeuse (alt: grosse dunkle Kaesten oben ueber den Fluegeln)
         xa, xb = sorted((sg * 0.12, sg * (XO - 0.035)))
-        M.box(m["dunkel"], xa, xb, 1.5, YS + 0.12, zf + 0.175, zv + 0.012, ch=0.012, col=False)
-        M.box(m["dunkel"], xa + 0.02, xb - 0.02, YS + 0.12, YS + 0.16, zf + 0.2, zv - 0.01, ch=0.008, col=False)
+        Ht = YS + 0.1
+        M.box(m["dunkel"], xa, xb, 1.64, Ht, zf + 0.175, zv + 0.012, ch=0.012, col=False)             # steht 7 cm vor Sturz/Blende vor
+        M.box(m["kante"], xa + 0.01, xb - 0.01, Ht - 0.014, Ht + 0.002, zv - 0.004, zv + 0.014, ch=0.004, col=False)   # helle abgegriffene Oberkante
         for x in (xa + 0.04, xb - 0.04):
-            for y in (1.56, YS + 0.07): nt(M, m, x, y, zv + 0.012, 0.016)
-        M.box(m["blank"], xa + 0.05, xb - 0.05, YS + 0.13, YS + 0.15, zv - 0.01, zv + 0.012, ch=0.004, col=False)   # blanker Griffbuegel oben (alt)
+            for y in (1.69, Ht - 0.05): nt(M, m, x, y, zv + 0.012, 0.016)
+        M.tube(m["blank"], (xa + 0.06, Ht + 0.03, zv - 0.03), (xb - 0.06, Ht + 0.03, zv - 0.03), 0.012, segs=10, col=False)   # blanker Buegel oben (alt)
+        for x in (xa + 0.06, xb - 0.06): M.box(m["blank"], x - 0.01, x + 0.01, Ht, Ht + 0.035, zv - 0.04, zv - 0.02, ch=0.003, col=False)
     M.box(m["dunkel"], -B_ / 2, B_ / 2, 0.0, 0.08, zh, zv, ch=0.01)                                     # Schwelle
     for sg in (-1, 1):
         xa, xb = sorted((sg * (XO + 0.03), sg * B_ / 2))
-        M.box(m["lack"], xa, xb, 0.08, YP, zv - 0.05, zv - 0.04, ch=0.0)                               # Vorderplatte (Tasche): Traeger
+        M.box(m["lack"], xa, xb, 0.08, YP, zv - 0.07, zv - 0.06, ch=0.0)                               # Vorderplatte (Tasche): Traeger
         A.P.platte(M, m["lack"], xa, xb, 0.08, YP, zv, 1, DELL.get(sg, []))                             # Sichtblech mit Beulen
         for (a_, b_, c_, d_) in ((xa, xb, 0.08, 0.09), (xa, xb, YP - 0.01, YP), (xa, xa + 0.01, 0.08, YP), (xb - 0.01, xb, 0.08, YP)):
-            M.box(m["lack"], a_, b_, c_, d_, zv - 0.045, zv, ch=0.002, col=False)
+            M.box(m["lack"], a_, b_, c_, d_, zv - 0.065, zv, ch=0.002, col=False)
         M.box(m["dunkel"], xa, xb, 0.08, YS, zh, zh + 0.06, ch=0.008)                                   # Rueckplatte
         M.box(m["dunkel"], sg * B_ / 2 - (0.025 if sg > 0 else 0), sg * B_ / 2 + (0.025 if sg < 0 else 0), 0.08, YS, zh, zv - 0.05, ch=0.008)   # Stirn aussen
         for x in (xa + 0.05, xb - 0.05):                                                                # Nietreihen an den Plattenkanten (alt: 2 Spalten)
@@ -156,7 +161,7 @@ def fluegel(m, sg, zust, rng):
         F.box(m["hell"], a, b, c, d, zo - 0.002, zo + 0.012, ch=0.0, col=False)
     # Niete (gross, dunkel, rund) wie alt: Paare oben, Reihen in Feldhoehe, Viererreihe unten
     xi, xo_ = (xa + 0.1, xb - 0.1)
-    for y in (YS - 0.2, 1.21, 0.62):
+    for y in (1.5, 1.21, 0.62):
         for x in (xi, xo_): nt(F, m, x, y, zo)
     for x in np.linspace(xa + 0.07, xb - 0.07, 4): nt(F, m, x, 0.14, zo)
     for (x, y) in ((xm - 0.13, 1.02), (xm + 0.13, 1.02), (xm - 0.13, 0.94), (xm + 0.13, 0.94)): nt(F, m, x, y, zo, 0.019)
@@ -165,11 +170,11 @@ def fluegel(m, sg, zust, rng):
     for x in (xm - 0.1, xm + 0.1): F.box(m["dunkel"], x - 0.012, x + 0.012, 0.97, 1.0, zo, zo + 0.05, ch=0.003, col=False)
     # Sichtklappe/Schlosskasten oben an der Fuge (je Fluegel eine Haelfte, dunkel)
     xs0, xs1 = sorted((0.0, sg * 0.15))
-    F.box(m["dunkel"], xs0 + (0.003 if sg > 0 else 0), xs1 - (0.003 if sg < 0 else 0), 1.43, 1.6, zo - 0.002, zo + 0.032, ch=0.006, col=False)
+    F.box(m["dunkel"], xs0 + (0.003 if sg > 0 else 0), xs1 - (0.003 if sg < 0 else 0), 1.52, 1.7, zo - 0.002, zo + 0.032, ch=0.006, col=False)
     # Haenger: dunkle Laschen an der Aussenkante oben bis zur Schiene, Laufrolle
     xh = xb - 0.06 if sg > 0 else xa + 0.06
-    F.box(m["dunkel"], xh - 0.045, xh + 0.045, 1.38, YS - 0.012, zo - 0.002, zo + 0.03, ch=0.005, col=False)    # Haengelasche (alt: kraeftig)
-    for y in (1.42,): nt(F, m, xh, y, zo + 0.03, 0.015)
+    F.box(m["dunkel"], xh - 0.045, xh + 0.045, 1.55, YS - 0.012, zo - 0.002, zo + 0.03, ch=0.005, col=False)    # Haengelasche (alt: kraeftig)
+    for y in (1.6,): nt(F, m, xh, y, zo + 0.03, 0.015)
     F.tube(m["dunkel"], (xh, YS - 0.028, zo + 0.012), (xh, YS - 0.028, zo + 0.06), 0.022, segs=16, col=False)
     if sg < 0:                                                                                      # Stossleiste (dunkle Fuge)
         F.box(m["dunkel"], -0.012, 0.0, y0, y1, zo - 0.002, zo + 0.006, ch=0.0, col=False)

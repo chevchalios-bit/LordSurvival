@@ -58,6 +58,8 @@ sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.2; sun.angle = 0.02; so = 
 if os.environ.get("GRAS"):   # bedeckter Himmel: graues Umgebungslicht, weiche schwache Sonne
     w_.node_tree.links.remove(bg.inputs["Color"].links[0]); bg.inputs["Color"].default_value = (0.55, 0.58, 0.62, 1); bg.inputs["Strength"].default_value = 0.9
     sun.energy = 0.8; sun.angle = 0.5
+if os.environ.get("STREIF"):  # Streiflicht: harte flache Sonne von der Seite (Beulen abnehmen), z. B. STREIF=78,0,75
+    _w = [math.radians(float(v)) for v in os.environ["STREIF"].split(",")]; so.rotation_euler = tuple(_w); sun.energy = 3.0; sun.angle = 0.02
 sc.render.engine = "CYCLES"; sc.cycles.samples = int(os.environ.get("SPP", "48")); sc.cycles.use_denoising = True
 try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
 except Exception: pass
@@ -76,7 +78,7 @@ V = {"streif": ((-w*0.9, -(w*0.6+1.0), 1.3), (-w*0.1, 0, 1.2)),
      "weit_innen": ((-0.9, 3.3, 1.25), (0, 0, 1.0)),
      "flaschen": ((0.5, -1.25, 0.9), (-0.1, 0, 0.3)),
      "luke": ((1.3, -1.6, 2.3), (0, 0, 0.8)), "luke_nah": ((-0.85, -1.2, 1.0), (0, 0, 0.42)), "luke_seite": ((1.7, 0.5, 0.8), (0, 0, 0.25)),
-     "tuer_nah": ((-0.45, -1.05, 0.95), (0.08, 0, 1.12)), "dt_nah": ((0.05, -1.0, 0.95), (0.55, 0, 1.05)), "t32_nah": ((0.5, -1.1, 0.95), (0.85, 0, 0.75)), "t33_nah": ((0.35, -1.15, 1.45), (0.75, 0, 1.4)), "ps_nah": ((0.12, -0.95, 1.15), (0.45, 0, 1.05)),
+     "tuer_nah": ((-0.45, -1.05, 0.95), (0.08, 0, 1.12)), "dt_nah": ((0.05, -1.0, 0.95), (0.55, 0, 1.05)), "t32_nah": ((0.5, -1.1, 0.95), (0.85, 0, 0.75)), "t33_nah": ((0.35, -1.15, 1.45), (0.75, 0, 1.4)), "ps_nah": ((0.12, -0.95, 1.15), (0.45, 0, 1.05)), "ps_streif": ((0.2, -1.2, 1.1), (0.7, 0, 0.9)), "ps_schiene": ((0.05, -1.1, 1.25), (0.0, 0, 1.75)),
      "front": ((0, -(w*1.3+1.6), h*0.5), (0, 0, h*0.5))}
 for vn in views:
     p, t = V[vn]; look(p, t)
