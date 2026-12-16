@@ -50600,6 +50600,3606 @@
    "variante": "bretter_dunkel",
    "form": "tor_1x2",
    "hoehe_m": 1.8
+  },
+  "ls_block_schranke_schlagbaum_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_schlagbaum_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_schlagbaum_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_schlagbaum_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_schlagbaum_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_schlagbaum_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_schlagbaum_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_schlagbaum_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_schlagbaum_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_schlagbaum_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_schlagbaum_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_schlagbaum_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_schlagbaum_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schlagbaum",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_parkhaus_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_parkhaus_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_parkhaus_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.36
+  },
+  "ls_block_schranke_parkhaus_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_parkhaus_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_parkhaus_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_parkhaus_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.36
+  },
+  "ls_block_schranke_parkhaus_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_parkhaus_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_parkhaus_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_parkhaus_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.36
+  },
+  "ls_block_schranke_parkhaus_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_parkhaus_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "parkhaus",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_bahn_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_bahn_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_bahn_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_bahn_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_bahn_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_bahn_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_bahn_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_bahn_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_bahn_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_bahn_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_bahn_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_bahn_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_bahn_5x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_mitte.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 5.34
+  },
+  "ls_block_schranke_bahn_5x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_vorn.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 5.34
+  },
+  "ls_block_schranke_bahn_5x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_hinten.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 5.34,
+   "durchfahrt_m": 4.01
+  },
+  "ls_block_schranke_bahn_5x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_bahn_5x1_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bahn",
+   "form": "schranke_5x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 5.34
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.34,
+   "durchfahrt_m": 1.01
+  },
+  "ls_block_schranke_kontrollpunkt_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.34
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.34,
+   "durchfahrt_m": 2.01
+  },
+  "ls_block_schranke_kontrollpunkt_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.34
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.34,
+   "durchfahrt_m": 3.01
+  },
+  "ls_block_schranke_kontrollpunkt_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_kontrollpunkt_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kontrollpunkt",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.34
+  },
+  "ls_block_schranke_hand_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.42
+  },
+  "ls_block_schranke_hand_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.42
+  },
+  "ls_block_schranke_hand_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 2.42,
+   "durchfahrt_m": 1.44
+  },
+  "ls_block_schranke_hand_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_2x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 2.42
+  },
+  "ls_block_schranke_hand_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.42
+  },
+  "ls_block_schranke_hand_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.42
+  },
+  "ls_block_schranke_hand_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 3.42,
+   "durchfahrt_m": 2.44
+  },
+  "ls_block_schranke_hand_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_3x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 3.42
+  },
+  "ls_block_schranke_hand_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.42
+  },
+  "ls_block_schranke_hand_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.42
+  },
+  "ls_block_schranke_hand_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "schwenkraum_m": 4.42,
+   "durchfahrt_m": 3.44
+  },
+  "ls_block_schranke_hand_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/schranke/ls_block_schranke_hand_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "hand",
+   "form": "schranke_4x1",
+   "braucht_strom": false,
+   "schwenkraum_m": 4.42
   }
  }
 }
