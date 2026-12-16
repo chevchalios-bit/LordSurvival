@@ -137,6 +137,8 @@ public static class WandBruch
         internal readonly List<(Vector3 at, Vector3 dir, float w, float len, float t, Vector3 n)> Splitter = new();
         /// <summary>Gelockerte Randsteine: Platz im Mauerwerk ist ausgeschnitten (offene Fugen), der Stein steht versetzt/verdreht darin (Mitte, Größe, Lage).</summary>
         public readonly List<(Vector3 c, Vector3 g, Basis rot)> Lose = new();
+        /// <summary>Risse auf der Wandfläche (Anfang, Ende, Breite), nur Sicht.</summary>
+        public readonly List<(Vector3 a, Vector3 b, float w)> Risse = new();
         public Vector3 Min = new(float.MaxValue, float.MaxValue, float.MaxValue), Max = new(float.MinValue, float.MinValue, float.MinValue);
         public Fracture.Break Art;
         public Rahmen R;
@@ -149,6 +151,17 @@ public static class WandBruch
             if (s.BMin.X > s.BMax.X || s.BMin.Y > s.BMax.Y || s.BMin.Z > s.BMax.Z) return;
             Krater.Add(s);
             Min = Min.Min(s.BMin); Max = Max.Max(s.BMax);
+            _gitter = null;   // Gitter folgt der Krater-Liste
+        }
+        /// <summary>Liegt ein Riss (Mitte) in der Hülle?</summary>
+        public bool RissIn(Vector3 mn, Vector3 mx)
+        {
+            foreach (var (a, b, _) in Risse)
+            {
+                var m = (a + b) * 0.5f;
+                if (m.X >= mn.X - 0.01f && m.Y >= mn.Y - 0.01f && m.Z >= mn.Z - 0.01f && m.X <= mx.X + 0.01f && m.Y <= mx.Y + 0.01f && m.Z <= mx.Z + 0.01f) return true;
+            }
+            return false;
         }
         private Fracture.KraterGitter _gitter;
         /// <summary>Liegt der Punkt in einem herausgenommenen Körper?</summary>
@@ -513,6 +526,53 @@ public static class WandBruch
                     pl.Add((m, m.Dot(pw)));
                     l.Add(Vielflach(pl));
                 }
+            }
+        }
+        if (wand) Treppenrisse(l, e, umriss, a0, b0, rh);
+    }
+
+    /// <summary>Treppenrisse (material_defs/ziegel.json bruch.riss_fuge 2–5 mm): vom Lochrand stufig nach außen, abwechselnd entlang
+    /// Stoß- und Lagerfuge der echten Fugenkarte. Nur Sicht (dunkle Linie knapp vor der Wandfläche), das Bruchnetz löst mm nicht auf.</summary>
+    private static void Treppenrisse(Loch l, in Einschlag e, Umriss umriss, float a0, float b0, float rh)
+    {
+        var r = l.R;
+        var z = new Zufall(e.Seed, 41);
+        int n = 3 + (int)(z.Next() * 6 * MathF.Min(1f, l.RadiusVorn / 0.25f));
+        var steine = new List<(float s, float e)>();
+        float Stossfuge(int j, float x, int dir)
+        {
+            Steine.InReihe(j, x - 0.6f, x + 0.6f, 0f, steine);
+            float best = dir > 0 ? float.MaxValue : float.MinValue;
+            foreach (var (s0, e0) in steine)
+                foreach (float f in new[] { s0, e0 })
+                    if (dir > 0 ? f > x + 0.02f && f < best : f < x - 0.02f && f > best) best = f;
+            return float.IsInfinity(best) || MathF.Abs(best) > 1e6f ? x + dir * 0.12f : best;
+        }
+        for (int i = 0; i < n; i++)
+        {
+            float th = z.Next() * MathF.Tau;
+            // Start am echten Rand der vorderen Lage: vom Loch nach außen gehen, bis die Wand 1 cm tief wieder steht
+            float rs = l.RadiusVorn * umriss.Faktor(th) * 0.8f, rEnde = MathF.Max(l.RadiusVorn, l.RadiusHinten) * 2.2f + 0.2f;
+            while (rs < rEnde && l.Weg(W(r, a0 + MathF.Cos(th) * rs, b0 + MathF.Sin(th) * rs, 0.01f))) rs += 0.015f;
+            if (rs >= rEnde) continue;
+            rs += 0.01f;
+            float x = a0 + MathF.Cos(th) * rs, y = b0 + MathF.Sin(th) * rs;
+            int da = MathF.Cos(th) >= 0 ? 1 : -1, db = MathF.Sin(th) >= 0 ? 1 : -1;
+            int j = (int)MathF.Floor(y / rh);
+            x = Stossfuge(j, x, da);
+            float breite = 0.004f + 0.004f * z.Next();   // offene Fuge 4–8 mm am Lochrand, läuft aus
+            int stufen = 3 + (int)(z.Next() * 4);
+            for (int k = 0; k < stufen; k++)
+            {
+                // Stoßfuge über die Reihe, dann Lagerfuge bis zur nächsten Stoßfuge der nächsten Reihe
+                float y0 = db > 0 ? j * rh : (j + 1) * rh, y1 = db > 0 ? (j + 1) * rh : j * rh;
+                l.Risse.Add((W(r, x, y0, 0f), W(r, x, y1, 0f), breite));
+                j += db;
+                float x2 = Stossfuge(j, x, da);
+                l.Risse.Add((W(r, x, y1, 0f), W(r, x2, y1, 0f), breite * 0.9f));
+                x = x2;
+                breite *= 0.8f;   // läuft nach außen aus
+                if (z.Next() < 0.2f) break;
             }
         }
     }

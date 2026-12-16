@@ -163,6 +163,22 @@ public sealed partial class Structure
                 while (b.U2.Count < v0) b.U2.Add(Vector2.Zero);
                 for (int i = v0; i < b.V.Count; i++) b.U2.Add(new Vector2(1f, 0.02f));
             }
+        // Treppenrisse: dunkle Linien 0,8 mm vor der Fläche, nur wo die Wand dort noch steht
+        var riss = new Color(col.R * 0.22f, col.G * 0.19f, col.B * 0.17f, 1f);
+        foreach (var l in loecher)
+            foreach (var (ra, rb, w) in l.Risse)
+            {
+                var mid = (ra + rb) * 0.5f;
+                if (mid.X < f.Min.X || mid.Y < f.Min.Y || mid.Z < f.Min.Z - 0.01f || mid.X >= f.Max.X || mid.Y >= f.Max.Y || mid.Z > f.Max.Z + 0.01f) continue;
+                bool steht = f.ShapeSdf(mid - l.R.N * 0.01f) < 0;
+                foreach (var ol in loecher) if (ol.Weg(mid - l.R.N * 0.01f)) { steht = false; break; }
+                if (!steht) continue;
+                var quer = (rb - ra).Cross(l.R.N).Normalized() * (w * 0.5f);
+                var off = l.R.N * 0.0008f;
+                Vector3 p0 = ra - quer + off, p1 = rb - quer + off, p2 = rb + quer + off, p3 = ra + quer + off;
+                if ((p2 - p0).Cross(p1 - p0).Dot(l.R.N) < 0) (p1, p3) = (p3, p1);
+                b.Quad(p0, p1, p2, p3, riss, false);
+            }
         if (b.U2 != null) while (b.U2.Count < b.V.Count) b.U2.Add(Vector2.Zero);
     }
 
@@ -247,7 +263,7 @@ public sealed partial class Structure
         }
         var main = LochFuer(hitKind);
         r.Durch = main.Durch;
-        float reach = MathF.Max(main.RadiusVorn, main.RadiusHinten) * 1.6f + 0.3f;
+        float reach = MathF.Max(main.RadiusVorn, main.RadiusHinten) * 1.6f + 0.3f + (main.Risse.Count > 0 ? 0.7f : 0f);   // Treppenrisse laufen bis ~0,7 m über den Rand
         var rng = new Core.Rng((ulong)(uint)e.Seed * 0x9E3779B97F4A7C15UL + 17);
         var weg = new List<Vector3>();   // neu herausgenommene Stichproben (Schutt)
         var wegVol = new List<float>();
@@ -261,7 +277,12 @@ public sealed partial class Structure
             if ((c - rahmen.Treffer).Length() > reach + (mx - mn).Length() * 0.5f + rahmen.Dicke) continue;
             var k = KindOf(p);
             var l = LochFuer(k);
-            if (!l.Beruehrt(mn, mx)) continue;
+            if (!l.Beruehrt(mn, mx))
+            {
+                // nur Risse auf diesem Teil: Netz neu (Rissstriche), nichts weg
+                if (l.RissIn(mn, mx)) r.Zuweisung.Add((p.Id, l));
+                continue;
+            }
             // Volumen: Stichproben nur im Bereich der Löcher (fein, ≥ 2 cm), Anteil bezogen auf das Formvolumen
             var f = FeldVon(p);
             f.Prepare();
