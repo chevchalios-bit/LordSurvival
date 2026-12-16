@@ -135,3 +135,11 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - Quellenprüfung: gesucht in glbbau/Concrete034-Pool, Godot-Shaderdoku; gefunden nur 1 Beton-CC0 (Concrete034) → Wiederholung der Feinstruktur bleibt; Entscheidung Shader-Maßnahmen, weitere CC0-Betonscans bräuchten Download (Lords Okay).
 - Spielnachweis: sb_v6_wand_fern6m/nah. Befund: Feinmotive (Schwünge) wiederholen sich noch erkennbar je Block, faint Blockrand-Bänder; Ankerlöcher/Schalfugen regelmäßig (gewollt, Schalungsraster 0,5 m).
 - Offen: weitere Betonscans (Lords Okay für Download), Variantenränder, Bewehrung sichtbar bei Bruch, Rückseite, Perf-Messung Stahlbeton, volle Suite.
+
+## Nachtrag v13 (16.12. Sparmodus) – Stahlbeton: Schalungsbretter, Domain-Warp, zweite Grossprobe
+Quellenpruefung: gesucht in `_quellen\texturen` (CC0), gefunden nur Concrete034 als Beton; Entscheidung: keine neue Quelle (kein Download ohne Lords Ja), Variation im Shader aus Weltposition.
+Spielnachweis: Weg `wandset_stein.gdshader` (Kachelflaechen, UV2 y=-2), Bilder `bilder_wandsets_v3/sb_v9_wand_*.png`; Gegenprobe `LS_STEIN_ALT=1` (Test NeueBloeckeTest, 41 bestanden, 0 FEHLER).
+- Schalungsbretter 0,25 m in Weltkoordinaten (Brett-Ton, Maserung, dunkle Brettfuge), nur senkrechte Flaechen.
+- Domain-Warp (Weltnoise, Fenster 0 an der Kachelkante -> Naht exakt) und zweite Grossprobe (Massstab 0,19, gedreht) gegen wiedererkennbare Feinmotive.
+- Selbstnote 7 (nicht freigegeben): Motive deutlich weniger gleich, Ankerloch-Raster und Brettfugen regelmaessig (gewollt); schwache Senkrechtbaender an Blockkanten bleiben moeglich, Release-Messung und volle Suite offen.
+Master v19 Kap. 10e/13d: "Muster laufen nahtlos ueber Nachbarn".
