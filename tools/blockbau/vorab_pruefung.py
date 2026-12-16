@@ -7,11 +7,16 @@ Prueft ohne Blender/Godot in Sekunden (rekursiv alle *.glb eines Ordners):
 - Ueberstand in Ruhelage (zu), auch zerstoert: Fehler > 0,05 m, Hinweis 0,02-0,05 m (erlaubt nur fuer Sohlbank, Tropfkante, Griffe, Beschlaege)
 - Knotenvertrag: blatt -> blatt-col + Clips open/close + extras schwenkraum_m (Hinweis); zerstoert ohne Clips
 - PBR je texturiertem Slot: Albedo + Normal + ORM (Lord 15.12. 22:10); Textur ohne UV; NaN
-Aufruf: python vorab_pruefung.py <glb-ordner> [--json befunde.json]     Rueckgabe 1 bei Fehlern (Hinweise zaehlen nicht)."""
+- Teilnetz ohne UVs; Texeldichte je Teilnetz (Hinweis unter DICHTE_MIN); optional gltf-transform validate (npx, je Grundform 1 Datei, bis N)
+- Bestehende IDs (vorab_ausnahmen.json, Index 3ecd4e47): Raster aus masse_m statt Name; Ueberstand/Tiefe/PBR gelten trotzdem
+Aufruf: python vorab_pruefung.py <glb-ordner> [--json befunde.json] [--ausnahmen datei.json] [--validate N]     Rueckgabe 1 bei Fehlern (Hinweise zaehlen nicht)."""
 import sys, os, re, json, struct, glob, math, collections
 import numpy as np
+import io, subprocess
+from PIL import Image
 ZU = ("verwittert", "beschaedigt", "zerstoert"); LAGEN = ("mitte", "vorn", "hinten")
 TOL, TOL_BESCHLAG = 0.02, 0.05
+DICHTE_MIN = 200            # Richtwert Werkzeug-Recherche 16.12.: ~407 Texel/m bei 1024 px; darunter wirkt es aus 1-2 m matschig
 FLACH = ("fenster", "tuer", "tor_", "rolltor", "hoftor", "fluegeltor", "bunker", "zaun", "gelaender", "schranke", "schild", "wandset", "gitter", "bruestung", "paneel")
 LIEGEND = ("schachtdeckel", "gully", "luke")
 
@@ -66,8 +71,49 @@ def extras(g):
     return g.get("scenes", [{}])[0].get("extras", {}) or {}
 
 
-def pruefe(ordner):
-    fehler = collections.defaultdict(list); hinweise = collections.defaultdict(list); fam = collections.defaultdict(set); n = 0
+def lade_ausnahmen(pfad=None):
+    """Bestehende IDs (BB1 16.12.: alles, was bis 18:40 in neue_bloecke.json stand) -> Raster aus masse_m statt aus dem Namen."""
+    pfad = pfad or os.path.join(os.path.dirname(os.path.abspath(__file__)), "vorab_ausnahmen.json")
+    if not os.path.exists(pfad): return {}
+    d = json.load(open(pfad)); return d.get("ids", d.get("teile", d))
+
+
+_texw = {}
+
+
+def tex_breite(g, bn, f, mt):
+    """Breite der Albedo-Textur in Pixeln (eingebettet oder per uri), sonst None."""
+    try:
+        ti = mt["pbrMetallicRoughness"]["baseColorTexture"]["index"]; im = g["images"][g["textures"][ti]["source"]]
+        if "uri" in im:
+            p = os.path.normpath(os.path.join(os.path.dirname(f), im["uri"]))
+            if p not in _texw: _texw[p] = Image.open(p).size[0] if os.path.exists(p) else None
+            return _texw[p]
+        v = g["bufferViews"][im["bufferView"]]; o = v.get("byteOffset", 0)
+        return Image.open(io.BytesIO(bn[o:o + v["byteLength"]])).size[0]
+    except Exception:
+        return None
+
+
+def texel_dichte(P, T, I, w):
+    """Texel je Meter = sqrt(UV-Flaeche / 3D-Flaeche) * Texturbreite (wie Pruefstueck uv_texeldichte_pruefung.py)."""
+    t = I.reshape(-1, 3); a3 = 0.5 * np.linalg.norm(np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]]), axis=1).sum()
+    u = T[t]; a2 = 0.5 * np.abs((u[:, 1, 0] - u[:, 0, 0]) * (u[:, 2, 1] - u[:, 0, 1]) - (u[:, 2, 0] - u[:, 0, 0]) * (u[:, 1, 1] - u[:, 0, 1])).sum()
+    return math.sqrt(a2 / a3) * w if a2 > 0 and a3 > 1e-6 else 0.0
+
+
+def gltf_validate(f):
+    """gltf-transform validate (npm, MIT): nur Schwere 0 (Fehler) zaehlt; fehlende externe Texturen ausserhalb des Repos werden ignoriert."""
+    try:
+        r = subprocess.run(["npx", "-y", "@gltf-transform/cli", "validate", f, "--format", "csv"], capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        return ["validate nicht ausfuehrbar: %s" % e]
+    return [z.split(",")[0] + ": " + z.split(",")[1] for z in r.stdout.splitlines() if z.count(",") >= 3 and z.rsplit(",", 2)[-2] == "0" and not z.startswith("IO_ERROR")]
+
+
+def pruefe(ordner, ausnahmen=None, validate=0):
+    ausnahmen = lade_ausnahmen() if ausnahmen is None else ausnahmen
+    fehler = collections.defaultdict(list); hinweise = collections.defaultdict(list); fam = collections.defaultdict(set); n = 0; validiert = set()
     for f in sorted(glob.glob(os.path.join(ordner, "**", "*.glb"), recursive=True)):
         nm = os.path.basename(f)[:-4]; n += 1
         try: g, bn = lade(f)
@@ -76,7 +122,10 @@ def pruefe(ordner):
         lage = next((l for l in LAGEN if basis.endswith("_" + l)), None); fam[basis[:-len(lage) - 1] if lage else basis].add((lage, z))
         P = punkte(g, bn); ext = P.max(0) - P.min(0); a = art(nm, ext[2]); r = raster(nm)
         if not np.isfinite(P).all(): fehler["NaN in Geometrie"].append(nm)
-        if r:
+        alt = nm in ausnahmen and ausnahmen[nm]
+        if alt:     # bestehende ID: Raster aus masse_m (aufgerundet), Namensregel gilt nicht
+            mm = ausnahmen[nm]; r = (zellen(mm[0]), zellen(mm[1])) if a == "a" else (zellen(mm[0]), zellen(mm[2]))
+        if r and not alt:
             soll = (zellen(ext[0]), zellen(ext[1])) if a == "a" else (zellen(ext[0]), zellen(ext[2]))
             if soll != r: fehler["Name-Raster passt nicht (Regel %s)" % a].append("%s: Name %dx%d, Modell %dx%d" % (nm, r[0], r[1], soll[0], soll[1]))
             if any(w in nm for w in FLACH) and ext[2] > 1 + TOL_BESCHLAG: fehler["flaches Element tiefer als 1 Zelle"].append(nm)
@@ -95,9 +144,18 @@ def pruefe(ordner):
             if "baseColorTexture" in pb and ("normalTexture" not in mt or "metallicRoughnessTexture" not in pb):
                 fehler["PBR unvollstaendig (Normal/ORM fehlt)"].append("%s: %s" % (nm, mt.get("name"))); break
         for me in g["meshes"]:
+            if "-col" in me.get("name", ""): continue
             for pr in me["primitives"]:
-                mt = g["materials"][pr["material"]] if "material" in pr else {}
-                if "baseColorTexture" in mt.get("pbrMetallicRoughness", {}) and "TEXCOORD_0" not in pr["attributes"]: fehler["Textur ohne UV"].append(nm)
+                if "material" not in pr: continue
+                mt = g["materials"][pr["material"]]
+                if "TEXCOORD_0" not in pr["attributes"]: fehler["Teilnetz ohne UVs"].append("%s: %s" % (nm, me.get("name"))); continue
+                w = tex_breite(g, bn, f, mt)
+                if w and "indices" in pr:
+                    d = texel_dichte(acc(g, bn, pr["attributes"]["POSITION"]).astype(float), acc(g, bn, pr["attributes"]["TEXCOORD_0"]).astype(float), acc(g, bn, pr["indices"]).reshape(-1), w)
+                    if 0 < d < DICHTE_MIN and w >= 256: hinweise["Texeldichte unter %d Texel/m (unscharf)" % DICHTE_MIN].append("%s: %s %.0f" % (nm, mt.get("name"), d))
+        if validate and len(validiert) < validate and basis not in validiert:
+            validiert.add(basis)
+            for e in gltf_validate(f): fehler["gltf-validate"].append("%s: %s" % (nm, e))
     for k, s in fam.items():
         zs = {z for _, z in s}; ls = {l for l, _ in s if l}
         if len(zs) < 4: hinweise["Zustaende unvollstaendig im Ordner (heil evtl. alte ID)"].append("%s: %s" % (k, ",".join(sorted(zs))))
@@ -106,7 +164,10 @@ def pruefe(ordner):
 
 
 if __name__ == "__main__":
-    ordner = sys.argv[1]; n, nf, fehler, hinweise = pruefe(ordner)
+    ordner = sys.argv[1]
+    aus = lade_ausnahmen(sys.argv[sys.argv.index("--ausnahmen") + 1]) if "--ausnahmen" in sys.argv else None
+    val = int(sys.argv[sys.argv.index("--validate") + 1]) if "--validate" in sys.argv else 0
+    n, nf, fehler, hinweise = pruefe(ordner, aus, val)
     print("%d GLB, %d Grundformen, %d Fehler, %d Hinweise" % (n, nf, sum(map(len, fehler.values())), sum(map(len, hinweise.values()))))
     for titel, d in (("FEHLER", fehler), ("Hinweis", hinweise)):
         for k, v in sorted(d.items(), key=lambda kv: -len(kv[1])): print("  %s %5d  %s   z.B. %s" % (titel, len(v), k, v[0]))
