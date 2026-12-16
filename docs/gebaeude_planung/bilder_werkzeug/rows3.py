@@ -69,5 +69,5 @@ DROP={'04':['Schlauchturm'],'07':['Heli-Pad','Bettenhaus'],'01':['Waschhalle','V
 LOT={'01':(40,34),'04':(40,30),'10':(46,34),'06':(30,24),'07':(80,60),'05b':(50,48)}
 def get(n):
     b=dict([r for r in ROWS if r['n']==n][0]); g=dict(G[n]); b.update(g)
-    b['lot']=LOT.get(n,b['lot']); b['zones']=Z.get(n,[])
+    b['lot']=LOT.get(n,b['lot']); b['zones']=Z.get(n,[]); b['noequip']=True
     b['extras']=[e for e in b['extras'] if not any(e[0].startswith(d) for d in DROP.get(n,[]))]; return b

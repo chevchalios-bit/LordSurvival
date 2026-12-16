@@ -40,6 +40,37 @@ def cells(b,L):
                 for y in range(v['y'],v['y']+v['h']): d[(x,y)]=i
     return d
 def level_of(lvl): return {'eg':0,'og':1,'ke':-1}.get(lvl,lvl)
+def equip_fill(g,ox,oy,sc,n,x,y,w,h,fs):
+    nm=n.lower(); items=[]
+    def R(a,b_,c,d,lab,col=(190,160,110)): items.append((a,b_,c,d,lab,col))
+    if w<4 or h<4: return
+    if any(k in nm for k in('fahrzeughalle','werkhalle','garage','halle')) and 'lager' not in nm and 'lkw' not in nm and w>=6 and h>=7:
+        cnt=int((w-1)//4); 
+        for i in range(cnt): R(x+1+i*4+0.4,y+1.5,3,min(h-3,8.5) if 'fahrzeug' in nm else min(h-3,5.2),'Fahrz.' if 'fahrzeug' in nm else 'Bühne\n+Auto')
+    elif any(k in nm for k in('verkauf','markt','lager','regal','archiv','anlieferung')) and w>=7 and h>=5:
+        k=int((w-1)//3)
+        for i in range(k): R(x+1.5+i*3,y+1.5,1,h-3,'Regal',(150,160,175))
+    elif any(k in nm for k in('station','zimmer','schlaf','stube','ruhe','gäste','kinder')) and w>=4 and h>=4:
+        cnt=max(1,int(w*h/12))
+        for i in range(min(cnt,8)): R(x+0.5+(i%int(max(1,(w-1)//2.5)))*2.5,y+0.6+(i//int(max(1,(w-1)//2.5)))*3.2,1,2.1,'Bett',(200,180,190))
+    elif any(k in nm for k in('kirchenschiff','gemeinde','saal','schulung','klasse','hörsaal','aula','kantine','cafe','café','gaststube','restaurant','speise')) and w>=5 and h>=5:
+        if 'kirche' in nm:
+            for i in range(0,int(h-3),2):
+                R(x+0.8,y+1.5+i,w/2-1.6,0.9,'Bank'); R(x+w/2+0.8,y+1.5+i,w/2-1.6,0.9,'Bank')
+        else:
+            gx=int((w-1)//3);gy=int((h-1)//3)
+            for i in range(gx):
+                for j in range(gy): R(x+1+i*3,y+1+j*3,1.2,1.2,'Tisch',(200,170,120))
+    elif any(k in nm for k in('büro','verwaltung','empfang','leitstelle','praxis','kasse','anmeldung')) and w>=3 and h>=3:
+        R(x+0.7,y+h-2.2,1.6,0.8,'Tisch',(200,170,120))
+        if w>=6: R(x+w-2.7,y+h-2.2,1.6,0.8,'Tisch',(200,170,120))
+    elif any(k in nm for k in('küche','backstube','werkstatt','labor','technik')) and w>=4 and h>=4:
+        R(x+0.5,y+0.5,w-1,0.9,'Arbeitsplatte',(160,170,180)); 
+        if h>=6: R(x+1.5,y+h/2-0.5,w-3,1.0,'Tisch',(160,170,180))
+    for a,b_,c,d,lab,col in items:
+        if a+c>x+w-0.3 or b_+d>y+h-0.3: continue
+        g.rectangle([ox+a*sc,oy+b_*sc,ox+(a+c)*sc,oy+(b_+d)*sc],fill=col,outline=(90,90,100))
+        if c*sc>28: g.text((ox+(a+c/2)*sc,oy+(b_+d/2)*sc),lab,fill=(40,40,40),font=F(max(6,fs-3)),anchor='mm',align='center')
 def draw_level(g,b,ox,oy,sc,L,lamp=True,labels=True):
     cs=cells(b,L); fs=max(7,min(11,int(sc*0.62)))
     for (x,y) in cs: g.rectangle([ox+x*sc,oy+y*sc,ox+(x+1)*sc,oy+(y+1)*sc],fill=ROOM)
@@ -72,6 +103,7 @@ def draw_level(g,b,ox,oy,sc,L,lamp=True,labels=True):
             if n.startswith('Treppe'):
                 for k in range(int(h)): g.line([(X+2,Y+k*sc+sc/2),(X+w*sc-2,Y+k*sc+sc/2)],fill=(120,110,100))
                 g.text((X+w*sc/2,Y+h*sc/2),'Treppe',fill=(40,40,40),font=F(max(6,fs-1),True),anchor='mm'); continue
+            if not b.get('noequip') and not n.startswith('Treppe'): equip_fill(g,ox,oy,sc,n,x,y,w,h,fs)
             if labels:
                 lab=n if w*sc>len(n)*fs*0.62 else n[:max(3,int(w*sc/(fs*0.62)))]+'.'
                 g.text((X+w*sc/2,Y+h*sc/2),lab,fill=(30,30,30),font=F(fs,True),anchor='mm')

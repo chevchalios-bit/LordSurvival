@@ -65,6 +65,7 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
         if not zr: break
         zz=rnd.choice(zr); x=rnd.uniform(zz[0]+1,zz[2]-1.5); y=rnd.uniform(zz[1]+1,zz[3]-1.5)
         if fx0-0.5<x<fx1+0.5 and fy0-0.5<y<fy1+0.5: continue
+        if not(gx0+1<x<gx1-2 and gy0+1<y<gy1-2): continue
         sz=rnd.choice([(0.7,0.7,1.0),(1.0,1.0,0.9),(1.2,0.8,1.2),(1.6,1.0,0.7)])
         items.append(('p',q%len(pc),x,y,x+sz[0],y+sz[1],0,sz[2]))
     if 'S' in gnd and gnd['S'][0]=='asphalt' and gy1-(fy1)>5:

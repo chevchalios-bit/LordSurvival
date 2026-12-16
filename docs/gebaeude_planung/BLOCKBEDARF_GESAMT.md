@@ -23,6 +23,8 @@ Die Reihenfolge der gemeinsamen Familien (Schild, Wandsets, Dach, Hallen, Lampen
 
 **Einbaulagen (Lord 16.12. 06:03–06:05):** Fenster, Türen, Tore, Luken, Zäune, Geländer und Ähnliches gibt es je in drei Lagen im Block: mittig, vorne bündig, hinten bündig (ID-Teil `_mitte` / `_vorn` / `_hinten`). Die Bau-Blätter wählen die Lage je Fassade (außen bündig vorne, innen hinten bündig, Zaun mittig oder an der Grenze), der Block-Bauer baut alle drei.
 
+**Container-Regel (Lord 16.12. 11:36):** Alles, was ein Behälter ist, also Schränke, Kisten, Kommoden, Theken, Regale, Spinde, Truhen, Tresore, Waffenständer, Schubladenmöbel, ist ein **Container zum Lagern bzw. für Loot** (Slots, Füllgrade sichtbar, Tür/Schublade animiert). In allen Funktion-Spalten und Bau-Blättern so führen; Spiellogik (Container, Loot-Tabellen) beim Spiel-Thread/Game Designer.
+
 ## Teil B – NEU seit FEHLLISTE_FAMILIEN (Lord 11:43–12:03, Mega-Prompt Q2/Q5)
 
 | Prio | Familie | Formteile / Maße [Plan] | Zustände / Varianten | Gebäude |

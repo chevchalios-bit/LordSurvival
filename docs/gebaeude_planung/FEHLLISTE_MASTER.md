@@ -136,6 +136,7 @@ Später für Militärgebäude (08 Bundeswehr-Depot, 53, 54, 73 u. a.), mehrere a
 Planer-Folgeschritt: bei Blatt 08, 50, 51–54, 69, 73 diese Zeilen als Bedarf einordnen und zivile/militärische Variante je Gebäude wählen.
 
 ### P24 Funktion je Gruppe (Lord 16.12. 10:44)
+**Container-Regel (Lord 16.12. 11:36):** Alles, was ein Behälter ist, also Schränke, Kisten, Kommoden, Theken, Regale, Spinde, Truhen, Tresore, Waffenständer, Schubladenmöbel, ist ein **Container zum Lagern bzw. für Loot** (Slots, Füllgrade sichtbar, Tür/Schublade animiert). In allen Funktion-Spalten und Bau-Blättern so führen; Spiellogik (Container, Loot-Tabellen) beim Spiel-Thread/Game Designer.
 | Gruppe | Funktion |
 |---|---|
 | Schlafen/Spind | Spind, Spindreihe: **animiert** (Tür open/close, Clips) + **Container** (Beute/Lager); Etagenbett/Feldbett statisch, Schlafen optional (Spiel) |
@@ -148,3 +149,7 @@ Planer-Folgeschritt: bei Blatt 08, 50, 51–54, 69, 73 diese Zeilen als Bedarf e
 | Zellen/Wache | Zellengitter-Tür: **animiert** + abschließbar |
 **Blockbau:** GLB mit Knotenregel wie bei Türen (Rahmen/`-col`, bewegtes Blatt/Schublade `…-col`, Clips open/close), Wurzel-`extras` `container_slots`, `anzeige_slots` (Ankerpunkte `ls_slot_<n>` für die 3D-Waffenmodelle), Station `werkbank` (siehe unten).
 **Nicht im Block-/Planer-Bereich, Spiellogik nötig:** Container (Beute/Lager/Inventar), **Anzeige der gelagerten Waffen** (Waffenmodell je Slot sichtbar machen), **Werkbank-Rezepte/Craft-UI** (Undead-Legacy-Regel: Rezepte, Beute, UI) und Strom/Schloss. Zuständig: Spiel-Thread und Game Designer. Block-Bauer liefert nur die Blöcke samt Slots/Ankern, Planer das Bedarfsblatt.
+
+## §11 Container-Regel (alle Familien)
+**Container-Regel (Lord 16.12. 11:36):** Alles, was ein Behälter ist, also Schränke, Kisten, Kommoden, Theken, Regale, Spinde, Truhen, Tresore, Waffenständer, Schubladenmöbel, ist ein **Container zum Lagern bzw. für Loot** (Slots, Füllgrade sichtbar, Tür/Schublade animiert). In allen Funktion-Spalten und Bau-Blättern so führen; Spiellogik (Container, Loot-Tabellen) beim Spiel-Thread/Game Designer.
+Betrifft u. a. Theken (Bäckerei, Metzger, Apotheke, Bank, Kasse), Regale (Laden, Lager, Bibliothek), Kommoden, Schränke (Küche, Kleider, Werkzeug, Medizin), Kisten/Truhen/Fässer, Spinde, Tresore, Bettkästen, Kühltruhen, Vitrinen.
