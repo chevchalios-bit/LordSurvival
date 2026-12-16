@@ -1,6 +1,5166 @@
 {
- "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd), p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer; Texturen gemeinsam in bb2/tex (uri)",
+ "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd): p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer, p33 Hof-Schiebetor, p34 Gaskaefig; Texturen gemeinsam in bb2/tex (uri)",
  "teile": {
+  "ls_block_gaskaefig_matte_anthrazit_1x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_leer.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_leer_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_leer_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_leer_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_voll.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_voll_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_voll_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_1x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_1x2_voll_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_leer.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_leer_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_leer_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_leer_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_voll.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_voll_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_voll_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_2x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_2x2_voll_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_leer.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_leer_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_leer_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_leer_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_voll.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_voll_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_voll_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_anthrazit_3x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_anthrazit_3x2_voll_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_leer.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_leer_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_leer_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_leer_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_voll.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_voll_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_voll_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_1x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_1x2_voll_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_leer.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_leer_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_leer_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_leer_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_voll.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_voll_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_voll_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_2x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_2x2_voll_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_leer.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_leer_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_leer_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_leer_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_voll.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_voll_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_voll_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_gruen_3x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_gruen_3x2_voll_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_leer.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_leer_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_leer_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_leer_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_voll.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_voll_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_voll_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_1x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_1x2_voll_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_leer.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_leer_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_leer_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_leer_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_voll.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_voll_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_voll_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_2x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_2x2_voll_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_leer.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_leer_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_leer_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_leer_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_voll.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_voll_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_voll_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_matte_verzinkt_3x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_matte_verzinkt_3x2_voll_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_leer.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_leer_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_leer_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_leer_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_voll.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_voll_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_voll_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_1x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_1x2_voll_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_leer.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_leer_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_leer_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_leer_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_voll.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_voll_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_voll_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_2x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_2x2_voll_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_leer.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_leer_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_leer_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_leer_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_gelb",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_voll.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_voll_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_voll_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_gelb_3x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_gelb_3x2_voll_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_gelb",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_leer.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_leer_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_leer_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_leer_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_voll.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_voll_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_voll_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_1x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_1x2_voll_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_leer.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_leer_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_leer_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_leer_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_voll.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_voll_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_voll_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_2x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_2x2_voll_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_leer": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_leer.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_leer_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_leer_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_leer_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_leer_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_leer_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_leer_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_rot",
+   "fuellung": "leer",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_voll": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_voll.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "heil",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_voll_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_voll_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "beschaedigt",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_voll_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_voll_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "voll_zelle",
+   "zustand": "verwittert",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_gaskaefig_stab_rot_3x2_voll_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/gaskaefig/ls_block_gaskaefig_stab_rot_3x2_voll_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "voll_zelle",
+   "zustand": "zerstoert",
+   "variante": "stab_rot",
+   "fuellung": "voll",
+   "funktion_art": [
+    "container",
+    "anzeige"
+   ]
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_hinten.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_mitte.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_vorn.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_hinten.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_mitte.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_vorn.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "blech_trapez",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_anthrazit",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_hinten.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_mitte.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_vorn.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_hinten.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_mitte.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_vorn.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_gruen",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "matte_verzinkt",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -2.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_hinten.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_mitte.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_vorn.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_4x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_4x2_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -3.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_hinten.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_mitte.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_vorn.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_5x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_5x2_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -4.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_hinten.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_mitte.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_vorn.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
+  "ls_block_hoftor_schiebe_wellblech_6x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/hoftor_schiebe/ls_block_hoftor_schiebe_wellblech_6x2_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "wellblech",
+   "fahrweg_x": -5.78
+  },
   "ls_block_rolltor_alu_3x3_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten.glb",
    "masse_m": [

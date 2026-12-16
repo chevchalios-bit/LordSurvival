@@ -60,6 +60,7 @@ def fluegel(B, m, L, zust, rng):
         tief = 0.11 if zust == "beschaedigt" else 0.18
         def dz(x, y):
             r = math.hypot((x - cx) / rx, (y - cy) / ry); return -tief * max(0.0, 1 - r) ** 1.6
+        dz.bereich = (cx - rx, cx + rx, cy - ry, cy + ry)       # nur hier fein unterteilen (Dateigroesse)
         risse = {round(k, 3) for k in rng.uniform(0, 1, 40)}
         def schnitt(x, y):
             r = math.hypot((x - cx) / rx, (y - cy) / ry); return r < 0.45 and ((x * 37.0 + y * 3.0) % 1.0) < 0.55
@@ -76,31 +77,40 @@ def fluegel(B, m, L, zust, rng):
             ny_ = max(1, int((fy1 - fy0) / 0.1)) if zust in ("beschaedigt", "zerstoert") else 1
             for k in range(n + 1):
                 x = a + (b - a) * k / n
-                ys = np.linspace(fy0, fy1, ny_ + 1)
-                for j in range(ny_):
+                br = getattr(dz, "bereich", None)
+                if br and br[0] <= x <= br[1]: ys = np.unique(np.concatenate(([fy0, fy1], np.linspace(max(fy0, br[2]), min(fy1, br[3]), 9))))
+                else: ys = np.array([fy0, fy1])
+                for j in range(len(ys) - 1):
                     ym = (ys[j] + ys[j + 1]) / 2
                     if schnitt(x, ym): continue
                     B.tube(m["lack"], (x, ys[j], dz(x, ys[j])), (x, ys[j + 1], dz(x, ys[j + 1])), 0.0025, segs=5, caps=False, col=False)
             yy = fy0 + 0.05
             while yy < fy1 - 0.03:
-                nx_ = max(1, int((b - a) / 0.1)) if zust in ("beschaedigt", "zerstoert") else 1
-                xs_ = np.linspace(a, b, nx_ + 1)
+                br = getattr(dz, "bereich", None)
+                if br and br[2] <= yy <= br[3] and br[1] > a and br[0] < b: xs_ = np.unique(np.concatenate(([a, b], np.linspace(max(a, br[0]), min(b, br[1]), 9))))
+                else: xs_ = np.array([a, b])
                 for s in (1, -1):
-                    for j in range(nx_):
+                    for j in range(len(xs_) - 1):
                         if schnitt((xs_[j] + xs_[j + 1]) / 2, yy + 0.013): continue
                         B.tube(m["lack"], (xs_[j], yy, s * 0.0055 + dz(xs_[j], yy)), (xs_[j + 1], yy, s * 0.0055 + dz(xs_[j + 1], yy)), 0.003, segs=5, caps=False, col=False)
                 yy += 0.2
     else:                            # Blechfuellung vorn und hinten (Sichtschutz), Wellen senkrecht
         amp = 0.009 if m["art"] == "welle" else 0.02; per = 0.0762 if m["art"] == "welle" else 0.2
         for (a, b) in felder:
-            nu = max(2, int((b - a) / per * 8)); xs = np.linspace(a, b, nu + 1)
-            ys = np.linspace(fy0, fy1, 28) if zust in ("beschaedigt", "zerstoert") else np.array([fy0, fy1])
-            for s in (1, -1):
-                if m["art"] == "welle": prof = lambda x: amp * math.sin(2 * math.pi * x / per)
-                else: prof = lambda x: amp * (1.0 if ((x / per) % 1.0) < 0.35 else -1.0) * 0.5 + amp * 0.5
-                P = [[(x, y, s * (0.012 + prof(x)) + dz(x, y)) for x in xs] for y in ys]
-                UV = [[(x * m["fuell"].uv * s, -y * m["fuell"].uv) for x in xs] for y in ys]
-                B.gitter(m["fuell"], P, UV, hint=np.array([0, 0, s * 1.0]))
+            br = getattr(dz, "bereich", None)
+            if m["art"] == "welle": prof = lambda x: amp * math.sin(2 * math.pi * x / per)
+            else: prof = lambda x: amp * (1.0 if ((x / per) % 1.0) < 0.35 else -1.0) * 0.5 + amp * 0.5
+            baender = [(a, b, False)]          # nur im Dellenbereich viele Zeilen (Dateigroesse), sonst 2 Zeilen je Band
+            if br and br[1] > a and br[0] < b:
+                q0, q1 = max(a, br[0]), min(b, br[1]); baender = [(a, q0, False), (q0, q1, True), (q1, b, False)]
+            for (ba, bb, dicht) in baender:
+                if bb - ba < 0.01: continue
+                nu = max(2, int((bb - ba) / per * 8)); xs = np.linspace(ba, bb, nu + 1)
+                ys = np.unique(np.concatenate(([fy0, fy1], np.linspace(max(fy0, br[2]), min(fy1, br[3]), 14)))) if dicht else np.array([fy0, fy1])
+                for s in (1, -1):
+                    P = [[(x, y, s * (0.012 + prof(x)) + dz(x, y)) for x in xs] for y in ys]
+                    UV = [[(x * m["fuell"].uv * s, -y * m["fuell"].uv) for x in xs] for y in ys]
+                    B.gitter(m["fuell"], P, UV, hint=np.array([0, 0, s * 1.0]))
     # Schliessbolzen / Griff an der Schliesskante, Warnmarkierung
     B.box(m["zink"], L - 0.02, L + 0.03, 1.0, 1.08, -0.02, 0.02, ch=0.004, col=False)
     for s in (1, -1):
