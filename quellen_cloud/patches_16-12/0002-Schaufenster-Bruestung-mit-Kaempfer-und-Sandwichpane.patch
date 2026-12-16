@@ -1,0 +1,54 @@
+From f1d9e503a0a2205db4f5a8f38a7c97d0f54f7751 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 14:09:13 +0000
+Subject: [PATCH] Schaufenster: Bruestung mit Kaempfer und Sandwichpaneel
+ (Sicken), Riegel/Kaempfer 2 mm zurueck gegen Z-Fighting an Pfostenkreuzungen
+ (Master v19 Kap. 04d)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0135YUND3k49RfRCZQEiqE3r
+---
+ tools/blockbau/p26_schaufenster.py | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/tools/blockbau/p26_schaufenster.py b/tools/blockbau/p26_schaufenster.py
+index 989a1aab..28560ec1 100644
+--- a/tools/blockbau/p26_schaufenster.py
++++ b/tools/blockbau/p26_schaufenster.py
+@@ -22,6 +22,10 @@ def bauen(material, w, h, zust, lage="alt"):
+                                                       sill_z=(0.09, min(0.2, 0.54 - zoff)))
+     name = "ls_block_schaufenster_%s_%dx%d%s%s" % (material, w, h, "" if lage == "alt" else "_" + lage, "" if zust == "heil" else "_" + zust)
+     M = F.mats(material, zust, seed=3)
++    import cc0mat as C, copy
++    pc = (150, 154, 158) if material == "alu_silber" else (56, 60, 66)
++    if zust != "heil": pc = tuple(int(c * 0.85) for c in pc)
++    M["PANEEL"] = copy.copy(C.flach(pc, "ls_schaufenster_paneel_%s%s" % (material[4:], "" if zust == "heil" else "_v"), 0.55, 0.6)); M["PANEEL"].noatlas = True
+     m = Mesh(); x0, x1 = geo[0], geo[1]; yb = y0
+     zf0, zf1 = zoff - 0.05, zoff + 0.075
+     DI = M["DICHT"]
+@@ -36,9 +40,20 @@ def bauen(material, w, h, zust, lage="alt"):
+             m.box(R, xm - 0.025, xm + 0.025, y0, y1, zf1, zf1 + 0.015, ch=0.002, col=False)
+         if h >= 3:                                                                        # Riegel (Oberlicht) bei 70 % der Hoehe
+             ym = y0 + (y1 - y0) * 0.72
+-            m.box(R, x0 + 0.075, x1 - 0.075, ym - 0.0375, ym + 0.0375, zf0, zf1, ch=0.003, col=False)
+-            m.box(R, x0 + 0.075, x1 - 0.075, ym - 0.025, ym + 0.025, zf1, zf1 + 0.015, ch=0.002, col=False)
++            m.box(R, x0 + 0.075, x1 - 0.075, ym - 0.0375, ym + 0.0375, zf0 + 0.002, zf1 - 0.002, ch=0.003, col=False)        # 2 mm zurueck: kein Z-Fighting mit Pfosten
++            m.box(R, x0 + 0.075, x1 - 0.075, ym - 0.025, ym + 0.025, zf1, zf1 + 0.013, ch=0.002, col=False)
+         m.box(R, x0 + 0.075, x1 - 0.075, y0, y0 + 0.01, zf1, zf1 + 0.03, ch=0.0, col=False)                    # Wasserschenkel/Anschlagleiste unten
++        # Bruestung (Laden-Schaufenster): Kaempfer bei 0,45 m, darunter Sandwichpaneel statt Glas (Rammschutz), Paneel mit Sicke und Fugen
++        yk = y0 + 0.40
++        m.box(R, x0 + 0.075, x1 - 0.075, yk - 0.035, yk + 0.035, zf0 + 0.002, zf1 - 0.002, ch=0.003, col=False)
++        m.box(R, x0 + 0.075, x1 - 0.075, yk - 0.024, yk + 0.024, zf1, zf1 + 0.013, ch=0.002, col=False)
++        PN = M["PANEEL"]
++        for k in range(w):
++            a = x0 + 0.075 if k == 0 else -w / 2 + k + 0.0375; b = x1 - 0.075 if k == w - 1 else -w / 2 + k + 1 - 0.0375
++            for zz0, zz1 in ((zoff + 0.012, zoff + 0.030), (zoff - 0.03, zoff - 0.012)):       # aussen und innen je eine Blechschale
++                m.box(PN, a, b, y0 + 0.075, yk - 0.035, zz0, zz1, ch=0.002, col=True)
++            for sy in (y0 + 0.075 + (yk - 0.035 - y0 - 0.075) * f for f in (0.33, 0.66)):         # Sicken aussen
++                m.box(DI, a + 0.01, b - 0.01, sy - 0.003, sy + 0.003, zoff + 0.030, zoff + 0.032, ch=0.0, col=False)
+     if zust != "ausgerissen":
+         # sichtbare Glasleisten/Dichtung rund um jede Scheibe (Schattenfuge) und vorstehende Aussenlippe am Blendrahmen
+         felder = [(x0 + 0.08 if k == 0 else -w / 2 + k + 0.04, x1 - 0.08 if k == w - 1 else -w / 2 + k + 1 - 0.04) for k in range(w)]
+-- 
+2.43.0
+
