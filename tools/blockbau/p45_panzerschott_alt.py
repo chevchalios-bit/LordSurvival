@@ -23,7 +23,7 @@ FL_B = 0.52         # Fluegelbreite (4 cm Ueberdeckung in Mitte/Pfosten)
 WEG = 0.445         # Fahrweg: offen bleibt der Fluegel in der Zelle (bis x 0,965, Stirn ab 0,975)
 # Toene am alten Spielbild gemessen (Lord-Regel 19:44), Render-Faktor ~0,7 (3x3: tint 70 -> Bild 48):
 # Fluegel 95/99/101 kuehl hellgrau, Platten 58/58/51 oliv-grau, Sturz 47/48/55 anthrazit-blau
-TON_HELL = (136, 142, 145); TON_PLATTE = (76, 76, 65); TON_STURZ = (50, 52, 61)
+TON_HELL = (166, 172, 176); TON_PLATTE = (76, 76, 65); TON_STURZ = (50, 52, 61)
 
 
 _PSL = {}
