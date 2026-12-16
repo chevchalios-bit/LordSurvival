@@ -12,6 +12,7 @@ import struct
 # ist ein Container zum Lagern und fuer Beute -> "container": {slots, beute}. Werkbank = Station UND Container (Schubladen).
 # (Schluessel, Funktion, Slots, Beutegruppe) - erster Treffer gilt, Reihenfolge spezifisch -> allgemein.
 REGELN = [
+    ("oelfass_rack", "container", 8, "werkstatt_oel"),  # liegende Faesser im Regal (Lord 18:47: alles, was Container sein kann)
     ("kassentheke_klappe", "statisch", 0, None),      # Durchgang (Klappe + Pendeltuer), kein Stauraum
     ("kassentheke", "container", 16, "laden_kasse"),
     ("kuehlschrank_glastuer_3tuer", "container", 42, "laden_kuehlung"),
@@ -19,7 +20,8 @@ REGELN = [
     ("kuehlschrank", "container", 18, "laden_kuehlung"),
     ("eistruhe", "container", 20, "laden_tiefkuehl"),
     ("ladenregal", "container", 24, "laden_regal"),
-    ("werkbank_rostig", "station", 0, None),          # Original: offener Tisch ohne Schublade (Lord 18:44), Station ohne Stauraum
+    ("werkbank_rostig", "station", 0, None),
+    ("reifenmontiermaschine", "station", 0, None), ("wuchtmaschine", "station", 0, None),          # Original: offener Tisch ohne Schublade (Lord 18:44), Station ohne Stauraum
     ("werkbank", "station", 24, "werkstatt_werkzeug"),
     ("lagerwagen", "container", 30, "werkstatt_lager"),
     ("werkzeugwagen", "container", 20, "werkstatt_werkzeug"),
@@ -50,6 +52,8 @@ GERAETE = [
     ("elektroherd", "kochen", 2000, "keiner", {"station_auch": ["backen"]}),
     ("kuehlschrank", "kuehlen", 350, "keiner", {"kuehlt_inhalt": True}),
     ("eistruhe", "kuehlen", 300, "keiner", {"kuehlt_inhalt": True, "tiefkuehl": True}),
+    ("reifenmontiermaschine", "werkbank", 1100, "keiner", {"spezial": "reifen", "braucht_druckluft": True}),
+    ("wuchtmaschine", "werkbank", 400, "keiner", {"spezial": "auswuchten"}),
     ("kfz_werkbank", "werkbank", 0, None, {}),
     ("werkbank", "werkbank", 0, None, {}),
     ("saeulenbohrmaschine", "werkbank", 750, "keiner", {"spezial": "bohren"}), ("tischbohrmaschine", "werkbank", 350, "keiner", {"spezial": "bohren"}),
@@ -83,7 +87,7 @@ def geraet_felder(bid, t):
         if not art:
             t.pop("station", None)
             if t.get("funktion") == "station": t["funktion"] = "container" if t.get("container") else "statisch"
-        for x in ("kuehlt_inhalt", "tiefkuehl", "erzeugt_strom_w", "treibstoff"):
+        for x in ("kuehlt_inhalt", "tiefkuehl", "erzeugt_strom_w", "treibstoff", "braucht_druckluft"):
             if x in extra: t[x] = extra[x]
         if watt and "licht_zustand" not in t:   # an/aus vorbereitet: Standard aus, zerstoert dauerhaft aus (Emissionsmaterial "_an" folgt je Geraet)
             t["an_aus"] = {"standard": "aus", "defekt": tot}
@@ -133,7 +137,7 @@ def main(repo, dateien, ersetzen):
     print(f"neu/ersetzt {neu}, vorhanden belassen {alt}, Zugaenge {len(teile)}")
 
 
-OFFEN = ("werkzeugwagen", "ladenregal", "regal_", "lagerwagen", "kassentheke_ecke", "kassentheke_ende", "kassentheke_gerade")   # offene Faecher ohne Tuer
+OFFEN = ("oelfass_rack", "werkzeugwagen", "ladenregal", "regal_", "lagerwagen", "kassentheke_ecke", "kassentheke_ende", "kassentheke_gerade")   # offene Faecher ohne Tuer
 DECKEL = ("fass_", "kanister", "werkzeugkasten", "werkzeugkiste", "schweisswagen", "zapfsaeule", "generator", "kompressor")   # Zugang per Deckel/Klappe im UI
 
 
