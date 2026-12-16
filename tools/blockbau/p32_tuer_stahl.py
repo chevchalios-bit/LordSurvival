@@ -15,7 +15,7 @@ import phmat as PH
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p32"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
 
-VARIANTEN = {"lager": (96, 104, 110), "lieferant": (62, 92, 72), "wc": (205, 205, 198), "glas": (58, 82, 118), "werkstatt": (128, 46, 36)}
+VARIANTEN = {"lager": (58, 63, 68), "lieferant": (62, 92, 72), "wc": (205, 205, 198), "glas": (58, 82, 118), "werkstatt": (128, 46, 36)}
 LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 BW, BH, BT = 0.90, 1.95, 0.042        # Blatt
@@ -24,10 +24,11 @@ ZB, ZT = 0.05, 0.11                   # Zargenbreite (Ansicht), Zargentiefe
 
 def mats(v, zust):
     verw = zust != "heil"; tint = VARIANTEN[v]
-    lack = PH.mat("blue_metal_plate", 2.5, name="ls_tuer_lack_%s%s" % (v, "_alt" if verw else ""), tint=tint, ruhig=0.55 if not verw else 0.1, n=512,
-                  rost_von="rusty_metal_02" if verw else None, rost=0.3 if zust == "verwittert" else 0.5, dunkel=1.0 if not verw else 0.9)
-    zarge = PH.mat("blue_metal_plate", 2.5, name="ls_tuer_zarge%s" % ("_alt" if verw else ""), tint=(70, 72, 74), ruhig=0.5, n=256,
-                   rost_von="rusty_metal_02" if verw else None, rost=0.4)
+    # Lack = Dielektrikum (Pulverbeschichtung), Metall nur in Rostflecken nicht noetig: metal 0, Rauheit aus dem Scan + Zuschlag
+    lack = PH.mat("blue_metal_plate", 2.5, name="ls_tuer_lack_%s%s" % (v, "_alt" if verw else ""), tint=tint, ruhig=0.55 if not verw else 0.15, n=1024, metal=0.0, rough_add=0.18,
+                  rost_von="rusty_metal_02" if verw else None, rost=0.2 if zust == "verwittert" else 0.38, rost_fein=4, rost_ton=0.62, dunkel=1.0 if not verw else 0.9)
+    zarge = PH.mat("blue_metal_plate", 2.5, name="ls_tuer_zarge%s" % ("_alt" if verw else ""), tint=(70, 72, 74), ruhig=0.5, n=512, metal=0.0, rough_add=0.15,
+                   rost_von="rusty_metal_02" if verw else None, rost=0.3, rost_fein=4, rost_ton=0.6)
     return dict(lack=lack, zarge=zarge,
                 edel=PH.farbe("ls_beschlag_edelstahl", (168, 170, 168), rough=0.28, metal=1.0),
                 schwarz=PH.farbe("ls_kunststoff_schwarz", (22, 22, 22), rough=0.6),
@@ -45,27 +46,36 @@ def blatt_bauen(B, m, v, zust, rng, auf):
     auf = +1: Bedienseite/Schliesser auf +z gesehen ... Griffe beidseitig."""
     y0 = 0.012
     d = (lambda x, y: 0.0)
-    if zust == "beschaedigt":
-        cx, cy = rng.uniform(0.35, 0.65), rng.uniform(0.6, 1.2)
-        d = lambda x, y: -0.016 * max(0.0, 1 - math.hypot((x - cx) / 0.28, (y - cy) / 0.35)) ** 1.3 + 0.05 * max(0.0, 1 - math.hypot((x - BW) / 0.3, (y - y0) / 0.35)) ** 2
-    # Blattkoerper als Raster (Dellen moeglich), Kanten als schmale Kaesten
-    nx, ny = (10, 18) if zust == "beschaedigt" else (1, 1)
-    xs = np.linspace(0.004, BW - 0.004, nx + 1); ys = np.linspace(y0 + 0.004, y0 + BH - 0.004, ny + 1)
-    loch = None
-    if v == "glas": loch = (0.2, BW - 0.2, y0 + 1.15, y0 + 1.75)
-    for side in (1, -1):
-        for i in range(nx):
-            for j in range(ny):
-                xa, xb, ya, yb = xs[i], xs[i + 1], ys[j], ys[j + 1]
-                cells = [(xa, xb, ya, yb)]
-                if loch and nx == 1:
-                    lx0, lx1, ly0, ly1 = loch
-                    cells = [(xa, xb, ya, ly0), (xa, xb, ly1, yb), (xa, lx0, ly0, ly1), (lx1, xb, ly0, ly1)]
-                for (a, b, c, e) in cells:
-                    if b - a < 1e-4 or e - c < 1e-4: continue
-                    z = side * BT / 2
-                    pts = [np.array([a, c, z + d(a, c)]), np.array([b, c, z + d(b, c)]), np.array([b, e, z + d(b, e)]), np.array([a, e, z + d(a, e)])]
-                    B.quad(m["lack"], *pts, hint=np.array([0, 0, side * 1.0]))
+    if zust in ("beschaedigt", "zerstoert"):
+        cx, cy = rng.uniform(0.35, 0.65), rng.uniform(0.6, 1.2); tief = 0.028 if zust == "beschaedigt" else 0.06
+        ka = rng.uniform(0.4, 1.1)
+        def d(x, y):
+            r = math.hypot((x - cx) / 0.30, (y - cy) / 0.38)
+            kegel = -tief * max(0.0, 1 - r) ** 1.5                                              # Tritt-/Stossdelle, spitz
+            lx = (x - cx) * math.cos(ka) + (y - cy) * math.sin(ka)
+            knick = -0.35 * tief * math.exp(-abs(lx) / 0.025) * max(0.0, 1 - r / 1.6)              # Knickfalte durch die Delle
+            ecke = (0.05 if zust == "beschaedigt" else 0.11) * max(0.0, 1 - math.hypot((x - BW) / 0.3, (y - y0) / 0.35)) ** 2   # Schlossecke aufgebogen
+            return kegel + knick + ecke
+    # Blattkoerper: bei Dellen glattes Raster mit geteilten Punkten (Mesh.gitter), sonst Vierecke (Glasausschnitt)
+    loch = (0.2, BW - 0.2, y0 + 1.15, y0 + 1.75) if v == "glas" else None
+    if zust in ("beschaedigt", "zerstoert") and loch is None:
+        nx, ny = 24, 48
+        xs = np.linspace(0.004, BW - 0.004, nx + 1); ys = np.linspace(y0 + 0.004, y0 + BH - 0.004, ny + 1)
+        for side in (1, -1):
+            P = [[(x, y, side * BT / 2 + d(x, y)) for x in xs] for y in ys]
+            UV = [[(x * m["lack"].uv * (side), -y * m["lack"].uv) for x in xs] for y in ys]
+            B.gitter(m["lack"], P, UV, hint=np.array([0, 0, side * 1.0]))
+    else:
+        for side in (1, -1):
+            z = side * BT / 2
+            a, b, c, e = 0.004, BW - 0.004, y0 + 0.004, y0 + BH - 0.004
+            cells = [(a, b, c, e)]
+            if loch:
+                lx0, lx1, ly0, ly1 = loch
+                cells = [(a, b, c, ly0), (a, b, ly1, e), (a, lx0, ly0, ly1), (lx1, b, ly0, ly1)]
+            for (a_, b_, c_, e_) in cells:
+                pts = [np.array([a_, c_, z + d(a_, c_)]), np.array([b_, c_, z + d(b_, c_)]), np.array([b_, e_, z + d(b_, e_)]), np.array([a_, e_, z + d(a_, e_)])]
+                B.quad(m["lack"], *pts, hint=np.array([0, 0, side * 1.0]))
     for (a, b, c, e) in ((0, 0.004, y0, y0 + BH), (BW - 0.004, BW, y0, y0 + BH), (0, BW, y0, y0 + 0.004), (0, BW, y0 + BH - 0.004, y0 + BH)):
         B.box(m["lack"], a, b, c, e, -BT / 2 + d(a, c), BT / 2 + d(a, c), ch=0.0015, col=False)
     B.cols.append(("box", (0.0, BW, y0, y0 + BH, -BT / 2, BT / 2)))
@@ -133,12 +143,14 @@ def baue(v, lage, zust, out):
     extras = dict(block_masse=[1, 2, 1], lage=lage, zustand=zust, variante=v, oeffnung_licht=[round(1 - 2 * ZB, 3), round(2 - ZB, 3)], aufschlag="aussen" if auf > 0 else "innen",
                   quellen=["Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"])
     if zust == "zerstoert":
-        mk = B.mark()
-        a = math.radians(rng.uniform(65, 80))       # Blatt aus den Baendern, schraeg an die Laibung gelehnt
-        Rm = np.array([[math.cos(0.12), 0, math.sin(0.12)], [0, 1, 0], [-math.sin(0.12), 0, math.cos(0.12)]]) @ np.array([[1, 0, 0], [0, math.cos(a - math.pi / 2 + math.pi / 2), 0], [0, 0, 1]])
-        tilt = math.radians(rng.uniform(18, 26))
-        Rt = np.array([[1, 0, 0], [0, math.cos(tilt), -math.sin(tilt)], [0, math.sin(tilt), math.cos(tilt)]])
-        B.xform(mk, Rt, (hx + 0.02, 0.0, zc + auf * 0.06))
+        mk = ({}, 0)                                                  # alles am Blatt
+        oa = math.radians(rng.uniform(100, 118) if lage == "vorn" else rng.uniform(78, 86)) * -auf   # gleiche Drehrichtung wie Clip open, nicht in die Nachbarwand               # oberes Band ausgerissen: Blatt weit offen, am unteren Band abgesackt
+        sack = math.radians(rng.uniform(7, 11))
+        Ry = np.array([[math.cos(oa), 0, math.sin(oa)], [0, 1, 0], [-math.sin(oa), 0, math.cos(oa)]])
+        Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])   # Schlossseite sackt nach unten
+        B.xform(mk, Ry @ Rz, (hx, 0.0, zc))
+        lo = min(pp[1] for d_ in B.prims.values() for pp in d_["P"])
+        B.xform(mk, None, (0, -lo + 0.002, 0))
         R.prims.update({k: v_ for k, v_ in B.prims.items() if k not in R.prims})
         for k, v_ in B.prims.items():
             if R.prims[k] is not v_:
@@ -146,7 +158,6 @@ def baue(v, lage, zust, out):
                 for key in ("P", "N", "T", "C", "S"): R.prims[k].setdefault(key, []).extend(v_.get(key, []))
                 R.prims[k]["I"].extend([i + o for i in v_["I"]])
         R.cols.extend(B.cols)
-        R.auf_boden()
         return write_glb(os.path.join(out, nm + ".glb"), nm, R, extras=dict(extras, funktion="statisch", clips=[]))
     T = 1.1
     ks = [0.0, 0.25, 0.5, 0.75, 1.0]
