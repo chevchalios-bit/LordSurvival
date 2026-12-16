@@ -9,6 +9,7 @@ IDs: ls_block_sicherheitstuer_bunker_1x2, ls_block_bunkertuer_doppel_2x2, ls_blo
 import os, sys, math, json
 import numpy as np
 import p43_bunkertor as P
+P.TEXTUR_QUELLE = "fab-angeglichen:blue_metal_plate (MILITAER_OLIV) + metal_plate_02 (Original ls_r3_*/mat_rahmen_* nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02"
 import phmat as PH
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p44"

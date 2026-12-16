@@ -56,7 +56,8 @@ def baue(form, lage, zust, out, grund=False):
     rng = np.random.default_rng(zlib.crc32(repr((form, lage, zust)).encode()))
     m = mats(zust); M = Mesh()
     extras = dict(block_masse=[w, 1, 1], lage=lage, zustand=zust, variante="anthrazit", form=form, remaster_von_alt=True, funktion="statisch",
-                  braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, quellen=["Poly Haven CC0: metal_plate_02, rusty_metal_02"])
+                  braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, quellen=["Poly Haven CC0: metal_plate_02, rusty_metal_02"],
+                  textur_quelle="fab-angeglichen:metal_plate_02 (Original mat_lack_anthrazit/mat_verzinkt bzw. ls_r3_lack_anthrazit nur lokal, Lizenz offen), Rost cc0:rusty_metal_02")
     if form.startswith("tor"):
         xp = w / 2 - PF / 2 - 0.005
         for sg in (-1, 1): pfosten(M, m, sg * xp, zf, 1.0)

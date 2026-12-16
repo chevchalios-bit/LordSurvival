@@ -99,7 +99,8 @@ def baue(lage, zust, out, grund=False):
     extras = dict(block_masse=[2, 2, 1], lage=lage, zustand=zust, variante="oliv_hell", bauart="panzerschott_2x2", remaster_von_alt=True,
                   alt_masse_m=[2.0, 2.0, 0.6], oeffnung_licht=[round(2 * XO, 3), round(YS - 0.068, 3)], aufschlag="schiebend",
                   braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, schwenkraum_m=0.0,
-                  quellen=["Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"])
+                  quellen=["Poly Haven CC0: green_metal_rust, blue_metal_plate, metal_plate_02, rusty_metal_02"],
+                  textur_quelle="fab-angeglichen:green_metal_rust+blue_metal_plate (Original mat_rahmen_*/mat_rahmen_panzer_oliv nur lokal, Lizenz offen; Ton am alten Spielbild), Rost cc0:rusty_metal_02")
     if zust == "zerstoert":          # linker Fluegel aus der Schiene gesprungen: unten nach innen gerutscht, oben verkantet; rechter halb offen
         mk = ({}, 0); a = math.radians(rng.uniform(4, 7))
         L.xform(mk, np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]]), (-0.15, -0.02, 0.0))

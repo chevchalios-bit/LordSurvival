@@ -1,0 +1,197 @@
+[
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_1x1_mitte",
+  "dreiecke": 660,
+  "bytes": 70784
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_mitte_verwittert",
+  "dreiecke": 660,
+  "bytes": 70860
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_mitte_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 70864
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_mitte_zerstoert",
+  "dreiecke": 760,
+  "bytes": 57000
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_1x1_vorn",
+  "dreiecke": 660,
+  "bytes": 70776
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_vorn_verwittert",
+  "dreiecke": 660,
+  "bytes": 70852
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_vorn_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 70860
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_vorn_zerstoert",
+  "dreiecke": 760,
+  "bytes": 56992
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_1x1_hinten",
+  "dreiecke": 660,
+  "bytes": 70800
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_hinten_verwittert",
+  "dreiecke": 660,
+  "bytes": 70876
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_hinten_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 70884
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_3x3_hinten_zerstoert",
+  "dreiecke": 760,
+  "bytes": 57016
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_2m_1x1",
+  "dreiecke": 660,
+  "bytes": 70752
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_1x1_mitte",
+  "dreiecke": 660,
+  "bytes": 77436
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_mitte_verwittert",
+  "dreiecke": 660,
+  "bytes": 77516
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_mitte_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 77520
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_mitte_zerstoert",
+  "dreiecke": 804,
+  "bytes": 60336
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_1x1_vorn",
+  "dreiecke": 660,
+  "bytes": 77432
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_vorn_verwittert",
+  "dreiecke": 660,
+  "bytes": 77508
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_vorn_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 77512
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_vorn_zerstoert",
+  "dreiecke": 804,
+  "bytes": 60324
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_1x1_hinten",
+  "dreiecke": 660,
+  "bytes": 77456
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_hinten_verwittert",
+  "dreiecke": 660,
+  "bytes": 77532
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_hinten_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 77540
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_4x3_hinten_zerstoert",
+  "dreiecke": 848,
+  "bytes": 63684
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_3m_1x1",
+  "dreiecke": 660,
+  "bytes": 77408
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_1x1_mitte",
+  "dreiecke": 660,
+  "bytes": 84108
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_mitte_verwittert",
+  "dreiecke": 660,
+  "bytes": 84184
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_mitte_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 84192
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_mitte_zerstoert",
+  "dreiecke": 892,
+  "bytes": 67004
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_1x1_vorn",
+  "dreiecke": 660,
+  "bytes": 84100
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_vorn_verwittert",
+  "dreiecke": 660,
+  "bytes": 84176
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_vorn_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 84180
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_vorn_zerstoert",
+  "dreiecke": 848,
+  "bytes": 63668
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_1x1_hinten",
+  "dreiecke": 660,
+  "bytes": 84124
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_hinten_verwittert",
+  "dreiecke": 660,
+  "bytes": 84204
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_hinten_beschaedigt",
+  "dreiecke": 660,
+  "bytes": 84208
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_5x3_hinten_zerstoert",
+  "dreiecke": 892,
+  "bytes": 67020
+ },
+ {
+  "name": "ls_block_bahnuebergang_schranke_4m_1x1",
+  "dreiecke": 660,
+  "bytes": 84076
+ }
+]

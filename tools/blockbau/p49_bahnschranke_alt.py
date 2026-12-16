@@ -87,7 +87,8 @@ def baue(L, lage, zust, out, grund=False):
     B, ende = baum(m, Lb, zust, rng)
     extras = dict(block_masse=[w, 3, 1], alt_masse_m=[0.68, 2.49, L + 0.3], lage=lage, zustand=zust, variante="bahn", bauart="bahnuebergang_schranke",
                   remaster_von_alt=True, durchfahrt_m=round(Lb, 2), braucht_strom=zust != "zerstoert", strom_fallback="von_hand",
-                  verbrauch_w=250 if zust != "zerstoert" else 0, quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"])
+                  verbrauch_w=250 if zust != "zerstoert" else 0, quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, rusty_metal_02, concrete"],
+                  textur_quelle="fab-angeglichen:blue_metal_plate+metal_plate_02+concrete (Original mat_beton_platte/mat_warnung_*/mat_lack_schwarz nur lokal, Lizenz offen), Rost cc0:rusty_metal_02")
     if zust == "zerstoert":
         a = math.radians(rng.uniform(5, 10)); mk = ({}, 0)
         B.xform(mk, np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1]]), (xa, YA, zf)); merge(M, B)

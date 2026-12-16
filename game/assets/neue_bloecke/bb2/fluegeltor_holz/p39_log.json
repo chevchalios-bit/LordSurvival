@@ -1,0 +1,1502 @@
+[
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_mitte",
+  "dreiecke": 144,
+  "bytes": 90136
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 90208
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103512
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_mitte_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116884
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_vorn",
+  "dreiecke": 144,
+  "bytes": 90120
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 90196
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103496
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_vorn_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110228
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_hinten",
+  "dreiecke": 144,
+  "bytes": 90140
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 90212
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103516
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x2_hinten_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110244
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_mitte",
+  "dreiecke": 144,
+  "bytes": 103488
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 103560
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116872
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_mitte_zerstoert",
+  "dreiecke": 1756,
+  "bytes": 116932
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_vorn",
+  "dreiecke": 144,
+  "bytes": 103472
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 103548
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116860
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_vorn_zerstoert",
+  "dreiecke": 2008,
+  "bytes": 136872
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_hinten",
+  "dreiecke": 144,
+  "bytes": 103492
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 103564
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116876
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_3x3_hinten_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130248
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_mitte",
+  "dreiecke": 144,
+  "bytes": 108528
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 108600
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121916
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_mitte_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135276
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_vorn",
+  "dreiecke": 144,
+  "bytes": 108512
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 108588
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121900
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_vorn_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135268
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_hinten",
+  "dreiecke": 144,
+  "bytes": 108532
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 108604
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121920
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x3_hinten_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135292
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_mitte",
+  "dreiecke": 144,
+  "bytes": 111892
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 111964
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125272
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_mitte_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138636
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_vorn",
+  "dreiecke": 144,
+  "bytes": 111880
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 111952
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125260
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_vorn_zerstoert",
+  "dreiecke": 2128,
+  "bytes": 145276
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_hinten",
+  "dreiecke": 144,
+  "bytes": 111896
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 111972
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125280
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_5x3_hinten_zerstoert",
+  "dreiecke": 2128,
+  "bytes": 145288
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_mitte",
+  "dreiecke": 144,
+  "bytes": 121884
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 121956
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135264
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_mitte_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148620
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_vorn",
+  "dreiecke": 144,
+  "bytes": 121868
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 121940
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135248
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_vorn_zerstoert",
+  "dreiecke": 2256,
+  "bytes": 155260
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_hinten",
+  "dreiecke": 144,
+  "bytes": 121888
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 121960
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135268
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_natur_4x4_hinten_zerstoert",
+  "dreiecke": 2256,
+  "bytes": 155272
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte",
+  "dreiecke": 144,
+  "bytes": 90176
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 90252
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103552
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_mitte_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn",
+  "dreiecke": 144,
+  "bytes": 90164
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 90236
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103540
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_vorn_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110272
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten",
+  "dreiecke": 144,
+  "bytes": 90184
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 90256
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103556
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x2_hinten_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110288
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte",
+  "dreiecke": 144,
+  "bytes": 103528
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 103604
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116916
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_mitte_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130280
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn",
+  "dreiecke": 144,
+  "bytes": 103516
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 103588
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116900
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_vorn_zerstoert",
+  "dreiecke": 1840,
+  "bytes": 123624
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten",
+  "dreiecke": 144,
+  "bytes": 103536
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 103608
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116920
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_3x3_hinten_zerstoert",
+  "dreiecke": 1840,
+  "bytes": 123636
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte",
+  "dreiecke": 144,
+  "bytes": 108568
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 108644
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121956
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_mitte_zerstoert",
+  "dreiecke": 2080,
+  "bytes": 141964
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn",
+  "dreiecke": 144,
+  "bytes": 108556
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 108628
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121944
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_vorn_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135308
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten",
+  "dreiecke": 144,
+  "bytes": 108576
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 108648
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121964
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x3_hinten_zerstoert",
+  "dreiecke": 2080,
+  "bytes": 141968
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte",
+  "dreiecke": 144,
+  "bytes": 111936
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 112008
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125316
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_mitte_zerstoert",
+  "dreiecke": 1876,
+  "bytes": 125380
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn",
+  "dreiecke": 144,
+  "bytes": 111920
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 111992
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125300
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_vorn_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138668
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten",
+  "dreiecke": 144,
+  "bytes": 111940
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 112012
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125320
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_5x3_hinten_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138680
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte",
+  "dreiecke": 144,
+  "bytes": 121924
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 121996
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135304
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_mitte_zerstoert",
+  "dreiecke": 2088,
+  "bytes": 142012
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn",
+  "dreiecke": 144,
+  "bytes": 121912
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 121984
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135292
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_vorn_zerstoert",
+  "dreiecke": 2256,
+  "bytes": 155304
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten",
+  "dreiecke": 144,
+  "bytes": 121928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 122004
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135308
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_scheunenrot_4x4_hinten_zerstoert",
+  "dreiecke": 2088,
+  "bytes": 142024
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_mitte",
+  "dreiecke": 144,
+  "bytes": 90176
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 90252
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103552
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_mitte_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_vorn",
+  "dreiecke": 144,
+  "bytes": 90164
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 90236
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103540
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_vorn_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110272
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_hinten",
+  "dreiecke": 144,
+  "bytes": 90184
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 90256
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103556
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x2_hinten_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110288
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_mitte",
+  "dreiecke": 144,
+  "bytes": 103528
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 103604
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116916
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_mitte_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130272
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_vorn",
+  "dreiecke": 144,
+  "bytes": 103516
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 103588
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116900
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_vorn_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130268
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_hinten",
+  "dreiecke": 144,
+  "bytes": 103536
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 103608
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116920
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_3x3_hinten_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130284
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_mitte",
+  "dreiecke": 144,
+  "bytes": 108568
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 108644
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121956
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_mitte_zerstoert",
+  "dreiecke": 1912,
+  "bytes": 128668
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_vorn",
+  "dreiecke": 144,
+  "bytes": 108556
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 108628
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121944
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_vorn_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135312
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_hinten",
+  "dreiecke": 144,
+  "bytes": 108576
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 108648
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121964
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x3_hinten_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135324
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_mitte",
+  "dreiecke": 144,
+  "bytes": 111936
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 112008
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125316
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_mitte_zerstoert",
+  "dreiecke": 1960,
+  "bytes": 132032
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_vorn",
+  "dreiecke": 144,
+  "bytes": 111920
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 111992
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125300
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_vorn_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138672
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_hinten",
+  "dreiecke": 144,
+  "bytes": 111940
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 112012
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125320
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_5x3_hinten_zerstoert",
+  "dreiecke": 2128,
+  "bytes": 145332
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_mitte",
+  "dreiecke": 144,
+  "bytes": 121924
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 121996
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135304
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_mitte_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148664
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_vorn",
+  "dreiecke": 144,
+  "bytes": 121912
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 121984
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135292
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_vorn_zerstoert",
+  "dreiecke": 2256,
+  "bytes": 155304
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_hinten",
+  "dreiecke": 144,
+  "bytes": 121928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 122004
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135308
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_tannengruen_4x4_hinten_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148664
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_mitte",
+  "dreiecke": 144,
+  "bytes": 90172
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 90244
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103544
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_mitte_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116920
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_vorn",
+  "dreiecke": 144,
+  "bytes": 90156
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 90228
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103532
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_vorn_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116912
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_hinten",
+  "dreiecke": 144,
+  "bytes": 90176
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 90248
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103552
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x2_hinten_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_mitte",
+  "dreiecke": 144,
+  "bytes": 103524
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 103596
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116908
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_mitte_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130272
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_vorn",
+  "dreiecke": 144,
+  "bytes": 103508
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 103580
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116892
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_vorn_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130260
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_hinten",
+  "dreiecke": 144,
+  "bytes": 103528
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 103600
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116912
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_3x3_hinten_zerstoert",
+  "dreiecke": 2008,
+  "bytes": 136928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_mitte",
+  "dreiecke": 144,
+  "bytes": 108564
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 108636
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121952
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_mitte_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135312
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_vorn",
+  "dreiecke": 144,
+  "bytes": 108548
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 108620
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121936
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_vorn_zerstoert",
+  "dreiecke": 2080,
+  "bytes": 141952
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_hinten",
+  "dreiecke": 144,
+  "bytes": 108568
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 108640
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121956
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x3_hinten_zerstoert",
+  "dreiecke": 2080,
+  "bytes": 141968
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_mitte",
+  "dreiecke": 144,
+  "bytes": 111928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 112000
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125308
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_mitte_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138672
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_vorn",
+  "dreiecke": 144,
+  "bytes": 111912
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 111988
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125296
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_vorn_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138664
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_hinten",
+  "dreiecke": 144,
+  "bytes": 111932
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 112004
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125312
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_5x3_hinten_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138672
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_mitte",
+  "dreiecke": 144,
+  "bytes": 121916
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 121992
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135296
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_mitte_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148652
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_vorn",
+  "dreiecke": 144,
+  "bytes": 121904
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 121976
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135284
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_vorn_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148644
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_hinten",
+  "dreiecke": 144,
+  "bytes": 121924
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 121996
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135304
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_taubenblau_4x4_hinten_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148660
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte",
+  "dreiecke": 144,
+  "bytes": 90204
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 90280
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103580
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_mitte_zerstoert",
+  "dreiecke": 1664,
+  "bytes": 110304
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn",
+  "dreiecke": 144,
+  "bytes": 90192
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 90264
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103568
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_vorn_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116944
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten",
+  "dreiecke": 144,
+  "bytes": 90212
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 90284
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 103584
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x2_hinten_zerstoert",
+  "dreiecke": 1748,
+  "bytes": 116968
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte",
+  "dreiecke": 144,
+  "bytes": 103556
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 103632
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116944
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_mitte_zerstoert",
+  "dreiecke": 1840,
+  "bytes": 123656
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn",
+  "dreiecke": 144,
+  "bytes": 103544
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 103616
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116928
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_vorn_zerstoert",
+  "dreiecke": 2008,
+  "bytes": 136940
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten",
+  "dreiecke": 144,
+  "bytes": 103564
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 103636
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 116948
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_3x3_hinten_zerstoert",
+  "dreiecke": 1924,
+  "bytes": 130316
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte",
+  "dreiecke": 144,
+  "bytes": 108596
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 108672
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121984
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_mitte_zerstoert",
+  "dreiecke": 1996,
+  "bytes": 135344
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn",
+  "dreiecke": 144,
+  "bytes": 108584
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 108656
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121972
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_vorn_zerstoert",
+  "dreiecke": 2080,
+  "bytes": 141984
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten",
+  "dreiecke": 144,
+  "bytes": 108604
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 108676
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 121992
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x3_hinten_zerstoert",
+  "dreiecke": 2080,
+  "bytes": 141996
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte",
+  "dreiecke": 144,
+  "bytes": 111964
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 112036
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125344
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_mitte_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138704
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn",
+  "dreiecke": 144,
+  "bytes": 111948
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 112020
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125328
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_vorn_zerstoert",
+  "dreiecke": 2044,
+  "bytes": 138700
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten",
+  "dreiecke": 144,
+  "bytes": 111968
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 112040
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 125348
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_5x3_hinten_zerstoert",
+  "dreiecke": 2128,
+  "bytes": 145360
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte",
+  "dreiecke": 144,
+  "bytes": 121952
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_verwittert",
+  "dreiecke": 144,
+  "bytes": 122024
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135332
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_mitte_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148688
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn",
+  "dreiecke": 144,
+  "bytes": 121940
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_verwittert",
+  "dreiecke": 144,
+  "bytes": 122012
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135320
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_vorn_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148684
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten",
+  "dreiecke": 144,
+  "bytes": 121956
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_verwittert",
+  "dreiecke": 144,
+  "bytes": 122032
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_beschaedigt",
+  "dreiecke": 144,
+  "bytes": 135336
+ },
+ {
+  "name": "ls_block_fluegeltor_holz_grau_verwittert_4x4_hinten_zerstoert",
+  "dreiecke": 2172,
+  "bytes": 148696
+ }
+]

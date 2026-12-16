@@ -144,7 +144,9 @@ def baue(typ, lage, zust, out, grund=False):
     pt = {"blatt": [-xh, 0.0, zf], "blatt2": [xh, 0.0, zf]}
     extras = dict(block_masse=[w, T["h"], 1], lage=lage, zustand=zust, variante="weiss" if T["weiss"] else "schwarz", bauart="hoftor_eisen_doppel",
                   remaster_von_alt=True, oeffnung_licht=[round(2 * L - 0.04, 3), round(T["h"] - 0.2, 3)], aufschlag="aussen" if auf > 0 else "innen",
-                  braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, quellen=["Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"])
+                  braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, quellen=["Poly Haven CC0: metal_plate_02, blue_metal_plate, rusty_metal_02, concrete"],
+                  textur_quelle=("cc0:blue_metal_plate weiss lackiert (Original Poly Haven large_iron_gate CC0, dessen Atlas ist nicht kachelbar; altes Spielbild zeigt weiss)" if T["weiss"]
+                                 else "fab-angeglichen:metal_plate_02 (Original mat_rahmen_*/mat_torblatt_* nur lokal, Lizenz offen), Rost cc0:rusty_metal_02"))
     if zust == "zerstoert":       # linker Fluegel: oberes Band gebrochen, abgesackt und schief nach innen; rechter klemmt halb offen
         a = math.radians(rng.uniform(6, 10)); Rz = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
         mk = ({}, 0); A.xform(mk, Rz, (-xh, 0.0, zf))

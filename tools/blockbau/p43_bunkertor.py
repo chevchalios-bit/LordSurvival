@@ -122,6 +122,9 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     B.cols.append(("box", (xa, xb, 0.0, H, -BD / 2, BD / 2)))
 
 
+TEXTUR_QUELLE = "cc0:blue_metal_plate (Lack) + metal_plate_02, Rost cc0:rusty_metal_02"   # p44 setzt fuer Remaster fab-angeglichen
+
+
 def NAME_FN(bauart, v, lage, zust):
     return "ls_block_bunker_%s_%s_%s%s" % (bauart, v, lage, "" if zust == "heil" else "_" + zust)
 
@@ -159,7 +162,7 @@ def baue(bauart, v, lage, zust, out):
     lw = w - 2 * ZW - 0.012
     fl = [("blatt", -w / 2 + ZW + 0.004, +1, lw if nf == 1 else lw / 2 - 0.002)] + ([("blatt2", w / 2 - ZW - 0.004, -1, lw / 2 - 0.002)] if nf == 2 else [])
     extras = dict(block_masse=[w, h, 1], lage=lage, zustand=zust, variante=v, bauart=bauart, oeffnung_licht=[round(lw - 0.15, 3), round(H, 3)],
-                  aufschlag="aussen" if auf > 0 else "innen", quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"])
+                  aufschlag="aussen" if auf > 0 else "innen", quellen=["Poly Haven CC0: blue_metal_plate (Lack), metal_plate_02, rusty_metal_02"], textur_quelle=TEXTUR_QUELLE)
     Bs = []
     for (n_, xh, sg, bw) in fl:
         B = Mesh(); FLUEGEL(B, m, bw, H, sg, v, bauart, zust, rng, hs=auf)
