@@ -51,6 +51,28 @@ def mats(v, zust):
     return m
 
 
+_SCH = {}
+def schild_einfahrt(zust):
+    """Blechschild 400 x 300 mm 'Einfahrt freihalten' (selbst gezeichnet, gealtert wie p32)."""
+    if zust in _SCH: return _SCH[zust]
+    import zlib
+    from PIL import Image, ImageDraw, ImageFont
+    import p32_tuer_stahl as T
+    W, Hh = 600, 450
+    im = Image.new("RGB", (W, Hh), (238, 238, 232)); d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, W - 11, Hh - 11), outline=(196, 30, 30), width=22)
+    f1 = ImageFont.truetype(T.FONT, 88); f2 = ImageFont.truetype(T.FONT_N, 30)
+    for t, f, y in (("Einfahrt", f1, 50), ("freihalten!", f1, 150)):
+        bb = d.textbbox((0, 0), t, font=f); d.text(((W - (bb[2] - bb[0])) // 2 - bb[0], y), t, font=f, fill=(26, 26, 26))
+    for i, t in enumerate(("Widerrechtlich abgestellte Fahrzeuge", "werden kostenpflichtig abgeschleppt")):
+        bb = d.textbbox((0, 0), t, font=f2); d.text(((W - (bb[2] - bb[0])) // 2 - bb[0], 290 + i * 42), t, font=f2, fill=(40, 40, 40))
+    for (sx, sy) in ((40, 40), (W - 40, 40), (40, Hh - 40), (W - 40, Hh - 40)):
+        d.ellipse((sx - 9, sy - 9, sx + 9, sy + 9), fill=(150, 150, 146), outline=(60, 60, 60), width=3)
+    a = T._alterung(np.asarray(im), np.random.default_rng(zlib.crc32(("einf" + zust).encode())), zust, 22, innen=False)
+    _SCH[zust] = T._tex_mat("ls_hoftor_schild_einfahrt_%s" % zust, a, rough=0.4)
+    return _SCH[zust]
+
+
 def fluegel(B, m, L, zust, rng):
     """Fluegel lokal: x 0..L (rechtes Ende = Schliesskante bei x = L), y Y0..H-0.02, z um 0."""
     yt = H - 0.03; yb = Y0
@@ -111,6 +133,16 @@ def fluegel(B, m, L, zust, rng):
                     P = [[(x, y, s * (0.012 + prof(x)) + dz(x, y)) for x in xs] for y in ys]
                     UV = [[(x * m["fuell"].uv * s, -y * m["fuell"].uv) for x in xs] for y in ys]
                     B.gitter(m["fuell"], P, UV, hint=np.array([0, 0, s * 1.0]))
+    # Hinweisschild "Einfahrt freihalten" aussen auf dem linken Feld (Blechtafel mit Schild, folgt grob der Delle)
+    sx0, sx1, sy0, sy1 = L * 0.25 - 0.2, L * 0.25 + 0.2, 1.12, 1.42
+    zs = 0.034 + dz(L * 0.25, 1.27)
+    B.box(m["zink"], sx0 - 0.005, sx1 + 0.005, sy0 - 0.005, sy1 + 0.005, zs - 0.003, zs, ch=0.001, col=False)
+    sm = schild_einfahrt(zust)
+    B.tri(sm, (sx0, sy0, zs + 0.0006), (sx1, sy0, zs + 0.0006), (sx1, sy1, zs + 0.0006), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
+    B.tri(sm, (sx0, sy0, zs + 0.0006), (sx1, sy1, zs + 0.0006), (sx0, sy1, zs + 0.0006), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
+    for yh in (sy0 + 0.04, sy1 - 0.04):                                     # Halteschellen am Rahmen/Riegel
+        B.box(m["zink"], sx0 - 0.03, sx0 + 0.02, yh - 0.012, yh + 0.012, zs - 0.03, zs + 0.004, ch=0.002, col=False)
+        B.box(m["zink"], sx1 - 0.02, sx1 + 0.03, yh - 0.012, yh + 0.012, zs - 0.03, zs + 0.004, ch=0.002, col=False)
     # Schliessbolzen / Griff an der Schliesskante, Warnmarkierung
     B.box(m["zink"], L - 0.02, L + 0.03, 1.0, 1.08, -0.02, 0.02, ch=0.004, col=False)
     for s in (1, -1):

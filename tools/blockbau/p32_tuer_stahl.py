@@ -65,7 +65,7 @@ def _tex_mat(name, rgb, alpha=None, rough=0.5, metal=0.0):
     return m
 
 
-def _alterung(a, rng, zust, rand_px=10):
+def _alterung(a, rng, zust, rand_px=10, innen=True):
     """Emailleschild altern: Vergilbung, Abplatzer am Rand (schwarzblau mit Rostkranz), Schmutzschleier unten."""
     from PIL import Image, ImageFilter
     a = a.astype(np.float32); h, w = a.shape[:2]
@@ -75,7 +75,7 @@ def _alterung(a, rng, zust, rand_px=10):
     n = {"verwittert": 7, "beschaedigt": 12, "zerstoert": 18}[zust]
     yy, xx = np.mgrid[0:h, 0:w]
     for _ in range(n):
-        if rng.random() < 0.75:                                                        # meist am Rand/an Schraubloechern
+        if rng.random() < 0.75 or not innen:                                           # meist am Rand/an Schraubloechern (innen=False: nie ueber Schrift)
             cx = rng.choice([rng.uniform(0, rand_px * 2), rng.uniform(w - rand_px * 2, w), rng.uniform(0, w)])
             cy = rng.uniform(0, h) if cx < rand_px * 2 or cx > w - rand_px * 2 else rng.choice([rng.uniform(0, rand_px * 2), rng.uniform(h - rand_px * 2, h)])
         else:

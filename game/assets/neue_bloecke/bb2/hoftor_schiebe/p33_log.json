@@ -2,1201 +2,1201 @@
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte",
   "dreiecke": 812,
-  "bytes": 122824
+  "bytes": 128496
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 122888
+  "bytes": 128568
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 269416
+  "bytes": 275096
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_mitte_zerstoert",
-  "dreiecke": 4758,
-  "bytes": 237396
+  "dreiecke": 4820,
+  "bytes": 243080
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn",
   "dreiecke": 812,
-  "bytes": 122804
+  "bytes": 128476
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 122868
+  "bytes": 128548
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 253412
+  "bytes": 259096
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_vorn_zerstoert",
-  "dreiecke": 4528,
-  "bytes": 227172
+  "dreiecke": 4590,
+  "bytes": 232852
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten",
   "dreiecke": 812,
-  "bytes": 122828
+  "bytes": 128500
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 122892
+  "bytes": 128572
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 243668
+  "bytes": 249348
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_3x2_hinten_zerstoert",
-  "dreiecke": 5048,
-  "bytes": 250276
+  "dreiecke": 5110,
+  "bytes": 255956
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte",
   "dreiecke": 812,
-  "bytes": 131704
+  "bytes": 137376
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 131768
+  "bytes": 137448
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 249436
+  "bytes": 255116
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_mitte_zerstoert",
-  "dreiecke": 4978,
-  "bytes": 247160
+  "dreiecke": 5040,
+  "bytes": 252844
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn",
   "dreiecke": 812,
-  "bytes": 131684
+  "bytes": 137356
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 131748
+  "bytes": 137428
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 235652
+  "bytes": 241336
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_vorn_zerstoert",
-  "dreiecke": 4648,
-  "bytes": 232492
+  "dreiecke": 4710,
+  "bytes": 238176
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten",
   "dreiecke": 812,
-  "bytes": 131708
+  "bytes": 137380
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 131772
+  "bytes": 137452
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 248552
+  "bytes": 254236
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_4x2_hinten_zerstoert",
-  "dreiecke": 4648,
-  "bytes": 232516
+  "dreiecke": 4710,
+  "bytes": 238196
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte",
   "dreiecke": 812,
-  "bytes": 141460
+  "bytes": 147136
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 141524
+  "bytes": 147204
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 259636
+  "bytes": 265320
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_mitte_zerstoert",
-  "dreiecke": 6218,
-  "bytes": 302212
+  "dreiecke": 6280,
+  "bytes": 307892
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn",
   "dreiecke": 812,
-  "bytes": 141440
+  "bytes": 147116
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 141508
+  "bytes": 147188
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 256068
+  "bytes": 261748
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_vorn_zerstoert",
-  "dreiecke": 5008,
-  "bytes": 248480
+  "dreiecke": 5070,
+  "bytes": 254156
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten",
   "dreiecke": 812,
-  "bytes": 141464
+  "bytes": 147140
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 141528
+  "bytes": 147208
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 262748
+  "bytes": 268432
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_5x2_hinten_zerstoert",
-  "dreiecke": 5108,
-  "bytes": 252932
+  "dreiecke": 5170,
+  "bytes": 258612
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte",
   "dreiecke": 812,
-  "bytes": 150344
+  "bytes": 156016
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 150408
+  "bytes": 156088
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 243212
+  "bytes": 248888
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_mitte_zerstoert",
-  "dreiecke": 5408,
-  "bytes": 266252
+  "dreiecke": 5470,
+  "bytes": 271932
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn",
   "dreiecke": 812,
-  "bytes": 150324
+  "bytes": 155996
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 150388
+  "bytes": 156068
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 257844
+  "bytes": 263524
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_vorn_zerstoert",
-  "dreiecke": 4898,
-  "bytes": 243588
+  "dreiecke": 4960,
+  "bytes": 249272
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten",
   "dreiecke": 812,
-  "bytes": 150348
+  "bytes": 156020
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 150412
+  "bytes": 156092
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 276072
+  "bytes": 281748
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_gruen_6x2_hinten_zerstoert",
-  "dreiecke": 5148,
-  "bytes": 254708
+  "dreiecke": 5210,
+  "bytes": 260388
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte",
   "dreiecke": 812,
-  "bytes": 122852
+  "bytes": 128524
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 122916
+  "bytes": 128596
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 225488
+  "bytes": 231168
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_mitte_zerstoert",
-  "dreiecke": 5428,
-  "bytes": 267172
+  "dreiecke": 5490,
+  "bytes": 272852
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn",
   "dreiecke": 812,
-  "bytes": 122832
+  "bytes": 128504
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 122896
+  "bytes": 128576
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 252996
+  "bytes": 258680
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_vorn_zerstoert",
-  "dreiecke": 4848,
-  "bytes": 241408
+  "dreiecke": 4910,
+  "bytes": 247088
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten",
   "dreiecke": 812,
-  "bytes": 122856
+  "bytes": 128528
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 122920
+  "bytes": 128600
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 261456
+  "bytes": 267136
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_3x2_hinten_zerstoert",
-  "dreiecke": 5038,
-  "bytes": 249852
+  "dreiecke": 5100,
+  "bytes": 255532
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte",
   "dreiecke": 812,
-  "bytes": 131732
+  "bytes": 137404
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 131796
+  "bytes": 137476
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 241916
+  "bytes": 247600
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_mitte_zerstoert",
-  "dreiecke": 5958,
-  "bytes": 290704
+  "dreiecke": 6020,
+  "bytes": 296384
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn",
   "dreiecke": 812,
-  "bytes": 131712
+  "bytes": 137384
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 131776
+  "bytes": 137456
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 238788
+  "bytes": 244472
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_vorn_zerstoert",
-  "dreiecke": 4568,
-  "bytes": 228972
+  "dreiecke": 4630,
+  "bytes": 234644
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten",
   "dreiecke": 812,
-  "bytes": 131736
+  "bytes": 137408
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 131800
+  "bytes": 137480
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 291648
+  "bytes": 297328
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_4x2_hinten_zerstoert",
-  "dreiecke": 4718,
-  "bytes": 235648
+  "dreiecke": 4780,
+  "bytes": 241328
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte",
   "dreiecke": 812,
-  "bytes": 141488
+  "bytes": 147164
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 141552
+  "bytes": 147232
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 237464
+  "bytes": 243148
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_mitte_zerstoert",
-  "dreiecke": 4858,
-  "bytes": 241856
+  "dreiecke": 4920,
+  "bytes": 247540
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn",
   "dreiecke": 812,
-  "bytes": 141468
+  "bytes": 147144
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 141536
+  "bytes": 147216
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 229008
+  "bytes": 234692
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_vorn_zerstoert",
-  "dreiecke": 5218,
-  "bytes": 257828
+  "dreiecke": 5280,
+  "bytes": 263508
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten",
   "dreiecke": 812,
-  "bytes": 141492
+  "bytes": 147168
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 141556
+  "bytes": 147236
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 262776
+  "bytes": 268460
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_5x2_hinten_zerstoert",
-  "dreiecke": 4498,
-  "bytes": 225880
+  "dreiecke": 4560,
+  "bytes": 231560
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte",
   "dreiecke": 812,
-  "bytes": 150372
+  "bytes": 156044
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 150436
+  "bytes": 156116
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 296076
+  "bytes": 301752
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_mitte_zerstoert",
-  "dreiecke": 5268,
-  "bytes": 260060
+  "dreiecke": 5330,
+  "bytes": 265740
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn",
   "dreiecke": 812,
-  "bytes": 150352
+  "bytes": 156024
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 150416
+  "bytes": 156096
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 256984
+  "bytes": 262664
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_vorn_zerstoert",
-  "dreiecke": 5678,
-  "bytes": 278256
+  "dreiecke": 5740,
+  "bytes": 283936
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten",
   "dreiecke": 812,
-  "bytes": 150376
+  "bytes": 156048
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 150440
+  "bytes": 156120
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 301852
+  "bytes": 307528
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_anthrazit_6x2_hinten_zerstoert",
-  "dreiecke": 5128,
-  "bytes": 253852
+  "dreiecke": 5190,
+  "bytes": 259528
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte",
   "dreiecke": 812,
-  "bytes": 122828
+  "bytes": 128504
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 122896
+  "bytes": 128572
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 271640
+  "bytes": 277324
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_mitte_zerstoert",
-  "dreiecke": 5078,
-  "bytes": 251608
+  "dreiecke": 5140,
+  "bytes": 257288
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn",
   "dreiecke": 812,
-  "bytes": 122812
+  "bytes": 128484
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 122876
+  "bytes": 128556
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 261856
+  "bytes": 267536
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_vorn_zerstoert",
-  "dreiecke": 4988,
-  "bytes": 247596
+  "dreiecke": 5050,
+  "bytes": 253276
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten",
   "dreiecke": 812,
-  "bytes": 122832
+  "bytes": 128508
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 122900
+  "bytes": 128576
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 225912
+  "bytes": 231596
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_3x2_hinten_zerstoert",
-  "dreiecke": 5238,
-  "bytes": 258712
+  "dreiecke": 5300,
+  "bytes": 264396
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte",
   "dreiecke": 812,
-  "bytes": 131708
+  "bytes": 137380
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 131772
+  "bytes": 137452
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 284520
+  "bytes": 290200
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_mitte_zerstoert",
-  "dreiecke": 5968,
-  "bytes": 291124
+  "dreiecke": 6030,
+  "bytes": 296804
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn",
   "dreiecke": 812,
-  "bytes": 131688
+  "bytes": 137364
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 131756
+  "bytes": 137432
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 243652
+  "bytes": 249332
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_vorn_zerstoert",
-  "dreiecke": 4658,
-  "bytes": 232940
+  "dreiecke": 4720,
+  "bytes": 238620
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten",
   "dreiecke": 812,
-  "bytes": 131712
+  "bytes": 137384
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 131776
+  "bytes": 137456
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 243232
+  "bytes": 248912
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_4x2_hinten_zerstoert",
-  "dreiecke": 4828,
-  "bytes": 240512
+  "dreiecke": 4890,
+  "bytes": 246192
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte",
   "dreiecke": 812,
-  "bytes": 141468
+  "bytes": 147140
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 141532
+  "bytes": 147212
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 269856
+  "bytes": 275536
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_mitte_zerstoert",
-  "dreiecke": 5558,
-  "bytes": 272916
+  "dreiecke": 5620,
+  "bytes": 278600
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn",
   "dreiecke": 812,
-  "bytes": 141448
+  "bytes": 147120
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 141512
+  "bytes": 147192
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 274276
+  "bytes": 279956
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_vorn_zerstoert",
-  "dreiecke": 5298,
-  "bytes": 261360
+  "dreiecke": 5360,
+  "bytes": 267040
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten",
   "dreiecke": 812,
-  "bytes": 141472
+  "bytes": 147144
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 141536
+  "bytes": 147216
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 266308
+  "bytes": 271988
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_5x2_hinten_zerstoert",
-  "dreiecke": 5518,
-  "bytes": 271144
+  "dreiecke": 5580,
+  "bytes": 276824
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte",
   "dreiecke": 812,
-  "bytes": 150348
+  "bytes": 156020
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 150412
+  "bytes": 156092
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 286284
+  "bytes": 291964
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_mitte_zerstoert",
-  "dreiecke": 5668,
-  "bytes": 277800
+  "dreiecke": 5730,
+  "bytes": 283480
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn",
   "dreiecke": 812,
-  "bytes": 150328
+  "bytes": 156004
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 150396
+  "bytes": 156072
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 248080
+  "bytes": 253760
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_vorn_zerstoert",
-  "dreiecke": 5018,
-  "bytes": 248928
+  "dreiecke": 5080,
+  "bytes": 254604
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten",
   "dreiecke": 812,
-  "bytes": 150352
+  "bytes": 156024
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 150416
+  "bytes": 156096
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 271636
+  "bytes": 277316
  },
  {
   "name": "ls_block_hoftor_schiebe_matte_verzinkt_6x2_hinten_zerstoert",
-  "dreiecke": 4928,
-  "bytes": 244948
+  "dreiecke": 4990,
+  "bytes": 250628
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_mitte",
   "dreiecke": 812,
-  "bytes": 126596
+  "bytes": 132268
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 126664
+  "bytes": 132344
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 273948
+  "bytes": 279628
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_mitte_zerstoert",
-  "dreiecke": 9700,
-  "bytes": 287868
+  "dreiecke": 9762,
+  "bytes": 293552
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_vorn",
   "dreiecke": 812,
-  "bytes": 126576
+  "bytes": 132248
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 126644
+  "bytes": 132324
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 270592
+  "bytes": 276272
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_vorn_zerstoert",
-  "dreiecke": 8524,
-  "bytes": 261980
+  "dreiecke": 8586,
+  "bytes": 267664
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_hinten",
   "dreiecke": 812,
-  "bytes": 126600
+  "bytes": 132272
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 126668
+  "bytes": 132348
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 262120
+  "bytes": 267800
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_3x2_hinten_zerstoert",
-  "dreiecke": 8812,
-  "bytes": 267440
+  "dreiecke": 8874,
+  "bytes": 273120
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_mitte",
   "dreiecke": 812,
-  "bytes": 142404
+  "bytes": 148076
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 142472
+  "bytes": 148152
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 265604
+  "bytes": 271284
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_mitte_zerstoert",
-  "dreiecke": 9452,
-  "bytes": 288292
+  "dreiecke": 9514,
+  "bytes": 293972
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_vorn",
   "dreiecke": 812,
-  "bytes": 142384
+  "bytes": 148060
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 142456
+  "bytes": 148132
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 305904
+  "bytes": 311584
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_vorn_zerstoert",
-  "dreiecke": 7716,
-  "bytes": 250988
+  "dreiecke": 7778,
+  "bytes": 256668
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_hinten",
   "dreiecke": 812,
-  "bytes": 142408
+  "bytes": 148080
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 142476
+  "bytes": 148156
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 292372
+  "bytes": 298056
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_4x2_hinten_zerstoert",
-  "dreiecke": 10068,
-  "bytes": 302748
+  "dreiecke": 10130,
+  "bytes": 308428
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_mitte",
   "dreiecke": 812,
-  "bytes": 158508
+  "bytes": 164180
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 158576
+  "bytes": 164256
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 293868
+  "bytes": 299552
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_mitte_zerstoert",
-  "dreiecke": 9644,
-  "bytes": 300072
+  "dreiecke": 9706,
+  "bytes": 305748
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_vorn",
   "dreiecke": 812,
-  "bytes": 158488
+  "bytes": 164160
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 158556
+  "bytes": 164236
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 282764
+  "bytes": 288444
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_vorn_zerstoert",
-  "dreiecke": 8532,
-  "bytes": 275716
+  "dreiecke": 8594,
+  "bytes": 281396
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_hinten",
   "dreiecke": 812,
-  "bytes": 158512
+  "bytes": 164184
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 158580
+  "bytes": 164260
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 272592
+  "bytes": 278276
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_5x2_hinten_zerstoert",
-  "dreiecke": 8752,
-  "bytes": 279616
+  "dreiecke": 8814,
+  "bytes": 285292
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_mitte",
   "dreiecke": 812,
-  "bytes": 174316
+  "bytes": 179988
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 174384
+  "bytes": 180064
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 325032
+  "bytes": 330708
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_mitte_zerstoert",
-  "dreiecke": 8512,
-  "bytes": 280864
+  "dreiecke": 8574,
+  "bytes": 286544
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_vorn",
   "dreiecke": 812,
-  "bytes": 174296
+  "bytes": 179968
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 174364
+  "bytes": 180044
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 305780
+  "bytes": 311460
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_vorn_zerstoert",
-  "dreiecke": 11468,
-  "bytes": 346072
+  "dreiecke": 11530,
+  "bytes": 351756
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_hinten",
   "dreiecke": 812,
-  "bytes": 174320
+  "bytes": 179992
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 174388
+  "bytes": 180068
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 350492
+  "bytes": 356172
  },
  {
   "name": "ls_block_hoftor_schiebe_wellblech_6x2_hinten_zerstoert",
-  "dreiecke": 9452,
-  "bytes": 302632
+  "dreiecke": 9514,
+  "bytes": 308312
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte",
   "dreiecke": 812,
-  "bytes": 100768
+  "bytes": 106436
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 100836
+  "bytes": 106512
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 160816
+  "bytes": 166496
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_mitte_zerstoert",
-  "dreiecke": 3764,
-  "bytes": 145660
+  "dreiecke": 3826,
+  "bytes": 151340
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn",
   "dreiecke": 812,
-  "bytes": 100748
+  "bytes": 106416
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 100816
+  "bytes": 106492
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 143548
+  "bytes": 149228
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_vorn_zerstoert",
-  "dreiecke": 4340,
-  "bytes": 159080
+  "dreiecke": 4402,
+  "bytes": 164760
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten",
   "dreiecke": 812,
-  "bytes": 100772
+  "bytes": 106440
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 100840
+  "bytes": 106516
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 149940
+  "bytes": 155620
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_3x2_hinten_zerstoert",
-  "dreiecke": 3484,
-  "bytes": 140392
+  "dreiecke": 3546,
+  "bytes": 146072
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte",
   "dreiecke": 812,
-  "bytes": 106844
+  "bytes": 112512
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 106912
+  "bytes": 112588
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 164432
+  "bytes": 170116
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_mitte_zerstoert",
-  "dreiecke": 4428,
-  "bytes": 163720
+  "dreiecke": 4490,
+  "bytes": 169404
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn",
   "dreiecke": 812,
-  "bytes": 106824
+  "bytes": 112496
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 106896
+  "bytes": 112568
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 168444
+  "bytes": 174128
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_vorn_zerstoert",
-  "dreiecke": 4652,
-  "bytes": 168636
+  "dreiecke": 4714,
+  "bytes": 174316
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten",
   "dreiecke": 812,
-  "bytes": 106848
+  "bytes": 112516
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 106916
+  "bytes": 112592
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 174292
+  "bytes": 179976
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_4x2_hinten_zerstoert",
-  "dreiecke": 4540,
-  "bytes": 165288
+  "dreiecke": 4602,
+  "bytes": 170968
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte",
   "dreiecke": 812,
-  "bytes": 113224
+  "bytes": 118904
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 113296
+  "bytes": 118976
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 176996
+  "bytes": 182676
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_mitte_zerstoert",
-  "dreiecke": 4028,
-  "bytes": 156572
+  "dreiecke": 4090,
+  "bytes": 162252
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn",
   "dreiecke": 812,
-  "bytes": 113208
+  "bytes": 118884
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 113276
+  "bytes": 118960
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 172944
+  "bytes": 178628
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_vorn_zerstoert",
-  "dreiecke": 4644,
-  "bytes": 171012
+  "dreiecke": 4706,
+  "bytes": 176692
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten",
   "dreiecke": 812,
-  "bytes": 113228
+  "bytes": 118908
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 113300
+  "bytes": 118980
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 180360
+  "bytes": 186040
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_5x2_hinten_zerstoert",
-  "dreiecke": 4588,
-  "bytes": 169800
+  "dreiecke": 4650,
+  "bytes": 175476
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte",
   "dreiecke": 812,
-  "bytes": 119312
+  "bytes": 124984
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_verwittert",
   "dreiecke": 812,
-  "bytes": 119380
+  "bytes": 125060
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_beschaedigt",
   "dreiecke": 812,
-  "bytes": 163028
+  "bytes": 168708
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_mitte_zerstoert",
-  "dreiecke": 4404,
-  "bytes": 168176
+  "dreiecke": 4466,
+  "bytes": 173856
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn",
   "dreiecke": 812,
-  "bytes": 119292
+  "bytes": 124968
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_verwittert",
   "dreiecke": 812,
-  "bytes": 119360
+  "bytes": 125040
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_beschaedigt",
   "dreiecke": 812,
-  "bytes": 188140
+  "bytes": 193816
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_vorn_zerstoert",
-  "dreiecke": 4640,
-  "bytes": 172656
+  "dreiecke": 4702,
+  "bytes": 178340
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten",
   "dreiecke": 812,
-  "bytes": 119316
+  "bytes": 124988
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_verwittert",
   "dreiecke": 812,
-  "bytes": 119384
+  "bytes": 125064
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_beschaedigt",
   "dreiecke": 812,
-  "bytes": 164752
+  "bytes": 170432
  },
  {
   "name": "ls_block_hoftor_schiebe_blech_trapez_6x2_hinten_zerstoert",
-  "dreiecke": 5200,
-  "bytes": 184988
+  "dreiecke": 5262,
+  "bytes": 190668
  }
 ]
