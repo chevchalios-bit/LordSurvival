@@ -75,21 +75,22 @@ public partial class WandSchutt : Node3D
     }
 
     private static readonly Dictionary<Fracture.Break, StandardMaterial3D> _kern = new();
-    /// <summary>Kern des Haufens: feiner Schutt/Staub, Körnung aus der Betonkarte (Weltprojektion), Farbe nach Baustoff.</summary>
+    /// <summary>Kern des Haufens: feiner Schutt/Staub. Farbe aus den Ecken (SchuttHaufen.Netz: Baustoff + Staubflecken), Körnung aus der
+    /// Beton-Normalenkarte (Weltprojektion). Keine Beton-Albedo: die ist warm/dunkel und machte Beton- und Ziegelhaufen braun.</summary>
     private static StandardMaterial3D KernMaterial(Fracture.Break art)
     {
         if (_kern.TryGetValue(art, out var m)) return m;
         const string d = "res://assets/materials/blocks/beton/";
         m = new StandardMaterial3D
         {
+            VertexColorUseAsAlbedo = true,
             AlbedoColor = art switch
             {
-                Fracture.Break.Ziegel => new Color(0.62f, 0.4f, 0.32f), Fracture.Break.Holz => new Color(0.42f, 0.35f, 0.28f),
-                Fracture.Break.Metall => new Color(0.5f, 0.46f, 0.42f), _ => new Color(0.62f, 0.66f, 0.74f),   // Beton: Albedo ist warm, Wand wird bläulich getönt (Art.cs Tint)
+                Fracture.Break.Ziegel => new Color(0.72f, 0.62f, 0.58f), Fracture.Break.Beton or Fracture.Break.Stahlbeton => new Color(0.52f, 0.53f, 0.55f),
+                _ => new Color(0.8f, 0.8f, 0.8f),
             },
             Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f,
         };
-        if (ResourceLoader.Exists(d + "albedo.jpg")) m.AlbedoTexture = GD.Load<Texture2D>(d + "albedo.jpg");
         if (ResourceLoader.Exists(d + "normal_gl.jpg")) { m.NormalEnabled = true; m.NormalTexture = GD.Load<Texture2D>(d + "normal_gl.jpg"); }
         _kern[art] = m;
         return m;

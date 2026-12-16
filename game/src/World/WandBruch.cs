@@ -586,8 +586,8 @@ public static class WandBruch
         float T = r.Dicke;
         var z = new Zufall(e.Seed, 5);
         // ohne Durchbruch bleibt hinten Wand stehen (vorn höchstens bis T − 0,25 m, Abplatzung hinten höchstens 0,15 m)
-        // Abplatzkrater im Beton sind flach: Tiefe höchstens 0,85 × Radius (sonst ein dunkler Schacht statt einer Schale)
-        float tVorn = l.Durch ? T * 0.6f : MathF.Min(l.Eindringen, MathF.Max(0.02f, MathF.Min(T - 0.25f, 0.85f * l.RadiusVorn)));
+        // Abplatzkrater im Beton sind flach: Tiefe höchstens 0,4 × Radius und 25 cm (Kontaktladung: Schale, kein dunkler Schacht)
+        float tVorn = l.Durch ? T * 0.6f : MathF.Min(l.Eindringen, MathF.Max(0.02f, MathF.Min(MathF.Min(T - 0.25f, 0.25f), 0.4f * l.RadiusVorn)));
         Trichter(l, r, a0, b0, l.RadiusVorn, tVorn, umriss, ref z, false);
         if (l.Durch) Trichter(l, r, a0, b0, l.RadiusHinten, T * 0.6f, new Umriss(e.Seed * 31 + 7), ref z, true);
         else if (e.Art == EinschlagArt.Explosion && l.Eindringen > T * 0.6f)

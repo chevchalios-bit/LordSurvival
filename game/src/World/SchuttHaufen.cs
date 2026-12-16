@@ -112,7 +112,10 @@ public readonly struct SchuttHaufen
             // Tiefe im Bruch: oben frisch, unten staubig/dunkel (UV2.y)
             st.SetUV(new Vector2(v.X, v.Z));
             st.SetUV2(new Vector2(1f, Math.Clamp(0.25f + v.Y * 1.5f, 0f, 1f)));
-            st.SetColor(ton);
+            // Staubflecken und Brocken-Ton (Wert-Rauschen ~15 cm): kein einfarbiger Kegel
+            uint hh = (uint)((int)MathF.Floor(v.X * 7f) * 73856093 ^ (int)MathF.Floor(v.Z * 7f) * 19349663 ^ Seed); hh ^= hh >> 13; hh *= 0x5bd1e995; hh ^= hh >> 15;
+            float fl = 0.86f + 0.24f * ((hh & 0xFFFF) / 65535f);
+            st.SetColor(new Color(ton.R * fl, ton.G * fl, ton.B * fl).Lerp(new Color(0.8f, 0.77f, 0.72f) * fl, ((hh >> 16) & 0xFF) / 255f * 0.3f));
             st.AddVertex(v);
         }
         st.GenerateNormals();
