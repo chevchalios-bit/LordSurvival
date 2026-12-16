@@ -21,8 +21,8 @@ from mathutils import Vector, Matrix
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
     "heil": (0.0, 0.0, 0.0, 0.0),
     "verwittert": (0.30, 0.40, 0.0, 0.0),
-    "beschaedigt": (0.58, 0.60, 0.012, 2.5),
-    "zerstoert": (0.88, 0.85, 0.030, 6.0),
+    "beschaedigt": (0.56, 0.60, 0.012, 2.5),
+    "zerstoert": (0.74, 0.85, 0.030, 6.0),   # BB1-Befund 16.12.: Rost fleckig an Kanten/Hohlraeumen, nicht flaechig
     "umgekippt": (0.58, 0.60, 0.012, 0.0),
 }
 
@@ -204,10 +204,11 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         add = N.new("ShaderNodeMath"); add.operation = "ADD"
         inv_ao = N.new("ShaderNodeMath"); inv_ao.operation = "SUBTRACT"; inv_ao.inputs[0].default_value = 1.0
         L.new(ao.outputs["AO"], inv_ao.inputs[1])
-        kante = N.new("ShaderNodeMath"); kante.operation = "MULTIPLY_ADD"; kante.inputs[1].default_value = 2.2; kante.inputs[2].default_value = -1.05
+        kante = N.new("ShaderNodeMath"); kante.operation = "MULTIPLY_ADD"; kante.inputs[1].default_value = 2.8; kante.inputs[2].default_value = -1.32
         L.new(geo.outputs["Pointiness"], kante.inputs[0])
         k2 = N.new("ShaderNodeMath"); k2.operation = "ADD"; L.new(inv_ao.outputs[0], k2.inputs[0]); L.new(kante.outputs[0], k2.inputs[1])
-        L.new(nz.outputs["Fac"], add.inputs[0]); L.new(k2.outputs[0], add.inputs[1])
+        nzw = N.new("ShaderNodeMath"); nzw.operation = "MULTIPLY"; nzw.inputs[1].default_value = 0.6   # Rauschen nur Aufbruch, Kanten/Hohlraeume fuehren
+        L.new(nz.outputs["Fac"], nzw.inputs[0]); L.new(nzw.outputs[0], add.inputs[0]); L.new(k2.outputs[0], add.inputs[1])
         hell = N.new("ShaderNodeRGBToBW"); L.new(img_a.outputs["Color"], hell.inputs[0])
         gummi = N.new("ShaderNodeMapRange"); gummi.inputs["From Min"].default_value = 0.025; gummi.inputs["From Max"].default_value = 0.07
         L.new(hell.outputs[0], gummi.inputs["Value"])
@@ -223,7 +224,9 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         oben = N.new("ShaderNodeMapRange"); oben.inputs["From Min"].default_value = 0.6; oben.inputs["From Max"].default_value = 1.0
         oben.inputs["To Min"].default_value = 0.0; oben.inputs["To Max"].default_value = schmutz * 0.7
         L.new(sn.outputs["Z"], oben.inputs["Value"])
-        dmx = N.new("ShaderNodeMath"); dmx.operation = "MAXIMUM"; L.new(bz.outputs[0], dmx.inputs[0]); L.new(oben.outputs[0], dmx.inputs[1])
+        dmx0 = N.new("ShaderNodeMath"); dmx0.operation = "MAXIMUM"; L.new(bz.outputs[0], dmx0.inputs[0]); L.new(oben.outputs[0], dmx0.inputs[1])
+        hohl = N.new("ShaderNodeMath"); hohl.operation = "MULTIPLY"; hohl.inputs[1].default_value = schmutz * 1.4; L.new(inv_ao.outputs[0], hohl.inputs[0])   # Schmutz in Vertiefungen
+        dmx = N.new("ShaderNodeMath"); dmx.operation = "MAXIMUM"; L.new(dmx0.outputs[0], dmx.inputs[0]); L.new(hohl.outputs[0], dmx.inputs[1])
         # Schmutz bricht ueber zweites Rauschen auf (keine glatten Verlaeufe)
         nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 18; nz2.inputs["Detail"].default_value = 8
         L.new(mp.outputs["Vector"], nz2.inputs["Vector"])
@@ -236,7 +239,15 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6])
         rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte"))
         if rostbar:
-            L.new(rt.outputs["Color"], mixc.inputs[7])
+            # Rost dunkelbraun statt orange; davor abgeplatzter Lack mit grauer Grundierung (breiterer Rand um den Rost)
+            rd = N.new("ShaderNodeMix"); rd.data_type = "RGBA"; rd.blend_type = "MULTIPLY"; rd.inputs["Factor"].default_value = 1.0
+            L.new(rt.outputs["Color"], rd.inputs[6]); rd.inputs[7].default_value = (0.58, 0.47, 0.40, 1.0)
+            L.new(rd.outputs[2], mixc.inputs[7])
+            rp2 = N.new("ShaderNodeValToRGB"); L.new(addg.outputs[0], rp2.inputs["Fac"])
+            rp2.color_ramp.elements[0].position = max(0.0, rp.color_ramp.elements[0].position - 0.07); rp2.color_ramp.elements[1].position = rp2.color_ramp.elements[0].position + 0.02
+            prim = N.new("ShaderNodeMix"); prim.data_type = "RGBA"; prim.blend_type = "MIX"
+            L.new(rp2.outputs["Color"], prim.inputs["Factor"]); L.new(img_a.outputs["Color"], prim.inputs[6]); prim.inputs[7].default_value = (0.13, 0.13, 0.12, 1.0)   # Grundierung grau (linear)
+            L.new(prim.outputs[2], mixc.inputs[6])
         else:   # Holz/Kunststoff rosten nicht: vergraut, nachgedunkelt, ausgeblichen statt Rost
             alt_f = N.new("ShaderNodeMix"); alt_f.data_type = "RGBA"; alt_f.blend_type = "MULTIPLY"; alt_f.inputs["Factor"].default_value = 1.0
             L.new(img_a.outputs["Color"], alt_f.inputs[6]); alt_f.inputs[7].default_value = (0.62, 0.58, 0.54, 1.0)
