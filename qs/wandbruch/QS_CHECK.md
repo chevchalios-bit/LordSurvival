@@ -45,7 +45,7 @@ Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 ## Tests
 - `WandBruchTest` 9/9 (40 in der Gruppe): Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung, freie Haufen-Ausläufer (ganzer Kegel, Volumen ±35 %, Spielstand-Kennung).
 - `GameDesignTest` R-Z1/R-Z2 (Stahlbeton).
-- Volle Suite (16.12. nachts): 335/336, einziger Fehler VorbildHpTest erwartete Stahlbeton 5000 (Vorbild) – auf Lords eigenen Wert 7500 angepasst, danach grün. Rauchtest: siehe Übergabe.
+- Volle Suite 16.12. ~03 Uhr Berlin (Kopf 16e95a40): 337/337. Rauchtest: „Motorfehler: 0 … alles ok“. (Vorher 335/336: VorbildHpTest erwartete Stahlbeton 5000, auf Lords Wert 7500 angepasst.)
 
 ## Offen bis 9/10
 Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen noch zu regelmäßig oval (Form), Beton-Bruchfacetten auf der Schattenseite fleckig dunkel (keine Umgebungsverdeckung, Gegenprobe LS_AUS=ssao,ssil), Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
