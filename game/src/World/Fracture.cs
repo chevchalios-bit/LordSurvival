@@ -188,6 +188,8 @@ public static class Fracture
         /// Vorher zog die Beule die Platte auch seitlich zusammen → Spalt zum Nachbarblock; starke Beulen im Feld zerrissen das Netz.</summary>
         internal bool Biegt => Dents.Count > 0 && EigeneFugen && Parts.Count == 1 && Parts[0].IsBox && Parts[0].H.X + Parts[0].H.Y + Parts[0].H.Z > 0
                                && MathF.Min(Parts[0].H.X, MathF.Min(Parts[0].H.Y, Parts[0].H.Z)) < 0.05f;
+        /// <summary>Dellen stecken im Abstandsfeld (Vollblock); bei biegenden Platten ist das Feld eben.</summary>
+        internal bool DellenImFeld => Dents.Count > 0 && !Biegt;
         internal Vector3 Biegung(Vector3 q)
         {
             var b = Parts[0];
@@ -231,7 +233,7 @@ public static class Fracture
             for (int k = 0; k < 8; k++) if (GridSolid[((z0 + (k >> 2)) * GY + y0 + ((k >> 1) & 1)) * GX + x0 + (k & 1)]) return true;
             return false;
         }
-        public bool IsBreak(Vector3 q) => Craters.Count > 0 && -CraterSdf(q) >= ShapeSdf(q) + (Dents.Count > 0 ? Dent(q) : 0) - 1e-4f;
+        public bool IsBreak(Vector3 q) => Craters.Count > 0 && -CraterSdf(q) >= ShapeSdf(q) + (DellenImFeld ? Dent(q) : 0) - 1e-4f;
 
         private float Noise(Vector3 p)
         {
@@ -850,7 +852,7 @@ public static class Fracture
             void SnapBreak(int i)
             {
                 var q = verts[i];
-                if (f.Dents.Count > 0 && f.Dent(q) > 1e-4f) return;   // Blech: in Dellen ist die Fläche gekrümmt, dort nicht auf Ebenen legen
+                if (f.DellenImFeld && f.Dent(q) > 1e-4f) return;   // Blech: in Dellen ist die Fläche gekrümmt, dort nicht auf Ebenen legen
                 bc.Clear();
                 stempel++;
                 void Ebene(Vector3 n, float d, int kc)
@@ -928,7 +930,7 @@ public static class Fracture
                         if (w != u && cand[u].n.Dot(cand[w].n) < -0.5f && MathF.Abs(cand[u].n.Dot(q) - cand[u].d) > MathF.Abs(cand[w].n.Dot(q) - cand[w].d)) { cand.RemoveAt(u); break; }
                 var x = q;
                 for (int it = 0; it < 24; it++) foreach (var (n, d) in cand) x -= n * (n.Dot(x) - d);
-                bool Good(Vector3 v) => MathF.Abs(f.ShapeSdf(v)) < 2e-3f && (v - q).Length() < h * 1.6f && f.CraterSdf(v) > 1e-4f && (f.Dents.Count == 0 || f.Sdf(v) > -1e-3f && f.Sdf(v) < 1e-3f);
+                bool Good(Vector3 v) => MathF.Abs(f.ShapeSdf(v)) < 2e-3f && (v - q).Length() < h * 1.6f && f.CraterSdf(v) > 1e-4f && (!f.DellenImFeld || f.Sdf(v) > -1e-3f && f.Sdf(v) < 1e-3f);
                 if (!Good(x))
                 {
                     // nur die nächste Ebene (Fläche statt Kante)
@@ -993,16 +995,16 @@ public static class Fracture
         var nrm = new Vector3[verts.Count]; var brk = new bool[verts.Count];
         float e = h * 0.5f;
         // Wandbruch ohne Dellen: Bruchpunkte werden kantig schattiert (Flächennormale), ihr Feldgradient (6 Sdf-Abfragen) wird nicht gebraucht
-        bool kantig = f.EigeneFugen && f.Dents.Count == 0 && triList.Count > 64;
+        bool kantig = f.EigeneFugen && !f.DellenImFeld && triList.Count > 64;
         for (int i = 0; i < verts.Count; i++)
         {
             var q = verts[i];
             // IsBreak ausgeschrieben, damit Krater- und Formabstand nur einmal gerechnet werden (gleiche Formel)
             float kq = f.Craters.Count > 0 ? f.CraterSdf(q) : float.MaxValue, sq = f.ShapeSdf(q);
-            brk[i] = f.Craters.Count > 0 && -kq >= sq + (f.Dents.Count > 0 ? f.Dent(q) : 0) - 1e-4f || fallen[i];
+            brk[i] = f.Craters.Count > 0 && -kq >= sq + (f.DellenImFeld ? f.Dent(q) : 0) - 1e-4f || fallen[i];
             if (kantig && brk[i]) { nrm[i] = Vector3.Up; continue; }
             // Weit genug vom Krater (Abstand ist 1-lipschitz) gilt an allen 6 Proben Sdf = ShapeSdf exakt: Krater dort nicht abfragen
-            bool nurForm = f.Dents.Count == 0 && MathF.Abs(sq) <= 0.002f && kq > 2f * e + 0.003f;
+            bool nurForm = !f.DellenImFeld && MathF.Abs(sq) <= 0.002f && kq > 2f * e + 0.003f;
             Func<Vector3, float> F = nurForm ? f.ShapeSdf : f.Sdf;
             var g = new Vector3(F(q + new Vector3(e, 0, 0)) - F(q - new Vector3(e, 0, 0)), F(q + new Vector3(0, e, 0)) - F(q - new Vector3(0, e, 0)), F(q + new Vector3(0, 0, e)) - F(q - new Vector3(0, 0, e)));
             nrm[i] = g.LengthSquared() > 1e-12f ? g.Normalized() : Vector3.Up;
@@ -1067,7 +1069,7 @@ public static class Fracture
             // (große Dreiecke würden die gerundete Kantennormale über die ganze Fläche ziehen; heile Nachbarblöcke sind ebenfalls kantig).
             // Wandbruch ohne Dellen: heile Flächen immer kantig – Feldgradient-Normalen am Kraterrand und an Blockgrenzen kippten und
             // machten im Schatten weiche dunkle Flecken und ein Kreuz an der Blockecke (Beton 16.12.).
-            bool flat = brk[ta] && brk[tb] && brk[tc] || eben != null && (f.Dents.Count == 0 || (eben[ta] || eben[tb] || eben[tc]) && (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]).Length() > 2f * h * h);
+            bool flat = brk[ta] && brk[tb] && brk[tc] || eben != null && (!f.DellenImFeld || (eben[ta] || eben[tb] || eben[tc]) && (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]).Length() > 2f * h * h);
             var fn = flat ? (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]) : Vector3.Zero;
             if (flat) fn = fn.LengthSquared() > 1e-14f ? fn.Normalized() : nrm[ta];
             foreach (var k in new[] { ta, tb, tc })
