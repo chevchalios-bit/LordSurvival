@@ -75,7 +75,7 @@ def _glas():
 
 def profil(bauch):
     """Querschnitt einer Lamelle, t 0..1 von unten nach oben -> z-Versatz (Fuge eingezogen, Bauch nach aussen)."""
-    ts = [0.0, 0.035, 0.09, 0.2, 0.35, 0.5, 0.65, 0.8, 0.91, 0.965, 1.0]
+    ts = [0.0, 0.09, 0.28, 0.5, 0.72, 0.91, 1.0]          # 7 Stuetzstellen (vorher 11): weiche Normalen tragen die Woelbung, -35 % Punkte (Budget 2 GB, BB1 16.12.)
     zs = []
     for t in ts:
         if t < 0.09: z = -0.004 + (t / 0.09) * 0.006
@@ -92,7 +92,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
     x0, x1 = -w / 2 + 0.035, w / 2 - 0.035
     ts, zs = profil(V["bauch"])
     nl = int(math.ceil((h_zu - 0.07) / P))
-    nx = max(8, int(w / 0.25)) if delle else 1          # ohne Verformung reicht ein Streifen je Lamellenprofil
+    nx = max(6, int(w / 0.4)) if delle else 1          # ohne Verformung reicht ein Streifen je Lamellenprofil
     xs = np.linspace(x0, x1, nx + 1)
     kachel = m["kachel"]
     fen_k = set()
@@ -125,7 +125,7 @@ def panzer(M, m, w, h_zu, V, delle=None, schnitt=None, fenster_reihen=0, rueck=T
                 if side < 0 and not rueck: continue
                 mt = (m["unten"][min(i, len(m["unten"]) - 1)] if i < len(m["unten"]) else m["panzer"]) if side > 0 else m["rueck"]   # unterste Lamellen: Spritzwasser/Schmutz
                 P_ = []; UV_ = []
-                for tk in range(len(ts)):
+                for tk in (range(len(ts)) if side > 0 else (0, 1, 3, 5, 6)):          # Rueckseite: 5 Stuetzstellen reichen
                     rowp = []; rowu = []
                     for xa in xx:
                         y = yb + ts[tk] * P; z = zs[tk] + off
