@@ -135,6 +135,16 @@ public sealed partial class Structure
         var kind = p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
         foreach (var l in loecher) l.In(f);
         // Bruchtiefe ab der Wandfläche (vorn oder hinten), nicht ab der Blockgrenze: keine hellen Randlinien an inneren Blockgrenzen
+        f.Innen = q =>
+        {
+            foreach (var o in pieces)
+            {
+                if (o == p || !o.Alive || o.Mat == Mat.Glass) continue;
+                var (omn, omx) = Bounds(o);
+                if (q.X > omn.X && q.Y > omn.Y && q.Z > omn.Z && q.X < omx.X && q.Y < omx.Y && q.Z < omx.Z) return true;
+            }
+            return false;
+        };
         f.BruchTiefe = q =>
         {
             float t = float.MaxValue;
@@ -361,7 +371,7 @@ public sealed partial class Structure
                 r.Schutt.Add(new SchuttTeil(pos, g, v, rot, k, block, !hinten));
             }
         }
-        // ---- Haufen am Wandfuß: Anteil je Seite wie die Stücke, Auflockerung 1,4, davon 50 % im Haufen (Rest = Einzelstücke)
+        // ---- Haufen am Wandfuß: Anteil je Seite wie die Stücke, Auflockerung 1,4, davon 35 % im Haufen (Rest = Einzelstücke, Staub, weit Geschleudertes)
         if (vol > 0 && r.Schutt.Count > 0 && MathF.Abs(rahmen.N.Y) < 0.5f)
         {
             int vorn = 0; foreach (var t in r.Schutt) if (t.Vorn) vorn++;
@@ -373,7 +383,7 @@ public sealed partial class Structure
             {
                 float anteil = seite == 0 ? vorn / (float)r.Schutt.Count : 1f - vorn / (float)r.Schutt.Count;
                 // Holz: Bretter brechen zu Spänen/Splittern und verteilen sich; der Haufen ist flacher und kleiner (Rest = Einzelstücke)
-                float hv = vol * 1.4f * (hitKind == Fracture.Break.Holz ? 0.22f : hitKind == Fracture.Break.Metall ? 0.12f : 0.5f) * anteil;
+                float hv = vol * 1.4f * (hitKind == Fracture.Break.Holz ? 0.22f : hitKind == Fracture.Break.Metall ? 0.12f : 0.35f) * anteil;
                 if (hv < 0.0015f) continue;
                 var aussen = seite == 0 ? nh : -nh;
                 // Wandfläche: vorn N·x = Flaeche, hinten Flaeche − Dicke
@@ -382,7 +392,7 @@ public sealed partial class Structure
                 fuss.Y = hp.FloorY;
                 // Explosion wirft das Material auf der Abseite weit: flacher Haufen, etwas von der Wand weg
                 bool weit = e.Art == EinschlagArt.Explosion && seite == 1;
-                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.3f : 0.45f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
+                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.3f : 0.4f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
                 // Abseite nach Explosion: Material fliegt weit → ein flacher Hauptkegel an der Wand und 2–3 verstreute Ausläufer
                 int n = 3 + (int)(rng.NextU() % 2);
                 for (int i = 0; i < n; i++)

@@ -122,6 +122,9 @@ public static class Fracture
         /// <summary>Tiefe einer Bruchstelle unter der ursprünglichen Wandfläche (Wandbruch). Ohne: Abstand zur Blockhülle – an inneren Blockgrenzen
         /// wäre das 0 und der Shader malte dort einen hellen Bruchrand mitten ins Loch.</summary>
         public Func<Vector3, float> BruchTiefe;
+        /// <summary>Wandbruch: liegt der Punkt in einem anderen stehenden Teil derselben Wand? Dann ist eine freiliegende Teilgrenzfläche
+        /// innen (Mauerwerk geht dort weiter) und wird als Bruch schattiert statt als Wandfläche (helle Naht an Blockgrenzen).</summary>
+        public Func<Vector3, bool> Innen;
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
         public float MinFeature = float.MaxValue;
@@ -947,6 +950,11 @@ public static class Fracture
             var g = new Vector3(f.Sdf(q + new Vector3(e, 0, 0)) - f.Sdf(q - new Vector3(e, 0, 0)), f.Sdf(q + new Vector3(0, e, 0)) - f.Sdf(q - new Vector3(0, e, 0)), f.Sdf(q + new Vector3(0, 0, e)) - f.Sdf(q - new Vector3(0, 0, e)));
             nrm[i] = g.LengthSquared() > 1e-12f ? g.Normalized() : Vector3.Up;
             brk[i] = f.IsBreak(q) || fallen[i];
+            if (!brk[i] && f.Innen != null && f.Craters.Count > 0)
+            {
+                var qa = q + nrm[i] * 0.02f;   // knapp hinter der Teilgrenze: Nachbar-Mauerwerk, dort ausgebrochen?
+                if (f.CraterSdf(qa) < h && f.Innen(qa)) brk[i] = true;
+            }
         }
         var fresh = new Color(MathF.Min(1, col.R * 1.08f), MathF.Min(1, col.G * 1.06f), MathF.Min(1, col.B * 1.02f), col.A);
         foreach (var (ta, tb, tc) in triList)

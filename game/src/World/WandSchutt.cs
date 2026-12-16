@@ -252,7 +252,7 @@ public partial class WandSchutt : Node3D
             if (anzahl > 0)
             {
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = Einheit(key), InstanceCount = anzahl };
-                for (int i = 0; i < anzahl; i++) { mm.SetInstanceTransform(i, brocken[i]); mm.SetInstanceColor(i, Ton(brocken[i].Origin + h.Fuss)); }
+                for (int i = 0; i < anzahl; i++) { mm.SetInstanceTransform(i, brocken[i]); mm.SetInstanceColor(i, Ton(brocken[i].Origin + h.Fuss, 0.25f)); }
                 body.AddChild(new MultiMeshInstance3D { Multimesh = mm });
             }
             AddChild(body);
@@ -262,14 +262,16 @@ public partial class WandSchutt : Node3D
     }
 
     /// <summary>Helligkeit je Stück (gebrannte Steine streuen), deterministisch aus der Lage.</summary>
-    private static Color Ton(Vector3 p)
+    /// <param name="mehrStaub">Haufen: Stücke liegen im Mörtel-/Bruchstaub (heller, grauer) und verschatten sich gegenseitig.</param>
+    private static Color Ton(Vector3 p, float mehrStaub = 0f)
     {
         uint h = (uint)((int)(p.X * 997f) * 73856093 ^ (int)(p.Y * 991f) * 19349663 ^ (int)(p.Z * 983f) * 83492791);
         h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
         // Brennfarbe streut, dazu Staub (grau-beige) und Ruß je Stück: keine fabrikneuen Steine
         float t = 0.62f + 0.4f * ((h & 0xFFFF) / 65535f);
         float r = 0.96f + 0.08f * (((h >> 16) & 0xFF) / 255f);
-        float staub = 0.15f + 0.35f * (((h >> 24) & 0xFF) / 255f);
+        float staub = 0.15f + mehrStaub + 0.35f * (((h >> 24) & 0xFF) / 255f);
+        t += mehrStaub * 0.4f;
         var c = new Color(t * r, t, t / r);
         return c.Lerp(new Color(0.78f, 0.74f, 0.68f) * t, staub);
     }

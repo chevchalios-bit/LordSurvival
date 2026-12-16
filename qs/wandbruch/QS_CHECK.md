@@ -37,6 +37,7 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 - wb8_beton (ohne Rillen)
 - wb9_hammer_innen_* (Seitenregel)
 - wb10_rakete_* (Stahlbeton, Holz)
+- wb20_risse_* (Treppenrisse Ziegel), wb21_naht_nah (Blockgrenzen im Bruch ohne helle Naht), wb23_haufen_schraeg (Haufen 35 %, gemischte Stückgrößen)
 
 Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 
@@ -46,6 +47,6 @@ Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 - Volle Suite (16.12. nachts): 335/336, einziger Fehler VorbildHpTest erwartete Stahlbeton 5000 (Vorbild) – auf Lords eigenen Wert 7500 angepasst, danach grün. Rauchtest: siehe Übergabe.
 
 ## Offen bis 9/10
-Blech (die Blöcke sind massive Würfel, der Bruch sieht falsch aus), Krater zu dunkel, Fugenrisse 2–5 mm, `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
+Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen auf der Schattenseite noch dunkel und zu gleichförmig, Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
 
 Anschlüsse (ruhende Threads, nicht geweckt): Spiel-Thread (Raketenwerfer, Dynamit, Schuss → `Structure.Einschlag`), Gegner-KI (Zombieschläge), Leistungsprüfer (Hordennacht-Budget), Feuer-Plan.
