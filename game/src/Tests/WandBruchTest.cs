@@ -218,12 +218,50 @@ public static class WandBruchTest
             sw.Restart();
             var arr = Structure.BuildArrays(st.Pieces, null);
             double tN = sw.Elapsed.TotalMilliseconds;
+            foreach (var p in st.Pieces) p.LochCache = null;   // ohne Zwischenspeicher messen
             sw.Restart();
             Structure.BuildArrays(st.Pieces, null);
             tN = Math.Min(tN, sw.Elapsed.TotalMilliseconds);
             int tris = arr.Values.Sum(b => b.Count) / 3;
             double jeBlock = tN / Math.Max(1, bl);
             return (tR <= 250 && tZ <= 20 && jeBlock <= 120, $"Rakete {tR:0} ms ({r.Zuweisung.Count} Teile), Zombieschlag {tZ:0.0} ms, Netz {tN:0} ms für {bl} Blöcke mit Loch ({jeBlock:0} ms/Block), {tris} Dreiecke gesamt");
+        });
+
+        Try("Wandbruch: Lochnetz-Zwischenspeicher – zweiter Treffer woanders rechnet alte Lochblöcke nicht neu, Netz bitgleich zum Neubau", () =>
+        {
+            var st = Wand(BMat.Ziegel, 10, 3);
+            st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, 0), vorn, 71));
+            Structure.BuildArrays(st.Pieces, null);
+            int alt = st.Pieces.Count(p => p.Loecher != null && p.Alive);
+            st.EinschlagSofort(Einschlag.Zombie(new Vector3(6.5f, 1.2f, 0), vorn, 72));
+            int gesamt = st.Pieces.Count(p => p.Loecher != null);
+            int t0 = Structure.LochCacheTreffer;
+            var sw = Stopwatch.StartNew();
+            var mit = Structure.BuildArrays(st.Pieces, null);
+            double tMit = sw.Elapsed.TotalMilliseconds;
+            int treffer = Structure.LochCacheTreffer - t0;
+            ulong hMit = NetzHash(st);   // zweiter Lauf: alles aus dem Speicher
+            foreach (var p in st.Pieces) p.LochCache = null;
+            sw.Restart();
+            Structure.BuildArrays(st.Pieces, null);
+            double tOhne = sw.Elapsed.TotalMilliseconds;
+            foreach (var p in st.Pieces) p.LochCache = null;
+            ulong hOhne = NetzHash(st);
+            // Nachbar fällt weg → Speicher dieses Lochblocks ungültig (Bruchflächen an der freien Seite)
+            Structure.BuildArrays(st.Pieces, null);
+            Piece lp = null, nb = null;
+            foreach (var p in st.Pieces.Where(p => p.Loecher != null && p.Alive))
+            {
+                nb = st.Pieces.FirstOrDefault(q => q != p && q.Alive && q.Loecher == null && MathF.Abs(q.C.X - p.C.X) > 0.9f && MathF.Abs(q.C.X - p.C.X) < 1.1f && MathF.Abs(q.C.Y - p.C.Y) < 0.1f && MathF.Abs(q.C.Z - p.C.Z) < 0.1f);
+                if (nb != null) { lp = p; break; }
+            }
+            if (lp == null) return (false, "kein Lochblock mit heilem Nachbarn gefunden");
+            var vorher = lp.LochCache;
+            nb.Hp = 0; nb.Alive = false;
+            Structure.BuildArrays(st.Pieces, null);
+            bool neu = !ReferenceEquals(vorher, lp.LochCache);
+            return (treffer == alt && hMit == hOhne && tMit < tOhne * 0.6 && neu,
+                $"Lochblöcke nach Rakete {alt}, nach Zombieschlag {gesamt}; aus dem Speicher {treffer}; Netz {tMit:0} ms statt {tOhne:0} ms ohne Speicher; Netz gleich {hMit == hOhne}; Nachbar weg → neu gerechnet {neu}");
         });
 
         Try("Wandbruch: Durchschuss je Material (Gewehr durch Holz 25 cm ja, Ziegel 25 cm nein, Blech 2 mm ja)", () =>

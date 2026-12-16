@@ -49,6 +49,8 @@ public static class Fracture
                 else if (n.Z > 0.999f) BMax.Z = MathF.Min(BMax.Z, d); else if (n.Z < -0.999f) BMin.Z = MathF.Max(BMin.Z, -d);
             }
         }
+        /// <summary>Kopie mit anderen Ebenen (Hülle wird in Prepare neu bestimmt).</summary>
+        public Solid MitEbenen((Vector3 n, float d)[] pl) { var s = (Solid)MemberwiseClone(); s.Planes = pl; return s; }
         /// <summary>Abstand zum umschließenden Kasten (untere Schranke für Sdf), ohne Wurzel.</summary>
         public float BoxDist(Vector3 q)
         {
@@ -1075,12 +1077,17 @@ public static class Fracture
             }
             else foreach (var pl in sp.Planes) hull.Add(pl);
         }
-        foreach (var c in f.Craters)
+        // Krater nicht verändern, sondern je Feld kopieren: Wandbruch-Krater gehören dem Loch und werden von allen Nachbarblöcken
+        // geteilt; vorher verschob der erste Block die Ebene für alle folgenden (Netz hing von der Baureihenfolge ab, Neubau ≠ Erstbau).
+        for (int ci = 0; ci < f.Craters.Count; ci++)
         {
+            var c = f.Craters[ci];
             if (c.IsBox || c.Planes == null) continue;
+            (Vector3 n, float d)[] neu = null;
             for (int k = 0; k < c.Planes.Length; k++)
                 foreach (var (hn, hd) in hull)
-                    if (c.Planes[k].n.Dot(hn) > 0.999f && MathF.Abs(c.Planes[k].d - hd) < 0.012f) { c.Planes[k] = (c.Planes[k].n, hd + 0.03f); break; }
+                    if (c.Planes[k].n.Dot(hn) > 0.999f && MathF.Abs(c.Planes[k].d - hd) < 0.012f) { neu ??= ((Vector3 n, float d)[])c.Planes.Clone(); neu[k] = (c.Planes[k].n, hd + 0.03f); break; }
+            if (neu != null) f.Craters[ci] = c.MitEbenen(neu);
         }
     }
 

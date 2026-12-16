@@ -11,6 +11,9 @@ public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Ca
 
 public enum PieceKind : byte { Box, Gable, Rubble, Shaped }
 
+/// <summary>Zwischenspeicher eines Lochnetzes (unveränderlich, Austausch per Zuweisung).</summary>
+internal sealed record LochNetzSpeicher(List<WandBruch.Loch> Loecher, ulong Sig, Color Col, Vector3[] V, Vector3[] N, Color[] C, Vector2[] U2);
+
 /// <summary>Ein zerstörbares Bauteil (Wandabschnitt, Sturz, Decke, Dach ...). Statik über Träger-Liste.</summary>
 public sealed class Piece
 {
@@ -48,6 +51,8 @@ public sealed class Piece
     public List<CollisionShape3D> Extra;
     /// <summary>Löcher aus Einschlägen (WandBruch, Weltkoordinaten). Wird nur ersetzt, nie verändert (der Netz-Task liest ohne Sperre).</summary>
     public List<WandBruch.Loch> Loecher;
+    /// <summary>Fertiges Lochnetz (Netz-Task), wiederverwendet solange Löcher und Nachbarn gleich bleiben.</summary>
+    internal LochNetzSpeicher LochCache;
     /// <summary>Kollisionsdreiecke nach Lochform (aus dem Netz-Task), null = Form des heilen Blocks.</summary>
     public Vector3[] BruchKollision;
     internal volatile bool KollisionNeu;

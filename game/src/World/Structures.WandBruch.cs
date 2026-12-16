@@ -130,6 +130,7 @@ public sealed partial class Structure
     internal static void LochNetz(MeshBuilder b, int before, Piece p, Fracture.Field f, IReadOnlyList<Piece> pieces, Color col)
     {
         var loecher = p.Loecher;
+        var colEin = col;   // Schlüssel des Zwischenspeichers (col.A wird unten überschrieben)
         f.Held = HeldSides(p, pieces);
         f.EigeneFugen = true;
         var kind = p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat);
@@ -138,12 +139,27 @@ public sealed partial class Structure
         // Nachbarn einmal je Teil sammeln (Hülle + 5 cm), nicht je Punkt über alle Teile des Baus
         var (pmn, pmx) = Bounds(p);
         var nachbarn = new List<(Vector3 mn, Vector3 mx)>();
+        ulong sig = 1469598103934665603UL ^ f.Held;
         foreach (var o in pieces)
         {
             if (o == p || !o.Alive || o.Mat == Mat.Glass) continue;
             var (omn, omx) = Bounds(o);
             if (omn.X > pmx.X + 0.05f || omn.Y > pmx.Y + 0.05f || omn.Z > pmx.Z + 0.05f || omx.X < pmn.X - 0.05f || omx.Y < pmn.Y - 0.05f || omx.Z < pmn.Z - 0.05f) continue;
             nachbarn.Add((omn, omx));
+            sig = (sig ^ (ulong)o.Id) * 1099511628211UL;
+        }
+        // Netz-Zwischenspeicher: jeder Treffer baut die ganze 96-m-Gruppe neu; ohne ihn rechnet jeder Lochblock der Gruppe sein Netz
+        // (~0,1 s) bei jedem Treffer erneut. Gleich bleibt es, solange Lochliste (neue Liste je Einschlag), Nachbarn, Halt und Farbe gleich sind.
+        var alt = p.LochCache;
+        if (alt != null && ReferenceEquals(alt.Loecher, loecher) && alt.Sig == sig && alt.Col == colEin)
+        {
+            b.V.RemoveRange(before, b.V.Count - before); b.N.RemoveRange(before, b.N.Count - before); b.C.RemoveRange(before, b.C.Count - before);
+            b.U2 ??= new List<Vector2>();
+            if (b.U2.Count > before) b.U2.RemoveRange(before, b.U2.Count - before);
+            while (b.U2.Count < before) b.U2.Add(Vector2.Zero);
+            b.V.AddRange(alt.V); b.N.AddRange(alt.N); b.C.AddRange(alt.C); b.U2.AddRange(alt.U2);
+            LochCacheTreffer++;
+            return;
         }
         f.Innen = q =>
         {
@@ -196,7 +212,13 @@ public sealed partial class Structure
                 b.Quad(p0, p1, p2, p3, riss, false);
             }
         if (b.U2 != null) while (b.U2.Count < b.V.Count) b.U2.Add(Vector2.Zero);
+        int n = b.V.Count - before;
+        p.LochCache = new LochNetzSpeicher(loecher, sig, colEin, b.V.GetRange(before, n).ToArray(), b.N.GetRange(before, n).ToArray(),
+            b.C.GetRange(before, n).ToArray(), b.U2 != null ? b.U2.GetRange(before, n).ToArray() : new Vector2[n]);
     }
+
+    /// <summary>Zähler für Tests: Lochnetze aus dem Zwischenspeicher.</summary>
+    internal static int LochCacheTreffer;
 
     /// <summary>Hauptfaden nach Upload: Teile mit neuem Lochnetz bekommen eine eigene Kollision nach Lochform (Schüsse und Spieler gehen durch
     /// das Loch, Master v19 04d „Kollision nach Form“) und verlassen den Sammel-Abschnitt.</summary>
