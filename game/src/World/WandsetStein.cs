@@ -14,7 +14,7 @@ public static class WandsetStein
     const string ShaderPfad = "res://assets/materials/wandset_stein.gdshader";
     static Shader _shader;
     static readonly Dictionary<(ulong, int, int), ShaderMaterial> _cache = new();
-    static readonly Regex Namen = new(@"^ls_wandset_atlas_\w+?_n(\d+)d(\d+)", RegexOptions.Compiled);
+    static readonly Regex Namen = new(@"^ls_wandset_atlas_\w+?_n(\d+)d(\d+)(?:_v(\d+)y(\d+))?", RegexOptions.Compiled);
 
     public static bool Aus => System.Environment.GetEnvironmentVariable("LS_STEIN_ALT") == "1";
 
@@ -58,7 +58,8 @@ public static class WandsetStein
                 var m = Namen.Match(bm.ResourceName ?? "");
                 if (!m.Success) continue;
                 int nn = int.Parse(m.Groups[1].Value), nd = int.Parse(m.Groups[2].Value);
-                if (nn <= 0 || bm.AlbedoTexture == null) continue;
+                int tv = m.Groups[3].Success ? int.Parse(m.Groups[3].Value) : 1, ty = m.Groups[4].Success ? int.Parse(m.Groups[4].Value) : 0;
+                if ((nn <= 0 && tv <= 1) || bm.AlbedoTexture == null) continue;
                 var key = (bm.AlbedoTexture.GetRid().Id, nn, nd);
                 if (!_cache.TryGetValue(key, out var sm))
                 {
@@ -71,6 +72,7 @@ public static class WandsetStein
                     sm.SetShaderParameter("atlas_px", new Vector2(sz.X, sz.Y));
                     sm.SetShaderParameter("n_norm", nn - nd);
                     sm.SetShaderParameter("n_dark", nd);
+                    sm.SetShaderParameter("tile_nv", tv); sm.SetShaderParameter("tile_y0", (float)ty);
                     _cache[key] = sm;
                 }
                 mi.SetSurfaceOverrideMaterial(s, sm); n++;

@@ -6884,6 +6884,358 @@
     1.0,
     1.001
    ]
+  },
+  "ls_block_wandset_stahlbeton_ecke_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ecke_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ecke_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ecke_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ecke_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ecke_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ecke_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ecke_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ende_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ende_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.015
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ende_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ende_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.015
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ende_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ende_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.015
+   ]
+  },
+  "ls_block_wandset_stahlbeton_ende_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_ende_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.015
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_links_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_links_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_links_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_links_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_links_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_links_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_links_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_links_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_rechts_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_rechts_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_rechts_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_rechts_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_rechts_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_rechts_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_rechts_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_rechts_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_spitze_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_spitze_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.503,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_spitze_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_spitze_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.503,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_spitze_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_spitze_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.503,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_giebel_spitze_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_giebel_spitze_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.503,
+    1.012
+   ]
+  },
+  "ls_block_wandset_stahlbeton_halb_links_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_halb_links_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_halb_oben_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_halb_oben_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.5,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_halb_rechts_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_halb_rechts_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_halb_unten_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_halb_unten_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.5,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_ecke_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_ecke_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_ecke_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_ecke_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_ecke_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_ecke_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_ecke_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_ecke_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_krone_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_krone_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_sockel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_sockel_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.002
+   ]
+  },
+  "ls_block_wandset_stahlbeton_sockel_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_sockel_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.002
+   ]
+  },
+  "ls_block_wandset_stahlbeton_sockel_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_sockel_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.002
+   ]
+  },
+  "ls_block_wandset_stahlbeton_sockel_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_sockel_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.002
+   ]
+  },
+  "ls_block_wandset_stahlbeton_viertel_ol_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_viertel_ol_1x1.glb",
+   "masse_m": [
+    0.5,
+    0.5,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_viertel_or_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_viertel_or_1x1.glb",
+   "masse_m": [
+    0.5,
+    0.5,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_viertel_ul_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_viertel_ul_1x1.glb",
+   "masse_m": [
+    0.5,
+    0.5,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_viertel_ur_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_viertel_ur_1x1.glb",
+   "masse_m": [
+    0.5,
+    0.5,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_voll_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_voll_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_voll_v2_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_voll_v2_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_voll_v3_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_voll_v3_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
+  },
+  "ls_block_wandset_stahlbeton_voll_v4_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandset_stahlbeton_voll_v4_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    0.991
+   ]
   }
  }
 }

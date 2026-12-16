@@ -281,16 +281,16 @@ def _atlas_bauen(key):
             for bi, im in enumerate(base):      # Variante: zyklische Verschiebung (bleibt kachelbar) und Spiegelung
                 b0_ = np.asarray(im)
                 if NV > 1 and bi == 0: b0_ = _ton(b0_, i * 7)       # Grundkachel mit Tonwolken/Laufspuren (kachelbar), fuer alle Varianten gleich
-                a = np.roll(np.asarray(im), (v * 83 % 256, v * 151 % 256), axis=(0, 1))
+                a = np.roll(b0_, (v * 83 % 256, v * 151 % 256), axis=(0, 1))
                 if v == 2: a = a[:, ::-1]
-                if NV > 1 and bi == 0: a = _ton(a, i * 7 + v)
+                if v == 3: a = a[::-1, :]
                 if NV > 1 and v > 0:      # Variante nur im Inneren der Kachel: Rand = Grundkachel -> alle Varianten gehen an jeder Blockgrenze nahtlos ineinander (Lord 15.12. 21:21)
-                    w_ = _fenster(256)
+                    w_ = _fenster(256, 0.025, 0.09)
                     a = (b0_.astype(np.float32) * (1 - w_[..., None]) + a.astype(np.float32) * w_[..., None]).round().clip(0, 255).astype(np.uint8)
                 elif NV > 1: a = b0_
                 arrs.append(Image.fromarray(np.ascontiguousarray(a)))
             paste(arrs, x, y, 256, 256, _TP, "wrap")
-    am = Mat("ls_wandset_atlas_%s_n%dd%d" % (key, len(st), sum(1 for m in st if getattr(m, "grp", "normal") == "dunkel")), "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)
+    am = Mat("ls_wandset_atlas_%s_n%dd%d_v%dy%d" % (key, len(st), sum(1 for m in st if getattr(m, "grp", "normal") == "dunkel"), NV, rs * cs[1]), "atlas", custom=(_jpeg(Image.fromarray(A), 90), _jpeg(Image.fromarray(Nn), 92), _jpeg(Image.fromarray(O), 90)), metal=1.0, rough=1.0)
     r = dict(mat=am, rects=rects, W=W, H=H); ATLAS["fertig"][key] = r
     print("Atlas", key, W, H, len(st), "Steine", len(tl), "Kachelzellen", flush=True); return r
 
@@ -354,7 +354,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                     mt = first_brick if (mat.name.startswith("ls_klinker") and sd != "pz" and not stone and first_brick is not None) else mat   # Ziegelkanten teilen sich je Seite einen Slot (Drawcalls)
                     if at_mat is not None: mt = at_mat
                     D_ = acc.setdefault((mt, sd), dict(P=[], N=[], T=[], I=[], C=[], S=[]))
-                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3); D_["S"].extend([d["S"][int(tri[0])] if d.get("S") else None] * 3)
+                    o = len(D_["P"]); D_["P"].extend(Pa[tri].tolist()); D_["N"].extend(Na[tri].tolist()); D_["T"].extend(Ta[tri].tolist()); D_["I"].extend([o, o + 1, o + 2]); D_["C"].extend([d["C"][int(tri[0])]] * 3 if d.get("C") else [0] * 3); D_["S"].extend([d["S"][int(tri[0])] if d.get("S") and d["S"][int(tri[0])] is not None else ((-2, -2) if (at_mat is not None and ATLAS["var"]) else None)] * 3)
             items = [(mt, sd, d) for (mt, sd), d in acc.items()]
         for mat, sd, d in items:
             P = np.array(d["P"], np.float32); N = np.array(d["N"], np.float32); T = np.array(d["T"], np.float32); I = np.array(d["I"], np.uint32)

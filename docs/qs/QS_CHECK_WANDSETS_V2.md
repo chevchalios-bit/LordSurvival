@@ -128,3 +128,10 @@ Hybrid-Bruch (Loch in Einzelsteinwand, nur Blender-Vorschau, nicht im Spiel): `d
 - Test: gleiche Blöcke an 40 Orten → 40 verschiedene Muster, Dunkelanteil 6,3 %; NeueBloeckeTest+MusterhausTest 41 bestanden, 0 FEHLER.
 - P Leistung: 300 Blöcke (20×15), 1080p, Vulkan: ohne Shader Ø 0,36 ms / p99 0,42–0,57 ms, mit Shader Ø 0,35–0,44 ms / p99 0,45–0,46 ms (Rauschen, kein messbarer Unterschied; Release-Messung beim Nachtlauf).
 - Offen: Haarstrich fuge1m (beobachten), Stahlbeton-Variantenrand (`_fenster`) in glbbau vorbereitet, noch nicht registriert.
+
+## Nachtrag v12 (16.12., Stahlbeton heil im Spiel – Master v19 Kap. 04d) – Zwischenstand, NICHT freigegeben (Selbstnote 6)
+- A: 44 heile Stahlbeton-GLB (251 erzeugt, uv_pruefung 0 Befunde, spalt_pruefung 0) registriert; Atlas 1 Material je Zustand, Materialname trägt Variantenzahl/Zeile (`_v4y0`), UV2 = (0,-2) markiert Kachelflächen.
+- Shader: Variante (4 je Kachel) je Block nach Weltposition (Debugfärbung belegt Auswahl), Variantenränder = Grundkachel (Fenster 2,5 %/9 %), Tonwolken in Weltkoordinaten (Fleck + Laufspuren), zweite Probe der Kachel in Weltkoordinaten gedreht/skaliert (Anti-Kachel).
+- Quellenprüfung: gesucht in glbbau/Concrete034-Pool, Godot-Shaderdoku; gefunden nur 1 Beton-CC0 (Concrete034) → Wiederholung der Feinstruktur bleibt; Entscheidung Shader-Maßnahmen, weitere CC0-Betonscans bräuchten Download (Lords Okay).
+- Spielnachweis: sb_v6_wand_fern6m/nah. Befund: Feinmotive (Schwünge) wiederholen sich noch erkennbar je Block, faint Blockrand-Bänder; Ankerlöcher/Schalfugen regelmäßig (gewollt, Schalungsraster 0,5 m).
+- Offen: weitere Betonscans (Lords Okay für Download), Variantenränder, Bewehrung sichtbar bei Bruch, Rückseite, Perf-Messung Stahlbeton, volle Suite.
