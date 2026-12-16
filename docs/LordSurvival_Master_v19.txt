@@ -1885,3 +1885,15 @@ Lord beschreibt eine 7-Days-Mod als Vorbild. Nachbauen (nicht kopieren), Umsetzu
 6. E auf einen platzierten Gegenstand nimmt ihn zurück (gleiche Qualität, Mods, Haltbarkeit, Anzahl).
 7. Platzierte Gegenstände despawnen nie, haben keine Physik, Landclaims werden respektiert. F2 halten öffnet das Einstellungsfenster.
 Prüfregel: Spielnachweis (Liste W) Pflicht; QS_CHECK nennt den Vergleich zum Vorbild; 0 B je Bild, Speichern/Laden der Platzierungen, keine Physikkörper.
+
+NACHTRAG S26 (Lord 16.12. 10:52): Waffen-Teile-Baukasten, Lackieren und Anpassungsbildschirm für ALLE Waffen
+Vorbild: eine 7-Days-Mod (Waffenfamilie mit Baukasten). Nachbauen, nicht kopieren: eigene Namen, eigene Gestaltung passend zur Undead-Legacy-UI. Umsetzung später (Waffen-Thread, UI-Thread, Game Designer); jetzt nur eintragen, nichts wecken.
+1. Gilt für alle möglichen Waffen (Gewehre, Pistolen, Schrotflinten, MGs, später auch Nahkampf wo sinnvoll), nicht nur eine Familie. Erste Ausbaustufe: Sturmgewehrfamilie (AR-15/AR-10-Bauart, rund 10 Modelle, Typen eigene Namen).
+2. Teile-Baukasten: je Waffe Teilegruppen (Gehäuse/Receiver, Läufe, Handschutze, Schäfte, Pistolengriffe usw.; Richtwert 53 Teile je Familie, 11 Läufe, 13 Handschutze, 12 Schäfte, 12 Griffe). Alle Schäfte/Griffe passen an alle Waffen der Familie; Unpassendes wird nicht angeboten.
+3. Werte je Teil: Lauflänge, Gewicht, Griff usw. wirken auf Schaden, Reichweite, Rückstoß, Streuung, Handling; Anzeige in der Werte-Tafel (Schaden, Magazin, Kadenz, Reichweite, Haltbarkeit).
+4. Vordergriffe mit eigener Haltung (Unterarm folgt dem Handgelenk auf den Spielerarmen) und Rückstoßminderung (Richtwerte −20 bis −30 %). Echte Visiere (Tragegriff, Klappvisier; Optik verdeckt Korn). Aufsätze/Anbauteile.
+5. Lackieren je Teil: 3 Farben, Muster, Oberfläche, Mustergröße, -winkel, Verschleiß; Kopieren auf andere Teile; Farben/Muster/Oberflächen aus dem Crafting-Core-Vorbild nachgebaut.
+6. Anpassungsbildschirm: Reiter Anbauteile / Lackieren / Bauen / Klassische Ansicht; drehbares 3D-Modell mit Teilbeschriftungen; Anbauteile per Slot durchschalten (nur Passendes aus dem Rucksack, Abgebautes zurück in den Rucksack); Leuchtpunktfarbe; Werte-Tafel. Stil wie unsere UL-UI.
+7. Eigenes Handling je Familie (Halte-/Nachladeanimationen), Schussklang je Lauflänge, ausgeworfene Hülsen mit untergrundabhängigem Aufprallklang (Hülsen brauchen eigenen Master-Text, bisher ohne).
+8. Freischaltung über Crafting-Stufe (Maschinengewehre ab Stufe 26, Qualitätsstufen bis 60, Spezialmodell BR-20 ab 61); Herstellung an der Waffenwerkbank.
+Prüfregel: Liste Z (Master-Zitat), Spielnachweis (Liste W: Teile im Spiel tauschen, Werte ändern sich, Lackierung sichtbar am Modell im Spiel), 0 B je Bild, Speichern/Laden der Konfiguration, Lizenz je Modell. Mindestqualität 9–10.
