@@ -20,7 +20,7 @@ python rock_crawler.py --aus ./aus --varianten heil,wrack --set reifen_d=1.12 --
 | `--textur 1024` | Texturgröße |
 | `--nur_blend` | nur .blend, kein GLB |
 
-Wichtige Parameter (alle in `P` oben im Skript): `radstand` 3,00 m, `spur` 1,95 m, `reifen_d` 1,067 m (42"), `reifen_b` 0,37 m, `felge_zoll` 17, `profil_teilung`, `profil_tiefe`, `federweg` 0,34 m, `ausfeder_anteil`, `dachhoehe`, `guertellinie`, `kabine_halb`, Rohrdurchmesser, `biegeradius`, `portalachse` (0/1), `hinterachslenkung` (0/1), `lenkeinschlag`, `karosserie` (alu/weiss), `sitzbezug` (braun/gruen/schwarz), `sitze` (2/4), `masse_leer`.
+Wichtige Parameter (alle in `P` oben im Skript): `radstand` 2,80 m, `spur` 2,00 m, `reifen_d` 1,10 m (43"), `reifen_b` 0,37 m, `felge_zoll` 17, `profil_teilung`, `profil_tiefe`, `federweg` 0,34 m, `ausfeder_anteil`, `dachhoehe`, `guertellinie`, `kabine_halb`, Rohrdurchmesser, `biegeradius`, `portalachse` (0/1), `hinterachslenkung` (0/1), `lenkeinschlag`, `karosserie` (alu/weiss), `sitzbezug` (braun/gruen/schwarz), `sitze` (2/4), `masse_leer`.
 
 ## Ergebnis je Variante
 
