@@ -183,29 +183,29 @@ public static class Fracture
         }
         /// <summary>Umschließende Kästen aller Körper neu berechnen (vor dem Vernetzen).</summary>
         internal void Prepare() { foreach (var p in Parts) p.Bounds(); foreach (var c in Craters) c.Bounds(); }
+        /// <summary>Wandbruch, dünne Platte (Blech-Wandset) mit Beulen: das Blech biegt in Schlagrichtung (beide Seiten gemeinsam), statt
+        /// auszudünnen. Vernetzt wird die ebene Platte (Löcher, Halt, Einrasten wie bei Holz), danach verschiebt Biegung jeden Punkt.
+        /// Vorher zog die Beule die Platte auch seitlich zusammen → Spalt zum Nachbarblock; starke Beulen im Feld zerrissen das Netz.</summary>
+        internal bool Biegt => Dents.Count > 0 && EigeneFugen && Parts.Count == 1 && Parts[0].IsBox && Parts[0].H.X + Parts[0].H.Y + Parts[0].H.Z > 0
+                               && MathF.Min(Parts[0].H.X, MathF.Min(Parts[0].H.Y, Parts[0].H.Z)) < 0.05f;
+        internal Vector3 Biegung(Vector3 q)
+        {
+            var b = Parts[0];
+            int ax = b.H.X <= b.H.Y && b.H.X <= b.H.Z ? 0 : b.H.Y <= b.H.Z ? 1 : 2;
+            float w = 0;
+            foreach (var (pc, r, a) in Dents)
+            {
+                float t = 1 - (q - pc).LengthSquared() / (r * r);
+                if (t <= 0) continue;
+                var lp = b.InvRot * (pc - b.C);
+                w -= MathF.Sign(ax == 0 ? lp.X : ax == 1 ? lp.Y : lp.Z) * a * t * t;   // Beulenmitte liegt vor der getroffenen Fläche: weg von ihr
+            }
+            return b.InvRot.Transposed() * (ax == 0 ? Vector3.Right : ax == 1 ? Vector3.Up : Vector3.Back) * w;
+        }
         public float Sdf(Vector3 q)
         {
             float s;
-            if (Dents.Count > 0 && EigeneFugen && Parts.Count == 1 && Parts[0].IsBox)
-            {
-                // Wandbruch, dünne Platte (Blech-Wandset): die Beule BIEGT die Platte (beide Seiten wandern gemeinsam in Schlagrichtung),
-                // statt sie auszudünnen; die Seitenkanten bleiben an der Blockgrenze (vorher Spalt zum Nachbarblock bis 3,6 cm).
-                var b = Parts[0]; var l = b.InvRot * (q - b.C);
-                int ax = b.H.X <= b.H.Y && b.H.X <= b.H.Z ? 0 : b.H.Y <= b.H.Z ? 1 : 2;
-                float w = 0;
-                foreach (var (pc, r, a) in Dents)
-                {
-                    float t = 1 - (q - pc).LengthSquared() / (r * r);
-                    if (t <= 0) continue;
-                    var lp = b.InvRot * (pc - b.C);
-                    float seite = ax == 0 ? lp.X : ax == 1 ? lp.Y : lp.Z;
-                    w -= MathF.Sign(seite) * a * t * t;   // Beulenmitte liegt vor der getroffenen Fläche: weg von ihr biegen
-                }
-                if (ax == 0) l.X -= w; else if (ax == 1) l.Y -= w; else l.Z -= w;
-                var e = new Vector3(MathF.Abs(l.X) - b.H.X, MathF.Abs(l.Y) - b.H.Y, MathF.Abs(l.Z) - b.H.Z);
-                var o = new Vector3(MathF.Max(e.X, 0), MathF.Max(e.Y, 0), MathF.Max(e.Z, 0));
-                s = o.Length() + MathF.Min(MathF.Max(e.X, MathF.Max(e.Y, e.Z)), 0);
-            }
+            if (Biegt) s = ShapeSdf(q);   // dünne Platte: die Beule biegt das fertige Netz (Biegung), das Feld bleibt eben
             else
             {
                 s = ShapeSdf(q);
@@ -1011,6 +1011,31 @@ public static class Fracture
             {
                 var qa = q + nrm[i] * 0.02f;   // knapp hinter der Teilgrenze: Nachbar-Mauerwerk, dort ausgebrochen?
                 if (f.Innen(qa) && f.CraterSdf(qa) < h) brk[i] = true;   // erst der billige Hüllentest
+            }
+        }
+        // dünne Blechplatte: jetzt biegen (Punkte verschieben), Normalen der verschobenen Punkte aus den Dreiecken
+        if (f.Biegt)
+        {
+            var schub = new Vector3[verts.Count]; bool any = false;
+            for (int i = 0; i < verts.Count; i++) { schub[i] = f.Biegung(verts[i]); if (schub[i] != Vector3.Zero) any = true; }
+            if (any)
+            {
+                var alt = verts.ToArray();
+                var fn = new Vector3[verts.Count];
+                for (int i = 0; i < verts.Count; i++) verts[i] += schub[i];
+                foreach (var (ta, tb, tc) in triList)
+                {
+                    var n = (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]);
+                    var n0 = (alt[tc] - alt[ta]).Cross(alt[tb] - alt[ta]);
+                    if (n.Dot(n0) < 0) n = -n;   // Umlaufsinn wie vorher
+                    fn[ta] += n; fn[tb] += n; fn[tc] += n;
+                }
+                for (int i = 0; i < verts.Count; i++)
+                    if (schub[i] != Vector3.Zero && !(kantig && brk[i]) && fn[i].LengthSquared() > 1e-14f)
+                    {
+                        var n = fn[i].Normalized();
+                        nrm[i] = n.Dot(nrm[i]) < 0 ? -n : n;
+                    }
             }
         }
         // Wandbruch: ebene heile Flächen ausdünnen (sonst ~10 000 Dreiecke je Lochblock auf glatten Außenflächen, Hordennacht-Budget)

@@ -771,6 +771,15 @@ public static class WandBruch
             zunge.Add((r.N, r.Flaeche + 0.05f)); zunge.Add((-r.N, -(r.Flaeche - r.Dicke - 0.05f)));
             l.Add(Vielflach(zunge, lo, hi));
         }
+        // Lappen zwischen den Rissen biegen in Schlagrichtung auf (aufgerissenes Blech statt Ausschnitt): je Lappen eine Beule am Lochrand.
+        // Dünne Platten biegen das fertige Netz (Fracture.Field.Biegung), Vollblöcke bekommen nur eine flache Delle.
+        for (int i = 0; i < nz; i++)
+        {
+            float th = (i + 0.5f) / nz * MathF.Tau + (z.Next() - 0.5f) * 0.4f;
+            var d = r.U * MathF.Cos(th) + r.V * MathF.Sin(th);
+            float rad = rf * umriss.Faktor(th) * (0.75f + 0.2f * z.Next()), rb = rf * (0.45f + 0.2f * z.Next());
+            l.Dellen.Add((pc + d * rad + r.N * rf * 0.1f, rb, MathF.Min(0.12f, rb * 0.5f) * (0.6f + 0.4f * z.Next())));
+        }
         l.Min = l.Min.Min(pc - Vector3.One * rf * 2.5f); l.Max = l.Max.Max(pc + Vector3.One * rf * 2.5f);
     }
 
