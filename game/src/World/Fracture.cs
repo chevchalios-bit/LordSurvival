@@ -188,12 +188,21 @@ public static class Fracture
             float s;
             if (Dents.Count > 0 && EigeneFugen && Parts.Count == 1 && Parts[0].IsBox)
             {
-                // Wandbruch, dünne Platte: die Delle drückt nur Vorder-/Rückseite ein (dünnste Achse), die Seitenkanten bleiben an der
-                // Blockgrenze. Vorher zog sie die ganze Platte zusammen → Spalt zum Nachbarblock (bis 3,6 cm).
+                // Wandbruch, dünne Platte (Blech-Wandset): die Beule BIEGT die Platte (beide Seiten wandern gemeinsam in Schlagrichtung),
+                // statt sie auszudünnen; die Seitenkanten bleiben an der Blockgrenze (vorher Spalt zum Nachbarblock bis 3,6 cm).
                 var b = Parts[0]; var l = b.InvRot * (q - b.C);
+                int ax = b.H.X <= b.H.Y && b.H.X <= b.H.Z ? 0 : b.H.Y <= b.H.Z ? 1 : 2;
+                float w = 0;
+                foreach (var (pc, r, a) in Dents)
+                {
+                    float t = 1 - (q - pc).LengthSquared() / (r * r);
+                    if (t <= 0) continue;
+                    var lp = b.InvRot * (pc - b.C);
+                    float seite = ax == 0 ? lp.X : ax == 1 ? lp.Y : lp.Z;
+                    w -= MathF.Sign(seite) * a * t * t;   // Beulenmitte liegt vor der getroffenen Fläche: weg von ihr biegen
+                }
+                if (ax == 0) l.X -= w; else if (ax == 1) l.Y -= w; else l.Z -= w;
                 var e = new Vector3(MathF.Abs(l.X) - b.H.X, MathF.Abs(l.Y) - b.H.Y, MathF.Abs(l.Z) - b.H.Z);
-                float d = Dent(q);
-                if (b.H.X <= b.H.Y && b.H.X <= b.H.Z) e.X += d; else if (b.H.Y <= b.H.Z) e.Y += d; else e.Z += d;
                 var o = new Vector3(MathF.Max(e.X, 0), MathF.Max(e.Y, 0), MathF.Max(e.Z, 0));
                 s = o.Length() + MathF.Min(MathF.Max(e.X, MathF.Max(e.Y, e.Z)), 0);
             }

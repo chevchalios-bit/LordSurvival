@@ -293,6 +293,13 @@ public sealed partial class Structure
         f.MinFeature = MathF.Min(f.MinFeature, kind == Fracture.Break.Ziegel ? 0.13f : 0.16f);
         // dünne Platten (Holz-Wandset 4 cm): Gitter ≤ Dicke/0,9, sonst rasten Vorder- und Rückseite auf dieselbe Ebene, die Volumensicherung
         // nimmt das Einrasten zurück und die Ränder bleiben 1,5–3 cm eingezogen (Spalt zwischen den Blockreihen).
+        if (p.Kind == PieceKind.Box && f.Dents.Count > 0)
+        {
+            // gebogenes Blech ragt aus der Blockhülle: Gitter entlang der dünnen Achse um die Beulentiefe erweitern
+            float tief = 0; foreach (var d in f.Dents) tief = MathF.Max(tief, d.a);
+            var ach = p.S.X <= p.S.Y && p.S.X <= p.S.Z ? p.Rot.Column0 : p.S.Y <= p.S.Z ? p.Rot.Column1 : p.Rot.Column2;
+            var ext = ach.Abs() * tief * 1.2f; f.Min -= ext; f.Max += ext;
+        }
         if (p.Kind == PieceKind.Box) f.MinFeature = MathF.Min(f.MinFeature, 2.5f * MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)));
         // Der Schaden IST das Loch: keine Schadensstufe des Shaders (Kantenabplatzer an jeder Blockgrenze → Rillen im Raster)
         col.A = 1f;
