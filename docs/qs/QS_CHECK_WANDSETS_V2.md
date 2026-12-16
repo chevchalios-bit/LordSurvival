@@ -209,3 +209,9 @@ Spielnachweis: `scenes/vorschau/fb_k1|k2|s1|s2.tscn`, Bilder `bilder_wandsets_v3
 - Leistung: <= 9 verschiedene Materialien je Block (Laibung 1, Rahmen, Rahmen senkrecht, Griff, Dichtung, Glas, ggf. Riss/Brett); Flaechen 6-8 statisch, bis 13 (Einfluegel) bzw. 20 (Zweifluegel) mit Fluegel-Knoten. Vorher/Nachher im Spiel (Release) steht aus.
 - Offen: Ziegelverband-Fugenbild gegenueber Nachbar-Geometrie auf 0,125 m Versatz pruefen, Putzwand/Holzwand als Laibung, Aufruf im Gebaeudebau, Echtfoto-Tafel (Download braucht Lords ausdrueckliches Ja im Chat), Schaufenster. Selbstnote 6,5, nicht freigegeben.
 Master v19 Kap. 04d/13d.
+
+## Nachtrag v21 (16.12.) – Nacharbeit Fensterblock nach Pruefung 6 (Master v19 Kap. 04d/13d)
+- P1 Lagenphase: Klinker-Laibung/Aussenflaeche im Shader jetzt mit dem Raster der Wandgeometrie (p21: Stein beginnt an der Zellkante, 0,24 von 0,25 m, Lage 1/12 m mit 5 mm Fuge, jede 2. Lage 0,125 versetzt); Steinfoto ohne hellen Randsaum, Moertelfuge flach (Normal/Rauheit/AO neutral). Im Bild `fensterblock_klinker_heil_eng.png` laufen die Lagen an der Blockkante ohne Versatz in die Nachbarwand.
+- Glasscherben: duenne Platten (4,5 mm) aus gruenlich durchscheinendem Glas mit gruener Bruchkante, auf der Bank kleine Prismen. PVC-Profil: eigene Textur (Rundung, Dichtungs-/Glasleistenrille, Vergilbung, Schmutz in den Ecken und unten).
+- Tests NeueBloeckeTest + MusterhausTest 43/43.
+- Noch offen aus der Pruefung: echter Eckverband (Kopf-/Laeufer) und Sturz (Grenadierschicht/Betonsturz) in der Klinker-Laibung, Rollschicht-Bank mit Tropfkante. Der helle Rahmen im Fernbild ist der Mortel der Nachbarwand (gleiche Farbe wie dort), nicht mehr ein eigener Rand. Weiter mit Schaufenstern 2x2/3x2/4x3. Selbstnote 6,5.

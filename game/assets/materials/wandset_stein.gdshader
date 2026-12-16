@@ -133,11 +133,13 @@ void fragment() {
 		int idx;
 		if (h < dark_share && n_dark > 0) { idx = n_norm + min(int(h2 * float(n_dark)), n_dark - 1); }
 		else { idx = min(int(h2 * float(n_norm)), n_norm - 1); }
-		float fx = (lx * 0.25 - 0.005) / 0.24;
-		float fy = (ly / 12.0 - 0.00615) / 0.071;
+		// gleiche Lage wie die Wandgeometrie (p21): Stein beginnt an der Zellkante (0,24 von 0,25 m), Lage 1/12 m mit 5 mm Fuge oben und unten
+		float fx = lx * 0.25 / 0.24;
+		float fy = (ly / 12.0 - 0.005) / (1.0 / 12.0 - 0.01);
 		laib_mort = (fx < 0.0 || fx > 1.0 || fy < 0.0 || fy > 1.0) ? 1.0 : 0.0;
 		vec2 nc = vec2(float(idx % per_row), float(idx / per_row)) * cell_px;
-		uv = (nc + vec2(4.0 + clamp(fx, 0.0, 1.0) * 256.0, 4.0 + (1.0 - clamp(fy, 0.0, 1.0)) * 80.0)) / atlas_px;
+		// Randsaum des Steinfotos (helle Kante) weglassen: Ausschnitt 4 % nach innen
+		uv = (nc + vec2(4.0 + (0.04 + clamp(fx, 0.0, 1.0) * 0.92) * 256.0, 4.0 + (0.06 + (1.0 - clamp(fy, 0.0, 1.0)) * 0.88) * 80.0)) / atlas_px;
 		uvw = vec2(u, v);
 	}
 	vec2 dx = dFdx(UV);
@@ -175,7 +177,7 @@ void fragment() {
 		rueck_ton = clamp(1.0 + (l0 - lb) * 1.6, 0.8, 1.2);
 	}
 	vec3 col_ = textureGrad(alb, uv, dx, dy).rgb;
-	if (laib_mort > 0.5) col_ = vec3(0.30, 0.28, 0.24) * (0.85 + 0.3 * h31(floor(wpos * 40.0)));      // Moertelfuge der Klinker-Laibung
+	if (laib_mort > 0.5) col_ = vec3(0.36, 0.34, 0.31) * (0.85 + 0.3 * h31(floor(wpos * 40.0)));      // Moertelfuge der Klinker-Laibung
 	if (ist_kachel > 0.5 && tile_nv > 1) {
 		// Anti-Kachel: zweite Probe der Grundkachel in Weltkoordinaten (anderer Massstab, gedreht) -> grosse Hell-/Dunkelstruktur ohne Blockraster
 		vec3 an = abs(wnrm);
@@ -323,5 +325,6 @@ void fragment() {
 	AO = ist_rueck > 0.5 ? mix(1.0, o.r, 0.3) : o.r;
 	ROUGHNESS = ist_rueck > 0.5 ? max(0.88, clamp(o.g + rgh_add, 0.2, 1.0)) : clamp(o.g + rgh_add, 0.2, 1.0);
 	METALLIC = ist_rueck > 0.5 ? 0.0 : o.b;
+	if (laib_mort > 0.5) { NORMAL_MAP = vec3(0.5, 0.5, 1.0); ROUGHNESS = 0.95; METALLIC = 0.0; AO = 0.8; }
 	SPECULAR = ist_rueck > 0.5 ? 0.25 : 0.5;
 }

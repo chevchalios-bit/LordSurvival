@@ -72,6 +72,34 @@ def holzlack(verw, vertikal, farbe=None):
     _hl[key] = m; return m
 
 
+_pv = {}
+def pvcprofil(verw, vertikal):
+    """Weisses Kunststoffprofil: gerundete Kammerflaeche (heller Mittelstreifen, dunklere Raender), feine Dichtungs-/Glasleistenrille, leichte Vergilbung,
+    in den Ecken (u-Enden) und unten Schmutz; verwittert: staerker gelb, Schlieren."""
+    key = (verw, vertikal)
+    if key in _pv: return _pv[key]
+    n = 256; rng = np.random.default_rng(311 + int(verw) * 9)
+    v = np.linspace(0, 1, n)[:, None] * np.ones((1, n)); u = np.linspace(0, 1, n)[None, :] * np.ones((n, 1))
+    rund = 1.0 - 0.10 * (2 * np.abs(v - 0.5)) ** 2
+    rille = np.exp(-((v - 0.2) / 0.012) ** 2) + np.exp(-((v - 0.8) / 0.012) ** 2)
+    sp = _noise(rng, n, 40) * 0.5 + _noise(rng, n, 9) * 0.5
+    ende = np.clip(1.0 - np.minimum(u, 1 - u) / 0.10, 0, 1) ** 2
+    gelb = (0.10 if not verw else 0.25) * (_noise(rng, n, 6) * 0.6 + 0.4) + ende * (0.10 if not verw else 0.15)
+    sm = ende * 0.12 + (np.linspace(0, 1, n)[:, None] ** 4) * (0.05 if not verw else 0.10) + _noise(rng, n, 14) * (0.03 if not verw else 0.05)
+    base = np.stack([np.full((n, n), 240.0), np.full((n, n), 238.0), np.full((n, n), 232.0)], -1) * rund[..., None]
+    base = base * (1 - gelb[..., None] * np.array((0.05, 0.12, 0.45))[None, None]) 
+    base = base * (1 - sm[..., None] * 0.8) * (1 - rille[..., None] * 0.35) * (0.97 + 0.04 * sp[..., None])
+    h = rund * 0.5 - rille * 0.8
+    dx = np.gradient(h, axis=1); dy = np.gradient(h, axis=0)
+    nrm = np.stack([128 - dx * 90, 128 + dy * 90, np.full((n, n), 255.0)], -1)
+    orm = np.stack([np.full((n, n), 255.0) * (1 - rille * 0.5), np.full((n, n), 150.0 + 60 * sm), np.zeros((n, n))], -1)
+    arrs = (base, nrm, orm)
+    if vertikal: arrs = tuple(np.transpose(x, (1, 0, 2)) for x in arrs)
+    nm = "ls_pvcprofil_%s_%s" % ("alt" if verw else "neu", "v" if vertikal else "h")
+    m = Mat(nm, nm, custom=(_f(arrs[0]), _f(arrs[1]), _f(arrs[2])), metal=1.0, rough=1.0)
+    _pv[key] = m; return m
+
+
 def glas(schmutz, seed=0):
     """Glas je Seed anders: Randdreck in 1-2 Ecken, einzelne Regenlaufspuren, Fingerabdruecke, Flecken; ORM: sauber glatt, schmutzig rauh."""
     key = (round(schmutz, 2), seed)
@@ -112,7 +140,7 @@ def mats(material, zust, seed=0):
     elif material == "holz":
         M["RAHMEN"] = holzlack(verw, False); M["RAHMEN_V"] = holzlack(verw, True)
     else:
-        M["RAHMEN"] = C.flach((212, 204, 182) if verw else (236, 236, 232), "ls_pvc_" + ("vergilbt" if verw else "weiss"), 0.58 if verw else 0.42)
+        M["RAHMEN"] = pvcprofil(verw, False); M["RAHMEN_V"] = pvcprofil(verw, True)
     M["BESCHLAG"] = C.flach((188, 190, 194), "ls_griff_edelstahl", 0.32, 0.9)
     M["DICHT"] = C.flach((30, 30, 32), "ls_fensterdichtung", 0.8)
     M["FUGE"] = M["DICHT"]
@@ -120,6 +148,8 @@ def mats(material, zust, seed=0):
     M["BRETT"] = C.mat("Planks040", 0.5, "verwittert", tint=(176, 146, 112), name="ls_fenster_brett", strength=0.9)
     M["GLAS"] = glas({"heil": 0.12, "verschmutzt": 0.75, "gesprungen": 0.5, "zerbrochen": 0.6, "zugenagelt": 0.7, "ausgerissen": 0.7}[zust], seed=seed)
     M["RISS"] = C.flach((214, 226, 230), "ls_glasriss", 0.2)
+    M["SCHERBE"] = C.flach((176, 206, 196), "ls_glasscherbe", 0.08); M["SCHERBE"].alpha = 0.42; M["SCHERBE"].double = True
+    M["SKANTE"] = C.flach((96, 150, 128), "ls_glaskante", 0.12)
     import copy
     for k in list(M):
         c = copy.copy(M[k]); c.noatlas = True; M[k] = c      # Einbauteil: nicht in den Wandset-Atlas, nicht nach Seiten teilen
@@ -220,11 +250,14 @@ def scherben(m, M, x0, x1, y0, y1, rng, dichte=1.0, sill_y=None, sill_z=(0.25, 0
     """Wenige grosse, unregelmaessige Glasreste in 2-3 Ecken (gezackte Innenkante), kleine Splitter am Rand; Scherben liegen auf der Bank."""
     G = M["GLAS"]; z = 0.006
     w, h = x1 - x0, y1 - y0
-    def fan(pts, zz):
+    SC = M["SCHERBE"]; SK = M["SKANTE"]
+    def fan(pts, zz, dick=0.0045):
+        """Scherbe als dünne Platte: Vorder-/Rückfläche (leicht grünlich, durchscheinend) + Kantenstreifen mit grünlicher Bruchkante."""
         c = np.mean(pts, axis=0)
         for k in range(len(pts)):
             a = pts[k]; b = pts[(k + 1) % len(pts)]
-            m.tri(G, (a[0], a[1], zz), (b[0], b[1], zz), (c[0], c[1], zz), hint=(0, 0, 1)); m.tri(G, (a[0], a[1], zz), (c[0], c[1], zz), (b[0], b[1], zz), hint=(0, 0, -1))
+            m.tri(SC, (a[0], a[1], zz), (b[0], b[1], zz), (c[0], c[1], zz), hint=(0, 0, 1)); m.tri(SC, (a[0], a[1], zz + dick), (c[0], c[1], zz + dick), (b[0], b[1], zz + dick), hint=(0, 0, -1))
+            m.tri(SK, (a[0], a[1], zz), (b[0], b[1], zz), (b[0], b[1], zz + dick)); m.tri(SK, (a[0], a[1], zz), (b[0], b[1], zz + dick), (a[0], a[1], zz + dick))
     ecken = [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]
     for k in rng.permutation(4)[:int(rng.integers(2, 4))]:
         cx, cy, sx, sy = ecken[k]; a = rng.uniform(0.12, 0.34) * min(w, h * 1.2) * dichte; b = rng.uniform(0.12, 0.34) * min(w, h * 1.2) * dichte
@@ -248,7 +281,12 @@ def scherben(m, M, x0, x1, y0, y1, rng, dichte=1.0, sill_y=None, sill_z=(0.25, 0
     for _ in range(int(7 * dichte)):  # Scherben auf der Fensterbank (aussen/innen)
         cx = rng.uniform(x0 + 0.03, x1 - 0.03); cz = rng.uniform(*sill_z) * rng.choice([1, 1, -0.6]); a = rng.random() * 6.28; s_ = rng.uniform(0.012, 0.05)
         pts = [(cx + s_ * math.cos(a + q * 2.2) * rng.uniform(0.6, 1.3), sy_ + 0.002, cz + s_ * math.sin(a + q * 2.2) * rng.uniform(0.6, 1.3)) for q in range(3)]
-        m.tri(G, pts[0], pts[1], pts[2], hint=(0, 1, 0)); m.tri(G, pts[0], pts[2], pts[1], hint=(0, -1, 0))
+        up = (0, 0.004, 0)
+        top = [tuple(np.add(q, up)) for q in pts]
+        m.tri(SC, pts[0], pts[2], pts[1], hint=(0, -1, 0)); m.tri(SC, top[0], top[1], top[2], hint=(0, 1, 0))
+        for k in range(3):
+            a_, b_ = pts[k], pts[(k + 1) % 3]; at, bt = top[k], top[(k + 1) % 3]
+            m.tri(SK, a_, b_, bt); m.tri(SK, a_, bt, at)
 
 
 def bretter(m, M, x0, x1, y0, y1, rng, n=3):
