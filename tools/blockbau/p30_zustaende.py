@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p36_beweglich as BW
 from mathutils import Vector, Matrix
 
+OPT = {}   # Auftragsoptionen fuer verwittern (kante: "pointiness" | "bevel")
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
     "heil": (0.0, 0.0, 0.0, 0.0),
     "verwittert": (0.30, 0.40, 0.0, 0.0),
@@ -205,7 +206,7 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         # Masken: grobe Flecken (Objektraum, Seed), Hohlraum-AO, Kanten (Pointiness), Bodenzone
         tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (seed * 3.1, seed * 1.7, seed * 0.9)
         L.new(tc.outputs["Object"], mp.inputs["Vector"])
-        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 4.5; nz.inputs["Detail"].default_value = 12; nz.inputs["Roughness"].default_value = 0.62
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 12; nz.inputs["Roughness"].default_value = 0.62
         L.new(mp.outputs["Vector"], nz.inputs["Vector"])
         ao = N.new("ShaderNodeAmbientOcclusion"); ao.samples = 8; ao.inputs["Distance"].default_value = 0.06
         geo = N.new("ShaderNodeNewGeometry")
@@ -214,9 +215,17 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         inv_ao = N.new("ShaderNodeMath"); inv_ao.operation = "SUBTRACT"; inv_ao.inputs[0].default_value = 1.0
         L.new(ao.outputs["AO"], inv_ao.inputs[1])
         kante = N.new("ShaderNodeMath"); kante.operation = "MULTIPLY_ADD"; kante.inputs[1].default_value = 2.8; kante.inputs[2].default_value = -1.32
-        L.new(geo.outputs["Pointiness"], kante.inputs[0])
-        k2 = N.new("ShaderNodeMath"); k2.operation = "ADD"; L.new(inv_ao.outputs[0], k2.inputs[0]); L.new(kante.outputs[0], k2.inputs[1])
-        nzw = N.new("ShaderNodeMath"); nzw.operation = "MULTIPLY"; nzw.inputs[1].default_value = 0.6   # Rauschen nur Aufbruch, Kanten/Hohlraeume fuehren
+        if OPT.get("kante") == "bevel":   # Scans mit grossen Flaechen aus wenigen Punkten: Pointiness verschmiert ueber die ganze Flaeche
+            bv = N.new("ShaderNodeBevel"); bv.samples = 8; bv.inputs["Radius"].default_value = 0.012
+            dp = N.new("ShaderNodeVectorMath"); dp.operation = "DOT_PRODUCT"; L.new(bv.outputs["Normal"], dp.inputs[0]); L.new(geo.outputs["Normal"], dp.inputs[1])
+            kv = N.new("ShaderNodeMath"); kv.operation = "MULTIPLY_ADD"; kv.inputs[1].default_value = -6.0; kv.inputs[2].default_value = 6.0 + 0.47
+            L.new(dp.outputs["Value"], kv.inputs[0]); L.new(kv.outputs[0], kante.inputs[0])   # (1-dot)*6 + 0,47 -> flach 0,47 = wie Pointiness 0,5
+        else:
+            L.new(geo.outputs["Pointiness"], kante.inputs[0])
+        # Spielbefund BB1 16.12. (Kuehlschrank weisse Inseln): Hohlraum-AO nur halb gewichtet, sonst liegt die Maske auf ganzen Flaechen
+        aoh = N.new("ShaderNodeMath"); aoh.operation = "MULTIPLY"; aoh.inputs[1].default_value = 0.5; L.new(inv_ao.outputs[0], aoh.inputs[0])
+        k2 = N.new("ShaderNodeMath"); k2.operation = "ADD"; L.new(aoh.outputs[0], k2.inputs[0]); L.new(kante.outputs[0], k2.inputs[1])
+        nzw = N.new("ShaderNodeMath"); nzw.operation = "MULTIPLY"; nzw.inputs[1].default_value = 0.45   # Rauschen nur Aufbruch, Kanten/Hohlraeume fuehren
         L.new(nz.outputs["Fac"], nzw.inputs[0]); L.new(nzw.outputs[0], add.inputs[0]); L.new(k2.outputs[0], add.inputs[1])
         hell = N.new("ShaderNodeRGBToBW"); L.new(img_a.outputs["Color"], hell.inputs[0])
         gummi = N.new("ShaderNodeMapRange"); gummi.inputs["From Min"].default_value = 0.025; gummi.inputs["From Max"].default_value = 0.07
@@ -246,16 +255,16 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         rr = _rost_tex(nt, rost_ordner, "rough.jpg", 2.0, farbe=False)
         mixc = N.new("ShaderNodeMix"); mixc.data_type = "RGBA"; mixc.blend_type = "MIX"
         L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6])
-        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte", "schild_", "beton", "akzent"))
+        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte", "schild_", "beton", "akzent", "verbund"))
         if rostbar:
             # Rost dunkelbraun statt orange; davor abgeplatzter Lack mit grauer Grundierung (breiterer Rand um den Rost)
             rd = N.new("ShaderNodeMix"); rd.data_type = "RGBA"; rd.blend_type = "MULTIPLY"; rd.inputs["Factor"].default_value = 1.0
-            L.new(rt.outputs["Color"], rd.inputs[6]); rd.inputs[7].default_value = (0.58, 0.47, 0.40, 1.0)
+            L.new(rt.outputs["Color"], rd.inputs[6]); rd.inputs[7].default_value = (0.42, 0.31, 0.24, 1.0)   # dunkelbraun (BB1: Lagerwagen zu orange)
             L.new(rd.outputs[2], mixc.inputs[7])
             rp2 = N.new("ShaderNodeValToRGB"); L.new(addg.outputs[0], rp2.inputs["Fac"])
-            rp2.color_ramp.elements[0].position = max(0.0, rp.color_ramp.elements[0].position - 0.07); rp2.color_ramp.elements[1].position = rp2.color_ramp.elements[0].position + 0.02
+            rp2.color_ramp.elements[0].position = max(0.0, rp.color_ramp.elements[0].position - 0.025); rp2.color_ramp.elements[1].position = rp2.color_ramp.elements[0].position + 0.02
             prim = N.new("ShaderNodeMix"); prim.data_type = "RGBA"; prim.blend_type = "MIX"
-            L.new(rp2.outputs["Color"], prim.inputs["Factor"]); L.new(img_a.outputs["Color"], prim.inputs[6]); prim.inputs[7].default_value = (0.13, 0.13, 0.12, 1.0)   # Grundierung grau (linear)
+            L.new(rp2.outputs["Color"], prim.inputs["Factor"]); L.new(img_a.outputs["Color"], prim.inputs[6]); prim.inputs[7].default_value = (0.05, 0.045, 0.04, 1.0)   # Grundierung dunkelgrau (linear; 0,13 wirkte im Spiel weiss-fleckig)
             L.new(prim.outputs[2], mixc.inputs[6])
         else:   # Holz/Kunststoff rosten nicht: vergraut, nachgedunkelt, ausgeblichen statt Rost
             alt_f = N.new("ShaderNodeMix"); alt_f.data_type = "RGBA"; alt_f.blend_type = "MULTIPLY"; alt_f.inputs["Factor"].default_value = 1.0
@@ -488,7 +497,7 @@ def main(auftrag):
     ergebnis = {}
     for i, z in enumerate(a.get("zustaende", ["heil", "verwittert", "beschaedigt", "zerstoert"])):
         reset()
-        KOLL_QUELLE[0] = bool(a.get("kollision_quelle"))
+        KOLL_QUELLE[0] = bool(a.get("kollision_quelle")); OPT["kante"] = a.get("kante", "pointiness")
         ob = laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
         massstab(ob, a.get("skala", 1.0), a.get("zellen"))
         dezimieren(ob, a.get("ziel_dreiecke", 20000))
@@ -500,8 +509,10 @@ def main(auftrag):
         verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
         dellen(ob, STUFE[z][2], seed, a.get("dellen", 1.0))
         ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0), {"zerstoert": 0.30}.get(z, 0), seed)
-        neigen(ob, STUFE[z][3], seed, umkippen=(z == "umgekippt"))
+        neigen(ob, STUFE[z][3] * a.get("neigen", 1.0), seed, umkippen=(z == "umgekippt"))
         if z != "umgekippt": raster_halten(ob, fp)
+        if a.get("z_versatz"):   # haengende Bloecke (Deckenleuchten): Unterkante wie im heilen Block, nicht auf den Zellboden
+            ob.data.transform(Matrix.Translation((0, 0, a["z_versatz"])))
         bid = a["id"] + ("" if z == "heil" else "_" + z)
         pfad, masse, knoten = exportieren(ob, bid, a["aus"], beweglich=z in ("heil", "verwittert", "beschaedigt"))
         ergebnis[bid] = {"pfad": pfad, "masse_m": masse, "zustand": z}

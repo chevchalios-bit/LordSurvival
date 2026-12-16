@@ -26,6 +26,7 @@ REGELN = [
     ("werkzeugkiste", "container", 8, "werkstatt_werkzeug"),
     ("schweisswagen", "container", 9, "werkstatt_schweissen"),
     ("regal", "container", 24, "werkstatt_lager"),
+    ("elektroherd", "container", 8, "kueche"),   # Backofen (Tuer klappt nach unten) + Schublade, Audit C6
     ("kanister", "container", 4, "treibstoff"),
     ("fass_", "container", 6, "fass"),
     ("hebebuehne", "station", 0, None),   # Fahrzeug-Wartung (Master v19 Kap. Fahrzeuge), animiert hub_n
@@ -33,7 +34,7 @@ REGELN = [
 ]
 ZERSTOERT_SLOTS = 0.5   # zerstoerte Behaelter: halbe Slotzahl (Fach/Tuer weg), umgekippt bleibt voll
 
-ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
+ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen", "ls_block_werkzeugwagen_gruen_1x1", "ls_block_hallenleuchte_haengend_1x1", "ls_block_hallenleuchte_haengend_1x1_abgehaengt", "ls_block_hallenleuchte_haengend_1x1_zerbrochen", "ls_block_elektroherd_1x1"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
 EIGENBAU = ("werkbank", "kassentheke", "kuehlschrank", "eistruhe", "ladenregal", "hebebuehne_2saeulen", "preismast", "preisstele", "schild_")
 
 
