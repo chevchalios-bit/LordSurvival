@@ -19,6 +19,7 @@ REGELN = [
     ("kuehlschrank", "container", 18, "laden_kuehlung"),
     ("eistruhe", "container", 20, "laden_tiefkuehl"),
     ("ladenregal", "container", 24, "laden_regal"),
+    ("werkbank_rostig", "station", 0, None),          # Original: offener Tisch ohne Schublade (Lord 18:44), Station ohne Stauraum
     ("werkbank", "station", 24, "werkstatt_werkzeug"),
     ("lagerwagen", "container", 30, "werkstatt_lager"),
     ("werkzeugwagen", "container", 20, "werkstatt_werkzeug"),
@@ -141,6 +142,8 @@ def alle_nachziehen(repo):
     ip = os.path.join(repo, "game/assets/neue_bloecke/zugaenge_bb3.json"); idx = json.load(open(ip, encoding="utf-8"))
     for bid, t in idx["teile"].items():
         f, slots, beute = funktion(bid)
+        if not slots and f != "container" and t.pop("container", None) is not None:   # Regel ohne Stauraum (z. B. Werkbank rostig) -> altes Feld weg
+            pass
         if slots and "container" not in t:
             t["container"] = {"slots": max(1, int(slots * (ZERSTOERT_SLOTS if t.get("zustand") == "zerstoert" else 1))), "beute": beute}
             if t.get("funktion") in (None, "statisch"): t["funktion"] = "container"

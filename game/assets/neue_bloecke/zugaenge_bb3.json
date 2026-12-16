@@ -11488,11 +11488,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11517,11 +11513,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11546,11 +11538,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11575,11 +11563,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11604,11 +11588,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11633,11 +11613,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11662,11 +11638,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11693,10 +11665,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11721,11 +11689,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11750,11 +11714,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11781,10 +11741,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11809,11 +11765,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11838,11 +11790,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11869,10 +11817,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11897,11 +11841,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11926,11 +11866,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -11957,10 +11893,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11985,11 +11917,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -12014,11 +11942,7 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "an",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
+    "standard": "aus",
     "defekt": false
    },
    "spezial": "tanken"
@@ -12045,10 +11969,6 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
-    "materialien": [
-     "schild_zs_display",
-     "schild_zs_topper"
-    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -12765,26 +12685,13 @@
   "ls_block_werkbank_rostig_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_beschaedigt.glb",
    "masse_m": [
-    0.998,
-    0.851,
+    0.995,
+    0.849,
     0.76
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
    "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
-   "container": {
-    "slots": 24,
-    "beute": "werkstatt_werkzeug"
-   },
-   "animiert": {
-    "clips": [
-     "open",
-     "close"
-    ],
-    "knoten": [
-     "schublade_1"
-    ]
-   },
    "station": {
     "art": "werkbank",
     "stufe": 1
@@ -12795,24 +12702,11 @@
    "masse_m": [
     0.98,
     0.831,
-    0.746
+    0.74
    ],
    "zustand": "heil",
    "funktion": "station",
    "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
-   "container": {
-    "slots": 24,
-    "beute": "werkstatt_werkzeug"
-   },
-   "animiert": {
-    "clips": [
-     "open",
-     "close"
-    ],
-    "knoten": [
-     "schublade_1"
-    ]
-   },
    "ersetzt_bestand": true,
    "station": {
     "art": "werkbank",
@@ -12824,24 +12718,11 @@
    "masse_m": [
     0.98,
     0.831,
-    0.746
+    0.74
    ],
    "zustand": "verwittert",
    "funktion": "station",
    "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
-   "container": {
-    "slots": 24,
-    "beute": "werkstatt_werkzeug"
-   },
-   "animiert": {
-    "clips": [
-     "open",
-     "close"
-    ],
-    "knoten": [
-     "schublade_1"
-    ]
-   },
    "station": {
     "art": "werkbank",
     "stufe": 1
@@ -12852,15 +12733,11 @@
    "masse_m": [
     1.0,
     0.893,
-    0.958
+    0.982
    ],
    "zustand": "zerstoert",
    "funktion": "station",
    "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
-   "container": {
-    "slots": 12,
-    "beute": "werkstatt_werkzeug"
-   },
    "station": {
     "art": "werkbank",
     "stufe": 1

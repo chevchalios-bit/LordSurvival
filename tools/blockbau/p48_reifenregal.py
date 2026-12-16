@@ -109,19 +109,19 @@ def regal():
                 o = bpy.context.object; o.data.materials.append(zn); B.obs.append(o)
         for y in (-0.12, 0.12):
             stab(B, zn, (-XR + 0.03, y, z + 0.01), (XR - 0.03, y, z + 0.01), 0.034)
-    # Oben (BB1 18:01 "mehr Charakter"): 5 Reifen stehend in verschiedenen Groessen/Drehlagen, rechts 3 liegend gestapelt
+    # Oben wie Original (Lord 18:44 Merkmalliste): 7 Reifen stehend dicht an dicht ueber die ganze Breite,
+    # gleiche Groesse mit kleiner Streuung, je eigene Drehlage (anderes Profilbild)
     import random
     r = random.Random(48)
-    for k, dm in enumerate((0.64, 0.60, 0.66, 0.58, 0.62)):
-        x = -0.78 + k * 0.215 + r.uniform(-0.012, 0.012)
-        K.ph_modell(B, "old_tyre", dm, (x, r.uniform(-0.04, 0.04), 1.05 + 0.025), drehung=math.pi / 2 + r.uniform(-0.09, 0.09))
-        o = B.obs[-1]; c = Vector((x, 0, 1.075 + dm / 2))   # um die eigene Achse drehen -> anderes Profilbild je Reifen
-        o.data.transform(__import__("mathutils").Matrix.Translation(c) @ __import__("mathutils").Matrix.Rotation(r.uniform(0, 6.28), 4, "X") @ __import__("mathutils").Matrix.Translation(-c))
-    for k in range(3):   # liegender Stapel, leicht versetzt
-        bpy.ops.object.select_all(action="DESELECT")
-        K.ph_modell(B, "old_tyre", 0.60, (0.0, 0.0, 0.0))
-        o = B.obs[-1]; M = __import__("mathutils").Matrix
-        o.data.transform(M.Translation((0.55 + r.uniform(-0.02, 0.02), r.uniform(-0.02, 0.02), 1.075 + 0.085 + k * 0.172)) @ M.Rotation(r.uniform(0, 6.28), 4, "Z") @ M.Rotation(math.pi / 2, 4, "X") @ M.Translation((0, 0, -0.30)))
+    M = __import__("mathutils").Matrix
+    for k, dm in enumerate((0.62, 0.63, 0.61, 0.62, 0.64, 0.62, 0.61)):
+        x = -0.75 + k * 0.25 + r.uniform(-0.008, 0.008)
+        K.ph_modell(B, "old_tyre", dm, (x, r.uniform(-0.03, 0.03), 1.05 + 0.025), drehung=math.pi / 2 + r.uniform(-0.06, 0.06))
+        o = B.obs[-1]; c = Vector((x, 0, 1.075 + dm / 2))
+        o.data.transform(M.Translation(c) @ M.Rotation(r.uniform(0, 6.28), 4, "X") @ M.Translation(-c))
+    # Oberer Abschluss wie Original: verzinkte Traverse vorn/hinten auf Steherhoehe
+    for y in (YF, YB):
+        B.box(zn, -XR + 0.03, XR - 0.03, y - 0.025, y + 0.025, H_ - 0.10, H_ - 0.005, fase=0.003)
     # Unten: 3 Kompletraeder (Reifen + Alufelge), Sichtseite vorn, leicht gegen die Rueckwand gelehnt
     for k, x in enumerate((-0.605, 0.0, 0.605)):   # 0,60 m Raddurchmesser, 5 mm Luft zwischen den Raedern
         K.ph_modell(B, "old_tyre", 0.60, (x, -0.02, 0.21))
