@@ -40,8 +40,8 @@ def mats(zust):
     verw = zust != "heil"; d = 1.0 if not verw else 0.86
     M = {}
     for k, (scan, kachel, n, amp) in BLECHE.items():
-        M[k] = PH.mat(scan, kachel, name="ls_zaun_blech_%s%s" % (k, "_alt" if verw else ""), dunkel=d, n=512,
-                      rost_von="rusty_metal_02" if verw and k in ("verzinkt", "gruen") else None, rost=0.35 if zust == "verwittert" else 0.55)
+        M[k] = PH.mat(scan, kachel, name="ls_zaun_blech_%s%s" % (k, "_alt" if verw else ""), dunkel=d, n=1024,       # 1024 je Kachel (~380-1000 px/m): auch aus 1 m scharf
+                      rost_von="rusty_metal_02" if verw and k in ("verzinkt", "gruen") else None, rost=0.3 if zust == "verwittert" else 0.45, rost_fein=3, rost_ton=0.65)
     M["pfosten"] = PH.mat("rust_coarse_01", 2.2, name="ls_zaun_pfosten_rost", n=256, dunkel=0.9)
     M["riegel"] = PH.mat("metal_plate_02", 2.0, name="ls_zaun_riegel", n=256, dunkel=0.85)
     M["beton"] = PH.mat("../polyhaven_beton_16-12/concrete", 1.5, name="ls_zaun_fuss_beton", n=256)
