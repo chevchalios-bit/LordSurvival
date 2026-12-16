@@ -37,16 +37,17 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 - wb8_beton (ohne Rillen)
 - wb9_hammer_innen_* (Seitenregel)
 - wb10_rakete_* (Stahlbeton, Holz)
+- wb28_beton_sonne_hinten (flache Schale), wb31_beton_haufen (Splitt), wb34_holz_* (Bretter, freie Ausläufer), wb36_ziegel_hinten (Haufen in der Sonne)
 - wb20_risse_* (Treppenrisse Ziegel), wb21_naht_nah (Blockgrenzen im Bruch ohne helle Naht), wb23_haufen_schraeg (Haufen 35 %, gemischte Stückgrößen)
 
 Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 
 ## Tests
-- `WandBruchTest` 8/8: Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung.
+- `WandBruchTest` 9/9 (40 in der Gruppe): Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung, freie Haufen-Ausläufer (ganzer Kegel, Volumen ±35 %, Spielstand-Kennung).
 - `GameDesignTest` R-Z1/R-Z2 (Stahlbeton).
 - Volle Suite (16.12. nachts): 335/336, einziger Fehler VorbildHpTest erwartete Stahlbeton 5000 (Vorbild) – auf Lords eigenen Wert 7500 angepasst, danach grün. Rauchtest: siehe Übergabe.
 
 ## Offen bis 9/10
-Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen auf der Schattenseite noch dunkel und zu gleichförmig, Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
+Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen noch zu regelmäßig oval (Form), Beton-Bruchfacetten auf der Schattenseite fleckig dunkel (keine Umgebungsverdeckung, Gegenprobe LS_AUS=ssao,ssil), Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), LOD ab 25 m, `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
 
 Anschlüsse (ruhende Threads, nicht geweckt): Spiel-Thread (Raketenwerfer, Dynamit, Schuss → `Structure.Einschlag`), Gegner-KI (Zombieschläge), Leistungsprüfer (Hordennacht-Budget), Feuer-Plan.

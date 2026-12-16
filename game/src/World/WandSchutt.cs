@@ -83,7 +83,7 @@ public partial class WandSchutt : Node3D
         const string d = "res://assets/materials/blocks/beton/";
         var ziel = art switch
         {
-            Fracture.Break.Ziegel => new Color(0.55f, 0.36f, 0.29f), Fracture.Break.Holz => new Color(0.42f, 0.34f, 0.25f),
+            Fracture.Break.Ziegel => new Color(0.4f, 0.29f, 0.24f), Fracture.Break.Holz => new Color(0.42f, 0.34f, 0.25f),   // Ziegel: Ziegelmehl mit grauem Mörtelstaub
             Fracture.Break.Metall => new Color(0.45f, 0.42f, 0.39f), _ => new Color(0.52f, 0.53f, 0.54f),
         };
         m = new StandardMaterial3D { AlbedoColor = ziel, Roughness = 1f, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One * 1.6f };
