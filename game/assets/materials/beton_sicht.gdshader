@@ -40,6 +40,7 @@ void fragment() {
 	tx *= 1.0 + fern; ty *= 1.0 + fern;
 	vec3 c = textureGrad(alb, t, tx, ty).rgb;
 	c = mix(c, max(c, textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb * 0.92), 0.6 + 0.25 * fern);      // dunkle Poren daempfen
+	c *= mix(1.0, dot(textureLod(alb, t, 20.0).rgb, vec3(0.333)) / max(dot(textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb, vec3(0.333)), 0.02), 0.75);      // Wolkenflecken des Scans begrenzen
 	vec3 bn = textureGrad(nrm, t, tx, ty).rgb;
 	vec3 o = textureGrad(arm, t, tx, ty).rgb;
 	float px = max(fwidth(wm.x), fwidth(wm.y));

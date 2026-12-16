@@ -3,7 +3,7 @@ Nachbearbeitung der fertigen GLB (Aufruf: python p29_betonkanten.py <assets/neue
 import glob, json, math, os, random, re, struct, sys, zlib
 
 FASE, NAH = 0.011, 0.085
-QUER, LAENGS = (0.008, 0.018, 0.032, 0.05, 0.085), 0.02
+QUER = (0.008, 0.02, 0.038, 0.085)
 EY = lambda x, z: ((0, x, 0.5), (2, z, 0.5))
 
 
@@ -15,19 +15,18 @@ def kanten(form):
 
 
 def abplatzer(seed):
-    r = random.Random(seed); liste = []
-    t = r.uniform(0.12, 0.45)
-    while t < 0.9:
-        liste.append((t, r.uniform(0.035, 0.085), r.uniform(0.022, 0.055), r.random() * 6.3))
-        t += r.uniform(0.45, 0.9)
-    return liste
+    """Hoechstens ein Abplatzer je Kante und Block (im Mittel alle ~1,5 m), 2 bis 4,5 cm tief, je Blockdatei anders."""
+    r = random.Random(seed)
+    if r.random() > 0.65: return []
+    halb = r.uniform(0.04, 0.11)
+    return [(r.uniform(halb + 0.05, 0.95 - halb), halb, r.uniform(0.022, 0.048), r.random() * 6.3)]
 
 
 def schnitt(t, liste):
     c = FASE
     for m, halb, tief, ph in liste:
         d = abs(t - m) / halb
-        if d < 1.0: c = max(c, FASE + tief * (1 - d * d) * (0.75 + 0.25 * math.sin(t * 190 + ph) + 0.15 * math.sin(t * 470 + 2 * ph)))
+        if d < 1.0: c = max(c, FASE + tief * (1 - d * d) * (0.88 + 0.12 * math.sin(t * 90 + ph)))
     return c
 
 
@@ -44,13 +43,13 @@ def verschiebe(p, ks, chips, kern):
 
 
 def nah_dran(p, ks):
-    for a, sa, b, sb, l in ks:
+    for nr, (a, sa, b, sb, l) in enumerate(ks):
         va = 1.0 if a == 1 else 0.5 * sa
         if abs(va - p[a]) < NAH and abs(0.5 * sb - p[b]) < NAH: return True
     return False
 
 
-def schneiden(verts, tris, ks):
+def schneiden(verts, tris, ks, chips):
     """Dreiecke in der Kantenzone an festen Ebenen zerschneiden (quer zur Kante fein, laengs alle 2 cm). Gemeinsame Kanten werden an denselben Punkten
     getrennt, Attribute linear mitgefuehrt; ausserhalb der Zone bleibt alles unveraendert."""
     neu = {}
@@ -78,7 +77,7 @@ def schneiden(verts, tris, ks):
             aus += [q for q in (unten, oben) if len(q) > 2]
         return aus
 
-    for a, sa, b, sb, l in ks:
+    for nr, (a, sa, b, sb, l) in enumerate(ks):
         va = 1.0 if a == 1 else 0.5 * sa; vb = 0.5 * sb
         def zone(vs, a=a, sa=sa, va=va, b=b, sb=sb, vb=vb):
             return min(sa * (va - v[a]) for v in vs) < NAH and min(sb * (vb - v[b]) for v in vs) < NAH
@@ -86,8 +85,9 @@ def schneiden(verts, tris, ks):
             return max(sa * (va - v[a]) for v in vs) < NAH + 0.011 and max(sb * (vb - v[b]) for v in vs) < NAH + 0.011
         for d in QUER:
             tris = schnitt_ebene(tris, a, va - sa * d, zone); tris = schnitt_ebene(tris, b, vb - sb * d, zone)
-        for n in range(1, int(1.0 / LAENGS)):
-            tris = schnitt_ebene(tris, l, n * LAENGS - (0.0 if l == 1 else 0.5), streifen)
+        for m, halb, _, _ in chips[nr]:                     # fein nur dort, wo ein Abplatzer sitzt
+            for n in range(11):
+                tris = schnitt_ebene(tris, l, m - halb + n * halb / 5 - (0.0 if l == 1 else 0.5), streifen)
     return [(q[0], q[n], q[n + 1]) for q in tris for n in range(1, len(q) - 1)]
 
 
@@ -121,7 +121,7 @@ def bearbeite(pfad, form):
             breiten = [len(s[0]) for s in spalten]
             verts = [sum((s[i] for s in spalten), []) for i in range(len(spalten[0]))]
             idx = [x[0] for x in lies(p["indices"])] if "indices" in p else list(range(len(verts)))
-            tris = schneiden(verts, [tuple(idx[i:i + 3]) for i in range(0, len(idx), 3)], ks)
+            tris = schneiden(verts, [tuple(idx[i:i + 3]) for i in range(0, len(idx), 3)], ks, chips)
             kern = "mauergrund" in name or "bruch" in name
             bewegt = set()
             for i, v in enumerate(verts):

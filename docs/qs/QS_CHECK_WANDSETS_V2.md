@@ -298,3 +298,9 @@ Nachweis `bilder_wandsets_v3/beton_kanten_400.png` (vorher/nachher, 400 %). Quel
 - A/M: NeueBloeckeTest + MusterhausTest 45/45.
 - P: noch nicht im Release gemessen (offen; Kantenbloecke deutlich mehr Dreiecke).
 - V: Selbstnote Beton 8,5-9, Stahlbeton 8,5-9. Offen: Abplatzer wiederholen sich je Blockvariante, Beton ohne Kronenform (Oberkante = Blechabdeckung), Laibungskante ohne Fase. Kein Discord.
+
+## v35 (16.12.) Beton/Stahlbeton – Master v19 Kap. 10e, 13d
+- Quellenpruefung: unveraendert (Poly Haven CC0). Spielnachweis: spiel_vorschau r_grossk/r_betonk, Bild bilder_wandsets_v3/beton_stahlbeton_v35.png; Gegenprobe: erste Fassung faerbte Beton oliv, auf Helligkeit umgestellt.
+- G: hoechstens ein Abplatzer je Kante und Block; Beton-Wolkenflecken begrenzt. A/M: 45/45.
+- P: Kantenbloecke 920-3040 Dreiecke (vorher bis 11 000), voll 308; Godot erzeugt LOD beim Import. Release-Messung offen.
+- V: Selbstnote Beton 8,5-9, Stahlbeton 8,5-9. Offen: Laibungskanten nicht gebrochen, Abplatzer wiederholen sich je Blockvariante. Kein Discord.
