@@ -45,12 +45,12 @@ P = dict(
     reifen_b=0.43,          # 17 Zoll
     felge_zoll=17.0,
     felge_breite=0.229,     # 9 Zoll
-    profil_teilung=13,      # Profilblöcke je Umlauf
+    profil_teilung=20,      # Profilblöcke je Umlauf
     profil_tiefe=0.066,
     federweg=0.34,          # Gesamtfederweg am Rad
     ausfeder_anteil=0.55,   # Anteil Ausfederweg in Ruhelage
     vorn_ueberhang=0.40,     # Karosserie-Nase vor der Vorderachse (Reifen steht vor)
-    hinten_ueberhang=0.36,
+    hinten_ueberhang=0.26,
     rahmen_unten=0.64,      # Unterkante Kabinenrahmen (Bodenfreiheit Rahmen)
     guertellinie=1.31,
     dachhoehe=1.86,
@@ -709,8 +709,9 @@ def masse():
     G['yF'] = P['radstand'] / 2; G['yR'] = -P['radstand'] / 2
     G['xw'] = P['spur'] / 2
     G['y_front'] = G['yF'] + P['vorn_ueberhang']; G['y_rear'] = G['yR'] - P['hinten_ueberhang']
-    G['Rr'] = R + 0.035; G['RR'] = 0.07; G['yse'] = G['yF'] + 0.12; G['a_front'] = math.acos(0.12 / G['Rr']);  G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
-    G['yc_f'] = G['yF'] - 0.95; G['yh'] = G['yc_f'] - 1.05; G['yc_r'] = G['yh'] - 0.30; G['yB'] = (G['yc_f'] + G['yh']) / 2
+    G['Rr'] = R + 0.035; G['RR'] = 0.07; G['yse'] = G['yF'] + 0.15; G['a_front'] = 0.0;  G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
+    G['yc_f'] = G['yF'] - 0.75;   # Kabine weiter vorn (Fotos: Windlauf ~0,75 m hinter der Vorderachse)
+    G['yh'] = G['yc_f'] - 1.05; G['yc_r'] = G['yh'] - 0.30; G['yB'] = (G['yc_f'] + G['yh']) / 2
     G['z_tuer'] = P['tuerlinie']; G['tuer_v'] = G['yc_f'] - 0.05; G['tuer_h'] = G['yh'] + 0.06
     G['z_achse'] = R + (P['portal_versatz'] if P['portalachse'] else 0.0)  # Achsrohrmitte
     G['x_kp'] = G['xw'] - 0.115           # Achsschenkelbolzen
@@ -744,7 +745,7 @@ def frame_nodes():
     n('UC1', hk, ycr, zb - 0.03)
     n('UR1', 0.52, yR + 0.02, zb - 0.04)
     n('UR0', 0.42, yre + 0.10, zb - 0.08)
-    n('AT', hk - 0.09, ycf - 0.52, zd)
+    n('AT', hk - 0.09, ycf - 0.45, zd)
     n('BT', hk - 0.07, yh - 0.03, zd + 0.01)
     n('RM', hk - 0.08, (yh + yR) / 2 + 0.05, zd - 0.01)
     n('CT', hk - 0.11, yR - 0.30, zd - 0.13)     # Dach hinten länger und tiefer (Fotos)
@@ -797,8 +798,8 @@ def saddle(node_p, a, rt, host):
     """Schnittkurve Rohr (Richtung a, Radius rt) mit Wirtsrohr/Kugel → Punkte der Naht."""
     kind, b, rh = host
     u, w = perp(a); pts = []
-    for k in range(8):
-        th = 2 * math.pi * k / 8; off = rt * (u * math.cos(th) + w * math.sin(th))
+    for k in range(6):
+        th = 2 * math.pi * k / 6; off = rt * (u * math.cos(th) + w * math.sin(th))
         def f(s):
             q = node_p + a * s + off
             if kind == 'rohr':
@@ -897,7 +898,7 @@ def tire_profile():
     R = G['R']; H = P['profil_tiefe']; Rc = R - H; Wb = P['reifen_b'] / 2
     rim_r = P['felge_zoll'] * 0.0254 / 2
     fw = P['felge_breite'] / 2
-    ctrl = [(0.0, Rc), (Wb * 0.42, Rc - 0.002), (Wb * 0.92, Rc - 0.004), (Wb * 1.00, Rc - 0.018), (Wb * 1.035, Rc - 0.055),
+    ctrl = [(0.0, Rc), (Wb * 0.42, Rc - 0.002), (Wb * 0.88, Rc - 0.008), (Wb * 0.99, Rc - 0.030), (Wb * 1.03, Rc - 0.068),
             (Wb * 1.045, Rc - 0.12), (Wb * 1.03, (Rc + rim_r) / 2 + 0.03), (Wb * 0.96, rim_r + 0.08), (fw + 0.025, rim_r + 0.042),
             (fw + 0.012, rim_r + 0.028), (fw + 0.004, rim_r + 0.012)]
     pts = catmull([V((x, r, 0)) for (x, r) in ctrl], 2)
@@ -939,9 +940,9 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
         return lerp(H, 0.022, sstep(s_sh + 0.05, s_sh + 0.17, s))
     lugs = []   # (s0, s1, ph0, ph1, skew, hscale)
     # Grobes Sumpfprofil: wenige große Blöcke, breite tiefe Lücken (~45 % Hohlraum), Schulterblöcke schräg
-    lugs.append((0.012, 0.088, 0.03, 0.40, 0.05, 1.0))          # Mittelblock
-    lugs.append((0.100, s_sh + 0.105, 0.50, 0.92, 0.08, 1.0))   # Schulterblock, über die Schulter gezogen
-    lugs.append((s_sh + 0.070, s_sh + 0.205, 0.04, 0.40, 0.0, 1.0))  # Flankenstollen
+    lugs.append((0.010, 0.072, 0.06, 0.46, 0.04, 1.0))          # Mittelblock (zwei versetzte Reihen)
+    lugs.append((0.084, s_sh + 0.095, 0.54, 0.94, 0.06, 1.0))   # Schulterblock, über die Schulter gezogen
+    lugs.append((s_sh + 0.060, s_sh + 0.190, 0.10, 0.42, 0.0, 1.0))  # Flankenstollen
     rng = random.Random(seed)
     bb = bm_new(uv=True); uvl = bb.loops.layers.uv['uv']
     def P3(s_signed, ph, h):
@@ -1265,14 +1266,14 @@ def build_suspension(variant):
 # ───────────────────────────── Karosserie ─────────────────────────────
 def body_ends():
     """Wanne: vorn endet das Blech kurz vor der Vorderachse+, hinten knapp hinter dem Hinterrad (wie auf den Fotos)."""
-    return G['yF'] + 0.34, G['y_rear'] - 0.02
+    return G['yF'] + 0.27, G['y_rear'] - 0.02
 
 def top_z(y):
     """Oberkante der Wanne: Haubenlinie fällt nach vorn ab, an der Tür abgesenkt, Heck gerade."""
     zb, zt = G['zb'], G['z_tuer']
     df, dr = G['tuer_v'], G['tuer_h']
-    tf = sstep(df - 0.02, df + 0.20, y)
-    tr = sstep(dr + 0.02, dr - 0.34, y)
+    tf = sstep(df - 0.02, df + 0.26, y)
+    tr = sstep(dr + 0.02, dr - 0.55, y) ** 0.8     # langer S-Schwung von der Tür zum Heck (Fotos)
     yfe = body_ends()[0]
     nose = 0.055 * sstep(G['yc_f'] + 0.10, yfe, y) ** 1.3 + 0.07 * sstep(yfe - 0.20, yfe, y) ** 2
     return zt + (zb - zt) * max(tf, tr) - nose
@@ -1295,9 +1296,12 @@ def side_outline():
     a_r = math.asin(max(-1, min(1, (zr - R) / Rr))); a_l = math.asin(max(-1, min(1, (zlow - R) / Rr)))
     pts += [p for p in arch_pts(yR, Rr, math.pi - a_r, a_l) if p[0] > yre + G['RR'] + 0.01]
     # Schweller bis zum vorderen Radlauf
-    pts += [(yR + Rr * math.cos(a_l), zlow), (yF - Rr * math.cos(a_l), zlow)]
-    a_e = G['a_front']
-    pts += arch_pts(yF, Rr, math.pi - a_l, a_e)    # Seitenwand endet vorn im hohen Radlauf, die Haube läuft weiter (Fotos)
+    y_d = yF - 0.72                               # Fotos: Unterkante läuft schräg von der Nase zum Schweller ~0,7 m hinter der Vorderachse
+    pts += [(yR + Rr * math.cos(a_l), zlow), (y_d, zlow)]
+    z_n = top_z(G['yse']) - RR - 0.10
+    for k in range(1, 12):
+        t = k / 12
+        pts.append((lerp(y_d, G['yse'], t), lerp(zlow, z_n, t) + 0.05 * math.sin(math.pi * t)))
     out = []
     for p in pts:
         if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > 1e-4: out.append((float(p[0]), float(p[1])))
@@ -1331,7 +1335,7 @@ def build_body(variant):
                     t = 1 - (k + 1) * 0.11 / max(seg, 1e-6) if seg > 0 else 0
                 L += seg
             prev = (y, z)
-        pts = sample_poly(out, 0.15, inset=0.018)
+        pts = sample_poly(out, 0.20, inset=0.018)
         for (y, z) in pts:
             xx = s * (x_side + th / 2 + 0.0005) - s * 0.03 * sstep(G['z_tuer'] - 0.25, zb, z)
             niet.add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss')
@@ -1415,7 +1419,7 @@ def build_body(variant):
         return V((lerp(-cx_, cx_, u), yre_ + RR - RR * math.cos(th), zb - RR + RR * math.sin(th)))
     rr_, _ = p_surface(rroll, 12, 5, 0.0025); kar.add(rr_, 'karosserie')
     for s in (1, -1):
-        for (cy, front) in ((G['yF'], True), (G['yR'], False)):
+        for (cy, front) in ((G['yR'], False),):      # vorn kein Radlauf mehr (schräge Unterkante wie auf den Fotos)
             Rr = G['Rr']; zl = G['zf'] + 0.13
             a_l = math.asin(max(-1, min(1, (zl - G['R']) / Rr)))
             if front:
@@ -1470,7 +1474,7 @@ def build_body(variant):
     TL = []
     for s in (1, -1):
         for dxl in (0.0,):          # eine große runde Rückleuchte je Seite (Fotos)
-            czl = zb - 0.14; cxl = s * (xs_r(czl) - 0.09 - dxl)
+            czl = zb - 0.19; cxl = s * (xs_r(czl) - 0.09 - dxl)
             holes.append([(cxl + 0.047 * math.cos(2 * math.pi * k / 24), czl + 0.047 * math.sin(2 * math.pi * k / 24)) for k in range(24)])
             TL.append(V((cxl, yre, czl)))
     Mr = Matrix.Identity(4)
@@ -1480,7 +1484,7 @@ def build_body(variant):
     Mr[1][3] = yre
     rb = p_plate(Mr, rear_out, 0.0025, holes=holes); grid_split(rb, 0.15, axes=(0, 2))
     kar.add(rb, 'karosserie')
-    for (x, z) in sample_poly(rear_out, 0.15, inset=0.016):
+    for (x, z) in sample_poly(rear_out, 0.20, inset=0.016):
         niet.add(p_rivet(V((x, yre - 0.0018, z)), V((0, -1, 0))), 'alu_guss')
     # Dachblech
     AT, CT = NODES['AT.r'], NODES['CT.r']
@@ -1939,7 +1943,7 @@ def build(variant, texdir):
     build_suspension(variant)
     SEG[0] = 1.0
     TL = build_body(variant)
-    SEG[0] = 0.6
+    SEG[0] = 0.5
     build_engine(); build_driveshafts()
     build_interior()
     build_lights(TL, variant)
@@ -2107,6 +2111,8 @@ def strip_jpeg_meta(path):
     open(path, 'wb').write(out)
 
 # ───────────────────────────── Vorschau-Render ─────────────────────────────
+STUDIO = [False]
+
 def render_setup(samples, hdri=None):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
@@ -2118,7 +2124,7 @@ def render_setup(samples, hdri=None):
     nt = w.node_tree; bg = nt.nodes['Background']
     if hdri and os.path.exists(hdri):
         env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(hdri)
-        nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
+        nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.05 if STUDIO[0] else 1.0
     else:
         sky = nt.nodes.new('ShaderNodeTexSky')
         nt.links.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.3
@@ -2130,9 +2136,17 @@ def render_setup(samples, hdri=None):
     nz = gm.node_tree.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0
     cr = gm.node_tree.nodes.new('ShaderNodeValToRGB')
     cr.color_ramp.elements[0].color = (0.10, 0.095, 0.09, 1); cr.color_ramp.elements[1].color = (0.20, 0.19, 0.17, 1)
+    if STUDIO[0]:   # dunkler Werkstattboden wie auf den Fotos
+        cr.color_ramp.elements[0].color = (0.025, 0.025, 0.026, 1); cr.color_ramp.elements[1].color = (0.06, 0.06, 0.062, 1)
     gm.node_tree.links.new(nz.outputs['Fac'], cr.inputs['Fac']); gm.node_tree.links.new(cr.outputs['Color'], bs.inputs['Base Color'])
     bs.inputs['Roughness'].default_value = 0.8
     g.data.materials.append(gm)
+    if STUDIO[0]:   # Fotostudio: großes Softbox-Licht oben vorn, Gegenlicht hinten, schwache Aufhellung
+        for (pos, en, sz) in ((V((-3.5, 3.5, 5.0)), 900, 5), (V((0.5, -5.0, 4.0)), 600, 3), (V((5, 2, 2)), 120, 3)):
+            l = bpy.data.objects.new('Flaeche', bpy.data.lights.new('Flaeche', 'AREA')); sc.collection.objects.link(l)
+            l.data.energy = en; l.data.size = sz; l.location = pos
+            l.rotation_euler = (V((0, 0, 0.9)) - pos).to_track_quat('-Z', 'Y').to_euler()
+        return
     sun = bpy.data.objects.new('Sonne', bpy.data.lights.new('Sonne', 'SUN')); sc.collection.objects.link(sun)
     sun.data.energy = 2.2; sun.data.angle = math.radians(3); sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(-35))
     for (pos, en, sz) in ((V((-5, 4, 4)), 1500, 4), (V((5, -3, 3)), 900, 4)):
@@ -2168,6 +2182,7 @@ def main():
         elif a == '--textur': P['textur'] = int(argv[i + 1]); i += 1
         elif a == '--nur_blend': nur_blend = True
         elif a == '--hdri': hdri = argv[i + 1]; i += 1
+        elif a == '--studio': STUDIO[0] = True
         elif a == '--ansichten': views = argv[i + 1]; i += 1
         i += 1
     os.makedirs(out, exist_ok=True)
@@ -2183,10 +2198,12 @@ def main():
         if do_render:
             render_setup(samples, hdri)
             cams = {'schraeg_vorn': (V((5.2, 5.6, 2.2)), 40), 'seite': (V((-7.4, 0.1, 1.3)), 45), 'schraeg_hinten': (V((-4.8, -5.4, 1.6)), 40),
-                    'nah_vorderrad': (V((2.6, 3.2, 0.7)), 38), 'nah_hinterrad': (V((-3.0, -2.6, 1.3)), 38)}
+                    'nah_vorderrad': (V((2.6, 3.2, 0.7)), 38), 'nah_hinterrad': (V((-3.0, -2.6, 1.3)), 38),
+                    # Blickwinkel wie Lords Fotos (Seite tief, 3/4 vorn erhöht, 3/4 hinten bodennah)
+                    'foto_seite': (V((-8.5, 1.2, 0.95)), 55), 'foto_vorn': (V((-3.7, 4.1, 2.7)), 30), 'foto_hinten': (V((-2.4, -3.6, 0.40)), 20)}
             sel = cams if views == 'alle' else {k: cams[k] for k in (views.split(',') if views != 'standard' else ['schraeg_vorn', 'seite'])}
             for k, (pos, lens) in sel.items():
-                tgt = {'nah_vorderrad': V((G['xw'], G['yF'] - 0.2, 0.55)), 'nah_hinterrad': V((-G['xw'] * 0.7, G['yR'], 0.95))}.get(k, V((0, 0, 0.85)))
+                tgt = {'nah_vorderrad': V((G['xw'], G['yF'] - 0.2, 0.55)), 'nah_hinterrad': V((-G['xw'] * 0.7, G['yR'], 0.95)), 'foto_seite': V((0, 0.1, 0.95)), 'foto_vorn': V((0, 0.2, 0.75)), 'foto_hinten': V((0, -0.6, 1.0))}.get(k, V((0, 0, 0.85)))
                 render_view(os.path.join(out, f'vorschau_{var}_{k}.png'), pos, tgt, lens)
             for o in [o for o in bpy.data.objects if o.name in ('Vorschau_Boden', 'Sonne', 'Kamera') or o.name.startswith('Flaeche')]:
                 bpy.data.objects.remove(o)
