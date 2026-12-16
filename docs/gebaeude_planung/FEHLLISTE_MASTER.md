@@ -153,3 +153,17 @@ Planer-Folgeschritt: bei Blatt 08, 50, 51–54, 69, 73 diese Zeilen als Bedarf e
 ## §11 Container-Regel (alle Familien)
 **Container-Regel (Lord 16.12. 11:36):** Alles, was ein Behälter ist, also Schränke, Kisten, Kommoden, Theken, Regale, Spinde, Truhen, Tresore, Waffenständer, Schubladenmöbel, ist ein **Container zum Lagern bzw. für Loot** (Slots, Füllgrade sichtbar, Tür/Schublade animiert). In allen Funktion-Spalten und Bau-Blättern so führen; Spiellogik (Container, Loot-Tabellen) beim Spiel-Thread/Game Designer.
 Betrifft u. a. Theken (Bäckerei, Metzger, Apotheke, Bank, Kasse), Regale (Laden, Lager, Bibliothek), Kommoden, Schränke (Küche, Kleider, Werkzeug, Medizin), Kisten/Truhen/Fässer, Spinde, Tresore, Bettkästen, Kühltruhen, Vitrinen.
+
+## 12. Strom-Geräte als Container und Crafting-Stationen (Lord 16.12. 18:47)
+
+Küchen- und Haushaltsgeräte laufen später mit Strom und sind zugleich Lagercontainer und Crafting-Stationen für Essen/Getränke. Jedes Gerät braucht im GLB: Stromanschluss-Punkt (Knoten `strom_in`), Zustände aus/an (Licht, Display), Bedienfläche, bei Container Knoten `anzeige_<n>` (Inhalt sichtbar) und bei Tür/Klappe Knoten `blatt` nach der Animationsregel. Spiellogik (Strom, Station, Container) liegt beim Spiel-Thread/Game Designer.
+
+| Gerätegruppe | Arten | Funktion |
+|---|---|---|
+| Kochen | Herd/Backofen, Kochfeld, Mikrowelle, Toaster, Wasserkocher, Kaffeemaschine, Fritteuse, Grill, Reiskocher | Crafting Essen/Getränke, Strom |
+| Kühlen | Kühlschrank, Gefrierschrank, Kühltruhe, Kühltheke, Getränkekühlschrank, Eismaschine | Container (Haltbarkeit), Strom |
+| Spülen/Waschen | Geschirrspüler, Waschmaschine, Trockner | Station/Container, Strom, Wasser |
+| Gastro | Kaffeevollautomat, Zapfanlage, Getränkeautomat, Snackautomat, Pizzaofen, Heißluftofen, Wärmetheke | Station/Container, Strom |
+| Sonstige Haushaltsgeräte | Mixer, Brotbackautomat, Sodamaschine, Entsafter | Station, Strom |
+
+Einsatz: Küchen und Wohnräume in allen Wohnhaus-Blättern, Gastro in 03, 09, 13, 32, Kantinen in 04, 08, 74. Die 3 Einbaulagen gelten nicht, aber Zustände heil/verwittert/beschädigt/zerstört und Verfallsstufen.

@@ -143,3 +143,6 @@ Die Reihenfolge der gemeinsamen Familien (Schild, Wandsets, Dach, Hallen, Lampen
 7. Ruinen-Zustände je Familie laufend mitbauen, Häfen zuletzt.
 
 **Abgleich:** Zahlen in Teil A sind Zählung der in den Blättern genannten IDs, nicht der vorhandenen Blöcke; den Ist-Abgleich (vorhanden/teilweise/fehlt) macht der Planer neu, sobald der Block-Bauer seine Ist-Zahlen meldet.
+
+## Zusatz 16.12.: Strom-Geräte (siehe FEHLLISTE_MASTER §12)
+Herd, Mikrowelle, Toaster, Kühlschrank, Kaffeemaschine u. ä. als Familie „Strom-Gerät“ (Container + Crafting-Station, Knoten `strom_in`, an/aus-Zustand). Bedarf in allen Wohnhaus-Blättern und Gastro/Kantine.
