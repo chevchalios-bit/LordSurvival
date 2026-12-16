@@ -354,9 +354,9 @@ def sediment(m, R, boden_y, halb, frei=(), dick=0.0045, seed=5):
     P = np.zeros((len(F), len(S), 3))
     for j, f in enumerate(F):
         for i, s in enumerate(S):
-            breit = halb * (0.15 + 0.85 * n2[len(F) // 2, i] ** 1.5)
+            breit = halb * (0.10 + 0.70 * n2[len(F) // 2, i] ** 2.0)
             d = f * breit
-            menge = min(max((n1[len(F) // 2, i] - 0.25) * 2.2, 0.0), 1.0)          # stellenweise blankes Blech
+            menge = min(max((n1[len(F) // 2, i] - 0.48) * 3.5, 0.0), 1.0)          # stellenweise blankes Blech
             h = dick * menge * max(1.0 - abs(f) ** 2.5 + (n3[j, i] - 0.5) * 0.9 + (n2[j, i] - 0.5) * 0.5 - 0.12, 0.0)
             if abs(f) > 0.99 or any(abs(s - f0) < r0 for f0, r0 in frei): h = 0.0
             y = boden_y(d) + (h if h > 0.0002 else -0.0012)
