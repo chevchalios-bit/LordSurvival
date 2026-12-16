@@ -5,10 +5,10 @@ Noch nicht im Spiel eingebunden: Der Fahrzeug-Thread ruht. Das hier ist das Mode
 
 | Punkt | Ergebnis |
 |---|---|
-| A – Abnahme gegen Fotos | Grundaufbau stimmt: Rohrkäfig mit Flachdach, Alu-Haut mit Tür, ausgestellte Kotflügel, 42"-Reifen, Beadlock-Felgen, Starrachsen mit 4-Lenker, Coilover, Hydrauliklenkung, LED-Leiste. Abweichungen: Fronthaube flacher und kürzer als auf den Fotos, Kotflügel als einfache Schalen ohne Innenkotflügel, Profilblöcke kleiner als bei echten Swamper-Reifen, kein Kühlergrill vorn. **Strenge Selbstnote 7/10** (Ziel 9). |
-| G – Geometrie und Maßstab | Radstand 2,80 m, Spur 2,00 m, Reifen Ø 1,10 m (43×15,5 R17), Dach 1,72 m, Haube und Heck 1,20 m, Türlinie 1,02 m, Rahmen unten 0,50 m. Sitz-Hüftpunkt 0,56 m, Lenkrad Ø 0,33 m. Passt zu einem 1,80-m-Spieler. |
+| A – Abnahme gegen Fotos | v3 (Lord 13:41: „Ähnlichkeit eher bei 3“). Hauptfehler war die breite Haube und Kotflügel über den Reifen. Auf den Fotos ist die Wanne schmal, und die Reifen stehen frei außen. v3: schmale Wanne mit hohen Radläufen vorn und hinten, schmale nach vorn abfallende Haube, gerollte Oberkante, schwarze Innenkotflügel, weißer Lack, schwarzer Käfig, 46"-Reifen. Noch abweichend: Reifenprofil zu flach und zu dicht (Foto: grobe Swamper-Blöcke mit tiefen Lücken), die Front auf dem Foto ist breiter und gewölbter über dem Rad, die Türöffnung ist auf dem Foto größer und schräg. **Strenge Selbstnote Ähnlichkeit 6/10.** Vergleich: `bilder/vergleich_foto_modell.jpg`. |
+| G – Geometrie und Maßstab | Radstand 2,80 m, Spur 2,06 m, Reifen Ø 1,17 m (46×17 R17), Dach 1,86 m, Gürtellinie 1,31 m, Türlinie 1,08 m, Rahmen unten 0,64 m, Wanne halb 0,70 m. Passt zu einem 1,80-m-Spieler. |
 | M – Material | 17 PBR-Materialien (Albedo, Normal, ORM), im Skript per numpy kachelbar erzeugt, 1024 px, 4 Verschleißstufen. Dazu Glas, LED-Emission und Reflektor ohne Textur. Keine Fremd-Assets, keine Marken. Godot: doubleSided, COLOR_0 für Schlamm, Staub und Moos. |
-| P – Leistung | LOD0 360 000 Dreiecke (größter Anteil: Reifenprofil, Nähte, Nieten), LOD1 135 000, LOD2 21 000. **Offen:** LOD0 ist für 144 FPS zu schwer, wenn mehrere Fahrzeuge zu sehen sind. Vorschlag: Ziel-LOD0 ≤ 120 000 über `profil_teilung` 22 und Lathe-Segmente 64. Noch nicht im Release-Build gemessen. |
+| P – Leistung | LOD0 152 000 Dreiecke (vorher 377 000; Räder 4 × ~13 000, Nähte ~10 000), LOD1 62 000, LOD2 10 000. Ziel ≤ 120 000 für LOD0 noch nicht erreicht, weiteres Kürzen kostet sichtbare Rundung. Noch nicht im Release-Build gemessen. |
 | V – Varianten | heil, verwittert, beschädigt, Wrack (Bilder in `bilder/`). Schäden als Geometrie (Beulen, Löcher, platte Reifen, fehlende Teile, Schieflage) plus Textur und Eckfarbe. |
 | Fahrbarkeit | Eigene Knoten mit Drehpunkten: Rad_* (lokal X = Drehachse), Lenkung_* (Lenkachse), Achse_V/H, Federbein dreiteilig, Lenker, Antriebswellen, Lenkrad, Türen. Prüfskript `rock_crawler_pruefung.py`: BESTANDEN (Pflichtknoten, Raddrehpunkte ≤ 5 mm gegen `rock_crawler_daten.json`, PBR vollständig, JPEG ohne Fremd-Metadaten). |
 | Kollision | 4 konvexe Hüllen (`-convcolonly`): Rumpf, Käfig, Front, Heck. Räder laufen über Raycasts im Fahrzeug-Code. |
@@ -24,6 +24,6 @@ Noch nicht im Spiel eingebunden: Der Fahrzeug-Thread ruht. Das hier ist das Mode
 
 ## Offen
 1. Endprüfung in Blender auf Lords PC (Lord Ja). Zeitfenster vorher mit Block-Bauer 1 abstimmen.
-2. Optik auf 9/10: Haube höher und länger, Innenkotflügel, größere Profilblöcke, Kühlergrill und Frontblech, Schweißnähte farblich anlaufen lassen.
+2. Ähnlichkeit: Reifenprofil gröber (weniger, größere Blöcke, tiefe Lücken), Frontblech breiter über dem Rad, größere schräge Türöffnung.
 3. LOD0 auf ≤ 120 000 Dreiecke.
 4. Einbau ins Spiel (VehicleDef Buggy, Federbein-Ausrichtung, Achsverschränkung) durch den Fahrzeug-Thread, wenn Lord ihn wieder startet.

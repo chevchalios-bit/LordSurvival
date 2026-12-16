@@ -40,21 +40,21 @@ from mathutils import Vector as V, Matrix, Quaternion
 # ───────────────────────────── Parameter ─────────────────────────────
 P = dict(
     radstand=2.80,          # m
-    spur=2.00,              # Radmitte zu Radmitte
-    reifen_d=1.10,          # 43 Zoll
-    reifen_b=0.39,          # 15,5 Zoll
+    spur=2.06,              # Radmitte zu Radmitte (Reifen stehen ganz außerhalb der Wanne)
+    reifen_d=1.17,          # 46 Zoll
+    reifen_b=0.43,          # 17 Zoll
     felge_zoll=17.0,
     felge_breite=0.229,     # 9 Zoll
-    profil_teilung=20,      # Profilblöcke je Umlauf
-    profil_tiefe=0.040,
+    profil_teilung=16,      # Profilblöcke je Umlauf
+    profil_tiefe=0.066,
     federweg=0.34,          # Gesamtfederweg am Rad
     ausfeder_anteil=0.55,   # Anteil Ausfederweg in Ruhelage
     vorn_ueberhang=0.40,     # Karosserie-Nase vor der Vorderachse (Reifen steht vor)
     hinten_ueberhang=0.36,
-    rahmen_unten=0.50,      # Unterkante Kabinenrahmen (Bodenfreiheit Rahmen)
-    guertellinie=1.20,
-    dachhoehe=1.72,
-    tuerlinie=1.02,         # Oberkante Tür (Wanne an der Tür abgesenkt)
+    rahmen_unten=0.64,      # Unterkante Kabinenrahmen (Bodenfreiheit Rahmen)
+    guertellinie=1.31,
+    dachhoehe=1.86,
+    tuerlinie=1.08,         # Oberkante Tür (Wanne an der Tür abgesenkt)
     kabine_halb=0.66,       # halbe Kabinenbreite (Rohrmitte)
     rohr_haupt=0.0445,      # 1,75 Zoll DOM
     rohr_neben=0.0381,      # 1,5 Zoll
@@ -64,7 +64,8 @@ P = dict(
     portal_versatz=0.11,
     hinterachslenkung=1,    # hydraulische Hinterachslenkung wie bei Rock-Buggys üblich
     lenkeinschlag=38.0,     # Grad
-    karosserie='alu',       # alu | weiss
+    karosserie='weiss',     # weiss (lackiert wie auf den Fotos) | alu
+    rahmen_farbe='schwarz', # schwarz (pulverbeschichtet) | roh
     sitzbezug='braun',      # braun | gruen | schwarz
     sitze=2,
     textur=1024,
@@ -121,7 +122,7 @@ def catmull(pts, n_per=6, closed=False):
     if not closed: out.append(pts[-1])
     return out
 
-def fillet(pts, rad, seg=7):
+def fillet(pts, rad, seg=5):
     """Polylinie mit Biegeradien wie gebogenes Rohr."""
     if len(pts) < 3: return [p.copy() for p in pts]
     out = [pts[0].copy()]
@@ -402,6 +403,7 @@ def build_materials(variant, texdir):
     MATS['reflektor'] = simple_material('reflektor', (0.92, 0.92, 0.93, 1), 0.05, 1.0)
     MATS['messing'] = simple_material('messing', (0.80, 0.62, 0.30, 1), 0.3, 1.0)
     MATS['karosserie'] = MATS['alu_blech'] if P['karosserie'] == 'alu' else MATS['lack_weiss']
+    MATS['rahmen'] = MATS['stahl_roh'] if P['rahmen_farbe'] == 'roh' else MATS['pulver_schwarz']
     MATS['sitz'] = MATS['leder_' + P['sitzbezug']]
 
 def pbr_material(name, a, nrm, orm, vcol=False):
@@ -557,7 +559,7 @@ def p_sweep(path, radius, segs=14, closed=False, caps=True, profile=None, twist_
 def p_tube(p0, p1, r, segs=14, caps=True):
     return p_sweep([p0, p1], r, segs, caps=caps)
 
-def p_cone(p0, p1, r0, r1, segs=14):
+def p_cone(p0, p1, r0, r1, segs=10):
     return p_sweep([p0, p1], [r0, r1], segs)
 
 def p_lathe(profile, center, axis, segs=48, closed_prof=False, twist=None):
@@ -676,15 +678,15 @@ def p_surface(fn, nu, nv, thick, closed_u=False):
     bmesh.ops.recalc_face_normals(b, faces=b.faces)
     return b, P0
 
-def p_weld(points_closed, r=0.0032, ripples=14):
+def p_weld(points_closed, r=0.0032, ripples=8):
     n = len(points_closed)
     rads = [r * (1 + 0.28 * abs(math.sin(math.pi * ripples * k / n))) for k in range(n)]
-    return p_sweep(points_closed, rads, segs=6, closed=True)
+    return p_sweep(points_closed, rads, segs=4, closed=True)
 
 def p_rivet(p, nrm, r=0.0045):
     b = bm_new(); u, w = perp(nrm)
     prof = [(r, 0.0), (r * 0.92, r * 0.35), (r * 0.6, r * 0.7), (0.0001, r * 0.8)]
-    return p_lathe(prof, p, nrm, segs=8)
+    return p_lathe(prof[1:], p, nrm, segs=6)
 
 def mirror_x(v):
     return V((-v.x, v.y, v.z))
@@ -697,7 +699,7 @@ def masse():
     G['yF'] = P['radstand'] / 2; G['yR'] = -P['radstand'] / 2
     G['xw'] = P['spur'] / 2
     G['y_front'] = G['yF'] + P['vorn_ueberhang']; G['y_rear'] = G['yR'] - P['hinten_ueberhang']
-    G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
+    G['Rr'] = R + 0.035; G['zf'] = P['rahmen_unten']; G['zb'] = P['guertellinie']; G['zd'] = P['dachhoehe']; G['hk'] = P['kabine_halb']
     G['yc_f'] = G['yF'] - 0.95; G['yh'] = G['yc_f'] - 1.05; G['yc_r'] = G['yh'] - 0.30; G['yB'] = (G['yc_f'] + G['yh']) / 2
     G['z_tuer'] = P['tuerlinie']; G['tuer_v'] = G['yc_f'] - 0.10; G['tuer_h'] = G['yh'] + 0.06
     G['z_achse'] = R + (P['portal_versatz'] if P['portalachse'] else 0.0)  # Achsrohrmitte
@@ -785,8 +787,8 @@ def saddle(node_p, a, rt, host):
     """Schnittkurve Rohr (Richtung a, Radius rt) mit Wirtsrohr/Kugel → Punkte der Naht."""
     kind, b, rh = host
     u, w = perp(a); pts = []
-    for k in range(36):
-        th = 2 * math.pi * k / 36; off = rt * (u * math.cos(th) + w * math.sin(th))
+    for k in range(10):
+        th = 2 * math.pi * k / 10; off = rt * (u * math.cos(th) + w * math.sin(th))
         def f(s):
             q = node_p + a * s + off
             if kind == 'rohr':
@@ -808,7 +810,7 @@ def build_frame(teil):
     for k, (pts, r) in enumerate(TUBES):
         P_ = [NODES[p] for p in pts]
         path = fillet(P_, rad)
-        teil.add(p_sweep(path, r, segs=16, caps=True), 'stahl_roh', uv='keep')
+        teil.add(p_sweep(path, r, segs=12, caps=True), 'rahmen', uv='keep')
         for end, nb in ((pts[0], pts[1]), (pts[-1], pts[-2])):
             ends.setdefault(end, []).append((k, (NODES[nb] - NODES[end]).normalized(), r))
     # Schweißnähte + Knotenkugeln
@@ -818,16 +820,16 @@ def build_frame(teil):
         hosts = [host_at(node, k) for (k, a, r) in lst]
         if all(h is None for h in hosts):
             rs = max(r for (_, _, r) in lst) * 1.04
-            teil.add(p_sphere(p, rs, 16, 10), 'stahl_roh')
+            teil.add(p_sphere(p, rs, 16, 10), 'rahmen')
             for (k, a, r) in lst:
                 if r < rs * 0.98:
                     s = saddle(p, a, r, ('kugel', None, rs))
-                    if s: welds.add(p_weld(s), 'stahl_roh')
+                    if s: welds.add(p_weld(s), 'rahmen')
             continue
         for (k, a, r), h in zip(lst, hosts):
             if h is None: continue
             s = saddle(p, a, r, h)
-            if s: welds.add(p_weld(s), 'stahl_roh')
+            if s: welds.add(p_weld(s), 'rahmen')
     # Knotenbleche an wichtigen Knoten
     gus = [('LC0', 'UC0', 'LB'), ('LC1', 'UC1', 'LH'), ('UC0', 'AT', 'UH'), ('AT', 'UC0', 'BT'), ('BT', 'HB', 'RM'),
            ('CT', 'UR0', 'RM'), ('UF1', 'LF1', 'UF0'), ('UR1', 'LR1', 'UR0'), ('LH', 'UH', 'LB'), ('UH', 'HB', 'UC0')]
@@ -885,10 +887,10 @@ def tire_profile():
     R = G['R']; H = P['profil_tiefe']; Rc = R - H; Wb = P['reifen_b'] / 2
     rim_r = P['felge_zoll'] * 0.0254 / 2
     fw = P['felge_breite'] / 2
-    ctrl = [(0.0, Rc), (Wb * 0.42, Rc - 0.002), (Wb * 0.80, Rc - 0.010), (Wb * 0.95, Rc - 0.030), (Wb * 1.01, Rc - 0.065),
+    ctrl = [(0.0, Rc), (Wb * 0.42, Rc - 0.002), (Wb * 0.86, Rc - 0.006), (Wb * 0.97, Rc - 0.024), (Wb * 1.02, Rc - 0.062),
             (Wb * 1.02, Rc - 0.11), (Wb * 1.0, (Rc + rim_r) / 2 + 0.03), (Wb * 0.93, rim_r + 0.075), (fw + 0.025, rim_r + 0.042),
             (fw + 0.012, rim_r + 0.028), (fw + 0.004, rim_r + 0.012)]
-    pts = catmull([V((x, r, 0)) for (x, r) in ctrl], 6)
+    pts = catmull([V((x, r, 0)) for (x, r) in ctrl], 2)
     half = [(p.x, p.y) for p in pts]
     s = [0.0]
     for i in range(1, len(half)): s.append(s[-1] + math.hypot(half[i][0] - half[i - 1][0], half[i][1] - half[i - 1][1]))
@@ -910,7 +912,7 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
     # Karkasse (Lathe)
     full = [(-x, r) for (x, r) in reversed(half)] + [(x, r) for (x, r) in half[1:]]
     full_ra = [(r, x) for (x, r) in full]
-    segs = 96
+    segs = 40
     def place(x, r, ang):
         return c + ax * x + (up * math.cos(ang) + fwd * math.sin(ang)) * r
     b = p_lathe(full_ra, c, ax, segs=segs, twist=up)
@@ -926,9 +928,9 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
         if s <= s_sh: return H
         return lerp(H, 0.012, sstep(s_sh + 0.02, s_sh + 0.10, s))
     lugs = []   # (s0, s1, ph0, ph1, skew, hscale)
-    lugs.append((0.014, 0.080, 0.06, 0.44, 0.12, 1.0))
-    lugs.append((0.098, s_sh + 0.095, 0.52, 0.94, 0.10, 1.0))
-    lugs.append((s_sh + 0.03, s_sh + 0.115, 0.10, 0.40, 0.04, 0.6))
+    lugs.append((0.010, 0.080, 0.02, 0.40, 0.03, 1.0))          # Mittelblock
+    lugs.append((0.092, s_sh + 0.075, 0.50, 0.94, 0.03, 1.0))   # Schulterblock, über die Schulter gezogen
+    lugs.append((s_sh + 0.050, s_sh + 0.125, 0.10, 0.38, 0.0, 0.6))  # Flankenstollen
     rng = random.Random(seed)
     bb = bm_new(uv=True); uvl = bb.loops.layers.uv['uv']
     def P3(s_signed, ph, h):
@@ -939,7 +941,7 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
         for side in (1, -1):
             off = 0.0 if side == 1 else 0.5
             for (s0, s1, p0, p1, skew, hs) in lugs:
-                ns = max(2, int((s1 - s0) / 0.018)); nphi = 3
+                ns = max(2, int((s1 - s0) / 0.05)); nphi = 2
                 def ph_of(fu, fs):
                     return (k + off + lerp(p0, p1, fu) + skew * fs) * dph
                 top = []; per = []
@@ -1002,20 +1004,19 @@ def build_wheel(teil, c, axis_out, variant, flat=0.0, seed=0):
           (rim_r - 0.012, -fw + 0.05), (rim_r - 0.022, -0.02), (rim_r - 0.022, 0.03), (rim_r - 0.008, fw - 0.045), (rim_r, fw - 0.02),
           (rim_r + 0.002, fw + 0.004)]
     inner = [(r - 0.007, a) for (r, a) in reversed(pr)]
-    teil.add(p_lathe(pr + inner, c, ax, segs=64, closed_prof=True, twist=up), 'alu_guss', uv='keep')
+    teil.add(p_lathe(pr + inner, c, ax, segs=32, closed_prof=True, twist=up), 'alu_guss', uv='keep')
     # Beadlock-Ring außen + Schrauben
     ring_in, ring_out = rim_r - 0.004, rim_r + 0.044
     ra = fw + 0.004
     rp = [(ring_in, ra), (ring_out - 0.004, ra), (ring_out, ra + 0.004), (ring_out, ra + 0.012), (ring_out - 0.005, ra + 0.017),
           (ring_in + 0.006, ra + 0.017), (ring_in, ra + 0.012)]
-    teil.add(p_lathe(rp, c, ax, segs=64, closed_prof=True, twist=up), 'alu_guss' if P['karosserie'] == 'alu' else 'guss_dunkel', uv='keep')
+    teil.add(p_lathe(rp, c, ax, segs=32, closed_prof=True, twist=up), 'alu_guss', uv='keep')
     u, w = perp(ax)
-    nb = 24
+    nb = 20
     for k in range(nb):
         a = 2 * math.pi * (k + 0.5) / nb; d = u * math.cos(a) + w * math.sin(a)
         p = c + ax * (ra + 0.017) + d * (ring_in + ring_out) / 2
         teil.add(p_hex(p, ax, 0.0072, 0.006), 'chrom')
-        teil.add(p_tube(p + ax * 0.006, p + ax * 0.0085, 0.004, 8), 'chrom')
     # Felgenstern: 8 Doppelspeichen als Blech mit Fenstern, nach außen gewölbt
     r_hub = 0.092; r_out = rim_r - 0.016
     holes = []
@@ -1028,7 +1029,7 @@ def build_wheel(teil, c, axis_out, variant, flat=0.0, seed=0):
         for t in np.linspace(1, 0, 5):
             a = lerp(a0 + 0.22, a1 - 0.22, t); win.append(((r_hub + 0.028) * math.cos(a), (r_hub + 0.028) * math.sin(a)))
         holes.append(win)
-    outer = [(r_out * math.cos(2 * math.pi * k / 64), r_out * math.sin(2 * math.pi * k / 64)) for k in range(64)]
+    outer = [(r_out * math.cos(2 * math.pi * k / 40), r_out * math.sin(2 * math.pi * k / 40)) for k in range(40)]
     M = frame_z(c + ax * 0.03, ax, up)
     disc = p_plate(M, outer, 0.024, holes=holes)
     for v in disc.verts:     # Wölbung: außen weiter nach außen
@@ -1050,7 +1051,7 @@ def build_wheel(teil, c, axis_out, variant, flat=0.0, seed=0):
         build_tire(teil, c, ax, flat=flat, seed=seed)
     # Bremsscheibe (dreht mit)
     rot = c - ax * 0.055
-    teil.add(p_lathe([(0.09, -0.012), (0.165, -0.012), (0.165, 0.012), (0.09, 0.012)], rot, ax, segs=48, closed_prof=True, twist=up), 'stahl_roh', uv='keep')
+    teil.add(p_lathe([(0.09, -0.012), (0.165, -0.012), (0.165, 0.012), (0.09, 0.012)], rot, ax, segs=32, closed_prof=True, twist=up), 'stahl_roh', uv='keep')
     teil.add(p_lathe([(0.06, -0.01), (0.095, -0.012), (0.095, 0.05), (0.06, 0.05)], rot, ax, segs=24, closed_prof=True, twist=up), 'guss_dunkel', uv='keep')
 
 # ───────────────────────────── Achsen + Fahrwerk ─────────────────────────────
@@ -1058,8 +1059,8 @@ LINKS = []; SHOCKS = []; DATA = {}
 
 def heim(teil, p, d, axis, mat='chrom'):
     """Gelenkkopf (Uniball) bei p, Schaft Richtung d, Bolzenachse axis."""
-    teil.add(p_lathe([(0.0001, -0.014), (0.026, -0.014), (0.030, -0.009), (0.030, 0.009), (0.026, 0.014), (0.0001, 0.014)], p, axis, segs=20, twist=d), mat, uv='keep')
-    teil.add(p_sphere(p, 0.017, 12, 8), 'chrom')
+    teil.add(p_lathe([(0.0001, -0.014), (0.026, -0.014), (0.030, -0.009), (0.030, 0.009), (0.026, 0.014), (0.0001, 0.014)], p, axis, segs=12, twist=d), mat, uv='keep')
+    teil.add(p_sphere(p, 0.017, 8, 6), 'chrom')
     teil.add(p_cone(p + axis.normalized() * 0.014, p + axis.normalized() * 0.026, 0.016, 0.010, 10), 'chrom')
     teil.add(p_cone(p - axis.normalized() * 0.014, p - axis.normalized() * 0.026, 0.016, 0.010, 10), 'chrom')
     teil.add(p_tube(p + d * 0.026, p + d * 0.075, 0.0125, 12), mat)
@@ -1112,7 +1113,7 @@ def coilover(key, top, bot, L_ride, up, down, axle_teil):
     Ls = (s1 - s0).length; dd = (s1 - s0).normalized()
     split = 0.62
     def helix(p0, p1, turns, rc_, rw):
-        pts = []; n = int(turns * 20)
+        pts = []; n = int(turns * 10)
         uu, ww = perp(dd)
         for i in range(n + 1):
             t = i / n
@@ -1120,7 +1121,7 @@ def coilover(key, top, bot, L_ride, up, down, axle_teil):
             tt = t + 0.04 * math.sin(2 * math.pi * t) * -1
             a = 2 * math.pi * turns * t
             pts.append(p0.lerp(p1, min(max(tt, 0), 1)) + rc_ * (uu * math.cos(a) + ww * math.sin(a)))
-        spr.add(p_sweep(pts, rw, segs=8), 'pulver_schwarz', uv='keep')
+        spr.add(p_sweep(pts, rw, segs=6), 'pulver_schwarz', uv='keep')
     pm = s0 + dd * Ls * split
     helix(s0 + dd * 0.008, pm - dd * 0.008, 6.5, 0.052, 0.0078)
     helix(pm + dd * 0.012, s1 - dd * 0.008, 7.5, 0.050, 0.0060)
@@ -1249,26 +1250,42 @@ def build_suspension(variant):
     T('Rahmen').add(p_tube(V((-0.62, G['yh'], G['zf'] - 0.06)), V((0.62, G['yh'], G['zf'] - 0.06)), 0.024, 14), 'stahl_roh', uv='keep')
 
 # ───────────────────────────── Karosserie ─────────────────────────────
+def body_ends():
+    """Wanne: vorn endet das Blech kurz vor der Vorderachse+, hinten knapp hinter dem Hinterrad (wie auf den Fotos)."""
+    return G['yF'] + 0.24, G['y_rear'] - 0.02
+
 def top_z(y):
-    """Oberkante der Seitenwand: hoch an Haube und Heck, an der Tür abgesenkt (Wannenform wie auf den Fotos)."""
+    """Oberkante der Wanne: Haubenlinie fällt nach vorn ab, an der Tür abgesenkt, Heck gerade."""
     zb, zt = G['zb'], G['z_tuer']
     df, dr = G['tuer_v'], G['tuer_h']
     tf = sstep(df - 0.02, df + 0.20, y)
     tr = sstep(dr + 0.02, dr - 0.34, y)
-    return zt + (zb - zt) * max(tf, tr)
+    yfe = body_ends()[0]
+    nose = 0.055 * sstep(G['yc_f'] + 0.10, yfe, y) ** 1.3
+    return zt + (zb - zt) * max(tf, tr) - nose
+
+def arch_pts(cy, Rr, a0, a1, n=24):
+    R = G['R']
+    return [(cy + Rr * math.cos(a), R + Rr * math.sin(a)) for a in np.linspace(a0, a1, n)]
 
 def side_outline():
-    R, yR, zb = G['R'], G['yR'], G['zb']
-    ycf = G['yc_f']; yre = G['y_rear'] - 0.02; zlow = G['zf'] + 0.13
-    Rr = R + 0.075
+    """Seitenwand der schmalen Wanne mit hohen Radläufen vorn und hinten (Reifen stehen außerhalb)."""
+    R, yR, yF, zb = G['R'], G['yR'], G['yF'], G['zb']
+    yfe, yre = body_ends(); zlow = G['zf'] + 0.13
+    Rr = G['Rr']
     door_f, door_r, door_b = G['tuer_v'], G['tuer_h'], zlow + 0.06
-    pts = [(y, top_z(y)) for y in np.linspace(ycf, yre + 0.06, 60)]
-    pts += [(yre, zb - 0.06), (yre, zb - 0.30)]
-    zr = zb - 0.30
-    a_r = math.asin(min(1, (zr - R) / Rr)); a_f = math.asin(min(1, (zlow - R) / Rr))
-    arc = [(yR + Rr * math.cos(a), R + Rr * math.sin(a)) for a in np.linspace(math.pi - a_r, a_f, 30)]
-    pts += [(yre, zr)] + [p for p in arc if p[0] > yre + 0.01]
-    pts += [(yR + Rr * math.cos(a_f), zlow), (ycf, zlow)]
+    pts = [(y, top_z(y)) for y in np.linspace(yfe, yre + 0.10, 70)]
+    pts += [(yre + 0.03, zb - 0.03), (yre, zb - 0.09), (yre, zb - 0.34)]
+    zr = zb - 0.34
+    # Hinterer Radlauf: von hinten (Höhe zr) über das Rad bis zur Schwelle (zlow)
+    a_r = math.asin(max(-1, min(1, (zr - R) / Rr))); a_l = math.asin(max(-1, min(1, (zlow - R) / Rr)))
+    pts += [p for p in arch_pts(yR, Rr, math.pi - a_r, a_l) if p[0] > yre + 0.01]
+    # Schweller bis zum vorderen Radlauf
+    pts += [(yR + Rr * math.cos(a_l), zlow), (yF - Rr * math.cos(a_l), zlow)]
+    a_e = math.acos(max(-1, min(1, (yfe - yF) / Rr)))
+    pts += [p for p in arch_pts(yF, Rr, math.pi - a_l, a_e) if p[0] < yfe - 0.005]
+    ze = R + Rr * math.sin(a_e)
+    pts += [(yfe, ze)]
     out = []
     for p in pts:
         if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > 1e-4: out.append((float(p[0]), float(p[1])))
@@ -1289,7 +1306,7 @@ def build_body(variant):
         M[2][0], M[2][1], M[2][2], M[2][3] = 0, 1, 0, 0
         hole = rounded_rect(dr, df, db, G['z_tuer'] + 0.02, 0.09)
         b = p_plate(M, out, th, holes=[hole])
-        grid_split(b, 0.06, axes=(1, 2))
+        grid_split(b, 0.15, axes=(1, 2))
         for v in b.verts:     # leichte Einziehung oben (Tumblehome)
             v.co.x -= s * 0.03 * sstep(G['z_tuer'] - 0.25, zb, v.co.z)
         kar.add(b, 'karosserie', smooth=True)
@@ -1315,7 +1332,7 @@ def build_body(variant):
         Md[1][0], Md[1][1], Md[1][2], Md[1][3] = 1, 0, 0, 0
         Md[2][0], Md[2][1], Md[2][2], Md[2][3] = 0, 1, 0, 0
         bd = p_plate(Md, d_out, th)
-        grid_split(bd, 0.06, axes=(1, 2))
+        grid_split(bd, 0.15, axes=(1, 2))
         for v in bd.verts: v.co.x -= s * 0.03 * sstep(G['z_tuer'] - 0.25, zb, v.co.z)
         door.add(bd, 'karosserie')
         # Türrahmenrohr innen + Scharniere + Riegel
@@ -1331,41 +1348,40 @@ def build_body(variant):
             T('Karosserie_Nieten').add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss') if False else door.add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss')
         if variant in ('beschaedigt', 'wrack'):
             pass
-    # Vorderwagen: Haube und Kotflügel als ein breites, gewölbtes Blech (wie auf den Fotos), Reifen darunter
-    yfr = G['y_front']; ycf = G['yc_f']
-    W = xw + 0.02
-    def clip(u, v, front):
-        av = abs(v)
-        if front:
-            y = lerp(ycf + 0.01, yfr, u)
-            hw = lerp(x_side, W, sstep(0.0, 0.22, u)) - 0.10 * sstep(0.80, 1.0, u)
-            z = zb - 0.004 - 0.03 * sstep(0.35, 0.75, av) - 0.10 * (1 - math.sqrt(max(0.0, 1 - sstep(0.72, 1.0, av) ** 2)))
-            z -= 0.13 * sstep(0.86, 1.0, u) ** 1.6                              # Nase rundet nach unten
-            z -= 0.16 * (1 - sstep(0.0, 0.22, u)) * sstep(x_side / W, 1.0, av)  # Kotflügel-Ende fällt zur Tür ab
-        else:
-            ya = G['yR'] + G['R'] + 0.10
-            y = lerp(ya, G['y_rear'] - 0.02, u)
-            hw = lerp(x_side, W, sstep(0.0, 0.25, u)) - 0.06 * sstep(0.85, 1.0, u)
-            z = zb - 0.004 - 0.03 * sstep(0.35, 0.75, av) - 0.10 * (1 - math.sqrt(max(0.0, 1 - sstep(0.72, 1.0, av) ** 2)))
-            z -= 0.05 * sstep(0.90, 1.0, u)
-            z -= 0.18 * (1 - sstep(0.0, 0.25, u)) * sstep(x_side / W, 1.0, av)
-        return V((v * hw, y, z))
-    for front, name in ((True, 'Haube'), (False, 'Karosserie')):
-        fb, F0 = p_surface(lambda u, v, f=front: clip(u, 2 * v - 1, f), 36, 28, 0.0025)
-        if front:
-            tgt = Teil('Haube', frame_z(V((0, ycf + 0.02, zb)), V((0, 0, 1))), parent='Fahrgestell', gruppe='karosserie')
-        else:
-            tgt = kar
-        tgt.add(fb, 'karosserie')
-        for i in range(0, 37, 3):
-            for j in (1, 27):
-                p = F0[i][j]; nrm = (F0[min(i + 1, 36)][j] - F0[max(i - 1, 0)][j]).cross(F0[i][j + 1] - F0[i][j - 1]).normalized()
-                if nrm.z < 0: nrm = -nrm
-                tgt.add(p_rivet(p + nrm * 0.0012, nrm), 'alu_guss')
-        if front:
-            for s in (1, -1):    # Haubenstifte
-                p = F0[30][14 + s * 9]
-                tgt.add(p_tube(p, p + V((0, 0, 0.03)), 0.005, 8), 'chrom'); tgt.add(p_torus(p + V((0, 0, 0.034)), V((0, 1, 0)), 0.014, 0.0025, 16, 6), 'chrom')
+    # Haube: schmal zwischen den Wannenseiten, nach vorn abfallend, Kanten gerollt
+    yfe, yre_ = body_ends(); ycf = G['yc_f']
+    def hood(u, v):
+        y = lerp(ycf + 0.01, yfe, u)
+        x = v * (x_side + 0.004)
+        xa = abs(v)
+        z = top_z(y) + 0.028 * (1 - xa ** 2) - 0.022 * sstep(0.86, 1.0, xa) ** 1.5 - 0.02 * sstep(0.95, 1.0, u) ** 1.5
+        return V((x, y, z + 0.003))
+    fb, F0 = p_surface(lambda u, v: hood(u, 2 * v - 1), 16, 14, 0.0025)
+    tgt = Teil('Haube', frame_z(V((0, ycf + 0.02, zb)), V((0, 0, 1))), parent='Fahrgestell', gruppe='karosserie')
+    tgt.add(fb, 'karosserie')
+    for i in range(1, 17, 2):
+        for j in (1, 13):
+            p = F0[i][j]; tgt.add(p_rivet(p + V((0, 0, 0.0012)), V((0, 0, 1))), 'alu_guss')
+    for s in (1, -1):    # Haubenstifte
+        p = F0[13][7 + s * 4]
+        tgt.add(p_tube(p, p + V((0, 0, 0.03)), 0.005, 8), 'chrom'); tgt.add(p_torus(p + V((0, 0, 0.034)), V((0, 1, 0)), 0.014, 0.0025, 16, 6), 'chrom')
+    # Gerollte Oberkante der Wanne + schwarze Innenkotflügel
+    for s in (1, -1):
+        edge = [V((s * (x_side - 0.03 * sstep(G['z_tuer'] - 0.25, zb, top_z(y)) - 0.004), y, top_z(y))) for y in np.linspace(yfe, yre_ + 0.10, 40)]
+        kar.add(p_sweep(edge, 0.011, 8), 'karosserie', uv='keep')
+        for (cy, front) in ((G['yF'], True), (G['yR'], False)):
+            Rr = G['Rr']; zl = G['zf'] + 0.13
+            a_l = math.asin(max(-1, min(1, (zl - G['R']) / Rr)))
+            if front:
+                a0, a1 = math.pi - a_l, math.acos(max(-1, min(1, (yfe - G['yF']) / Rr)))
+            else:
+                a0, a1 = math.pi - math.asin(max(-1, min(1, (zb - 0.34 - G['R']) / Rr))), a_l
+                a0 = min(a0, math.acos(max(-1, min(1, (yre_ - G['yR']) / Rr))))
+            def liner(u, v, cy=cy, a0=a0, a1=a1, s=s):
+                a = lerp(a0, a1, u)
+                return V((s * (x_side - 0.045 - 0.26 * v), cy + Rr * math.cos(a), G['R'] + Rr * math.sin(a)))
+            lb, _ = p_surface(liner, 20, 2, 0.002)
+            kar.add(lb, 'pulver_schwarz')
     # Windlauf (Spritzwand oben) + Spritzwand
     kar.add(p_box(V((0, ycf - 0.06, zb - 0.002)), (2 * hk + 0.07, 0.14, 0.003)), 'karosserie')
     fw_out = [(-hk + 0.02, G['zf'] + 0.05), (hk - 0.02, G['zf'] + 0.05), (hk - 0.02, zb - 0.01), (-hk + 0.02, zb - 0.01)]
@@ -1380,7 +1396,7 @@ def build_body(variant):
     kar.add(p_box(V((0, G['yF'] - 0.25, G['zf'] + 0.06)), (0.80, 0.55, 0.008), rot=Matrix.Rotation(math.radians(-8), 3, 'X')), 'alu_blech')
     # Heckblech mit Rückleuchten-Ausschnitten
     yre = G['y_rear'] - 0.02
-    zr = zb - 0.30
+    zr = zb - 0.34
     rear_out = [(-x_side, zr), (x_side, zr), (x_side, zb - 0.06), (x_side - 0.05, zb), (-x_side + 0.05, zb), (-x_side, zb - 0.06)]
     holes = []
     TL = []
@@ -1394,7 +1410,7 @@ def build_body(variant):
     Mr[0][1], Mr[1][1], Mr[2][1] = 0, 0, 1
     Mr[0][2], Mr[1][2], Mr[2][2] = 0, -1, 0
     Mr[1][3] = yre
-    rb = p_plate(Mr, rear_out, 0.0025, holes=holes); grid_split(rb, 0.06, axes=(0, 2))
+    rb = p_plate(Mr, rear_out, 0.0025, holes=holes); grid_split(rb, 0.15, axes=(0, 2))
     kar.add(rb, 'karosserie')
     for (x, z) in sample_poly(rear_out, 0.11, inset=0.016):
         niet.add(p_rivet(V((x, yre - 0.0018, z)), V((0, -1, 0))), 'alu_guss')
@@ -1470,11 +1486,11 @@ def build_engine():
             p1 = p0 + V((s * 0.10, 0, -0.04))
             p2 = V((s * 0.36, p0.y, ze - 0.10))
             path = fillet([p0, p1, p2, coll + V((0, 0, 0.06)), coll], 0.05)
-            m.add(p_sweep(path, 0.0195, 12), 'stahl_roh', uv='keep')
+            m.add(p_sweep(path, 0.0195, 8), 'stahl_roh', uv='keep')
         # Auspuff nach hinten, Schalldämpfer
         ex = [coll, coll + V((0, -0.15, -0.02)), V((s * 0.30, G['yc_f'] - 0.2, zf + 0.02)), V((s * 0.30, G['yc_r'], zf + 0.02)),
               V((s * 0.22, G['yR'] + 0.25, zf + 0.18))]
-        m.add(p_sweep(fillet(ex, 0.12), 0.032, 14), 'stahl_roh', uv='keep')
+        m.add(p_sweep(fillet(ex, 0.12), 0.032, 10), 'stahl_roh', uv='keep')
         mu = V((s * 0.22, G['yR'] + 0.25, zf + 0.18))
         m.add(p_tube(mu, mu + V((0, -0.42, 0.04)), 0.07, 20), 'stahl_roh', uv='keep')
         m.add(p_tube(mu + V((0, -0.42, 0.04)), mu + V((0, -0.55, 0.05)), 0.03, 14), 'stahl_roh')
@@ -1560,7 +1576,7 @@ def seat(teil, hip, side):
     def boxes(parts, mat, subdiv=2):
         bb = bm_new()
         for (c, sz, rot, bev) in parts:
-            b2 = p_box(c, sz, rot=rot, bevel=bev, bseg=2)
+            b2 = p_box(c, sz, rot=rot, bevel=bev, bseg=1)
             vm = [bb.verts.new(v.co) for v in b2.verts]
             b2.verts.index_update()
             for f in b2.faces: bb.faces.new([vm[v.index] for v in f.verts])
@@ -2083,10 +2099,10 @@ def main():
         if do_render:
             render_setup(samples, hdri)
             cams = {'schraeg_vorn': (V((5.2, 5.6, 2.2)), 40), 'seite': (V((-7.4, 0.1, 1.3)), 45), 'schraeg_hinten': (V((-4.8, -5.4, 1.6)), 40),
-                    'nah_vorderrad': (V((2.6, 3.2, 0.7)), 38)}
+                    'nah_vorderrad': (V((2.6, 3.2, 0.7)), 38), 'nah_hinterrad': (V((-3.0, -2.6, 1.3)), 38)}
             sel = cams if views == 'alle' else {k: cams[k] for k in (views.split(',') if views != 'standard' else ['schraeg_vorn', 'seite'])}
             for k, (pos, lens) in sel.items():
-                tgt = V((0, 0, 0.85)) if k != 'nah_vorderrad' else V((G['xw'], G['yF'] - 0.2, 0.55))
+                tgt = {'nah_vorderrad': V((G['xw'], G['yF'] - 0.2, 0.55)), 'nah_hinterrad': V((-G['xw'] * 0.7, G['yR'], 0.95))}.get(k, V((0, 0, 0.85)))
                 render_view(os.path.join(out, f'vorschau_{var}_{k}.png'), pos, tgt, lens)
             for o in [o for o in bpy.data.objects if o.name in ('Vorschau_Boden', 'Sonne', 'Kamera') or o.name.startswith('Flaeche')]:
                 bpy.data.objects.remove(o)
