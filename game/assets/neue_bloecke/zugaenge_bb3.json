@@ -4237,6 +4237,630 @@
    "zustand": "zerstoert",
    "funktion": "station",
    "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0"
+  },
+  "ls_block_preismast_pylon_1x5": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5.glb",
+   "masse_m": [
+    1.0,
+    4.995,
+    0.46
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.87
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_rohr_1x5": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5.glb",
+   "masse_m": [
+    0.984,
+    4.995,
+    0.6
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.93
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "freie_tankstelle",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_zweibein_2x6": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6.glb",
+   "masse_m": [
+    1.98,
+    5.995,
+    0.5
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.9
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "tank_und_rast",
+    "slots": [
+     "schild_logo",
+     "schild_preis",
+     "schild_info"
+    ]
+   }
+  },
+  "ls_block_preisstele_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3.glb",
+   "masse_m": [
+    1.0,
+    2.795,
+    0.4
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.81
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "tankstelle_am_feld",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preisstele_beton_1x3": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3.glb",
+   "masse_m": [
+    1.0,
+    2.6,
+    0.46
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.84
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "strassentank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_rohr_1x5_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    4.774,
+    0.868
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.93
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "freie_tankstelle",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preisstele_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.827,
+    0.427
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.81
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "tankstelle_am_feld",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_pylon_1x5_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_verwittert.glb",
+   "masse_m": [
+    1.0,
+    4.995,
+    0.46
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.87
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preisstele_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.795,
+    0.4
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.81
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "tankstelle_am_feld",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_rohr_1x5_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_verwittert.glb",
+   "masse_m": [
+    0.984,
+    4.995,
+    0.6
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.93
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "freie_tankstelle",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_pylon_1x5_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    4.789,
+    0.846
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.87
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_zweibein_2x6_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    5.797,
+    0.886
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.9
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "tank_und_rast",
+    "slots": [
+     "schild_logo",
+     "schild_preis",
+     "schild_info"
+    ]
+   }
+  },
+  "ls_block_preisstele_beton_1x3_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.633,
+    0.481
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.84
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "strassentank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preisstele_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_1x3_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.709,
+    0.656
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.81
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "tankstelle_am_feld",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_rohr_1x5_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_rohr_1x5_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    5.0,
+    0.613
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.93
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "freie_tankstelle",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preisstele_beton_1x3_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.6,
+    0.46
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.84
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "strassentank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_pylon_1x5_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_pylon_1x5_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    5.0,
+    0.51
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.87
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_zweibein_2x6_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_verwittert.glb",
+   "masse_m": [
+    1.98,
+    5.995,
+    0.5
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.9
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "tank_und_rast",
+    "slots": [
+     "schild_logo",
+     "schild_preis",
+     "schild_info"
+    ]
+   }
+  },
+  "ls_block_preisstele_beton_1x3_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preisstele_beton_1x3_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.548,
+    0.698
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.84
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "strassentank",
+    "slots": [
+     "schild_logo",
+     "schild_preis"
+    ]
+   }
+  },
+  "ls_block_preismast_zweibein_2x6_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_preismast_zweibein_2x6_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    6.0,
+    0.542
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 1.2,
+    "reichweite_m": 6.0,
+    "hoehe_rel": 0.9
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "tank_und_rast",
+    "slots": [
+     "schild_logo",
+     "schild_preis",
+     "schild_info"
+    ]
+   }
   }
  }
 }
