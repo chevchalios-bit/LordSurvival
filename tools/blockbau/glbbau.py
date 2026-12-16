@@ -393,7 +393,8 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 tid = f"{mat.name}_{mat.setname}_{mat.tint}_{mat.tag}"
                 mi = dict(name=mat.name + ("" if sd is None else ".seite_" + sd), doubleSided=True if mat.double else False, pbrMetallicRoughness=dict(baseColorTexture=dict(index=add_tex(a, tid + "_albedo")), metallicFactor=mat.metal, roughnessFactor=mat.rough,
                           metallicRoughnessTexture=dict(index=add_tex(o, tid + "_orm"))), normalTexture=dict(index=add_tex(n, tid + "_normal")), occlusionTexture=dict(index=add_tex(o, tid + "_orm")))
-                if mat.alpha is not None: mi["alphaMode"] = "BLEND"; mi["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, mat.alpha]
+                if mat.alpha == "mask": mi["alphaMode"] = "MASK"; mi["alphaCutoff"] = 0.5          # Drahtgeflecht: Albedo-PNG mit Alphakanal (Block-Bauer 2, 16.12.)
+                elif mat.alpha is not None: mi["alphaMode"] = "BLEND"; mi["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, mat.alpha]
                 materials.append(mi); mi_i = mat_idx[mk_] = len(materials) - 1
             at_ = dict(POSITION=add_acc(P, "VEC3", 5126), NORMAL=add_acc(N, "VEC3", 5126, False), TEXCOORD_0=add_acc(T, "VEC2", 5126, False))
             if ATL is not None and d.get("S") and len(d["S"]) == len(P) and any(s_ is not None for s_ in d["S"]):

@@ -1,7 +1,7 @@
 """Poly-Haven-CC0-Materialien fuer Block-Generatoren, die in der Cloud laufen (Block-Bauer 2, 16.12.).
 Quelle im Repo: quellen_cloud/polyhaven_tore_16-12/<id>_{diff,nor_gl,arm}_2k.jpg (CC0, Poly Haven, siehe QUELLEN.md).
 arm = AO/Rauheit/Metall = ORM wie in glbbau. Nutzung: m = phmat.mat("painted_metal_shutter", 2.0)"""
-import io, os
+import io, os, math
 import numpy as np
 from PIL import Image, ImageFilter
 from glbbau import Mat
@@ -95,4 +95,57 @@ def farbe(name, rgb, rough=0.6, metal=0.0, n=64):
     o = Image.new("RGB", (n, n), (255, int(rough * 255), int(metal * 255)))
     m = Mat(name, name, custom=(_jpg(a, n), _jpg(nm, n), _jpg(o, n)), metal=1.0, rough=1.0, uv=1.0)
     m.noatlas = True
+    return m
+
+
+MASCHE_S = 0.05 * math.sqrt(2.0)          # Maschendraht 50 mm: Abstand der Drahtlinien x +- y = k * s
+MASCHE_T = 4 * MASCHE_S                   # Kachel 0,283 m = 4 Maschen (nahtlos)
+
+
+def drahtmaske(name, tint=None, verw=False, draht_mm=2.8, n=1024, rough=0.45, metal=1.0):
+    """Maschendraht-Geflecht (DIN EN 10223-6, Masche 50 mm, Draht 2,8 mm) als Alpha-Maske, Kachel MASCHE_T.
+    Farbe/Struktur: verzinkt aus dem Scan metal_plate_02 (Zinkblumen), PVC-Variante per tint; verwittert mit Rost aus rusty_metal_02.
+    Normalen: runder Draht quer zur Drahtrichtung; an Kreuzungen liegt abwechselnd ein Draht oben (AO am unteren)."""
+    key = ("draht", name, tint, verw, draht_mm, n)
+    if key in _cache: return _cache[key]
+    T = MASCHE_T; px = T / n; r = draht_mm / 2000.0
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) * px
+    def dist(a):                          # Abstand zur naechsten Linie der Schar a (+1: x+y, -1: x-y), Vorzeichen
+        q = (xx + a * yy) / MASCHE_S; f = q - np.round(q)
+        return f * MASCHE_S / math.sqrt(2.0)
+    dA, dB = dist(1.0), dist(-1.0)
+    near_A = np.abs(dA) <= np.abs(dB)
+    d = np.where(near_A, dA, dB)
+    alpha = (np.abs(d) < r).astype(np.float32)
+    t = np.clip(d / r, -1, 1)
+    # Richtung quer zur Linie: Schar A (x+y=c) -> (1,1)/sqrt2, Schar B -> (1,-1)/sqrt2
+    nx = np.where(near_A, 1.0, 1.0) / math.sqrt(2.0) * t; ny = np.where(near_A, 1.0, -1.0) / math.sqrt(2.0) * t
+    nz = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
+    # Kreuzungen: Knoten bei Schnittpunkten; abwechselnd A/B oben (Flechtung) -> AO auf dem unteren Draht
+    qa = np.round((xx + yy) / MASCHE_S); qb = np.round((xx - yy) / MASCHE_S)
+    oben_A = ((qa + qb) % 2) == 0
+    kreuz = np.clip(1 - np.minimum(np.abs(dA), np.abs(dB)).clip(0) / (r * 1.0), 0, 1) * np.clip(1 - np.maximum(np.abs(dA), np.abs(dB)) / (r * 2.2), 0, 1)
+    unten = np.where(near_A, ~oben_A, oben_A)
+    ao = 1 - 0.55 * kreuz * unten
+    al, _, arm = lade("metal_plate_02")
+    base = np.asarray(al.resize((n, n), Image.LANCZOS), np.float32)
+    g = base.mean(axis=2, keepdims=True); base = base * 0.3 + g * 0.7
+    if tint is not None:
+        lum = g / max(float(g.mean()), 1e-3); base = np.clip(lum * np.array(tint, np.float32) * 0.6 + np.array(tint, np.float32) * 0.4, 0, 255)
+    o = np.zeros((n, n, 3), np.float32); o[..., 0] = 255 * ao; o[..., 1] = rough * 255; o[..., 2] = metal * 255
+    if verw:
+        ra, _, _ = lade("rusty_metal_02")
+        k = 3; sm = (ra.size[0] // k, ra.size[1] // k)
+        rr = np.tile(np.asarray(ra.resize(sm), np.float32), (k, k, 1)); rr = np.asarray(Image.fromarray(rr.astype(np.uint8)).resize((n, n)), np.float32)
+        sat = np.clip(((rr[..., 0] - rr[..., 2]) - 25) / 70.0, 0, 1)[..., None] * (0.55 if tint is None else 0.3)
+        base = base * (1 - sat) + rr * 0.8 * sat; o[..., 1:2] = np.clip(o[..., 1:2] + 90 * sat, 0, 255); o[..., 2:3] = o[..., 2:3] * (1 - sat)
+    base = base * (0.75 + 0.25 * ao[..., None])
+    rgba = np.concatenate([np.clip(base, 0, 255), alpha[..., None] * 255], axis=2).astype(np.uint8)
+    nm = np.stack([(nx * 0.5 + 0.5) * 255, (ny * 0.5 + 0.5) * 255, nz * 255], axis=2)
+    nm[alpha < 0.5] = (128, 128, 255)
+    b = io.BytesIO(); Image.fromarray(rgba, "RGBA").save(b, "PNG"); alb = b.getvalue()
+    m = Mat(name, name, custom=(alb, _jpg(Image.fromarray(nm.astype(np.uint8)), n, 90), _jpg(Image.fromarray(o.astype(np.uint8)), n // 2)),
+            metal=1.0, rough=1.0, alpha="mask", uv=1.0 / T, double=True)
+    m.noatlas = True
+    _cache[key] = m
     return m
