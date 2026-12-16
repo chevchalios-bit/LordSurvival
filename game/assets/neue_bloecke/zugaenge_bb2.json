@@ -54200,6 +54200,5046 @@
    "form": "schranke_4x1",
    "braucht_strom": false,
    "schwenkraum_m": 4.42
+  },
+  "ls_block_bunker_tuer_1x2_oliv_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_oliv_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_oliv_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_grau_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_grau_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_sand_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_sand_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_1x2_signal_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_1x2_signal_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tuer_1x2",
+   "oeffnung_licht": [
+    0.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_oliv_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_oliv_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_grau_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_grau_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_sand_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_sand_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tuer_2x2_signal_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tuer_2x2_signal_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tuer_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_oliv_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_oliv_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_grau_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_grau_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_grau_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_grau_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_grau_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_grau_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_sand_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_sand_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_sand_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_sand_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_sand_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_sand_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_signal_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_signal_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_signal_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x2_signal_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x2_signal_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x2_signal_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tor_3x2",
+   "oeffnung_licht": [
+    2.678,
+    1.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_oliv_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_oliv_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_grau_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_grau_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_grau_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_grau_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_grau_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_grau_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_sand_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_sand_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_sand_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_sand_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_sand_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_sand_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_signal_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_signal_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_signal_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_tor_3x3_signal_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_tor_3x3_signal_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_tor_3x3_signal_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "tor_3x3",
+   "oeffnung_licht": [
+    2.678,
+    2.91
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_oliv_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_oliv_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "oliv",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_grau_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_grau_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_grau_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_grau_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_grau_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_grau_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "grau",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_sand_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_sand_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_sand_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_sand_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_sand_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_sand_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sand",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_signal_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_signal_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_signal_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_bunker_schott_2x2_signal_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_bunker_schott_2x2_signal_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/bunker/ls_block_bunker_schott_2x2_signal_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "signal",
+   "bauart": "schott_2x2",
+   "oeffnung_licht": [
+    1.678,
+    1.66
+   ],
+   "aufschlag": "innen"
   }
  }
 }
