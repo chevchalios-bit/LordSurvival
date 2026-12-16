@@ -7226,7 +7226,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_ausgerissen": {
@@ -7242,7 +7242,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_verschmutzt": {
@@ -7250,7 +7250,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_zerbrochen": {
@@ -7258,7 +7258,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_zugenagelt": {
@@ -7266,7 +7266,7 @@
    "masse_m": [
     1.204,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1": {
@@ -7274,7 +7274,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_ausgerissen": {
@@ -7282,7 +7282,7 @@
    "masse_m": [
     1.002,
     0.955,
-    0.317
+    0.858
    ]
   },
   "ls_block_fenster_holz_fest_1x1_gesprungen": {
@@ -7290,7 +7290,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_verschmutzt": {
@@ -7298,7 +7298,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_zerbrochen": {
@@ -7306,7 +7306,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_zugenagelt": {
@@ -7314,7 +7314,7 @@
    "masse_m": [
     1.218,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1": {
@@ -7322,7 +7322,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_ausgerissen": {
@@ -7330,7 +7330,7 @@
    "masse_m": [
     2.001,
     0.955,
-    0.334
+    0.896
    ]
   },
   "ls_block_fenster_holz_fest_2x1_gesprungen": {
@@ -7338,7 +7338,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_verschmutzt": {
@@ -7346,7 +7346,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_zerbrochen": {
@@ -7354,7 +7354,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_zugenagelt": {
@@ -7362,7 +7362,7 @@
    "masse_m": [
     2.212,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1": {
@@ -7370,7 +7370,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_ausgerissen": {
@@ -7386,7 +7386,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_verschmutzt": {
@@ -7394,7 +7394,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_zerbrochen": {
@@ -7402,7 +7402,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_zugenagelt": {
@@ -7410,7 +7410,7 @@
    "masse_m": [
     1.246,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1": {
@@ -7418,7 +7418,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_ausgerissen": {
@@ -7426,7 +7426,7 @@
    "masse_m": [
     2.002,
     0.955,
-    0.304
+    0.857
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_gesprungen": {
@@ -7434,7 +7434,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_verschmutzt": {
@@ -7442,7 +7442,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_zerbrochen": {
@@ -7450,7 +7450,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_zugenagelt": {
@@ -7458,7 +7458,7 @@
    "masse_m": [
     2.245,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1": {
@@ -7466,7 +7466,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_ausgerissen": {
@@ -7482,7 +7482,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_verschmutzt": {
@@ -7490,7 +7490,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_zerbrochen": {
@@ -7498,7 +7498,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_zugenagelt": {
@@ -7506,7 +7506,7 @@
    "masse_m": [
     1.229,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1": {
@@ -7514,7 +7514,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_ausgerissen": {
@@ -7530,7 +7530,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_verschmutzt": {
@@ -7538,7 +7538,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_zerbrochen": {
@@ -7546,7 +7546,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_zugenagelt": {
@@ -7554,7 +7554,7 @@
    "masse_m": [
     2.215,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1": {
@@ -7562,7 +7562,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_ausgerissen": {
@@ -7578,7 +7578,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_verschmutzt": {
@@ -7586,7 +7586,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_zerbrochen": {
@@ -7594,7 +7594,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_zugenagelt": {
@@ -7602,7 +7602,7 @@
    "masse_m": [
     2.195,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1": {
@@ -7610,7 +7610,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_ausgerissen": {
@@ -7626,7 +7626,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_verschmutzt": {
@@ -7634,7 +7634,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_zerbrochen": {
@@ -7642,7 +7642,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_zugenagelt": {
@@ -7650,7 +7650,7 @@
    "masse_m": [
     1.231,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1": {
@@ -7658,7 +7658,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_ausgerissen": {
@@ -7666,7 +7666,7 @@
    "masse_m": [
     1.002,
     0.955,
-    0.244
+    0.844
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_gesprungen": {
@@ -7674,7 +7674,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_verschmutzt": {
@@ -7682,7 +7682,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_zerbrochen": {
@@ -7690,7 +7690,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_zugenagelt": {
@@ -7698,7 +7698,7 @@
    "masse_m": [
     1.256,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1": {
@@ -7706,7 +7706,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_ausgerissen": {
@@ -7714,7 +7714,7 @@
    "masse_m": [
     2.002,
     0.955,
-    0.338
+    0.878
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_gesprungen": {
@@ -7722,7 +7722,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_verschmutzt": {
@@ -7730,7 +7730,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_zerbrochen": {
@@ -7738,7 +7738,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_zugenagelt": {
@@ -7746,7 +7746,7 @@
    "masse_m": [
     2.215,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1": {
@@ -7754,7 +7754,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_ausgerissen": {
@@ -7770,7 +7770,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_verschmutzt": {
@@ -7778,7 +7778,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_zerbrochen": {
@@ -7786,7 +7786,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_zugenagelt": {
@@ -7794,7 +7794,7 @@
    "masse_m": [
     1.212,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1": {
@@ -7802,7 +7802,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_ausgerissen": {
@@ -7810,7 +7810,7 @@
    "masse_m": [
     2.002,
     0.955,
-    0.31
+    0.857
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_gesprungen": {
@@ -7818,7 +7818,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_verschmutzt": {
@@ -7826,7 +7826,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_zerbrochen": {
@@ -7834,7 +7834,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_zugenagelt": {
@@ -7842,7 +7842,7 @@
    "masse_m": [
     2.19,
     1.003,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1": {
@@ -7850,7 +7850,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_ausgerissen": {
@@ -7866,7 +7866,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_verschmutzt": {
@@ -7874,7 +7874,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_zerbrochen": {
@@ -7882,7 +7882,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_zugenagelt": {
@@ -7890,7 +7890,7 @@
    "masse_m": [
     1.239,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1": {
@@ -7898,7 +7898,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_ausgerissen": {
@@ -7914,7 +7914,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_verschmutzt": {
@@ -7922,7 +7922,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_zerbrochen": {
@@ -7930,7 +7930,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_zugenagelt": {
@@ -7938,7 +7938,7 @@
    "masse_m": [
     2.21,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1": {
@@ -7946,7 +7946,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_ausgerissen": {
@@ -7962,7 +7962,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_verschmutzt": {
@@ -7970,7 +7970,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_zerbrochen": {
@@ -7978,7 +7978,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_zugenagelt": {
@@ -7986,7 +7986,7 @@
    "masse_m": [
     2.219,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2": {
@@ -7994,7 +7994,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_ausgerissen": {
@@ -8002,7 +8002,7 @@
    "masse_m": [
     2.0,
     1.955,
-    0.99
+    1.029
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_gesprungen": {
@@ -8010,7 +8010,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_verschmutzt": {
@@ -8018,7 +8018,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_zerbrochen": {
@@ -8026,7 +8026,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_zugenagelt": {
@@ -8034,7 +8034,7 @@
    "masse_m": [
     2.21,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2": {
@@ -8042,7 +8042,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_ausgerissen": {
@@ -8050,7 +8050,7 @@
    "masse_m": [
     3.0,
     1.955,
-    1.023
+    1.044
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_gesprungen": {
@@ -8058,7 +8058,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_verschmutzt": {
@@ -8066,7 +8066,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_zerbrochen": {
@@ -8074,7 +8074,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_zugenagelt": {
@@ -8082,7 +8082,7 @@
    "masse_m": [
     3.229,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3": {
@@ -8090,7 +8090,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_ausgerissen": {
@@ -8098,7 +8098,7 @@
    "masse_m": [
     4.0,
     2.955,
-    0.953
+    1.036
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_gesprungen": {
@@ -8106,7 +8106,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_verschmutzt": {
@@ -8114,7 +8114,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_zerbrochen": {
@@ -8122,7 +8122,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_zugenagelt": {
@@ -8130,7 +8130,7 @@
    "masse_m": [
     4.219,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2": {
@@ -8138,7 +8138,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_ausgerissen": {
@@ -8146,7 +8146,7 @@
    "masse_m": [
     2.0,
     1.955,
-    0.989
+    1.02
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_gesprungen": {
@@ -8154,7 +8154,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_verschmutzt": {
@@ -8162,7 +8162,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_zerbrochen": {
@@ -8170,7 +8170,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_zugenagelt": {
@@ -8178,7 +8178,7 @@
    "masse_m": [
     2.246,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2": {
@@ -8186,7 +8186,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_ausgerissen": {
@@ -8194,7 +8194,7 @@
    "masse_m": [
     3.001,
     1.955,
-    0.986
+    1.024
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_gesprungen": {
@@ -8202,7 +8202,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_verschmutzt": {
@@ -8210,7 +8210,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_zerbrochen": {
@@ -8218,7 +8218,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_zugenagelt": {
@@ -8226,7 +8226,7 @@
    "masse_m": [
     3.205,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3": {
@@ -8234,7 +8234,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_ausgerissen": {
@@ -8242,7 +8242,7 @@
    "masse_m": [
     4.0,
     2.955,
-    0.995
+    1.029
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_gesprungen": {
@@ -8250,7 +8250,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_verschmutzt": {
@@ -8258,7 +8258,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_zerbrochen": {
@@ -8266,7 +8266,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_zugenagelt": {
@@ -8274,7 +8274,7 @@
    "masse_m": [
     4.22,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_hinten": {
@@ -8306,7 +8306,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_mitte_gesprungen": {
@@ -8314,7 +8314,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_mitte_zerbrochen": {
@@ -8322,7 +8322,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_vorn": {
@@ -8330,7 +8330,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_vorn_gesprungen": {
@@ -8338,7 +8338,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x1_vorn_zerbrochen": {
@@ -8346,7 +8346,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.028
+    1.058
    ]
   },
   "ls_block_fenster_holz_fest_1x1_hinten": {
@@ -8378,7 +8378,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_mitte_gesprungen": {
@@ -8386,7 +8386,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_mitte_zerbrochen": {
@@ -8394,7 +8394,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_vorn": {
@@ -8402,7 +8402,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_vorn_gesprungen": {
@@ -8410,7 +8410,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x1_vorn_zerbrochen": {
@@ -8418,7 +8418,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.032
+    1.062
    ]
   },
   "ls_block_fenster_holz_fest_2x1_hinten": {
@@ -8450,7 +8450,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_mitte_gesprungen": {
@@ -8458,7 +8458,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_mitte_zerbrochen": {
@@ -8466,7 +8466,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_vorn": {
@@ -8474,7 +8474,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_vorn_gesprungen": {
@@ -8482,7 +8482,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x1_vorn_zerbrochen": {
@@ -8490,7 +8490,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.022
+    1.052
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_hinten": {
@@ -8522,7 +8522,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_mitte_gesprungen": {
@@ -8530,7 +8530,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_mitte_zerbrochen": {
@@ -8538,7 +8538,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_vorn": {
@@ -8546,7 +8546,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_vorn_gesprungen": {
@@ -8554,7 +8554,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x1_vorn_zerbrochen": {
@@ -8562,7 +8562,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.023
+    1.053
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_hinten": {
@@ -8594,7 +8594,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_mitte_gesprungen": {
@@ -8602,7 +8602,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_mitte_zerbrochen": {
@@ -8610,7 +8610,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_vorn": {
@@ -8618,7 +8618,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_vorn_gesprungen": {
@@ -8626,7 +8626,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_schiebe_2x1_vorn_zerbrochen": {
@@ -8634,7 +8634,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.034
+    1.064
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_hinten": {
@@ -8666,7 +8666,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_mitte_gesprungen": {
@@ -8674,7 +8674,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_mitte_zerbrochen": {
@@ -8682,7 +8682,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_vorn": {
@@ -8690,7 +8690,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_vorn_gesprungen": {
@@ -8698,7 +8698,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x1_vorn_zerbrochen": {
@@ -8706,7 +8706,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.05
+    1.08
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_hinten": {
@@ -8738,7 +8738,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_mitte_gesprungen": {
@@ -8746,7 +8746,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_mitte_zerbrochen": {
@@ -8754,7 +8754,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_vorn": {
@@ -8762,7 +8762,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_vorn_gesprungen": {
@@ -8770,7 +8770,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x1_vorn_zerbrochen": {
@@ -8778,7 +8778,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.027
+    1.057
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_hinten": {
@@ -8810,7 +8810,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_mitte_gesprungen": {
@@ -8818,7 +8818,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_mitte_zerbrochen": {
@@ -8826,7 +8826,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_vorn": {
@@ -8834,7 +8834,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_vorn_gesprungen": {
@@ -8842,7 +8842,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x1_vorn_zerbrochen": {
@@ -8850,7 +8850,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.043
+    1.073
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_hinten": {
@@ -8882,7 +8882,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_mitte_gesprungen": {
@@ -8890,7 +8890,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_mitte_zerbrochen": {
@@ -8898,7 +8898,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_vorn": {
@@ -8906,7 +8906,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_vorn_gesprungen": {
@@ -8914,7 +8914,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x1_vorn_zerbrochen": {
@@ -8922,7 +8922,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.039
+    1.069
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_hinten": {
@@ -8954,7 +8954,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_mitte_gesprungen": {
@@ -8962,7 +8962,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_mitte_zerbrochen": {
@@ -8970,7 +8970,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_vorn": {
@@ -8978,7 +8978,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_vorn_gesprungen": {
@@ -8986,7 +8986,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x1_vorn_zerbrochen": {
@@ -8994,7 +8994,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_hinten": {
@@ -9026,7 +9026,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_mitte_gesprungen": {
@@ -9034,7 +9034,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_mitte_zerbrochen": {
@@ -9042,7 +9042,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_vorn": {
@@ -9050,7 +9050,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_vorn_gesprungen": {
@@ -9058,7 +9058,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x1_vorn_zerbrochen": {
@@ -9066,7 +9066,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.037
+    1.067
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_hinten": {
@@ -9098,7 +9098,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_mitte_gesprungen": {
@@ -9106,7 +9106,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_mitte_zerbrochen": {
@@ -9114,7 +9114,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_vorn": {
@@ -9122,7 +9122,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_vorn_gesprungen": {
@@ -9130,7 +9130,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x1_vorn_zerbrochen": {
@@ -9138,7 +9138,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_hinten": {
@@ -9170,7 +9170,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_mitte_gesprungen": {
@@ -9178,7 +9178,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_mitte_zerbrochen": {
@@ -9186,7 +9186,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_vorn": {
@@ -9194,7 +9194,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_vorn_gesprungen": {
@@ -9202,7 +9202,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_schiebe_2x1_vorn_zerbrochen": {
@@ -9210,7 +9210,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_hinten": {
@@ -9242,7 +9242,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_mitte_gesprungen": {
@@ -9250,7 +9250,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_mitte_zerbrochen": {
@@ -9258,7 +9258,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_vorn": {
@@ -9266,7 +9266,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_vorn_gesprungen": {
@@ -9274,7 +9274,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x1_vorn_zerbrochen": {
@@ -9282,7 +9282,7 @@
    "masse_m": [
     1.0,
     1.0,
-    1.029
+    1.059
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_hinten": {
@@ -9314,7 +9314,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_mitte_gesprungen": {
@@ -9322,7 +9322,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_mitte_zerbrochen": {
@@ -9330,7 +9330,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_vorn": {
@@ -9338,7 +9338,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_vorn_gesprungen": {
@@ -9346,7 +9346,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x1_vorn_zerbrochen": {
@@ -9354,7 +9354,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.049
+    1.079
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_hinten": {
@@ -9386,7 +9386,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_mitte_gesprungen": {
@@ -9394,7 +9394,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_mitte_zerbrochen": {
@@ -9402,7 +9402,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_vorn": {
@@ -9410,7 +9410,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_vorn_gesprungen": {
@@ -9418,7 +9418,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x1_vorn_zerbrochen": {
@@ -9426,7 +9426,7 @@
    "masse_m": [
     2.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_hinten": {
@@ -9458,7 +9458,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_mitte_gesprungen": {
@@ -9466,7 +9466,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_mitte_zerbrochen": {
@@ -9474,7 +9474,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_vorn": {
@@ -9482,7 +9482,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_vorn_gesprungen": {
@@ -9490,7 +9490,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_2x2_vorn_zerbrochen": {
@@ -9498,7 +9498,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.03
+    1.06
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_hinten": {
@@ -9530,7 +9530,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_mitte_gesprungen": {
@@ -9538,7 +9538,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_mitte_zerbrochen": {
@@ -9546,7 +9546,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_vorn": {
@@ -9554,7 +9554,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_vorn_gesprungen": {
@@ -9562,7 +9562,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x2_vorn_zerbrochen": {
@@ -9570,7 +9570,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.039
+    1.069
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_hinten": {
@@ -9602,7 +9602,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_mitte_gesprungen": {
@@ -9610,7 +9610,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_mitte_zerbrochen": {
@@ -9618,7 +9618,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.03
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_vorn": {
@@ -9626,7 +9626,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_vorn_gesprungen": {
@@ -9634,7 +9634,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_4x3_vorn_zerbrochen": {
@@ -9642,7 +9642,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.036
+    1.066
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_hinten": {
@@ -9674,7 +9674,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_mitte_gesprungen": {
@@ -9682,7 +9682,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_mitte_zerbrochen": {
@@ -9690,7 +9690,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_vorn": {
@@ -9698,7 +9698,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_vorn_gesprungen": {
@@ -9706,7 +9706,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_2x2_vorn_zerbrochen": {
@@ -9714,7 +9714,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.031
+    1.061
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_hinten": {
@@ -9746,7 +9746,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_mitte_gesprungen": {
@@ -9754,7 +9754,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_mitte_zerbrochen": {
@@ -9762,7 +9762,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_vorn": {
@@ -9770,7 +9770,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_vorn_gesprungen": {
@@ -9778,7 +9778,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x2_vorn_zerbrochen": {
@@ -9786,7 +9786,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.027
+    1.057
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_hinten": {
@@ -9818,7 +9818,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_mitte_gesprungen": {
@@ -9826,7 +9826,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_mitte_zerbrochen": {
@@ -9834,7 +9834,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_vorn": {
@@ -9842,7 +9842,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_vorn_gesprungen": {
@@ -9850,7 +9850,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_4x3_vorn_zerbrochen": {
@@ -9858,7 +9858,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.042
+    1.072
    ]
   },
   "ls_block_bahnuebergang_schranke_2m_1x1_mitte": {
@@ -11456,7 +11456,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x2_mitte_gesprungen": {
@@ -11464,7 +11464,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x2_mitte_zerbrochen": {
@@ -11472,7 +11472,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x2_vorn": {
@@ -11480,7 +11480,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x2_vorn_gesprungen": {
@@ -11488,7 +11488,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_einfluegel_1x2_vorn_zerbrochen": {
@@ -11496,7 +11496,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.028
+    1.058
    ]
   },
   "ls_block_fenster_holz_fest_1x2_hinten": {
@@ -11528,7 +11528,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x2_mitte_gesprungen": {
@@ -11536,7 +11536,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x2_mitte_zerbrochen": {
@@ -11544,7 +11544,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x2_vorn": {
@@ -11552,7 +11552,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x2_vorn_gesprungen": {
@@ -11560,7 +11560,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_1x2_vorn_zerbrochen": {
@@ -11568,7 +11568,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.032
+    1.062
    ]
   },
   "ls_block_fenster_holz_fest_2x2_hinten": {
@@ -11600,7 +11600,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x2_mitte_gesprungen": {
@@ -11608,7 +11608,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x2_mitte_zerbrochen": {
@@ -11616,7 +11616,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x2_vorn": {
@@ -11624,7 +11624,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x2_vorn_gesprungen": {
@@ -11632,7 +11632,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_fest_2x2_vorn_zerbrochen": {
@@ -11640,7 +11640,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.022
+    1.052
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x2_hinten": {
@@ -11672,7 +11672,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x2_mitte_gesprungen": {
@@ -11680,7 +11680,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x2_mitte_zerbrochen": {
@@ -11688,7 +11688,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x2_vorn": {
@@ -11696,7 +11696,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x2_vorn_gesprungen": {
@@ -11704,7 +11704,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_oberlicht_1x2_vorn_zerbrochen": {
@@ -11712,7 +11712,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.023
+    1.053
    ]
   },
   "ls_block_fenster_holz_sprossen_1x2_hinten": {
@@ -11744,7 +11744,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x2_mitte_gesprungen": {
@@ -11752,7 +11752,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x2_mitte_zerbrochen": {
@@ -11760,7 +11760,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x2_vorn": {
@@ -11768,7 +11768,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x2_vorn_gesprungen": {
@@ -11776,7 +11776,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_sprossen_1x2_vorn_zerbrochen": {
@@ -11784,7 +11784,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.05
+    1.08
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x2_hinten": {
@@ -11816,7 +11816,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x2_mitte_gesprungen": {
@@ -11824,7 +11824,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x2_mitte_zerbrochen": {
@@ -11832,7 +11832,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x2_vorn": {
@@ -11840,7 +11840,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x2_vorn_gesprungen": {
@@ -11848,7 +11848,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_2x2_vorn_zerbrochen": {
@@ -11856,7 +11856,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.027
+    1.057
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x2_hinten": {
@@ -11888,7 +11888,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte_gesprungen": {
@@ -11896,7 +11896,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x2_mitte_zerbrochen": {
@@ -11904,7 +11904,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn": {
@@ -11912,7 +11912,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn_gesprungen": {
@@ -11920,7 +11920,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_zweifluegel_sprossen_2x2_vorn_zerbrochen": {
@@ -11928,7 +11928,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.043
+    1.073
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x2_hinten": {
@@ -11960,7 +11960,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x2_mitte_gesprungen": {
@@ -11968,7 +11968,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x2_mitte_zerbrochen": {
@@ -11976,7 +11976,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x2_vorn": {
@@ -11984,7 +11984,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x2_vorn_gesprungen": {
@@ -11992,7 +11992,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_einfluegel_1x2_vorn_zerbrochen": {
@@ -12000,7 +12000,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.039
+    1.069
    ]
   },
   "ls_block_fenster_pvc_fest_1x2_hinten": {
@@ -12032,7 +12032,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x2_mitte_gesprungen": {
@@ -12040,7 +12040,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x2_mitte_zerbrochen": {
@@ -12048,7 +12048,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x2_vorn": {
@@ -12056,7 +12056,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x2_vorn_gesprungen": {
@@ -12064,7 +12064,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_1x2_vorn_zerbrochen": {
@@ -12072,7 +12072,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_pvc_fest_2x2_hinten": {
@@ -12104,7 +12104,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x2_mitte_gesprungen": {
@@ -12112,7 +12112,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x2_mitte_zerbrochen": {
@@ -12120,7 +12120,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x2_vorn": {
@@ -12128,7 +12128,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x2_vorn_gesprungen": {
@@ -12136,7 +12136,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_fest_2x2_vorn_zerbrochen": {
@@ -12144,7 +12144,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.037
+    1.067
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x2_hinten": {
@@ -12176,7 +12176,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x2_mitte_gesprungen": {
@@ -12184,7 +12184,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x2_mitte_zerbrochen": {
@@ -12192,7 +12192,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x2_vorn": {
@@ -12200,7 +12200,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x2_vorn_gesprungen": {
@@ -12208,7 +12208,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_oberlicht_1x2_vorn_zerbrochen": {
@@ -12216,7 +12216,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x2_hinten": {
@@ -12248,7 +12248,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x2_mitte_gesprungen": {
@@ -12256,7 +12256,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x2_mitte_zerbrochen": {
@@ -12264,7 +12264,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x2_vorn": {
@@ -12272,7 +12272,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x2_vorn_gesprungen": {
@@ -12280,7 +12280,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_sprossen_1x2_vorn_zerbrochen": {
@@ -12288,7 +12288,7 @@
    "masse_m": [
     1.0,
     2.0,
-    1.029
+    1.059
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x2_hinten": {
@@ -12320,7 +12320,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x2_mitte_gesprungen": {
@@ -12328,7 +12328,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x2_mitte_zerbrochen": {
@@ -12336,7 +12336,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x2_vorn": {
@@ -12344,7 +12344,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x2_vorn_gesprungen": {
@@ -12352,7 +12352,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_2x2_vorn_zerbrochen": {
@@ -12360,7 +12360,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.049
+    1.079
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_hinten": {
@@ -12392,7 +12392,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte_gesprungen": {
@@ -12400,7 +12400,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_mitte_zerbrochen": {
@@ -12408,7 +12408,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn": {
@@ -12416,7 +12416,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn_gesprungen": {
@@ -12424,7 +12424,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_zweifluegel_sprossen_2x2_vorn_zerbrochen": {
@@ -12432,7 +12432,7 @@
    "masse_m": [
     2.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_sturz_1x1": {
@@ -12544,7 +12544,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x3_mitte_gesprungen": {
@@ -12552,7 +12552,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x3_mitte_zerbrochen": {
@@ -12560,7 +12560,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x3_vorn": {
@@ -12568,7 +12568,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x3_vorn_gesprungen": {
@@ -12576,7 +12576,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_3x3_vorn_zerbrochen": {
@@ -12584,7 +12584,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.054
+    1.069
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_5x3_hinten": {
@@ -12616,7 +12616,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_5x3_mitte_gesprungen": {
@@ -12624,7 +12624,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_5x3_mitte_zerbrochen": {
@@ -12632,7 +12632,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_5x3_vorn": {
@@ -12640,7 +12640,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_5x3_vorn_gesprungen": {
@@ -12648,7 +12648,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_anthrazit_5x3_vorn_zerbrochen": {
@@ -12656,7 +12656,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.031
+    1.061
    ]
   },
   "ls_block_schaufenster_alu_silber_3x3_hinten": {
@@ -12688,7 +12688,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x3_mitte_gesprungen": {
@@ -12696,7 +12696,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x3_mitte_zerbrochen": {
@@ -12704,7 +12704,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x3_vorn": {
@@ -12712,7 +12712,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x3_vorn_gesprungen": {
@@ -12720,7 +12720,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_3x3_vorn_zerbrochen": {
@@ -12728,7 +12728,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.028
+    1.058
    ]
   },
   "ls_block_schaufenster_alu_silber_5x3_hinten": {
@@ -12760,7 +12760,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_5x3_mitte_gesprungen": {
@@ -12768,7 +12768,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_5x3_mitte_zerbrochen": {
@@ -12776,7 +12776,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.037
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_5x3_vorn": {
@@ -12784,7 +12784,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_5x3_vorn_gesprungen": {
@@ -12792,7 +12792,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_schaufenster_alu_silber_5x3_vorn_zerbrochen": {
@@ -12800,7 +12800,7 @@
    "masse_m": [
     5.0,
     3.0,
-    1.049
+    1.079
    ]
   },
   "ls_block_fenster_holz_band_1x3_hinten": {
@@ -12832,7 +12832,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_1x3_mitte_gesprungen": {
@@ -12840,7 +12840,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_1x3_mitte_zerbrochen": {
@@ -12848,7 +12848,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_1x3_vorn": {
@@ -12856,7 +12856,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_1x3_vorn_gesprungen": {
@@ -12864,7 +12864,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_1x3_vorn_zerbrochen": {
@@ -12872,7 +12872,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.022
+    1.052
    ]
   },
   "ls_block_fenster_holz_band_3x1_hinten": {
@@ -12904,7 +12904,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x1_mitte_gesprungen": {
@@ -12912,7 +12912,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x1_mitte_zerbrochen": {
@@ -12920,7 +12920,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x1_vorn": {
@@ -12928,7 +12928,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x1_vorn_gesprungen": {
@@ -12936,7 +12936,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x1_vorn_zerbrochen": {
@@ -12944,7 +12944,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_holz_band_3x2_hinten": {
@@ -12976,7 +12976,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x2_mitte_gesprungen": {
@@ -12984,7 +12984,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x2_mitte_zerbrochen": {
@@ -12992,7 +12992,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x2_vorn": {
@@ -13000,7 +13000,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x2_vorn_gesprungen": {
@@ -13008,7 +13008,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x2_vorn_zerbrochen": {
@@ -13016,7 +13016,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_holz_band_3x3_hinten": {
@@ -13048,7 +13048,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x3_mitte_gesprungen": {
@@ -13056,7 +13056,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x3_mitte_zerbrochen": {
@@ -13064,7 +13064,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x3_vorn": {
@@ -13072,7 +13072,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x3_vorn_gesprungen": {
@@ -13080,7 +13080,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_3x3_vorn_zerbrochen": {
@@ -13088,7 +13088,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_holz_band_4x3_hinten": {
@@ -13120,7 +13120,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_4x3_mitte_gesprungen": {
@@ -13128,7 +13128,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_4x3_mitte_zerbrochen": {
@@ -13136,7 +13136,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_4x3_vorn": {
@@ -13144,7 +13144,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_4x3_vorn_gesprungen": {
@@ -13152,7 +13152,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_4x3_vorn_zerbrochen": {
@@ -13160,7 +13160,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.037
+    1.067
    ]
   },
   "ls_block_fenster_holz_band_sprossen_1x3_hinten": {
@@ -13192,7 +13192,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_1x3_mitte_gesprungen": {
@@ -13200,7 +13200,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_1x3_mitte_zerbrochen": {
@@ -13208,7 +13208,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_1x3_vorn": {
@@ -13216,7 +13216,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_1x3_vorn_gesprungen": {
@@ -13224,7 +13224,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_1x3_vorn_zerbrochen": {
@@ -13232,7 +13232,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.022
+    1.052
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x1_hinten": {
@@ -13264,7 +13264,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x1_mitte_gesprungen": {
@@ -13272,7 +13272,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x1_mitte_zerbrochen": {
@@ -13280,7 +13280,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x1_vorn": {
@@ -13288,7 +13288,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x1_vorn_gesprungen": {
@@ -13296,7 +13296,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x1_vorn_zerbrochen": {
@@ -13304,7 +13304,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x2_hinten": {
@@ -13336,7 +13336,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x2_mitte_gesprungen": {
@@ -13344,7 +13344,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x2_mitte_zerbrochen": {
@@ -13352,7 +13352,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x2_vorn": {
@@ -13360,7 +13360,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x2_vorn_gesprungen": {
@@ -13368,7 +13368,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x2_vorn_zerbrochen": {
@@ -13376,7 +13376,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x3_hinten": {
@@ -13408,7 +13408,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x3_mitte_gesprungen": {
@@ -13416,7 +13416,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x3_mitte_zerbrochen": {
@@ -13424,7 +13424,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x3_vorn": {
@@ -13432,7 +13432,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x3_vorn_gesprungen": {
@@ -13440,7 +13440,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_3x3_vorn_zerbrochen": {
@@ -13448,7 +13448,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.035
+    1.065
    ]
   },
   "ls_block_fenster_holz_band_sprossen_4x3_hinten": {
@@ -13480,7 +13480,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_4x3_mitte_gesprungen": {
@@ -13488,7 +13488,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_4x3_mitte_zerbrochen": {
@@ -13496,7 +13496,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_4x3_vorn": {
@@ -13504,7 +13504,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_4x3_vorn_gesprungen": {
@@ -13512,7 +13512,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_holz_band_sprossen_4x3_vorn_zerbrochen": {
@@ -13520,7 +13520,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.037
+    1.067
    ]
   },
   "ls_block_fenster_pvc_band_1x3_hinten": {
@@ -13552,7 +13552,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_1x3_mitte_gesprungen": {
@@ -13560,7 +13560,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_1x3_mitte_zerbrochen": {
@@ -13568,7 +13568,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_1x3_vorn": {
@@ -13576,7 +13576,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_1x3_vorn_gesprungen": {
@@ -13584,7 +13584,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_1x3_vorn_zerbrochen": {
@@ -13592,7 +13592,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.031
+    1.061
    ]
   },
   "ls_block_fenster_pvc_band_3x1_hinten": {
@@ -13624,7 +13624,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x1_mitte_gesprungen": {
@@ -13632,7 +13632,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x1_mitte_zerbrochen": {
@@ -13640,7 +13640,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x1_vorn": {
@@ -13648,7 +13648,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x1_vorn_gesprungen": {
@@ -13656,7 +13656,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x1_vorn_zerbrochen": {
@@ -13664,7 +13664,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.053
+    1.083
    ]
   },
   "ls_block_fenster_pvc_band_3x2_hinten": {
@@ -13696,7 +13696,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x2_mitte_gesprungen": {
@@ -13704,7 +13704,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x2_mitte_zerbrochen": {
@@ -13712,7 +13712,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x2_vorn": {
@@ -13720,7 +13720,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x2_vorn_gesprungen": {
@@ -13728,7 +13728,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x2_vorn_zerbrochen": {
@@ -13736,7 +13736,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.053
+    1.083
    ]
   },
   "ls_block_fenster_pvc_band_3x3_hinten": {
@@ -13768,7 +13768,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x3_mitte_gesprungen": {
@@ -13776,7 +13776,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x3_mitte_zerbrochen": {
@@ -13784,7 +13784,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x3_vorn": {
@@ -13792,7 +13792,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x3_vorn_gesprungen": {
@@ -13800,7 +13800,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_3x3_vorn_zerbrochen": {
@@ -13808,7 +13808,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.053
+    1.083
    ]
   },
   "ls_block_fenster_pvc_band_4x3_hinten": {
@@ -13840,7 +13840,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_4x3_mitte_gesprungen": {
@@ -13848,7 +13848,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_4x3_mitte_zerbrochen": {
@@ -13856,7 +13856,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_4x3_vorn": {
@@ -13864,7 +13864,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_4x3_vorn_gesprungen": {
@@ -13872,7 +13872,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_4x3_vorn_zerbrochen": {
@@ -13880,7 +13880,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.042
+    1.072
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_1x3_hinten": {
@@ -13912,7 +13912,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_1x3_mitte_gesprungen": {
@@ -13920,7 +13920,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_1x3_mitte_zerbrochen": {
@@ -13928,7 +13928,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_1x3_vorn": {
@@ -13936,7 +13936,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_1x3_vorn_gesprungen": {
@@ -13944,7 +13944,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_1x3_vorn_zerbrochen": {
@@ -13952,7 +13952,7 @@
    "masse_m": [
     1.0,
     3.0,
-    1.031
+    1.061
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x1_hinten": {
@@ -13984,7 +13984,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x1_mitte_gesprungen": {
@@ -13992,7 +13992,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x1_mitte_zerbrochen": {
@@ -14000,7 +14000,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x1_vorn": {
@@ -14008,7 +14008,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x1_vorn_gesprungen": {
@@ -14016,7 +14016,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x1_vorn_zerbrochen": {
@@ -14024,7 +14024,7 @@
    "masse_m": [
     3.0,
     1.0,
-    1.053
+    1.083
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x2_hinten": {
@@ -14056,7 +14056,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x2_mitte_gesprungen": {
@@ -14064,7 +14064,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x2_mitte_zerbrochen": {
@@ -14072,7 +14072,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x2_vorn": {
@@ -14080,7 +14080,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x2_vorn_gesprungen": {
@@ -14088,7 +14088,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x2_vorn_zerbrochen": {
@@ -14096,7 +14096,7 @@
    "masse_m": [
     3.0,
     2.0,
-    1.053
+    1.083
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x3_hinten": {
@@ -14128,7 +14128,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x3_mitte_gesprungen": {
@@ -14136,7 +14136,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x3_mitte_zerbrochen": {
@@ -14144,7 +14144,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x3_vorn": {
@@ -14152,7 +14152,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x3_vorn_gesprungen": {
@@ -14160,7 +14160,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_3x3_vorn_zerbrochen": {
@@ -14168,7 +14168,7 @@
    "masse_m": [
     3.0,
     3.0,
-    1.053
+    1.083
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_4x3_hinten": {
@@ -14200,7 +14200,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_4x3_mitte_gesprungen": {
@@ -14208,7 +14208,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_4x3_mitte_zerbrochen": {
@@ -14216,7 +14216,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_4x3_vorn": {
@@ -14224,7 +14224,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_4x3_vorn_gesprungen": {
@@ -14232,7 +14232,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.02
+    1.05
    ]
   },
   "ls_block_fenster_pvc_band_sprossen_4x3_vorn_zerbrochen": {
@@ -14240,7 +14240,7 @@
    "masse_m": [
     4.0,
     3.0,
-    1.042
+    1.072
    ]
   }
  }

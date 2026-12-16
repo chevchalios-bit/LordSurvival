@@ -250,3 +250,12 @@ Spielnachweis: `scenes/vorschau/r_*.tscn`, Bilder `bilder_wandsets_v3/raster_*.p
 - Laibung = Stirnseiten der Nachbarbloecke; Sturz ist ein eigener Block.
 - Tueren/Tore/Rolltore in drei Lagen (p27, 150 GLB, lokal in welle47, nicht im Repo; Index-Eintraege ja).
 - Offen: Stirnseiten der Wandsets nachbessern, Zaeune/Gelaender je Lage, Katalog/Istzahlen, Release-Messung.
+
+## Nachtrag v27 (16.12.) – Stahlbeton aus Fotoscans, Laibung/Sturz innen (Master v19 Kap. 04d)
+Lord: "Der Beton sieht auch immer noch schrecklich aus".
+Quellenpruefung: gesucht in quellen_cloud (Commit 7dd4b8b0), ambientCG-Pool; gefunden Poly Haven CC0 concrete_layers_02 / wall_008 / wall_007; Entscheidung: Scans in Weltmetern/Echtmass im Shader, eigene Wolkentoenung aus.
+Spielnachweis: `scenes/vorschau/r_gross.tscn`; Gegenprobe LS_BETON_ALT=1 zeigt die alte Kachel. Bilder `bilder_wandsets_v3/beton_scan_*.png`.
+- 9 Karten 2K in `assets/materials/beton/` (VRAM-komprimiert, Mipmaps), Zuweisung in `WandsetStein.BetonScans`.
+- Schalfelder alle 1,5 m, Ankerkonen beim Brettscan, schmaler Feuchtesockel und Tropfspuren, Rueckfall ohne Dateien = Atlaskachel.
+- Laibung innen: 12-mm-Innenfutter bis zur Rahmenebene (UV2.y = -6: Klinker Putz, Beton Schalung). Holzfenster: Sohlbank im Nachbarmaterial; PVC/Alu: dunkles Alu-Blech.
+- Offen: Selbstnote Beton 8 (Brettfugen/Maserung weicher als Referenzfoto), Beton-Wandset (ohne "Stahl") noch alt, Release-Leistungsmessung (+9 Texturen), Zaeune je Lage.

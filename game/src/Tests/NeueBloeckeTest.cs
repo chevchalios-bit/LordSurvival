@@ -267,7 +267,7 @@ public static class NeueBloeckeTest
         static bool ImRaster((Godot.Vector3 Lo, Godot.Vector3 Hi, int Flaechen, int Materialien, bool Laibung) v, int w, int h) =>
             Godot.Mathf.Abs(v.Lo.X + w / 2f) < 0.002f && Godot.Mathf.Abs(v.Hi.X - w / 2f) < 0.002f && v.Lo.Y > -0.002f && Godot.Mathf.Abs(v.Hi.Y - h) < 0.002f
             && v.Lo.Z > -0.531f && v.Hi.Z < 0.551f;
-        Try("Fenster Holz/PVC im 1-m-Raster (P25): 1x1 und 2x1 in 6 Zustaenden, alle Groessen (1x1 bis 4x3) je Einbaulage; Block genau w x h Zellen (Sohlbank aussen hoechstens 5 cm vor), kein Mauerwerk-Slot, Blatt mit Animation open nur bei heil und nicht fest", () =>
+        Try("Fenster Holz/PVC im 1-m-Raster (P25): 1x1 und 2x1 in 6 Zustaenden, alle Groessen (1x1 bis 4x3) je Einbaulage; Block genau w x h Zellen (Sohlbank aussen hoechstens 5 cm vor), Innenfutter-Slot vorhanden (ausser hinten buendig), Blatt mit Animation open nur bei heil und nicht fest", () =>
         {
             var stile = new[] { (1, 1, new[] { "einfluegel", "sprossen", "oberlicht", "fest" }), (2, 1, new[] { "zweifluegel", "zweifluegel_sprossen", "schiebe", "fest" }),
                                 (1, 2, new[] { "einfluegel", "sprossen", "oberlicht", "fest" }), (2, 2, new[] { "zweifluegel", "zweifluegel_sprossen", "fest" }),
@@ -283,14 +283,14 @@ public static class NeueBloeckeTest
                     if (ps == null) { if (erste == "") erste = id + " fehlt"; continue; }
                     var node = ps.Instantiate(); var v = Vermiss(node);
                     bool erwartet = (z == "" || z == "_verschmutzt") && st != "fest" && !st.StartsWith("band"), blatt = node.FindChild("blatt", true, false) != null;
-                    bool ok = !v.Laibung && v.Flaechen <= 24 && v.Materialien <= 12 && blatt == erwartet;
+                    bool ok = (lg == "_hinten" || v.Laibung) && v.Flaechen <= 24 && v.Materialien <= 14 && blatt == erwartet;
                     if (z == "" || z == "_gesprungen") ok &= ImRaster(v, w, h);      // lose Scherben/Bretter duerfen ueberstehen
                     if (ok) n++; else if (erste == "") erste = $"{id}: {v.Lo}..{v.Hi}, Flaechen {v.Flaechen}, Laibung {v.Laibung}, blatt {blatt}";
                     node.Free();
                 }
             return (n == soll && soll == 546, $"{n}/{soll} {erste}");
         });
-        Try("Schaufenster im 1-m-Raster (P26): 2x2, 3x2, 3x3, 4x3, 5x3 genau w x h Zellen, je <= 9 Materialien, kein Mauerwerk-Slot; Einbaulagen vorn nahe +Z, hinten nahe -Z", () =>
+        Try("Schaufenster im 1-m-Raster (P26): 2x2, 3x2, 3x3, 4x3, 5x3 genau w x h Zellen, je <= 11 Materialien, Innenfutter-Slot; Einbaulagen vorn nahe +Z, hinten nahe -Z", () =>
         {
             int n = 0, soll = 0; string erste = "";
             foreach (var mat in new[] { "alu_silber", "alu_anthrazit" }) foreach (var (w, h) in new[] { (2, 2), (3, 2), (3, 3), (4, 3), (5, 3) }) foreach (var lg in new[] { "_mitte", "_vorn", "_hinten" })
@@ -299,7 +299,7 @@ public static class NeueBloeckeTest
                 var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
                 if (ps == null) { if (erste == "") erste = id + " fehlt"; continue; }
                 var node = ps.Instantiate(); var v = Vermiss(node); node.Free();
-                if (!v.Laibung && v.Materialien <= 9 && ImRaster(v, w, h)) n++; else if (erste == "") erste = $"{id}: {v.Lo}..{v.Hi}, {v.Materialien} Materialien";
+                if ((lg == "_hinten" || v.Laibung) && v.Materialien <= 11 && ImRaster(v, w, h)) n++; else if (erste == "") erste = $"{id}: {v.Lo}..{v.Hi}, {v.Materialien} Materialien";
             }
             return (n == soll, $"{n}/{soll} {erste}");
         });

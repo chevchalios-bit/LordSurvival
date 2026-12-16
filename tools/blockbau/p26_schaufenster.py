@@ -26,6 +26,7 @@ def bauen(material, w, h, zust, lage="alt"):
     zf0, zf1 = zoff - 0.05, zoff + 0.075
     DI = M["DICHT"]
     if zust != "ausgerissen": P25.baenke(m, w, zoff, False)
+    P25.futter(m, w, h, zoff, zust != "heil")
     WD.merge(m, wm)
     if zust != "ausgerissen":
         R = M["RAHMEN"]

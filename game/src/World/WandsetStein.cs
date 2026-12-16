@@ -113,6 +113,21 @@ public static class WandsetStein
         return n;
     }
 
+    const string BetonOrdner = "res://assets/materials/beton/";
+    /// <summary>Stahlbeton: Fotoscans (Poly Haven CC0) statt Atlaskachel. Fehlen die Dateien oder LS_BETON_ALT=1, bleibt die Kachel.</summary>
+    static void BetonScans(ShaderMaterial sm, bool verwittert)
+    {
+        if (System.Environment.GetEnvironmentVariable("LS_BETON_ALT") == "1" || !ResourceLoader.Exists(BetonOrdner + "concrete_layers_02_diff_2k.jpg")) return;
+        foreach (var (slot, name) in new[] { ("0", "concrete_layers_02"), ("1", "concrete_wall_008"), ("v", "concrete_wall_007") })
+        {
+            sm.SetShaderParameter("b_alb" + slot, GD.Load<Texture2D>(BetonOrdner + name + "_diff_2k.jpg"));
+            sm.SetShaderParameter("b_nrm" + slot, GD.Load<Texture2D>(BetonOrdner + name + "_nor_gl_2k.jpg"));
+            sm.SetShaderParameter("b_arm" + slot, GD.Load<Texture2D>(BetonOrdner + name + "_arm_2k.jpg"));
+        }
+        sm.SetShaderParameter("beton_scan", true);
+        sm.SetShaderParameter("beton_verw", verwittert ? 1.0f : 0.0f);
+    }
+
     static int LaibungSetzen(Node fenster, ShaderMaterial sm)
     {
         int n = 0;
@@ -154,6 +169,7 @@ public static class WandsetStein
                     sm.SetShaderParameter("n_norm", nn - nd);
                     sm.SetShaderParameter("n_dark", nd);
                     sm.SetShaderParameter("tile_nv", tv); sm.SetShaderParameter("tile_y0", (float)ty);
+                    if (tv > 1 && nn == 0) BetonScans(sm, (bm.ResourceName ?? "").Contains("verw"));
                     _cache[key] = sm;
                 }
                 mi.SetSurfaceOverrideMaterial(s, sm); n++;

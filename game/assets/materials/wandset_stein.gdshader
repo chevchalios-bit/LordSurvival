@@ -49,6 +49,19 @@ float vn(vec3 p) {
 	return mix(mix(mix(a, b, f.x), mix(c, d, f.x), f.y), mix(mix(e, g, f.x), mix(h, k, f.x), f.y), f.z);
 }
 
+// Sichtbeton aus Fotoscans (Poly Haven CC0, quellen_cloud/polyhaven_beton_16-12): in Weltmetern / Echtmass abgebildet, keine eigene Wolkentoenung
+uniform bool beton_scan = false;
+uniform float beton_verw = 0.0;      // 0 = heil, 1 = verwittert (Scan wall_007)
+uniform sampler2D b_alb0 : source_color, filter_linear_mipmap_anisotropic, repeat_enable;    // Brettschalung, 2,0 m
+uniform sampler2D b_nrm0 : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D b_arm0 : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D b_alb1 : source_color, filter_linear_mipmap_anisotropic, repeat_enable;    // Grossflaechenschalung mit Ankerloechern, 2,71 m
+uniform sampler2D b_nrm1 : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D b_arm1 : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D b_albv : source_color, filter_linear_mipmap_anisotropic, repeat_enable;    // verwittert/abgeplatzt, 2,16 m
+uniform sampler2D b_nrmv : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D b_armv : filter_linear_mipmap_anisotropic, repeat_enable;
+
 void vertex() {
 	bool laib = UV2.y < -3.5;
 	bool laib_beton = laib && (n_norm + n_dark) <= 0;
@@ -62,8 +75,9 @@ void vertex() {
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	ist_stein = UV2.y > -0.5 ? 1.0 : 0.0;
 	ist_kachel = ((UV2.y < -1.5 && UV2.y > -2.5) || laib_beton) ? 1.0 : 0.0;
-	ist_rueck = (UV2.y < -2.5 && UV2.y > -3.5) ? 1.0 : 0.0;
-	ist_laib = (laib && !laib_beton) ? (UV2.y < -4.5 ? 2.0 : 1.0) : 0.0;
+	bool laib_innen = UV2.y < -5.5;      // Innenfutter/Innenseite von Fenster und Sturz: wie die Rueckseite der Nachbarwand (Klinker Putz, Beton Schalung)
+	ist_rueck = ((UV2.y < -2.5 && UV2.y > -3.5) || (laib_innen && !laib_beton)) ? 1.0 : 0.0;
+	ist_laib = (laib && !laib_beton && !laib_innen) ? (UV2.y < -4.5 ? 2.0 : 1.0) : 0.0;
 	{
 		vec2 pp = UV * atlas_px;
 		int cc = int(floor((pp.y - tile_y0) / tile_px)) * tile_per_row + int(floor(pp.x / tile_px));
@@ -93,7 +107,7 @@ void fragment() {
 		vec2 nc = vec2(float(idx % per_row), float(idx / per_row)) * cell_px;
 		uv = (nc + q) / atlas_px;
 	}
-	if (ist_kachel > 0.5 && tile_nv > 1) {
+	if (ist_kachel > 0.5 && tile_nv > 1 && !beton_scan) {
 		// Betonkacheln: Variante je Block nach Weltposition; Variantenraender = Grundkachel -> nahtlos an jeder Blockgrenze
 		vec2 p = UV * atlas_px;
 		float col = floor(p.x / tile_px);
@@ -116,7 +130,7 @@ void fragment() {
 	vec2 uvw = vec2(0.0);
 	if (ist_laib > 1.5) {
 		// Sturz als Grenadierschicht: hochkant gestellte Steine (Stirn 0,0733 x 0,24 sichtbar), Schicht 0,25 m = 3 Lagen, Breite je Stein 1/12 m
-		float u = wpos.x, v = wpos.y;
+		float u = wpos.x, v = abs(wnrm.y) > 0.5 ? wpos.z : wpos.y;      // liegende Flaeche (Rollschicht-Sohlbank): Tiefe statt Hoehe
 		float kk = floor(u * 12.0);
 		float lx = fract(u * 12.0), ly = fract(v * 4.0);
 		float fx = (lx - 0.06) / 0.88;
@@ -198,18 +212,11 @@ void fragment() {
 	}
 	vec3 col_ = textureGrad(alb, uv, dx, dy).rgb;
 	if (laib_mort > 0.5) col_ = vec3(0.17, 0.16, 0.14) * (0.85 + 0.3 * h31(floor(wpos * 40.0)));      // Moertelfuge der Klinker-Laibung
-	if (ist_kachel > 0.5 && tile_nv > 1) {
-		// Anti-Kachel: zweite Probe der Grundkachel in Weltkoordinaten (anderer Massstab, gedreht) -> grosse Hell-/Dunkelstruktur ohne Blockraster
-		vec3 an = abs(wnrm);
-		vec2 w = an.z > 0.5 ? wpos.xy : (an.x > 0.5 ? wpos.zy : wpos.xz);
-		float cs = cos(0.52), sn = sin(0.52);
-		w = vec2(w.x * cs - w.y * sn, w.x * sn + w.y * cs) * 0.43;
-		int c0 = int(tile_c0_f);
-		vec2 org0 = vec2(float(c0 % tile_per_row), float(c0 / tile_per_row)) * tile_px + vec2(0.0, tile_y0) + vec2(8.0);
-		vec2 uvd = (org0 + fract(w) * 256.0) / atlas_px;
-		vec3 dt = textureGrad(alb, uvd, dFdx(w) * 256.0 / atlas_px, dFdy(w) * 256.0 / atlas_px).rgb;
-		float l = dot(dt, vec3(0.333)) / 0.55;
-		col_ *= mix(1.0, clamp(l, 0.72, 1.35), detail_stark);
+	if (ist_kachel > 0.5 && tile_nv > 1 && !beton_scan) {
+		// Beton (Sichtbeton nach Foto): gleichmaessiger Grundton, aus der Aufnahme nur das Feindetail (keine Wolken, kein Blockraster)
+		vec3 tief = textureLod(alb, uv, 4.0).rgb;
+		float feindet = dot(col_ - tief, vec3(0.333));
+		col_ = vec3(0.232, 0.224, 0.214) * (1.0 + clamp(feindet * 2.4, -0.35, 0.30) * detail_stark);
 	}
 	if (ist_rueck > 0.5) {
 		float nr = vn(wpos * 0.7) * 0.6 + vn(wpos * 2.3 + 3.0) * 0.4;
@@ -228,18 +235,8 @@ void fragment() {
 	}
 	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum
 	float rgh_add = 0.0;
-	if (ist_kachel > 0.5 && tile_nv > 1) {
+	if (ist_kachel > 0.5 && tile_nv > 1 && !beton_scan) {
 		vec3 an2 = abs(wnrm);
-		vec2 w2 = an2.z > 0.5 ? wpos.xy : (an2.x > 0.5 ? wpos.zy : wpos.xz);
-		float c2_ = cos(-0.91), s2_ = sin(-0.91);
-		w2 = vec2(w2.x * c2_ - w2.y * s2_, w2.x * s2_ + w2.y * c2_) * 0.19 + vec2(0.37, 0.61);
-		int c0b = int(tile_c0_f);
-		vec2 org0b = vec2(float(c0b % tile_per_row), float(c0b / tile_per_row)) * tile_px + vec2(0.0, tile_y0) + vec2(8.0);
-		vec2 uvd2 = (org0b + fract(w2) * 256.0) / atlas_px;
-		vec3 dt2 = textureGrad(alb, uvd2, dFdx(w2) * 256.0 / atlas_px, dFdy(w2) * 256.0 / atlas_px).rgb;
-		col_ *= mix(1.0, clamp(dot(dt2, vec3(0.333)) / 0.55, 0.80, 1.25), 0.8 * detail_stark);
-		// Grundton: Altbeton grau-beige, nicht kalt-hell
-		col_ *= vec3(0.93, 0.88, 0.79) * 0.90;
 		if (an2.y < 0.5) {
 			float u = (an2.z > 0.5) ? wpos.x : wpos.z;
 			float y = wpos.y;
@@ -269,7 +266,10 @@ void fragment() {
 				float gr2 = vn(vec3(u * 1.1 + hb * 40.0, (y + e) * 52.0, 5.0)) * 0.55 + vn(vec3(u * 3.4 + hb * 7.0, (y + e) * 90.0, 8.0)) * 0.30 + vn(vec3(u * 0.35, (y + e) * 21.0 + hb * 5.0, 2.0)) * 0.15;
 				float gr3 = vn(vec3((u + e) * 1.1 + hb * 40.0, y * 52.0, 5.0)) * 0.55 + vn(vec3((u + e) * 3.4 + hb * 7.0, y * 90.0, 8.0)) * 0.30 + vn(vec3((u + e) * 0.35, y * 21.0 + hb * 5.0, 2.0)) * 0.15;
 				dn = vec2((gr3 - gr) * 0.9, (gr2 - gr) * 0.9) / e * 0.0035 * schal_stark + vec2(0.0, grat * 0.0 + (1.0 - gj) * 0.5 * schal_stark * (bf < 0.5 ? -1.0 : 1.0)) + vec2(-stoss * 0.0, 0.0);
-				col_ *= mix(1.0, (1.0 + (hb - 0.5) * 0.12 + (gr - 0.5) * 0.11) * (0.80 + 0.20 * gj) * (1.0 + stoss * -0.25), schal_stark);
+				float fuge = 1.0 - smoothstep(0.012, 0.035, min(bf, 1.0 - bf));             // ca. 4 mm dunkle Brettfuge
+				float kante = smoothstep(0.035, 0.05, bf) * (1.0 - smoothstep(0.07, 0.11, bf)); // heller Zementgrat darueber
+				float maser = smoothstep(0.55, 0.75, vn(vec3(u * 2.2 + hb * 31.0 + sin(y * 40.0 + u * 3.0) * 0.25, y * 130.0, 4.0)));
+				col_ *= mix(1.0, (1.0 + (hb - 0.5) * 0.17 + (gr - 0.5) * 0.14 - maser * 0.09) * (1.0 - fuge * 0.45) * (1.0 + kante * 0.13) * (1.0 + stoss * -0.3), schal_stark);
 			} else {
 				float px = floor(u / 2.5), py = floor(y / 1.25);
 				float hp = h31(vec3(px, py, 6.0));
@@ -281,6 +281,16 @@ void fragment() {
 				col_ *= mix(1.0, (1.0 + (hp - 0.5) * 0.10) * (1.0 - joint * 0.38) * (1.0 - pore * 0.22) * (1.0 + grat2 * 0.04), schal_stark);
 				dn = vec2(0.0, (pf.y < 0.5 ? -1.0 : 1.0) * joint * 0.6) * schal_stark;
 			}
+			{
+				vec2 q = vec2(u, y) * 55.0; vec2 zi = floor(q);
+				float hz = h31(vec3(zi, 61.0));
+				vec2 mitte = vec2(h31(vec3(zi, 62.0)), h31(vec3(zi, 63.0))) * 0.6 + 0.2;
+				float rp = 0.10 + 0.22 * h31(vec3(zi, 64.0));
+				float dichte = 0.10 + 0.22 * smoothstep(0.45, 0.75, vn(vec3(u * 1.3, y * 1.3, 12.0)));
+				float pore = (hz < dichte ? 1.0 : 0.0) * (1.0 - smoothstep(rp * 0.7, rp, length(fract(q) - mitte))) * clamp(1.0 - fwidth(q.x) * 0.8, 0.0, 1.0);
+				col_ *= 1.0 - pore * 0.55;
+				dn += normalize(fract(q) - mitte + vec2(1e-5)) * pore * 0.7;
+			}
 			// ---- Ankerloecher (Konus): Raster 1,0 x 0,75 m, runder Trichter 2,5 cm, Stopfen grau oder offen dunkel, Rostlaeufer
 			{
 				vec2 g = vec2((u - 0.4167) / 0.8333, (y - 0.3125) / 0.625);
@@ -289,11 +299,11 @@ void fragment() {
 				float ha = h31(vec3(gi, 11.0));
 				vec2 dv = vec2(u, y) - c;
 				float r = length(dv);
-				float rad = 0.014 + ha * 0.006;
+				float rad = 0.018 + ha * 0.002;
 				float trichter = 1.0 - smoothstep(rad * 0.7, rad, r);
 				float ring = smoothstep(rad * 0.9, rad * 1.5, r) * (1.0 - smoothstep(rad * 1.5, rad * 2.2, r));
-				bool offen = ha < 0.45;
-				vec3 inn = offen ? vec3(0.10, 0.09, 0.08) : vec3(0.24, 0.23, 0.22);
+				bool offen = ha < 0.8;
+				vec3 inn = offen ? col_ * (0.22 + 0.45 * smoothstep(rad * 0.45, rad * 0.55, r) + 0.45 * clamp(-dv.y / rad, 0.0, 1.0)) : col_ * 0.72;
 				col_ = mix(col_, inn, trichter * 0.92);
 				rgh_add += trichter * 0.9;       // Stopfen matt (keine weissen Spiegelkugeln)
 				col_ *= 1.0 - ring * 0.12;
@@ -301,14 +311,15 @@ void fragment() {
 				float rlen = 0.08 + hl * 0.5;                       // zufaellige Laenge
 				float rust = (hr < 0.30 ? 1.0 : 0.0) * smoothstep(0.015, 0.0, abs(dv.x + (ha - 0.5) * 0.01)) * smoothstep(0.0, 0.03, -dv.y) * smoothstep(rlen, 0.0, -dv.y) * (0.5 + 0.5 * vn(vec3(u * 40.0, y * 3.0, 3.0))) * (0.35 + 0.65 * hs);
 				col_ = mix(col_, col_ * vec3(0.78, 0.55, 0.38), clamp(rust, 0.0, 0.85));
-				dn += normalize(dv + vec2(1e-5)) * (trichter * 0.9 * (offen ? 1.0 : 0.08));
+				dn += normalize(dv + vec2(1e-5)) * (trichter * 1.6 * (offen ? 1.0 : 0.15));
+				col_ *= 1.0 + 0.22 * smoothstep(rad * 0.9, rad * 1.05, r) * (1.0 - smoothstep(rad * 1.1, rad * 1.35, r)) * clamp(-dv.y / r, 0.0, 1.0);
 			}
 		}
 	}
-	if (ist_kachel > 0.5) {
+	if (ist_kachel > 0.5 && !beton_scan) {
 		// Fleckenmuster in WELTkoordinaten (laufen ohne Kante ueber alle Bloecke)
 		float n = vn(wpos * 0.8) * 0.6 + vn(wpos * 2.7 + 7.0) * 0.4;
-		col_ *= 1.0 + (n - 0.5) * fleck_stark;
+		col_ *= 1.0 + (n - 0.5) * fleck_stark * 0.35;
 		if (tile_nv > 1) {
 			vec3 an3 = abs(wnrm);
 			float u3 = (an3.z > 0.5) ? wpos.x : wpos.z;
@@ -316,10 +327,10 @@ void fragment() {
 			// Laufspuren von oben: lange, schmale Streifen, nach unten auslaufend
 			float stn = vn(vec3(u3 * 11.0, y3 * 0.22, 2.0)) * 0.65 + vn(vec3(u3 * 29.0, y3 * 0.5, 9.0)) * 0.35;
 			float lauf = smoothstep(0.55, 0.78, stn) * (0.5 + 0.5 * vn(vec3(u3 * 0.7, y3 * 0.15, 5.0)));
-			col_ *= 1.0 - lauf * alter_stark * 0.20;
+			col_ *= 1.0 - lauf * alter_stark * 0.12;
 			// Kalkausbluehung: helle, krustige Flecken/Fahnen
 			float kalk = smoothstep(0.72, 0.92, vn(vec3(u3 * 2.1, y3 * 0.7, 3.0)) * 0.6 + vn(vec3(u3 * 9.0, y3 * 3.0, 6.0)) * 0.4) * (0.4 + 0.6 * vn(vec3(u3 * 0.5, y3 * 0.3, 9.0)));
-			col_ = mix(col_, vec3(0.80, 0.77, 0.69), clamp(kalk * 0.28 * alter_stark, 0.0, 0.3));
+			col_ = mix(col_, vec3(0.55, 0.53, 0.48), clamp(kalk * 0.16 * alter_stark, 0.0, 0.18));
 			rgh_add += kalk * 0.2;
 			// Kiesnester: dunkle Poren mit hellem Korn
 			float nest = smoothstep(0.80, 0.90, vn(wpos * 9.0) * 0.55 + vn(wpos * 21.0) * 0.45) * smoothstep(0.55, 0.75, vn(wpos * 0.9 + 4.0));
@@ -339,6 +350,7 @@ void fragment() {
 	ALBEDO = col_;
 	vec3 nm = textureGrad(nrm, uv, dx, dy).xyz;
 	if (ist_rueck > 0.5) nm = mix(vec3(0.5, 0.5, 1.0), nm, 0.45);
+	if (ist_kachel > 0.5 && tile_nv > 1 && !beton_scan) nm = mix(vec3(0.5, 0.5, 1.0), nm, 0.55);      // Beton: flachere Aufnahme-Normale, Form kommt aus Fugen/Lunkern/Konen
 	nm.xy = clamp(nm.xy + dn * 0.5, 0.0, 1.0);
 	NORMAL_MAP = nm;
 	vec3 o = textureGrad(orm, uv, dx, dy).rgb;
@@ -347,4 +359,55 @@ void fragment() {
 	METALLIC = ist_rueck > 0.5 ? 0.0 : o.b;
 	if (laib_mort > 0.5) { NORMAL_MAP = vec3(0.5, 0.5, 1.0); ROUGHNESS = 0.95; METALLIC = 0.0; AO = 0.8; }
 	SPECULAR = ist_rueck > 0.5 ? 0.25 : 0.5;
+	if (beton_scan && ist_kachel > 0.5) {
+		vec3 an = abs(wnrm);
+		vec2 wm = an.z > 0.5 ? vec2(wpos.x, -wpos.y) : (an.x > 0.5 ? vec2(wpos.z, -wpos.y) : vec2(wpos.x, wpos.z));
+		float art = schalung_art;
+		if (art < -0.5) art = 0.0;      // ohne Vorgabe Brettschalung: ein Regionswechsel mitten in der Wand waere sichtbar
+		float mass = beton_verw > 0.5 ? 2.16 : (art < 0.5 ? 2.0 : 2.71);
+		vec2 t = wm / mass;
+		vec2 tx = dFdx(t), ty = dFdy(t);
+		if (beton_verw > 0.5) t.x += floor(h31(vec3(floor(t.y), 17.0, 3.0)) * 8.0) / 8.0;      // Brettreihen je Hoehenabschnitt versetzt
+		vec3 ba, bn, bo;
+		// Schalfelder: alle 1,5 m ein senkrechter Stoss mit anderem Ausschnitt des Scans (kein sichtbares Wiederholmuster)
+		float uf = (an.x > 0.5 ? wpos.z : wpos.x) / 1.5 + 0.21;
+		t.x += h31(vec3(floor(uf), 41.0, 7.0));
+		t.y += floor(h31(vec3(floor(uf), 43.0, 9.0)) * 2.0) * 0.5;
+		float stoss = 1.0 - smoothstep(0.001, 0.004, min(fract(uf), 1.0 - fract(uf)) * 1.5);
+		if (beton_verw > 0.5) { ba = textureGrad(b_albv, t, tx, ty).rgb; bn = textureGrad(b_nrmv, t, tx, ty).rgb; bo = textureGrad(b_armv, t, tx, ty).rgb; }
+		else if (art < 0.5) { ba = textureGrad(b_alb0, t, tx, ty).rgb; bn = textureGrad(b_nrm0, t, tx, ty).rgb; bo = textureGrad(b_arm0, t, tx, ty).rgb; }
+		else { ba = textureGrad(b_alb1, t, tx, ty).rgb; bn = textureGrad(b_nrm1, t, tx, ty).rgb; bo = textureGrad(b_arm1, t, tx, ty).rgb; }
+		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
+		vec3 c = mix(vec3(lum), ba, 0.35);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
+		if (art < 0.5 && an.y < 0.5) c *= 1.0 - stoss * 0.35;
+		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * 1.3 + vec3(0.22));      // Maserung und Poren des Scans kraeftiger (Foto)
+		if (art < 0.5 && an.y < 0.5) {
+			// Ankerkonen (Brettscan hat keine): Reihe je 1,25 m Schalhoehe, Abstand 1,0 m, Durchmesser 4,5 cm, Grund beschattet, Unterrand hell
+			float au = an.x > 0.5 ? wpos.z : wpos.x;
+			vec2 dv = vec2(mod(au - 0.25, 1.0) - 0.5, mod(wpos.y - 0.28, 1.25) - 0.625);
+			float r = length(dv);
+			float loch = 1.0 - smoothstep(0.020, 0.023, r);
+			float unten = clamp(-dv.y / 0.022, -1.0, 1.0);
+			c *= 1.0 - loch * (0.45 - 0.35 * unten);
+			c *= 1.0 - 0.18 * smoothstep(0.022, 0.027, r) * (1.0 - smoothstep(0.027, 0.04, r));
+			bn.xy = mix(bn.xy, clamp(vec2(0.5) - vec2(dv.x, -dv.y) / 0.022 * 0.38, 0.0, 1.0), loch);
+		}
+		c *= 1.0 + (vn(wpos * 0.35) - 0.5) * 0.08;                              // +-4 % gegen Kachelwirkung
+		if (an.y < 0.5) {
+			float u = an.z > 0.5 ? wpos.x : wpos.z;
+			float hy = wpos.y - sockel_y;
+			float kante = 0.22 + 0.10 * vn(vec3(u * 7.0, 2.0, 1.0)) + 0.04 * vn(vec3(u * 29.0, 5.0, 2.0));
+			float nass = 1.0 - smoothstep(kante - 0.015, kante + 0.015, hy);      // Feuchtesockel: schmal, scharf begrenzt
+			c *= 1.0 - nass * (beton_verw > 0.5 ? 0.38 : 0.24);
+			float spur = smoothstep(0.80, 0.86, vn(vec3(u * 17.0, wpos.y * 0.35, 4.0))) * smoothstep(0.45, 0.6, vn(vec3(u * 0.9, wpos.y * 0.6, 9.0)));
+			c *= 1.0 - spur * (beton_verw > 0.5 ? 0.22 : 0.10);                   // Tropfspuren: schmale Streifen
+		}
+		ALBEDO = c * 0.74;      // Helligkeit an das Referenzfoto (mittleres Grau) angeglichen
+		NORMAL_MAP = bn;
+		NORMAL_MAP_DEPTH = 1.6;
+		AO = bo.r;
+		ROUGHNESS = bo.g;
+		METALLIC = 0.0;
+	}
+
 }

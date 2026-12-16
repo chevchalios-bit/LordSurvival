@@ -26,7 +26,7 @@ def laibung(verw, sturz=False):
 
 def innenputz(verw):
     m = copy.copy(C.mat("Plaster001", 2.0, "heil", tint=(236, 234, 228) if not verw else (222, 216, 204), name="ls_innenputz_fenster" + ("_alt" if verw else ""), strength=0.35))
-    m.name = "ls_laibung_innen" + ("_alt" if verw else ""); m.uv2y = -3.0; m.noatlas = True; m.laibung = False; m.sturz = False
+    m.name = "ls_laibung_innen" + ("_alt" if verw else ""); m.uv2y = -6.0; m.noatlas = True; m.laibung = False; m.sturz = False
     return m
 
 
@@ -52,11 +52,11 @@ def baenke(m, w, zoff, stein):
     zf0, zf1 = zoff - 0.07, zoff + 0.065
     x0, x1 = -w / 2, w / 2
     m.box(B, x0, x1, YB - 0.032, YB, max(-0.52, min(zf0 - 0.04, -0.47)), zf0 + 0.01, ch=0.005, col=False)
-    if stein:
-        S = copy.copy(C.mat("Concrete034", 1.0, "heil", (168, 162, 152), name="ls_sohlbank_stein", strength=0.7)); S.name = "ls_sohlbank_stein"; S.noatlas = True
-        m.box(S, x0, x1, 0.0, YB, zf1 - 0.01, 0.55, ch=0.006, col=False)
+    if stein:                                   # Holzfenster: Rollschicht im Material der Nachbarwand (Klinker hochkant, Beton Schalung)
+        S = laibung(False, sturz=True)
+        m.box(S, x0, x1, 0.0, YB, zf1 - 0.01, 0.55, ch=0.004, col=False)
     else:
-        A = copy.copy(C.flach((150, 154, 158), "ls_sohlbank_alu", 0.35)); A.noatlas = True
+        A = copy.copy(C.flach((104, 108, 112), "ls_sohlbank_alu", 0.4)); A.noatlas = True
         m.box(A, x0, x1, YB - 0.012, YB, zf1 - 0.01, 0.55, ch=0.002, col=False)
         m.box(A, x0, x1, 0.0, YB, 0.538, 0.55, ch=0.002, col=False)
 
@@ -86,6 +86,17 @@ def teilung(m, material, w, h, zust, zoff, sprossen):
         m.box(R, -w / 2 + 0.05, w / 2 - 0.05, y - 0.011, y + 0.011, zoff - 0.004, zoff + 0.022, ch=0.002, col=False)
 
 
+def futter(m, w, h, zoff, verw):
+    """Innenfutter 12 mm an Seiten und Sturz von der Rahmenebene bis zur Innenflaeche: deckt die Stirnseiten der Nachbarbloecke ab,
+    die Trennung Aussenmaterial/Innenmaterial liegt damit genau an der Rahmenebene."""
+    z1 = zoff - 0.07
+    if z1 < -0.48: return
+    P = innenputz(verw); d = 0.012
+    m.box(P, -w / 2, -w / 2 + d, YB, h, -0.5, z1, ch=0.0, col=False)
+    m.box(P, w / 2 - d, w / 2, YB, h, -0.5, z1, ch=0.0, col=False)
+    m.box(P, -w / 2 + d, w / 2 - d, h - d, h, -0.5, z1, ch=0.0, col=False)
+
+
 def bauen(material, stil, w, zust, lage="alt", h=1):
     zoff = LAGEN[lage]
     geo = (-w / 2, w / 2, YB, float(h))                                     # Rahmen fuellt die Zelle
@@ -96,6 +107,7 @@ def bauen(material, stil, w, zust, lage="alt", h=1):
     WD.merge(m, wm)
     if stil in ("band", "band_sprossen") and zust != "ausgerissen": teilung(m, material, w, h, zust, zoff, stil == "band_sprossen")
     if zust != "ausgerissen": baenke(m, w, zoff, material == "holz")
+    futter(m, w, h, zoff, zust != "heil")
     extras = dict(extras, art="fenster", lage=lage, raster=[w, h], breite_m=w, hoehe_m=h)
     return name, m, blatts, part_t, anims, extras
 
