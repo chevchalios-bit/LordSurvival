@@ -169,7 +169,7 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
     # Schatten (Licht von West, leicht Nord)
     for it in items:
         k,_,a,bb,c,d,z0,z1=it
-        if k=='m': continue
+        if k in('m','o','l'): continue
         top=z1+ (vols[it[1]].get('rh',0)*0.7 if k=='v' else 0)
         dx,dy=top*0.75,top*0.30
         q=[P(x,y,0) for x in(a,c) for y in(bb,d)]+[P(x+dx,y+dy,0) for x in(a,c) for y in(bb,d)]
@@ -344,10 +344,12 @@ def iso(b,ox,oy,gx0,gy0,gx1,gy1):
             cx=(x0+x1)/2; cy=(y0+y1)/2; hh=z1; rr=hh/2
             for q in range(0,360,15):
                 t=math.radians(q); t2=math.radians(q+15)
-                g.line([P(cx+rr*math.cos(t)*0.0+0,cy+rr*math.cos(t),hh/2+rr*math.sin(t)),P(cx,cy+rr*math.cos(t2),hh/2+rr*math.sin(t2))],fill=(190,190,200),width=3)
+                g.line([P(cx+rr*math.cos(t)*0.0+0,cy+rr*math.cos(t),hh/2+rr*math.sin(t)),P(cx,cy+rr*math.cos(t2),hh/2+rr*math.sin(t2))],fill=(200,55,55),width=5)
             for q in range(0,360,45):
-                t=math.radians(q); g.line([P(cx,cy,hh/2),P(cx,cy+rr*math.cos(t),hh/2+rr*math.sin(t))],fill=(150,150,160),width=1)
-            g.line([P(cx,cy-rr*0.4,0),P(cx,cy,hh/2)],fill=(90,90,100),width=4); g.line([P(cx,cy+rr*0.4,0),P(cx,cy,hh/2)],fill=(90,90,100),width=4)
+                t=math.radians(q); g.line([P(cx,cy,hh/2),P(cx,cy+rr*math.cos(t),hh/2+rr*math.sin(t))],fill=(120,124,134),width=2)
+            for q in range(0,360,30):
+                t=math.radians(q); a_,c_=P(cx,cy+rr*math.cos(t),hh/2+rr*math.sin(t)); g.rectangle([a_-4,c_-2,a_+4,c_+7],fill=(240,200,40),outline=(90,70,0))
+            g.line([P(cx,cy-rr*0.4,0),P(cx,cy,hh/2)],fill=(70,74,86),width=7); g.line([P(cx,cy+rr*0.4,0),P(cx,cy,hh/2)],fill=(70,74,86),width=7)
         elif k=='x':
             f=feats[i]; col=f[7]
             poly([(x0,y1,0),(x1,y1,0),(x1,y1,z1),(x0,y1,z1)],col); poly([(x1,y0,0),(x1,y1,0),(x1,y1,z1),(x1,y0,z1)],shade(col,0.68)); poly([(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)],shade(col,1.1))

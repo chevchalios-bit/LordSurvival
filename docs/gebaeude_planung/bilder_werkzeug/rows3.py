@@ -59,14 +59,44 @@ G['06']=dict(vols=[
  ],feats=[('canopy',0,11,10,3,4.2,'Vordach Rolltor'),('chimney',7,2,7.0,2.5),('mast',15,11),
   ('equip',1.5,2,2.8,5.2,'Hebebühne 1\n+ Auto',0),('equip',5.7,2,2.8,5.2,'Hebebühne 2\n+ Auto',0),('equip',1,0.2,8,0.8,'Reifenregal',0),('equip',9,2,0.9,4,'Werkbank',0)],
  doors=[('S',3,10,4,'gate'),('S',12,10,2,'door')])
+
+G['66']=dict(vols=[
+ V(0,6,14,10,2,4,'gable',3,['Fördermaschinenhaus:90','Schaltwarte:20','Werkverkauf:30'],['Büro:50','Lager:40'],kel=None,ax='x',name='Fördermaschinenhaus',ke=True,k=['Stollenzugang:80','Technik:40'],sign=True),
+ V(14,8,6,6,1,5,'flat',0,['Turmfuß:36'],name='Turmfuß',nowin=True),
+ V(0,16,12,8,1,4,'gable',2.4,['Waschkaue:60','Lager:30'],ax='y',name='Waschkaue'),
+ V(-10,6,8,6,2,3.6,'hip',2.4,['Büro:20','Archiv:20'],['Büro:24','Besprechung:20'],name='Verwaltung'),
+ V(14,16,10,5,1,3.5,'shed',1.3,['Lampenstube:30','Kohlelager:20'],ax='x',name='Anbau'),
+ ],feats=[('lat',15.2,9.2,3.6,3.6,'Förderturm',26),('cyl',24,8,4,4,'Kohlebunker',12,'silo'),('cyl',28,8,4,4,'Kohlebunker',12,'silo'),('canopy',2,24,8,2,3.2,'Vordach Kaue'),('chimney',9,7,8,2.4),('mast',20,21),('roofbox',3,8,3,2,6.2,1.0)],
+ doors=[('S',3,23,2,'door'),('S',6,15,2,'door'),('S',-6,11,2,'door'),('E',24,18,3,'gate')])
 Z={'04':[('asphalt',-1,16,11,8),('asphalt',17,12,11,12),('pave',11,20,6,4),('gravel',-3,-3,34,3),('gravel',-3,0,3,16)],
  '05b':[('pave',-2,22,18,8),('gravel',14,0,3,26),('gravel',-2,0,2,22)],
  '07':[('asphalt',44,0,10,26),('asphalt',12,15,20,10),('asphalt',-16,9,16,16),('gravel',-4,-3,52,3),('pave',14,21,16,5)],
  '01':[('asphalt',-3,13,27,11),('asphalt',20,10,9,12),('pave',8,12,6,3)],
  '10':[('asphalt',29,0,10,10),('asphalt',35,10,5,14),('gravel',-5,-3,45,3),('pave',3,20,14,3)],
  '06':[('asphalt',-6,14,28,8),('gravel',15,0,10,11),('gravel',-8,0,8,14)]}
-DROP={'04':['Schlauchturm'],'07':['Heli-Pad','Bettenhaus'],'01':['Waschhalle','Vordach+Zapfsäulen'],'10':[],'06':[],'05b':[]}
+DROP={'04':['Schlauchturm'],'07':['Heli-Pad','Bettenhaus'],'01':['Waschhalle','Vordach+Zapfsäulen'],'10':[],'06':[],'05b':[],'66':[],'58':[],'38':[]}
 LOT={'01':(40,34),'04':(40,30),'10':(46,34),'06':(30,24),'07':(80,60),'05b':(50,48)}
+Z['66']=[('asphalt',-14,24,36,8),('gravel',24,-3,16,24),('gravel',-12,-4,30,8),('pave',0,24,14,3),('gravel',14,21,12,4)]
+LOT['66']=(70,50)
+G['58']=dict(vols=[
+ V(0,0,36,14,1,9,'saw',3,['Maschinenhalle:400','Leitwarte:60','Werkstatt:60'],ke=True,k=['Kabelkeller:100','Technik:60'],name='Maschinenhalle',sign=True),
+ V(0,14,14,8,2,4,'flat',0,['Leitwarte:50','Büro:30'],['Schaltwarte:60','Sozial:30'],name='Leitwarte'),
+ V(36,0,10,12,1,14,'flat',0,['Kesselhaus:120'],name='Kesselhaus',nowin=False),
+ V(16,15,14,10,1,4.5,'shed',1.5,['Schaltanlage:140'],ax='x',name='Schaltanlage'),
+ V(-8,2,6,6,1,3.4,'hip',1.8,['Pforte:36'],name='Pforte'),
+ ],feats=[('cyl',50,2,13,13,'Kühlturm 1',26,'cool'),('cyl',50,17,13,13,'Kühlturm 2',26,'cool'),('cyl',41,-6,4,4,'Schornstein',34,'silo'),('lat',33,16,4,4,'Freileitung',22),('box',32,15,2.4,2.4,'Trafo',2.6,(150,160,170)),('box',32,19,2.4,2.4,'Trafo',2.6,(150,160,170)),('box',32,23,2.4,2.4,'Trafo',2.6,(150,160,170)),('canopy',16,25,14,3,3.2,'Vordach Schaltanlage'),('mast',-4,10)],
+ doors=[('S',3,21,2,'door'),('S',20,24,3,'gate'),('N',-8,5,2,'door')])
+Z['58']=[('asphalt',-12,22,70,10),('gravel',30,14,22,14),('gravel',-12,-6,40,6),('asphalt',-12,0,4,22),('pave',2,22,8,3)]
+LOT['58']=(100,70)
+G['38']=dict(vols=[
+ V(0,0,12,8,1,4.5,'gable',2.2,['Kasse:30','Info:20','Büro:30','Shop:16'],ax='x',name='Eingangsgebäude',sign=True),
+ V(12,0,6,6,1,3.2,'hip',1.8,['Imbiss:30'],name='Imbiss'),
+ V(-8,10,6,5,1,3.2,'hip',1.6,['WC:24'],name='WC-Haus'),
+ V(22,20,10,8,1,5,'gable',2.4,['Wasserbahn-Station:70'],ax='y',name='Station'),
+ ],feats=[('ring',30,8,3,3,'Riesenrad',18),('cyl',-6,20,8,8,'Karussell',5,'open'),('pool',2,26,18,10,'Wasserbahn'),('canopy',2,8,10,2,3.4,'Eingangsdach'),('lat',22,6,3,3,'Rutschenturm',12),('canopy',-8,14,8,2,3.0,'Schattendach')],
+ doors=[('S',4,7,3,'glass'),('S',14,5,2,'door'),('S',-6,14,2,'door')])
+Z['38']=[('asphalt',-30,12,26,20),('gravel',-6,8,30,4),('gravel',-6,-4,30,4),('pave',0,9,14,3),('gravel',-4,18,40,4)]
+LOT['38']=(80,60)
 def get(n):
     b=dict([r for r in ROWS if r['n']==n][0]); g=dict(G[n]); b.update(g)
     b['lot']=LOT.get(n,b['lot']); b['zones']=Z.get(n,[]); b['noequip']=True
