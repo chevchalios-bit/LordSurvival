@@ -375,7 +375,21 @@ void fragment() {
 			vec3 stein = wand;
 			if (ist_stein > 0.5 || (ist_laib > 0.5 && laib_mort < 0.5)) stein = mix(wand, textureLod(alb, (floor(uv * atlas_px / cell_px) + 0.5) * cell_px / atlas_px, 6.0).rgb, 0.65);
 			float fl = (vn(wpos * vec3(4.0, 6.0, 4.0)) - 0.5) * (1.0 - smoothstep(0.08, 0.16, px)) * 0.45 + (vn(wpos * vec3(1.6, 2.4, 1.6) + 11.0) - 0.5) * 0.36;      // Steingruppen: auch bei 50 m bleibt die Wand koernig
-			ALBEDO = mix(ALBEDO, mix(stein, wand, f2 * 0.6) * (1.0 + fl * f2), f1);
+			vec3 fern_farbe = mix(stein, wand, f2 * 0.35) * (1.0 + fl * f2);
+			if (abs(wnrm.y) < 0.5) {      // Lagerfugen (Raster 1/12 m) ueber den Pixel gefiltert: sichtbar, solange sie ohne Baender darstellbar sind
+				float py = max(fwidth(wpos.y), 0.0005), w = 0.013, f = py * 1.35, p = 1.0 / 12.0;
+				float a0 = (wpos.y - f * 0.5 + w * 0.5) / p, a1 = (wpos.y + f * 0.5 + w * 0.5) / p;
+				float fuge = ((floor(a1) * w + min(fract(a1) * p, w)) - (floor(a0) * w + min(fract(a0) * p, w))) / f;
+				float da = 1.0 - smoothstep(0.035, 0.060, py);
+				fern_farbe = mix(fern_farbe, vec3(0.23, 0.20, 0.17), mix(w / p, fuge, da) * 0.85 * (ist_stein > 0.5 || ist_laib > 0.5 ? 1.0 : 0.4));
+				fern_farbe *= 1.0 + (h31(vec3(floor(wpos.y * 3.0), 2.0, 9.0)) - 0.5) * 0.16 * (1.0 - da);      // ganz fern: Vierergruppen der Lagen leicht gestuft
+			}
+			ALBEDO = mix(ALBEDO, fern_farbe, f1);
+			if (abs(wnrm.y) > 0.5 && fract(wpos.y + 0.02) > 0.05 && f1 > 0.5) {      // Ober-/Unterseiten der Einzelsteine (nicht die Blockoberkante): wie die Front beleuchten, sonst Strichelreihen
+				vec3 vorn = normalize(vec3(CAMERA_POSITION_WORLD.x - wpos.x, 0.0, CAMERA_POSITION_WORLD.z - wpos.z));
+				vorn = abs(vorn.x) > abs(vorn.z) ? vec3(sign(vorn.x), 0.0, 0.0) : vec3(0.0, 0.0, sign(vorn.z));
+				NORMAL = normalize((VIEW_MATRIX * vec4(vorn, 0.0)).xyz);
+			}
 			NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), f1);
 			AO = mix(AO, 1.0, f1);
 			ROUGHNESS = mix(ROUGHNESS, 0.92, f1);
@@ -446,6 +460,23 @@ void fragment() {
 			c *= 1.0 - (1.0 - smoothstep(0.0, breite, ab)) * (0.12 + 0.10 * fern) * clamp(12.0 / breite, 0.35, 1.0);
 		}
 		c *= 1.0 - stoss * 0.22;                                              // Brettstoss
+		if (beton_verw < 0.5 && art < 0.5 && an.y < 0.5) {
+			// Ab ~8 m wird aus dem Scanrauschen eine klare Brettschalung: Bretter 12,5 cm (ganz fern 25 cm) mit Helligkeitsstufe je Brett und gefilterter Fuge
+			float px = max(fwidth(wpos.y), 0.0005);
+			float weit = smoothstep(0.012, 0.030, px);
+			float hoehe = px > 0.06 ? 0.25 : 0.125;
+			float yy = wpos.y / hoehe;
+			float brett = floor(yy);
+			vec3 ruhig = textureLod(b_alb0, t, 20.0).rgb;
+			ruhig = mix(vec3(dot(ruhig, vec3(0.299, 0.587, 0.114))), ruhig, 0.5);
+			ruhig = max(vec3(0.0), (ruhig - vec3(0.22)) * 1.28 + vec3(0.22));
+			ruhig *= 1.0 + (h31(vec3(brett, 4.0, 13.0)) - 0.5) * 0.24 + (vn(vec3((wpos.x + wpos.z) * 1.3, brett * 7.0, 3.0)) - 0.5) * 0.16 + (vn(vec3((wpos.x + wpos.z) * 0.45, wpos.y * 0.9, 8.0)) - 0.5) * 0.14;
+			float w = 0.010, f = px * 1.3;
+			float a0 = (wpos.y - f * 0.5 + w * 0.5) / hoehe, a1 = (wpos.y + f * 0.5 + w * 0.5) / hoehe;
+			float fuge = ((floor(a1) * w + min(fract(a1) * hoehe, w)) - (floor(a0) * w + min(fract(a0) * hoehe, w))) / f;
+			ruhig *= 1.0 - fuge * (0.25 + 0.5 * vn(vec3((wpos.x + wpos.z) * 0.8, floor(wpos.y / hoehe + 0.5) * 3.0, 21.0)));      // Fugen ungleich kraeftig
+			c = mix(c, ruhig, weit * 0.7);
+		}
 		{   // grosse unregelmaessige Fleckung +-8 % aus dem Scan wall_007 (keine prozeduralen Wolken), je Wandebene anderer Ausschnitt
 			float ebene = floor(dot(wpos, abs(wnrm)) + 0.5);
 			float u = an.z > 0.5 ? wpos.x : wpos.z;

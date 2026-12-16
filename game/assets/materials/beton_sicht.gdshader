@@ -47,7 +47,7 @@ void fragment() {
 	vec3 o = textureGrad(arm, t, tx, ty).rgb;
 	float px = max(fwidth(wm.x), fwidth(wm.y));
 	if (an.y < 0.5) {
-		c *= 0.91 + 0.16 * h(id + 3.0);                              // Tafeln unterschiedlich hell
+		c *= 0.97 + 0.06 * h(id + 3.0);                              // Tafeln unterschiedlich hell
 		vec2 d = min(f, tafel - f);
 		float fuge = 1.0 - smoothstep(0.002, 0.002 + max(px, 0.0015), min(d.x, d.y));
 		float nah = clamp(0.005 / max(px, 0.0001), 0.25, 1.0);                 // aus der Ferne blasst die Fuge aus (kein gezeichneter Strich)
@@ -55,9 +55,12 @@ void fragment() {
 		float fase = 1.0 - clamp(px / 0.012, 0.0, 1.0);                        // 5-mm-Fase als Normale: eine Kante im Licht, die andere im Schatten
 		if (f.x < 0.006) bn.x = mix(bn.x, 0.18, fase); else if (tafel.x - f.x < 0.006) bn.x = mix(bn.x, 0.82, fase);
 		if (f.y < 0.006) bn.y = mix(bn.y, 0.18, fase); else if (tafel.y - f.y < 0.006) bn.y = mix(bn.y, 0.82, fase);
-		vec2 dv = d - vec2(0.24 + 0.14 * h(id + 11.0), 0.24 + 0.12 * h(id + 13.0));      // Ankerloecher: Lage je Tafel etwas anders
+		float spalten = 2.0 + floor(h(id + 17.0) * 2.999), rand = 0.22 + 0.22 * h(id + 11.0);      // 4, 6 oder 8 Ankerloecher je Tafel
+		float schritt = (tafel.x - 2.0 * rand) / (spalten - 1.0);
+		float sp = clamp(floor((f.x - rand) / schritt + 0.5), 0.0, spalten - 1.0);
+		vec2 dv = vec2(f.x - (rand + sp * schritt), d.y - (0.22 + 0.20 * h(id + 13.0)));
 		float r = length(dv);
-		float loch = (1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r)) * (0.45 + 0.55 * h(id + floor(f / (tafel * 0.5)) * 3.7));
+		float loch = (1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r)) * (0.45 + 0.55 * h(id + vec2(sp, step(0.625, f.y)) * 3.7)) * (1.0 - 0.6 * fern);
 		float oben = clamp((fract(q.y) < 0.5 ? dv.y : -dv.y) / 0.026, -1.0, 1.0);
 		c *= 1.0 - loch * (0.42 + 0.28 * oben);                       // Grund oben verschattet, unten heller
 		c *= 1.0 - 0.16 * smoothstep(0.026, 0.031, r) * (1.0 - smoothstep(0.031, 0.045, r));
