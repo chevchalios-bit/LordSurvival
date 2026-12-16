@@ -27512,7 +27512,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "heil",
    "variante": "gully_masche",
@@ -27528,14 +27533,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "gully_masche",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_masche_1x1_hinten_verwittert.glb",
@@ -27545,7 +27555,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "verwittert",
    "variante": "gully_masche",
@@ -27562,13 +27577,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "hinten",
    "zustand": "zerstoert",
    "variante": "gully_masche",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_masche_1x1_mitte.glb",
@@ -27578,7 +27594,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "heil",
    "variante": "gully_masche",
@@ -27594,14 +27615,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "beschaedigt",
    "variante": "gully_masche",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_masche_1x1_mitte_verwittert.glb",
@@ -27611,7 +27637,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "verwittert",
    "variante": "gully_masche",
@@ -27628,13 +27659,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "mitte",
    "zustand": "zerstoert",
    "variante": "gully_masche",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_masche_1x1_vorn.glb",
@@ -27644,7 +27676,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "heil",
    "variante": "gully_masche",
@@ -27660,14 +27697,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "beschaedigt",
    "variante": "gully_masche",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_gully_masche_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_masche_1x1_vorn_verwittert.glb",
@@ -27677,7 +27719,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "verwittert",
    "variante": "gully_masche",
@@ -27694,13 +27741,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "vorn",
    "zustand": "zerstoert",
    "variante": "gully_masche",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_gully_schlitz_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_schlitz_1x1_hinten.glb",
@@ -27710,7 +27758,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "heil",
    "variante": "gully_schlitz",
@@ -27726,14 +27779,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "gully_schlitz",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_gully_schlitz_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_schlitz_1x1_hinten_verwittert.glb",
@@ -27743,7 +27801,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "verwittert",
    "variante": "gully_schlitz",
@@ -27760,13 +27823,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "hinten",
    "zustand": "zerstoert",
    "variante": "gully_schlitz",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_gully_schlitz_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_schlitz_1x1_mitte.glb",
@@ -27776,7 +27840,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "heil",
    "variante": "gully_schlitz",
@@ -27792,14 +27861,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "beschaedigt",
    "variante": "gully_schlitz",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_gully_schlitz_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_schlitz_1x1_mitte_verwittert.glb",
@@ -27809,7 +27883,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "verwittert",
    "variante": "gully_schlitz",
@@ -27826,13 +27905,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "mitte",
    "zustand": "zerstoert",
    "variante": "gully_schlitz",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_gully_schlitz_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_schlitz_1x1_vorn.glb",
@@ -27842,7 +27922,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "heil",
    "variante": "gully_schlitz",
@@ -27858,14 +27943,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "beschaedigt",
    "variante": "gully_schlitz",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_gully_schlitz_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_gully_schlitz_1x1_vorn_verwittert.glb",
@@ -27875,7 +27965,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "verwittert",
    "variante": "gully_schlitz",
@@ -27892,13 +27987,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "vorn",
    "zustand": "zerstoert",
    "variante": "gully_schlitz",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.5,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_kanal_rund_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_kanal_rund_1x1_hinten.glb",
@@ -27908,7 +28004,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "heil",
    "variante": "kanal_rund",
@@ -27924,14 +28025,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "kanal_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_kanal_rund_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_kanal_rund_1x1_hinten_verwittert.glb",
@@ -27941,7 +28047,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "verwittert",
    "variante": "kanal_rund",
@@ -27958,13 +28069,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "hinten",
    "zustand": "zerstoert",
    "variante": "kanal_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_kanal_rund_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_kanal_rund_1x1_mitte.glb",
@@ -27974,7 +28086,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "heil",
    "variante": "kanal_rund",
@@ -27990,14 +28107,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "beschaedigt",
    "variante": "kanal_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_kanal_rund_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_kanal_rund_1x1_mitte_verwittert.glb",
@@ -28007,7 +28129,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "verwittert",
    "variante": "kanal_rund",
@@ -28024,13 +28151,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "mitte",
    "zustand": "zerstoert",
    "variante": "kanal_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_kanal_rund_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_kanal_rund_1x1_vorn.glb",
@@ -28040,7 +28168,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "heil",
    "variante": "kanal_rund",
@@ -28056,14 +28189,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "beschaedigt",
    "variante": "kanal_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_kanal_rund_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_kanal_rund_1x1_vorn_verwittert.glb",
@@ -28073,7 +28211,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "verwittert",
    "variante": "kanal_rund",
@@ -28090,13 +28233,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "vorn",
    "zustand": "zerstoert",
    "variante": "kanal_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten.glb",
@@ -28106,7 +28250,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "heil",
    "variante": "oelabscheider_rund",
@@ -28122,14 +28271,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "oelabscheider_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_oelabscheider_rund_1x1_hinten_verwittert.glb",
@@ -28139,7 +28293,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "verwittert",
    "variante": "oelabscheider_rund",
@@ -28156,13 +28315,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "hinten",
    "zustand": "zerstoert",
    "variante": "oelabscheider_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte.glb",
@@ -28172,7 +28332,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "heil",
    "variante": "oelabscheider_rund",
@@ -28188,14 +28353,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "beschaedigt",
    "variante": "oelabscheider_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_oelabscheider_rund_1x1_mitte_verwittert.glb",
@@ -28205,7 +28375,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "verwittert",
    "variante": "oelabscheider_rund",
@@ -28222,13 +28397,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "mitte",
    "zustand": "zerstoert",
    "variante": "oelabscheider_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn.glb",
@@ -28238,7 +28414,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "heil",
    "variante": "oelabscheider_rund",
@@ -28254,14 +28435,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "beschaedigt",
    "variante": "oelabscheider_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_oelabscheider_rund_1x1_vorn_verwittert.glb",
@@ -28271,7 +28457,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "verwittert",
    "variante": "oelabscheider_rund",
@@ -28288,13 +28479,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "vorn",
    "zustand": "zerstoert",
    "variante": "oelabscheider_rund",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.625,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_schacht_beton_1x1_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_schacht_beton_1x1_hinten.glb",
@@ -28304,7 +28496,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "heil",
    "variante": "schacht_beton",
@@ -28320,14 +28517,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "schacht_beton",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.8,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_schacht_beton_1x1_hinten_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_schacht_beton_1x1_hinten_verwittert.glb",
@@ -28337,7 +28539,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "hinten",
    "zustand": "verwittert",
    "variante": "schacht_beton",
@@ -28354,13 +28561,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "hinten",
    "zustand": "zerstoert",
    "variante": "schacht_beton",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.8,
    "schacht_tief_m": 0.0,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_schacht_beton_1x1_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_schacht_beton_1x1_mitte.glb",
@@ -28370,7 +28578,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "heil",
    "variante": "schacht_beton",
@@ -28386,14 +28599,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "beschaedigt",
    "variante": "schacht_beton",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.8,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_schacht_beton_1x1_mitte_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_schacht_beton_1x1_mitte_verwittert.glb",
@@ -28403,7 +28621,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "mitte",
    "zustand": "verwittert",
    "variante": "schacht_beton",
@@ -28420,13 +28643,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "mitte",
    "zustand": "zerstoert",
    "variante": "schacht_beton",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.8,
    "schacht_tief_m": 0.42,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   },
   "ls_block_schachtdeckel_schacht_beton_1x1_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_schacht_beton_1x1_vorn.glb",
@@ -28436,7 +28660,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "heil",
    "variante": "schacht_beton",
@@ -28452,14 +28681,19 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "beschaedigt",
    "variante": "schacht_beton",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.8,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel versetzt, klappert"
+   "zustand_info": "Deckel verzogen, klappert"
   },
   "ls_block_schachtdeckel_schacht_beton_1x1_vorn_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb2/schachtdeckel/ls_block_schachtdeckel_schacht_beton_1x1_vorn_verwittert.glb",
@@ -28469,7 +28703,12 @@
     1.0
    ],
    "form": "schachtdeckel_1x1",
-   "funktion": "statisch",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnet": "nach_oben",
    "lage": "vorn",
    "zustand": "verwittert",
    "variante": "schacht_beton",
@@ -28486,13 +28725,14 @@
    ],
    "form": "schachtdeckel_1x1",
    "funktion": "statisch",
+   "clips": [],
    "lage": "vorn",
    "zustand": "zerstoert",
    "variante": "schacht_beton",
    "ausrichtung": "waagerecht",
    "deckel_m": 0.8,
    "schacht_tief_m": 0.9,
-   "zustand_info": "Deckel ausgehebelt und verkantet, Schacht offen"
+   "zustand_info": "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
   }
  }
 }

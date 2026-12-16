@@ -8,13 +8,13 @@ Varianten:
   schacht_beton       Betondeckel 80x80 mit Stahlkante und zwei Aushebeoesen
 Lagen = Oberkante: vorn 1,0 (Bodenblock mit Schacht 0,9 tief), mitte 0,5 (Schacht 0,4), hinten 0,04 (nur Kranz + Deckel auf dem Boden).
 Zustaende: heil, verwittert (Rost, Schmutz in den Schlitzen), beschaedigt (Deckel versetzt/klappert),
-zerstoert (Deckel ausgehebelt und verkantet im Rahmen, Schacht offen - nichts faellt, alles bleibt in der Zelle, Lord 16.12. 14:07).
-Statisch (keine Animation). IDs: ls_block_schachtdeckel_<variante>_1x1_<lage>[_zustand]
+zerstoert (Scharnier abgerissen, Deckel schraeg nach oben aufgehebelt, Schacht offen - nichts faellt, alles bleibt in der Zelle, Lord 16.12. 14:07).
+Animiert wie Luken: Deckel "blatt" klappt um die Hinterkante NACH OBEN (Lord 16.12. 15:25), Clips open/close, Ruhelage zu; zerstoert statisch. IDs: ls_block_schachtdeckel_<variante>_1x1_<lage>[_zustand]
 Aufruf: python p38_schachtdeckel.py <ausgabe> [varianten] [lagen] [zustaende]"""
 import zlib
 import os, sys, math, json
 import numpy as np
-os.environ.setdefault("LS_COLNAME", "-colonly")
+os.environ.setdefault("LS_COLNAME", "-col")      # animiert: Wurzel "<id>-col", Deckel "blatt"/"blatt-col"
 from glbbau import Mesh, write_glb
 import phmat as PH
 
@@ -139,36 +139,44 @@ def baue(v, lage, zust, out):
         ring_qr(R, mg, L / 2 + 0.002, hd + 0.003, yt - 0.05, yt)
         ring_qr(R, mg, L / 2 + 0.002, oi - 0.02, yt - 0.10, yt - 0.05)
     D = Mesh(); deckel(D, m, v, form, L, zust, rng); mk = ({}, 0)
-    if zust == "beschaedigt":        # Deckel versetzt, eine Kante hochstehend (Klappern)
-        a = math.radians(rng.uniform(1.5, 2.5)); Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-        D.xform(mk, Rz, (rng.uniform(-0.01, 0.01), yt + 0.006, rng.uniform(-0.01, 0.01)))
-        info = "Deckel versetzt, klappert"
-    elif zust == "zerstoert":         # ausgehebelt: eine Kante auf dem Rahmen, gegenueberliegende im Schacht (bei 'hinten' auf dem Boden daneben verkantet)
-        h = L / 2 - RF
-        if lage == "hinten":
-            a = math.radians(rng.uniform(4, 7)); Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-            D.xform(mk, Rz, (0.5 - h - 0.02 - 0.5 + 0.5 * (1 - L) * 0.9, yt + 0.02, -0.02))
-        else:
-            a = -math.radians(rng.uniform(14, 22)); yaw = math.radians(rng.uniform(-12, 12))
-            Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-            Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
-            D.xform(mk, Ry @ Rz, (0.0, yt - 0.02, 0.0))
+    h = L / 2 - RF - 0.004; hz = -h - 0.002                     # Scharnierachse an der Hinterkante, Deckel klappt NACH OBEN auf (Lord 16.12. 15:25)
+    for xx in (-h * 0.55, h * 0.55):                             # Scharnierlappen + Bolzen
+        D.box(m["guss"], xx - 0.03, xx + 0.03, -0.03, 0.0, -h - 0.004, -h + 0.03, ch=0.003, col=False)
+        D.tube(m["stahl"], (xx - 0.035, -0.012, -h - 0.004), (xx + 0.035, -0.012, -h - 0.004), 0.008, segs=8, col=False)
+    for xx in (-h * 0.55, h * 0.55):
+        R.box(m["guss"], xx - 0.045, xx - 0.032, yt - 0.03, yt, hz - 0.012, hz + 0.008, ch=0.002, col=False); R.box(m["guss"], xx + 0.032, xx + 0.045, yt - 0.03, yt, hz - 0.012, hz + 0.008, ch=0.002, col=False)
+    D.xform(mk, None, (0.0, 0.0, -hz))                           # lokal: Achse im Ursprung, Deckel in z 0..2h
+    info = None
+    if zust == "beschaedigt":                                    # verzogen: eine Ecke steht 1-2 cm hoch (klappert), oeffnet noch
+        a_ = math.radians(rng.uniform(1.0, 1.8)); Rz = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]])
+        D.xform(mk, Rz, (0.0, 0.004, 0.0)); info = "Deckel verzogen, klappert"
+    if zust == "zerstoert":                                      # ein Scharnier abgerissen: Deckel steht aufgehebelt schraeg nach OBEN, verdreht, Schacht offen
+        a_ = -math.radians(rng.uniform(24, 36)); roll = math.radians(rng.uniform(3, 6)) * (1 if rng.random() < 0.5 else -1)
+        Rx = np.array([[1, 0, 0], [0, math.cos(a_), -math.sin(a_)], [0, math.sin(a_), math.cos(a_)]])
+        Rz = np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
+        D.xform(mk, Rz @ Rx, (0.0, yt, hz))
         P_ = np.array([p for d in D.prims.values() for p in d["P"]])
-        D.xform(mk, None, (min(0.0, 0.49 - P_[:, 0].max()) + max(0.0, -0.49 - P_[:, 0].min()), max(0.0, -P_[:, 1].min()), min(0.0, 0.49 - P_[:, 2].max()) + max(0.0, -0.49 - P_[:, 2].min())))
-        info = "Deckel ausgehebelt und verkantet, Schacht offen"
-    else:
-        D.xform(mk, None, (0.0, yt, 0.0)); info = None
-    for k, d in D.prims.items():
-        if k in R.prims:
-            o = len(R.prims[k]["P"])
-            for key in ("P", "N", "T", "C", "S"): R.prims[k].setdefault(key, []).extend(d.get(key, []))
-            R.prims[k]["I"].extend([i + o for i in d["I"]])
-        else: R.prims[k] = d
-    R.cols.extend(D.cols)
-    extras = dict(funktion="statisch", lage=lage, zustand=zust, variante=v, block_masse=[1, 1, 1], ausrichtung="waagerecht", deckel_m=L, schacht_tief_m=round(yt - yb, 2) if lage != "hinten" else 0.0,
+        D.xform(mk, None, (min(0.0, 0.49 - P_[:, 0].max()) + max(0.0, -0.49 - P_[:, 0].min()), max(0.0, yt - 0.06 - P_[:, 1].min()), min(0.0, 0.49 - P_[:, 2].max()) + max(0.0, -0.49 - P_[:, 2].min())))
+        for k, d in D.prims.items():
+            if k in R.prims:
+                o = len(R.prims[k]["P"])
+                for key in ("P", "N", "T", "C", "S"): R.prims[k].setdefault(key, []).extend(d.get(key, []))
+                R.prims[k]["I"].extend([i + o for i in d["I"]])
+            else: R.prims[k] = d
+        R.cols.extend(D.cols)
+        info = "Scharnier abgerissen, Deckel aufgehebelt und verkantet (nach oben), Schacht offen"
+    extras = dict(lage=lage, zustand=zust, variante=v, block_masse=[1, 1, 1], ausrichtung="waagerecht", deckel_m=L, schacht_tief_m=round(yt - yb, 2) if lage != "hinten" else 0.0,
                   quellen=["Poly Haven CC0: rusty_metal_02, rust_coarse_01, concrete"])
     if info: extras["zustand_info"] = info
-    return write_glb(os.path.join(out, nm + ".glb"), nm, R, extras=extras)
+    if zust == "zerstoert":
+        return write_glb(os.path.join(out, nm + ".glb"), nm, R, extras=dict(extras, funktion="statisch", clips=[]))
+    T = 0.9; ks = [0.0, 0.3, 0.7, 1.0]
+    ang = [-math.radians(100) * (1 - math.cos(math.pi * k)) / 2 for k in ks]          # nach oben (+z-Kante steigt)
+    q = [(math.sin(a_ / 2), 0.0, 0.0, math.cos(a_ / 2)) for a_ in ang]
+    anims = [dict(name="open", node="blatt", path="rotation", times=[k * T for k in ks], values=q),
+             dict(name="close", node="blatt", path="rotation", times=[k * T for k in ks], values=q[::-1])]
+    return write_glb(os.path.join(out, nm + ".glb"), nm, R, parts={"blatt": D}, part_t={"blatt": [0.0, yt, hz]}, anims=anims,
+                     extras=dict(extras, funktion="animiert", clips=["open", "close"], ruhelage="zu", dauer_s=T, oeffnet="nach_oben"))
 
 
 if __name__ == "__main__":
