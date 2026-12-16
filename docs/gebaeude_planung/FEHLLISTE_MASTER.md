@@ -134,3 +134,17 @@ Später für Militärgebäude (08 Bundeswehr-Depot, 53, 54, 73 u. a.), mehrere a
 | Beschilderung/Info | Karten (Wand, Rahmen), Warnschilder (Gefahr, Sperrgebiet, Zutritt verboten, Munition), Hinweis-/Kompaniebanner, Fahnenmast | Polizei: Hinweistafel, Wappen, Bürgerinformation |
 | Zellen/Wache (zivil, auch Militärarrest) | Zellengitter-Tür, Pritsche, Zellentoilette, Verhörtisch | Polizei-Gewahrsam (Blatt 50), JVA (69) |
 Planer-Folgeschritt: bei Blatt 08, 50, 51–54, 69, 73 diese Zeilen als Bedarf einordnen und zivile/militärische Variante je Gebäude wählen.
+
+### P24 Funktion je Gruppe (Lord 16.12. 10:44)
+| Gruppe | Funktion |
+|---|---|
+| Schlafen/Spind | Spind, Spindreihe: **animiert** (Tür open/close, Clips) + **Container** (Beute/Lager); Etagenbett/Feldbett statisch, Schlafen optional (Spiel) |
+| Tische/Büro | Bürotisch/Schreibtisch: **animiert** (Schubladen) + **Container**; Kartentisch/Lagetafel/Funkpult: statisch bzw. **Anzeige** (Karte/Tafel), später evtl. Funk-Interaktion |
+| Werkbänke/Wartung | **Werkbank** (Crafting-Station mit Rezepten) + **Container** (Schubladen animiert); Teile-/Werkzeugschrank: **animiert + Container** |
+| Waffen/Munition | Waffenregal/-ständer/-schrank/-tresor: **Anzeige-Container** (eingelagerte Waffen als 3D-Modelle sichtbar, Tür/Gitter animiert, Tresor mit Schloss); Munitionskiste/-schrank: **animiert + Container** |
+| Lager/Container | Regale, Gitterbox, Container-Türen: **Container** (Füllgrade 3 Stufen sichtbar), Türen **animiert** |
+| Licht | Leuchten: **Strom-Verbraucher** (Strom-Metadaten, ein/aus) |
+| Beschilderung/Info | statisch (Textur austauschbar) |
+| Zellen/Wache | Zellengitter-Tür: **animiert** + abschließbar |
+**Blockbau:** GLB mit Knotenregel wie bei Türen (Rahmen/`-col`, bewegtes Blatt/Schublade `…-col`, Clips open/close), Wurzel-`extras` `container_slots`, `anzeige_slots` (Ankerpunkte `ls_slot_<n>` für die 3D-Waffenmodelle), Station `werkbank` (siehe unten).
+**Nicht im Block-/Planer-Bereich, Spiellogik nötig:** Container (Beute/Lager/Inventar), **Anzeige der gelagerten Waffen** (Waffenmodell je Slot sichtbar machen), **Werkbank-Rezepte/Craft-UI** (Undead-Legacy-Regel: Rezepte, Beute, UI) und Strom/Schloss. Zuständig: Spiel-Thread und Game Designer. Block-Bauer liefert nur die Blöcke samt Slots/Ankern, Planer das Bedarfsblatt.
