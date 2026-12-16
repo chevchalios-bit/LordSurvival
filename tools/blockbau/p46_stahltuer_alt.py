@@ -10,7 +10,7 @@ import os, sys, math, json, zlib
 import numpy as np
 import p44_bunker_alt as A
 import phmat as PH
-from glbbau import Mesh, write_glb
+from glbbau import Mesh, write_glb, Mat
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p46"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
@@ -40,9 +40,11 @@ def mats(art, zust):
         fl = {"heil": 0.0, "verwittert": 0.1, "beschaedigt": 0.16, "zerstoert": 0.24}[zust]
         ro = dict(rost_von="rusty_metal_02", rost=0.45, rost_flecken=fl, saat=13, rost_farbe=(0.8, 0.58, 0.44), rost_ton=0.5) if verw else {}
         m["blatt"] = PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_stt_lager_%s" % zust, n=1024, metal=1.0, dunkel=0.72, rough_add=0.05 * verw, **ro)
-        m["dunkel"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_stt_lager_zarge%s" % ("_alt" if verw else ""), n=512, metal=1.0, ausschnitt=(0.2, 0.2, 0.8, 0.8),
-                             **(dict(rost_von="rusty_metal_02", rost=0.25, rost_fein=2, rost_ton=0.5) if verw else {}))
-        m["beton"] = PH.mat("ls_beton", 1.0, name="ls_stt_lager_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, dunkel=1.0 if not verw else 0.88)
+        m["dunkel"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_stt_lager_zarge%s" % ("_alt" if verw else ""), n=512, metal=1.0 if not verw else 0.7, ausschnitt=(0.2, 0.2, 0.8, 0.8),
+                             **(dict(rost_von="rusty_metal_02", rost=0.3, rost_fein=2, rost_ton=0.5, dunkel=1.5, grau=0.4, rough_add=0.3) if verw else {}))   # verwittert: ausgeblichen
+        m["beton"] = PH.mat("concrete_wall_006", 2.0, name="ls_stt_lager_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, tint=(168, 140, 98), dunkel=0.95 if not verw else 0.82)   # beige wie alt
+        m["blank"] = PH.mat("ls_chrom_matt", 1.0, name="ls_stt_lager_griff_abgegriffen", n=256, metal=1.0, dunkel=1.6, rough_add=-0.25)
+        m["dreck"] = PH.mat("rusty_metal_02", 0.6, name="ls_stt_lager_dreck", n=256, metal=0.0, tint=(52, 46, 36), dunkel=0.5, rough_add=0.3)
         m["stahl"] = m["niet"] = PH.mat("ls_chrom_matt", 1.0, name="ls_stt_lager_beschlag", n=256, metal=1.0)
         m["tritt"] = m["dunkel"]
     return m
@@ -57,9 +59,87 @@ def zarge(M, m, zf, art):
     for x in (-0.5 + ZB, 0.5 - ZB - 0.008): M.box(m["gummi"], x, x + 0.008, 0.02, H - ZB, zf - 0.01, zf + 0.01, ch=0.0, col=False)
     if art == "lager":           # Betonstufe vor der Tuer (in der Zelle) + Schwelle
         M.box(m["beton"], -0.5, 0.5, 0.0, 0.16, zv, min(0.5, zv + 0.3), ch=0.012)
+        M.box(m["dreck"], -0.5 + ZB, 0.5 - ZB, 0.16, 0.1605, zv, min(0.5, zv + 0.06), ch=0.0, col=False)        # Schmutz an der Kante zur Tuer
         M.box(m["dunkel"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.02, zh, zv, ch=0.003)
     else:
         M.box(m["stahl"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.012, zh, zv, ch=0.002)
+
+
+_BT = {}
+def dellen_liste(zust, rng, bw):
+    """Unregelmaessige Dellen (Lagertuer): je Delle 2-3 verschobene Ellipsen + Knickfalte."""
+    n = {"heil": 0, "verwittert": 0, "beschaedigt": 2, "zerstoert": 4}[zust]; out = []
+    for _ in range(n):
+        cx, cy = rng.uniform(0.18, bw - 0.18), rng.uniform(0.35, 1.75); tiefe = rng.uniform(0.007, 0.015)
+        teile = [(cx + rng.uniform(-0.05, 0.05), cy + rng.uniform(-0.05, 0.05), rng.uniform(0.05, 0.12), rng.uniform(0.04, 0.09), rng.uniform(0.5, 1.0)) for _ in range(3)]
+        out.append((tiefe, teile, rng.uniform(0, math.pi), cx, cy))
+    return out
+
+
+def delle_z(x, y, dl):
+    z = 0.0
+    for (t, teile, wk, cx, cy) in dl:
+        f = sum(g * math.exp(-((x - a) / rx) ** 2 - ((y - b) / ry) ** 2) for (a, b, rx, ry, g) in teile)
+        lx = (x - cx) * math.cos(wk) + (y - cy) * math.sin(wk); ly = -(x - cx) * math.sin(wk) + (y - cy) * math.cos(wk)
+        knick = max(0.0, 1 - abs(ly) / 0.012) * max(0.0, 1 - abs(lx) / 0.14)
+        z -= t * min(1.2, f) + 0.006 * knick
+    return z
+
+
+def blatt_textur(zust, bw, y0, y1, dl, saat):
+    """Eigene Textur der Lagertuer-Vorderseite (UV 0..1 ueber das Blatt): Originalset stahl_verzinkt_rostadern (2K), feine
+    Blech-Fugenlinien weich ausgeblendet (Pruefstelle 21:03 'Raster'), je Zustand Rostlaeufer von Baendern/Griff, Schmutzsaum unten,
+    ausgeblichen, Lackabplatzer an den Dellenraendern."""
+    key = (zust, round(bw, 3), saat)
+    if key in _BT: return _BT[key]
+    from PIL import Image, ImageFilter
+    rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
+    al, nm, arm = PH.lade("stahl_verzinkt_rostadern_hq")
+    W, H = 1024, 2048; pw = al.size[0]                                           # 1 Kachel = 1 m
+    def zuschnitt(im, glatt):
+        ox, oy = int(rng.uniform(0, 1) * pw), int(rng.uniform(0, 1) * pw)
+        t = Image.new(im.mode, (pw * 2, pw * 3)); [t.paste(im, (i * pw, j * pw)) for i in range(2) for j in range(3)]
+        c = t.crop((ox % pw, oy % pw, ox % pw + int(bw * pw), oy % pw + int((y1 - y0) * pw))).resize((W, H), Image.LANCZOS)
+        return c.filter(ImageFilter.GaussianBlur(glatt)) if glatt else c
+    rng0 = rng.bit_generator.state
+    a = np.asarray(zuschnitt(al, 7), np.float32) * 0.72; rng.bit_generator.state = rng0          # Fugenlinien weg, Rostwolken bleiben; Ton wie alt
+    o = np.asarray(zuschnitt(arm, 3.5), np.float32).copy()
+    fein = np.asarray(Image.open(os.path.join(PH.ROOT, "metal_plate_02_diff_2k.jpg")).convert("L").crop((0, 0, W, H // 2)).resize((W, H)), np.float32)
+    hp = fein - np.asarray(Image.fromarray(fein.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32); hp /= max(hp.std(), 1e-3)
+    a = a * (1 + 0.07 * hp[..., None])
+    verw = zust != "heil"; st = {"heil": 0.0, "verwittert": 1.0, "beschaedigt": 1.2, "zerstoert": 1.5}[zust]
+    ys = np.arange(H)[:, None] / H; xs = np.arange(W)[None, :] / W
+    if verw:
+        a = a * 0.85 + np.array((120, 122, 124), np.float32) * 0.15 * st                    # ausgeblichen
+        dreck = np.clip((ys - 0.88) / 0.12, 0, 1) ** 1.4 * (0.55 + 0.45 * np.sin(xs * 37 + 2) ** 2)
+        a = a * (1 - 0.6 * dreck[..., None]) + np.array((48, 42, 34), np.float32) * 0.6 * dreck[..., None]   # Schmutzsaum unten
+        lauf = np.zeros((H, W), np.float32)
+        quellen = [(0.02, 1 - (0.32 - y0) / (y1 - y0)), (0.02, 1 - (H_ - 0.28 - y0) / (y1 - y0)), ((bw - 0.09) / bw, 1 - (1.04 - y0) / (y1 - y0))]
+        for (qx, qy) in quellen:                                                           # Rostlaeufer von Baendern und Griff
+            for _ in range(int(3 * st) + 1):
+                xc = (qx + rng.uniform(-0.03, 0.03)) * W; bwp = rng.uniform(3, 8); L = rng.uniform(0.08, 0.2) * H
+                dy = ys * H - qy * H
+                lauf += np.exp(-((xs * W - xc - 4 * np.sin(ys * 40)) ** 2) / (2 * bwp ** 2)) * np.clip(1 - dy / L, 0, 1) * (dy > 0)
+        lauf = np.clip(lauf, 0, 1)[..., None]
+        a = a * (1 - 0.8 * lauf) + np.array((100, 54, 26), np.float32) * 0.8 * lauf
+        o[..., 1] = np.clip(o[..., 1] + 50 * lauf[..., 0], 0, 255)
+    for (t, teile, wk, cx, cy) in dl:                                                     # Lack ab am Dellenrand, Rost im Grund
+        u, v = cx / bw * W, (1 - (cy - y0) / (y1 - y0)) * H
+        r = np.hypot((xs * W - u) / (0.1 / bw * W), (ys * H - v) / (0.08 / (y1 - y0) * H))
+        ring = np.exp(-((r - 1.0 - 0.25 * np.sin(np.arctan2(ys * H - v, xs * W - u) * 5 + cx * 10)) / 0.08) ** 2) * (np.sin(np.arctan2(ys * H - v, xs * W - u) * 9 + cx * 7) > 0.1)
+        grund = np.exp(-(r / 0.6) ** 2)
+        a = a * (1 - 0.45 * ring[..., None]) + np.array((104, 104, 100), np.float32) * 0.45 * ring[..., None]
+        a = a * (1 - 0.22 * grund[..., None]) + np.array((92, 50, 26), np.float32) * 0.22 * grund[..., None]
+    rng.bit_generator.state = rng0
+    n_ = zuschnitt(nm, 0)
+    mt = Mat("ls_stt_lager_front_%s_%d" % (zust, saat), "x", custom=(PH._jpg(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), W),
+             PH._jpg(Image.fromarray(np.full((H, W, 3), (128, 128, 255), np.uint8)) if False else Image.fromarray(np.clip(np.stack([128 + 6 * hp, 128 - 6 * np.roll(hp, 1, 0), np.full_like(hp, 250)], 2), 0, 255).astype(np.uint8)), W, 88),   # nur Feinkorn, keine Blechfugen
+             PH._jpg(Image.fromarray(o.astype(np.uint8)), 512)), metal=1.0, rough=1.0, uv=1.0)
+    mt.noatlas = True; _BT[key] = mt
+    return mt
+
+
+H_ = 2.0
 
 
 def blatt(m, art, zust, rng):
@@ -70,8 +150,20 @@ def blatt(m, art, zust, rng):
     if art == "industrie":      # Blatt mit Ausschnitt fuer das Fenster
         for (a, b, c, d) in ((0.004, bw, y0, gy0), (0.004, bw, gy1, y1), (0.004, gx0, gy0, gy1), (gx1, bw, gy0, gy1)):
             B.box(m["blatt"], a, b, c, d, -FT / 2, FT / 2, ch=0.0, col=False)       # ohne Fase: keine Fugenlinie zwischen den Teilen
-    else:
-        B.box(m["blatt"], 0.004, bw, y0, y1, -FT / 2, FT / 2, ch=0.004, col=False)
+    else:                        # Rueckseite/Kanten als Kasten, Vorderseite eigenes Raster mit eigener Textur und echten Dellen
+        dl = dellen_liste(zust, rng, bw)
+        B.box(m["blatt"], 0.004, bw, y0, y1, -FT / 2, FT / 2 - 0.012, ch=0.003, col=False)
+        xs_ = [0.004, 0.004] + list(np.linspace(0.006, bw - 0.002, 30)) + [bw, bw]
+        ys_ = [y0, y0] + list(np.linspace(y0 + 0.002, y1 - 0.002, 60)) + [y1, y1]
+        P_ = []; UV_ = []
+        for j, yy in enumerate(ys_):
+            rp = []; ru = []
+            for i, xx in enumerate(xs_):
+                rand = i in (0, len(xs_) - 1) or j in (0, len(ys_) - 1)
+                z = FT / 2 - 0.012 if rand else FT / 2 + delle_z(xx, yy, dl)
+                rp.append((xx, yy, z)); ru.append(((xx - 0.004) / (bw - 0.004), 1 - (yy - y0) / (y1 - y0)))
+            P_.append(rp); UV_.append(ru)
+        B.gitter(blatt_textur(zust, bw, y0, y1, dl, int(rng.integers(0, 3))), P_, UV_, hint=np.array([0, 0, 1.0]))
     if art == "industrie":
         # Drahtglasfenster oben (Rahmen + Glas mit Drahtgitter)
         B.box(m["glas"], gx0, gx1, gy0, gy1, -0.004, 0.004, ch=0.0, col=False)
@@ -90,14 +182,15 @@ def blatt(m, art, zust, rng):
         B.box(m["stahl"], 0.08, 0.36, H - ZB - 0.12, H - ZB - 0.06, zf_, zf_ + 0.045, ch=0.006, col=False)
         B.box(m["stahl"], 0.33, 0.56, H - ZB - 0.07, H - ZB - 0.055, zf_ + 0.03, zf_ + 0.045, ch=0.002, col=False)
     else:
-        for sz in (1, -1):        # Knauf/Kurzschild (wie alt)
-            B.box(m["stahl"], bw - 0.1, bw - 0.06, 0.98, 1.16, sz * zf_, sz * (zf_ + 0.008), ch=0.003, col=False)
-            B.box(m["stahl"], bw - 0.12, bw - 0.04, 1.04, 1.1, sz * (zf_ + 0.008), sz * (zf_ + 0.045), ch=0.008, col=False)
-        for y in (0.3, 1.0, 1.7):   # aufgesetzte Sicken (Stahlzarge-Tuer)
-            B.box(m["blatt"], 0.05, bw - 0.05, y - 0.015, y + 0.015, zf_, zf_ + 0.006, ch=0.003, col=False)
+        for sz in (1, -1):        # schlanker Druecker mit Langschild (alt: kleiner flacher Druecker), matter Chrom, Griffmitte abgegriffen
+            B.box(m["stahl"], bw - 0.105, bw - 0.073, 0.93, 1.17, sz * zf_, sz * (zf_ + 0.006), ch=0.003, col=False)
+            B.tube(m["stahl"], (bw - 0.089, 1.08, sz * (zf_ + 0.006)), (bw - 0.089, 1.08, sz * (zf_ + 0.05)), 0.009, segs=10, col=False)
+            B.tube(m["stahl"], (bw - 0.089, 1.08, sz * (zf_ + 0.05)), (bw - 0.2, 1.075, sz * (zf_ + 0.053)), 0.0085, segs=10, col=False)
+            B.tube(m["blank"], (bw - 0.18, 1.0755, sz * (zf_ + 0.053)), (bw - 0.13, 1.077, sz * (zf_ + 0.0525)), 0.0088, segs=10, col=False)
+            B.tube(m["gummi"], (bw - 0.089, 1.0, sz * (zf_ + 0.006)), (bw - 0.089, 1.0, sz * (zf_ + 0.008)), 0.007, segs=8, col=False)   # Schliesszylinder
     for y in (0.25, H - 0.35):       # Baender
         B.tube(m["stahl"], (-0.006, y, 0.0), (-0.006, y + 0.13, 0.0), 0.014, segs=10, col=False)
-    if zust in ("beschaedigt", "zerstoert"):
+    if zust in ("beschaedigt", "zerstoert") and art == "industrie":
         for _ in range(2 if zust == "beschaedigt" else 5):
             cx, cy = rng.uniform(0.15, bw - 0.15), rng.uniform(0.3, 1.8); r = rng.uniform(0.04, 0.08)
             B.tube(m["dunkel"], (cx, cy, zf_ - 0.002), (cx, cy, zf_ + 0.004), r, segs=12, col=False)
@@ -143,8 +236,8 @@ def baue(art, lage, zust, out, offen=False, grund=False):
             a = auf * min(math.radians(92), math.asin(min(1.0, frei / bw))); R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
             B.xform(mk, R, (xb, 0.0, zfl)); info = "offen %d Grad (statisch, wie alt; so weit die Zelle erlaubt)" % round(abs(math.degrees(a)))
         else:       # oberes Band ausgerissen: Blatt kippt um das untere Band nach innen, haengt verkantet in der Zarge
-            a = math.radians(rng.uniform(5, 9)); R = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
-            yaw = auf * math.radians(rng.uniform(10, 18)); Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
+            a = math.radians(rng.uniform(1.5, 3.0)); R = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
+            yaw = auf * math.radians(rng.uniform(14, 22)); Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
             B.xform(mk, Ry @ R, (xb, -0.01, zfl)); info = "oberes Band ausgerissen, Blatt abgesackt und verkantet"
         merge(M, B); M.einpassen((-0.5, 0.0, -0.5), (0.5, 2.0, 0.5), rand=0.0 if offen else 0.01)
         os.environ["LS_COLNAME"] = "-colonly"
