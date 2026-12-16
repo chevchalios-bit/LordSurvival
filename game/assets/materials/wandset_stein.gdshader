@@ -109,17 +109,27 @@ void fragment() {
 		// Rueckseite (Innenputz/Hintermauerwerk): Kachel in Weltkoordinaten abgebildet -> laeuft ueber Blockgrenzen, Periode ~3 m statt 1 m
 		vec3 anr = abs(wnrm);
 		vec2 wr = anr.z > 0.5 ? vec2(wpos.x, -wpos.y) : (anr.x > 0.5 ? vec2(wpos.z, -wpos.y) : vec2(wpos.x, wpos.z));
-		vec2 wq = wr * vec2(0.74, 0.62) + vec2(0.13, 0.57);
-		vec2 wq2 = wr * vec2(0.46, 0.54) + vec2(0.71, 0.29);
+		// Hex-Tiling (stochastisch): 3 Proben mit zufaelligem Versatz je Dreieckszelle, weich ueberblendet -> keine Raute, keine Naht
+		vec2 wq = wr * 0.62 + vec2(0.13, 0.57);
 		int cr = int(tile_c0_f);
 		vec2 orgr = vec2(float(cr % tile_per_row), float(cr / tile_per_row)) * tile_px + vec2(0.0, tile_y0) + vec2(8.0);
-		uv = (orgr + vec2(24.0) + mirr(wq) * 208.0) / atlas_px;
+		vec2 sk = vec2(wq.x * 3.4641, wq.y * 3.4641);
+		sk = vec2(sk.x, sk.y * 1.1547 - sk.x * 0.57735);
+		vec2 bs = floor(sk); vec2 fr = fract(sk); vec3 bw = vec3(fr, 1.0 - fr.x - fr.y);
+		vec2 v1, v2, v3; vec3 wt;
+		if (bw.z > 0.0) { wt = vec3(bw.z, bw.y, bw.x); v1 = bs; v2 = bs + vec2(0.0, 1.0); v3 = bs + vec2(1.0, 0.0); }
+		else { wt = vec3(-bw.z, 1.0 - bw.y, 1.0 - bw.x); v1 = bs + vec2(1.0, 1.0); v2 = bs + vec2(1.0, 0.0); v3 = bs + vec2(0.0, 1.0); }
+		vec2 o1 = vec2(h31(vec3(v1, 1.0)), h31(vec3(v1, 2.0))) * 4.0;
+		vec2 o2 = vec2(h31(vec3(v2, 1.0)), h31(vec3(v2, 2.0))) * 4.0;
+		vec2 o3 = vec2(h31(vec3(v3, 1.0)), h31(vec3(v3, 2.0))) * 4.0;
+		vec2 u1 = (orgr + vec2(24.0) + mirr(wq + o1) * 208.0) / atlas_px;
+		vec2 u2 = (orgr + vec2(24.0) + mirr(wq + o2) * 208.0) / atlas_px;
+		vec2 u3 = (orgr + vec2(24.0) + mirr(wq + o3) * 208.0) / atlas_px;
 		dx = dFdx(wq) * 208.0 / atlas_px; dy = dFdy(wq) * 208.0 / atlas_px;
-		// Hochpass: nur Feinkorn der Textur (Mittelwert aus 4 versetzten Proben abziehen), Farbe kommt vom warmen Grundton
-		vec2 o = vec2(22.0) / atlas_px;
-		float l0 = dot(textureGrad(alb, uv, dx, dy).rgb, vec3(0.333));
-		float lb = 0.25 * (dot(textureGrad(alb, uv + vec2(o.x, o.y), dx, dy).rgb, vec3(0.333)) + dot(textureGrad(alb, uv - vec2(o.x, o.y), dx, dy).rgb, vec3(0.333)) + dot(textureGrad(alb, uv + vec2(o.x, -o.y), dx, dy).rgb, vec3(0.333)) + dot(textureGrad(alb, uv - vec2(o.x, -o.y), dx, dy).rgb, vec3(0.333)));
-		rueck_ton = clamp(1.0 + (l0 - lb) * 1.0, 0.75, 1.25);
+		float l0 = wt.x * dot(textureGrad(alb, u1, dx, dy).rgb, vec3(0.333)) + wt.y * dot(textureGrad(alb, u2, dx, dy).rgb, vec3(0.333)) + wt.z * dot(textureGrad(alb, u3, dx, dy).rgb, vec3(0.333));
+		float lb = wt.x * dot(textureGrad(alb, u1, dx * 12.0, dy * 12.0).rgb, vec3(0.333)) + wt.y * dot(textureGrad(alb, u2, dx * 12.0, dy * 12.0).rgb, vec3(0.333)) + wt.z * dot(textureGrad(alb, u3, dx * 12.0, dy * 12.0).rgb, vec3(0.333));
+		uv = wt.x > max(wt.y, wt.z) ? u1 : (wt.y > wt.z ? u2 : u3);
+		rueck_ton = clamp(1.0 + (l0 - lb) * 1.6, 0.8, 1.2);
 	}
 	vec3 col_ = textureGrad(alb, uv, dx, dy).rgb;
 	if (ist_kachel > 0.5 && tile_nv > 1) {
@@ -138,7 +148,17 @@ void fragment() {
 	if (ist_rueck > 0.5) {
 		float nr = vn(wpos * 0.7) * 0.6 + vn(wpos * 2.3 + 3.0) * 0.4;
 		float fl = vn(wpos * 0.4 + 9.0);
-		col_ = vec3(0.70, 0.66, 0.58) * rueck_ton * (1.0 + (nr - 0.5) * 0.40) * (1.0 - 0.25 * smoothstep(0.55, 0.85, fl));
+		col_ = vec3(0.74, 0.67, 0.55) * rueck_ton * (1.0 + (nr - 0.5) * 0.30) * (1.0 - 0.20 * smoothstep(0.55, 0.85, fl));
+		float ur = (abs(wnrm.z) > 0.5) ? wpos.x : wpos.z;
+		float hy = wpos.y - sockel_y;
+		float sn = vn(vec3(ur * 5.0, 0.0, 3.0)) * 0.6 + vn(vec3(ur * 17.0, 0.0, 6.0)) * 0.4;
+		col_ *= 1.0 - smoothstep(0.30 + sn * 0.2, 0.0, hy) * 0.30;                    // Schmutzkante unten
+		float wf = vn(wpos * vec3(1.3, 0.45, 1.3) + 5.0) * 0.7 + vn(wpos * vec3(4.0, 1.5, 4.0)) * 0.3;
+		float ring = smoothstep(0.56, 0.60, wf) * (1.0 - smoothstep(0.60, 0.68, wf));  // Wasserfleck: dunklere Kante
+		float flaeche = smoothstep(0.60, 0.70, wf);
+		col_ = mix(col_, col_ * vec3(0.86, 0.80, 0.66), flaeche * 0.35 + ring * 0.35);
+		float abr = smoothstep(0.78, 0.9, vn(wpos * vec3(12.0, 3.0, 12.0))) * smoothstep(1.6, 0.4, hy);   // Abrieb in Hand-/Schulterhoehe
+		col_ = mix(col_, col_ * 0.82, abr * 0.5);
 	}
 	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum
 	float rgh_add = 0.0;
@@ -161,8 +181,15 @@ void fragment() {
 			float art = schalung_art;
 			if (art < -0.5) art = h31(vec3(floor(wpos.x / 8.0), floor(wpos.z / 8.0), 21.0)) < 0.5 ? 0.0 : 1.0;
 			if (art < 0.5) {
-				float bh = 0.125;
-				float bi = floor(y / bh); float bf = fract(y / bh);
+				// Bretter 10-15 cm: Fugenlage je Brett verschoben, einzelne Bretter leicht verzogen (wellige Kante)
+				float k0 = floor(y / 0.125);
+				float warp = (h31(vec3(k0, 8.0, 2.0)) < 0.3 ? 1.0 : 0.0) * 0.004 * sin(u * 1.7 + k0 * 2.0);
+				float yy = y - warp;
+				float bi = k0;
+				float b0 = bi * 0.125 + (h31(vec3(bi, 5.0, 1.0)) - 0.5) * 0.03;
+				if (yy < b0) { bi = k0 - 1.0; b0 = bi * 0.125 + (h31(vec3(bi, 5.0, 1.0)) - 0.5) * 0.03; }
+				float b1 = (bi + 1.0) * 0.125 + (h31(vec3(bi + 1.0, 5.0, 1.0)) - 0.5) * 0.03;
+				float bf = clamp((yy - b0) / (b1 - b0), 0.0, 1.0);
 				float hb = h31(vec3(bi, 3.0, 9.0));
 				float lvl = (hb - 0.5) * 0.9;                                           // Hoehenversatz je Brett
 				float gr = vn(vec3(u * 1.1 + hb * 40.0, y * 52.0, 5.0)) * 0.55 + vn(vec3(u * 3.4 + hb * 7.0, y * 90.0, 8.0)) * 0.30 + vn(vec3(u * 0.35, y * 21.0 + hb * 5.0, 2.0)) * 0.15;
@@ -200,14 +227,15 @@ void fragment() {
 				float trichter = 1.0 - smoothstep(rad * 0.7, rad, r);
 				float ring = smoothstep(rad * 0.9, rad * 1.5, r) * (1.0 - smoothstep(rad * 1.5, rad * 2.2, r));
 				bool offen = ha < 0.45;
-				vec3 inn = offen ? vec3(0.10, 0.09, 0.08) : vec3(0.30, 0.29, 0.28);
+				vec3 inn = offen ? vec3(0.10, 0.09, 0.08) : vec3(0.24, 0.23, 0.22);
 				col_ = mix(col_, inn, trichter * 0.92);
+				rgh_add += trichter * 0.9;       // Stopfen matt (keine weissen Spiegelkugeln)
 				col_ *= 1.0 - ring * 0.12;
 				float hr = h31(vec3(gi, 29.0)), hl = h31(vec3(gi, 41.0)), hs = h31(vec3(gi, 53.0));
 				float rlen = 0.08 + hl * 0.5;                       // zufaellige Laenge
 				float rust = (hr < 0.30 ? 1.0 : 0.0) * smoothstep(0.015, 0.0, abs(dv.x + (ha - 0.5) * 0.01)) * smoothstep(0.0, 0.03, -dv.y) * smoothstep(rlen, 0.0, -dv.y) * (0.5 + 0.5 * vn(vec3(u * 40.0, y * 3.0, 3.0))) * (0.35 + 0.65 * hs);
 				col_ = mix(col_, col_ * vec3(0.78, 0.55, 0.38), clamp(rust, 0.0, 0.85));
-				dn += normalize(dv + vec2(1e-5)) * (trichter * 0.9 * (offen ? 1.0 : 0.4));
+				dn += normalize(dv + vec2(1e-5)) * (trichter * 0.9 * (offen ? 1.0 : 0.08));
 			}
 		}
 	}
@@ -249,6 +277,7 @@ void fragment() {
 	NORMAL_MAP = nm;
 	vec3 o = textureGrad(orm, uv, dx, dy).rgb;
 	AO = ist_rueck > 0.5 ? mix(1.0, o.r, 0.3) : o.r;
-	ROUGHNESS = clamp(o.g + rgh_add, 0.2, 1.0);
-	METALLIC = o.b;
+	ROUGHNESS = ist_rueck > 0.5 ? max(0.88, clamp(o.g + rgh_add, 0.2, 1.0)) : clamp(o.g + rgh_add, 0.2, 1.0);
+	METALLIC = ist_rueck > 0.5 ? 0.0 : o.b;
+	SPECULAR = ist_rueck > 0.5 ? 0.25 : 0.5;
 }

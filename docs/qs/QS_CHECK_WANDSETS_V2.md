@@ -168,3 +168,9 @@ Spielnachweis: GLB-Flaechen `ls_innenputz*` tragen UV2 (0,-3); `wandset_stein.gd
 - Vorher: Blockweise gekachelter grauer Putz mit sichtbaren Naehten (Spielbild kl_rueck). Nachher: durchgehender warmer Putz ohne 1-m-Raster, ohne Naht.
 - Offen: Rueckseite ist noch glatt (kein Schmutz/Feuchte, kein Tapetenrest), Spiegelsymmetrie im Feinkorn bei Streiflicht schwach erkennbar; Release-Messung, volle Suite. Selbstnote 6,5, nicht freigegeben.
 Master v19 Kap. 04d/13d.
+
+## Nachtrag v17 (16.12.) – Stahlbeton (a)/(b) und Klinker-Rueckseite (Pruefung dc476446: 5,5)
+Quellenpruefung: keine neue Quelle noetig (Concrete034, Plaster001 vorhanden; zweite/dritte Betonquelle wartet auf Lords Ja). Spielnachweis: `wandset_stein.gdshader`, Bilder `bilder_wandsets_v3/sb_v14_*`, `klinker_v9_rueckseite_*`; NeueBloeckeTest+MusterhausTest: siehe Lauf unten (41 bestanden, 0 FEHLER); Gegenprobe `LS_STEIN_ALT=1`.
+- Stahlbeton (a): Stopfen matt und flach (Rauheit +0,9, Normalstoerung 0,08), keine weissen Spiegelkugeln. (b): Bretter 10-15 cm (Fugenlage je Brett verschoben), einzelne Bretter mit welliger Kante (30 %), Maserung als Normal.
+- Rueckseite (1): Rauheit >= 0,88, Metall 0, Specular 0,25, Grundton warmes helles Grau (0,74/0,67/0,55 vor Beleuchtung). (2): Hex-Tiling (3 Proben, Versatz je Dreieckszelle) statt gespiegelter Wiederholung, keine Raute mehr. (3): Schmutzkante unten (sockel_y), Wasserflecken mit dunklerer Kante, Abrieb in Schulterhoehe.
+- Offen: Kantenabplatzungen (Geometrie), Release-Messung der Shader (Hex-Tiling 6 Proben nur auf Rueckseiten), volle Suite, Echtfoto-Links. Selbstnote Stahlbeton 7, Rueckseite 7, nicht freigegeben.
