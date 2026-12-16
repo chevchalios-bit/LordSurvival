@@ -155,14 +155,14 @@ def mortel(zust):
 def _bruchsteine(w, h):
     """Kachelbares Feld unregelmaessiger Steine: (Stein-Nr, Abstand zur Fuge in px)."""
     rng = np.random.default_rng(83); pts = []
-    while len(pts) < 62:
+    while len(pts) < 92:
         q = rng.random(2) * (w, h)
-        if all(math.hypot(min(abs(q[0] - p[0]), w - abs(q[0] - p[0])), min(abs(q[1] - p[1]), h - abs(q[1] - p[1]))) > rng.uniform(30, 62) for p in pts): pts.append(q)
+        if all(math.hypot(min(abs(q[0] - p[0]), w - abs(q[0] - p[0])), min(abs(q[1] - p[1]), h - abs(q[1] - p[1]))) > rng.uniform(24, 48) for p in pts): pts.append(q)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     xx = xx + (_noise(84, h, w, 16, 8) - 0.5) * 22 + (_noise(85, h, w, 60, 30) - 0.5) * 7        # krumme Bruchkanten
     yy = yy + (_noise(86, h, w, 16, 8) - 0.5) * 22 + (_noise(87, h, w, 60, 30) - 0.5) * 7
     gew = rng.uniform(0.75, 1.3, len(pts))
-    d = np.stack([np.hypot((xx - p[0] + w / 2) % w - w / 2, ((yy - p[1] + h / 2) % h - h / 2) * 1.15) * g for p, g in zip(pts, gew)])
+    d = np.stack([np.hypot((xx - p[0] + w / 2) % w - w / 2, ((yy - p[1] + h / 2) % h - h / 2) * 1.6) * g for p, g in zip(pts, gew)])
     nr = d.argmin(0); d.partition(1, axis=0)
     return nr, d[1] - d[0]
 
@@ -174,12 +174,13 @@ def sockel(zust):
         st = ZNR[zust]; w, h = 640, 320; rng = np.random.default_rng(89)
         nr, rand = _bruchsteine(w, h)
         toene = np.array([(118, 108, 94), (98, 90, 80), (132, 121, 104), (86, 78, 70), (112, 98, 82), (122, 114, 104)], np.float32)
-        ton = toene[rng.integers(len(toene), size=62)] * rng.uniform(0.88, 1.1, 62)[:, None]
+        ton = toene[rng.integers(len(toene), size=92)] * rng.uniform(0.88, 1.1, 92)[:, None]
         korn = _arr("Granite002A", "Color", w, h).mean(2); korn = korn / korn.mean(); fleck = _noise(90, h, w, 40, 20); fein = _noise(91, h, w, 220, 110)
         stein_ = ton[nr] * (1 + (korn - 1) * 0.45 + (fleck - 0.5) * 0.5 + (fein - 0.5) * 0.25)[..., None]
         fuge = np.clip((7.0 - rand) / 2.5, 0, 1)
         a = _misch(stein_, (72, 64, 52), fuge)
-        hoehe = np.clip((rand - 4) / 16, 0, 1) ** 0.6 * 5 + fleck * 4 + fein * 1.2 + (korn - 1) * 2 + rng.uniform(-0.8, 0.8, 62)[nr] * (1 - fuge)
+        a = _misch(a, (52, 46, 38), np.clip((_noise(95, h, w, 24, 12) + 0.6 * _noise(96, h, w, 110, 55) - 1.0) * 3.5, 0, 1) * 0.65)   # dunkle Flecken wie am alten Stein
+        hoehe = np.clip((rand - 4) / 16, 0, 1) ** 0.6 * 5 + fleck * 4 + fein * 1.2 + (korn - 1) * 2 + rng.uniform(-0.8, 0.8, 92)[nr] * (1 - fuge)
         a *= (0.78 + 0.22 * np.clip((rand - 4) / 14, 0, 1))[..., None]
         y = 1 - (np.arange(h) + 0.5)[:, None] / h          # v = y / 0,68
         dreck = np.clip(1 - y * 0.68 / 0.09, 0, 1) * (0.35 + 0.15 * st) * (0.4 + _noise(31, h, w, 30, 15))
@@ -187,7 +188,9 @@ def sockel(zust):
         if st:
             moos = np.clip((_noise(37, h, w, 16, 8) + 0.6 * _noise(41, h, w, 130, 65) + 0.35 * fuge - (0.98 - 0.08 * st)) * 3, 0, 1)
             a = _misch(a, (60, 80, 28), moos * 0.85 * (0.7 + 0.6 * fein)); a *= 1 - 0.04 * st
-        _M[key] = _mat(_name("ls_w14_sockel", zust), a, _normal(hoehe, 0.75), np.clip(225 + 30 * (fein - 0.5), 180, 248), qa=68, qn=55, size=(512, 256))
+        a *= np.array([1.085, 1.015, 0.935], np.float32)                  # Farbton und Kontrast wie altes Modell (Helligkeit: Streuung 17,7)
+        m_ = a.mean((0, 1)); a = m_ + (a - m_) * 0.67
+        _M[key] = _mat(_name("ls_w14_sockel", zust), a, _normal(hoehe, 0.6), np.clip(225 + 30 * (fein - 0.5), 180, 248), qa=68, qn=55, size=(512, 256))
     return _M[key]
 
 
@@ -317,7 +320,7 @@ def kern(R, mat, deckmat, hoehe, rng):
         innen = [mitte + (p - mitte) * 0.55 + np.array([0, rng.uniform(-0.035, 0.035), 0]) for p in ring]
         for i in range(len(us) - 1):
             for t in ((ring[i], ring[i + 1], innen[i + 1]), (ring[i], innen[i + 1], innen[i]), (innen[i], innen[i + 1], mitte)):
-                R.tri(deckmat, *t, hint=(0, 1, 0))
+                fein_tri(R, deckmat, t, 3, lambda p: p if p[1] <= 0.2 else p + _rausch3(p, 0.045) * (0.005, 0.022, 0.005) * min(1.0, max(0.0, 0.285 - math.hypot(p[0], p[2])) * 9), (0, 1, 0))
 
 
 def ring_band(R, mat, h, r, profil, kachel_u, kachel_v):
@@ -339,6 +342,19 @@ def ring_band(R, mat, h, r, profil, kachel_u, kachel_v):
 
 def platte(R, mat, poly, y0, y1, bruchkanten=(), ch=0.007, kachel=1.52):
     """Prisma aus Grundriss poly [(x, z)] mit gefaster Ober-/Unterkante; Kanten in bruchkanten zeigen Bruchflaeche."""
+    if bruchkanten:                                                 # Bruchkanten unterteilen und verrauschen (weniger kantig)
+        neu, kanten = [], []
+        for i in range(len(poly)):
+            a, b = np.array(poly[i], float), np.array(poly[(i + 1) % len(poly)], float); L = float(np.linalg.norm(b - a))
+            teile = max(1, int(L / 0.028)) if i in bruchkanten else 1
+            for t in range(teile):
+                q = a + (b - a) * (t / teile)
+                if t:
+                    r_ = _rausch3((q[0], y0, q[1]), 0.04)[[0, 2]] * 0.012
+                    q = q + r_
+                if i in bruchkanten: kanten.append(len(neu))
+                neu.append((float(q[0]), float(q[1])))
+        poly, bruchkanten = neu, kanten
     P = np.array(poly, float); n = len(P)
     s = 1 if sum(P[i - 1][0] * P[i][1] - P[i][0] * P[i - 1][1] for i in range(n)) > 0 else -1
     en = []
@@ -363,13 +379,44 @@ def platte(R, mat, poly, y0, y1, bruchkanten=(), ch=0.007, kachel=1.52):
         u += L
 
 
-def brocken(R, mat, rng, c, g):
+_G = np.random.default_rng(977).random((16, 16, 16, 3)) * 2 - 1
+
+
+def _rausch3(p, zelle):
+    """Glattes 3D-Wertrauschen (-1..1 je Achse), nur vom Ort abhaengig: gemeinsame Kanten bleiben dicht."""
+    q = np.asarray(p, float) / zelle; i = np.floor(q).astype(int); f = q - i; f = f * f * (3 - 2 * f); out = np.zeros(3)
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (f[0] if dx else 1 - f[0]) * (f[1] if dy else 1 - f[1]) * (f[2] if dz else 1 - f[2])
+                out += w * _G[(i[0] + dx) % 16, (i[1] + dy) % 16, (i[2] + dz) % 16]
+    return out
+
+
+def fein_tri(R, mat, ecken, n, verschieb, hint):
+    """Dreieck in n*n Teildreiecke, jeden Punkt durch verschieb(p) versetzen."""
+    a, b, c = (np.asarray(x, float) for x in ecken)
+    P = {(i, j): verschieb(a + (b - a) * (i / n) + (c - a) * (j / n)) for i in range(n + 1) for j in range(n + 1 - i)}
+    for i in range(n):
+        for j in range(n - i):
+            R.tri(mat, P[i, j], P[i + 1, j], P[i, j + 1], hint=hint)
+            if i + j < n - 1: R.tri(mat, P[i + 1, j], P[i + 1, j + 1], P[i, j + 1], hint=hint)
+
+
+def brocken(R, mat, rng, c, g, n=2):
     E = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float) * rng.uniform(0.55, 1.0, (8, 3)) * g / 2
     a = rng.uniform(0, math.pi); E = E @ np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
-    E[:, 1] -= E[:, 1].min(); E += np.asarray(c, float); m = E.mean(0)
+    E[:, 1] -= E[:, 1].min(); E += np.asarray(c, float); m = E.mean(0); rad = float(np.linalg.norm(E - m, axis=1).mean()) * 0.78
+
+    def form(p):                                                   # Kanten gerundet (halb zur Kugel) + Rauschen
+        d = p - m; l = float(np.linalg.norm(d)) + 1e-9
+        q = m + d * (0.6 + 0.4 * rad / l) + _rausch3(p, g * 0.3) * g * 0.11
+        q[1] = max(q[1], float(c[1]))
+        return q
     for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
         for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3])):
-            R.tri(mat, *E[list(t)], hint=E[list(t)].mean(0) - m)
+            if n == 1: R.tri(mat, *E[list(t)], hint=E[list(t)].mean(0) - m)
+            else: fein_tri(R, mat, E[list(t)], n, form, E[list(t)].mean(0) - m)
 
 
 def dreh_y(w): return np.array([[math.cos(w), 0, math.sin(w)], [0, 1, 0], [-math.sin(w), 0, math.cos(w)]])
@@ -452,7 +499,7 @@ def baue_pfeiler(k):
     if st:
         for i in range(18 + 8 * st):                              # Moospolster am Ziegelfuss
             u = rng.uniform(0, 2.4); x, z = umriss(u, 0.3, 0.014, 0.006 + rng.uniform(0, 0.016))
-            brocken(R, C.flach((58, 76, 28), "ls_w14_moos", 0.95), rng, (x, 0.196, z), rng.uniform(0.01, 0.022))
+            brocken(R, C.flach((58, 76, 28), "ls_w14_moos", 0.95), rng, (x, 0.196, z), rng.uniform(0.01, 0.022), n=1)
 
     # Gesims
     q = 0.38
