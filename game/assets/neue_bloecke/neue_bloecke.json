@@ -8004,6 +8004,294 @@
     1.0,
     1.145
    ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_2x2": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_2x2_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_ausgerissen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_2x2_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_2x2_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_verschmutzt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_2x2_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_2x2_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_2x2_zugenagelt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x2": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x2_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_ausgerissen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x2_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x2_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_verschmutzt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x2_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.156
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_3x2_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_3x2_zugenagelt.glb",
+   "masse_m": [
+    3.017,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_4x3": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_4x3_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_ausgerissen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_4x3_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_4x3_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_verschmutzt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_4x3_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_anthrazit_4x3_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_anthrazit_4x3_zugenagelt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_2x2": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_2x2_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_ausgerissen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_2x2_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_gesprungen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_2x2_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_verschmutzt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_2x2_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_zerbrochen.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_2x2_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_2x2_zugenagelt.glb",
+   "masse_m": [
+    2.017,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x2": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x2_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_ausgerissen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x2_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_gesprungen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x2_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_verschmutzt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x2_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_zerbrochen.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_3x2_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_3x2_zugenagelt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_4x3": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_4x3_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_ausgerissen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_4x3_gesprungen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_gesprungen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_4x3_verschmutzt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_verschmutzt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_4x3_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_zerbrochen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
+  },
+  "ls_block_schaufenster_alu_silber_4x3_zugenagelt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3_zugenagelt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.15
+   ]
   }
  }
 }

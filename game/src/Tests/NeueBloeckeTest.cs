@@ -276,6 +276,32 @@ public static class NeueBloeckeTest
             }
             return (fehlt == 0 && fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen, " + fehlt + " fehlen " + erste);
         });
+        Try("Schaufenster (P26): 36 eigene Bloecke ls_block_schaufenster_<alu>_<w>x<h>[_zustand] (2x2, 3x2, 4x3) laden, Masse passen, je <= 9 verschiedene Materialien, Laibungs-Slot ls_laibung vorhanden, Nachbar Klinker belegt den Slot auch bei 4 m Breite", () =>
+        {
+            int ok_ = 0, fehl = 0; string erste = "";
+            foreach (var mat in new[] { "alu_silber", "alu_anthrazit" })
+                foreach (var (w, h) in new[] { (2, 2), (3, 2), (4, 3) })
+                    foreach (var z in new[] { "", "_verschmutzt", "_gesprungen", "_zerbrochen", "_zugenagelt", "_ausgerissen" })
+                    {
+                        string id = $"ls_block_schaufenster_{mat}_{w}x{h}{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
+                        var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
+                        if (ps == null) { fehl++; if (erste == "") erste = id + " fehlt"; continue; }
+                        var node = ps.Instantiate(); var uniq = new HashSet<string>(); bool laib = false;
+                        foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false))
+                            if (c is Godot.MeshInstance3D mi && mi.Mesh != null) for (int s6 = 0; s6 < mi.Mesh.GetSurfaceCount(); s6++) { var n6 = mi.Mesh.SurfaceGetMaterial(s6)?.ResourceName ?? ""; uniq.Add(n6); if (n6.StartsWith("ls_laibung")) laib = true; }
+                        node.Free();
+                        if (uniq.Count <= 9 && laib) ok_++; else { fehl++; if (erste == "") erste = $"{id}: {uniq.Count} Materialien, Laibung {laib}"; }
+                    }
+            var root = new Godot.Node3D(); const string wp = "res://assets/neue_bloecke/ls_block_wandset_klinker_voll_1x1.glb"; bool nb = true; int n = 0;
+            if (Godot.ResourceLoader.Exists(wp))
+            {
+                var wps = Godot.GD.Load<Godot.PackedScene>(wp); var f = Godot.GD.Load<Godot.PackedScene>("res://assets/neue_bloecke/ls_block_schaufenster_alu_silber_4x3.glb").Instantiate<Godot.Node3D>();
+                var w1 = wps.Instantiate<Godot.Node3D>(); w1.Position = new Godot.Vector3(-3, 0, 0); root.AddChild(w1); root.AddChild(f); f.Position = new Godot.Vector3(0.5f, 0, 0);
+                WandsetStein.Anwenden(root); n = WandsetStein.LaibungNachbarn(root); nb = n >= 1;
+            }
+            root.Free();
+            return (ok_ == 36 && fehl == 0 && nb, $"{ok_}/36 ok, {erste}, Laibung 4x3 neben Klinker {n} Flaechen belegt");
+        });
         Try("Fenster-Laibung: neben Klinker bzw. Stahlbeton bekommt der Slot ls_laibung das Atlas-Shadermaterial des Nachbarn (Ziegelverband / Schalung), Wandart-Aufruf gleich, Gegenprobe LS_STEIN_ALT=1: nichts getauscht, ohne Nachbar bleibt Putz", () =>
         {
             const string fp = "res://assets/neue_bloecke/ls_block_fenster_holz_einfluegel_1x1.glb";

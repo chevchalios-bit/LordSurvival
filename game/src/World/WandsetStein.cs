@@ -81,7 +81,7 @@ public static class WandsetStein
 
     /// <summary>
     /// Fuer zusammengesetzte Szenen (Vorschau, Gebaeude als Ganzes): jeder direkte Kindknoten mit Laibungs-Slot bekommt das Wandmaterial seines naechsten Nachbarn
-    /// (Mittelpunkt-Abstand &lt;= 1,6 m), der ein Atlas-ShaderMaterial traegt. Einzeln platzierte Bloecke nutzen LaibungBelegen(Knoten, Wandart).
+    /// (Mittelpunkt-Abstand &lt;= 4 m, Schaufenster bis 4 m breit), der ein Atlas-ShaderMaterial traegt. Einzeln platzierte Bloecke nutzen LaibungBelegen(Knoten, Wandart).
     /// </summary>
     public static int LaibungNachbarn(Node root)
     {
@@ -101,7 +101,7 @@ public static class WandsetStein
         foreach (var f in kinder)
         {
             if (!HatLaibung(f)) continue;
-            Node3D best = null; float bd = 1.6f;
+            Node3D best = null; float bd = 4.0f;
             foreach (var o in kinder)
             {
                 if (o == f || HatLaibung(o)) continue;
