@@ -1276,7 +1276,7 @@ def top_z(y):
     tf = sstep(df - 0.02, df + 0.26, y)
     tr = sstep(dr + 0.02, dr - 0.55, y) ** 0.8     # langer S-Schwung von der Tür zum Heck (Fotos)
     yfe = body_ends()[0]
-    nose = 0.055 * sstep(G['yc_f'] + 0.10, yfe, y) ** 1.3 + 0.07 * sstep(yfe - 0.20, yfe, y) ** 2
+    nose = 0.02 * sstep(G['yc_f'] + 0.10, yfe, y) ** 1.3 + 0.05 * sstep(yfe - 0.16, yfe, y) ** 2   # Haube fast waagerecht (Fotos)
     return zt + (zb - zt) * max(tf, tr) - nose
 
 def arch_pts(cy, Rr, a0, a1, n=24):
@@ -1378,12 +1378,12 @@ def build_body(variant):
         w_in, w_out = xs_(zt_ - RR) - RR, xs_(zt_ - RR) + 0.012
         f = sstep(yse - 0.08, yse + 0.06, y)                     # vor dem Radlauf: Haube deckt die volle Breite
         t = min(1.0, max(0.0, (y - yse) / (yfe - yse)))
-        plan = max(0.0, 1 - t ** 2.6) ** 0.42                   # vorn rund zulaufende Nase (Draufsicht)
+        plan = max(0.0, 1 - t ** 4.0) ** 0.25                   # vorn rund zulaufende Nase (Draufsicht)
         W = max(0.02, lerp(w_in, w_out, f) * plan)
         xa = abs(v); x = v * W
         e = min(0.9, RR / W); q = max(0.0, xa - (1 - e)) / e
         drop = RR * 0.9 * f * (1 - math.sqrt(max(0.0, 1 - q * q)))   # Kante rund nach unten gerollt
-        z = zt_ + 0.05 * (1 - xa ** 2) - drop - 0.05 * sstep(0.90, 1.0, u) ** 2
+        z = zt_ + 0.022 * (1 - xa ** 2) - drop - 0.05 * sstep(0.90, 1.0, u) ** 2
         return V((x, y, z + 0.001))
     fb, F0 = p_surface(lambda u, v: hood(u, 2 * v - 1), 16, 14, 0.0025)
     tgt = Teil('Haube', frame_z(V((0, ycf + 0.02, zb)), V((0, 0, 1))), parent='Fahrgestell', gruppe='karosserie')
@@ -1447,6 +1447,11 @@ def build_body(variant):
                 return V((x, G['yR'] + rr * math.cos(a), G['R'] + rr * math.sin(a)))
             fb_, _ = p_surface(flare, 18, 4, 0.002)
             kar.add(fb_, mat_)
+    # Schwarze Schwellerleiste unten an der Wanne (Fotos: dunkles Band unter dem weißen Blech)
+    zl_ = G['zf'] + 0.13
+    for s in (1, -1):
+        y0_, y1_ = G['yF'] - 0.70, G['yR'] + G['Rr'] * math.cos(math.asin(max(-1, min(1, (zl_ - G['R']) / G['Rr'])))) - 0.02
+        kar.add(p_box(V((s * (x_side + 0.006), (y0_ + y1_) / 2, zl_ + 0.055)), (0.008, y0_ - y1_, 0.11), bevel=0.003), 'pulver_schwarz')
     # Griffleiter an der B-Säule (Fotos): Parallelholm hinter der Säule mit 4 Sprossen
     for sfx in ('r', 'l'):
         hb, bt = NODES['HB.' + sfx], NODES['BT.' + sfx]
