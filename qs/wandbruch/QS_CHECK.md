@@ -1,6 +1,6 @@
 # QS_CHECK Wandbruch: dynamische Löcher, Sprengen, Schutt (Stand 16.12. nachts, Zwischenstand)
 
-Branch `claude/project-thread-bsgyaw`. Thread „Wände dynamisch zerstörbar machen“. Ehrliche Selbstnote: **7 von 10**. Das ist noch keine Abgabe zur Freigabe (Ziel 9).
+Branch `claude/project-thread-bsgyaw`. Thread „Wände dynamisch zerstörbar machen“. Ehrliche Selbstnote: **7 von 10** (16.12. ~04 Uhr: Ziegel 7,5 · Beton 7 · Stahlbeton 6,5 · Holz-Würfel 6,5 · dünne Holz-/Blechwand 7,5 · Blech-Würfel 4). Das ist noch keine Abgabe zur Freigabe (Ziel 9).
 
 ## A – Aufgabe (Lord 15.12. 21:54–22:30)
 - Löcher entstehen dynamisch in jeder Größe, für Holz, Ziegel, Blech, Beton und Stahlbeton. Laufzeit-API `Structure.Einschlag(Einschlag)` mit Punkt, Richtung, Energie, Art (Schlag, Projektil, Explosion) und Seed. Gerechnet wird im Hintergrund-Task, übernommen auf dem Hauptfaden.
@@ -37,6 +37,7 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 - wb8_beton (ohne Rillen)
 - wb9_hammer_innen_* (Seitenregel)
 - wb10_rakete_* (Stahlbeton, Holz)
+- wb39_alle_hinten (Übersicht alle 5 Baustoffe, Dynamit, Sonnenseite)
 - wb28_beton_sonne_hinten (flache Schale), wb31_beton_haufen (Splitt), wb34_holz_* (Bretter, freie Ausläufer), wb36_ziegel_hinten (Haufen in der Sonne)
 - wb20_risse_* (Treppenrisse Ziegel), wb21_naht_nah (Blockgrenzen im Bruch ohne helle Naht), wb23_haufen_schraeg (Haufen 35 %, gemischte Stückgrößen)
 
@@ -45,6 +46,7 @@ Es fehlen noch das 7-Days-Vergleichsbild und das Gegenlichtbild durch das Loch.
 ## Tests
 - `WandBruchTest` 9/9 (40 in der Gruppe): Fugen, Kumulation, Durchbruch je Härte, Strahl durch Blockgrenzen, Innen ohne Außenschutt, Spielstand, Leistung, freie Haufen-Ausläufer (ganzer Kegel, Volumen ±35 %, Spielstand-Kennung).
 - `GameDesignTest` R-Z1/R-Z2 (Stahlbeton).
+- Volle Suite 16.12. ~04 Uhr Berlin (Kopf 1e569559): 336/337, einziger Fehler Blutmond-Pulk (reine Zeitmessung der Zombie-KI, Code unberührt seit f507792c; bekanntes Cloud-Rauschen, einzeln wiederholt ebenfalls knapp rot: p99,9 3,1 ms). Auf dem PC zu bestätigen.
 - Volle Suite 16.12. ~03 Uhr Berlin (Kopf 16e95a40): 337/337. Rauchtest: „Motorfehler: 0 … alles ok“. (Vorher 335/336: VorbildHpTest erwartete Stahlbeton 5000, auf Lords Wert 7500 angepasst.)
 
 ## Offen bis 9/10
