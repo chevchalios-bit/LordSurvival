@@ -1,5 +1,5 @@
 {
- "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd): p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer, p33 Hof-Schiebetor, p34 Gaskaefig + Gasflaschen, p35 Stahlgelaender, p36 Luken; Texturen gemeinsam in bb2/tex (uri)",
+ "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd): p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer, p33 Hof-Schiebetor, p34 Gaskaefig + Gasflaschen, p35 Stahlgelaender, p36 Luken, p37 Alu-Glastueren; Texturen gemeinsam in bb2/tex (uri)",
  "teile": {
   "ls_block_gasflasche_11kg_grau_1": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_1.glb",
@@ -15550,7 +15550,8 @@
    "funktion": "statisch",
    "lage": "hinten",
    "zustand": "zerstoert",
-   "variante": "glas"
+   "variante": "glas",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_glas_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_mitte.glb",
@@ -15598,7 +15599,8 @@
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "glas"
+   "variante": "glas",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_glas_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_vorn.glb",
@@ -15646,7 +15648,8 @@
    "funktion": "statisch",
    "lage": "vorn",
    "zustand": "zerstoert",
-   "variante": "glas"
+   "variante": "glas",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_lager_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_hinten.glb",
@@ -15694,7 +15697,8 @@
    "funktion": "statisch",
    "lage": "hinten",
    "zustand": "zerstoert",
-   "variante": "lager"
+   "variante": "lager",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_lager_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_mitte.glb",
@@ -15742,7 +15746,8 @@
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "lager"
+   "variante": "lager",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_lager_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_vorn.glb",
@@ -15790,7 +15795,8 @@
    "funktion": "statisch",
    "lage": "vorn",
    "zustand": "zerstoert",
-   "variante": "lager"
+   "variante": "lager",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_lieferant_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_hinten.glb",
@@ -15838,7 +15844,8 @@
    "funktion": "statisch",
    "lage": "hinten",
    "zustand": "zerstoert",
-   "variante": "lieferant"
+   "variante": "lieferant",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_lieferant_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_mitte.glb",
@@ -15886,7 +15893,8 @@
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "lieferant"
+   "variante": "lieferant",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_lieferant_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_vorn.glb",
@@ -15934,7 +15942,8 @@
    "funktion": "statisch",
    "lage": "vorn",
    "zustand": "zerstoert",
-   "variante": "lieferant"
+   "variante": "lieferant",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_wc_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_hinten.glb",
@@ -15982,7 +15991,8 @@
    "funktion": "statisch",
    "lage": "hinten",
    "zustand": "zerstoert",
-   "variante": "wc"
+   "variante": "wc",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_wc_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_mitte.glb",
@@ -16030,7 +16040,8 @@
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "wc"
+   "variante": "wc",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_wc_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_vorn.glb",
@@ -16078,7 +16089,8 @@
    "funktion": "statisch",
    "lage": "vorn",
    "zustand": "zerstoert",
-   "variante": "wc"
+   "variante": "wc",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_werkstatt_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_hinten.glb",
@@ -16126,7 +16138,8 @@
    "funktion": "statisch",
    "lage": "hinten",
    "zustand": "zerstoert",
-   "variante": "werkstatt"
+   "variante": "werkstatt",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_werkstatt_1x2_mitte": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_mitte.glb",
@@ -16174,7 +16187,8 @@
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
-   "variante": "werkstatt"
+   "variante": "werkstatt",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_tuer_stahl_werkstatt_1x2_vorn": {
    "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_vorn.glb",
@@ -16222,7 +16236,8 @@
    "funktion": "statisch",
    "lage": "vorn",
    "zustand": "zerstoert",
-   "variante": "werkstatt"
+   "variante": "werkstatt",
+   "zustand_info": "eingetreten, oberes Band ausgerissen, Blatt verkantet in der Zelle"
   },
   "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten": {
    "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_hinten.glb",
@@ -23438,6 +23453,4056 @@
    "variante": "verzinkt",
    "form": "gerade_2x3",
    "zustand_info": "eingedrueckt, steht schief zur Zellmitte, Bleche fehlen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_dreh_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_anthrazit_schiebe_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "anthrazit",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_bronze_dreh_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_dreh_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_bronze_schiebe_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bronze",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_dreh_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_eloxal_natur_schiebe_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eloxal_natur",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_rot_dreh_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_dreh_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_rot_schiebe_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "dreh_1x2",
+   "clips": [],
+   "oeffnung_licht": [
+    0.804,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "innen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_glastuer_alu_weiss_dreh_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_dreh_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "dreh_2x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.697,
+    1.956
+   ],
+   "aufschlag": "aussen",
+   "zustand_info": "Glas zerbrochen, Fluegel abgesackt und verkantet"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall"
+  },
+  "ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/glastuer_alu/ls_block_glastuer_alu_weiss_schiebe_3x2_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "weiss",
+   "bauart": "schiebe_3x2",
+   "clips": [],
+   "oeffnung_licht": [
+    1.46,
+    1.88
+   ],
+   "aufschlag": "schiebend",
+   "braucht_strom": true,
+   "strom_fallback": "von_hand",
+   "strom_info": "Automatik-Schiebetuer (Radar); ohne Strom von Hand aufschiebbar (Notentriegelung), kein Kurbelfall",
+   "zustand_info": "Glas zerbrochen, Fluegel festgefahren, einer aus der Fuehrung"
   }
  }
 }

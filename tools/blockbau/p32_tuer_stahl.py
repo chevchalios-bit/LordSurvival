@@ -146,13 +146,15 @@ def baue(v, lage, zust, out):
                   quellen=["Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"])
     if zust == "zerstoert":
         mk = ({}, 0)                                                  # alles am Blatt
-        oa = math.radians(rng.uniform(100, 118) if lage == "vorn" else rng.uniform(78, 86)) * -auf   # gleiche Drehrichtung wie Clip open, nicht in die Nachbarwand               # oberes Band ausgerissen: Blatt weit offen, am unteren Band abgesackt
-        sack = math.radians(rng.uniform(7, 11))
+        dz_ = -1 if zc >= 0 else 1                                    # eingetreten: Blatt zur Seite mit Platz, oberes Band ausgerissen, verkantet (bleibt in der Zelle, Lord 16.12. 14:07)
+        oa = -dz_ * min(math.radians(rng.uniform(18, 32)), math.asin(min(0.95, (0.46 + abs(zc)) / BW)))
+        sack = math.radians(rng.uniform(2.0, 3.5))
         Ry = np.array([[math.cos(oa), 0, math.sin(oa)], [0, 1, 0], [-math.sin(oa), 0, math.cos(oa)]])
         Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])   # Schlossseite sackt nach unten
         B.xform(mk, Ry @ Rz, (hx, 0.0, zc))
-        lo = min(pp[1] for d_ in B.prims.values() for pp in d_["P"])
-        B.xform(mk, None, (0, -lo + 0.002, 0))
+        P_ = np.array([pp for d_ in B.prims.values() for pp in d_["P"]])
+        B.xform(mk, None, (min(0.0, 0.49 - P_[:, 0].max()) + max(0.0, -0.49 - P_[:, 0].min()), -P_[:, 1].min() + 0.002,
+                           min(0.0, 0.49 - P_[:, 2].max()) + max(0.0, -0.49 - P_[:, 2].min())))
         R.prims.update({k: v_ for k, v_ in B.prims.items() if k not in R.prims})
         for k, v_ in B.prims.items():
             if R.prims[k] is not v_:
