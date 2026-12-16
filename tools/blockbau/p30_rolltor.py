@@ -257,10 +257,13 @@ def kurbel(w, h):
                 modell="ls_block_tor_handkurbel_gross_1x1" if gross else "ls_block_tor_handkurbel_klein_1x1")
 
 
+NAME_FN = None          # Haken fuer Remaster (p51: alte IDs ls_block_rolltor_<w>x<h>_<lage>)
+
+
 def baue(v, w, h, lage, zust, out):
     V = VARIANTEN[v]; zc, s = LAGEN[lage]
     m = mats(v, zust)
-    nm = "ls_block_rolltor_%s_%dx%d_%s%s" % (v, w, h, lage, "" if zust == "heil" else "_" + zust)
+    nm = NAME_FN(v, w, h, lage, zust) if NAME_FN else "ls_block_rolltor_%s_%dx%d_%s%s" % (v, w, h, lage, "" if zust == "heil" else "_" + zust)
     root = Mesh(); blatt = Mesh()
     schienen(root, m, w, h, zc, s, verbogen=(zust == "zerstoert"))
     kasten(root, m, w, h, zc, s, zust)
@@ -304,6 +307,7 @@ def baue(v, w, h, lage, zust, out):
         endleiste(root, m, w * 0.8, 0.0, kaputt=True)
         R = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)      # flach auf den Boden gekippt
         root.xform(mk, R, (0.15 * w, 0.02, zc + (0.32 if s < 0 else -0.32)))
+        root.einpassen((-w / 2, 0.0, -0.5), (w / 2, h, 0.5))            # Delle/Endleiste bleiben in der Zelle (Lord 14:07, Vorabpruefung)
         res = write_glb(os.path.join(out, nm + ".glb"), nm, root, extras=dict(extras, funktion="statisch", clips=[], braucht_strom=False, strom_fallback="keiner", verbrauch_w=0, strom_info="zerstoert, nicht bedienbar"))
         return res
     delle = None

@@ -90649,6 +90649,1910 @@
    "aufschlag": "innen",
    "clips": [],
    "zustand_info": "Fluegel aus dem oberen Band, abgesackt und verkantet"
+  },
+  "ls_block_rolltor_3x3": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    2.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_ausgerissen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_hinten_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_ausgerissen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_mitte_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_ausgerissen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_vorn_ausgerissen": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_ausgerissen.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.4,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 15,
+    "kurbel_sekunden_pro_umdrehung": 1.2,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.18,
+    "modell": "ls_block_tor_handkurbel_klein_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    3.85,
+    2.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_5x4": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_5x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_5x4_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    4.85,
+    3.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_7x4": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_hinten_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_7x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_mitte_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
+  },
+  "ls_block_rolltor_7x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "braucht_strom": true,
+   "strom_fallback": "handkurbel",
+   "verbrauch_w": 400,
+   "kurbel": {
+    "umdrehungen_gesamt": 24,
+    "kurbel_sekunden_pro_umdrehung": 1.6,
+    "drehrichtung_auf": "uhrzeigersinn",
+    "wellen_achse": "+Z",
+    "mittelpunkt_hoehe_m": 1.1,
+    "griff_radius_m": 0.25,
+    "modell": "ls_block_tor_handkurbel_gross_1x1"
+   },
+   "schwenkraum_m": 0.0
+  },
+  "ls_block_rolltor_7x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor_alt/ls_block_rolltor_7x4_vorn_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "altnavy",
+   "quellen": [
+    "Poly Haven CC0: painted_metal_shutter, rusted_shutter, worn_shutter, rusty_metal_shutter, rusty_metal_sheet, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "oeffnung_licht": [
+    6.85,
+    3.63
+   ],
+   "clips": [],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "strom_info": "zerstoert, nicht bedienbar"
   }
  }
 }
