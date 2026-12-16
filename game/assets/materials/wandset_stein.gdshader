@@ -399,6 +399,8 @@ void fragment() {
 			float spur = smoothstep(0.80, 0.86, vn(vec3(u * 17.0, wpos.y * 0.35, 4.0))) * smoothstep(0.45, 0.6, vn(vec3(u * 0.9, wpos.y * 0.6, 9.0)));
 			c *= 1.0 - spur * (beton_verw > 0.5 ? 0.22 : 0.10);                   // Tropfspuren: schmale Streifen
 		}
+		if (an.y < 0.5) c *= mix(vec3(1.0), vec3(0.78, 0.86, 0.68), (1.0 - smoothstep(0.19, 0.23, wpos.y - sockel_y - 0.06 * vn(vec3(wpos.x * 9.0, 3.0, wpos.z * 9.0)))) * 0.8);      // Spritzwasserzone leicht gruenlich
+		if (wnrm.y < -0.5) c *= 1.22;                                          // Sturzunterseite im Schatten: Struktur lesbar halten
 		ALBEDO = c * 0.74;      // Helligkeit an das Referenzfoto (mittleres Grau) angeglichen
 		NORMAL_MAP = bn;
 		NORMAL_MAP_DEPTH = 1.6;

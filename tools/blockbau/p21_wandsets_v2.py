@@ -674,7 +674,7 @@ def block(art, form, zust):
         if zust in ("beschaedigt", "zerstoert") and form in ("voll", "sockel", "ende", "krone", "stirn") and y0 <= 0.0: schutt(m, D, rng, blobs[:1], n=7)
         if form != "ecke" or True: pass
     elif art in ("beton", "stahlbeton"):
-        kern(m, D, "klinker", y1, remF, remT, True, form)
+        kern(m, D, "klinker", y1, remF, remT, True, form, zf=0.5)      # Sichtflaeche buendig in der Blockflaeche (sonst 1-cm-Stufe zum Sturz/Fenster: Haarschatten)
         beton_relief(m, D, rng, remF, remT, blobs, y0, y1, zust, art == "stahlbeton")
     elif art == "holz":
         kern_h(m, D, art, y1, remF, remT, form)

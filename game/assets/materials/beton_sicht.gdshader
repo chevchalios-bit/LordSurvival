@@ -5,10 +5,14 @@ uniform sampler2D alb : source_color, filter_linear_mipmap_anisotropic, repeat_e
 uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D arm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float mass = 2.0;
+instance uniform float sockel_y = 0.0;
 varying vec3 wpos;
 varying vec3 wnrm;
 
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -40,19 +44,30 @@ void fragment() {
 		c *= 0.96 + 0.08 * h(id + 3.0);
 		vec2 d = min(f, tafel - f);
 		float fuge = 1.0 - smoothstep(0.002, 0.002 + max(px, 0.0015), min(d.x, d.y));
-		c *= 1.0 - fuge * 0.38;
+		float nah = clamp(0.005 / max(px, 0.0001), 0.25, 1.0);                 // aus der Ferne blasst die Fuge aus (kein gezeichneter Strich)
+		c *= 1.0 - fuge * 0.24 * nah;
+		float fase = 1.0 - clamp(px / 0.012, 0.0, 1.0);                        // 5-mm-Fase als Normale: eine Kante im Licht, die andere im Schatten
+		if (f.x < 0.006) bn.x = mix(bn.x, 0.18, fase); else if (tafel.x - f.x < 0.006) bn.x = mix(bn.x, 0.82, fase);
+		if (f.y < 0.006) bn.y = mix(bn.y, 0.18, fase); else if (tafel.y - f.y < 0.006) bn.y = mix(bn.y, 0.82, fase);
 		vec2 dv = d - vec2(0.30);                                    // naechstes Ankerloch
 		float r = length(dv);
 		float loch = 1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r);
 		float oben = clamp((fract(q.y) < 0.5 ? dv.y : -dv.y) / 0.026, -1.0, 1.0);
 		c *= 1.0 - loch * (0.42 + 0.28 * oben);                       // Grund oben verschattet, unten heller
 		c *= 1.0 - 0.16 * smoothstep(0.026, 0.031, r) * (1.0 - smoothstep(0.031, 0.045, r));
-		float hy = wpos.y;
-		c *= 1.0 - 0.10 * (1.0 - smoothstep(0.15, 0.45, hy - floor(hy / 64.0) * 64.0)) * step(hy, 1.0);
+		// Spritzwasserzone: 20-30 cm, scharf begrenzt mit Tropfnasen, leicht gruenlich
+		float u = an.z > 0.5 ? wpos.x : wpos.z, hy = wpos.y - sockel_y;
+		float kante = 0.20 + 0.10 * vn(vec2(u * 6.0, 1.0)) + 0.04 * vn(vec2(u * 31.0, 4.0)) + 0.05 * smoothstep(0.72, 0.9, vn(vec2(u * 23.0, 8.0)));
+		float nass = 1.0 - smoothstep(kante - 0.012, kante + 0.012, hy);
+		float algen = 0.55 + 0.45 * smoothstep(0.35, 0.7, vn(vec2(u * 3.0, hy * 9.0)));
+		c *= mix(vec3(1.0), vec3(0.60, 0.66, 0.52), nass * algen);
+		float spur = smoothstep(0.80, 0.87, vn(vec2(u * 17.0, wpos.y * 0.35))) * smoothstep(0.45, 0.6, vn(vec2(u * 0.9, wpos.y * 0.6)));
+		c *= 1.0 - spur * 0.14;
 	}
+	if (wnrm.y < -0.5) c *= 1.2;      // Sturzunterseite liegt im Schatten: Struktur lesbar halten
 	ALBEDO = c;
 	NORMAL_MAP = bn;
-	NORMAL_MAP_DEPTH = 1.3;
+	NORMAL_MAP_DEPTH = 0.45;      // glatter Sichtbeton: Scan-Relief zurueckhaltend (sonst liest es sich als Rauputz)
 	ROUGHNESS = o.g * 0.95;
 	AO = o.r;
 	METALLIC = 0.0;

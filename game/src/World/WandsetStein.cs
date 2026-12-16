@@ -108,9 +108,65 @@ public static class WandsetStein
                 float d = (o.Position - f.Position).Length();
                 if (d <= bd) { bd = d; best = o; }
             }
-            if (best != null) n += LaibungBelegen(f, best);
+            if (best != null)
+            {
+                int m = LaibungBelegen(f, best); n += m;
+                if (m > 0 && IstBeton(best)) Schmutzfahnen(f);
+            }
         }
         return n;
+    }
+
+    static bool IstBeton(Node wand)
+    {
+        foreach (var c in wand.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0); s++)
+                if (mi.GetSurfaceOverrideMaterial(s) is ShaderMaterial m && ((m.ResourceName ?? "").StartsWith("ls_beton_scan") || (bool)m.GetShaderParameter("beton_scan").AsBool())) return true;
+        }
+        return false;
+    }
+
+    static Texture2D _fahne;
+    /// <summary>Zwei Schmutzfahnen unter den Ecken der Fensterbank (Decal auf der Betonwand darunter).</summary>
+    static void Schmutzfahnen(Node3D fenster)
+    {
+        if (fenster.HasNode("Fahne0")) return;
+        var lo = new Vector3(9e9f, 9e9f, 9e9f); var hi = -lo;
+        foreach (var c in fenster.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c; if (mi.Mesh == null) continue;
+            var t = mi.Transform; for (var p = mi.GetParent(); p is Node3D n3 && n3 != fenster; p = n3.GetParent()) t = n3.Transform * t;
+            var box = t * mi.Mesh.GetAabb(); lo = lo.Min(box.Position); hi = hi.Max(box.End);
+        }
+        if (lo.X > hi.X) return;
+        if (_fahne == null)
+        {
+            const int w = 32, h = 128;
+            var img = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
+            var rauschen = new FastNoiseLite { Seed = 11, Frequency = 0.11f };
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float quer = 1f - Mathf.Abs((x + 0.5f) / w * 2f - 1f), lang = 1f - (float)y / h;
+                    float a = Mathf.Clamp(quer * 1.3f, 0f, 1f) * Mathf.Pow(lang, 0.8f) * Mathf.Clamp(0.75f + rauschen.GetNoise2D(x * 3f, y * 0.4f) * 0.9f, 0f, 1f);
+                    img.SetPixel(x, y, new Color(0.09f, 0.085f, 0.065f, a));
+                }
+            img.GenerateMipmaps();
+            _fahne = ImageTexture.CreateFromImage(img);
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            float x = i == 0 ? lo.X + 0.07f : hi.X - 0.07f, laenge = i == 0 ? 0.70f : 0.52f;
+            // Decal projiziert entlang seiner -Y-Achse: Y zeigt aus der Wand (+Z), die Textur laeuft mit Z nach unten
+            fenster.AddChild(new Decal
+            {
+                Name = "Fahne" + i, TextureAlbedo = _fahne, Size = new Vector3(0.17f, 0.08f, laenge), AlbedoMix = 0.9f,
+                Basis = new Basis(Vector3.Right, Vector3.Back, Vector3.Down), Position = new Vector3(x, lo.Y - laenge / 2f + 0.02f, 0.5f),
+                DistanceFadeEnabled = true, DistanceFadeBegin = 30f, DistanceFadeLength = 8f, UpperFade = 0.01f, LowerFade = 0.01f,
+            });
+        }
     }
 
     static readonly Dictionary<string, ShaderMaterial> _beton = new();
@@ -190,7 +246,7 @@ public static class WandsetStein
             for (int s = 0; s < mesh.GetSurfaceCount(); s++)
             {
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
-                if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; continue; }
+                if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; if (BodenHoehe != null) { var bp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position; mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(bp.X, bp.Z)); } continue; }
                 if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
                 if (Sohlbank(bm.ResourceName) is { } bank) { mi.SetSurfaceOverrideMaterial(s, bank); n++; continue; }
                 var m = Namen.Match(bm.ResourceName ?? "");

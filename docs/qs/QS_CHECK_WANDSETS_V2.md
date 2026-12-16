@@ -282,3 +282,11 @@ Nachweis `bilder_wandsets_v3/beton_kanten_400.png` (vorher/nachher, 400 %). Quel
 - Stahlbeton: Zeilenhelligkeit des Scans layers_02 angeglichen; die waagrechten dunklen Baender auf 10 m sind weg.
 - Fernbilder 10 m in `bilder_wandsets_v3/beton_lords_wahl.png`. Spielnachweis: `r_beton.tscn`, `r_gross.tscn`. Quellenpruefung: keine neuen Quellen.
 - Offen: Release-Leistungsmessung; Sturzunterseite noch gegenpruefen.
+
+## v32 (16.12.) Beton/Stahlbeton, Runde Richtung 9 – Master v19 Kap. 10e, 13d
+- Quellenpruefung: gesucht in referenz/beton_commons_16-12, Poly Haven (vorhandene Scans), gefunden concrete_wall_006 / concrete_layers_02, Entscheidung behalten, nur Shader und Buendigkeit.
+- Spielnachweis: Weg spiel_vorschau r_beton/r_gross, Gegenprobe Magenta/Rot-Render (Sturz und Decals nachgewiesen). Bild: bilder_wandsets_v3/beton_runde_9.png.
+- G: Tafelfugen mit 5-mm-Fase (Normale), fern ausgeblendet; Spritzwasserzone 20-30 cm; zwei Schmutzfahnen (Decal) unter Betonfenstern; Stahlbeton-Sichtflaeche buendig (z 0,5 statt 0,49, 44 GLB).
+- A/M: NeueBloeckeTest + MusterhausTest 45/45.
+- P: noch nicht im Release gemessen (offen; neu: 2 Decals je Betonfenster, Blende ab 30 m).
+- V: Selbstnote Beton 8,5-9, Stahlbeton 8,5. Offen: gebrochene Wandkanten mit Abplatzern (Geometrie), Brettfugen/Holzmaserung bei Stahlbeton schwach. Deshalb kein Discord.
