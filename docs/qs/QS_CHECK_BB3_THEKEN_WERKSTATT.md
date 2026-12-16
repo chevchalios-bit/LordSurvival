@@ -51,3 +51,11 @@ S21 (Katalog-/Deko-Index, ganze Zellen), S23 (Werkstatt/Shop-Ausstattung, keine 
 - Zustände: Schildtexturen je Zustand selbst gealtert (Ausbleichen/Vergilben, Läufer, Risse, fehlende Prisma-Ziffern, ausgebrochene Acrylstücke mit sichtbarer Röhre), p30 überbackt schild_* nicht mehr; Metall/Beton über p30. Kein Umkippen (Lord 14:07), nur Schiefstand in der Zelle.
 - Licht: Marker ls_light im Logokasten, braucht_strom, licht_zustand an/an/flackert/aus.
 - Ehrliche Note: heil 8, zerstört 8, verwittert 7,5. Spielnachweis offen (BB1-Bündellauf).
+
+## Nachtrag 16.12.: Schilder TK-16/TK-17 (p39_schilder.py)
+- Eigenbau, Grafik selbst gezeichnet (eigene vereinfachte Piktogramme, keine Kopie von Normzeichen-Dateien), Metall Poly Haven CC0.
+- Dachschild (Leuchtkasten 0,80 m, Alu-Profil, Konsolen): 2x1, 3x1, 4x1, 24h-Modul 1x1, Außenecke 1x1; Tauschbild je Lore-Name (bb3/schilder/tausch).
+- Hinweisschilder: Pfosten (Rauchverbot, Motor aus, Einfahrt, Ausfahrt, Feuerlöscher), Doppelpfosten (Rauchverbot + Motor aus), Wand (Rauchverbot, Motor aus, Feuerlöscher, Hausnummer), Wand quer (Einfahrt, Ausfahrt).
+- Einbaulagen _mitte/_vorn/_hinten für alle außer Eckmodul (Lord 16.12. 07:05), je 4 Zustände: 196 Blöcke.
+- Zustände: Acryl (Dachschild) Risse/Ausbrüche, Blechschilder Einschüsse/Kratzer/Folienabplatzer, schief in der Zelle, nichts fällt heraus.
+- Ehrliche Note: Dachschild 8, Hinweisschilder 8 (Piktogramme "Motor aus" noch schwach lesbar). Spielnachweis offen.

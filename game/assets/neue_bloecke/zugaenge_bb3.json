@@ -4861,6 +4861,4242 @@
      "schild_info"
     ]
    }
+  },
+  "ls_block_schild_tankstelle_dach_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte.glb",
+   "masse_m": [
+    2.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn.glb",
+   "masse_m": [
+    2.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten.glb",
+   "masse_m": [
+    2.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.957,
+    0.312
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.957,
+    0.312
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.957,
+    0.312
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.495
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.495
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_2x1_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    0.495
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte.glb",
+   "masse_m": [
+    3.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn.glb",
+   "masse_m": [
+    3.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten.glb",
+   "masse_m": [
+    3.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.988,
+    0.333
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.988,
+    0.333
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    0.988,
+    0.333
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    0.464
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    0.464
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_3x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_3x1_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.0,
+    0.464
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte.glb",
+   "masse_m": [
+    4.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn.glb",
+   "masse_m": [
+    4.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten.glb",
+   "masse_m": [
+    4.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    0.354
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    0.354
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    0.354
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    0.485
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    0.485
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_4x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_4x1_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    1.0,
+    0.485
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.266
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.919,
+    0.286
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.919,
+    0.286
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.919,
+    0.286
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.936,
+    0.507
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.936,
+    0.507
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_tankstelle_dach_24h_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_24h_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.936,
+    0.507
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.56
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_tankstelle_dach_ecke_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.8,
+    1.0
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   }
+  },
+  "ls_block_schild_tankstelle_dach_ecke_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.8,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "an",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   }
+  },
+  "ls_block_schild_tankstelle_dach_ecke_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.833,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "flackert",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   }
+  },
+  "ls_block_schild_tankstelle_dach_ecke_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_tankstelle_dach_ecke_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.863,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "braucht_strom": true,
+   "licht": {
+    "art": "flaeche_innen",
+    "farbe": [
+     1.0,
+     0.96,
+     0.9
+    ],
+    "energie": 0.8,
+    "reichweite_m": 4.0,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "aus",
+   "tausch": {
+    "marke": "landtank",
+    "slots": [
+     "schild_logo"
+    ]
+   }
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_pfosten_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_pfosten_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_pfosten_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_pfosten_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    0.5,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.521,
+    2.421,
+    0.115
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_pfosten_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    0.732,
+    2.256,
+    0.283
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte.glb",
+   "masse_m": [
+    0.6,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn.glb",
+   "masse_m": [
+    0.6,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten.glb",
+   "masse_m": [
+    0.6,
+    2.42,
+    0.105
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    0.6,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    0.6,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    0.6,
+    2.42,
+    0.105
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.613,
+    2.421,
+    0.119
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.613,
+    2.421,
+    0.119
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.613,
+    2.421,
+    0.119
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    0.803,
+    2.248,
+    0.323
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    0.803,
+    2.248,
+    0.323
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_motor_aus_pfosten_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    0.803,
+    2.248,
+    0.323
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_rauchverbot_wand_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "rauchverbot",
+    "slots": [
+     "schild_hinweis_rauchverbot"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_mitte.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_vorn.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_hinten.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_motor_aus_wand_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_motor_aus_wand_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "motor_aus",
+    "slots": [
+     "schild_hinweis_motor_aus",
+     "schild_hinweis_motor_aus"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_feuerloescher_wand_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "feuerloescher",
+    "slots": [
+     "schild_hinweis_feuerloescher"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_mitte.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_vorn.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_hinten.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.56,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.417,
+    0.572,
+    0.044
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_hausnummer_wand_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_hausnummer_wand_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    0.589,
+    0.563,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "hausnummer",
+    "slots": [
+     "schild_hinweis_hausnummer"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.612,
+    0.418,
+    0.045
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.612,
+    0.418,
+    0.045
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.612,
+    0.418,
+    0.045
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    0.789,
+    0.427,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    0.789,
+    0.427,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_einfahrt_wand_quer_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    0.789,
+    0.427,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "einfahrt",
+    "slots": [
+     "schild_hinweis_einfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.4,
+    0.028
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    0.612,
+    0.418,
+    0.045
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    0.612,
+    0.418,
+    0.045
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    0.612,
+    0.418,
+    0.045
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    0.789,
+    0.427,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "mitte"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    0.789,
+    0.427,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "vorn"
+  },
+  "ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/schilder/ls_block_schild_hinweis_ausfahrt_wand_quer_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    0.789,
+    0.427,
+    0.228
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik",
+   "tausch": {
+    "motiv": "ausfahrt",
+    "slots": [
+     "schild_hinweis_ausfahrt"
+    ]
+   },
+   "einbaulage": "hinten"
   }
  }
 }

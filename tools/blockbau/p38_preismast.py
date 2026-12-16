@@ -86,7 +86,17 @@ def _loch(d, dh, rng, cx, cy, r, B, H):
         _riss(d, dh, rng, cx + math.cos(w) * r * 0.9, cy + math.sin(w) * r * 0.9, r * rng.uniform(1.2, 2.6), B, H, 1)
 
 
-def _altern(im, hm, kacheln, seed):
+def _einschuss(d, dh, rng, cx, cy, r):
+    """Blechschild: Einschussloch mit aufgeworfenem blankem Rand und abgeplatzter Folie drumherum."""
+    rf = r * rng.uniform(2.2, 3.4); pts = []
+    for k in range(12):
+        w = 2 * math.pi * k / 12; rr = rf * rng.uniform(0.6, 1.1); pts.append((cx + math.cos(w) * rr, cy + math.sin(w) * rr))
+    d.polygon(pts, fill=(176, 178, 176)); dh.polygon(pts, fill=70)                              # Folie ab, Alu blank
+    d.ellipse([cx - r * 1.35, cy - r * 1.35, cx + r * 1.35, cy + r * 1.35], fill=(210, 212, 210)); dh.ellipse([cx - r * 1.35, cy - r * 1.35, cx + r * 1.35, cy + r * 1.35], fill=200)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(10, 10, 10)); dh.ellipse([cx - r, cy - r, cx + r, cy + r], fill=0)
+
+
+def _altern(im, hm, kacheln, seed, blech=False):
     """Zustandsbild: Ausbleichen + Vergilben, Regenlaeufer von oben, Schmutz unten, Risse, fehlende Prisma-Ziffern, Bruchloecher."""
     fade, schm, laeufer, risse, fehl, loecher = ALTER[ZUSTAND[0]]
     rng = np.random.default_rng(seed)
@@ -108,6 +118,13 @@ def _altern(im, hm, kacheln, seed):
     for (x0, y0, x1, y1) in [kacheln[i] for i in rng.choice(len(kacheln), min(fehl, len(kacheln)), replace=False)] if kacheln else []:
         d.rectangle([x0, y0, x1, y1], fill=(22, 22, 23)); dh.rectangle([x0, y0, x1, y1], fill=0)          # Prisma-Ziffer fehlt
         d.line([x0, (y0 + y1) / 2, x1, (y0 + y1) / 2], fill=(70, 70, 68), width=3)                        # Achse sichtbar
+    if blech:   # Alu-/Emailleschild: keine Acrylrisse, sondern Kratzer + Einschuesse + Folienabplatzer
+        for _ in range(risse):
+            x, y = rng.uniform(0, ww), rng.uniform(0, hh); w = rng.uniform(0, math.pi); l = min(ww, hh) * rng.uniform(0.1, 0.4)
+            d.line([(x, y), (x + math.cos(w) * l, y + math.sin(w) * l)], fill=(190, 192, 190), width=2); dh.line([(x, y), (x + math.cos(w) * l, y + math.sin(w) * l)], fill=50, width=2)
+        for _ in range(loecher * 2):
+            _einschuss(d, dh, rng, rng.uniform(0.1, 0.9) * ww, rng.uniform(0.1, 0.9) * hh, min(ww, hh) * rng.uniform(0.012, 0.022))
+        return im
     for _ in range(risse):
         _riss(d, dh, rng, rng.uniform(0, ww), rng.uniform(0, hh), min(ww, hh) * rng.uniform(0.25, 0.7), ww, hh)
     for _ in range(loecher):
@@ -118,7 +135,7 @@ def _altern(im, hm, kacheln, seed):
 def _fertig(alb, hoehe, name, staerke=6.0, schmutz=0.05, kacheln=None):
     """Gebrauchsspuren eines intakten Schilds: leichte Ausbleichung + Schmutzschleier unten (Scan), Normal aus Hoehe."""
     if ZUSTAND[0] != "heil":
-        alb = _altern(alb, hoehe, kacheln, zlib.crc32((name + ZUSTAND[0]).encode()))
+        alb = _altern(alb, hoehe, kacheln, zlib.crc32((name + ZUSTAND[0]).encode()), blech=name.startswith("hinweis_"))
         name = f"{name}_{ZUSTAND[0]}"
     a = np.asarray(alb, np.float32) / 255
     hh, ww = a.shape[:2]
