@@ -1,5 +1,5 @@
 {
- "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd): p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer, p33 Hof-Schiebetor, p34 Gaskaefig + Gasflaschen, p35 Stahlgelaender; Texturen gemeinsam in bb2/tex (uri)",
+ "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd): p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer, p33 Hof-Schiebetor, p34 Gaskaefig + Gasflaschen, p35 Stahlgelaender, p36 Luken; Texturen gemeinsam in bb2/tex (uri)",
  "teile": {
   "ls_block_gasflasche_11kg_grau_1": {
    "pfad": "res://assets/neue_bloecke/bb2/gasflasche/ls_block_gasflasche_11kg_grau_1.glb",
@@ -16532,6 +16532,846 @@
    "zustand": "zerstoert",
    "variante": "verzinkt",
    "form": "gerade_2x2"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_verzinkt_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_verzinkt_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "riffel_verzinkt",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_riffel_gelb_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_riffel_gelb_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "riffel_gelb",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_holz_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_holz_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "holz",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_gitterrost_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_gitterrost_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "gitterrost",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
+  },
+  "ls_block_luke_dach_isoliert_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/luke/ls_block_luke_dach_isoliert_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dach_isoliert",
+   "form": "luke_1x1",
+   "ausrichtung": "waagerecht"
   }
  }
 }
