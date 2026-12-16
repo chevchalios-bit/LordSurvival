@@ -23,10 +23,11 @@ P.ZW = 0.12
 P.ZT = 0.40                                   # alte Zarge war 0,47-0,54 tief: wuchtig
 P.LAGEN.update({"vorn": 0.25, "hinten": -0.25})     # Baender bleiben in der Zelle
 GRUND = {}
+SITB_TON = (66, 71, 70)                       # Sicherheitstuer: am alten Spielbild gemessen (Lord-Regel 19:44: Farbe je Block aus eigenem Bild)
 
 
 def name_fn(bauart, v, lage, zust):
-    base = ALT[bauart][0]
+    base = ALT[bauart][0]; CUR["zust"] = zust
     if GRUND.get("an"): return base
     return "%s_%s%s" % (base, lage, "" if zust == "heil" else "_" + zust)
 
@@ -46,6 +47,24 @@ def mats(v, zust):
     m["niet"] = PH.mat("metal_plate_02", 2.0, name="ls_bunker_niet", n=128, grau=0.8, dunkel=0.35)
     m["gelb"] = PH.mat("blue_metal_plate", 2.5, name="ls_bunker_warn_gelb_%s" % zust, tint=(184, 140, 34), dunkel=0.85, ruhig=0.0, n=512, metal=0.0, flach=0.1,
                        rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6)          # auch heil verschmutzt wie alt
+    if v == "stahlgrau":        # Sicherheitstuer: Zarge/Baender grau-gruen wie das Blatt (Original 66,71,70 am Spielbild), Rostlaeufer oben
+        m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_sitb_zarge_%s" % zust, n=1024, metal=0.0, rough_add=0.15, tint=SITB_TON, ausschnitt=(0.2, 0.2, 0.8, 0.8),
+                             ruhig=0.3, dunkel=1.05, rost_von="rusty_metal_02", rost=r * 0.7, rost_flecken=0.08 + 0.14 * verw, saat=11, rost_farbe=(0.72, 0.5, 0.4), rost_fein=3, rost_ton=0.55)
+        m["lack"] = PH.mat("metal_plate_02", 1.0, name="ls_sitb_kante_%s" % zust, n=512, metal=0.0, rough_add=0.15, tint=SITB_TON, ausschnitt=(0.2, 0.2, 0.8, 0.8),
+                           ruhig=0.4, dunkel=0.95, rost_von="rusty_metal_02", rost=r * 0.5, rost_fein=3, rost_ton=0.55)
+        m["stahl"] = m["dunkel"]
+        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_sitb_niet", n=128, grau=1.0, dunkel=1.3, metal=0.8, flach=0.4)
+        m["blank"] = (PH.mat("metal_plate_02", 1.0, name="ls_sitb_alu", n=512, grau=1.0, dunkel=1.8, metal=1.0, rough_add=-0.3, flach=0.6) if not verw else
+                      PH.mat("metal_plate_02", 1.0, name="ls_sitb_alu_%s" % zust, n=512, grau=1.0, dunkel=1.5, metal=0.75, rough_add=-0.1, flach=0.6,
+                             rost_von="rusty_metal_02", rost=0.3 + 0.1 * (zust == "zerstoert"), rost_flecken=0.38, saat=7, rost_farbe=(0.6, 0.44, 0.36)))   # fleckig braun, Griffstellen blank
+        m["band"] = PH.mat("metal_plate_02", 1.0, name="ls_sitb_band_%s" % zust, n=512, grau=1.0, dunkel=1.7 if not verw else 1.4, metal=0.85, rough_add=-0.1, flach=0.5,
+                           rost_von="rusty_metal_02", rost=0.2 + 0.2 * verw, rost_flecken=0.06 + 0.12 * verw, saat=13, rost_farbe=(0.85, 0.6, 0.45))
+        m["rosette"] = PH.mat("metal_plate_02", 1.0, name="ls_sitb_rosette_%s" % zust, n=256, metal=0.0, tint=SITB_TON, ruhig=0.5, dunkel=0.62,
+                              rost_von="rusty_metal_02", rost=r * 0.6, rost_fein=3, rost_ton=0.5)
+        m["kante"] = PH.mat("metal_plate_02", 1.0, name="ls_sitb_kante_hell", n=256, grau=1.0, dunkel=1.35, metal=0.7, flach=0.5)
+        m["nut"] = PH.farbe("ls_sitb_nut", (26, 28, 28), rough=0.8)
+        m["etikett"] = PH.farbe("ls_sitb_etikett%s" % ("_alt" if verw else ""), (182, 180, 170) if not verw else (150, 144, 124), rough=0.7)
+        m["griff"] = PH.farbe("ls_sitb_hebel", (30, 30, 28), rough=0.55)
     m["schild"] = PH.farbe("ls_bunker_typenschild_rand", (118, 116, 108), rough=0.55, metal=0.6)
     m["schild_tex"] = typenschild()
     return m
@@ -135,21 +154,219 @@ def treibstange(B, m, x, y0, y1, z, s):
         B.box(m["dunkel"], x - 0.035, x + 0.035, y - 0.03, y + 0.03, min(z, z + s * 0.055), max(z, z + s * 0.055), ch=0.004, col=False)
 
 
+_FT = {}
+def front_textur(zust, fw, fh, saat, quellen):
+    """Eigene Vorderseiten-Textur der Sicherheitstuer (UV 0..1 ueber das Feld), nachgebaut nach dem alten Spielbild (Original
+    ls_r3_stahlplatte = Fab, nur lokal -> Lord-Regel 20:04: naechster CC0-Scan metal_plate_02 auf den gemessenen Ton angeglichen):
+    Blechfelder ~0,2 x 0,27 m mit doppelter Quernaht und Laengsfuge, kleine Niete an den Feldecken, lange braune Rostlaeufer
+    (unter Schild, Handrad, Nieten, Oberkante) - schon heil wie das Original, je Zustand mehr; verwittert ausgeblichen + Schmutzsaum.
+    quellen = [(fx, fy)] in Feld-Metern (Schild/Handrad/Baender), dort starten zusaetzliche Laeufer."""
+    key = (zust, round(fw, 3), round(fh, 3), saat)
+    if key in _FT: return _FT[key]
+    import zlib
+    from PIL import Image, ImageFilter
+    from glbbau import Mat
+    rng = np.random.default_rng(zlib.crc32(repr(key).encode()))
+    W, H = 1024, 2048; sx, sy = W / fw, H / fh
+    fein = Image.open(os.path.join(PH.ROOT, "metal_plate_02_diff_2k.jpg")).convert("L")
+    fz = np.asarray(fein.crop((300, 300, 300 + 820, 300 + 1640)).resize((W, H), Image.LANCZOS), np.float32)
+    lf = np.asarray(Image.fromarray(fz.astype(np.uint8)).filter(ImageFilter.GaussianBlur(90)), np.float32)
+    fz = fz / np.maximum(lf, 1)                                                     # Grundkorn ohne grosse Helligkeitsfelder
+    fz = (fz - fz.mean()) / max(fz.std(), 1e-3)
+    wolke = np.asarray(Image.fromarray((rng.random((H // 64, W // 64)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255 - 0.5
+    ton = np.array(SITB_TON, np.float32)
+    a = ton[None, None, :] * (1 + 0.06 * fz[..., None] + 0.12 * wolke[..., None])
+    hgt = np.zeros((H, W), np.float32)
+    ys = np.arange(H, dtype=np.float32)[:, None]; xs = np.arange(W, dtype=np.float32)[None, :]
+    # Fugenraster: Laengsfugen je Spalte, Quernaehte doppelt
+    nsp = 4; spx = [W * k / nsp for k in range(1, nsp)]
+    zh = 0.27; qy = [fh - (k * zh) for k in range(1, int(fh / zh) + 1) if fh - k * zh > 0.05]
+    for x in spx:
+        hgt -= np.exp(-((xs - x) / 3.0) ** 2) * np.ones_like(ys)
+    for yq in qy:
+        for d in (-0.012, 0.012):
+            yp = (fh - (yq + d)) * sy
+            hgt -= 0.8 * np.exp(-((ys - yp) / 2.0) ** 2) * np.ones_like(xs)
+    oben = 0.32                                                                     # oberes Feld: schmale senkrechte Lamellen wie alt
+    for k in range(1, 9):
+        x = W * k / 9
+        hgt -= 0.6 * np.exp(-((xs - x) / 1.6) ** 2) * (ys < oben * sy)
+    # Niete an den Feldecken + in Feldmitte der Quernaehte
+    niete = []
+    for yq in qy:
+        yp = (fh - yq) * sy
+        for x in [W * (k + 0.5) / nsp for k in range(nsp)] + [W * 0.03, W * 0.97]:
+            niete.append((x, yp))
+    for (x, y) in niete:
+        r2 = ((xs - x) ** 2 + (ys - y) ** 2) / (6.0 ** 2)
+        hgt += 1.6 * np.exp(-r2) * (r2 < 4)
+    nietm = np.zeros((H, W), np.float32)
+    for (x, y) in niete: nietm += np.exp(-((xs - x) ** 2 + (ys - y) ** 2) / (5.0 ** 2))
+    fuge = np.clip(-hgt, 0, 1)
+    a = a * (1 - 0.42 * fuge[..., None])
+    a = a * (1 + 0.25 * np.clip(nietm, 0, 1)[..., None])
+    # Kantenabrieb: helle Kratzer entlang der Quernaehte (abgegriffener Lack)
+    st = {"heil": 1.0, "verwittert": 1.6, "beschaedigt": 1.9, "zerstoert": 2.4}[zust]; verw = zust != "heil"
+    ab = np.zeros((H, W), np.float32)
+    for _ in range(int(40 * st)):
+        x0, y0 = rng.uniform(0, W), rng.uniform(0, H); L = rng.uniform(8, 50); ang = rng.normal(0, 0.25)
+        n = int(L)
+        xi = np.clip((x0 + np.cos(ang) * np.arange(n)).astype(int), 0, W - 1); yi = np.clip((y0 + np.sin(ang) * np.arange(n)).astype(int), 0, H - 1)
+        ab[yi, xi] = 1
+    ab = np.asarray(Image.fromarray((ab * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+    a = a * (1 - 0.5 * ab[..., None]) + np.array((132, 136, 134), np.float32) * 0.5 * ab[..., None]
+    # Rostlaeufer: lang, schmal, braun mit dunklerem Kern, Start an Nieten/Quellen/Oberkante
+    lauf = np.zeros((H, W), np.float32)
+    starts = [(x, y) for (x, y) in niete if rng.random() < 0.08 * st]
+    starts += [(fx * sx + rng.uniform(-30, 30), (fh - fy) * sy) for (fx, fy) in quellen for _ in range(int(1 + 1.5 * st))]
+    starts += [(rng.uniform(0.05, 0.95) * W, rng.uniform(0, 12)) for _ in range(int(3 * st))]
+    for (x, y) in starts:
+        L = rng.uniform(0.15, 0.7) * sy * (0.7 + 0.3 * st); bwp = rng.uniform(7, 18)
+        dy = ys - y; wob = 3.5 * np.sin(ys / rng.uniform(25, 60) + x)
+        taper = np.clip(1 - dy / L, 0, 1) ** 0.7 * (dy > 0)
+        lauf += np.exp(-((xs - x - wob) ** 2) / (2 * (bwp * (0.5 + 0.5 * taper)) ** 2)) * taper
+    lauf = np.clip(lauf * 1.2, 0, 1)
+    rost = np.asarray(Image.open(os.path.join(PH.ROOT, "rusty_metal_02_diff_2k.jpg")).convert("RGB").crop((0, 0, 1024, 1024)).resize((W, W)), np.float32)
+    rost = np.concatenate([rost, rost[::-1]], 0)[:H]
+    rl = rost.mean(2, keepdims=True); rl = rl / max(float(rl.mean()), 1)
+    rfarbe = np.array((84, 40, 24), np.float32) * rl
+    kern = np.clip(lauf - 0.55, 0, 1)[..., None] * 1.6
+    a = a * (1 - 0.85 * lauf[..., None]) + rfarbe * 0.85 * lauf[..., None]
+    a = a * (1 - 0.35 * kern)
+    # Rostflecken an Nieten (kleine Hoefe)
+    a = a * (1 - 0.35 * np.clip(nietm * (0.4 + 0.3 * st) * (wolke[..., ] + 0.6), 0, 1)[..., None]) + np.array((92, 52, 30), np.float32) * 0.35 * np.clip(nietm * (0.4 + 0.3 * st) * (wolke + 0.6), 0, 1)[..., None]
+    if verw:
+        yy = ys / H
+        a = a * (1 - 0.12 * st) + np.array((112, 114, 110), np.float32) * 0.12 * st              # ausgeblichen
+        dreck = np.clip((yy - 0.86) / 0.14, 0, 1) ** 1.3 * (0.6 + 0.4 * np.sin(xs / 37 + 2) ** 2)
+        a = a * (1 - 0.55 * dreck[..., None]) + np.array((50, 44, 34), np.float32) * 0.55 * dreck[..., None]
+    # Normal aus Hoehe (Fugen/Niete) + Feinkorn + erhabene Rostlaeufer
+    h2 = hgt * 4.0 + 0.15 * fz + 0.6 * lauf
+    gx = np.gradient(h2, axis=1); gy = np.gradient(h2, axis=0)
+    nz = 1 / np.sqrt(1 + gx * gx + gy * gy)
+    nm = np.stack([(-gx * nz * 0.5 + 0.5) * 255, (gy * nz * 0.5 + 0.5) * 255, nz * 255], 2)
+    ao = np.clip(255 - 90 * fuge, 0, 255)
+    rgh = np.clip(150 + 60 * lauf + 30 * ab - 20 * nietm + 10 * fz, 0, 255) + (25 if verw else 0)
+    met = np.clip(10 + 120 * ab, 0, 255)
+    orm = np.stack([ao, np.clip(rgh, 0, 255), met], 2)
+    jp = lambda x, q=88: PH._jpg(Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)), W, q)
+    mt = Mat("ls_sitb_front_%s_%d" % (zust, saat), "x", custom=(jp(a), jp(nm), jp(orm)), metal=1.0, rough=1.0, uv=1.0)
+    mt.noatlas = True; _FT[key] = mt
+    return mt
+
+
+def rad_torus(B, mat, c, R, r, n=48, m=12):
+    """Handradkranz in der Blattebene (Normale z) als Torus mit glatten Normalen (wie Luke p47, Achsen getauscht)."""
+    P = [[(c[0] + (R + r * math.cos(v)) * math.cos(u), c[1] + (R + r * math.cos(v)) * math.sin(u), c[2] + r * math.sin(v))
+          for u in np.linspace(0, 2 * math.pi, n + 1)] for v in np.linspace(0, 2 * math.pi, m + 1)]
+    UV = [[(u * R, v * r) for u in np.linspace(0, 2 * math.pi, n + 1)] for v in np.linspace(0, 2 * math.pi, m + 1)]
+    B.gitter(mat, P, UV)
+
+
+def alu_handrad(B, m, cx, cy, z, R=0.15, knick=0.0, speiche_weg=False, zpt=None):
+    """Alu-Handrad wie alt: dunkle Rosette dahinter (stellt das Rad frei), blanker Kranz, 4 Speichen im X, Nabe; kleiner dunkler
+    Hebel rechts. knick = Verbiegung in Grad (beschaedigt/zerstoert: Kranz schief, eine Speiche eingeknickt)."""
+    rr = R * 0.85; nr, na = 6, 40                                                                  # Rosette: flacher dunkler Ring, folgt dem Blatt
+    Pp = [[(cx + rr * i / nr * math.cos(t), cy + rr * i / nr * math.sin(t), (zpt(cx + rr * i / nr * math.cos(t), cy + rr * i / nr * math.sin(t)) if zpt else z) + 0.0016)
+           for t in np.linspace(0, 2 * math.pi, na + 1)] for i in range(nr + 1)]
+    UVr = [[(0.5 + 0.5 * i / nr * math.cos(t), 0.5 + 0.5 * i / nr * math.sin(t)) for t in np.linspace(0, 2 * math.pi, na + 1)] for i in range(nr + 1)]
+    B.gitter(m["rosette"], Pp, UVr, hint=np.array([0, 0, 1.0]))
+    B.tube(m["dunkel"], (cx, cy, z + 0.012), (cx, cy, z + 0.04), 0.06, segs=20, col=False)       # Lagerbuchse
+    zr = 0.075
+    mk = B.mark()
+    B.tube(m["blank"], (0, 0, 0.03), (0, 0, zr + 0.02), 0.032, segs=18, col=False)                # Nabe
+    rad_torus(B, m["blank"], (0, 0, zr), R, 0.016)
+    for k in range(4):
+        if speiche_weg and k == 2: continue
+        a = math.pi / 4 + k * math.pi / 2; e = (R - 0.01)
+        if knick and k == 0:                                                                       # eingeknickte Speiche
+            mid = (0.55 * e * math.cos(a), 0.55 * e * math.sin(a), zr + 0.03)
+            B.tube(m["blank"], (0.03 * math.cos(a), 0.03 * math.sin(a), zr + 0.008), mid, 0.011, segs=10, col=False)
+            B.tube(m["blank"], mid, (e * math.cos(a), e * math.sin(a), zr), 0.011, segs=10, col=False)
+        else:
+            B.tube(m["blank"], (0.03 * math.cos(a), 0.03 * math.sin(a), zr + 0.008), (e * math.cos(a), e * math.sin(a), zr), 0.011, segs=10, col=False)
+    k_ = math.radians(knick); Rk = np.array([[1, 0, 0], [0, math.cos(k_), -math.sin(k_)], [0, math.sin(k_), math.cos(k_)]])
+    B.xform(mk, Rk, (cx, cy, z))
+    hx = cx + R + 0.07                                                                              # Verriegelungshebel
+    B.box(m["dunkel"], hx - 0.03, hx + 0.03, cy - 0.04, cy + 0.04, z, z + 0.03, ch=0.004, col=False)
+    B.box(m["griff"], hx - 0.012, hx + 0.012, cy - 0.12, cy + 0.0, z + 0.03, z + 0.055, ch=0.004, col=False)
+
+
+def bolzen(B, mat, x, y, z, r=0.022):
+    B.tube(mat, (x, y, z), (x, y, z + 0.012), r, segs=14, col=False)
+    B.tube(mat, (x, y, z + 0.012), (x, y, z + 0.018), r * 0.7, segs=14, col=False)
+
+
 _fl0 = P.fluegel
+DELLEN = {}
+CUR = {}
+def sitb_dellen(zust, rng, xa_, xb_, H):
+    """Sicherheitstuer: beschaedigt eine deutliche Beule + kleine, zerstoert Blatt grossflaechig eingedrueckt (bis 7 cm)."""
+    if zust == "beschaedigt":
+        d = [(xa_ + (xb_ - xa_) * 0.35, H * 0.38, 0.22, 0.045)] + [(rng.uniform(xa_ + 0.15, xb_ - 0.15), rng.uniform(0.3, H - 0.3), rng.uniform(0.08, 0.14), rng.uniform(0.012, 0.025)) for _ in range(2)]
+    elif zust == "zerstoert":
+        d = [(xa_ + (xb_ - xa_) * 0.45, H * 0.42, 0.42, 0.07), (xa_ + (xb_ - xa_) * 0.7, H * 0.72, 0.2, 0.04)] + \
+            [(rng.uniform(xa_ + 0.12, xb_ - 0.12), rng.uniform(0.25, H - 0.25), rng.uniform(0.08, 0.16), rng.uniform(0.015, 0.035)) for _ in range(4)]
+    else: d = []
+    DELLEN["d"] = d; return d
+
+
 def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
+    P.AUSSTEIFUNG = bauart != "tuer_1x2"; P.BAND_Y = (lambda H_: [H_ * 0.2, H_ * 0.86]) if bauart == "tuer_1x2" else None
+    P.DELLEN_FN = sitb_dellen if bauart == "tuer_1x2" else None; DELLEN["d"] = []
     _fl0(B, m, bw, H, sg, v, bauart, zust, rng, hs=hs)
     xa, xb = (0.0, bw) if sg > 0 else (-bw, 0.0); z = P.BD / 2 + 0.012; s = 1
     tor = bauart.startswith("tor"); einzel = bauart == "tuer_1x2"
     xfrei = xb if sg > 0 else xa; xband = xa if sg > 0 else xb
-    if einzel:                                            # Sicherheitstuer: senkrechte Sicken, Handrad, Baender, Schild
-        for x in np.arange(xa + 0.14, xb - 0.1, 0.11):
-            B.box(m["lack"], x - 0.02, x + 0.02, 0.18, H - 0.18, z - 0.002, z + 0.012, ch=0.006, col=False)
-        handrad(B, m, (xa + xb) / 2, H * 0.48, z + 0.012, s, R=0.14, speichen=4)
-        schild(B, m, (xa + xb) / 2 - 0.15, (xa + xb) / 2 + 0.15, H * 0.66, H * 0.66 + 0.15, z + 0.012)
-        for y in (0.3, H - 0.35):
-            B.box(m["dunkel"], min(xband, xband + sg * 0.3), max(xband, xband + sg * 0.3), y - 0.05, y + 0.05, z, z + 0.022, ch=0.004, col=False)
-        nietreihe(B, m, (xa + 0.04, 0.05, 0), (xb - 0.04, 0.05, 0), z, s, 0.12); nietreihe(B, m, (xa + 0.04, H - 0.05, 0), (xb - 0.04, H - 0.05, 0), z, s, 0.12)
-        nietreihe(B, m, (xa + 0.035, 0.1, 0), (xa + 0.035, H - 0.1, 0), z, s, 0.16); nietreihe(B, m, (xb - 0.035, 0.1, 0), (xb - 0.035, H - 0.1, 0), z, s, 0.16)
+    if einzel:                                            # Sicherheitstuer nach altem Spielbild (Merkmalliste tore_bb2/MERKMALE_sicherheitstuer.md)
+        zu = zust; fx0, fx1, fy0, fy1 = xa + 0.07, xb - 0.07, 0.07, H - 0.07; fw, fh = fx1 - fx0, fy1 - fy0
+        wx, wy = xa + bw * 0.56, H * 0.53; lx0, ly0 = fx0 + 0.15, H * 0.69
+        quellen = [(lx0 + 0.09 - fx0, ly0 - fy0), (wx - fx0, wy - 0.17 - fy0), (0.04, H * 0.2 - fy0), (0.04, H * 0.86 - fy0)]
+        ft = front_textur(zust, fw, fh, 1, quellen)
+        dellen = DELLEN.get("d", []); zb = P.BD / 2 + 0.004
+        # erhabenes Mittelfeld (1,5 cm, Fase 2 cm) als Geometrie, Beulen wirken auf alles
+        px0, px1, py0, py1, ph, pf = fx0 + 0.05, fx1 - 0.05, fy0 + 0.06, fy1 - 0.06, 0.015, 0.02
+        kx = [fx0, px0, px0 + pf, px1 - pf, px1, fx1]; ky = [fy0, py0, py0 + pf, py1 - pf, py1, fy1]
+        if dellen: kx += list(np.linspace(fx0, fx1, 35)); ky += list(np.linspace(fy0, fy1, 73))
+        xs = sorted(set(round(x, 5) for x in kx)); ys = sorted(set(round(y, 5) for y in ky)); Pp, UV = [], []
+        for y in ys:
+            row, ru = [], []
+            for x in xs:
+                dz = sum(-t * max(0.0, 1 - math.hypot(x - a_, y - b_) / r_) ** 2 for (a_, b_, r_, t) in dellen)
+                hoch = ph * min(1.0, max(0.0, min(x - px0, px1 - x, y - py0, py1 - y) / pf))
+                row.append((x, y, zb + hoch + dz)); ru.append(((x - fx0) / fw, 1 - (y - fy0) / fh))
+            Pp.append(row); UV.append(ru)
+        B.gitter(ft, Pp, UV, hint=np.array([0, 0, 1.0]))
+        def zpt(x, y):                                    # Oberflaeche an (x, y) fuer Anbauteile
+            dz = sum(-t * max(0.0, 1 - math.hypot(x - a_, y - b_) / r_) ** 2 for (a_, b_, r_, t) in dellen)
+            return zb + ph * min(1.0, max(0.0, min(x - px0, px1 - x, y - py0, py1 - y) / pf)) + dz
+        # dichte Nietreihen: Blattrand und rund um das Mittelfeld
+        for (p0, p1) in (((fx0 + 0.025, fy0 + 0.025), (fx1 - 0.025, fy0 + 0.025)), ((fx0 + 0.025, fy1 - 0.025), (fx1 - 0.025, fy1 - 0.025)),
+                         ((fx0 + 0.025, fy0 + 0.025), (fx0 + 0.025, fy1 - 0.025)), ((fx1 - 0.025, fy0 + 0.025), (fx1 - 0.025, fy1 - 0.025)),
+                         ((px0 + pf + 0.02, py0 + pf + 0.02), (px1 - pf - 0.02, py0 + pf + 0.02)), ((px0 + pf + 0.02, py1 - pf - 0.02), (px1 - pf - 0.02, py1 - pf - 0.02)),
+                         ((px0 + pf + 0.02, py0 + pf + 0.02), (px0 + pf + 0.02, py1 - pf - 0.02)), ((px1 - pf - 0.02, py0 + pf + 0.02), (px1 - pf - 0.02, py1 - pf - 0.02))):
+            n = max(1, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 0.065))
+            for k in range(n + 1):
+                x = p0[0] + (p1[0] - p0[0]) * k / n; y = p0[1] + (p1[1] - p0[1]) * k / n
+                niet(B, m, x, y, zpt(x, y) - 0.002, s, 0.009)
+        for yb_ in (H * 0.28, H * 0.82):                  # zwei erhabene Querriegel (Flachstahl) mit Nieten
+            zq = zpt((fx0 + fx1) / 2, yb_)
+            B.box(m["lack"], fx0 + 0.04, fx1 - 0.04, yb_ - 0.035, yb_ + 0.035, zq - 0.004, zq + 0.014, ch=0.004, col=False)
+            nietreihe(B, m, (fx0 + 0.07, yb_, 0), (fx1 - 0.07, yb_, 0), zq + 0.014, s, 0.1)
+        kn = {"beschaedigt": 11.0, "zerstoert": 19.0}.get(zu, 0.0)
+        alu_handrad(B, m, wx, wy, zpt(wx, wy) - 0.002, knick=kn, speiche_weg=zu == "zerstoert", zpt=zpt)
+        ze = max(zpt(lx0, ly0), zpt(lx0 + 0.18, ly0 + 0.065)); B.box(m["etikett"], lx0, lx0 + 0.18, ly0, ly0 + 0.065, ze + 0.0005, ze + 0.0025, ch=0.0, col=False)     # weisses Etikett oben links
+        for (y, oben) in ((H * 0.2, False), (H * 0.86, True)):   # lange helle Bandlappen vom Bandrand aufs Blatt
+            if oben and zu == "zerstoert": continue                # oberes Band abgerissen
+            L = 0.44
+            B.box(m["band"], min(xband, xband + sg * L), max(xband, xband + sg * L), y - 0.055, y + 0.055, P.BD / 2, zpt(xband + sg * 0.1, y) + 0.026, ch=0.006, col=False)
+            B.box(m["band"], min(xband + sg * L, xband + sg * (L + 0.06)), max(xband + sg * L, xband + sg * (L + 0.06)), y - 0.035, y + 0.035, P.BD / 2, zpt(xband + sg * L, y) + 0.02, ch=0.008, col=False)
+            for k in range(4): bolzen(B, m["band"], xband + sg * (0.07 + k * 0.11), y, zpt(xband + sg * 0.1, y) + 0.026, 0.012)
+        if zu == "zerstoert":                                     # Abrissstumpf des oberen Bandes
+            y = H * 0.86
+            mk = B.mark(); B.box(m["band"], 0.0, 0.12, -0.05, 0.05, 0.0, 0.024, ch=0.004, col=False)
+            a_ = math.radians(-24); Rz = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]])
+            B.xform(mk, Rz, (xband + sg * 0.02, y - 0.02, P.BD / 2 + 0.012))
         return
     # Doppelfluegel: Treibstange, Nietreihen an Rand und Feldern, Langbaender, Querriegel
     xt = xfrei - sg * min(0.28, bw * 0.35)
@@ -191,8 +408,13 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
 
 def zarge_extra(M, m, w, h, zc, auf, bauart, v):
     zf = zc + P.ZT / 2
+    if bauart == "tuer_1x2":
+        sitb_zarge(M, m, w, h, zc, zf)
     for x in (-w / 2 + P.ZW / 2, w / 2 - P.ZW / 2):                                   # Nietreihen auf der Zarge
-        nietreihe(M, m, (x, 0.1, 0), (x, h - 0.1, 0), zf, 1, 0.2)
+        if bauart == "tuer_1x2":                                                     # Sicherheitstuer: grosse blanke Schraubkoepfe wie alt
+            for y in np.arange(0.25, h - 0.1, 0.45): bolzen(M, m["band"], x, y, zf, 0.02)
+        else:
+            nietreihe(M, m, (x, 0.1, 0), (x, h - 0.1, 0), zf, 1, 0.2)
     if bauart.startswith("tor"):                                                     # Warnstreifen oben (Sturz) und unten (Schwelle) aussen
         for (y0, y1) in ((h - P.ZW, h), (0.0, 0.06)):
             M.box(m["gelb"], -w / 2 + 0.01, w / 2 - 0.01, y0, y1, zf, zf + 0.004, ch=0.0, col=False)
@@ -206,13 +428,46 @@ def zarge_extra(M, m, w, h, zc, auf, bauart, v):
             M.box(m["gelb"], x + 0.005, x + P.ZW - 0.005, 0.06, 0.5, zf, zf + 0.004, ch=0.0, col=False)
 
 
+def sitb_zarge(M, m, w, h, zc, zf):
+    """Sicherheitstuer-Zarge wie alt: Quernuten auf den Pfosten, helle abgegriffene Aussenkante, Nietreihe ueber den Sturz,
+    Bandkloben mit hellem Bandrohr links; zerstoert: oberer Kloben abgerissen, Pfosten oben aufgerissen (bleibt in der Zelle)."""
+    zu = CUR.get("zust", "heil"); ZW = P.ZW
+    for x0 in (-w / 2, w / 2 - ZW):
+        for y in np.arange(0.22, h - ZW, 0.26):                                       # Quernuten (dunkle Fuge + helle Unterkante)
+            M.box(m["nut"], x0 + 0.012, x0 + ZW - 0.012, y, y + 0.007, zf - 0.002, zf + 0.0008, ch=0.0, col=False)
+            M.box(m["kante"], x0 + 0.012, x0 + ZW - 0.012, y - 0.004, y, zf - 0.002, zf + 0.0006, ch=0.0, col=False)
+    for x0 in (-w / 2, w / 2 - 0.012):                                                # helle abgegriffene Aussenkanten
+        M.box(m["kante"], x0, x0 + 0.012, 0.0, h - (0.3 if (zu == "zerstoert" and x0 < 0) else 0.0), zf - 0.01, zf + 0.001, ch=0.003, col=False)
+    nietreihe(M, m, (-w / 2 + 0.05, h - ZW / 2, 0), (w / 2 - 0.05, h - ZW / 2, 0), zf, 1, 0.075)   # Nietreihe ueber den Sturz
+    xr = -w / 2 + ZW                                                                   # Bandseite links (Fluegel sg=+1)
+    Hl = h - ZW - 0.01
+    for (y, oben) in ((0.005 + Hl * 0.2, False), (0.005 + Hl * 0.86, True)):
+        if oben and zu == "zerstoert": continue
+        M.box(m["band"], -w / 2 + 0.03, xr + 0.005, y - 0.06, y + 0.06, zf, zf + 0.018, ch=0.005, col=False)      # Lappen auf dem Pfosten
+        M.tube(m["band"], (xr - 0.012, y - 0.13, zf + 0.03), (xr - 0.012, y + 0.13, zf + 0.03), 0.03, segs=16, col=False)   # Bandrohr
+        M.tube(m["band"], (xr - 0.012, y + 0.13, zf + 0.03), (xr - 0.012, y + 0.15, zf + 0.03), 0.018, segs=12, col=False)  # Stift oben
+        for k in range(2): bolzen(M, m["band"], -w / 2 + 0.05, y - 0.03 + 0.06 * k, zf + 0.018, 0.011)
+    if zu == "zerstoert":                                                              # aufgerissener Pfosten oben links (in der Zelle)
+        rng = np.random.default_rng(91); y0 = h - ZW - 0.55
+        for k in range(3):                                                              # aufgebogene Blechlappen des Pfostens (flach, kurz)
+            mk = M.mark(); L = rng.uniform(0.08, 0.14)
+            M.box(m["dunkel"], -0.025, 0.025, 0.0, L, 0.0, 0.005, ch=0.0, col=False)
+            a1 = math.radians(rng.uniform(-15, 15)); a2 = math.radians(rng.uniform(12, 28))
+            R1 = np.array([[math.cos(a1), -math.sin(a1), 0], [math.sin(a1), math.cos(a1), 0], [0, 0, 1]])
+            R2 = np.array([[1, 0, 0], [0, math.cos(a2), -math.sin(a2)], [0, math.sin(a2), math.cos(a2)]])
+            M.xform(mk, R2 @ R1, (-w / 2 + 0.04 + k * 0.035, y0 + 0.05 + k * 0.1, zf - 0.004))
+        M.box(m["nut"], -w / 2 + 0.01, -w / 2 + ZW - 0.01, y0, y0 + 0.4, zf - 0.003, zf + 0.0012, ch=0.0, col=False)   # Riss (dunkel)
+        M.box(m["band"], -w / 2 + 0.03, xr - 0.02, y0 + 0.36, y0 + 0.42, zf, zf + 0.012, ch=0.003, col=False)          # Rest Kloben
+
+
 P.NAME_FN = name_fn; P.mats = mats; P.FLUEGEL = fluegel; P.ZARGE_EXTRA = zarge_extra
 
 
 if __name__ == "__main__":
     bs = _arg(2, list(ALT)); ls = _arg(3, list(P.LAGEN)); zs = _arg(4, P.ZUSTAENDE); log = []
     for b in bs:
-        v = ALT[b][1]
+        v = ALT[b][1]; P.ZT = 0.31 if b == "tuer_1x2" else 0.40          # alte Tiefe je Block (Index-Mass = Modellmass)
+        P.ZW = 0.15 if b == "tuer_1x2" else 0.12; P.ZERST_SACK = (4.0, 6.0) if b == "tuer_1x2" else (1.5, 3.0)   # breite massive Zarge, Blatt haengt schief
         for l in ls:
             for z in zs:
                 r = P.baue(b, v, l, z, OUT); log.append(r); print(r["name"], r["dreiecke"], round(r["bytes"] / 1e6, 2), "MB", flush=True)

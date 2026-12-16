@@ -21,6 +21,10 @@ VARIANTEN = {"oliv": (74, 82, 58), "grau": (98, 102, 104), "sand": (168, 150, 11
 LAGEN = {"mitte": 0.0, "vorn": 0.33, "hinten": -0.33}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 VORREIBER = True
+AUSSTEIFUNG = True           # Haken p44: Sicherheitstuer hat eigene Querriegel
+BAND_Y = None                # Haken p44: Bandhoehen als Funktion von H
+DELLEN_FN = None             # Haken p44: eigene Beulenliste (zust, rng, xa, xb, H)
+ZERST_SACK = (1.5, 3.0)      # Haken p44: Absacken zerstoert in Grad
 ZW, ZT = 0.08, 0.24          # Zarge Ansicht / Tiefe
 BD = 0.12                    # Fluegeldicke
 
@@ -60,7 +64,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     xa, xb = (0.0, bw) if sg > 0 else (-bw, 0.0)
     schott = bauart.startswith("schott"); rad = 0.18 if schott else 0.0
     nd = {"heil": 0, "verwittert": 0, "beschaedigt": 3, "zerstoert": 6}[zust]
-    dellen = [(rng.uniform(xa + 0.15, xb - 0.15), rng.uniform(0.3, H - 0.3), rng.uniform(0.1, 0.25), rng.uniform(0.015, 0.04)) for _ in range(nd)]
+    dellen = DELLEN_FN(zust, rng, xa, xb, H) if DELLEN_FN else [(rng.uniform(xa + 0.15, xb - 0.15), rng.uniform(0.3, H - 0.3), rng.uniform(0.1, 0.25), rng.uniform(0.015, 0.04)) for _ in range(nd)]
     # Kern (Kasten) + Sichtbleche aussen/innen
     if not schott:
         B.box(m["lack"], xa, xb, 0.0, H, -BD / 2 + 0.006, BD / 2 - 0.006, ch=0.01, col=False)
@@ -83,7 +87,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
             for (a, b, c, d) in ((xa, xb, 0.0, 0.07), (xa, xb, H - 0.07, H), (xa, xa + 0.07, 0.07, H - 0.07), (xb - 0.07, xb, 0.07, H - 0.07)):   # Randrahmen
                 B.box(m["lack"] if v != "signal" else m["lack"], a, b, c, d, s * BD / 2 - (0.012 if s < 0 else 0), s * BD / 2 + (0.012 if s > 0 else 0), ch=0.004, col=False)
             # Aussteifung (Flachstahl) waagerecht in Drittelhoehe aussen
-            if s > 0:
+            if s > 0 and AUSSTEIFUNG:
                 for yy in (H / 3, 2 * H / 3):
                     B.box(m["lack"], xa + 0.07, xb - 0.07, yy - 0.04, yy + 0.04, BD / 2, BD / 2 + 0.01, ch=0.003, col=False)
         else:
@@ -96,8 +100,7 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
             x = x1; k += 1
     # Baender (3 bzw. 2) an der Bandseite aussen
     nb = 3 if H > 1.5 else 2
-    for i in range(nb):
-        y = 0.25 + (H - 0.5) * i / (nb - 1)
+    for y in (BAND_Y(H) if BAND_Y else [0.25 + (H - 0.5) * i / (nb - 1) for i in range(nb)]):
         B.tube(m["stahl"], (0.0, y - 0.09, hs * (BD / 2 + 0.022)), (0.0, y + 0.09, hs * (BD / 2 + 0.022)), 0.03, segs=14, col=False)
         B.box(m["stahl"], min(0.0, sg * 0.22), max(0.0, sg * 0.22), y - 0.05, y + 0.05, min(hs * BD / 2, hs * (BD / 2 + 0.02)), max(hs * BD / 2, hs * (BD / 2 + 0.02)), ch=0.003, col=False)
     # Verschluss: Vorreiber (Tuer/Tor) bzw. Handrad (Schott)
@@ -173,7 +176,7 @@ def baue(bauart, v, lage, zust, out):
         for i, (n_, B, xh, sg, bw) in enumerate(Bs):
             last = i == len(Bs) - 1
             oa = -auf * sg * min(math.radians(rng.uniform(8, 14)), math.asin(min(0.95, (raum - 0.1) / bw))) if last else 0.0
-            sack = math.radians(rng.uniform(1.5, 3.0)) * sg if last else 0.0
+            sack = math.radians(rng.uniform(*ZERST_SACK)) * sg if last else 0.0
             Ry = np.array([[math.cos(oa), 0, math.sin(oa)], [0, 1, 0], [-math.sin(oa), 0, math.cos(oa)]])
             Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])
             mk = ({}, 0); B.xform(mk, Ry @ Rz, (xh, y0, zf + auf * (BD / 2 + 0.022)))
