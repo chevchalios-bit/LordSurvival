@@ -89,7 +89,7 @@ public partial class Burst : Node3D
         _mp.AlphaCurve = Curve(0f, 1f, 1f, 0f);
         _mp.AngleMin = 0; _mp.AngleMax = 360;
         // Staub zieht in Schwaden statt als runde Kugel zu stehen (Wandbruch-Rückmeldung 16.12.)
-        _mp.TurbulenceEnabled = true; _mp.TurbulenceNoiseStrength = 1.6f; _mp.TurbulenceNoiseScale = 2.2f; _mp.TurbulenceInfluenceMin = 0.05f; _mp.TurbulenceInfluenceMax = 0.3f; _mp.TurbulenceNoiseSpeed = new Vector3(0.2f, 0.3f, 0.2f);
+        _mp.TurbulenceEnabled = true; _mp.TurbulenceNoiseStrength = 3.5f; _mp.TurbulenceNoiseScale = 1.6f; _mp.TurbulenceInfluenceMin = 0.15f; _mp.TurbulenceInfluenceMax = 0.7f; _mp.TurbulenceNoiseSpeed = new Vector3(0.2f, 0.3f, 0.2f);
 
         _md.Gravity = new Vector3(0, -11f, 0); _md.DampingMin = 0.6f; _md.DampingMax = 1.4f;   // zäh: bremst in der Luft, fällt schwer
         _md.ScaleMin = 0.5f; _md.ScaleMax = 1.8f;
