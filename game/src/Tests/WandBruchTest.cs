@@ -246,6 +246,41 @@ public static class WandBruchTest
             bool ok = hinterWand < 0 && hinterFrei > 0 && geladen.Frei && !alt.Frei && !wand.Gleich(frei) && MathF.Abs(vol / 0.2f - 1f) < 0.35f;
             return (ok, $"hinter der Wandlinie: Wandhaufen {hinterWand:0.00}, frei {hinterFrei:0.00} m; geladen frei {geladen.Frei}, alter Stand frei {alt.Frei}; Volumen frei {vol:0.000} m³ (soll 0,2)");
         });
+
+        Try("Wandbruch: ebene heile Flächen formtreu ausdünnen (Fläche gleich, nichts umgeklappt, Bruchring bleibt)", () =>
+        {
+            // geschlossene Würfelhülle aus 8×8 Feldern je Seite, ein Punkt mitten auf der Vorderseite als Bruchpunkt markiert
+            var verts = new List<Vector3>(); var idx = new Dictionary<Vector3, int>(); var tris = new List<(int a, int b, int c)>();
+            int V(Vector3 p) { p = p.Snapped(Vector3.One * 1e-4f); if (!idx.TryGetValue(p, out int i)) { i = verts.Count; verts.Add(p); idx[p] = i; } return i; }
+            const int N = 8;
+            for (int ax = 0; ax < 3; ax++) for (int sg = 0; sg < 2; sg++)
+            {
+                Vector3 n = Vector3.Zero; n[ax] = sg == 0 ? -1 : 1;
+                Vector3 u = Vector3.Zero, w = Vector3.Zero; u[(ax + 1) % 3] = 1; w[(ax + 2) % 3] = 1;
+                Vector3 P(int i, int j) => n * 0.5f + u * (i / (float)N - 0.5f) + w * (j / (float)N - 0.5f);
+                for (int i = 0; i < N; i++) for (int j = 0; j < N; j++)
+                {
+                    int a = V(P(i, j)), b = V(P(i + 1, j)), c = V(P(i + 1, j + 1)), d = V(P(i, j + 1));
+                    void T(int x, int y, int z) { var nn = (verts[z] - verts[x]).Cross(verts[y] - verts[x]); if (nn.Dot(n) < 0) (y, z) = (z, y); tris.Add((x, y, z)); }
+                    T(a, b, c); T(a, c, d);
+                }
+            }
+            float Flaeche() { float f = 0; foreach (var (a, b, c) in tris) f += (verts[c] - verts[a]).Cross(verts[b] - verts[a]).Length() * 0.5f; return f; }
+            var brk = new bool[verts.Count];
+            int mitte = V(new Vector3(0, 0, -0.5f)); brk[mitte] = true;
+            int vorher = tris.Count; float f0 = Flaeche();
+            Fracture.EbenAusduennen(verts, tris, brk);
+            float f1 = Flaeche();
+            bool aussen = true, mitteDa = false;
+            foreach (var (a, b, c) in tris)
+            {
+                var nn = (verts[c] - verts[a]).Cross(verts[b] - verts[a]);
+                var m = (verts[a] + verts[b] + verts[c]) / 3f;
+                if (nn.Dot(m) <= 0) aussen = false;   // Normale zeigt nach außen (Würfel um 0)
+                if (a == mitte || b == mitte || c == mitte) mitteDa = true;
+            }
+            return (tris.Count < vorher / 3 && MathF.Abs(f1 - f0) < 1e-3f && aussen && mitteDa, $"Dreiecke {vorher} → {tris.Count}, Fläche {f0:0.0000} → {f1:0.0000} m², alle nach außen {aussen}, Bruchpunkt erhalten {mitteDa}");
+        });
         return res;
     }
 }
