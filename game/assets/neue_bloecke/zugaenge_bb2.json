@@ -1,0 +1,7061 @@
+{
+ "quelle": "Block-Bauer 2 (claude/project-thread-dksdhd), p30 Rolltor, p31 Zaun Wellblech, p32 Stahltuer; Texturen gemeinsam in bb2/tex (uri)",
+ "teile": {
+  "ls_block_rolltor_alu_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_5x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_5x4_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_6x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_6x4_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_hinten_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_mitte_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_alu_7x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_alu_7x4_vorn_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "alu"
+  },
+  "ls_block_rolltor_dunkel_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_5x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_5x4_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_6x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_6x4_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_hinten_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_mitte_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_dunkel_7x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_dunkel_7x4_vorn_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "dunkel"
+  },
+  "ls_block_rolltor_industrie_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_5x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_5x4_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_6x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_6x4_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_hinten_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_mitte_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_industrie_7x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_industrie_7x4_vorn_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "industrie"
+  },
+  "ls_block_rolltor_stahl_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_hinten_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_mitte_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn_verwittert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_3x3_vorn_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_hinten_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_mitte_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn_verwittert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_4x3_vorn_zerstoert.glb",
+   "masse_m": [
+    4.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x3_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_hinten_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_mitte_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn_verwittert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_5x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_5x4_vorn_zerstoert.glb",
+   "masse_m": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_hinten_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_mitte_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn_verwittert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_6x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_6x4_vorn_zerstoert.glb",
+   "masse_m": [
+    6.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_hinten_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_mitte_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn_beschaedigt.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn_verwittert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "stahl"
+  },
+  "ls_block_rolltor_stahl_7x4_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/rolltor/ls_block_rolltor_stahl_7x4_vorn_zerstoert.glb",
+   "masse_m": [
+    7.0,
+    4.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "stahl"
+  },
+  "ls_block_tuer_stahl_glas_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_glas_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_glas_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "glas"
+  },
+  "ls_block_tuer_stahl_lager_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lager_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lager_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "lager"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_lieferant_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_lieferant_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "lieferant"
+  },
+  "ls_block_tuer_stahl_wc_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_wc_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_wc_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "wc"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "werkstatt"
+  },
+  "ls_block_tuer_stahl_werkstatt_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tuer_stahl/ls_block_tuer_stahl_werkstatt_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "werkstatt"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "flicken"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "gruen"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rost_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rost_gerade_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rost"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_rot_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_rot_gerade_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "rot"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "verzinkt"
+  },
+  "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "verzinkt"
+  }
+ }
+}

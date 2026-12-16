@@ -409,7 +409,7 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
                 t1 = np.zeros((len(P), 2), np.float32); t1[:, 0] = np.array(d["C"], np.float32)
                 at_["TEXCOORD_1"] = add_acc(t1, "VEC2", 5126, False)      # Teil-ID (Einzelziegel/Kernzelle) fuer den Hybrid-Bruch in Blender
             out.append(dict(attributes=at_,
-                            indices=add_acc(I, "SCALAR", 5125), material=mi_i, mode=4))
+                            indices=(add_acc(np.asarray(I).astype(np.uint16), "SCALAR", 5123) if len(P) < 65535 else add_acc(I, "SCALAR", 5125)), material=mi_i, mode=4))   # 16-Bit-Indizes wo moeglich (-8 % Dateigroesse)
         return out
     def col_mesh(ms, nm, extra=None):
         cP, cI = [], []

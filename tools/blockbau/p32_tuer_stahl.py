@@ -18,8 +18,9 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 VARIANTEN = {"lager": (58, 63, 68), "lieferant": (62, 92, 72), "wc": (205, 205, 198), "glas": (58, 82, 118), "werkstatt": (128, 46, 36)}
 LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
-BW, BH, BT = 0.90, 1.95, 0.042        # Blatt
+BW, BH, BT = 0.86, 1.95, 0.042        # Blatt (Bandachse 0,085 von der Zellkante: Druecker/Schliesser bleiben beim Oeffnen in der Zelle, Spieltest 2)
 ZB, ZT = 0.05, 0.11                   # Zargenbreite (Ansicht), Zargentiefe
+ZBL = 0.085                           # Bandseite breiter: Bandachse x = -0,415, Blatt + Druecker (0,082) schwenken bis x >= -0,497
 
 
 def mats(v, zust):
@@ -104,9 +105,9 @@ def blatt_bauen(B, m, v, zust, rng, auf):
         B.box(m["weiss"], BW / 2 - 0.08, BW / 2 + 0.08, y0 + 1.45, y0 + 1.61, BT / 2, BT / 2 + 0.003, ch=0.002, col=False)
         B.box(m["rot"], BW / 2 - 0.06, BW / 2 + 0.06, y0 + 1.47, y0 + 1.49, BT / 2 + 0.003, BT / 2 + 0.004, ch=0.0, col=False)
     if v == "lieferant":
-        B.box(m["edel"], 0.06, BW - 0.06, y0 + 0.98, y0 + 1.02, -BT / 2 - 0.075, -BT / 2 - 0.035, ch=0.006, col=False)                     # Panikstange innen
-        for px in (0.1, BW - 0.12):
-            B.box(m["schwarz"], px, px + 0.03, y0 + 0.95, y0 + 1.05, -BT / 2 - 0.04, -BT / 2, ch=0.004, col=False)
+        B.box(m["edel"], 0.12, BW - 0.06, y0 + 0.98, y0 + 1.02, -BT / 2 - 0.058, -BT / 2 - 0.028, ch=0.006, col=False)                     # Panikstange innen (flach: bleibt beim Oeffnen in der Zelle)
+        for px in (0.12, BW - 0.12):
+            B.box(m["schwarz"], px, px + 0.03, y0 + 0.95, y0 + 1.05, -BT / 2 - 0.032, -BT / 2, ch=0.004, col=False)
         B.box(m["edel"], 0.02, BW - 0.02, y0 + 0.012, y0 + 0.30, BT / 2, BT / 2 + 0.0015, ch=0.0, col=False)                                 # Trittschutz
     if v == "glas":
         lx0, lx1, ly0, ly1 = loch
@@ -125,9 +126,9 @@ def blatt_bauen(B, m, v, zust, rng, auf):
 def zarge(M, m, zc):
     """Stahl-Eckzarge an den Zellkanten (Spiegel 50 mm, Falz, Dichtung), Bodeneinstand ohne Schwelle."""
     x0, x1, yt = -0.5, 0.5, 2.0
-    for (a, b, c, e) in ((x0, x0 + ZB, 0.0, yt), (x1 - ZB, x1, 0.0, yt), (x0, x1, yt - ZB, yt)):
+    for (a, b, c, e) in ((x0, x0 + ZBL, 0.0, yt), (x1 - ZB, x1, 0.0, yt), (x0, x1, yt - ZB, yt)):
         M.box(m["zarge"], a, b, c, e, zc - ZT / 2, zc + ZT / 2, ch=0.0025)
-    for (a, b, c, e) in ((x0 + ZB, x0 + ZB + 0.004, 0.0, yt - ZB), (x1 - ZB - 0.004, x1 - ZB, 0.0, yt - ZB), (x0 + ZB, x1 - ZB, yt - ZB - 0.004, yt - ZB)):
+    for (a, b, c, e) in ((x0 + ZBL, x0 + ZBL + 0.004, 0.0, yt - ZB), (x1 - ZB - 0.004, x1 - ZB, 0.0, yt - ZB), (x0 + ZBL, x1 - ZB, yt - ZB - 0.004, yt - ZB)):
         M.box(m["gummi"], a, b, c, e, zc - 0.012, zc + 0.012, ch=0.001, col=False)
 
 
@@ -139,8 +140,8 @@ def baue(v, lage, zust, out):
     zarge(R, m, zc)
     auf = 1 if lage == "vorn" else -1          # Aufschlagrichtung: vorn nach aussen (+z), sonst nach innen
     blatt_bauen(B, m, v, zust, rng, auf)
-    hx = -0.5 + ZB                              # Bandachse
-    extras = dict(block_masse=[1, 2, 1], lage=lage, zustand=zust, variante=v, oeffnung_licht=[round(1 - 2 * ZB, 3), round(2 - ZB, 3)], aufschlag="aussen" if auf > 0 else "innen",
+    hx = -0.5 + ZBL                             # Bandachse
+    extras = dict(block_masse=[1, 2, 1], lage=lage, zustand=zust, variante=v, oeffnung_licht=[round(1 - ZB - ZBL - BT, 3), round(2 - ZB, 3)], aufschlag="aussen" if auf > 0 else "innen",
                   quellen=["Poly Haven CC0: blue_metal_plate, rusty_metal_02, rusty_metal_grid/metal_plate_02"])
     if zust == "zerstoert":
         mk = ({}, 0)                                                  # alles am Blatt
