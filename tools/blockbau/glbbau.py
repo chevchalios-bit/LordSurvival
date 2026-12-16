@@ -324,6 +324,9 @@ SEITEN = [False]   # Lord 15.12. 21:21: je Blockseite eigener Material-Slot (sei
 _BRUCH_MATS = ("ls_ziegelwand", "ls_innenputz", "ls_unterkonstr", "ls_pfette", "ls_innenblech")
 
 
+EXTERN_TEX = {"dir": os.environ.get("LS_TEXDIR") or None}   # gesetzt: Texturen als Dateien in diesem Ordner statt eingebettet
+
+
 def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=None, empties=None, extras=None):
     """Schreibt GLB: Wurzelknoten 'name' mit Kind 'name_mesh' (alle Materialien) und 'name-col' (konvexe Quader als Kollision)."""
     ATL = None
@@ -348,7 +351,15 @@ def write_glb(path, name, mesh, extra_col=None, parts=None, anims=None, part_t=N
     def add_tex(data, key):
         key = key.rsplit("_", 1)[-1] + __import__("hashlib").md5(data).hexdigest()       # gleiche Bilddaten nur einmal einbetten (z. B. gleiche Normalkarte in mehreren Materialien)
         if key in img_idx: return img_idx[key]
-        v = add_view(data); images.append(dict(bufferView=v, mimeType="image/jpeg", name="t" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + key.rsplit("_", 1)[-1][:1])); textures.append(dict(source=len(images) - 1, sampler=0))
+        mime = "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+        if EXTERN_TEX["dir"]:    # gemeinsamer Texturordner: jedes Bild einmal auf Platte, GLBs verweisen per uri (Godot laedt es als geteilte Ressource)
+            fn = __import__("hashlib").md5(data).hexdigest()[:16] + (".png" if mime == "image/png" else ".jpg"); fp = os.path.join(EXTERN_TEX["dir"], fn)
+            if not os.path.exists(fp):
+                os.makedirs(EXTERN_TEX["dir"], exist_ok=True); open(fp, "wb").write(data)
+            images.append(dict(uri=os.path.relpath(fp, os.path.dirname(os.path.abspath(path))).replace(os.sep, "/"), name=fn.split(".")[0]))
+        else:
+            v = add_view(data); images.append(dict(bufferView=v, mimeType=mime, name="t" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + key.rsplit("_", 1)[-1][:1]))
+        textures.append(dict(source=len(images) - 1, sampler=0))
         img_idx[key] = len(textures) - 1; return img_idx[key]
     def build_prims(ms):
         out = []
