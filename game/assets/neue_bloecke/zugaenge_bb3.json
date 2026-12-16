@@ -9864,9 +9864,9 @@
   "ls_block_zapfinsel_beton_ecke_2x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfinsel_beton_ecke_2x2_zerstoert.glb",
    "masse_m": [
-    1.937,
-    0.963,
-    1.998
+    1.941,
+    0.902,
+    1.984
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
@@ -10222,6 +10222,17 @@
     "slots": 4,
     "beute": "kueche"
    }
+  },
+  "ls_block_zapfinsel_beton_ende_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb3/tankstelle/ls_block_zapfinsel_beton_ende_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    0.887,
+    0.859
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
   }
  }
 }

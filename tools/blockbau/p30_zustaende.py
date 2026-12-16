@@ -508,7 +508,8 @@ def main(auftrag):
         seed = a.get("seed", 7) + i * 13
         verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
         dellen(ob, STUFE[z][2], seed, a.get("dellen", 1.0))
-        ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0), {"zerstoert": 0.30}.get(z, 0), seed)
+        fa = a.get("abbrechen", 1.0)   # 0 = keine Teile abbrechen (runde Kanten zerfallen sonst in Einzelstuecke)
+        ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0) * fa, {"zerstoert": 0.30}.get(z, 0) * fa, seed)
         neigen(ob, STUFE[z][3] * a.get("neigen", 1.0), seed, umkippen=(z == "umgekippt"))
         if z != "umgekippt": raster_halten(ob, fp)
         if a.get("z_versatz"):   # haengende Bloecke (Deckenleuchten): Unterkante wie im heilen Block, nicht auf den Zellboden
