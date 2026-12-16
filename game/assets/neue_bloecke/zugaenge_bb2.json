@@ -94703,6 +94703,1566 @@
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
    "zustand_info": "klemmt halb offen, schief verkantet (Durchgang geduckt)"
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x2",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ecke_1x3",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x2",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_ende_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_ende_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "ende_1x3",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x2",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_hinten.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_mitte.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_vorn.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_1x3",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_hinten.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_mitte.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_vorn.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x2",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_hinten.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_verwittert.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_mitte.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_verwittert.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_vorn.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_verwittert.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ]
+  },
+  "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_wellblech/ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "form": "gerade_2x3",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schrott",
+   "quellen": [
+    "Poly Haven CC0: corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron, rusty_painted_metal, green_metal_rust, rust_coarse_01, metal_plate_02, rusty_metal_02"
+   ],
+   "zustand_info": "eingedrueckt, steht schief, Bleche fehlen"
   }
  }
 }

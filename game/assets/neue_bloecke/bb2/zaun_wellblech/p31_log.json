@@ -1,2402 +1,2882 @@
 [
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte",
-  "dreiecke": 1616,
-  "bytes": 76404
+  "dreiecke": 2602,
+  "bytes": 108976
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_verwittert",
-  "dreiecke": 1624,
-  "bytes": 77136
+  "dreiecke": 3548,
+  "bytes": 134024
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_beschaedigt",
-  "dreiecke": 2280,
-  "bytes": 86156
+  "dreiecke": 3048,
+  "bytes": 115840
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_mitte_zerstoert",
-  "dreiecke": 2264,
-  "bytes": 85896
+  "dreiecke": 2429,
+  "bytes": 93400
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn",
-  "dreiecke": 1616,
-  "bytes": 76376
+  "dreiecke": 2602,
+  "bytes": 108948
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_verwittert",
-  "dreiecke": 1624,
-  "bytes": 77116
+  "dreiecke": 3548,
+  "bytes": 133988
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_beschaedigt",
-  "dreiecke": 2280,
-  "bytes": 86136
+  "dreiecke": 3048,
+  "bytes": 115808
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_vorn_zerstoert",
-  "dreiecke": 2264,
-  "bytes": 85884
+  "dreiecke": 2429,
+  "bytes": 93384
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten",
-  "dreiecke": 1616,
-  "bytes": 76404
+  "dreiecke": 2602,
+  "bytes": 108976
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_verwittert",
-  "dreiecke": 1624,
-  "bytes": 77140
+  "dreiecke": 3548,
+  "bytes": 134016
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_beschaedigt",
-  "dreiecke": 2280,
-  "bytes": 86160
+  "dreiecke": 3048,
+  "bytes": 115836
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x2_hinten_zerstoert",
-  "dreiecke": 2264,
-  "bytes": 85904
+  "dreiecke": 2429,
+  "bytes": 93412
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte",
-  "dreiecke": 916,
-  "bytes": 49120
+  "dreiecke": 2292,
+  "bytes": 90568
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_verwittert",
-  "dreiecke": 860,
-  "bytes": 46432
+  "dreiecke": 1479,
+  "bytes": 70528
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_beschaedigt",
-  "dreiecke": 1868,
-  "bytes": 68872
+  "dreiecke": 2488,
+  "bytes": 93068
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_mitte_zerstoert",
-  "dreiecke": 1868,
-  "bytes": 67892
+  "dreiecke": 2487,
+  "bytes": 92016
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn",
-  "dreiecke": 916,
-  "bytes": 49096
+  "dreiecke": 2292,
+  "bytes": 90536
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_verwittert",
-  "dreiecke": 860,
-  "bytes": 46408
+  "dreiecke": 1479,
+  "bytes": 70496
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_beschaedigt",
-  "dreiecke": 1868,
-  "bytes": 68848
+  "dreiecke": 2488,
+  "bytes": 93036
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_vorn_zerstoert",
-  "dreiecke": 1868,
-  "bytes": 67880
+  "dreiecke": 2487,
+  "bytes": 92000
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten",
-  "dreiecke": 916,
-  "bytes": 49120
+  "dreiecke": 2292,
+  "bytes": 90560
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_verwittert",
-  "dreiecke": 860,
-  "bytes": 46432
+  "dreiecke": 1479,
+  "bytes": 70524
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_beschaedigt",
-  "dreiecke": 1868,
-  "bytes": 68876
+  "dreiecke": 2488,
+  "bytes": 93064
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x2_hinten_zerstoert",
-  "dreiecke": 1868,
-  "bytes": 67900
+  "dreiecke": 2487,
+  "bytes": 92024
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte",
-  "dreiecke": 1000,
-  "bytes": 56628
+  "dreiecke": 1692,
+  "bytes": 82708
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_verwittert",
-  "dreiecke": 944,
-  "bytes": 53940
+  "dreiecke": 1552,
+  "bytes": 77812
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_beschaedigt",
-  "dreiecke": 1920,
-  "bytes": 75676
+  "dreiecke": 2527,
+  "bytes": 99448
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_mitte_zerstoert",
-  "dreiecke": 1992,
-  "bytes": 77332
+  "dreiecke": 2690,
+  "bytes": 105244
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn",
-  "dreiecke": 1000,
-  "bytes": 56604
+  "dreiecke": 1692,
+  "bytes": 82676
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_verwittert",
-  "dreiecke": 944,
-  "bytes": 53916
+  "dreiecke": 1552,
+  "bytes": 77776
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_beschaedigt",
-  "dreiecke": 1920,
-  "bytes": 75652
+  "dreiecke": 2527,
+  "bytes": 99416
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_vorn_zerstoert",
-  "dreiecke": 1992,
-  "bytes": 77320
+  "dreiecke": 2690,
+  "bytes": 105224
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten",
-  "dreiecke": 1000,
-  "bytes": 56628
+  "dreiecke": 1692,
+  "bytes": 82700
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_verwittert",
-  "dreiecke": 944,
-  "bytes": 53940
+  "dreiecke": 1552,
+  "bytes": 77804
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_beschaedigt",
-  "dreiecke": 1920,
-  "bytes": 75676
+  "dreiecke": 2527,
+  "bytes": 99448
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x2_hinten_zerstoert",
-  "dreiecke": 1992,
-  "bytes": 77340
+  "dreiecke": 2690,
+  "bytes": 105252
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte",
-  "dreiecke": 996,
-  "bytes": 56992
+  "dreiecke": 1676,
+  "bytes": 82740
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_verwittert",
-  "dreiecke": 996,
-  "bytes": 57052
+  "dreiecke": 1680,
+  "bytes": 84392
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_beschaedigt",
-  "dreiecke": 1956,
-  "bytes": 78692
+  "dreiecke": 2638,
+  "bytes": 105820
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_mitte_zerstoert",
-  "dreiecke": 1956,
-  "bytes": 76976
+  "dreiecke": 2639,
+  "bytes": 104228
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn",
-  "dreiecke": 1596,
-  "bytes": 77308
+  "dreiecke": 2716,
+  "bytes": 116084
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_verwittert",
-  "dreiecke": 1868,
-  "bytes": 86180
+  "dreiecke": 2719,
+  "bytes": 117636
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_beschaedigt",
-  "dreiecke": 3468,
-  "bytes": 119348
+  "dreiecke": 4575,
+  "bytes": 159000
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_vorn_zerstoert",
-  "dreiecke": 3468,
-  "bytes": 117388
+  "dreiecke": 4575,
+  "bytes": 157332
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten",
-  "dreiecke": 580,
-  "bytes": 44496
+  "dreiecke": 436,
+  "bytes": 37748
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_verwittert",
-  "dreiecke": 580,
-  "bytes": 44564
+  "dreiecke": 436,
+  "bytes": 37820
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_beschaedigt",
-  "dreiecke": 708,
-  "bytes": 47900
+  "dreiecke": 564,
+  "bytes": 41160
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x2_hinten_zerstoert",
-  "dreiecke": 708,
-  "bytes": 46184
+  "dreiecke": 564,
+  "bytes": 39460
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_mitte",
-  "dreiecke": 1816,
-  "bytes": 87056
+  "dreiecke": 3504,
+  "bytes": 149320
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_mitte_verwittert",
-  "dreiecke": 1824,
-  "bytes": 87796
+  "dreiecke": 4170,
+  "bytes": 162180
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_mitte_beschaedigt",
-  "dreiecke": 2072,
-  "bytes": 83820
+  "dreiecke": 2809,
+  "bytes": 113144
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_mitte_zerstoert",
-  "dreiecke": 2600,
-  "bytes": 96936
+  "dreiecke": 3376,
+  "bytes": 126076
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_vorn",
-  "dreiecke": 1816,
-  "bytes": 87032
+  "dreiecke": 3504,
+  "bytes": 149280
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_vorn_verwittert",
-  "dreiecke": 1824,
-  "bytes": 87772
+  "dreiecke": 4170,
+  "bytes": 162148
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_vorn_beschaedigt",
-  "dreiecke": 2072,
-  "bytes": 83796
+  "dreiecke": 2809,
+  "bytes": 113120
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_vorn_zerstoert",
-  "dreiecke": 2600,
-  "bytes": 96928
+  "dreiecke": 3376,
+  "bytes": 126064
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_hinten",
-  "dreiecke": 1816,
-  "bytes": 87060
+  "dreiecke": 3504,
+  "bytes": 149308
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_hinten_verwittert",
-  "dreiecke": 1824,
-  "bytes": 87796
+  "dreiecke": 4170,
+  "bytes": 162180
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_hinten_beschaedigt",
-  "dreiecke": 2072,
-  "bytes": 83824
+  "dreiecke": 2809,
+  "bytes": 113144
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_2x3_hinten_zerstoert",
-  "dreiecke": 2600,
-  "bytes": 96936
+  "dreiecke": 3376,
+  "bytes": 126084
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_mitte",
-  "dreiecke": 988,
-  "bytes": 53908
+  "dreiecke": 1726,
+  "bytes": 81668
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_mitte_verwittert",
-  "dreiecke": 1068,
-  "bytes": 57764
+  "dreiecke": 1936,
+  "bytes": 92348
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_mitte_beschaedigt",
-  "dreiecke": 2092,
-  "bytes": 80812
+  "dreiecke": 2961,
+  "bytes": 115512
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_mitte_zerstoert",
-  "dreiecke": 1996,
-  "bytes": 75188
+  "dreiecke": 2738,
+  "bytes": 104580
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_vorn",
-  "dreiecke": 988,
-  "bytes": 53884
+  "dreiecke": 1726,
+  "bytes": 81636
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_vorn_verwittert",
-  "dreiecke": 1068,
-  "bytes": 57740
+  "dreiecke": 1936,
+  "bytes": 92320
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_vorn_beschaedigt",
-  "dreiecke": 2092,
-  "bytes": 80788
+  "dreiecke": 2961,
+  "bytes": 115484
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_vorn_zerstoert",
-  "dreiecke": 1996,
-  "bytes": 75176
+  "dreiecke": 2738,
+  "bytes": 104560
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_hinten",
-  "dreiecke": 988,
-  "bytes": 53908
+  "dreiecke": 1726,
+  "bytes": 81664
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_hinten_verwittert",
-  "dreiecke": 1068,
-  "bytes": 57764
+  "dreiecke": 1936,
+  "bytes": 92348
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_hinten_beschaedigt",
-  "dreiecke": 2092,
-  "bytes": 80812
+  "dreiecke": 2961,
+  "bytes": 115512
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_gerade_1x3_hinten_zerstoert",
-  "dreiecke": 1996,
-  "bytes": 75192
+  "dreiecke": 2738,
+  "bytes": 104576
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_mitte",
-  "dreiecke": 1072,
-  "bytes": 61416
+  "dreiecke": 1798,
+  "bytes": 88852
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_mitte_verwittert",
-  "dreiecke": 1072,
-  "bytes": 61476
+  "dreiecke": 1803,
+  "bytes": 90604
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_mitte_beschaedigt",
-  "dreiecke": 2144,
-  "bytes": 87612
+  "dreiecke": 3002,
+  "bytes": 122080
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_mitte_zerstoert",
-  "dreiecke": 2048,
-  "bytes": 81512
+  "dreiecke": 2777,
+  "bytes": 110476
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_vorn",
-  "dreiecke": 1072,
-  "bytes": 61392
+  "dreiecke": 1798,
+  "bytes": 88816
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_vorn_verwittert",
-  "dreiecke": 1072,
-  "bytes": 61452
+  "dreiecke": 1803,
+  "bytes": 90568
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_vorn_beschaedigt",
-  "dreiecke": 2144,
-  "bytes": 87588
+  "dreiecke": 3002,
+  "bytes": 122052
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_vorn_zerstoert",
-  "dreiecke": 2048,
-  "bytes": 81496
+  "dreiecke": 2777,
+  "bytes": 110448
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_hinten",
-  "dreiecke": 1072,
-  "bytes": 61416
+  "dreiecke": 1798,
+  "bytes": 88844
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_hinten_verwittert",
-  "dreiecke": 1072,
-  "bytes": 61480
+  "dreiecke": 1803,
+  "bytes": 90600
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_hinten_beschaedigt",
-  "dreiecke": 2144,
-  "bytes": 87616
+  "dreiecke": 3002,
+  "bytes": 122080
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ende_1x3_hinten_zerstoert",
-  "dreiecke": 2048,
-  "bytes": 81516
+  "dreiecke": 2777,
+  "bytes": 110464
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_mitte",
-  "dreiecke": 1204,
-  "bytes": 69980
+  "dreiecke": 2044,
+  "bytes": 102328
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_mitte_verwittert",
-  "dreiecke": 1204,
-  "bytes": 70048
+  "dreiecke": 2049,
+  "bytes": 104084
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_mitte_beschaedigt",
-  "dreiecke": 2164,
-  "bytes": 91684
+  "dreiecke": 3007,
+  "bytes": 125556
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_mitte_zerstoert",
-  "dreiecke": 2164,
-  "bytes": 89488
+  "dreiecke": 3005,
+  "bytes": 123132
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_vorn",
-  "dreiecke": 1796,
-  "bytes": 89632
+  "dreiecke": 3212,
+  "bytes": 141044
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_vorn_verwittert",
-  "dreiecke": 1796,
-  "bytes": 89696
+  "dreiecke": 3216,
+  "bytes": 142704
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_vorn_beschaedigt",
-  "dreiecke": 3652,
-  "bytes": 131060
+  "dreiecke": 5300,
+  "bytes": 194356
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_vorn_zerstoert",
-  "dreiecke": 3956,
-  "bytes": 139456
+  "dreiecke": 5073,
+  "bytes": 182032
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_hinten",
-  "dreiecke": 788,
-  "bytes": 57492
+  "dreiecke": 548,
+  "bytes": 46584
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_hinten_verwittert",
-  "dreiecke": 788,
-  "bytes": 57556
+  "dreiecke": 548,
+  "bytes": 46652
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_hinten_beschaedigt",
-  "dreiecke": 916,
-  "bytes": 60896
+  "dreiecke": 676,
+  "bytes": 49992
  },
  {
   "name": "ls_block_zaun_wellblech_verzinkt_ecke_1x3_hinten_zerstoert",
-  "dreiecke": 916,
-  "bytes": 58700
+  "dreiecke": 676,
+  "bytes": 47812
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte",
-  "dreiecke": 2968,
-  "bytes": 120584
+  "dreiecke": 4814,
+  "bytes": 176308
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_verwittert",
-  "dreiecke": 2488,
-  "bytes": 107956
+  "dreiecke": 5998,
+  "bytes": 216136
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_beschaedigt",
-  "dreiecke": 4224,
-  "bytes": 140164
+  "dreiecke": 3288,
+  "bytes": 121868
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_mitte_zerstoert",
-  "dreiecke": 2608,
-  "bytes": 97032
+  "dreiecke": 5738,
+  "bytes": 189836
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn",
-  "dreiecke": 2968,
-  "bytes": 120556
+  "dreiecke": 4814,
+  "bytes": 176272
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_verwittert",
-  "dreiecke": 2488,
-  "bytes": 107928
+  "dreiecke": 5998,
+  "bytes": 216088
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_beschaedigt",
-  "dreiecke": 4224,
-  "bytes": 140140
+  "dreiecke": 3288,
+  "bytes": 121844
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_vorn_zerstoert",
-  "dreiecke": 2608,
-  "bytes": 97020
+  "dreiecke": 5738,
+  "bytes": 189808
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten",
-  "dreiecke": 2968,
-  "bytes": 120588
+  "dreiecke": 4814,
+  "bytes": 176304
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_verwittert",
-  "dreiecke": 2488,
-  "bytes": 107960
+  "dreiecke": 5998,
+  "bytes": 216128
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_beschaedigt",
-  "dreiecke": 4224,
-  "bytes": 140168
+  "dreiecke": 3288,
+  "bytes": 121872
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x2_hinten_zerstoert",
-  "dreiecke": 2608,
-  "bytes": 97044
+  "dreiecke": 5738,
+  "bytes": 189848
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte",
-  "dreiecke": 1316,
-  "bytes": 62388
+  "dreiecke": 3672,
+  "bytes": 134668
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_verwittert",
-  "dreiecke": 860,
-  "bytes": 46428
+  "dreiecke": 1937,
+  "bytes": 87916
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_beschaedigt",
-  "dreiecke": 2796,
-  "bytes": 101788
+  "dreiecke": 2766,
+  "bytes": 103032
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_mitte_zerstoert",
-  "dreiecke": 1868,
-  "bytes": 67884
+  "dreiecke": 2894,
+  "bytes": 106248
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn",
-  "dreiecke": 1316,
-  "bytes": 62360
+  "dreiecke": 3672,
+  "bytes": 134636
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_verwittert",
-  "dreiecke": 860,
-  "bytes": 46400
+  "dreiecke": 1937,
+  "bytes": 87888
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_beschaedigt",
-  "dreiecke": 2796,
-  "bytes": 101760
+  "dreiecke": 2766,
+  "bytes": 102996
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_vorn_zerstoert",
-  "dreiecke": 1868,
-  "bytes": 67876
+  "dreiecke": 2894,
+  "bytes": 106228
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten",
-  "dreiecke": 1316,
-  "bytes": 62388
+  "dreiecke": 3672,
+  "bytes": 134672
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_verwittert",
-  "dreiecke": 860,
-  "bytes": 46428
+  "dreiecke": 1937,
+  "bytes": 87916
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_beschaedigt",
-  "dreiecke": 2796,
-  "bytes": 101788
+  "dreiecke": 2766,
+  "bytes": 103032
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x2_hinten_zerstoert",
-  "dreiecke": 1868,
-  "bytes": 67892
+  "dreiecke": 2894,
+  "bytes": 106256
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_mitte",
-  "dreiecke": 1160,
-  "bytes": 63332
+  "dreiecke": 1424,
+  "bytes": 72712
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_mitte_verwittert",
-  "dreiecke": 944,
-  "bytes": 53932
+  "dreiecke": 2337,
+  "bytes": 106208
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_mitte_beschaedigt",
-  "dreiecke": 4776,
-  "bytes": 146128
+  "dreiecke": 6096,
+  "bytes": 188152
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_mitte_zerstoert",
-  "dreiecke": 1992,
-  "bytes": 75984
+  "dreiecke": 2618,
+  "bytes": 100376
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_vorn",
-  "dreiecke": 1160,
-  "bytes": 63308
+  "dreiecke": 1424,
+  "bytes": 72684
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_vorn_verwittert",
-  "dreiecke": 944,
-  "bytes": 53908
+  "dreiecke": 2337,
+  "bytes": 106176
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_vorn_beschaedigt",
-  "dreiecke": 4776,
-  "bytes": 146104
+  "dreiecke": 6096,
+  "bytes": 188124
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_vorn_zerstoert",
-  "dreiecke": 1992,
-  "bytes": 75964
+  "dreiecke": 2618,
+  "bytes": 100356
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_hinten",
-  "dreiecke": 1160,
-  "bytes": 63332
+  "dreiecke": 1424,
+  "bytes": 72712
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_hinten_verwittert",
-  "dreiecke": 944,
-  "bytes": 53932
+  "dreiecke": 2337,
+  "bytes": 106212
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_hinten_beschaedigt",
-  "dreiecke": 4776,
-  "bytes": 146128
+  "dreiecke": 6096,
+  "bytes": 188148
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x2_hinten_zerstoert",
-  "dreiecke": 1992,
-  "bytes": 75984
+  "dreiecke": 2618,
+  "bytes": 100384
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte",
-  "dreiecke": 1444,
-  "bytes": 71700
+  "dreiecke": 2516,
+  "bytes": 108256
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_verwittert",
-  "dreiecke": 1444,
-  "bytes": 71768
+  "dreiecke": 1621,
+  "bytes": 83740
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_beschaedigt",
-  "dreiecke": 4836,
-  "bytes": 149736
+  "dreiecke": 4437,
+  "bytes": 152384
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_mitte_zerstoert",
-  "dreiecke": 3444,
-  "bytes": 114960
+  "dreiecke": 2580,
+  "bytes": 104088
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn",
-  "dreiecke": 2364,
-  "bytes": 100540
+  "dreiecke": 4158,
+  "bytes": 158968
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_verwittert",
-  "dreiecke": 1924,
-  "bytes": 90840
+  "dreiecke": 2596,
+  "bytes": 115568
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_beschaedigt",
-  "dreiecke": 8772,
-  "bytes": 248588
+  "dreiecke": 7941,
+  "bytes": 249192
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_vorn_zerstoert",
-  "dreiecke": 6156,
-  "bytes": 183612
+  "dreiecke": 8455,
+  "bytes": 262848
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten",
-  "dreiecke": 620,
-  "bytes": 46952
+  "dreiecke": 506,
+  "bytes": 41032
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_verwittert",
-  "dreiecke": 620,
-  "bytes": 47024
+  "dreiecke": 436,
+  "bytes": 37808
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_beschaedigt",
-  "dreiecke": 948,
-  "bytes": 53816
+  "dreiecke": 714,
+  "bytes": 46200
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x2_hinten_zerstoert",
-  "dreiecke": 828,
-  "bytes": 50404
+  "dreiecke": 564,
+  "bytes": 40740
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_mitte",
-  "dreiecke": 3456,
-  "bytes": 143492
+  "dreiecke": 9704,
+  "bytes": 312912
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_mitte_verwittert",
-  "dreiecke": 1760,
-  "bytes": 87148
+  "dreiecke": 5971,
+  "bytes": 226964
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_mitte_beschaedigt",
-  "dreiecke": 2360,
-  "bytes": 92944
+  "dreiecke": 4123,
+  "bytes": 158848
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_mitte_zerstoert",
-  "dreiecke": 5048,
-  "bytes": 159620
+  "dreiecke": 6444,
+  "bytes": 206108
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_vorn",
-  "dreiecke": 3456,
-  "bytes": 143460
+  "dreiecke": 9704,
+  "bytes": 312876
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_vorn_verwittert",
-  "dreiecke": 1760,
-  "bytes": 87120
+  "dreiecke": 5971,
+  "bytes": 226920
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_vorn_beschaedigt",
-  "dreiecke": 2360,
-  "bytes": 92924
+  "dreiecke": 4123,
+  "bytes": 158820
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_vorn_zerstoert",
-  "dreiecke": 5048,
-  "bytes": 159620
+  "dreiecke": 6444,
+  "bytes": 206092
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_hinten",
-  "dreiecke": 3456,
-  "bytes": 143492
+  "dreiecke": 9704,
+  "bytes": 312904
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_hinten_verwittert",
-  "dreiecke": 1760,
-  "bytes": 87144
+  "dreiecke": 5971,
+  "bytes": 226960
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_hinten_beschaedigt",
-  "dreiecke": 2360,
-  "bytes": 92948
+  "dreiecke": 4123,
+  "bytes": 158856
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_2x3_hinten_zerstoert",
-  "dreiecke": 5048,
-  "bytes": 159640
+  "dreiecke": 6444,
+  "bytes": 206116
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_mitte",
-  "dreiecke": 916,
-  "bytes": 51736
+  "dreiecke": 1600,
+  "bytes": 78024
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_mitte_verwittert",
-  "dreiecke": 1972,
-  "bytes": 83488
+  "dreiecke": 3448,
+  "bytes": 131432
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_mitte_beschaedigt",
-  "dreiecke": 4948,
-  "bytes": 149232
+  "dreiecke": 6424,
+  "bytes": 197176
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_mitte_zerstoert",
-  "dreiecke": 2092,
-  "bytes": 79340
+  "dreiecke": 2572,
+  "bytes": 96256
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_vorn",
-  "dreiecke": 916,
-  "bytes": 51712
+  "dreiecke": 1600,
+  "bytes": 77992
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_vorn_verwittert",
-  "dreiecke": 1972,
-  "bytes": 83464
+  "dreiecke": 3448,
+  "bytes": 131400
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_vorn_beschaedigt",
-  "dreiecke": 4948,
-  "bytes": 149208
+  "dreiecke": 6424,
+  "bytes": 197148
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_vorn_zerstoert",
-  "dreiecke": 2092,
-  "bytes": 79336
+  "dreiecke": 2572,
+  "bytes": 96232
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_hinten",
-  "dreiecke": 916,
-  "bytes": 51736
+  "dreiecke": 1600,
+  "bytes": 78020
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_hinten_verwittert",
-  "dreiecke": 1972,
-  "bytes": 83488
+  "dreiecke": 3448,
+  "bytes": 131428
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_hinten_beschaedigt",
-  "dreiecke": 4948,
-  "bytes": 149232
+  "dreiecke": 6424,
+  "bytes": 197184
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_gerade_1x3_hinten_zerstoert",
-  "dreiecke": 2092,
-  "bytes": 79348
+  "dreiecke": 2572,
+  "bytes": 96256
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_mitte",
-  "dreiecke": 1376,
-  "bytes": 73512
+  "dreiecke": 1798,
+  "bytes": 88844
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_mitte_verwittert",
-  "dreiecke": 1072,
-  "bytes": 61472
+  "dreiecke": 2241,
+  "bytes": 108380
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_mitte_beschaedigt",
-  "dreiecke": 2048,
-  "bytes": 83208
+  "dreiecke": 2779,
+  "bytes": 112376
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_mitte_zerstoert",
-  "dreiecke": 2320,
-  "bytes": 91140
+  "dreiecke": 3215,
+  "bytes": 128004
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_vorn",
-  "dreiecke": 1376,
-  "bytes": 73484
+  "dreiecke": 1798,
+  "bytes": 88812
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_vorn_verwittert",
-  "dreiecke": 1072,
-  "bytes": 61448
+  "dreiecke": 2241,
+  "bytes": 108344
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_vorn_beschaedigt",
-  "dreiecke": 2048,
-  "bytes": 83184
+  "dreiecke": 2779,
+  "bytes": 112340
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_vorn_zerstoert",
-  "dreiecke": 2320,
-  "bytes": 91128
+  "dreiecke": 3215,
+  "bytes": 127984
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_hinten",
-  "dreiecke": 1376,
-  "bytes": 73508
+  "dreiecke": 1798,
+  "bytes": 88840
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_hinten_verwittert",
-  "dreiecke": 1072,
-  "bytes": 61472
+  "dreiecke": 2241,
+  "bytes": 108376
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_hinten_beschaedigt",
-  "dreiecke": 2048,
-  "bytes": 83208
+  "dreiecke": 2779,
+  "bytes": 112372
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ende_1x3_hinten_zerstoert",
-  "dreiecke": 2320,
-  "bytes": 91148
+  "dreiecke": 3215,
+  "bytes": 128012
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_mitte",
-  "dreiecke": 1204,
-  "bytes": 69976
+  "dreiecke": 2044,
+  "bytes": 102320
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_mitte_verwittert",
-  "dreiecke": 1172,
-  "bytes": 70364
+  "dreiecke": 2023,
+  "bytes": 104744
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_mitte_beschaedigt",
-  "dreiecke": 2212,
-  "bytes": 94144
+  "dreiecke": 3010,
+  "bytes": 125816
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_mitte_zerstoert",
-  "dreiecke": 2212,
-  "bytes": 91948
+  "dreiecke": 3068,
+  "bytes": 126224
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_vorn",
-  "dreiecke": 1796,
-  "bytes": 89628
+  "dreiecke": 5032,
+  "bytes": 203252
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_vorn_verwittert",
-  "dreiecke": 1724,
-  "bytes": 88804
+  "dreiecke": 3389,
+  "bytes": 151752
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_vorn_beschaedigt",
-  "dreiecke": 3724,
-  "bytes": 134096
+  "dreiecke": 5816,
+  "bytes": 213044
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_vorn_zerstoert",
-  "dreiecke": 3724,
-  "bytes": 131900
+  "dreiecke": 9382,
+  "bytes": 299448
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_hinten",
-  "dreiecke": 788,
-  "bytes": 57484
+  "dreiecke": 618,
+  "bytes": 49860
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_hinten_verwittert",
-  "dreiecke": 788,
-  "bytes": 58816
+  "dreiecke": 548,
+  "bytes": 46644
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_hinten_beschaedigt",
-  "dreiecke": 916,
-  "bytes": 62152
+  "dreiecke": 676,
+  "bytes": 49988
  },
  {
   "name": "ls_block_zaun_wellblech_flicken_ecke_1x3_hinten_zerstoert",
-  "dreiecke": 916,
-  "bytes": 59952
+  "dreiecke": 676,
+  "bytes": 49072
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_mitte",
-  "dreiecke": 2480,
-  "bytes": 103576
+  "dreiecke": 10612,
+  "bytes": 334156
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_mitte_verwittert",
-  "dreiecke": 3632,
-  "bytes": 137360
+  "dreiecke": 6758,
+  "bytes": 215412
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_mitte_beschaedigt",
-  "dreiecke": 5136,
-  "bytes": 156588
+  "dreiecke": 5237,
+  "bytes": 172188
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_mitte_zerstoert",
-  "dreiecke": 5784,
-  "bytes": 170872
+  "dreiecke": 7424,
+  "bytes": 222916
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_vorn",
-  "dreiecke": 2480,
-  "bytes": 103548
+  "dreiecke": 10612,
+  "bytes": 334124
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_vorn_verwittert",
-  "dreiecke": 3632,
-  "bytes": 137340
+  "dreiecke": 6758,
+  "bytes": 215372
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_vorn_beschaedigt",
-  "dreiecke": 5136,
-  "bytes": 156564
+  "dreiecke": 5237,
+  "bytes": 172144
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_vorn_zerstoert",
-  "dreiecke": 5784,
-  "bytes": 170860
+  "dreiecke": 7424,
+  "bytes": 222896
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_hinten",
-  "dreiecke": 2480,
-  "bytes": 103576
+  "dreiecke": 10612,
+  "bytes": 334156
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_hinten_verwittert",
-  "dreiecke": 3632,
-  "bytes": 137364
+  "dreiecke": 6758,
+  "bytes": 215404
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_hinten_beschaedigt",
-  "dreiecke": 5136,
-  "bytes": 156592
+  "dreiecke": 5237,
+  "bytes": 172180
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x2_hinten_zerstoert",
-  "dreiecke": 5784,
-  "bytes": 170884
+  "dreiecke": 7424,
+  "bytes": 222916
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_mitte",
-  "dreiecke": 2564,
-  "bytes": 99180
+  "dreiecke": 3200,
+  "bytes": 118868
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_mitte_verwittert",
-  "dreiecke": 2060,
-  "bytes": 86472
+  "dreiecke": 4477,
+  "bytes": 145968
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_mitte_beschaedigt",
-  "dreiecke": 4820,
-  "bytes": 141672
+  "dreiecke": 6176,
+  "bytes": 184672
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_mitte_zerstoert",
-  "dreiecke": 4988,
-  "bytes": 146180
+  "dreiecke": 6454,
+  "bytes": 193468
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_vorn",
-  "dreiecke": 2564,
-  "bytes": 99156
+  "dreiecke": 3200,
+  "bytes": 118828
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_vorn_verwittert",
-  "dreiecke": 2060,
-  "bytes": 86444
+  "dreiecke": 4477,
+  "bytes": 145932
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_vorn_beschaedigt",
-  "dreiecke": 4820,
-  "bytes": 141652
+  "dreiecke": 6176,
+  "bytes": 184648
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_vorn_zerstoert",
-  "dreiecke": 4988,
-  "bytes": 146172
+  "dreiecke": 6454,
+  "bytes": 193448
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_hinten",
-  "dreiecke": 2564,
-  "bytes": 99180
+  "dreiecke": 3200,
+  "bytes": 118860
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_hinten_verwittert",
-  "dreiecke": 2060,
-  "bytes": 86472
+  "dreiecke": 4477,
+  "bytes": 145960
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_hinten_beschaedigt",
-  "dreiecke": 4820,
-  "bytes": 141676
+  "dreiecke": 6176,
+  "bytes": 184676
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x2_hinten_zerstoert",
-  "dreiecke": 4988,
-  "bytes": 146188
+  "dreiecke": 6454,
+  "bytes": 193468
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_mitte",
-  "dreiecke": 2640,
-  "bytes": 107520
+  "dreiecke": 4608,
+  "bytes": 153312
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_mitte_verwittert",
-  "dreiecke": 1896,
-  "bytes": 82476
+  "dreiecke": 4128,
+  "bytes": 155372
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_mitte_beschaedigt",
-  "dreiecke": 5352,
-  "bytes": 165100
+  "dreiecke": 6096,
+  "bytes": 188128
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_mitte_zerstoert",
-  "dreiecke": 3816,
-  "bytes": 123592
+  "dreiecke": 7320,
+  "bytes": 228212
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_vorn",
-  "dreiecke": 2640,
-  "bytes": 107496
+  "dreiecke": 4608,
+  "bytes": 153276
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_vorn_verwittert",
-  "dreiecke": 1896,
-  "bytes": 82456
+  "dreiecke": 4128,
+  "bytes": 155340
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_vorn_beschaedigt",
-  "dreiecke": 5352,
-  "bytes": 165080
+  "dreiecke": 6096,
+  "bytes": 188104
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_vorn_zerstoert",
-  "dreiecke": 3816,
-  "bytes": 123572
+  "dreiecke": 7320,
+  "bytes": 228200
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_hinten",
-  "dreiecke": 2640,
-  "bytes": 107520
+  "dreiecke": 4608,
+  "bytes": 153304
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_hinten_verwittert",
-  "dreiecke": 1896,
-  "bytes": 82480
+  "dreiecke": 4128,
+  "bytes": 155368
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_hinten_beschaedigt",
-  "dreiecke": 5352,
-  "bytes": 165104
+  "dreiecke": 6096,
+  "bytes": 188132
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x2_hinten_zerstoert",
-  "dreiecke": 3816,
-  "bytes": 123600
+  "dreiecke": 7320,
+  "bytes": 228232
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_mitte",
-  "dreiecke": 1956,
-  "bytes": 85768
+  "dreiecke": 3356,
+  "bytes": 131204
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_mitte_verwittert",
-  "dreiecke": 1444,
-  "bytes": 71748
+  "dreiecke": 1568,
+  "bytes": 81132
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_mitte_beschaedigt",
-  "dreiecke": 3300,
-  "bytes": 113108
+  "dreiecke": 6236,
+  "bytes": 195168
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_mitte_zerstoert",
-  "dreiecke": 4836,
-  "bytes": 148004
+  "dreiecke": 6236,
+  "bytes": 193464
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_vorn",
-  "dreiecke": 4140,
-  "bytes": 154260
+  "dreiecke": 5852,
+  "bytes": 206572
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_vorn_verwittert",
-  "dreiecke": 3132,
-  "bytes": 125356
+  "dreiecke": 4160,
+  "bytes": 160392
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_vorn_beschaedigt",
-  "dreiecke": 5868,
-  "bytes": 178212
+  "dreiecke": 12284,
+  "bytes": 360116
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_vorn_zerstoert",
-  "dreiecke": 9868,
-  "bytes": 282680
+  "dreiecke": 12076,
+  "bytes": 351936
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_hinten",
-  "dreiecke": 660,
-  "bytes": 46876
+  "dreiecke": 576,
+  "bytes": 41764
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_hinten_verwittert",
-  "dreiecke": 620,
-  "bytes": 47000
+  "dreiecke": 506,
+  "bytes": 41080
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_hinten_beschaedigt",
-  "dreiecke": 828,
-  "bytes": 52104
+  "dreiecke": 864,
+  "bytes": 48696
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x2_hinten_zerstoert",
-  "dreiecke": 948,
-  "bytes": 52080
+  "dreiecke": 864,
+  "bytes": 46992
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_mitte",
-  "dreiecke": 3824,
-  "bytes": 147716
+  "dreiecke": 6332,
+  "bytes": 233648
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_mitte_verwittert",
-  "dreiecke": 3896,
-  "bytes": 150900
+  "dreiecke": 5609,
+  "bytes": 210116
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_mitte_beschaedigt",
-  "dreiecke": 5264,
-  "bytes": 162544
+  "dreiecke": 6794,
+  "bytes": 211968
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_mitte_zerstoert",
-  "dreiecke": 1976,
-  "bytes": 79720
+  "dreiecke": 2687,
+  "bytes": 108176
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_vorn",
-  "dreiecke": 3824,
-  "bytes": 147692
+  "dreiecke": 6332,
+  "bytes": 233616
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_vorn_verwittert",
-  "dreiecke": 3896,
-  "bytes": 150876
+  "dreiecke": 5609,
+  "bytes": 210080
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_vorn_beschaedigt",
-  "dreiecke": 5264,
-  "bytes": 162516
+  "dreiecke": 6794,
+  "bytes": 211940
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_vorn_zerstoert",
-  "dreiecke": 1976,
-  "bytes": 79708
+  "dreiecke": 2687,
+  "bytes": 108164
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_hinten",
-  "dreiecke": 3824,
-  "bytes": 147716
+  "dreiecke": 6332,
+  "bytes": 233644
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_hinten_verwittert",
-  "dreiecke": 3896,
-  "bytes": 150904
+  "dreiecke": 5609,
+  "bytes": 210112
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_hinten_beschaedigt",
-  "dreiecke": 5264,
-  "bytes": 162540
+  "dreiecke": 6794,
+  "bytes": 211964
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_2x3_hinten_zerstoert",
-  "dreiecke": 1976,
-  "bytes": 79720
+  "dreiecke": 2687,
+  "bytes": 108192
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_mitte",
-  "dreiecke": 916,
-  "bytes": 51716
+  "dreiecke": 1600,
+  "bytes": 78004
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_mitte_verwittert",
-  "dreiecke": 2828,
-  "bytes": 110868
+  "dreiecke": 4312,
+  "bytes": 160848
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_mitte_beschaedigt",
-  "dreiecke": 3780,
-  "bytes": 128664
+  "dreiecke": 4310,
+  "bytes": 150680
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_mitte_zerstoert",
-  "dreiecke": 5732,
-  "bytes": 172980
+  "dreiecke": 6896,
+  "bytes": 214688
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_vorn",
-  "dreiecke": 916,
-  "bytes": 51692
+  "dreiecke": 1600,
+  "bytes": 77972
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_vorn_verwittert",
-  "dreiecke": 2828,
-  "bytes": 110840
+  "dreiecke": 4312,
+  "bytes": 160816
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_vorn_beschaedigt",
-  "dreiecke": 3780,
-  "bytes": 128640
+  "dreiecke": 4310,
+  "bytes": 150640
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_vorn_zerstoert",
-  "dreiecke": 5732,
-  "bytes": 172976
+  "dreiecke": 6896,
+  "bytes": 214660
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_hinten",
-  "dreiecke": 916,
-  "bytes": 51716
+  "dreiecke": 1600,
+  "bytes": 77996
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_hinten_verwittert",
-  "dreiecke": 2828,
-  "bytes": 110868
+  "dreiecke": 4312,
+  "bytes": 160848
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_hinten_beschaedigt",
-  "dreiecke": 3780,
-  "bytes": 128668
+  "dreiecke": 4310,
+  "bytes": 150676
  },
  {
   "name": "ls_block_zaun_wellblech_rost_gerade_1x3_hinten_zerstoert",
-  "dreiecke": 5732,
-  "bytes": 172992
+  "dreiecke": 6896,
+  "bytes": 214680
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_mitte",
-  "dreiecke": 2296,
-  "bytes": 101092
+  "dreiecke": 3464,
+  "bytes": 136916
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_mitte_verwittert",
-  "dreiecke": 2024,
-  "bytes": 90016
+  "dreiecke": 3464,
+  "bytes": 136984
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_mitte_beschaedigt",
-  "dreiecke": 4904,
-  "bytes": 153648
+  "dreiecke": 6712,
+  "bytes": 216428
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_mitte_zerstoert",
-  "dreiecke": 4960,
-  "bytes": 162264
+  "dreiecke": 6656,
+  "bytes": 210616
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_vorn",
-  "dreiecke": 2296,
-  "bytes": 101064
+  "dreiecke": 3464,
+  "bytes": 136880
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_vorn_verwittert",
-  "dreiecke": 2024,
-  "bytes": 89992
+  "dreiecke": 3464,
+  "bytes": 136952
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_vorn_beschaedigt",
-  "dreiecke": 4904,
-  "bytes": 153624
+  "dreiecke": 6712,
+  "bytes": 216396
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_vorn_zerstoert",
-  "dreiecke": 4960,
-  "bytes": 162252
+  "dreiecke": 6656,
+  "bytes": 210588
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_hinten",
-  "dreiecke": 2296,
-  "bytes": 101096
+  "dreiecke": 3464,
+  "bytes": 136912
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_hinten_verwittert",
-  "dreiecke": 2024,
-  "bytes": 90016
+  "dreiecke": 3464,
+  "bytes": 136980
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_hinten_beschaedigt",
-  "dreiecke": 4904,
-  "bytes": 153652
+  "dreiecke": 6712,
+  "bytes": 216424
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ende_1x3_hinten_zerstoert",
-  "dreiecke": 4960,
-  "bytes": 162276
+  "dreiecke": 6656,
+  "bytes": 210612
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_mitte",
-  "dreiecke": 1652,
-  "bytes": 84668
+  "dreiecke": 2828,
+  "bytes": 126204
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_mitte_verwittert",
-  "dreiecke": 2164,
-  "bytes": 98824
+  "dreiecke": 3724,
+  "bytes": 150860
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_mitte_beschaedigt",
-  "dreiecke": 5044,
-  "bytes": 162712
+  "dreiecke": 4687,
+  "bytes": 169156
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_mitte_zerstoert",
-  "dreiecke": 5044,
-  "bytes": 160516
+  "dreiecke": 6604,
+  "bytes": 212568
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_vorn",
-  "dreiecke": 2884,
-  "bytes": 126632
+  "dreiecke": 2960,
+  "bytes": 133744
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_vorn_verwittert",
-  "dreiecke": 3588,
-  "bytes": 143444
+  "dreiecke": 5690,
+  "bytes": 220040
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_vorn_beschaedigt",
-  "dreiecke": 8284,
-  "bytes": 248604
+  "dreiecke": 8161,
+  "bytes": 263088
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_vorn_zerstoert",
-  "dreiecke": 9756,
-  "bytes": 284764
+  "dreiecke": 13404,
+  "bytes": 404648
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_hinten",
-  "dreiecke": 828,
-  "bytes": 59924
+  "dreiecke": 548,
+  "bytes": 46556
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_hinten_verwittert",
-  "dreiecke": 868,
-  "bytes": 59932
+  "dreiecke": 618,
+  "bytes": 49912
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_hinten_beschaedigt",
-  "dreiecke": 1156,
-  "bytes": 66792
+  "dreiecke": 976,
+  "bytes": 57524
  },
  {
   "name": "ls_block_zaun_wellblech_rost_ecke_1x3_hinten_zerstoert",
-  "dreiecke": 1156,
-  "bytes": 64592
+  "dreiecke": 826,
+  "bytes": 52836
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_mitte",
-  "dreiecke": 2032,
-  "bytes": 90996
+  "dreiecke": 2814,
+  "bytes": 116748
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_mitte_verwittert",
-  "dreiecke": 1992,
-  "bytes": 89860
+  "dreiecke": 4170,
+  "bytes": 159460
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_mitte_beschaedigt",
-  "dreiecke": 2496,
-  "bytes": 91452
+  "dreiecke": 3137,
+  "bytes": 117964
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_mitte_zerstoert",
-  "dreiecke": 2088,
-  "bytes": 78344
+  "dreiecke": 3194,
+  "bytes": 120352
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_vorn",
-  "dreiecke": 2032,
-  "bytes": 90972
+  "dreiecke": 2814,
+  "bytes": 116720
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_vorn_verwittert",
-  "dreiecke": 1992,
-  "bytes": 89836
+  "dreiecke": 4170,
+  "bytes": 159424
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_vorn_beschaedigt",
-  "dreiecke": 2496,
-  "bytes": 91428
+  "dreiecke": 3137,
+  "bytes": 117928
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_vorn_zerstoert",
-  "dreiecke": 2088,
-  "bytes": 78328
+  "dreiecke": 3194,
+  "bytes": 120320
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_hinten",
-  "dreiecke": 2032,
-  "bytes": 91000
+  "dreiecke": 2814,
+  "bytes": 116748
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_hinten_verwittert",
-  "dreiecke": 1992,
-  "bytes": 89860
+  "dreiecke": 4170,
+  "bytes": 159456
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_hinten_beschaedigt",
-  "dreiecke": 2496,
-  "bytes": 91452
+  "dreiecke": 3137,
+  "bytes": 117960
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x2_hinten_zerstoert",
-  "dreiecke": 2088,
-  "bytes": 78348
+  "dreiecke": 3194,
+  "bytes": 120356
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_mitte",
-  "dreiecke": 1260,
-  "bytes": 60048
+  "dreiecke": 2408,
+  "bytes": 101780
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_mitte_verwittert",
-  "dreiecke": 1844,
-  "bytes": 75924
+  "dreiecke": 3200,
+  "bytes": 118928
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_mitte_beschaedigt",
-  "dreiecke": 4820,
-  "bytes": 141664
+  "dreiecke": 6648,
+  "bytes": 203612
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_mitte_zerstoert",
-  "dreiecke": 2228,
-  "bytes": 79752
+  "dreiecke": 2579,
+  "bytes": 94452
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_vorn",
-  "dreiecke": 1260,
-  "bytes": 60024
+  "dreiecke": 2408,
+  "bytes": 101748
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_vorn_verwittert",
-  "dreiecke": 1844,
-  "bytes": 75900
+  "dreiecke": 3200,
+  "bytes": 118896
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_vorn_beschaedigt",
-  "dreiecke": 4820,
-  "bytes": 141644
+  "dreiecke": 6648,
+  "bytes": 203584
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_vorn_zerstoert",
-  "dreiecke": 2228,
-  "bytes": 79736
+  "dreiecke": 2579,
+  "bytes": 94440
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_hinten",
-  "dreiecke": 1260,
-  "bytes": 60048
+  "dreiecke": 2408,
+  "bytes": 101776
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_hinten_verwittert",
-  "dreiecke": 1844,
-  "bytes": 75924
+  "dreiecke": 3200,
+  "bytes": 118924
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_hinten_beschaedigt",
-  "dreiecke": 4820,
-  "bytes": 141668
+  "dreiecke": 6648,
+  "bytes": 203612
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x2_hinten_zerstoert",
-  "dreiecke": 2228,
-  "bytes": 79756
+  "dreiecke": 2579,
+  "bytes": 94464
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_mitte",
-  "dreiecke": 968,
-  "bytes": 54560
+  "dreiecke": 1592,
+  "bytes": 77548
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_mitte_verwittert",
-  "dreiecke": 968,
-  "bytes": 54628
+  "dreiecke": 1593,
+  "bytes": 78888
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_mitte_beschaedigt",
-  "dreiecke": 1992,
-  "bytes": 77416
+  "dreiecke": 3065,
+  "bytes": 118636
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_mitte_zerstoert",
-  "dreiecke": 4776,
-  "bytes": 144636
+  "dreiecke": 6096,
+  "bytes": 186688
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_vorn",
-  "dreiecke": 968,
-  "bytes": 54536
+  "dreiecke": 1592,
+  "bytes": 77512
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_vorn_verwittert",
-  "dreiecke": 968,
-  "bytes": 54600
+  "dreiecke": 1593,
+  "bytes": 78856
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_vorn_beschaedigt",
-  "dreiecke": 1992,
-  "bytes": 77392
+  "dreiecke": 3065,
+  "bytes": 118604
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_vorn_zerstoert",
-  "dreiecke": 4776,
-  "bytes": 144628
+  "dreiecke": 6096,
+  "bytes": 186676
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_hinten",
-  "dreiecke": 968,
-  "bytes": 54560
+  "dreiecke": 1592,
+  "bytes": 77540
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_hinten_verwittert",
-  "dreiecke": 968,
-  "bytes": 54628
+  "dreiecke": 1593,
+  "bytes": 78888
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_hinten_beschaedigt",
-  "dreiecke": 1992,
-  "bytes": 77420
+  "dreiecke": 3065,
+  "bytes": 118628
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x2_hinten_zerstoert",
-  "dreiecke": 4776,
-  "bytes": 144648
+  "dreiecke": 6096,
+  "bytes": 186700
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_mitte",
-  "dreiecke": 1028,
-  "bytes": 57912
+  "dreiecke": 1732,
+  "bytes": 84320
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_mitte_verwittert",
-  "dreiecke": 1956,
-  "bytes": 85824
+  "dreiecke": 3356,
+  "bytes": 131268
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_mitte_beschaedigt",
-  "dreiecke": 2052,
-  "bytes": 81028
+  "dreiecke": 2760,
+  "bytes": 109020
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_mitte_zerstoert",
-  "dreiecke": 3444,
-  "bytes": 114936
+  "dreiecke": 2760,
+  "bytes": 107316
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_vorn",
-  "dreiecke": 2364,
-  "bytes": 103748
+  "dreiecke": 2800,
+  "bytes": 118476
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_vorn_verwittert",
-  "dreiecke": 3332,
-  "bytes": 128364
+  "dreiecke": 4329,
+  "bytes": 165344
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_vorn_beschaedigt",
-  "dreiecke": 3540,
-  "bytes": 119504
+  "dreiecke": 4758,
+  "bytes": 163816
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_vorn_zerstoert",
-  "dreiecke": 6460,
-  "bytes": 194196
+  "dreiecke": 5532,
+  "bytes": 189768
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_hinten",
-  "dreiecke": 580,
-  "bytes": 44460
+  "dreiecke": 436,
+  "bytes": 37716
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_hinten_verwittert",
-  "dreiecke": 660,
-  "bytes": 46936
+  "dreiecke": 506,
+  "bytes": 41072
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_hinten_beschaedigt",
-  "dreiecke": 708,
-  "bytes": 47868
+  "dreiecke": 564,
+  "bytes": 41124
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x2_hinten_zerstoert",
-  "dreiecke": 828,
-  "bytes": 50380
+  "dreiecke": 714,
+  "bytes": 44496
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_mitte",
-  "dreiecke": 1872,
-  "bytes": 88704
+  "dreiecke": 6170,
+  "bytes": 217660
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_mitte_verwittert",
-  "dreiecke": 3480,
-  "bytes": 139692
+  "dreiecke": 6597,
+  "bytes": 225392
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_mitte_beschaedigt",
-  "dreiecke": 3536,
-  "bytes": 123216
+  "dreiecke": 4193,
+  "bytes": 161364
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_mitte_zerstoert",
-  "dreiecke": 2792,
-  "bytes": 102980
+  "dreiecke": 3915,
+  "bytes": 146484
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_vorn",
-  "dreiecke": 1872,
-  "bytes": 88680
+  "dreiecke": 6170,
+  "bytes": 217624
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_vorn_verwittert",
-  "dreiecke": 3480,
-  "bytes": 139664
+  "dreiecke": 6597,
+  "bytes": 225356
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_vorn_beschaedigt",
-  "dreiecke": 3536,
-  "bytes": 123188
+  "dreiecke": 4193,
+  "bytes": 161336
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_vorn_zerstoert",
-  "dreiecke": 2792,
-  "bytes": 102972
+  "dreiecke": 3915,
+  "bytes": 146464
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_hinten",
-  "dreiecke": 1872,
-  "bytes": 88704
+  "dreiecke": 6170,
+  "bytes": 217652
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_hinten_verwittert",
-  "dreiecke": 3480,
-  "bytes": 139692
+  "dreiecke": 6597,
+  "bytes": 225392
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_hinten_beschaedigt",
-  "dreiecke": 3536,
-  "bytes": 123216
+  "dreiecke": 4193,
+  "bytes": 161368
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_2x3_hinten_zerstoert",
-  "dreiecke": 2792,
-  "bytes": 102992
+  "dreiecke": 3915,
+  "bytes": 146476
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_mitte",
-  "dreiecke": 1692,
-  "bytes": 79372
+  "dreiecke": 2756,
+  "bytes": 109432
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_mitte_verwittert",
-  "dreiecke": 1092,
-  "bytes": 58448
+  "dreiecke": 2442,
+  "bytes": 100152
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_mitte_beschaedigt",
-  "dreiecke": 3172,
-  "bytes": 108696
+  "dreiecke": 3080,
+  "bytes": 118392
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_mitte_zerstoert",
-  "dreiecke": 2068,
-  "bytes": 76928
+  "dreiecke": 3350,
+  "bytes": 125892
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_vorn",
-  "dreiecke": 1692,
-  "bytes": 79344
+  "dreiecke": 2756,
+  "bytes": 109400
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_vorn_verwittert",
-  "dreiecke": 1092,
-  "bytes": 58424
+  "dreiecke": 2442,
+  "bytes": 100120
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_vorn_beschaedigt",
-  "dreiecke": 3172,
-  "bytes": 108668
+  "dreiecke": 3080,
+  "bytes": 118360
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_vorn_zerstoert",
-  "dreiecke": 2068,
-  "bytes": 76916
+  "dreiecke": 3350,
+  "bytes": 125868
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_hinten",
-  "dreiecke": 1692,
-  "bytes": 79372
+  "dreiecke": 2756,
+  "bytes": 109428
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_hinten_verwittert",
-  "dreiecke": 1092,
-  "bytes": 58452
+  "dreiecke": 2442,
+  "bytes": 100148
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_hinten_beschaedigt",
-  "dreiecke": 3172,
-  "bytes": 108696
+  "dreiecke": 3080,
+  "bytes": 118392
  },
  {
   "name": "ls_block_zaun_wellblech_rot_gerade_1x3_hinten_zerstoert",
-  "dreiecke": 2068,
-  "bytes": 76932
+  "dreiecke": 3350,
+  "bytes": 125900
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_mitte",
-  "dreiecke": 1096,
-  "bytes": 62096
+  "dreiecke": 1840,
+  "bytes": 90028
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_mitte_verwittert",
-  "dreiecke": 1096,
-  "bytes": 62164
+  "dreiecke": 2306,
+  "bytes": 108896
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_mitte_beschaedigt",
-  "dreiecke": 2120,
-  "bytes": 84956
+  "dreiecke": 3355,
+  "bytes": 132536
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_mitte_zerstoert",
-  "dreiecke": 2448,
-  "bytes": 94564
+  "dreiecke": 3374,
+  "bytes": 131408
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_vorn",
-  "dreiecke": 1096,
-  "bytes": 62072
+  "dreiecke": 1840,
+  "bytes": 89996
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_vorn_verwittert",
-  "dreiecke": 1096,
-  "bytes": 62140
+  "dreiecke": 2306,
+  "bytes": 108860
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_vorn_beschaedigt",
-  "dreiecke": 2120,
-  "bytes": 84932
+  "dreiecke": 3355,
+  "bytes": 132500
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_vorn_zerstoert",
-  "dreiecke": 2448,
-  "bytes": 94556
+  "dreiecke": 3374,
+  "bytes": 131392
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_hinten",
-  "dreiecke": 1096,
-  "bytes": 62096
+  "dreiecke": 1840,
+  "bytes": 90024
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_hinten_verwittert",
-  "dreiecke": 1096,
-  "bytes": 62164
+  "dreiecke": 2306,
+  "bytes": 108892
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_hinten_beschaedigt",
-  "dreiecke": 2120,
-  "bytes": 84956
+  "dreiecke": 3355,
+  "bytes": 132528
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ende_1x3_hinten_zerstoert",
-  "dreiecke": 2448,
-  "bytes": 94572
+  "dreiecke": 3374,
+  "bytes": 131400
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_mitte",
-  "dreiecke": 1236,
-  "bytes": 70908
+  "dreiecke": 2100,
+  "bytes": 103904
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_mitte_verwittert",
-  "dreiecke": 1236,
-  "bytes": 70972
+  "dreiecke": 2917,
+  "bytes": 130388
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_mitte_beschaedigt",
-  "dreiecke": 5044,
-  "bytes": 162708
+  "dreiecke": 4868,
+  "bytes": 173764
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_mitte_zerstoert",
-  "dreiecke": 2260,
-  "bytes": 91820
+  "dreiecke": 4866,
+  "bytes": 171396
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_vorn",
-  "dreiecke": 1844,
-  "bytes": 91036
+  "dreiecke": 5900,
+  "bytes": 227392
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_vorn_verwittert",
-  "dreiecke": 1844,
-  "bytes": 91104
+  "dreiecke": 3299,
+  "bytes": 144988
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_vorn_beschaedigt",
-  "dreiecke": 9644,
-  "bytes": 283832
+  "dreiecke": 11788,
+  "bytes": 351808
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_vorn_zerstoert",
-  "dreiecke": 3892,
-  "bytes": 136544
+  "dreiecke": 5755,
+  "bytes": 205256
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_hinten",
-  "dreiecke": 788,
-  "bytes": 57456
+  "dreiecke": 548,
+  "bytes": 46548
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_hinten_verwittert",
-  "dreiecke": 788,
-  "bytes": 57520
+  "dreiecke": 548,
+  "bytes": 46640
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_hinten_beschaedigt",
-  "dreiecke": 1156,
-  "bytes": 66784
+  "dreiecke": 976,
+  "bytes": 57540
  },
  {
   "name": "ls_block_zaun_wellblech_rot_ecke_1x3_hinten_zerstoert",
-  "dreiecke": 916,
-  "bytes": 58660
+  "dreiecke": 676,
+  "bytes": 47780
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte",
-  "dreiecke": 1680,
-  "bytes": 80648
+  "dreiecke": 4244,
+  "bytes": 158488
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_verwittert",
-  "dreiecke": 2008,
-  "bytes": 89284
+  "dreiecke": 4265,
+  "bytes": 162312
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_beschaedigt",
-  "dreiecke": 2864,
-  "bytes": 104216
+  "dreiecke": 3317,
+  "bytes": 122484
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_mitte_zerstoert",
-  "dreiecke": 2624,
-  "bytes": 97508
+  "dreiecke": 3046,
+  "bytes": 115172
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn",
-  "dreiecke": 1680,
-  "bytes": 80620
+  "dreiecke": 4244,
+  "bytes": 158456
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_verwittert",
-  "dreiecke": 2008,
-  "bytes": 89256
+  "dreiecke": 4265,
+  "bytes": 162272
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_beschaedigt",
-  "dreiecke": 2864,
-  "bytes": 104196
+  "dreiecke": 3317,
+  "bytes": 122452
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_vorn_zerstoert",
-  "dreiecke": 2624,
-  "bytes": 97492
+  "dreiecke": 3046,
+  "bytes": 115156
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten",
-  "dreiecke": 1680,
-  "bytes": 80648
+  "dreiecke": 4244,
+  "bytes": 158488
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_verwittert",
-  "dreiecke": 2008,
-  "bytes": 89284
+  "dreiecke": 4265,
+  "bytes": 162308
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_beschaedigt",
-  "dreiecke": 2864,
-  "bytes": 104220
+  "dreiecke": 3317,
+  "bytes": 122484
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x2_hinten_zerstoert",
-  "dreiecke": 2624,
-  "bytes": 97512
+  "dreiecke": 3046,
+  "bytes": 115176
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte",
-  "dreiecke": 924,
-  "bytes": 50616
+  "dreiecke": 2276,
+  "bytes": 90196
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_verwittert",
-  "dreiecke": 1316,
-  "bytes": 62876
+  "dreiecke": 1680,
+  "bytes": 78768
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_beschaedigt",
-  "dreiecke": 2236,
-  "bytes": 82356
+  "dreiecke": 2611,
+  "bytes": 96380
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_mitte_zerstoert",
-  "dreiecke": 2164,
-  "bytes": 79508
+  "dreiecke": 2968,
+  "bytes": 109772
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn",
-  "dreiecke": 924,
-  "bytes": 50588
+  "dreiecke": 2276,
+  "bytes": 90168
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_verwittert",
-  "dreiecke": 1316,
-  "bytes": 62852
+  "dreiecke": 1680,
+  "bytes": 78744
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_beschaedigt",
-  "dreiecke": 2236,
-  "bytes": 82332
+  "dreiecke": 2611,
+  "bytes": 96352
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_vorn_zerstoert",
-  "dreiecke": 2164,
-  "bytes": 79488
+  "dreiecke": 2968,
+  "bytes": 109748
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten",
-  "dreiecke": 924,
-  "bytes": 50616
+  "dreiecke": 2276,
+  "bytes": 90188
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_verwittert",
-  "dreiecke": 1316,
-  "bytes": 62876
+  "dreiecke": 1680,
+  "bytes": 78772
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_beschaedigt",
-  "dreiecke": 2236,
-  "bytes": 82360
+  "dreiecke": 2611,
+  "bytes": 96376
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x2_hinten_zerstoert",
-  "dreiecke": 2164,
-  "bytes": 79512
+  "dreiecke": 2968,
+  "bytes": 109780
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_mitte",
-  "dreiecke": 968,
-  "bytes": 54576
+  "dreiecke": 2064,
+  "bytes": 95220
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_mitte_verwittert",
-  "dreiecke": 944,
-  "bytes": 53924
+  "dreiecke": 2039,
+  "bytes": 97112
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_mitte_beschaedigt",
-  "dreiecke": 1992,
-  "bytes": 77432
+  "dreiecke": 2618,
+  "bytes": 101828
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_mitte_zerstoert",
-  "dreiecke": 1920,
-  "bytes": 74200
+  "dreiecke": 3016,
+  "bytes": 116008
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_vorn",
-  "dreiecke": 968,
-  "bytes": 54548
+  "dreiecke": 2064,
+  "bytes": 95192
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_vorn_verwittert",
-  "dreiecke": 944,
-  "bytes": 53900
+  "dreiecke": 2039,
+  "bytes": 97080
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_vorn_beschaedigt",
-  "dreiecke": 1992,
-  "bytes": 77408
+  "dreiecke": 2618,
+  "bytes": 101788
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_vorn_zerstoert",
-  "dreiecke": 1920,
-  "bytes": 74188
+  "dreiecke": 3016,
+  "bytes": 115996
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_hinten",
-  "dreiecke": 968,
-  "bytes": 54576
+  "dreiecke": 2064,
+  "bytes": 95216
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_hinten_verwittert",
-  "dreiecke": 944,
-  "bytes": 53924
+  "dreiecke": 2039,
+  "bytes": 97112
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_hinten_beschaedigt",
-  "dreiecke": 1992,
-  "bytes": 77432
+  "dreiecke": 2618,
+  "bytes": 101824
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x2_hinten_zerstoert",
-  "dreiecke": 1920,
-  "bytes": 74200
+  "dreiecke": 3016,
+  "bytes": 116028
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte",
-  "dreiecke": 1012,
-  "bytes": 58732
+  "dreiecke": 1732,
+  "bytes": 84332
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_verwittert",
-  "dreiecke": 1028,
-  "bytes": 57992
+  "dreiecke": 1735,
+  "bytes": 85880
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_beschaedigt",
-  "dreiecke": 2004,
-  "bytes": 81140
+  "dreiecke": 2760,
+  "bytes": 109036
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_mitte_zerstoert",
-  "dreiecke": 2052,
-  "bytes": 79324
+  "dreiecke": 2758,
+  "bytes": 107120
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn",
-  "dreiecke": 1564,
-  "bytes": 76528
+  "dreiecke": 2800,
+  "bytes": 118488
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_verwittert",
-  "dreiecke": 1620,
-  "bytes": 79352
+  "dreiecke": 4358,
+  "bytes": 162532
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_beschaedigt",
-  "dreiecke": 3468,
-  "bytes": 119012
+  "dreiecke": 5794,
+  "bytes": 201664
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_vorn_zerstoert",
-  "dreiecke": 3540,
-  "bytes": 117804
+  "dreiecke": 4756,
+  "bytes": 161920
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten",
-  "dreiecke": 580,
-  "bytes": 45744
+  "dreiecke": 436,
+  "bytes": 39000
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_verwittert",
-  "dreiecke": 580,
-  "bytes": 44540
+  "dreiecke": 436,
+  "bytes": 37800
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_beschaedigt",
-  "dreiecke": 708,
-  "bytes": 49148
+  "dreiecke": 564,
+  "bytes": 41156
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x2_hinten_zerstoert",
-  "dreiecke": 708,
-  "bytes": 46164
+  "dreiecke": 564,
+  "bytes": 39440
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_mitte",
-  "dreiecke": 2168,
-  "bytes": 100572
+  "dreiecke": 4804,
+  "bytes": 187356
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_mitte_verwittert",
-  "dreiecke": 2272,
-  "bytes": 103892
+  "dreiecke": 4443,
+  "bytes": 168204
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_mitte_beschaedigt",
-  "dreiecke": 1664,
-  "bytes": 72376
+  "dreiecke": 3451,
+  "bytes": 133320
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_mitte_zerstoert",
-  "dreiecke": 2360,
-  "bytes": 90996
+  "dreiecke": 3268,
+  "bytes": 126568
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_vorn",
-  "dreiecke": 2168,
-  "bytes": 100544
+  "dreiecke": 4804,
+  "bytes": 187324
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_vorn_verwittert",
-  "dreiecke": 2272,
-  "bytes": 103868
+  "dreiecke": 4443,
+  "bytes": 168168
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_vorn_beschaedigt",
-  "dreiecke": 1664,
-  "bytes": 72348
+  "dreiecke": 3451,
+  "bytes": 133288
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_vorn_zerstoert",
-  "dreiecke": 2360,
-  "bytes": 90988
+  "dreiecke": 3268,
+  "bytes": 126548
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_hinten",
-  "dreiecke": 2168,
-  "bytes": 100576
+  "dreiecke": 4804,
+  "bytes": 187360
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_hinten_verwittert",
-  "dreiecke": 2272,
-  "bytes": 103896
+  "dreiecke": 4443,
+  "bytes": 168192
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_hinten_beschaedigt",
-  "dreiecke": 1664,
-  "bytes": 72376
+  "dreiecke": 3451,
+  "bytes": 133312
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_2x3_hinten_zerstoert",
-  "dreiecke": 2360,
-  "bytes": 91000
+  "dreiecke": 3268,
+  "bytes": 126572
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_mitte",
-  "dreiecke": 988,
-  "bytes": 53888
+  "dreiecke": 1726,
+  "bytes": 81648
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_mitte_verwittert",
-  "dreiecke": 1020,
-  "bytes": 54908
+  "dreiecke": 2305,
+  "bytes": 103908
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_mitte_beschaedigt",
-  "dreiecke": 2164,
-  "bytes": 83844
+  "dreiecke": 3082,
+  "bytes": 118644
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_mitte_zerstoert",
-  "dreiecke": 2092,
-  "bytes": 77532
+  "dreiecke": 2857,
+  "bytes": 107480
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_vorn",
-  "dreiecke": 988,
-  "bytes": 53864
+  "dreiecke": 1726,
+  "bytes": 81616
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_vorn_verwittert",
-  "dreiecke": 1020,
-  "bytes": 54884
+  "dreiecke": 2305,
+  "bytes": 103876
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_vorn_beschaedigt",
-  "dreiecke": 2164,
-  "bytes": 83816
+  "dreiecke": 3082,
+  "bytes": 118612
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_vorn_zerstoert",
-  "dreiecke": 2092,
-  "bytes": 77524
+  "dreiecke": 2857,
+  "bytes": 107452
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_hinten",
-  "dreiecke": 988,
-  "bytes": 53884
+  "dreiecke": 1726,
+  "bytes": 81648
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_hinten_verwittert",
-  "dreiecke": 1020,
-  "bytes": 54912
+  "dreiecke": 2305,
+  "bytes": 103904
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_hinten_beschaedigt",
-  "dreiecke": 2164,
-  "bytes": 83844
+  "dreiecke": 3082,
+  "bytes": 118644
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_gerade_1x3_hinten_zerstoert",
-  "dreiecke": 2092,
-  "bytes": 77544
+  "dreiecke": 2857,
+  "bytes": 107476
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_mitte",
-  "dreiecke": 1096,
-  "bytes": 62112
+  "dreiecke": 2320,
+  "bytes": 107944
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_mitte_verwittert",
-  "dreiecke": 1096,
-  "bytes": 62180
+  "dreiecke": 1844,
+  "bytes": 91700
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_mitte_beschaedigt",
-  "dreiecke": 2240,
-  "bytes": 89956
+  "dreiecke": 3121,
+  "bytes": 124992
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_mitte_zerstoert",
-  "dreiecke": 2408,
-  "bytes": 95040
+  "dreiecke": 2777,
+  "bytes": 110444
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_vorn",
-  "dreiecke": 1096,
-  "bytes": 62088
+  "dreiecke": 2320,
+  "bytes": 107912
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_vorn_verwittert",
-  "dreiecke": 1096,
-  "bytes": 62152
+  "dreiecke": 1844,
+  "bytes": 91660
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_vorn_beschaedigt",
-  "dreiecke": 2240,
-  "bytes": 89936
+  "dreiecke": 3121,
+  "bytes": 124952
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_vorn_zerstoert",
-  "dreiecke": 2408,
-  "bytes": 95032
+  "dreiecke": 2777,
+  "bytes": 110428
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_hinten",
-  "dreiecke": 1096,
-  "bytes": 62112
+  "dreiecke": 2320,
+  "bytes": 107940
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_hinten_verwittert",
-  "dreiecke": 1096,
-  "bytes": 62176
+  "dreiecke": 1844,
+  "bytes": 91692
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_hinten_beschaedigt",
-  "dreiecke": 2240,
-  "bytes": 89960
+  "dreiecke": 3121,
+  "bytes": 124992
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ende_1x3_hinten_zerstoert",
-  "dreiecke": 2408,
-  "bytes": 95044
+  "dreiecke": 2777,
+  "bytes": 110444
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_mitte",
-  "dreiecke": 1220,
-  "bytes": 71724
+  "dreiecke": 2072,
+  "bytes": 104396
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_mitte_verwittert",
-  "dreiecke": 1220,
-  "bytes": 71792
+  "dreiecke": 2104,
+  "bytes": 105580
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_mitte_beschaedigt",
-  "dreiecke": 2260,
-  "bytes": 94032
+  "dreiecke": 3129,
+  "bytes": 128736
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_mitte_zerstoert",
-  "dreiecke": 2260,
-  "bytes": 91836
+  "dreiecke": 3129,
+  "bytes": 126552
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_vorn",
-  "dreiecke": 2196,
-  "bytes": 105988
+  "dreiecke": 3740,
+  "bytes": 161660
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_vorn_verwittert",
-  "dreiecke": 1820,
-  "bytes": 91672
+  "dreiecke": 3257,
+  "bytes": 145060
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_vorn_beschaedigt",
-  "dreiecke": 3796,
-  "bytes": 134592
+  "dreiecke": 5258,
+  "bytes": 189232
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_vorn_zerstoert",
-  "dreiecke": 3796,
-  "bytes": 132396
+  "dreiecke": 5256,
+  "bytes": 186816
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_hinten",
-  "dreiecke": 788,
-  "bytes": 58736
+  "dreiecke": 548,
+  "bytes": 47848
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_hinten_verwittert",
-  "dreiecke": 788,
-  "bytes": 58804
+  "dreiecke": 548,
+  "bytes": 47904
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_hinten_beschaedigt",
-  "dreiecke": 916,
-  "bytes": 60876
+  "dreiecke": 676,
+  "bytes": 49972
  },
  {
   "name": "ls_block_zaun_wellblech_gruen_ecke_1x3_hinten_zerstoert",
-  "dreiecke": 916,
-  "bytes": 58676
+  "dreiecke": 676,
+  "bytes": 47796
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte",
+  "dreiecke": 5120,
+  "bytes": 224144
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_verwittert",
+  "dreiecke": 7699,
+  "bytes": 291216
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_beschaedigt",
+  "dreiecke": 6140,
+  "bytes": 239460
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_mitte_zerstoert",
+  "dreiecke": 6941,
+  "bytes": 220280
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn",
+  "dreiecke": 5120,
+  "bytes": 224100
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_verwittert",
+  "dreiecke": 7699,
+  "bytes": 291176
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_beschaedigt",
+  "dreiecke": 6140,
+  "bytes": 239428
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_vorn_zerstoert",
+  "dreiecke": 6941,
+  "bytes": 220252
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten",
+  "dreiecke": 5120,
+  "bytes": 224132
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_verwittert",
+  "dreiecke": 7699,
+  "bytes": 291208
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_beschaedigt",
+  "dreiecke": 6140,
+  "bytes": 239460
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x2_hinten_zerstoert",
+  "dreiecke": 6941,
+  "bytes": 220280
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte",
+  "dreiecke": 3200,
+  "bytes": 118884
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_verwittert",
+  "dreiecke": 2434,
+  "bytes": 103952
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_beschaedigt",
+  "dreiecke": 2709,
+  "bytes": 103112
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_mitte_zerstoert",
+  "dreiecke": 2487,
+  "bytes": 92004
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn",
+  "dreiecke": 3200,
+  "bytes": 118848
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_verwittert",
+  "dreiecke": 2434,
+  "bytes": 103916
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_beschaedigt",
+  "dreiecke": 2709,
+  "bytes": 103076
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_vorn_zerstoert",
+  "dreiecke": 2487,
+  "bytes": 91992
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten",
+  "dreiecke": 3200,
+  "bytes": 118876
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_verwittert",
+  "dreiecke": 2434,
+  "bytes": 103952
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_beschaedigt",
+  "dreiecke": 2709,
+  "bytes": 103108
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x2_hinten_zerstoert",
+  "dreiecke": 2487,
+  "bytes": 92020
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_mitte",
+  "dreiecke": 1424,
+  "bytes": 72720
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_mitte_verwittert",
+  "dreiecke": 3216,
+  "bytes": 124520
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_mitte_beschaedigt",
+  "dreiecke": 6096,
+  "bytes": 188152
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_mitte_zerstoert",
+  "dreiecke": 2259,
+  "bytes": 91400
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_vorn",
+  "dreiecke": 1424,
+  "bytes": 72692
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_vorn_verwittert",
+  "dreiecke": 3216,
+  "bytes": 124488
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_vorn_beschaedigt",
+  "dreiecke": 6096,
+  "bytes": 188120
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_vorn_zerstoert",
+  "dreiecke": 2259,
+  "bytes": 91376
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_hinten",
+  "dreiecke": 1424,
+  "bytes": 72716
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_hinten_verwittert",
+  "dreiecke": 3216,
+  "bytes": 124516
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_hinten_beschaedigt",
+  "dreiecke": 6096,
+  "bytes": 188148
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x2_hinten_zerstoert",
+  "dreiecke": 2259,
+  "bytes": 91412
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte",
+  "dreiecke": 2460,
+  "bytes": 106628
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_verwittert",
+  "dreiecke": 2461,
+  "bytes": 107980
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_beschaedigt",
+  "dreiecke": 2519,
+  "bytes": 104176
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_mitte_zerstoert",
+  "dreiecke": 2520,
+  "bytes": 102576
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn",
+  "dreiecke": 2464,
+  "bytes": 108796
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_verwittert",
+  "dreiecke": 4734,
+  "bytes": 182284
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_beschaedigt",
+  "dreiecke": 4398,
+  "bytes": 156032
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_vorn_zerstoert",
+  "dreiecke": 4580,
+  "bytes": 157848
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten",
+  "dreiecke": 506,
+  "bytes": 41020
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_verwittert",
+  "dreiecke": 506,
+  "bytes": 41100
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_beschaedigt",
+  "dreiecke": 564,
+  "bytes": 42440
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x2_hinten_zerstoert",
+  "dreiecke": 564,
+  "bytes": 40716
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte",
+  "dreiecke": 4728,
+  "bytes": 181612
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_verwittert",
+  "dreiecke": 6130,
+  "bytes": 239232
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_beschaedigt",
+  "dreiecke": 5687,
+  "bytes": 202024
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_mitte_zerstoert",
+  "dreiecke": 6828,
+  "bytes": 222952
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn",
+  "dreiecke": 4728,
+  "bytes": 181576
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_verwittert",
+  "dreiecke": 6130,
+  "bytes": 239200
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_beschaedigt",
+  "dreiecke": 5687,
+  "bytes": 201996
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_vorn_zerstoert",
+  "dreiecke": 6828,
+  "bytes": 222936
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten",
+  "dreiecke": 4728,
+  "bytes": 181608
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_verwittert",
+  "dreiecke": 6130,
+  "bytes": 239232
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_beschaedigt",
+  "dreiecke": 5687,
+  "bytes": 202028
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_2x3_hinten_zerstoert",
+  "dreiecke": 6828,
+  "bytes": 222952
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte",
+  "dreiecke": 2122,
+  "bytes": 98912
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_verwittert",
+  "dreiecke": 1811,
+  "bytes": 88804
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_beschaedigt",
+  "dreiecke": 2829,
+  "bytes": 108128
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_mitte_zerstoert",
+  "dreiecke": 4562,
+  "bytes": 162240
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn",
+  "dreiecke": 2122,
+  "bytes": 98880
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_verwittert",
+  "dreiecke": 1811,
+  "bytes": 88776
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_beschaedigt",
+  "dreiecke": 2829,
+  "bytes": 108092
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_vorn_zerstoert",
+  "dreiecke": 4562,
+  "bytes": 162216
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten",
+  "dreiecke": 2122,
+  "bytes": 98908
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_verwittert",
+  "dreiecke": 1811,
+  "bytes": 88804
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_beschaedigt",
+  "dreiecke": 2829,
+  "bytes": 108120
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_gerade_1x3_hinten_zerstoert",
+  "dreiecke": 4562,
+  "bytes": 162232
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_mitte",
+  "dreiecke": 1798,
+  "bytes": 88844
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_mitte_verwittert",
+  "dreiecke": 3464,
+  "bytes": 137000
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_mitte_beschaedigt",
+  "dreiecke": 6344,
+  "bytes": 200632
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_mitte_zerstoert",
+  "dreiecke": 2869,
+  "bytes": 112944
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_vorn",
+  "dreiecke": 1798,
+  "bytes": 88812
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_vorn_verwittert",
+  "dreiecke": 3464,
+  "bytes": 136968
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_vorn_beschaedigt",
+  "dreiecke": 6344,
+  "bytes": 200604
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_vorn_zerstoert",
+  "dreiecke": 2869,
+  "bytes": 112920
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_hinten",
+  "dreiecke": 1798,
+  "bytes": 88844
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_hinten_verwittert",
+  "dreiecke": 3464,
+  "bytes": 136996
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_hinten_beschaedigt",
+  "dreiecke": 6344,
+  "bytes": 200632
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ende_1x3_hinten_zerstoert",
+  "dreiecke": 2869,
+  "bytes": 112944
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte",
+  "dreiecke": 3724,
+  "bytes": 150812
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_verwittert",
+  "dreiecke": 3724,
+  "bytes": 150884
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_beschaedigt",
+  "dreiecke": 3069,
+  "bytes": 128512
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_mitte_zerstoert",
+  "dreiecke": 2887,
+  "bytes": 121584
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn",
+  "dreiecke": 5548,
+  "bytes": 214120
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_verwittert",
+  "dreiecke": 4657,
+  "bytes": 185484
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_beschaedigt",
+  "dreiecke": 5255,
+  "bytes": 188900
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_vorn_zerstoert",
+  "dreiecke": 5548,
+  "bytes": 201000
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten",
+  "dreiecke": 688,
+  "bytes": 50616
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_verwittert",
+  "dreiecke": 688,
+  "bytes": 50692
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_beschaedigt",
+  "dreiecke": 676,
+  "bytes": 51264
+ },
+ {
+  "name": "ls_block_zaun_wellblech_schrott_ecke_1x3_hinten_zerstoert",
+  "dreiecke": 826,
+  "bytes": 52860
  }
 ]
