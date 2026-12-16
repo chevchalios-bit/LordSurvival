@@ -1,0 +1,15 @@
+# Poly Haven CC0-Scans für Türen, Tore, Zäune (Block-Bauer 2, 16.12.2026)
+Lizenz: CC0 (polyhaven.com/license). Geladen über api.polyhaven.com / dl.polyhaven.org, 2K JPG (diff, nor_gl, arm, teils disp).
+Echtmaß (Kachel-Kantenlänge laut Poly Haven „dimensions“):
+| Scan | Kachel | Einsatz |
+|---|---|---|
+| painted_metal_shutter | 2,00 m (31 Lamellen) | Rolltor-Panzer heil (Stahl, Alu umgefärbt, Industrie blau umgefärbt) |
+| rusted_shutter | 1,80 m (23 Lamellen) | Rolltor Industrie verwittert/beschädigt/zerstört |
+| worn_shutter | 1,37 m (29 Lamellen) | Rolltor dunkel |
+| rusty_metal_shutter | 1,90 m (30 Lamellen) | Rolltor Stahl verwittert+ |
+| rusty_metal_sheet | 2,00 m | Führungsschienen, Panzer-Rückseite (verzinkt) |
+| blue_metal_plate | 2,50 m | Blende, Motor (umgefärbt) |
+| metal_plate_02 | 2,00 m | Konsolen, Welle |
+| rusty_metal_02 | 1,00 m | Rost-Überblendung verwittert |
+| corrugated_iron_02, rusty_corrugated_iron, worn_corrugated_iron | 2,7 / 2,0 / 1,8 m | Wellblech-/Schrottzaun (nächste Familie) |
+| rusty_painted_metal, green_metal_rust, metal_plate, container_side, rust_coarse_01 | siehe Poly Haven | Türen/Tore Stahl, Zaunbleche |
