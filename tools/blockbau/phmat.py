@@ -77,12 +77,18 @@ def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, meta
         # Rostanteil = Abstand vom Grau (Saettigung Richtung Orange)
         sat = np.clip(((r[..., 0] - r[..., 2]) - 25) / 70.0, 0, 1)[..., None] * rost
         if rost_flecken > 0:  # nur einzelne grosse Rostflecken (Flaechenanteil ~rost_flecken), nahtlos kachelnd, wie die alten Bloecke
-            g = np.random.default_rng(saat).random((4, 4)).astype(np.float32)
-            g = np.tile(g, (3, 3)); im = Image.fromarray((g * 255).astype(np.uint8)).resize((al.size[0] * 3 // 8 * 3 // 3, al.size[1] * 3 // 8 * 3 // 3), Image.BICUBIC)
-            im = im.resize((al.size[0] * 3, al.size[1] * 3), Image.BICUBIC).filter(ImageFilter.GaussianBlur(al.size[0] / 40))
-            w0, h0 = al.size; f = np.asarray(im, np.float32)[h0:2 * h0, w0:2 * w0]
-            thr = np.quantile(f, 1 - rost_flecken); mk = np.clip((f - thr) / (0.6 * max(f.std(), 1e-3)), 0, 1)[..., None] ** 0.8   # weicher Rand: Fleck laeuft aus
-            sat = np.maximum(sat, 0.75 * mk) * mk          # im Fleck geschlossen rostig, Scan-Struktur bleibt sichtbar
+            rg = np.random.default_rng(saat); N = 256; yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
+            f = np.zeros((N, N), np.float32)
+            for _ in range(int(6 + 10 * rost_flecken)):                 # runde Flecken verschiedener Groesse, nahtlos (Wrap)
+                cx, cy, rad = rg.random(), rg.random(), rg.uniform(0.05, 0.16) * (0.7 + rost_flecken)
+                for ox in (-1, 0, 1):
+                    for oy in (-1, 0, 1):
+                        f += np.exp(-(((xx - cx - ox) ** 2) * rg.uniform(0.8, 1.25) + (yy - cy - oy) ** 2) / (2 * rad * rad))
+            rau = np.asarray(Image.fromarray((rg.random((32, 32)) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
+            f = f + 0.35 * (rau - 0.5)                                    # unregelmaessiger Rand
+            f = np.asarray(Image.fromarray(np.clip(f / max(f.max(), 1e-3) * 255, 0, 255).astype(np.uint8)).resize(al.size, Image.BICUBIC), np.float32)
+            thr = np.quantile(f, 1 - rost_flecken); mk = np.clip((f - thr) / (0.6 * max(f.std(), 1e-3)), 0, 1)[..., None] ** 0.8   # weicher Rand
+            sat = mk * (0.65 + 0.35 * np.clip(sat / max(rost, 1e-3), 0, 1))   # runde wolkige Flecken (keine Scan-Laeufer), Scan-Struktur nur als Koernung
         if rost_farbe is not None: r = r * np.array(rost_farbe, np.float32)   # Rostton z. B. orange-braun wie alt
         a = a * (1 - sat) + r * sat
         o[..., 1:2] = o[..., 1:2] * (1 - sat) + rr[..., 1:2] * sat
