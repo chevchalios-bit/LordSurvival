@@ -79,24 +79,38 @@ def blechfarbe(farbe, zust):
     A = A * (1 - 0.05 * st - 0.10 * st * np.clip((lauf - 0.55) * 2.5, 0, 1))[..., None]        # Schmutzfahnen gefaelleabwaerts
     rost = np.zeros((n, n), np.float32)
     rng = np.random.default_rng(8103)
+    n1 = P._noise(8106, n, n, 90, 90) - 0.5; n2 = P._noise(8107, n, n, 34, 34) - 0.5
     for j in range(13):
         for z in SCHRAUB_Z:
             w = rng.random()
-            if w > 0.25 + 0.75 * L: continue
-            du = (u - j / 13 + 0.5) % 1.0 - 0.5; dz = v - z
-            r = 0.011 + 0.011 * L * rng.uniform(0.6, 1.2)
-            hof = np.clip((r - np.hypot(du, dz) + 0.006 * (fein - 0.5) * 2) / 0.005, 0, 1)
-            ln = (0.03 + 0.17 * rng.random()) * L
-            t = np.clip(dz / max(ln, 1e-3), 0, 1)
-            fahne = np.clip((0.0075 * (1 - 0.6 * t) - np.abs(du + 0.004 * (korn - 0.5))) / 0.003, 0, 1) * (dz > 0) * (dz < ln) * (1 - t) ** 0.5
-            rost = np.maximum(rost, np.maximum(hof, fahne * (0.55 + 0.45 * L)))
-    saum = 0.008 + 0.016 * L + 0.022 * L * P._noise(8104, n, n, 70, 1) ** 2 + 0.008 * (fein - 0.5)     # Traufkante
-    rost = np.maximum(rost, np.clip((v - (0.975 - saum)) / 0.006, 0, 1) * (v < 0.995))
-    rost = np.maximum(rost, np.clip((0.013 + 0.004 - v) / 0.004, 0, 1) * np.clip(korn * 2.2 - 0.9 + L, 0, 1))  # Tropfkante
+            if w > 0.2 + 0.7 * L: continue
+            gr = rng.choice((0.35, 0.6, 1.0, 1.5), p=(0.3, 0.3, 0.28, 0.12))        # viele klein, wenige gross
+            du = (u - j / 13 + 0.5) % 1.0 - 0.5 + 0.022 * n2 + 0.010 * n1; dz = v - z + 0.026 * n1 * gr
+            r = (0.008 + 0.010 * L) * gr
+            off = rng.uniform(-0.6, 0.6) * r
+            d_ = np.hypot((du - off) * rng.uniform(0.9, 1.7), (dz - 0.5 * r) * np.where(dz > 0, rng.uniform(0.45, 0.75), 1.5))
+            hof = np.clip((r - d_ + 0.022 * n1 * gr + 0.010 * (fein - 0.5)) / 0.004, 0, 1) * rng.uniform(0.55, 1.0)
+            rost = np.maximum(rost, hof)
+            for _ in range(int(rng.integers(0, 3))):                                  # 0..2 duenne, krumme Laeufer
+                ln = (0.02 + 0.24 * rng.random() ** 1.6) * L; vers = rng.uniform(-0.8, 0.8) * r
+                t = np.clip(dz / max(ln, 1e-3), 0, 1)
+                br = (0.0022 + 0.0042 * rng.random() * gr) * (1 - 0.7 * t)
+                fahne = np.clip((br - np.abs(du - vers + 0.012 * n2 * t)) / 0.0022, 0, 1) * (dz > 0) * (dz < ln) * (1 - t) ** 0.4
+                rost = np.maximum(rost, fahne * rng.uniform(0.45, 0.9))
+    lage = P._noise(8104, n, n, 11, 1); klein = P._noise(8108, n, n, 41, 1)          # entlang u: Nester und blanke Abschnitte
+    da = np.clip((0.65 * lage + 0.35 * klein - (0.56 - 0.16 * L)) / 0.10, 0, 1)
+    saum = (0.004 + 0.045 * L * P._noise(8109, n, n, 57, 1) ** 2.2) * da + 0.022 * n1 * (da > 0.05)
+    rost = np.maximum(rost, np.clip((v - (0.977 - saum)) / 0.005, 0, 1) * (v < 0.995) * da * np.clip(0.55 + 2.2 * (korn - 0.35), 0, 1))
+    zunge = np.clip((P._noise(8110, n, n, 120, 1) - 0.72) / 0.12, 0, 1)                # einzelne Laeufer in die Traufe
+    zl = 0.03 + 0.11 * L * P._noise(8111, n, n, 120, 1)
+    rost = np.maximum(rost, zunge * da * np.clip(1 - (0.97 - v) / zl, 0, 1) * (v < 0.975) * 0.8)
+    tda = np.clip((0.6 * P._noise(8112, n, n, 13, 1) + 0.4 * P._noise(8113, n, n, 47, 1) - (0.55 - 0.14 * L)) / 0.09, 0, 1)
+    rost = np.maximum(rost, np.clip((0.017 - v) / 0.004, 0, 1) * tda * np.clip(0.5 + 2.5 * (korn - 0.35), 0, 1))  # Tropfkante
     stoss = np.minimum(np.abs((u - 0.014 + 0.5) % 1.0 - 0.5), np.abs((u - 0.514 + 0.5) % 1.0 - 0.5))
     if st: rost = np.maximum(rost, np.clip((0.0035 + 0.004 * L * korn - stoss) / 0.003, 0, 1) * np.clip(P._noise(8105, n, n, 2, 14) * 2.4 - 1.3 + L, 0, 1))
     rost = np.clip(rost * (0.62 + 0.55 * fein), 0, 0.92)
-    farb = np.array((104, 58, 32), np.float32) * (0.62 + 0.75 * korn)[..., None]
+    ton = np.clip((P._noise(8114, n, n, 23, 23) - 0.5) * 2.4 + (korn - 0.5) * 0.9 + 0.45, 0, 1)[..., None]
+    farb = (np.array((52, 32, 23), np.float32) * (1 - ton) + np.array((138, 74, 32), np.float32) * ton) * (0.8 + 0.4 * fein)[..., None]
     A = A * (1 - rost[..., None]) + farb * rost[..., None]
     O[..., 1] = (O[..., 1] + 18 * st) * (1 - rost) + 225 * rost; O[..., 2] = O[..., 2] * (1 - 0.3 * st / 3) * (1 - 0.85 * rost)
     Nm[..., 0] += (fein - 0.5) * 50 * rost; Nm[..., 1] += (korn - 0.5) * 40 * rost
@@ -144,7 +158,10 @@ def schraube(R, p, zust, r=0.010, achse=(0, 1, 0)):
         R.poly(mat("kante", zust), [p + a * 0.0012 + r * 1.9 * (math.cos(i * math.pi / 4) * u + math.sin(i * math.pi / 4) * v) for i in range(8)], hint=a)
         R.tri(mat("kante", zust), p + a * 0.0014 + (-r, -r, 0), p + a * 0.0014 + (r, -r, 0), p + a * 0.0014 + (0.002, -r - 0.012 * ZNR[zust] - 0.008, 0), hint=a)
     elif ZNR[zust]:
-        R.poly(mat("kante", zust), [p + a * 0.0012 + r * 1.85 * (math.cos(i * math.pi / 4) * u + math.sin(i * math.pi / 4) * v) for i in range(8)], hint=a)
+        h = math.sin(p[0] * 911.7 + p[2] * 377.3) * 43758.5; h -= math.floor(h)           # je Schraube anders, ohne Zufallsstrom
+        if h < 0.65:
+            R.poly(mat("kante", zust), [p + a * 0.0012 + r * (1.05 + 1.15 * abs(math.sin(h * 57 + i * 2.4))) * (math.cos(i * math.pi / 3.5) * u + math.sin(i * math.pi / 3.5) * v)
+                                        for i in range(7)], hint=a)
     R.poly(mat("dichtung", zust), [p + a * 0.002 + r * 1.5 * (math.cos(i * math.pi / 3) * u + math.sin(i * math.pi / 3) * v) for i in range(6)], hint=a)
     V4.rohr(R, mat("stuetze", zust), p + a * 0.002, p + a * 0.011, r, 6)
 
@@ -540,29 +557,30 @@ def querschnitte(profil):
     return [rund_eck(-0.05, 0.05, -0.0045, 0.0045, 3), rund_eck(-0.05, 0.05, -0.05, -0.039, 3), rund_eck(-0.05, 0.05, 0.039, 0.05, 3)]
 
 
-def stauchfalte(R, m, rostm, profil, yb, th, rb, ri):
+def stauchfalte(R, m, rostm, dunkel, profil, yb, th, rb, ri):
     """Bogen um th (rad) in Richtung ri (x, z): Innenseite wirft zwei Falten, Flanken beulen aus. Rueckgabe: Endpunkt der Achse."""
     d = np.array((ri[0], 0.0, ri[1])); e = np.array((-ri[1], 0.0, ri[0])); up = np.array((0.0, 1.0, 0.0))
     def achse(phi): return up * yb + d * rb * (1 - math.cos(phi)) + up * rb * math.sin(phi)
-    nt = 12
+    nt = 16
     for um in querschnitte(profil):
         amax = max(abs(x * d[0] + z * d[2]) for x, z in um); bmax = max(abs(x * e[0] + z * e[2]) for x, z in um)
         ringe = []
         for i in range(nt + 1):
             t = i / nt; phi = th * t; A = achse(phi); innen = d * math.cos(phi) - up * math.sin(phi); ring = []
             for x, z in um:
-                p = np.array((x, 0.0, z)); a = float(p @ d); b = float(p @ e); an = max(a, 0.0) / max(amax, 0.03); bn = b / max(bmax, 0.03)
-                falte = 0.017 * math.exp(-((t - 0.26) / 0.13) ** 2) - 0.022 * math.exp(-((t - 0.52) / 0.10) ** 2) + 0.014 * math.exp(-((t - 0.78) / 0.12) ** 2)
-                bauch = 0.022 * (1 - an) * math.sin(math.pi * t) * bn
-                ring.append(A + innen * (a + falte * an) + e * (b + bauch))
+                p = np.array((x, 0.0, z)); a = float(p @ d); b = float(p @ e); an = (max(a, 0.0) / max(amax, 0.03)) ** 0.3; bn = b / max(bmax, 0.03)
+                falte = 0.036 * math.exp(-((t - 0.24) / 0.15) ** 2) - 0.026 * math.exp(-((t - 0.52) / 0.11) ** 2) + 0.030 * math.exp(-((t - 0.80) / 0.14) ** 2)
+                bauch = 0.034 * (1 - 0.6 * an) * math.sin(math.pi * t) * bn
+                f = falte * 9.0 * (0.45 + 0.55 * an)                                 # Wulstkragen: Querschnitt weitet/schnuert, keine Spitzen
+                ring.append(A + innen * (a * (1 + f)) + e * (b * (1 + 0.8 * f) + 0.3 * bauch))
             ringe.append(ring)
         for i in range(nt):
             for j in range(len(um)):
                 k_ = (j + 1) % len(um); q = [ringe[i][j], ringe[i][k_], ringe[i + 1][k_], ringe[i + 1][j]]
                 mitte = sum(q) / 4; h = mitte - achse(th * (i + 0.5) / nt)
-                stoff = rostm if i in (5, 6) and float(h @ d) > 0.02 else m
+                stoff = dunkel if i in (7, 8) and float(h @ d) > 0.005 else rostm if 3 <= i <= 12 and (float(h @ d) > 0.025 or (i * 5 + j) % 4 == 0) else m
                 for tri in ((0, 1, 2), (0, 2, 3)):
-                    R.tri(stoff, *[q[n_] for n_ in tri], hint=h, uvs=[((j + (n_ in (1, 2))) * 0.02, yb + 0.01 * (i + (n_ in (2, 3)))) for n_ in tri])
+                    R.tri(stoff, *[q[n_] for n_ in tri], hint=h, uvs=[((j + (n_ in (1, 2))) * 0.026, yb + 0.013 * (i + (n_ in (2, 3)))) for n_ in tri])
     return achse(th)
 
 
@@ -585,9 +603,9 @@ def baue_stuetze(k, profil, basis, kopf, form):
             z = 0.0 if profil == "rund" else rng.uniform(0.036, 0.046) if profil == "ipe" else rng.uniform(0.042, 0.05)
             R.quad(mat("kante", zust), (sx * r, y, z), (sx * r, y + L, z), (sx * r, y + L * 0.7, z + 0.006), (sx * r, y + L * 0.2, z + 0.005), hint=(sx, 0, 0))
     if form == "abgeknickt":
-        yb = 2.22; th = math.radians(62); rb = 0.10; ri = (math.sqrt(0.5), math.sqrt(0.5))
+        yb = 2.18; th = math.radians(62); rb = 0.14; ri = (math.sqrt(0.5), math.sqrt(0.5))
         unten(yb); abplatzer(yb - 0.1)
-        ende = stauchfalte(R, m, mat("kante", zust), profil, yb, th, rb, ri)
+        ende = stauchfalte(R, m, mat("kante", zust), mat("dichtung", zust), profil, yb, th, rb, ri)
         L = H - 0.012 - yb - rb * th
         mk = R.mark(); schaft(R, m, profil, 0.0, L); naht(R, mat("stahl", zust), profil, L - 0.010); kopfteile(R, zust, basis, kopf, L, fehl=True)
         M = P.dreh_y(math.radians(45)) @ P.dreh_x(th) @ P.dreh_y(math.radians(-45))
