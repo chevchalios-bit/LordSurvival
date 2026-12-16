@@ -46,7 +46,7 @@ P = dict(
     felge_zoll=17.0,
     felge_breite=0.229,     # 9 Zoll
     profil_teilung=20,      # Profilblöcke je Umlauf
-    profil_tiefe=0.066,
+    profil_tiefe=0.032,        # echte Profiltiefe ~1,25 Zoll
     federweg=0.34,          # Gesamtfederweg am Rad
     ausfeder_anteil=0.55,   # Anteil Ausfederweg in Ruhelage
     vorn_ueberhang=0.40,     # Karosserie-Nase vor der Vorderachse (Reifen steht vor)
@@ -266,9 +266,9 @@ def gen_material_tex(name, n, wear, seed):
         chip = np.clip((T.fbm(9, 5) + T.noise(80) * 0.3 - (2.2 - 2.2 * wear)) * 3, 0, 1) if wear > 0 else 0 * one
         base = mixc(base, mixc(np.broadcast_to(srgb((110, 110, 112)), (n, n, 3)), rust_c, np.clip(rust_m * 2, 0, 1)), chip)
         rough = lerp(rough, 0.8, chip); metal = lerp(metal, 0.5, chip); h -= chip * 0.5
-    elif name == 'gummi':
+    elif name in ('gummi', 'gummi_tief'):     # gummi_tief = Karkasse in den Profillücken (dunkler)
         tile = 0.35
-        base = np.broadcast_to(srgb((17, 17, 18)), (n, n, 3)).copy() * (1 + 0.06 * T.fbm(10, 4))[..., None]
+        base = np.broadcast_to(srgb((10, 10, 11) if name == 'gummi_tief' else (17, 17, 18)), (n, n, 3)).copy() * (1 + 0.06 * T.fbm(10, 4))[..., None]
         rough = 0.80 + 0.04 * T.noise(60); metal = 0 * one; h = T.noise(400) * 0.03 + T.fbm(30, 3) * 0.03
         fade = wear * 0.9
         base = base * (1 + 1.6 * fade * np.clip(T.fbm(4, 4) * 0.5 + 0.7, 0, 1))[..., None]
@@ -350,7 +350,7 @@ def gen_material_tex(name, n, wear, seed):
     orm = np.stack([ao, rough, metal], -1)
     return base.astype(np.float32), nrm.astype(np.float32), orm.astype(np.float32), tile
 
-TEX_MATS = ['stahl_roh', 'alu_blech', 'lack_weiss', 'pulver_schwarz', 'gummi', 'alu_guss', 'guss_dunkel', 'chrom',
+TEX_MATS = ['stahl_roh', 'alu_blech', 'lack_weiss', 'pulver_schwarz', 'gummi', 'gummi_tief', 'alu_guss', 'guss_dunkel', 'chrom',
             'eloxal_rot', 'eloxal_blau', 'leder_braun', 'leder_gruen', 'leder_schwarz', 'stoff_schwarz', 'gurt', 'kunststoff_schwarz', 'kuehlernetz']
 TILE = {}
 WEAR = {'heil': 0.0, 'verwittert': 0.35, 'beschaedigt': 0.6, 'wrack': 1.0}
@@ -914,7 +914,7 @@ def prof_at(half, s_arr, s):
     t = (s - s_arr[i]) / (s_arr[i + 1] - s_arr[i])
     x = lerp(half[i][0], half[i + 1][0], t); r = lerp(half[i][1], half[i + 1][1], t)
     dx = half[i + 1][0] - half[i][0]; dr = half[i + 1][1] - half[i][1]; l = math.hypot(dx, dr)
-    return x, r, dr / l, -dx / l      # Normale nach außen
+    return x, r, -dr / l, dx / l      # Normale nach außen (Fehler bis v8: zeigte nach innen, Stollen steckten in der Karkasse)
 
 def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
     """Reifen mit echtem Profil. axis_out: Radachse nach außen. flat>0: platter Reifen (m Einsinken)."""
@@ -923,11 +923,11 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
     # Karkasse (Lathe)
     full = [(-x, r) for (x, r) in reversed(half)] + [(x, r) for (x, r) in half[1:]]
     full_ra = [(r, x) for (x, r) in full]
-    segs = 36
+    segs = 32
     def place(x, r, ang):
         return c + ax * x + (up * math.cos(ang) + fwd * math.sin(ang)) * r
     b = p_lathe(full_ra, c, ax, segs=segs, twist=up)
-    teil.add(b, mat, uv='keep')
+    teil.add(b, 'gummi_tief' if mat == 'gummi' else mat, uv='keep')   # Karkasse/Lücken dunkler als die Stollen → Profiltiefe sichtbar
     # Profilblöcke
     Np = P['profil_teilung']; dph = 2 * math.pi / Np
     Rc = R - H
@@ -937,12 +937,13 @@ def build_tire(teil, c, axis_out, mat='gummi', flat=0.0, seed=0):
     s_sh = s_sh or 0.2
     def hgt(s):
         if s <= s_sh: return H
-        return lerp(H, 0.022, sstep(s_sh + 0.05, s_sh + 0.17, s))
+        return lerp(H, 0.014, sstep(s_sh + 0.05, s_sh + 0.17, s))
     lugs = []   # (s0, s1, ph0, ph1, skew, hscale)
     # Grobes Sumpfprofil: wenige große Blöcke, breite tiefe Lücken (~45 % Hohlraum), Schulterblöcke schräg
-    lugs.append((0.010, 0.072, 0.06, 0.46, 0.04, 1.0))          # Mittelblock (zwei versetzte Reihen)
-    lugs.append((0.084, s_sh + 0.095, 0.54, 0.94, 0.06, 1.0))   # Schulterblock, über die Schulter gezogen
-    lugs.append((s_sh + 0.060, s_sh + 0.190, 0.10, 0.42, 0.0, 1.0))  # Flankenstollen
+    # Sumpfprofil: Blöcke ~30 % des Umfangs je Reihe, dazwischen breite tiefe Lücken (Fotos)
+    lugs.append((0.010, 0.074, 0.08, 0.37, 0.04, 1.0))          # Mittelblock (zwei versetzte Reihen)
+    lugs.append((0.088, s_sh + 0.095, 0.56, 0.87, 0.06, 1.0))   # Schulterblock, über die Schulter gezogen
+    lugs.append((s_sh + 0.060, s_sh + 0.190, 0.12, 0.40, 0.0, 1.0))  # Flankenstollen
     rng = random.Random(seed)
     bb = bm_new(uv=True); uvl = bb.loops.layers.uv['uv']
     def P3(s_signed, ph, h):
@@ -1363,7 +1364,7 @@ def build_body(variant):
             door.add(p_tube(hp - V((0, 0, 0.035)), hp + V((0, 0, 0.035)), 0.009, 10), 'chrom')
         lp = V((s * (x_side + 0.01), dr + 0.04 + 0.40 * (G['z_tuer'] - (db + G['z_tuer']) / 2 - 0.05), (db + G['z_tuer']) / 2 + 0.05))
         door.add(p_box(lp, (0.02, 0.05, 0.02), bevel=0.005), 'pulver_schwarz')
-        for (y, z) in sample_poly(d_out, 0.15, inset=0.016):
+        for (y, z) in sample_poly(d_out, 0.20, inset=0.016):
             xx = s * (x_side + 0.004 + th / 2 + 0.0005) - s * 0.03 * sstep(G['z_tuer'] - 0.25, zb, z)
             T('Karosserie_Nieten').add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss') if False else door.add(p_rivet(V((xx, y, z)), V((s, 0, 0))), 'alu_guss')
         if variant in ('beschaedigt', 'wrack'):
@@ -1433,6 +1434,19 @@ def build_body(variant):
             lb, _ = p_surface(liner, 20, 2, 0.002)
             kar.add(lb, 'pulver_schwarz')
     rk = P['rohr_klein'] / 2
+    # Hinterer Kotflügel (Fotos): breite Wölbung über dem Hinterrad, unten schwarz, Rad taucht darunter
+    Rf = G['R'] + 0.13
+    a_lo = math.asin(max(-1, min(1, (G['zf'] + 0.20 - G['R']) / Rf)))
+    for s in (1, -1):
+        for (rad_, mat_, dz) in ((Rf, 'karosserie', 0.0), (Rf - 0.006, 'pulver_schwarz', 0.0)):
+            def flare(u, v, s=s, rad_=rad_):
+                a = lerp(a_lo, math.pi - a_lo, u)                   # vorn unten → über das Rad → hinten unten
+                w = 0.17 * math.sin(lerp(0.15, math.pi - 0.15, u)) ** 0.5   # Ausstellung oben am breitesten
+                x = s * (x_side - 0.02 + (w + 0.02) * v)
+                rr = rad_ - 0.05 * v ** 3                           # Außenkante nach unten gerollt
+                return V((x, G['yR'] + rr * math.cos(a), G['R'] + rr * math.sin(a)))
+            fb_, _ = p_surface(flare, 18, 4, 0.002)
+            kar.add(fb_, mat_)
     # Griffleiter an der B-Säule (Fotos): Parallelholm hinter der Säule mit 4 Sprossen
     for sfx in ('r', 'l'):
         hb, bt = NODES['HB.' + sfx], NODES['BT.' + sfx]
@@ -2124,7 +2138,17 @@ def render_setup(samples, hdri=None):
     nt = w.node_tree; bg = nt.nodes['Background']
     if hdri and os.path.exists(hdri):
         env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(hdri)
-        nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.05 if STUDIO[0] else 1.0
+        nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.35 if STUDIO[0] else 1.0
+        if STUDIO[0]:   # Hintergrund für die Kamera dunkel, Spiegelungen (Felgen, Lack) bekommen die Umgebung
+            lp = nt.nodes.new('ShaderNodeLightPath'); bk = nt.nodes.new('ShaderNodeBackground'); mx = nt.nodes.new('ShaderNodeMixShader')
+            bk.inputs['Color'].default_value = (0.006, 0.006, 0.007, 1)
+            out = nt.nodes['World Output']
+            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.6
+            nt.links.new(env.outputs['Color'], bg2.inputs['Color'])
+            mg = nt.nodes.new('ShaderNodeMixShader')            # Spiegelungen heller (Werkstattfotos mit Softboxen)
+            nt.links.new(lp.outputs['Is Glossy Ray'], mg.inputs[0]); nt.links.new(bg.outputs[0], mg.inputs[1]); nt.links.new(bg2.outputs[0], mg.inputs[2])
+            nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); nt.links.new(mg.outputs[0], mx.inputs[1]); nt.links.new(bk.outputs[0], mx.inputs[2])
+            nt.links.new(mx.outputs[0], out.inputs['Surface'])
     else:
         sky = nt.nodes.new('ShaderNodeTexSky')
         nt.links.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.3
@@ -2142,7 +2166,7 @@ def render_setup(samples, hdri=None):
     bs.inputs['Roughness'].default_value = 0.8
     g.data.materials.append(gm)
     if STUDIO[0]:   # Fotostudio: großes Softbox-Licht oben vorn, Gegenlicht hinten, schwache Aufhellung
-        for (pos, en, sz) in ((V((-3.5, 3.5, 5.0)), 900, 5), (V((0.5, -5.0, 4.0)), 600, 3), (V((5, 2, 2)), 120, 3)):
+        for (pos, en, sz) in ((V((-3.5, 3.5, 5.0)), 900, 5), (V((0.5, -5.0, 4.0)), 600, 3), (V((5, 2, 2)), 120, 3), (V((-6.5, 0.5, 1.3)), 450, 4)):
             l = bpy.data.objects.new('Flaeche', bpy.data.lights.new('Flaeche', 'AREA')); sc.collection.objects.link(l)
             l.data.energy = en; l.data.size = sz; l.location = pos
             l.rotation_euler = (V((0, 0, 0.9)) - pos).to_track_quat('-Z', 'Y').to_euler()
