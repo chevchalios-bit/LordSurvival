@@ -48,6 +48,7 @@ Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, B
 - wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
 - wb48_haufen_steiler (Haufen an der Wand steiler, Übersicht + Seite)
 - wb49_verfall_v2_v1_v0 (Verfallsstufen mit demselben Bruch: links mittel, Mitte leicht, rechts heil)
+- wb51_holz_bretter, wb52_holz_duenn_halt (dünne Holzwand 4 cm, Dynamit: Bretter reißen verschieden weit, einzelne Randbretter halten; seit 73fceb54 trägt ein Blockboden über dem Loch des unteren Nachbarn nicht mehr, keine schwebenden Brettstummel. Selbstnote dünne Holzwand 7,5. Offen: helle Linie an Reihenfugen der Vorschau-Platten im Streiflicht, Ursache noch nicht geprüft)
 
 ## Tests
 - Neu 16.12. 11 Uhr: `Structure.Verfallen(stufe, seed)` (Stufe 1 Schlagspuren außen, Stufe 2 Wandlöcher + Haufen), `WandBruchZuruecksetzen` beim Laden. Test „Verfallsstufen“: Ziegel/Beton, nur von außen, Seed gleich → Netz gleich, anderer Seed verschieden, Zurücksetzen + Wiederholung gleich. Schnittstelle: docs/qs/WANDBRUCH_SCHNITTSTELLE.md.
