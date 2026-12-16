@@ -24,7 +24,7 @@ P.ZT = 0.40                                   # alte Zarge war 0,47-0,54 tief: w
 P.LAGEN.update({"vorn": 0.25, "hinten": -0.25})     # Baender bleiben in der Zelle
 GRUND = {}
 SITB_TON = (66, 71, 70)
-DT_TON = (60, 67, 56)                         # Doppeltuer 2x2: Blatt am alten Spielbild gemessen (60/63/60 in Sonne), leicht oliv
+DT_TON = (93, 94, 77)                         # Doppeltuer 2x2: Blatt am alten Spielbild gemessen (60/63/60 in Sonne), leicht oliv
 DT_ZARGE = (40, 45, 53)                       # Doppeltuer 2x2: Zarge/Beschlaege anthrazit-blau (gemessen 32/37/43)                       # Sicherheitstuer: am alten Spielbild gemessen (Lord-Regel 19:44: Farbe je Block aus eigenem Bild)
 
 
