@@ -268,3 +268,11 @@ Spielnachweis: `scenes/vorschau/r_beton.tscn` und `r_gross.tscn`; Gegenprobe LS_
 - Beton-Bloecke neu (p18): eine Tafel je Block, Haarfuge 3 mm, 2 Ankerloecher; Fuge/Lochboden aus demselben Scan.
 - Selbstnote Beton 8,5 (Offen: 2-m-Wiederholung auf Abstand schwach sichtbar, Alu-Sohlbank glatt), Stahlbeton 8.
 - Tests NeueBloeckeTest+MusterhausTest 45/45. Release-Leistung offen.
+
+## Nachtrag v29 (16.12.) – Kanten an Blockgrenzen, Schaltafeln (Master v19 Kap. 04d)
+Lord 10:24 (Stahlbeton): "komische Kante" neben und unter dem Fenster. Ursache: der in v27 eingebaute Schalfeld-Stoss (alle 1,5 m, dunkle Linie + anderer Scan-Ausschnitt), nicht die Geometrie. Entfernt; Bretter laufen in Weltkoordinaten durch.
+Nachweis `bilder_wandsets_v3/beton_kanten_400.png` (vorher/nachher, 400 %). Quellenpruefung: keine neuen Quellen. Spielnachweis: `r_gross.tscn`, `r_beton.tscn`, `r_klinker.tscn`.
+- Beton: `beton_sicht.gdshader` (Welt: Tafeln 2,5 x 1,25 m, Fuge nur dort, 4 Ankerloecher je Tafel, Ausschnitt/Helligkeit je Tafel); p18-Bloecke ohne Fuge und Lochgeometrie.
+- Alu-Sohlbank matt (Rauheit 0,52, leichtes Schmutzrauschen).
+- Klinker: Haarlinie in Grenzsteinen (beide Haelften verschieden tief) in p21 behoben.
+- Offen: Release-Leistungsmessung.

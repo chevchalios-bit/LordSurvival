@@ -244,7 +244,9 @@ def klinker_relief(m, D, rng, remF, remT, y0, y1, hint_layer=True):
                 ex0, ex1 = (qx0 - 0.003 if gr_l else max(qx0, -0.4994)), (qx1 + 0.003 if gr_r else min(qx1, 0.4994))       # Schnittseite ueber die Grenze hinaus: Fase liegt im Nachbarn, keine Kerbe an der Naht
                 m._u0 = (ex0 - xo) / BRICK_L if (gr_l or gr_r) else 0.0
                 m._stone = (int(round((xo + 0.75 - off) / 0.25)), i) if not WIN_ON[0] else None
-                m.box(mt, ex0, ex1, qy0 + rng.normal(0, 0.0004), qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + 0.0015 * (rng.random() - 0.5), ch=0.0012 + 0.0022 * rng.random() ** 2, col=False)
+                jy, jz, fase = rng.normal(0, 0.0004), 0.0015 * (rng.random() - 0.5), 0.0012 + 0.0022 * rng.random() ** 2
+                if gr_l or gr_r: jy, jz, fase, dz = 0.0, 0.0, 0.0018, ((i * 7) % 5 - 2) * 0.001      # beide Haelften eines Grenzsteins exakt gleich tief (nur nach Lage): keine Stufe, keine Haarlinie
+                m.box(mt, ex0, ex1, qy0 + jy, qy1, ZC - 0.014 + dz, 0.5 - 0.0015 + dz + jz, ch=fase, col=False)
                 m._u0 = 0.0; m._stone = None
 
 

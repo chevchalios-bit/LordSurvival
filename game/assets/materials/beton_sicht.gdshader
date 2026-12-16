@@ -1,0 +1,59 @@
+// Sichtbeton (Beton-Wandset, Lords Wahl 16.12.: Poly Haven concrete_wall_006, CC0), komplett in WELTkoordinaten:
+// Schaltafeln 2,50 x 1,25 m, Haarfuge nur an Tafelgrenzen, je Tafel anderer Scan-Ausschnitt und +-4 % Helligkeit, 4 Ankerloecher je Tafel (0,30 m vom Rand).
+shader_type spatial;
+uniform sampler2D alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D arm : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float mass = 2.0;
+varying vec3 wpos;
+varying vec3 wnrm;
+
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec3 n = abs(NORMAL);
+	vec3 wn = abs(wnrm);
+	// Tangenten passend zur Weltabbildung (u = waagrecht, v = nach unten)
+	vec3 wt = wn.x > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+	vec3 wb = wn.y > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, -1.0, 0.0);
+	mat3 inv = inverse(mat3(MODEL_MATRIX));
+	TANGENT = normalize(inv * wt);
+	BINORMAL = normalize(inv * wb);
+}
+
+void fragment() {
+	vec3 an = abs(wnrm);
+	vec2 wm = an.z > 0.5 ? vec2(wpos.x, wpos.y) : (an.x > 0.5 ? vec2(wpos.z, wpos.y) : vec2(wpos.x, wpos.z));
+	vec2 tafel = vec2(2.5, 1.25);
+	vec2 q = (wm + vec2(0.35, 0.0)) / tafel;
+	vec2 id = floor(q), f = fract(q) * tafel;                       // f in Metern innerhalb der Tafel
+	vec2 t = vec2(wm.x, -wm.y) / mass;
+	vec2 tx = dFdx(t), ty = dFdy(t);
+	if (an.y < 0.5) t += vec2(h(id), h(id + 7.0));                  // Laibungsflaechen (Decke) ebenfalls weltfest
+	vec3 c = textureGrad(alb, t, tx, ty).rgb;
+	vec3 bn = textureGrad(nrm, t, tx, ty).rgb;
+	vec3 o = textureGrad(arm, t, tx, ty).rgb;
+	float px = max(fwidth(wm.x), fwidth(wm.y));
+	if (an.y < 0.5) {
+		c *= 0.96 + 0.08 * h(id + 3.0);
+		vec2 d = min(f, tafel - f);
+		float fuge = 1.0 - smoothstep(0.002, 0.002 + max(px, 0.0015), min(d.x, d.y));
+		c *= 1.0 - fuge * 0.38;
+		vec2 dv = d - vec2(0.30);                                    // naechstes Ankerloch
+		float r = length(dv);
+		float loch = 1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r);
+		float oben = clamp((fract(q.y) < 0.5 ? dv.y : -dv.y) / 0.026, -1.0, 1.0);
+		c *= 1.0 - loch * (0.42 + 0.28 * oben);                       // Grund oben verschattet, unten heller
+		c *= 1.0 - 0.16 * smoothstep(0.026, 0.031, r) * (1.0 - smoothstep(0.031, 0.045, r));
+		float hy = wpos.y;
+		c *= 1.0 - 0.10 * (1.0 - smoothstep(0.15, 0.45, hy - floor(hy / 64.0) * 64.0)) * step(hy, 1.0);
+	}
+	ALBEDO = c;
+	NORMAL_MAP = bn;
+	NORMAL_MAP_DEPTH = 1.3;
+	ROUGHNESS = o.g * 0.95;
+	AO = o.r;
+	METALLIC = 0.0;
+}

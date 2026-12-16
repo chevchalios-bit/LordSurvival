@@ -369,17 +369,14 @@ void fragment() {
 		vec2 tx = dFdx(t), ty = dFdy(t);
 		if (beton_verw > 0.5) t.x += floor(h31(vec3(floor(t.y), 17.0, 3.0)) * 8.0) / 8.0;      // Brettreihen je Hoehenabschnitt versetzt
 		vec3 ba, bn, bo;
-		// Schalfelder: alle 1,5 m ein senkrechter Stoss mit anderem Ausschnitt des Scans (kein sichtbares Wiederholmuster)
-		float uf = (an.x > 0.5 ? wpos.z : wpos.x) / 1.5 + 0.21;
-		t.x += h31(vec3(floor(uf), 41.0, 7.0));
-		t.y += floor(h31(vec3(floor(uf), 43.0, 9.0)) * 2.0) * 0.5;
-		float stoss = 1.0 - smoothstep(0.001, 0.004, min(fract(uf), 1.0 - fract(uf)) * 1.5);
+		// Bretter laufen in Weltkoordinaten durch (keine Stoesse an Blockgrenzen); zweiter, nur waagrecht versetzter Ausschnitt weich eingemischt gegen die Kachelwirkung
+		float misch = smoothstep(0.40, 0.60, vn(vec3(wpos.x * 0.4, wpos.y * 2.0, wpos.z * 0.4)));
+		vec2 t2 = t + vec2(0.437, 0.0);
 		if (beton_verw > 0.5) { ba = textureGrad(b_albv, t, tx, ty).rgb; bn = textureGrad(b_nrmv, t, tx, ty).rgb; bo = textureGrad(b_armv, t, tx, ty).rgb; }
-		else if (art < 0.5) { ba = textureGrad(b_alb0, t, tx, ty).rgb; bn = textureGrad(b_nrm0, t, tx, ty).rgb; bo = textureGrad(b_arm0, t, tx, ty).rgb; }
+		else if (art < 0.5) { ba = mix(textureGrad(b_alb0, t, tx, ty).rgb, textureGrad(b_alb0, t2, tx, ty).rgb, misch); bn = mix(textureGrad(b_nrm0, t, tx, ty).rgb, textureGrad(b_nrm0, t2, tx, ty).rgb, misch); bo = mix(textureGrad(b_arm0, t, tx, ty).rgb, textureGrad(b_arm0, t2, tx, ty).rgb, misch); }
 		else { ba = textureGrad(b_alb1, t, tx, ty).rgb; bn = textureGrad(b_nrm1, t, tx, ty).rgb; bo = textureGrad(b_arm1, t, tx, ty).rgb; }
 		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
 		vec3 c = mix(vec3(lum), ba, 0.35);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
-		if (art < 0.5 && an.y < 0.5) c *= 1.0 - stoss * 0.35;
 		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * 1.3 + vec3(0.22));      // Maserung und Poren des Scans kraeftiger (Foto)
 		if (art < 0.5 && an.y < 0.5) {
 			// Ankerkonen (Brettscan hat keine): Reihe je 1,25 m Schalhoehe, Abstand 1,0 m, Durchmesser 4,5 cm, Grund beschattet, Unterrand hell
