@@ -1,0 +1,38 @@
+# QS_CHECK Block-Bauer 3 – Theken, Regale, Kühlmöbel, Werkbänke, Werkstattgeräte, Leuchten (16.12.2026)
+
+Branch `claude/project-thread-8cqjvh`. Lieferung als Zugangsliste `game/assets/neue_bloecke/zugaenge_bb3.json` + GLB (Absprache BB1: Einmischen auf dem PC mit `neue_bloecke_index.py --nur-zugaenge`). Master v19 S21 (Katalog/Prefab, Blöcke im Raster), S23 (Tankstelle/Werkstatt: „Werkstatt mit … Werkbänken/Regalen und Werkzeugwagen; Lager mit Regalen …; Shop mit … Getränkeregalen und Kasse“), S19 (AAA, nichts grell).
+
+## A – Aufgabe
+1. **Zustände** (heil/verwittert/beschädigt/zerstört, Kleinteile zusätzlich umgekippt) für 21 Poly-Haven-Props der Werkstatt (`p30_zustaende.py`): Rost aus Scan per Masken-Bake (Flecken, Hohlräume, Kanten), Schmutz von unten und Staub oben, Teile ab/abgefallen, Verbiegen.
+2. **Leuchten** (`p31_leuchten.py`, Lampenregel 15.12.): Glas durchsichtig mit Schmutz aus Scan, Birne sichtbar, Marker `ls_light`, `braucht_strom`, `licht`, `licht_zustand` (intakt/flackernd/aus); Käfigleuchte `kaefigleuchte_industrie_1x1` unter gleicher ID durch eine einzelne Wandleuchte ersetzt (BB1 16.12.), dazu Varianten `_wand_a/_wand_b/_doppelt`.
+3. **Eigenbau** (keine Fremdmodelle): Werkbänke 5 Varianten (`p32`, Bedrunka+Hirth/Lista-Bauart, RAL 7035/5012/6011/3000, Multiplex 40 mm, Lochwand 10/38 mm), Ladenregale 5 (`p33`, Tegometall-Bauart, Wand hoch/niedrig, Gondel, Gondelkopf), Kassentheken 7 (`p34`, gerade 1×1/2×1, Ende, Ecke, Klappe-Durchgang, 3 Farben, HPL-Front), Kühlmöbel 5 (`p35`, Glastür 1/2/3-türig, Kopf in Farbe, Eistruhe mit Glasschiebedeckel).
+4. **Container-Regel (Lord 16.12. 11:36):** jeder Behälter ist Container. Index-Feld `container: {slots, beute}` (Werkbank 24 + Station, Theke 16, Kühlschrank 18/30/42, Eistruhe 20, Ladenregal 24, Lagerwagen 30, Werkzeugwagen 20, Werkzeugkasten 12, Werkzeugkiste 8, Schweißwagen 9, Regale 24, Kanister 4, Fässer 6; zerstört halbe Slots). Schubladen/Türen/Klappen/Deckel sind Knoten `schublade_n`/`tuer_n` mit Clips `open`/`close` (Knotenregel wie Tore, `Interactables.CreateAnimated`): Schubladen mit Kasten fahren 80 % aus, Türen schwenken 100° am Anschlag gegenüber dem Griff, Thekenklappe klappt hoch, Eistruhendeckel schiebt. Korpus der Werkbank-Container hohl (Innenraum, Fachboden). Zerstört/umgekippt: starr (Tür/Schublade verklemmt), weiter Container.
+
+## G – Geprüft (Selbstnote streng, Lehre 15.12.: Threads bewerten ~1,5 zu hoch)
+| Familie | heil | Zustände | Bemerkung |
+|---|---|---|---|
+| Werkstatt-Props Poly Haven (Bohrmaschinen, Kompressor, Wagen, Fässer, Kanister, Generator, Schraubstock …) | 8,5 | 8 | Scans gut; zerstört verbogen + Teile am Boden, könnte noch stärker verbeult sein |
+| Leuchten | 8,5 | 8 | Birne durch Schmutzglas sichtbar (Bild von unten) |
+| Werkbänke | 8 | 7,5 | Schubladen öffnen geprüft (Bild offen/zu); Holzplatte im Zustand vergraut statt Rost |
+| Ladenregale | 8 | 7,5 | ohne Ware (Ware = eigene Deko) |
+| Kassentheken | 7 | 7 | schlicht, Ecke mit Überschneidung → Nacharbeit |
+| Kühlmöbel | 8 | 7,5 | Glas durchsichtig, Türen schwenken |
+Damit noch **nicht 9**: keine Discord-Abgabe, QS-Abgabe als Zwischenstand. Nacharbeit: Theke (Kantenprofile, Fußleiste, Ecke), verbeulte statt gebogene Zerstörung für Möbel, Ware in Regalen/Kühlschrank als eigene Deko-Blöcke.
+
+## M – Maßstab
+Alle Maße in der Zugangsliste aus dem GLB gemessen ([B,H,T]), Fußpunkt unten Mitte, Front +Z. Zustände bleiben in den Zellen des heilen Blocks (`raster_halten`: Überstand durch Neigen/Verbiegen/Fallteile wird auf ganze Zellen zurückgeführt). Regal Stahlrahmen A war in der Quelle Dezimeter (11 m) → `skala 0.1`, beide Stahlrahmenregale auf 2 Blöcke Höhe (`zellen`). Theke Tiefe 0,70 (+0,12 Kundenablage), Arbeitshöhe 0,90, Ablage 1,05; Werkbank 0,84 hoch, 0,75 tief; Kühlschrank 0,6 m je Tür, 2,0 hoch.
+
+## P – Leistung
+Poly-Haven-Props auf 20–30 k Dreiecke dezimiert, Eigenbau 2–15 k. Bilder: `p30_verkleinern.py` (JPEG q88, max 2048 px, unter 1 m Blockgröße 1024, einfarbige Lackbilder 512), danach `p30_extern.py`: gemeinsamer Texturordner `bb3/tex` per uri (wie BB2), 217 GLB 300 → 197 MB – Beispiel Kompressor+Werkbank 25 → 8 MB. Kollision: Konvexhülle ~180 Flächen (Props) bzw. Kasten (Eigenbau). Ein Material je Teil-Zustand, Glas einzelnes Alpha-Netz. LOD/Culling: Godot-Import-LOD (generiert) + Sichtweite des Deko-Laders; Messung im gebündelten PC-Lauf (BB1).
+
+## V – Vorher/Nachher, Bauweise
+Vorher: Kasten-Requisiten bzw. Fab-Theken nur lokal (Note 6–8). Nachher: `docs/qs/bilder_bb3/eigenbau_zustaende.png` (Kühlschrank, Ladenregal, Werkbank Lochwand, Theke je heil→zerstört), `container_offen_zu.png` (Schubladen/Türen/Thekenklappe über Clip open). Bauweise wie 7 Days: Möbel sind Blöcke im Raster (Grundfläche ganze Zellen), Container mit Slots, Funktionsknoten. **Spielnachweis: offen** – läuft im gebündelten Godot-Lauf über BB1 (Import, `NeueBloeckeTest`, `ContainerBloeckeTest`, 2–3 Spielbilder). Ohne Spielbild keine 9 (Lehre 16.12. Klinker).
+
+## Quellenprüfung
+7 Days (Referenz für Container/Station, keine Übernahme), Lords Fab-Theken (Megascans, nur lokal → nicht pushbar, darum Eigenbau), Poly Haven CC0 (gesichtet: alle Werkstatt-/Licht-Modelle, Kits wie mounted_fluorescent_lights verworfen), BlenderKit (PC, nicht erreichbar aus der Cloud). Referenzfotos (Wikimedia Commons): Kühlregal „Canned soft drinks in a shop fridge, São Paulo“ (CC0), Ladenregal „Empty supermarket shelves in Australian supermarket 03“ (CC BY-SA 4.0), Werkbank „Garage Workbench“ (CC BY 2.0), Kompressor „Sealey SA5020 50 Litre Compressor“ (CC BY 2.0), Theke „Brødr. Hanssens Auto … Counter“ (CC BY-SA 4.0); Werkbank-Maße nach Herstellerblättern Bedrunka+Hirth/Lista. Referenztafeln mit Foto daneben: auf dem PC (Cloud hat keinen Zugriff auf Commons-Bilder).
+
+## Test
+`game/src/Tests/ContainerBloeckeTest.cs` (neu, im TestRunner): Container-Slots 1–64 mit Beutegruppe, alle BB3-Behälter angemeldet; animierte GLB haben Clips open/close, alle Knoten vorhanden, Ruhelage = zu, open bewegt. `dotnet build` in der Cloud grün; Godot-Lauf über BB1.
+
+## Master-Abgleich
+S21 (Katalog-/Deko-Index, ganze Zellen), S23 (Werkstatt/Shop-Ausstattung, keine Kasten-Requisiten), S19 (AAA, Lampen ohne Emission, Licht über Marker), Lord-Regeln 15./16.12. (Varianten 4–5 + ≥3 Zustände, Container, Funktionsblöcke, Lampenregel, nur CC0 pushen). Lizenzen: `docs/LIZENZEN.md` Abschnitt „Block-Bauer 3“.
