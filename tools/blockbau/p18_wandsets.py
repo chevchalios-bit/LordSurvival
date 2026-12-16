@@ -120,16 +120,16 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
         zellen(m, D["P"], excl, x0, x1, y0, y1, n=8, z0=ZC - 0.002, z1=0.5, dz=0.0006, rng=rng)
         for k in range(2 if zust == "heil" else 4):
             pass
-    elif art == "beton":
-        for i in range(2):
-            for j in range(2):
-                b = (-0.5 + i * 0.5 + 0.003, j * 0.5 + 0.003, -0.5 + (i + 1) * 0.5 - 0.003, (j + 1) * 0.5 - 0.003)
-                if b[2] <= x0 or b[0] >= x1 or b[3] <= y0 or b[1] >= y1 or hit(b, excl): continue
-                m.box(D["P"], b[0], b[2], b[1], b[3], ZC - 0.004, 0.5 - rng.random() * amp, ch=0.002, col=False)
-                for ax, ay in ((0.12, 0.12), (0.38, 0.12), (0.12, 0.38), (0.38, 0.38)):
-                    cx, cy = b[0] + ax - 0.003, b[1] + ay - 0.003
-                    if not hit((cx - .01, cy - .01, cx + .01, cy + .01), excl):
-                        m.tube(D["DUNKEL"], (cx, cy, 0.5 - amp * 0.0 - 0.0035), (cx, cy, 0.5 - 0.0005), 0.011, segs=10, col=False)
+    elif art == "beton":       # eine Schaltafel je Block, Haarfuge 3 mm, 2 Ankerloecher in einer Reihe (Lords Wahl 16.12.: glatter Sichtbeton)
+        b = (-0.4985, 0.0015, 0.4985, 0.9985)
+        if not (b[2] <= x0 or b[0] >= x1 or b[3] <= y0 or b[1] >= y1):
+            teile = [b] if not hit(b, excl) else [(-0.4985 + i * 0.25, j * 0.25, -0.4985 + (i + 1) * 0.25, (j + 1) * 0.25) for i in range(4) for j in range(4)]
+            for t in teile:
+                if hit(t, excl): continue
+                m.box(D["P"], t[0], t[2], t[1], t[3], ZC - 0.004, 0.5 - rng.random() * amp * 0.5, ch=0.0015 if len(teile) == 1 else 0.0, col=False)
+            for cx, cy in ((-0.25, 0.5), (0.25, 0.5)):
+                if not hit((cx - .02, cy - .02, cx + .02, cy + .02), excl):
+                    m.tube(D["DUNKEL"], (cx, cy, 0.5 - 0.0035), (cx, cy, 0.5 - 0.0005), 0.018, segs=14, col=False)
     elif art == "holz":
         for i in range(8):
             yb = i * 0.1275; yt = yb + 0.1325

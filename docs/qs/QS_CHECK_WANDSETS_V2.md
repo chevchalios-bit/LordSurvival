@@ -259,3 +259,12 @@ Spielnachweis: `scenes/vorschau/r_gross.tscn`; Gegenprobe LS_BETON_ALT=1 zeigt d
 - Schalfelder alle 1,5 m, Ankerkonen beim Brettscan, schmaler Feuchtesockel und Tropfspuren, Rueckfall ohne Dateien = Atlaskachel.
 - Laibung innen: 12-mm-Innenfutter bis zur Rahmenebene (UV2.y = -6: Klinker Putz, Beton Schalung). Holzfenster: Sohlbank im Nachbarmaterial; PVC/Alu: dunkles Alu-Blech.
 - Offen: Selbstnote Beton 8 (Brettfugen/Maserung weicher als Referenzfoto), Beton-Wandset (ohne "Stahl") noch alt, Release-Leistungsmessung (+9 Texturen), Zaeune je Lage.
+
+## Nachtrag v28 (16.12.) – Beton nach Lords Wahl (Master v19 Kap. 04d)
+Lord: Favoriten concrete_wall_006 (glatter Sichtbeton mit Ankerloechern) und concrete_layers_02 (Brettschalung), "angepasst an unser AAA".
+Quellenpruefung: gesucht in quellen_cloud (61e7dc0e); gefunden Poly Haven CC0; Entscheidung: Beton = wall_006, Stahlbeton = layers_02.
+Spielnachweis: `scenes/vorschau/r_beton.tscn` und `r_gross.tscn`; Gegenprobe LS_BETON_ALT=1. Bild `bilder_wandsets_v3/beton_lords_wahl.png`.
+- wall_006 farblich angepasst (Saettigung 30 %, mittleres Warmgrau, grosse Flecken gedaempft), weltbezogen im Echtmass 2 m.
+- Beton-Bloecke neu (p18): eine Tafel je Block, Haarfuge 3 mm, 2 Ankerloecher; Fuge/Lochboden aus demselben Scan.
+- Selbstnote Beton 8,5 (Offen: 2-m-Wiederholung auf Abstand schwach sichtbar, Alu-Sohlbank glatt), Stahlbeton 8.
+- Tests NeueBloeckeTest+MusterhausTest 45/45. Release-Leistung offen.

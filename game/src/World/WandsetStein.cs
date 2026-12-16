@@ -113,6 +113,46 @@ public static class WandsetStein
         return n;
     }
 
+    static readonly Dictionary<string, StandardMaterial3D> _beton = new();
+    /// <summary>Beton-Wandset (Lords Wahl 16.12.: Poly Haven concrete_wall_006, verwittert wall_007), weltbezogen im Echtmass 2 m abgebildet.</summary>
+    static StandardMaterial3D BetonBlock(string name)
+    {
+        if (name == null || !(name.StartsWith("ls_beton_heil") || name.StartsWith("ls_beton_verwittert"))) return null;
+        if (System.Environment.GetEnvironmentVariable("LS_BETON_ALT") == "1") return null;
+        string scan = name.StartsWith("ls_beton_verwittert") ? "concrete_wall_007" : "concrete_wall_006";
+        if (_beton.TryGetValue(scan, out var m)) return m;
+        if (!ResourceLoader.Exists(BetonOrdner + scan + "_diff_2k.jpg")) return null;
+        var arm = GD.Load<Texture2D>(BetonOrdner + scan + "_arm_2k.jpg");
+        float mass = scan.EndsWith("007") ? 2.16f : 2.0f;
+        m = new StandardMaterial3D
+        {
+            ResourceName = "ls_beton_scan_" + scan, AlbedoTexture = GD.Load<Texture2D>(BetonOrdner + scan + "_diff_2k.jpg"),
+            NormalEnabled = true, NormalTexture = GD.Load<Texture2D>(BetonOrdner + scan + "_nor_gl_2k.jpg"), NormalScale = 1.3f,
+            RoughnessTexture = arm, RoughnessTextureChannel = BaseMaterial3D.TextureChannel.Green, Roughness = 0.95f,
+            AOEnabled = true, AOTexture = arm, AOTextureChannel = BaseMaterial3D.TextureChannel.Red,
+            Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = Vector3.One / mass, Uv1TriplanarSharpness = 8f,
+        };
+        return _beton[scan] = m;
+    }
+
+    static readonly Dictionary<string, StandardMaterial3D> _fugen = new();
+    /// <summary>Fugengrund und Ankerlochboden eines Betonblocks: derselbe Scan, nur abgedunkelt (statt heller Moertelfuge und schwarzer Punkte).</summary>
+    static StandardMaterial3D BetonFuge(Mesh mesh, string name)
+    {
+        if (name == null || !(name.StartsWith("ls_mauergrund") || name.StartsWith("ls_ankerloch"))) return null;
+        StandardMaterial3D grund = null;
+        for (int s = 0; s < mesh.GetSurfaceCount() && grund == null; s++) grund = BetonBlock(mesh.SurfaceGetMaterial(s)?.ResourceName);
+        if (grund == null) return null;
+        bool loch = name.StartsWith("ls_ankerloch");
+        string key = grund.ResourceName + (loch ? "_loch" : "_fuge");
+        if (_fugen.TryGetValue(key, out var m)) return m;
+        m = (StandardMaterial3D)grund.Duplicate();
+        m.ResourceName = key;
+        float h = loch ? 0.55f : 0.8f;
+        m.AlbedoColor = new Color(h, h, h);
+        return _fugen[key] = m;
+    }
+
     const string BetonOrdner = "res://assets/materials/beton/";
     /// <summary>Stahlbeton: Fotoscans (Poly Haven CC0) statt Atlaskachel. Fehlen die Dateien oder LS_BETON_ALT=1, bleibt die Kachel.</summary>
     static void BetonScans(ShaderMaterial sm, bool verwittert)
@@ -151,6 +191,8 @@ public static class WandsetStein
             for (int s = 0; s < mesh.GetSurfaceCount(); s++)
             {
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
+                if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; continue; }
+                if (BetonFuge(mesh, bm.ResourceName) is { } fuge) { mi.SetSurfaceOverrideMaterial(s, fuge); n++; continue; }
                 var m = Namen.Match(bm.ResourceName ?? "");
                 if (!m.Success) continue;
                 int nn = int.Parse(m.Groups[1].Value), nd = int.Parse(m.Groups[2].Value);
