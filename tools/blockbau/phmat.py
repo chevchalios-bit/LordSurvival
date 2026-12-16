@@ -15,23 +15,44 @@ def _jpg(im, n, q=86):
     b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=q); return b.getvalue()
 
 
+ROOT_BETON = os.path.join(os.path.dirname(ROOT), "polyhaven_beton_16-12")
+
+
 def lade(pid):
     p = os.path.join(ROOT, pid + "_%s_2k.jpg")
+    if not os.path.exists(p % "diff"): p = os.path.join(ROOT_BETON, pid + "_%s_2k.jpg")      # Beton-Scans liegen im Nachbarordner
     return Image.open(p % "diff").convert("RGB"), Image.open(p % "nor_gl").convert("RGB"), Image.open(p % "arm").convert("RGB")
 
 
-def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0):
+def spiegelkachel(al, nm, arm, box):
+    """Fugenfreier Ausschnitt (box = x0,y0,x1,y1 als Anteil 0..1) 2x2 gespiegelt -> nahtlose Kachel ohne Plattenstoesse.
+    Normalkarte: beim Spiegeln in x wird R, in y G invertiert (OpenGL-Normalen)."""
+    W, H = al.size; b = (int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H))
+    out = []
+    for k, im in enumerate((al, nm, arm)):
+        c = np.asarray(im.crop(b), np.float32)
+        fx = c[:, ::-1].copy(); fy = c[::-1, :].copy(); fxy = c[::-1, ::-1].copy()
+        if k == 1: fx[..., 0] = 255 - fx[..., 0]; fy[..., 1] = 255 - fy[..., 1]; fxy[..., 0] = 255 - fxy[..., 0]; fxy[..., 1] = 255 - fxy[..., 1]
+        t = np.concatenate([np.concatenate([c, fx], 1), np.concatenate([fy, fxy], 1)], 0)
+        out.append(Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)).resize((W, H), Image.LANCZOS))
+    return tuple(out)
+
+
+def mat(pid, kachel_m, name=None, tint=None, ruhig=0.0, dunkel=1.0, n=1024, metal=1.0, rough=1.0, rough_add=0.0, rost_von=None, rost=0.0, grau=0.0, rost_fein=1, rost_ton=1.0, ausschnitt=None, flach=0.0):
     """kachel_m = Kantenlaenge der Scan-Kachel in Metern (Echtmass aus Poly Haven 'dimensions').
     tint: Zielfarbe, Helligkeitsverlauf des Scans bleibt (Lack in anderer Farbe).
     ruhig 0..1: mischt die Albedo zur weichgezeichneten Fassung (weniger Rostflecken, heiler Zustand) - der Scan bleibt die Quelle.
     rost_von/rost: zweiter Scan (z. B. rusty_metal_02), dessen Rostanteil mit Gewicht rost ueberblendet wird (verwittert)."""
-    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton)
+    key = (pid, kachel_m, name, tint, ruhig, dunkel, n, rough_add, rost_von, rost, grau, rost_fein, rost_ton, ausschnitt, flach)
     if key in _cache: return _cache[key]
     al, nm, arm = lade(pid)
+    if ausschnitt: al, nm, arm = spiegelkachel(al, nm, arm, ausschnitt)
     a = np.asarray(al, np.float32)
     if ruhig > 0:
         bl = np.asarray(al.filter(ImageFilter.GaussianBlur(24)), np.float32)
         a = a * (1 - ruhig) + bl * ruhig
+    if flach > 0:          # Kontrast der Albedo zum Mittelwert hin daempfen (Pulverlack/Eloxal: Struktur bleibt, keine Flecken)
+        mu = a.reshape(-1, 3).mean(0); a = mu + (a - mu) * (1 - flach)
     if tint is not None:
         lum = a.mean(axis=2, keepdims=True) / 255.0
         lum = lum / max(float(lum.mean()), 1e-3)

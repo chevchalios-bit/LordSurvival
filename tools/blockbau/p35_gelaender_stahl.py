@@ -8,6 +8,7 @@ Lagen: mitte z=0, vorn z=+0,44, hinten z=-0,44. Zustaende heil, _verwittert, _be
 Varianten: rohr_verzinkt, rohr_gelb, stab_anthrazit, stab_verzinkt, blech_verzinkt.
 IDs: ls_block_gelaender_stahl_<variante>_<form>_<lage>[_zustand]
 Aufruf: python p35_gelaender_stahl.py <ausgabe> [varianten] [formen] [lagen] [zustaende]"""
+import zlib
 import os, sys, math, json
 import numpy as np
 os.environ.setdefault("LS_COLNAME", "-colonly")
@@ -91,7 +92,7 @@ def feld(b, x0, x1, art):
 def baue(v, form, lage, zust, out):
     zf = LAGEN[lage]; w = FORMEN[form]
     nm = "ls_block_gelaender_stahl_%s_%s_%s%s" % (v, form, lage, "" if zust == "heil" else "_" + zust)
-    rng = np.random.default_rng(abs(hash((v, form, lage, zust))) % 2 ** 32)
+    rng = np.random.default_rng(zlib.crc32(repr((v, form, lage, zust)).encode()))
     m = mats(v, zust); M = Mesh(); art = m["art"]
     D = lambda q: np.zeros(3)
     if zust == "beschaedigt":        # angefahren: Feld in Kniehoehe nach hinten gebogen, Handlauf mitgezogen
@@ -123,8 +124,8 @@ def baue(v, form, lage, zust, out):
         M.cols.append(("box", (a, c, 0.0, 1.0, z0, z1)))
     extras = dict(funktion="statisch", form=form, lage=lage, zustand=zust, variante=v, block_masse=[w, 1, 1], hoehe_m=1.0,
                   quellen=["Poly Haven CC0: metal_plate_02, metal_plate, blue_metal_plate, rusty_metal_02"])
-    if zust == "zerstoert":          # angefahren: Duebel auf einer Seite ausgerissen, Gelaender haengt schief nach aussen, ein Ende liegt auf
-        a = math.radians(rng.uniform(25, 38)); s = 1 if rng.random() < 0.5 else -1; roll = math.radians(rng.uniform(6, 12)) * (1 if rng.random() < 0.5 else -1)
+    if zust == "zerstoert":          # angefahren: Pfosten am Fuss umgebogen, steht schief zur Zellmitte (bleibt in der Zelle, Lord 16.12. 14:07)
+        s = 1 if zf < -0.01 else (-1 if zf > 0.01 else (1 if rng.random() < 0.5 else -1)); a = 0.0 if form.startswith("ecke") else min(math.radians(rng.uniform(10, 16)), math.asin(min(0.95, (0.47 + abs(zf)) / 1.05))); roll = math.radians(rng.uniform(6, 12)) * (1 if rng.random() < 0.5 else -1)
         Rx = np.array([[1, 0, 0], [0, math.cos(a), -s * math.sin(a)], [0, s * math.sin(a), math.cos(a)]])
         Rz = np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
         mk = ({k: 0 for k in M.prims}, 0)
