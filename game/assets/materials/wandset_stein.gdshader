@@ -29,7 +29,7 @@ uniform float schal_stark = 1.0;
 uniform float brett_h = 0.25;
 uniform float warp_stark = 0.10;
 uniform float alter_stark = 1.0;
-instance uniform float schal_typ = 0.0;
+instance uniform float schalung_art = -1.0;   // -1 = Region (Hash ueber 8 x 8 m Weltzellen), 0 = Bretter, 1 = Grossflaechenschalung (Planer/POI setzbar)
 instance uniform float sockel_y = 0.0;
 
 float h31(vec3 p) {
@@ -132,7 +132,9 @@ void fragment() {
 			float u = (an2.z > 0.5) ? wpos.x : wpos.z;
 			float y = wpos.y;
 			// ---- Schalung: Typ 0 = Bretter (12,5 cm, Maserung als Normal), Typ 1 = Grossflaechenschalung 2,5 x 1,25 m
-			if (schal_typ < 0.5) {
+			float art = schalung_art;
+			if (art < -0.5) art = h31(vec3(floor(wpos.x / 8.0), floor(wpos.z / 8.0), 21.0)) < 0.5 ? 0.0 : 1.0;
+			if (art < 0.5) {
 				float bh = 0.125;
 				float bi = floor(y / bh); float bf = fract(y / bh);
 				float hb = h31(vec3(bi, 3.0, 9.0));
@@ -162,9 +164,9 @@ void fragment() {
 			}
 			// ---- Ankerloecher (Konus): Raster 1,0 x 0,75 m, runder Trichter 2,5 cm, Stopfen grau oder offen dunkel, Rostlaeufer
 			{
-				vec2 g = vec2(u / 1.0, (y - 0.30) / 0.75);
+				vec2 g = vec2((u - 0.4167) / 0.8333, (y - 0.3125) / 0.625);
 				vec2 gi = floor(g + 0.5);
-				vec2 c = vec2(gi.x * 1.0, 0.30 + gi.y * 0.75);
+				vec2 c = vec2(0.4167 + gi.x * 0.8333, 0.3125 + gi.y * 0.625);
 				float ha = h31(vec3(gi, 11.0));
 				vec2 dv = vec2(u, y) - c;
 				float r = length(dv);
@@ -175,7 +177,9 @@ void fragment() {
 				vec3 inn = offen ? vec3(0.10, 0.09, 0.08) : vec3(0.30, 0.29, 0.28);
 				col_ = mix(col_, inn, trichter * 0.92);
 				col_ *= 1.0 - ring * 0.12;
-				float rust = smoothstep(0.015, 0.0, abs(dv.x + (ha - 0.5) * 0.01)) * smoothstep(0.0, 0.03, -dv.y) * smoothstep(0.55, 0.0, -dv.y) * (0.5 + 0.5 * vn(vec3(u * 40.0, y * 3.0, 3.0))) * (offen ? 1.0 : 0.45);
+				float hr = h31(vec3(gi, 29.0)), hl = h31(vec3(gi, 41.0)), hs = h31(vec3(gi, 53.0));
+				float rlen = 0.08 + hl * 0.5;                       // zufaellige Laenge
+				float rust = (hr < 0.30 ? 1.0 : 0.0) * smoothstep(0.015, 0.0, abs(dv.x + (ha - 0.5) * 0.01)) * smoothstep(0.0, 0.03, -dv.y) * smoothstep(rlen, 0.0, -dv.y) * (0.5 + 0.5 * vn(vec3(u * 40.0, y * 3.0, 3.0))) * (0.35 + 0.65 * hs);
 				col_ = mix(col_, col_ * vec3(0.78, 0.55, 0.38), clamp(rust, 0.0, 0.85));
 				dn += normalize(dv + vec2(1e-5)) * (trichter * 0.9 * (offen ? 1.0 : 0.4));
 			}

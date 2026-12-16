@@ -44,17 +44,8 @@ public static class WandsetStein
         return Mathf.Min((int)(h2 * nNorm), nNorm - 1);
     }
 
-    /// <summary>Betonschalung je Variante: _v2/_v4 = Grossflaechenschalung (1), sonst Bretter (0).</summary>
-    public static float SchalTyp(Node n)
-    {
-        for (var p = n; p != null; p = p.GetParent())
-        {
-            string nm = p.Name.ToString();
-            if (!nm.Contains("wandset_")) continue;
-            return (nm.Contains("_v2") || nm.Contains("_v4")) ? 1f : 0f;
-        }
-        return 0f;
-    }
+    /// <summary>Bodenhoehe (x, z) fuer den Feuchtesockel; die Welt setzt sie (LandWater). Ohne Welt (Vorschau) bleibt sockel_y = 0.</summary>
+    public static System.Func<float, float, float> BodenHoehe;
 
     public static int Anwenden(Node root)
     {
@@ -88,7 +79,11 @@ public static class WandsetStein
                     _cache[key] = sm;
                 }
                 mi.SetSurfaceOverrideMaterial(s, sm); n++;
-                if (tv > 1) mi.SetInstanceShaderParameter("schal_typ", SchalTyp(mi));
+                if (tv > 1 && BodenHoehe != null)
+                {
+                    var gp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position;
+                    mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(gp.X, gp.Z));
+                }
             }
         }
         return n;

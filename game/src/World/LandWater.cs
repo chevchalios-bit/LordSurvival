@@ -26,6 +26,7 @@ public sealed partial class WorldGen
     {
         if (!Cfg.AtLeast("ls-gen-2.5")) return;
         Land = new Landscape(SeedHash, Cfg.Size, Cfg.AtLeast("ls-gen-3.2"));
+        WandsetStein.BodenHoehe = Land.HeightAt;       // Feuchtesockel der Betonwaende (Shader wandset_stein)
         Log.AppendLine(Land.Report());
         var bad = Land.Check();
         Log.AppendLine(bad.Count == 0 ? "Stimmigkeitsprüfung Landschaft: stimmig" : "Stimmigkeitsprüfung Landschaft: " + string.Join("; ", bad));

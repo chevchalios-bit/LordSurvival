@@ -153,3 +153,11 @@ Spielnachweis: Weg `wandset_stein.gdshader` + `WandsetStein.SchalTyp` (Instanz-U
 - Altern in Weltkoordinaten: Laufspuren, Kalkausbluehung, Kiesnester, Feuchtesockel + Moos/Algen (Uniform `sockel_y`, Standard 0: in der Welt muss die Platzierung die Bodenhoehe setzen), Grundton grau-beige.
 - Offen: Kantenabplatzungen als Geometrie, `sockel_y` aus der Platzierung, Echtfoto-Tafel (Download-Ok), Release-Messung, volle Suite. Selbstnote 6, nicht freigegeben.
 Master v19 Kap. 10e/13d.
+
+## Nachtrag v15 (16.12.) – Stahlbeton: eine Schalung je Wand/Region (Pruefung 41c38dc4: 5,5)
+Quellenpruefung: gesucht Wikimedia Commons (Sichtbeton/Bunker), gefunden wenig; Entscheidung: nur Referenz-Links nach Lords Ja, kein Download.
+Spielnachweis: `wandset_stein.gdshader` + `WandsetStein.BodenHoehe` (in LandWater gesetzt), Bilder `bilder_wandsets_v3/sb_v12_wand_*.png`; Gegenprobe `LS_STEIN_ALT=1`; NeueBloeckeTest+MusterhausTest 41 bestanden, 0 FEHLER.
+- Schalungsart nicht mehr je Block: Instanz-Uniform `schalung_art` (-1 = Hash ueber 8 x 8 m Weltzellen, 0 Bretter, 1 Grossflaechenschalung; Planer/POI setzbar). Stoesse in Weltkoordinaten, Bretter mit versetzten Stoessen, kein 1-m-Raster.
+- Ankerkonen am Tafelraster (0,83 x 0,625 m, Weltkoordinaten); Rostlaeufer nur ca. 30 %, Laenge 0,08-0,58 m und Staerke zufaellig.
+- Feuchtesockel: `sockel_y` aus `Landscape.HeightAt` je Meshinstanz (Vorschau ohne Welt: 0).
+- Offen: Kantenabplatzungen als Geometrie, Echtfoto-Links/Tafel, Release-Messung, volle Suite. Selbstnote 6,5, nicht freigegeben.
