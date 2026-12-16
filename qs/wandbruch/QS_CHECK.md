@@ -48,7 +48,9 @@ Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, B
 - wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
 - wb48_haufen_steiler (Haufen an der Wand steiler, Übersicht + Seite)
 - wb49_verfall_v2_v1_v0 (Verfallsstufen mit demselben Bruch: links mittel, Mitte leicht, rechts heil)
-- wb51_holz_bretter, wb52_holz_duenn_halt (dünne Holzwand 4 cm, Dynamit: Bretter reißen verschieden weit, einzelne Randbretter halten; seit 73fceb54 trägt ein Blockboden über dem Loch des unteren Nachbarn nicht mehr, keine schwebenden Brettstummel. Selbstnote dünne Holzwand 7,5. Offen: helle Linie an Reihenfugen der Vorschau-Platten im Streiflicht, Ursache noch nicht geprüft)
+- wb51_holz_bretter, wb52_holz_duenn_halt (dünne Holzwand 4 cm, Dynamit: Bretter reißen verschieden weit, einzelne Randbretter halten; seit 73fceb54 trägt ein Blockboden über dem Loch des unteren Nachbarn nicht mehr, keine schwebenden Brettstummel. Selbstnote dünne Holzwand 7,5. Die helle Linie war ein echter Spalt, gefunden von Lord, siehe wb53)
+- wb53_holz_ohne_spalt (Spalt 1,4–3 cm an jeder Blockgrenze: Gitter gröber als die 4-cm-Platte, Einrasten zurückgenommen; MinFeature = 2,5 × Dicke → 0,0 cm, Test „dünne Platten“)
+- wb54/wb55 (Blech ohne Spalt), wb61_blech_aufgerissen (Blech flach vernetzt, dann das fertige Netz gebogen: Lappen zwischen den Rissen biegen in Schlagrichtung auf; 93 ms/Block). Verworfen: wb56/57/59 (Beulen im Abstandsfeld zerreißen die Platte). Selbstnote Blech-Wandset 7,5, Holz-Wandset 7,5.
 
 ## Tests
 - Neu 16.12. 11 Uhr: `Structure.Verfallen(stufe, seed)` (Stufe 1 Schlagspuren außen, Stufe 2 Wandlöcher + Haufen), `WandBruchZuruecksetzen` beim Laden. Test „Verfallsstufen“: Ziegel/Beton, nur von außen, Seed gleich → Netz gleich, anderer Seed verschieden, Zurücksetzen + Wiederholung gleich. Schnittstelle: docs/qs/WANDBRUCH_SCHNITTSTELLE.md.
