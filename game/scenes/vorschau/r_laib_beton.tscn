@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_beton_voll_1x1.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/neue_bloecke/ls_block_wandset_beton_ecke_1x1.glb" id="2"]
+
+[node name="r" type="Node3D"]
+[node name="n0" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2, 0, 0)
+
+[node name="n1" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2, 1, 0)
+
+[node name="n2" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -2, 2, 0)
+
+[node name="n3" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1, 0, 0)
+
+[node name="n4" parent="." instance=ExtResource("2")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1, 1, 0)
+
+[node name="n5" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, -1, 2, 0)
+
+[node name="n6" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0, 0, 0)
+
+[node name="n7" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 0, 2, 0)
+
+[node name="n8" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1, 0, 0)
+
+[node name="n9" parent="." instance=ExtResource("2")]
+transform = Transform3D(0,0,-1,0,1,0,1,0,0, 1, 1, 0)
+
+[node name="n10" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 1, 2, 0)
+
+[node name="n11" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2, 0, 0)
+
+[node name="n12" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2, 1, 0)
+
+[node name="n13" parent="." instance=ExtResource("1")]
+transform = Transform3D(1,0,0,0,1,0,0,0,1, 2, 2, 0)
