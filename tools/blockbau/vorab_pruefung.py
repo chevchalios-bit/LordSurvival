@@ -9,13 +9,23 @@ Prueft ohne Blender/Godot in Sekunden (rekursiv alle *.glb eines Ordners):
 - PBR je texturiertem Slot: Albedo + Normal + ORM (Lord 15.12. 22:10); Textur ohne UV; NaN
 - Teilnetz ohne UVs; Texeldichte je Teilnetz (Hinweis unter DICHTE_MIN); optional gltf-transform validate (npx, je Grundform 1 Datei, bis N)
 - Bestehende IDs (vorab_ausnahmen.json, Index 3ecd4e47): Raster aus masse_m statt Name; Ueberstand/Tiefe/PBR gelten trotzdem
-Aufruf: python vorab_pruefung.py <glb-ordner> [--json befunde.json] [--ausnahmen datei.json] [--validate N]     Rueckgabe 1 bei Fehlern (Hinweise zaehlen nicht)."""
+- Funktion (Lord 18:47 Geraete = Strom + Container + Station): station.art aus StationKind, container.slots > 0,
+  braucht_strom -> verbrauch_w > 0 und strom_fallback (keiner|handkurbel|gas|feuer|von_hand); Container braucht Knoten tuer_/klappe_/schublade_ mit open/close,
+  Strom-Geraet einen an/aus-Zustand; Geraete-/Behaelter-Woerter ohne station/container = Fehler (neue ID) bzw. Hinweis (bestehende ID).
+  Daten aus GLB-extras und zugaenge_*.json (im Ordner/darueber oder --zugaenge).
+Aufruf: python vorab_pruefung.py <glb-ordner> [--json befunde.json] [--ausnahmen datei.json] [--validate N] [--zugaenge zugaenge_bb2.json]     Rueckgabe 1 bei Fehlern (Hinweise zaehlen nicht)."""
 import sys, os, re, json, struct, glob, math, collections
 import numpy as np
 import io, subprocess
 from PIL import Image
 ZU = ("verwittert", "beschaedigt", "zerstoert"); LAGEN = ("mitte", "vorn", "hinten")
 TOL, TOL_BESCHLAG = 0.02, 0.05
+STATION_ARTEN = ("hand", "lagerfeuer", "werkbank", "schmiede", "chemie", "betonmischer", "schlafplatz", "lagerkiste", "ballistik", "kamin")   # = enum StationKind (game/src/Actors/Crafting.cs)
+STROM_FALLBACK = ("keiner", "handkurbel", "gas", "feuer", "von_hand")
+GERAET_WORTE = ("herd", "toaster", "mikrowelle", "kuehl", "kaffee", "spuel", "waschmaschine", "werkbank", "zapf", "automat",
+                "schrank", "regal_tuer", "theke", "kiste", "spind", "truhe", "kommode", "tresor")   # BB1 16.12. / Lord 18:47: klingt nach Geraet oder Behaelter
+CONTAINER_KNOTEN = ("tuer_", "klappe_", "schublade_")
+AN_AUS = ("an_aus", "licht_zustand", "licht")   # Kennzeichen eines an/aus-Zustands im Index/extras (oder Clips an/aus)
 DICHTE_MIN = 200            # Richtwert Werkzeug-Recherche 16.12.: ~407 Texel/m bei 1024 px; darunter wirkt es aus 1-2 m matschig
 FLACH = ("fenster", "tuer", "tor_", "rolltor", "hoftor", "fluegeltor", "bunker", "zaun", "gelaender", "schranke", "schild", "wandset", "gitter", "bruestung", "paneel")
 LIEGEND = ("schachtdeckel", "gully", "luke")
@@ -111,9 +121,42 @@ def gltf_validate(f):
     return [z.split(",")[0] + ": " + z.split(",")[1] for z in r.stdout.splitlines() if z.count(",") >= 3 and z.rsplit(",", 2)[-2] == "0" and not z.startswith("IO_ERROR")]
 
 
-def pruefe(ordner, ausnahmen=None, validate=0):
+def lade_zugaenge(ordner, pfad=None):
+    """Index-Eintraege (zugaenge_*.json im Ordner oder darueber) - Funktionsdaten stehen dort, extras im GLB zaehlen auch."""
+    pfade = [pfad] if pfad else [f for d in (ordner, os.path.dirname(os.path.abspath(ordner).rstrip(os.sep))) for f in glob.glob(os.path.join(d, "zugaenge_*.json"))]
+    t = {}
+    for p_ in pfade:
+        try: t.update(json.load(open(p_)).get("teile", {}))
+        except Exception: pass
+    return t
+
+
+def pruefe_funktion(nm, e, z, fehler, hinweise, g=None, alt=False):
+    """Lord 16.12. 18:47: Geraete = Strom + Container + Station (Schema BB1); "alles was eine Crafting-Station oder ein Container
+    sein koennte, direkt als solches vorbereiten" -> fehlt das bei NEUEN IDs = Fehler, bei bestehenden IDs = Hinweis."""
+    if z == "zerstoert": return
+    knoten = [x.get("name", "") for x in (g or {}).get("nodes", [])]; clips = {a.get("name") for a in (g or {}).get("animations", [])}
+    st = e.get("station")
+    if st is not None:
+        art_ = st.get("art") if isinstance(st, dict) else st
+        if art_ not in STATION_ARTEN: fehler["station.art nicht in StationKind-Liste"].append("%s: %s" % (nm, art_))
+    c = e.get("container")
+    if c is not None and not (isinstance(c, dict) and c.get("slots", 0) > 0): fehler["container ohne slots"].append(nm)
+    if e.get("braucht_strom") is True:
+        if not (e.get("verbrauch_w") or 0) > 0: fehler["braucht_strom ohne verbrauch_w > 0"].append(nm)
+        if e.get("strom_fallback") not in STROM_FALLBACK: fehler["braucht_strom ohne gueltigen strom_fallback"].append("%s: %s" % (nm, e.get("strom_fallback")))
+    if c is not None and g is not None and not (any(k.startswith(CONTAINER_KNOTEN) for k in knoten) and {"open", "close"} <= clips):
+        fehler["Container ohne Knoten tuer_/klappe_/schublade_ mit Clips open/close"].append(nm)
+    if e.get("braucht_strom") is True and not ({"an", "aus"} <= clips or any(e.get(k) is not None for k in AN_AUS)):
+        fehler["Strom-Geraet ohne an/aus-Zustand (Clips an/aus oder an_aus/licht_zustand)"].append(nm)
+    if any(w in nm.replace("schranke", "") for w in GERAET_WORTE) and st is None and c is None:
+        (hinweise if alt else fehler)["klingt nach Geraet/Behaelter, aber ohne station/container" + (" (bestehende ID)" if alt else "")].append(nm)
+
+
+def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
     ausnahmen = lade_ausnahmen() if ausnahmen is None else ausnahmen
     fehler = collections.defaultdict(list); hinweise = collections.defaultdict(list); fam = collections.defaultdict(set); n = 0; validiert = set()
+    index = lade_zugaenge(ordner, zugaenge)
     for f in sorted(glob.glob(os.path.join(ordner, "**", "*.glb"), recursive=True)):
         nm = os.path.basename(f)[:-4]; n += 1
         try: g, bn = lade(f)
@@ -133,6 +176,7 @@ def pruefe(ordner, ausnahmen=None, validate=0):
             ueber = max(ext[0] - gx, ext[2] - gz, (ext[1] - gy) if gy else 0.0)
             if ueber > TOL_BESCHLAG: fehler["Ueberstand > 0,05 m"].append("%s: %.3f m" % (nm, ueber))
             elif ueber > TOL: hinweise["Ueberstand 0,02-0,05 m (nur Sohlbank/Tropfkante/Griff/Beschlag erlaubt)"].append("%s: %.3f m" % (nm, ueber))
+        pruefe_funktion(nm, dict(extras(g), **index.get(nm, {})), z, fehler, hinweise, g, nm in ausnahmen)
         names = [x.get("name", "") for x in g["nodes"]]; anims = [x.get("name") for x in g.get("animations", [])]
         if z == "zerstoert" and anims: fehler["zerstoert hat Clips (soll statisch)"].append(nm)
         if "blatt" in names and z != "zerstoert":
@@ -167,7 +211,8 @@ if __name__ == "__main__":
     ordner = sys.argv[1]
     aus = lade_ausnahmen(sys.argv[sys.argv.index("--ausnahmen") + 1]) if "--ausnahmen" in sys.argv else None
     val = int(sys.argv[sys.argv.index("--validate") + 1]) if "--validate" in sys.argv else 0
-    n, nf, fehler, hinweise = pruefe(ordner, aus, val)
+    zg = sys.argv[sys.argv.index("--zugaenge") + 1] if "--zugaenge" in sys.argv else None
+    n, nf, fehler, hinweise = pruefe(ordner, aus, val, zg)
     print("%d GLB, %d Grundformen, %d Fehler, %d Hinweise" % (n, nf, sum(map(len, fehler.values())), sum(map(len, hinweise.values()))))
     for titel, d in (("FEHLER", fehler), ("Hinweis", hinweise)):
         for k, v in sorted(d.items(), key=lambda kv: -len(kv[1])): print("  %s %5d  %s   z.B. %s" % (titel, len(v), k, v[0]))

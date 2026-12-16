@@ -10,11 +10,12 @@ Für Block-Bauer 1–3: neue Blockfamilie bauen. Rechnen ist billig (60 Blöcke 
    - Jeder texturierte Slot: Albedo + Normal(GL) + ORM; UVs gleiche Texeldichte, nahtlos am Raster; Lack ohne Flecken (Albedo ±1,2 %).
    - Fenster/Türen/Tore/Luken/Zäune: eigene Blöcke, 3 Lagen, Drehpunkt wandert mit, Schwenk bleibt in der Zelle.
    - Animiert: `<id>-col`, `blatt`/`blatt-col`, Clips open/close, Ruhelage zu; zerstört statisch. Erst fertig, wenn im Spiel bewegt.
-   - Behälter = Container, Lampen sichtbar/leuchtend, Funktionsknoten (anzeige_n, hub_n …).
+   - Funktion (Lord 16.12. 18:47): alles, was Crafting-Station oder Behälter sein könnte, gleich als solches bauen: `station` {art aus StationKind, stufe}, `container` {slots, beute} mit Knoten `tuer_`/`klappe_`/`schublade_` und Clips open/close; Strom-Geräte `braucht_strom`, `verbrauch_w` > 0, `strom_fallback` (keiner/handkurbel/gas/feuer/von_hand) und an/aus-Zustand. Lampen sichtbar/leuchtend, Funktionsknoten (anzeige_n, hub_n …).
    - 4–5 Geometrie-Varianten je Familie, alle Formteile (gerade, Ecke außen/innen, Ende).
 4. **Spielprüfung**: Funktion (open/close, Lage, Kollision, Lader) möglichst selbst mit Godot headless in der Cloud (Weg Beta-Tester: Godot 4.7.2 mono von GitHub-Release, dotnet-sdk-8.0 per apt, xvfb). Optik mit echter GPU gebündelt am PC über BB1.
 5. **Ausrollen**: Größen/Farben/Varianten aus dem fertigen Muster per Unteragent (Sonnet/Haiku); Noten bleiben beim Opus-Thread.
-6. **Vorabprüfung vor jeder Lieferung**: `python tools/blockbau/vorab_pruefung.py <ordner>` (+ `uv_pruefung.py`, `spalt_pruefung.py`, `pruef_schwenk.py` bei Schwenkteilen). Liefern nur bei 0 Befunden oder begründeter Ausnahme im QS_CHECK.
-7. **Liefern**: GLBs + `zugaenge_<bb>.json` auf dem eigenen Branch, nie `neue_bloecke.json` direkt. Danach `ls-fertig-pruefen`.
+6. **Baukasten**: neue Familien mit `tools/blockbau/familie.py` + `verfall.py` bauen (Vorlage `p32_tuer_stahl_baukasten.py`), nicht mehr eigene Schleifen/Clips/Zerstört-Logik.
+7. **Vorabprüfung vor jeder Lieferung**: `python tools/blockbau/vorab_pruefung.py <ordner>` (+ `uv_pruefung.py`, `spalt_pruefung.py`, `pruef_schwenk.py` bei Schwenkteilen). Liefern nur bei 0 Befunden oder begründeter Ausnahme im QS_CHECK.
+8. **Liefern**: GLBs + `zugaenge_<bb>.json` auf dem eigenen Branch, nie `neue_bloecke.json` direkt. Danach `ls-fertig-pruefen`.
 
 Regeländerung von Lord: an einer Stelle im gemeinsamen Code ändern und alle Familien neu rechnen, nicht jede Familie von Hand; Regel sofort in die Rollendatei.

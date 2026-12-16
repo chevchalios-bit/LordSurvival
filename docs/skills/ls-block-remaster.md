@@ -5,7 +5,7 @@ Lord 16.12. 17:36: Alte Blöcke gefallen ihm. Look behalten, nur Qualität auf 1
 1. Alte GLB und Maße aus dem Index (Audit: `/mnt/project-files/block_katalog/audit_alte_bloecke/NACHARBEIT_PRIORITAET.md`, Spalte „Look“). Falle: Welle 1–13 sichtbares Netz heißt `<id>-col`, ab Welle 15 ist `-col` die Kollisionshülle.
 2. Referenzbild des alten Blocks mit Maßen (gleiche Kamera wie die Tafel).
 3. Silhouette, Proportionen, Farbwirkung behalten. Verbessern: saubere Geometrie (Fasen, Profile, Details), UVs neu (Welle-14-Vordächer haben keine), CC0-PBR (Albedo + Normal + ORM) statt Fab, Zustände aus der gemeinsamen Verfallslogik, Container/Animation nach Lord-Regeln.
-4. Gleiche ID, gleiche `masse_m`, Raster einhalten.
+4. Gleiche ID, gleiche `masse_m`, Raster einhalten. Funktion nachrüsten (Lord 18:47): was Station oder Behälter sein könnte, bekommt `station`/`container` mit Knoten `tuer_`/`klappe_`/`schublade_` + Clips open/close; Strom-Geräte `braucht_strom`, `verbrauch_w`, `strom_fallback`, an/aus-Zustand.
 5. `vorab_pruefung.py`, dann Tafel: alter Block klein oben, neuer groß, Echtfoto daneben, einspaltig fürs Handy.
 6. Ehrliche Note, erst ab 9 liefern; Lord entscheidet je Familie.
 

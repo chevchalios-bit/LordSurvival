@@ -62,3 +62,19 @@ Warten auf den PC-Spieltest und Nacharbeit nach Regeln/Befunden.
 | **Gesamt** | **~4 → 6–7 Familien/h**, ~550 Familien von ~140 h auf **~80–90 h** |
 
 Die Note 8 statt 9 löst Tempo nicht: dafür die feste 9er-Checkliste im Skill `ls-blockfamilie-bauen` (Echtfoto daneben, Zoom, 5/20/50 m).
+
+## 6. Nutzung (gebaut 16.12. abends, Branch claude/project-thread-169urd)
+
+Holen auf dem eigenen Branch (nichts wird überschrieben außer diesen Dateien):
+`git fetch origin claude/project-thread-169urd && git checkout origin/claude/project-thread-169urd -- tools/blockbau/familie.py tools/blockbau/verfall.py tools/blockbau/vorab_pruefung.py tools/blockbau/vorab_ausnahmen.json tools/blockbau/test_familie.py`
+(`phmat.py` = Stand BB2 00534ed0; BB3 hat noch keins, BB1 eine ältere Fassung → bei Bedarf mitnehmen.)
+
+| Datei | Zweck |
+|---|---|
+| `familie.py` | Baukasten: `Familie(...)`, `@F.bauen def baue(k) -> Teil(rahmen, teile={"blatt": (Mesh, drehpunkt)}, clips=[dreh(...)/schiebe(...)])`. Macht IDs, Lagen, Zufall je Block, Clips, zerstört statisch + in der Zelle, extras mit `schwenkraum_m`/`verfall`, `zugaenge_*.json` (`--zugaenge`), danach Vorabprüfung. `--muster` = nur erste Variante/Größe mit allen Lagen und Zuständen. |
+| `verfall.py` | Gemeinsame Zustände: `STUFE` (Werte aus BB3 p30), `LORD_STUFE` leicht/mittel/stark, `lack()` (heil Albedo ±1,3 %, Rost fein + dunkelbraun), `metall()`, `holz()` (vergraut statt Rost), `delle()`, `neigung()`, `in_zelle()`. BB3-p30 (Blender) kann `STUFE` von hier lesen. |
+| `vorab_pruefung.py` | Raster/Namen nach Tiefe (BB1), Überstand 0,02/0,05 m, Ausnahmeliste alter IDs, Zustände/Lagen, Knotenvertrag, PBR, UV je Teilnetz, Texeldichte, `--validate N` (gltf-transform), Funktion: Station/Container/Strom (Lord 18:47). |
+| `p32_tuer_stahl_baukasten.py` | Probe: BB2-Stahltür über den Baukasten, 25 Zeilen statt ~55 Zeilen Schleifen/Clips/Zerstört-Logik. Ergebnis: 60 gleiche IDs, heil/verwittert bitgleich, beschädigt/zerstört gleiche Bauart mit anderem Zufall, Vorabprüfung 0 Fehler. |
+| `test_familie.py` | Test (24 Blöcke, 0 Fehler), läuft ohne Scans. |
+
+Messung: 60 Stahltüren über den Baukasten 25 s (`--jobs 4` bringt kaum etwas, die Texturerzeugung je Prozess dominiert).
