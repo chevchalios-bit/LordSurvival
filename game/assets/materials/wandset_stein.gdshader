@@ -63,7 +63,7 @@ void vertex() {
 	ist_stein = UV2.y > -0.5 ? 1.0 : 0.0;
 	ist_kachel = ((UV2.y < -1.5 && UV2.y > -2.5) || laib_beton) ? 1.0 : 0.0;
 	ist_rueck = (UV2.y < -2.5 && UV2.y > -3.5) ? 1.0 : 0.0;
-	ist_laib = (laib && !laib_beton) ? 1.0 : 0.0;
+	ist_laib = (laib && !laib_beton) ? (UV2.y < -4.5 ? 2.0 : 1.0) : 0.0;
 	{
 		vec2 pp = UV * atlas_px;
 		int cc = int(floor((pp.y - tile_y0) / tile_px)) * tile_per_row + int(floor(pp.x / tile_px));
@@ -114,7 +114,24 @@ void fragment() {
 	}
 	float laib_mort = 0.0;
 	vec2 uvw = vec2(0.0);
-	if (ist_laib > 0.5) {
+	if (ist_laib > 1.5) {
+		// Sturz als Grenadierschicht: hochkant gestellte Steine (Stirn 0,0733 x 0,24 sichtbar), Schicht 0,25 m = 3 Lagen, Breite je Stein 1/12 m
+		float u = wpos.x, v = wpos.y;
+		float kk = floor(u * 12.0);
+		float lx = fract(u * 12.0), ly = fract(v * 4.0);
+		float fx = (lx - 0.06) / 0.88;
+		float fy = (ly * 0.25 - 0.005) / 0.24;
+		vec3 key = mod(round(vec3(kk, floor(v * 4.0), skey.z) * 20.0), vec3(1024.0));
+		float h = h31(key + vec3(7.0, 13.0, 3.0));
+		float h2 = h31(key + vec3(31.0, 5.0, 17.0));
+		int idx;
+		if (h < dark_share && n_dark > 0) { idx = n_norm + min(int(h2 * float(n_dark)), n_dark - 1); }
+		else { idx = min(int(h2 * float(n_norm)), n_norm - 1); }
+		laib_mort = (fx < 0.0 || fx > 1.0 || fy < 0.0 || fy > 1.0) ? 1.0 : 0.0;
+		vec2 nc = vec2(float(idx % per_row), float(idx / per_row)) * cell_px;
+		uv = (nc + vec2(4.0 + (0.04 + clamp(fy, 0.0, 1.0) * 0.92) * 256.0, 4.0 + (0.06 + clamp(fx, 0.0, 1.0) * 0.88) * 80.0)) / atlas_px;
+		uvw = vec2(u, v);
+	} else if (ist_laib > 0.5) {
 		// Klinker-Laibung: Laeuferverband in Weltkoordinaten (Lage 1/12 m, Stein 0,25 m, jede 2. Lage um 0,125 versetzt), Stein nach Weltposition aus dem Atlas
 		vec3 an = abs(wnrm);
 		float u = an.x > 0.5 ? wpos.z : wpos.x;
@@ -144,7 +161,11 @@ void fragment() {
 	}
 	vec2 dx = dFdx(UV);
 	vec2 dy = dFdy(UV);
-	if (ist_laib > 0.5) {
+	if (ist_laib > 1.5) {
+		vec2 gu = dFdx(uvw), gv = dFdy(uvw);
+		dx = vec2(gu.y * 4.1667 * 235.5, gu.x * 13.636 * 70.4) / atlas_px;
+		dy = vec2(gv.y * 4.1667 * 235.5, gv.x * 13.636 * 70.4) / atlas_px;
+	} else if (ist_laib > 0.5) {
 		vec2 gu = dFdx(uvw), gv = dFdy(uvw);
 		dx = vec2(gu.x * (256.0 / 0.24), -gu.y * (80.0 / 0.071)) / atlas_px;
 		dy = vec2(gv.x * (256.0 / 0.24), -gv.y * (80.0 / 0.071)) / atlas_px;

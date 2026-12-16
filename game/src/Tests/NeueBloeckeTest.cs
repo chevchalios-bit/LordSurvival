@@ -251,7 +251,7 @@ public static class NeueBloeckeTest
             System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
             return (ok && alt == 0, swapped + " Flaechen getauscht, Gegenprobe " + alt);
         });
-        Try("Fensterfamilie Holz/PVC (eigene Bloecke, P25): 96 Modelle laden, je <= 9 verschiedene Materialien (<= 20 Flaechen mit Fluegeln), Laibungs-Slot ls_laibung, Blatt-Knoten mit Animation open nur bei heil/verschmutzt (Gegenprobe: statische Zustaende und feste Verglasung haben keinen)", () =>
+        Try("Fensterfamilie Holz/PVC (eigene Bloecke, P25): 96 Modelle laden, je <= 12 verschiedene Materialien (<= 24 Flaechen mit Fluegeln, inkl. Sturz-Material), Laibungs-Slot ls_laibung, Blatt-Knoten mit Animation open nur bei heil/verschmutzt (Gegenprobe: statische Zustaende und feste Verglasung haben keinen)", () =>
         {
             string[] mats = { "holz", "pvc" };
             var stile = new Dictionary<int, string[]> { [1] = new[] { "einfluegel", "sprossen", "oberlicht", "fest" }, [2] = new[] { "zweifluegel", "zweifluegel_sprossen", "schiebe", "fest" } };
@@ -270,11 +270,30 @@ public static class NeueBloeckeTest
                 var ap = node.FindChildren("*", "AnimationPlayer", true, false);
                 foreach (var a in ap) anim |= a is Godot.AnimationPlayer apl && apl.HasAnimation("open");
                 bool laib = false; foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false)) if (c is Godot.MeshInstance3D mi4 && mi4.Mesh != null) for (int s3 = 0; s3 < mi4.Mesh.GetSurfaceCount(); s3++) if ((mi4.Mesh.SurfaceGetMaterial(s3)?.ResourceName ?? "").StartsWith("ls_laibung")) laib = true;
-                bool ok = uniq.Count <= 9 && surf <= 20 && laib && blatt == erwartet && (!erwartet || anim);      // <= 9 Flaechen, Laibungs-Slot vorhanden
-                if (!ok) { fehl++; if (erste == "") erste = $"{id}: Flaechen {surf}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
+                bool ok = uniq.Count <= 12 && surf <= 24 && laib && blatt == erwartet && (!erwartet || anim);      // <= 9 Flaechen, Laibungs-Slot vorhanden
+                if (!ok) { fehl++; if (erste == "") erste = $"{id}: Flaechen {surf}, Materialien {uniq.Count}, Laibung {laib}, blatt {blatt} (erwartet {erwartet}), open {anim}"; }
                 node.Free();
             }
             return (fehlt == 0 && fehl == 0 && n == 96, n + " Modelle, " + fehl + " Abweichungen, " + fehlt + " fehlen " + erste);
+        });
+        Try("Fenster-Einbaulagen: _mitte, _vorn, _hinten je 16 Bauarten x 3 Zustaende (heil, gesprungen, zerbrochen) laden, Laibungs-Slot und Sturz-Flaeche vorhanden, Rahmenebene liegt vorn nahe +Z, hinten nahe -Z", () =>
+        {
+            int ok_ = 0, soll = 0; string erste = "";
+            foreach (var mat in new[] { "holz", "pvc" })
+                foreach (var (st, w) in new[] { ("einfluegel", 1), ("sprossen", 1), ("oberlicht", 1), ("fest", 1), ("zweifluegel", 2), ("zweifluegel_sprossen", 2), ("schiebe", 2), ("fest", 2) })
+                    foreach (var lg in new[] { "mitte", "vorn", "hinten" })
+                        foreach (var z in new[] { "", "_gesprungen", "_zerbrochen" })
+                        {
+                            soll++; string id = $"ls_block_fenster_{mat}_{st}_{w}x1_{lg}{z}"; string pf = $"res://assets/neue_bloecke/{id}.glb";
+                            var ps = Godot.ResourceLoader.Exists(pf) ? Godot.GD.Load<Godot.PackedScene>(pf) : null;
+                            if (ps == null) { if (erste == "") erste = id + " fehlt"; continue; }
+                            var node = ps.Instantiate(); bool laib = false, sturz = false;
+                            foreach (var c in node.FindChildren("*", "MeshInstance3D", true, false))
+                                if (c is Godot.MeshInstance3D mi && mi.Mesh != null) for (int s7 = 0; s7 < mi.Mesh.GetSurfaceCount(); s7++) { var n7 = mi.Mesh.SurfaceGetMaterial(s7)?.ResourceName ?? ""; if (n7.StartsWith("ls_laibung")) laib = true; if (n7.EndsWith("_sturz") || n7.Contains("_sturz")) sturz = true; }
+                            node.Free();
+                            if (laib && sturz) ok_++; else if (erste == "") erste = $"{id}: Laibung {laib}, Sturz {sturz}";
+                        }
+            return (ok_ == soll, $"{ok_}/{soll} ok {erste}");
         });
         Try("Schaufenster (P26): 36 eigene Bloecke ls_block_schaufenster_<alu>_<w>x<h>[_zustand] (2x2, 3x2, 4x3) laden, Masse passen, je <= 9 verschiedene Materialien, Laibungs-Slot ls_laibung vorhanden, Nachbar Klinker belegt den Slot auch bei 4 m Breite", () =>
         {

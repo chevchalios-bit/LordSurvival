@@ -11,34 +11,50 @@ import cc0mat as C
 from glbbau import Mesh, write_glb
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else r"E:\LordSurvival\_arbeit\wsb1"
+LAGEN_AUS = sys.argv[2].split(",") if len(sys.argv) > 2 else None
 ZOFF = 0.17
 
 
-def laibung(verw):
-    m = copy.copy(C.mat("Plaster001", 1.0, "verwittert" if verw else "heil", tint=(206, 200, 188), name="ls_laibung_putz" + ("_alt" if verw else ""), strength=0.5))
-    m.laibung = True; m.noatlas = True
+LAGEN = {"alt": 0.17, "mitte": 0.0, "vorn": 0.40, "hinten": -0.42}       # Rahmenebene (z-Verschiebung); "alt" = bisherige Lage ohne Suffix (Lord 16.12.: alte IDs bleiben)
+
+
+def laibung(verw, sturz=False):
+    m = copy.copy(C.mat("Plaster001", 1.0, "verwittert" if verw else "heil", tint=(206, 200, 188), name="ls_laibung_putz" + ("_alt" if verw else "") + ("_sturz" if sturz else ""), strength=0.5))
+    m.name = "ls_laibung_putz" + ("_alt" if verw else "") + ("_sturz" if sturz else ""); m.laibung = True; m.noatlas = True; m.sturz = sturz
     return m
 
 
-def bauen(material, stil, w, zust):
-    import zlib
-    geo = (-(w / 2 - 0.14), (w / 2 - 0.14), 0.165, 0.835)
-    name, wm, blatts, part_t, anims, extras = F.bauen(material, stil, w, zust, geo=geo, zoff=ZOFF)
-    m = Mesh(); L = laibung(zust != "heil")
-    hx0, hx1, hy0, hy1 = -(w / 2 - 0.14) - 0.005, (w / 2 - 0.14) + 0.005, 0.16, 0.84
+def sohlbank(m, L, hx0, hx1, y0, z_von, z_bis):
+    """Sohlbank vorstehend mit Tropfkante: oberer Stein 4,5 cm, darunter schmalerer Absatz 3 cm (Schattenfuge)."""
+    m.box(L, hx0 - 0.04, hx1 + 0.04, y0 - 0.045, y0 + 0.012, z_von, z_bis, ch=0.004, col=False)
+    m.box(L, hx0 - 0.03, hx1 + 0.03, y0 - 0.075, y0 - 0.045, z_von, z_bis - 0.025, ch=0.002, col=False)
+
+
+def bauen(material, stil, w, zust, lage="alt"):
+    zoff = LAGEN[lage]
+    gx = w / 2 - 0.125                                    # Oeffnungskante auf dem 12,5-cm-Raster (ganze/halbe Steine an der Laibung)
+    geo = (-gx, gx, 1.0 / 6, 0.75)                        # Unterkante 2 Lagen, Oberkante 9 Lagen, darueber 0,25 m Sturz (3 Lagen)
+    name, wm, blatts, part_t, anims, extras = F.bauen(material, stil, w, zust, geo=geo, zoff=zoff)
+    if lage != "alt":
+        name = name.replace("_%dx1" % w, "_%dx1_%s" % (w, lage), 1) if zust == "heil" else name.replace("_%dx1_" % w, "_%dx1_%s_" % (w, lage), 1)
+    m = Mesh(); L = laibung(zust != "heil"); LS = laibung(zust != "heil", sturz=True); e = 0.005
+    hx0, hx1, hy0, hy1 = -gx - e, gx + e, geo[2] - e, geo[3] + e
+    zf0, zf1 = zoff - 0.05, zoff + 0.075                  # Rahmentiefe
     m.box(L, -w / 2, hx0, 0.0, 1.0, -0.5, 0.5, ch=0.0)
     m.box(L, hx1, w / 2, 0.0, 1.0, -0.5, 0.5, ch=0.0)
     m.box(L, hx0, hx1, 0.0, hy0, -0.5, 0.5, ch=0.0)
-    m.box(L, hx0, hx1, hy1, 1.0, -0.5, 0.5, ch=0.0)
-    m.box(L, hx0 - 0.04, hx1 + 0.04, hy0 - 0.045, hy0, 0.44, 0.545, ch=0.004, col=False)          # Fensterbank aussen
-    m.box(L, hx0, hx1, hy0, hy0 + 0.03, -0.6, 0.08, ch=0.004, col=False)                          # Fensterbank innen
+    m.box(L, hx0, hx1, hy1, 1.0, -0.5, 0.49, ch=0.0)
+    m.box(LS, -w / 2, w / 2, 0.75, 1.0, 0.49, 0.5, ch=0.0)                         # Sturz: Grenadierschicht (hochkant) ueber der ganzen Blockbreite, Stirn sichtbar
+    if lage in ("alt", "mitte", "hinten"): sohlbank(m, L, hx0, hx1, hy0, min(zf1 - 0.02, 0.44) if lage != "hinten" else zf1 - 0.01, 0.55)           # aussen
+    if lage == "vorn": sohlbank(m, L, hx0, hx1, hy0, 0.44, 0.55)                    # vorn bündig: nur kleiner Ueberstand aussen
+    if lage in ("alt", "mitte", "vorn"): m.box(L, hx0, hx1, hy0, hy0 + 0.03, -0.6, zf0 + 0.02, ch=0.004, col=False)         # innere Fensterbank
     WD.merge(m, wm)
-    extras = dict(extras, art="fenster", laibung_slot="ls_laibung", wandmaterial="vom Lader (Nachbarblock), ersatzweise Putz", breite_m=w, hoehe_m=1.0)
+    extras = dict(extras, art="fenster", lage=lage, laibung_slot="ls_laibung", wandmaterial="vom Lader (Nachbarblock), ersatzweise Putz", breite_m=w, hoehe_m=1.0)
     return name, m, blatts, part_t, anims, extras
 
 
-def schreiben(material, stil, w, zust):
-    name, m, blatts, part_t, anims, extras = bauen(material, stil, w, zust)
+def schreiben(material, stil, w, zust, lage="alt"):
+    name, m, blatts, part_t, anims, extras = bauen(material, stil, w, zust, lage)
     os.environ["LS_COLNAME"] = "-col" if blatts else "-colonly"
     r = write_glb(os.path.join(OUT, name + ".glb"), name, m, parts=blatts or None, part_t=part_t or None, anims=anims or None, extras=extras)
     os.environ["LS_COLNAME"] = "-colonly"; return r
@@ -50,6 +66,8 @@ if __name__ == "__main__":
         for mat in ("holz", "pvc"):
             for st in F.STILE[w]:
                 for z in F.ZUSTAENDE:
-                    r = schreiben(mat, st, w, z); n += 1
-                    print(r["name"], r["dreiecke"], "Dreiecke", round(r["bytes"] / 1e3), "KB", flush=True)
+                    for lg in (LAGEN_AUS if LAGEN_AUS else ("alt",)):
+                        if lg != "alt" and z not in ("heil", "gesprungen", "zerbrochen"): continue      # Einbaulagen: 3 Zustaende (Repo-Groesse)
+                        r = schreiben(mat, st, w, z, lg); n += 1
+                        print(r["name"], r["dreiecke"], "Dreiecke", round(r["bytes"] / 1e3), "KB", flush=True)
     print(n, "Fenster")
