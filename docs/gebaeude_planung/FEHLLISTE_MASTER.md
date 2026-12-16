@@ -120,3 +120,17 @@ Gilt für **jeden** Block und jedes Asset in allen Fehllisten (P1–P23, Abschni
 - **Asphalt oder Schotter überall, wo es Sinn macht:** Zufahrten, Parkplätze, Höfe, Laderampen, Wege, Stellplätze, Tankplätze, Lagerflächen; Gehwege/Plätze Pflaster. Straßen bleiben Geländetextur (Master), die Flächen davor werden als Boden-Blöcke/Decals (Asphalt mit Rissen/Flicken/Markierung/Öl, Schotter mit Spurrillen/Pfützen/Bewuchs, Pflaster) in je ≥3 Varianten und Zuständen gebaut.
 - **Grundstücksgrößen und -formen ohne Limit:** rechteckig, L, Eck/Trapez, Keil, U, Hang, Tiefgrundstück, Innenhof u. a.; Größen frei je Seed. Weiche Böschung (S18) bleibt.
 - **Mehrere Ebenen:** jedes Blatt kennt Erdgeschoss, Obergeschosse (gleich oder verschieden) und Keller/Tiefgarage, mit Treppen und Aufzug (Treppenhaus-Kern). Bilder zeigen je Ebene einen Grundriss.
+
+## §10 Paket P24 – Militär-/Einsatz-Einrichtung (Lord 16.12. 10:43, nur Anregung durch Mod-Bildtafeln, nicht kopieren)
+Später für Militärgebäude (08 Bundeswehr-Depot, 53, 54, 73 u. a.), mehrere auch **zivil** (Polizei 50, Kreisfeuerwehr 51, Rettungsdienst 52, THW 53, Behörden). Kein Bau jetzt, Vorrang haben Tankstelle/Werkstatt. Raster 1,00, Möbel nach `MOEBEL_RASTER.md`, Optik realistisch, Fab-Modelle bevorzugt für Möbel (lokal), eigene Blöcke für Wandmontage/Industrie. Je Block ≥ 3 Geometrie-Varianten, Zustände heil/verwittert/beschädigt/zerstört (+ umgekippt/verbrannt), Verfall V1–V4, Einbaulagen _mitte/_vorn/_hinten bei Wand-/Öffnungsteilen.
+| Gruppe | Blöcke (Maße [Plan]) | Zivil-Variante |
+|---|---|---|
+| Schlafen/Spind | Etagenbett 1×2 (2 Ebenen, 3 Varianten), Feldbett 1×2, Spind 1×1 (offen/zu/aufgebrochen), Spindreihe, Helm-/Rucksackregal 1×1–2×1, Stiefelregal | Polizei: Ruheraum-Liege, Umkleidespind |
+| Tische/Büro | Bürotisch 1×2 (3 Formen), Klapptisch 1×2, Kartentisch 2×2, Lagetafel (Wand, 2×1 / 3×2), Pinnwand, Funk-/Kommandopult 2×1, Leitstellenpult, Schreibtisch mit Funkgerät | Polizeiwache: Tresen/Anzeigenaufnahme, Leitstellenpult |
+| Werkbänke/Wartung | Werkbank Wartung / Reinigung / Reparatur 2×1 (3 Ausführungen), Teile- und Werkzeugschrank 1×1 (Schubladen offen/zu), Werkzeugwand, Schraubstock | Hausmeister-/Fahrzeugwerkstatt |
+| Waffen/Munition | Waffenregal 2×1, Waffenschrank 1×1, Waffentresor 1×1/2×1 (Gitter), Munitionskiste 1×1 (3 Größen, Stapel), Munitionsschrank, Gitterbox | Polizei: Waffenschrank Wache, Asservatenschrank, Tresor |
+| Lager/Container | Regale (Stahl, Holz, Palette), Container/Gitterbox, Transportkisten, Feldküche-/Verpflegungsregal, Tonnen | Lager Rettungsdienst/Feuerwehr |
+| Licht | Leuchte Decke (Hallen-/Zelle-/Notlicht), Wandleuchte, Flutlicht (Mast/Wand), Handlampe-Halter; Schirm klar/verschmutzt, Birne sichtbar, später Strom | Polizei/Behörde: Leuchtstoffleuchte, Blaulicht-Aufsatz |
+| Beschilderung/Info | Karten (Wand, Rahmen), Warnschilder (Gefahr, Sperrgebiet, Zutritt verboten, Munition), Hinweis-/Kompaniebanner, Fahnenmast | Polizei: Hinweistafel, Wappen, Bürgerinformation |
+| Zellen/Wache (zivil, auch Militärarrest) | Zellengitter-Tür, Pritsche, Zellentoilette, Verhörtisch | Polizei-Gewahrsam (Blatt 50), JVA (69) |
+Planer-Folgeschritt: bei Blatt 08, 50, 51–54, 69, 73 diese Zeilen als Bedarf einordnen und zivile/militärische Variante je Gebäude wählen.
