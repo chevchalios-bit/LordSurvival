@@ -54,6 +54,15 @@ def mats(v, zust):
 def fluegel(B, m, L, zust, rng):
     """Fluegel lokal: x 0..L (rechtes Ende = Schliesskante bei x = L), y Y0..H-0.02, z um 0."""
     yt = H - 0.03; yb = Y0
+    dz = lambda x, y: 0.0; schnitt = lambda x, y: False
+    if zust in ("beschaedigt", "zerstoert"):       # Anfahrschaden: Fuellung eingedrueckt (Stossfaenger-Hoehe), Draehte gerissen
+        cx = L * rng.uniform(0.25, 0.75); cy = rng.uniform(0.55, 0.85); rx, ry = rng.uniform(0.45, 0.7), rng.uniform(0.3, 0.45)
+        tief = 0.11 if zust == "beschaedigt" else 0.18
+        def dz(x, y):
+            r = math.hypot((x - cx) / rx, (y - cy) / ry); return -tief * max(0.0, 1 - r) ** 1.6
+        risse = {round(k, 3) for k in rng.uniform(0, 1, 40)}
+        def schnitt(x, y):
+            r = math.hypot((x - cx) / rx, (y - cy) / ry); return r < 0.45 and ((x * 37.0 + y * 3.0) % 1.0) < 0.55
     # Laufprofil unten (freitragend, 0,14 hoch) + Rahmen
     B.box(m["lack"], 0, L, yb, yb + 0.14, -0.045, 0.045, ch=0.004, col=False)
     for (a, b, c, e) in ((0, L, yt - RA, yt), (0, RA, yb + 0.14, yt - RA), (L - RA, L, yb + 0.14, yt - RA), (L * 0.5 - RA / 2, L * 0.5 + RA / 2, yb + 0.14, yt - RA)):
@@ -64,22 +73,32 @@ def fluegel(B, m, L, zust, rng):
     if m["art"] == "matte":         # Doppelstabmatte 6/5/6: senkrechte 5 mm im Raster 50, waagerechte Doppelstaebe 6 mm alle 200
         for (a, b) in felder:
             n = int((b - a) / 0.05)
+            ny_ = max(1, int((fy1 - fy0) / 0.1)) if zust in ("beschaedigt", "zerstoert") else 1
             for k in range(n + 1):
                 x = a + (b - a) * k / n
-                B.tube(m["lack"], (x, fy0, 0.0), (x, fy1, 0.0), 0.0025, segs=5, caps=False, col=False)
+                ys = np.linspace(fy0, fy1, ny_ + 1)
+                for j in range(ny_):
+                    ym = (ys[j] + ys[j + 1]) / 2
+                    if schnitt(x, ym): continue
+                    B.tube(m["lack"], (x, ys[j], dz(x, ys[j])), (x, ys[j + 1], dz(x, ys[j + 1])), 0.0025, segs=5, caps=False, col=False)
             yy = fy0 + 0.05
             while yy < fy1 - 0.03:
+                nx_ = max(1, int((b - a) / 0.1)) if zust in ("beschaedigt", "zerstoert") else 1
+                xs_ = np.linspace(a, b, nx_ + 1)
                 for s in (1, -1):
-                    B.tube(m["lack"], (a, yy, s * 0.0055), (b, yy, s * 0.0055), 0.003, segs=5, caps=False, col=False)
+                    for j in range(nx_):
+                        if schnitt((xs_[j] + xs_[j + 1]) / 2, yy + 0.013): continue
+                        B.tube(m["lack"], (xs_[j], yy, s * 0.0055 + dz(xs_[j], yy)), (xs_[j + 1], yy, s * 0.0055 + dz(xs_[j + 1], yy)), 0.003, segs=5, caps=False, col=False)
                 yy += 0.2
     else:                            # Blechfuellung vorn und hinten (Sichtschutz), Wellen senkrecht
         amp = 0.009 if m["art"] == "welle" else 0.02; per = 0.0762 if m["art"] == "welle" else 0.2
         for (a, b) in felder:
-            nu = max(2, int((b - a) / per * 8)); xs = np.linspace(a, b, nu + 1); ys = np.array([fy0, fy1])
+            nu = max(2, int((b - a) / per * 8)); xs = np.linspace(a, b, nu + 1)
+            ys = np.linspace(fy0, fy1, 28) if zust in ("beschaedigt", "zerstoert") else np.array([fy0, fy1])
             for s in (1, -1):
                 if m["art"] == "welle": prof = lambda x: amp * math.sin(2 * math.pi * x / per)
                 else: prof = lambda x: amp * (1.0 if ((x / per) % 1.0) < 0.35 else -1.0) * 0.5 + amp * 0.5
-                P = [[(x, y, s * (0.012 + prof(x))) for x in xs] for y in ys]
+                P = [[(x, y, s * (0.012 + prof(x)) + dz(x, y)) for x in xs] for y in ys]
                 UV = [[(x * m["fuell"].uv * s, -y * m["fuell"].uv) for x in xs] for y in ys]
                 B.gitter(m["fuell"], P, UV, hint=np.array([0, 0, s * 1.0]))
     # Schliessbolzen / Griff an der Schliesskante, Warnmarkierung
@@ -116,7 +135,7 @@ def baue(v, w, lage, zust, out):
                   fahrweg_x=round(-L, 3), hinweis="Fluegel faehrt beim Oeffnen um fahrweg_x nach -x in die Nachbarzellen (Zaun/frei)",
                   quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, corrugated_iron_02, rusty_corrugated_iron, container_side, rusty_metal_02, concrete"])
     if zust in ("beschaedigt", "zerstoert"):     # Fuellung eingedrueckt: Fluegel leicht verwunden (Schliessende vorgedrueckt)
-        k = 0.04 if zust == "beschaedigt" else 0.0
+        k = 0.07 if zust == "beschaedigt" else 0.0
         for d in B.prims.values():
             P = np.array(d["P"]); P[:, 2] += k * (P[:, 0] / L) ** 2 * np.sin(np.pi * np.clip((P[:, 1] - Y0) / (H - Y0), 0, 1)); d["P"] = [tuple(p) for p in P]
     if zust == "zerstoert":
