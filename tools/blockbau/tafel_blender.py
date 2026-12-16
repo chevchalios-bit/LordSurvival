@@ -27,3 +27,5 @@ def shot(name, loc, tgt):
 shot("aussenecke", (3.6, 1.7, 4.6), (0, 1.6, 0))
 shot("innenecke", (9.5, 1.7, 5.2), (7, 1.6, 1.2))
 shot("giebel", (15.6, 2.0, 4.2), (13.5, 3.0, 0))
+shot("wandende", (6.4, 1.5, 5.4), (6, 1.4, 3.5))
+shot("innenecke_nah", (8.2, 1.3, 2.6), (6.6, 1.5, 0.6))

@@ -24,7 +24,8 @@ for j in range(3):
     for k in (1, 2): put("voll", 6, j, k, 90, "_v3" if (k + j) % 2 else "")
     put("stirn", 6, j, 3, 90)                                                         # freies Wandende mit echtem Verband
 for x in (6, 7, 8, 9): put("krone", x, 3, 0)
-for k in (1, 2, 3): put("krone", 6, 3, k, 90)
+for k in (1, 2): put("krone", 6, 3, k, 90)
+put("krone_ecke", 6, 3, 3, 90)          # Wandende oben: Kronenstein mit Verband auf beiden Seiten
 # C: Giebel
 for j in range(3):
     for x in (13, 14): put("voll", x, j, 0)
