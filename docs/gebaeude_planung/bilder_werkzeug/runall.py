@@ -1,6 +1,7 @@
 import sys,copy,traceback; sys.path.insert(0,'.')
 import gp3,rows,auto3
-SIX={'01','04','05b','06','07','10'}
+import rows3
+SIX=set(rows3.G.keys())
 ok=[];bad=[]
 sel=set(sys.argv[1:])
 for r in rows.ROWS:

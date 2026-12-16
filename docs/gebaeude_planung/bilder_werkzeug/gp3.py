@@ -16,8 +16,8 @@ def bbox(b):
     import math
     return int(math.ceil(x1)),int(math.ceil(y1))
 def norm(b):
-    xs=[v['x'] for v in b['vols']]+[f[1] for f in b.get('feats',[]) if f[0] in('canopy','porch')]
-    ys=[v['y'] for v in b['vols']]+[f[2] for f in b.get('feats',[]) if f[0] in('canopy','porch')]
+    xs=[v['x'] for v in b['vols']]+[f[1] for f in b.get('feats',[]) if f[0] in('canopy','porch','cyl','pool','pitch','rail','ring','lat','box')]
+    ys=[v['y'] for v in b['vols']]+[f[2] for f in b.get('feats',[]) if f[0] in('canopy','porch','cyl','pool','pitch','rail','ring','lat','box')]
     mx,my=min(xs),min(ys)
     if mx or my:
         for v in b['vols']: v['x']-=mx; v['y']-=my
@@ -294,7 +294,9 @@ def silhouette(b):
     fr=sorted({v['y']+v['h'] for v in b['vols']})
     return f"Silhouette: {len(tr)} Traufhöhen ({', '.join(map(str,tr))} m), {len(fs)} Firsthöhen, {len(fr)} Frontfluchten (Vor-/Rücksprünge), {len(b['vols'])} Baukörper, {sum(1 for f in b.get('feats',[]) if f[0] in('canopy','porch','erker','dormer','chimney','roofbox'))} Anbauten/Aufbauten"
 def build3(b,out):
-    norm(b); lot,(lx0,ly0)=gp.lot_img(b); e=elev3(b)
+    norm(b)
+    b['lot']=(max(b['lot'][0],b['fp'][0]+8),max(b['lot'][1],b['fp'][1]+8))  # alles bleibt auf dem Grundstück
+    lot,(lx0,ly0)=gp.lot_img(b); e=elev3(b)
     import iso
     lw,lh=b['lot']; bw0,bh0=b['fp']
     isoim=iso.iso(b,lx0,ly0,max(0,lx0-8),max(0,ly0-6),min(lw,lx0+bw0+10),min(lh,ly0+bh0+12))
