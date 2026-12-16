@@ -1,0 +1,102 @@
+[
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_gelb_2x1",
+  "dreiecke": 2022,
+  "bytes": 91232
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_gelb_2x1_verwittert",
+  "dreiecke": 2022,
+  "bytes": 91312
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_gelb_2x1_beschaedigt",
+  "dreiecke": 2022,
+  "bytes": 91316
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_gelb_2x1_zerstoert",
+  "dreiecke": 2022,
+  "bytes": 91304
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1",
+  "dreiecke": 2022,
+  "bytes": 92532
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_verwittert",
+  "dreiecke": 2022,
+  "bytes": 92616
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_beschaedigt",
+  "dreiecke": 2022,
+  "bytes": 92620
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_zerstoert",
+  "dreiecke": 2022,
+  "bytes": 92608
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_eckig_gelb_2x1",
+  "dreiecke": 1545,
+  "bytes": 47048
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_eckig_gelb_2x1_verwittert",
+  "dreiecke": 1545,
+  "bytes": 47128
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_eckig_gelb_2x1_beschaedigt",
+  "dreiecke": 1545,
+  "bytes": 47136
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_eckig_gelb_2x1_zerstoert",
+  "dreiecke": 1547,
+  "bytes": 47292
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_flach_2x1",
+  "dreiecke": 294,
+  "bytes": 16252
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_flach_2x1_verwittert",
+  "dreiecke": 294,
+  "bytes": 16324
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_flach_2x1_beschaedigt",
+  "dreiecke": 294,
+  "bytes": 16332
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_flach_2x1_zerstoert",
+  "dreiecke": 294,
+  "bytes": 16316
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_doppelbuegel_2x1",
+  "dreiecke": 3414,
+  "bytes": 148888
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_doppelbuegel_2x1_verwittert",
+  "dreiecke": 3414,
+  "bytes": 148968
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_doppelbuegel_2x1_beschaedigt",
+  "dreiecke": 3414,
+  "bytes": 148972
+ },
+ {
+  "name": "ls_block_prellbock_zapfinsel_doppelbuegel_2x1_zerstoert",
+  "dreiecke": 3358,
+  "bytes": 146704
+ }
+]

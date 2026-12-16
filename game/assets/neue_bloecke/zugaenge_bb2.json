@@ -96569,6 +96569,686 @@
    ],
    "funktion": "statisch",
    "clips": []
+  },
+  "ls_block_poller_beton_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_beton_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "beton",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_beton_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_beton_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "beton",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_beton_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_beton_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "beton",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_beton_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_beton_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "beton",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_guss_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_guss_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "guss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_guss_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_guss_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "guss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_guss_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_guss_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "guss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_guss_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_guss_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "guss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_sperrpfosten_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_sperrpfosten_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "sperrpfosten",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_sperrpfosten_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_sperrpfosten_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "sperrpfosten",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_sperrpfosten_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_sperrpfosten_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "sperrpfosten",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_sperrpfosten_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_sperrpfosten_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "sperrpfosten",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_gelb_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_gelb_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "stahl_gelb",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_gelb_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_gelb_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "stahl_gelb",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_gelb_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_gelb_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "stahl_gelb",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_gelb_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_gelb_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "stahl_gelb",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_rotweiss_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_rotweiss_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "stahl_rotweiss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_rotweiss_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_rotweiss_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "stahl_rotweiss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_rotweiss_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_rotweiss_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "stahl_rotweiss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_poller_stahl_rotweiss_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/poller/ls_block_poller_stahl_rotweiss_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "stahl_rotweiss",
+   "funktion": "statisch",
+   "familie": "poller",
+   "textur_quelle": "cc0:blue_metal_plate+concrete+metal_plate_02+rusty_metal_02 (eigener Anstrich)",
+   "quellen": [
+    "Poly Haven CC0: blue_metal_plate, concrete, metal_plate_02, rusty_metal_02"
+   ],
+   "lagen": "keine (Punktobjekt, Zellmitte)"
+  },
+  "ls_block_prellbock_zapfinsel_doppelbuegel_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_doppelbuegel_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "doppelbuegel",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_doppelbuegel_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_doppelbuegel_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "doppelbuegel",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_doppelbuegel_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_doppelbuegel_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "doppelbuegel",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_doppelbuegel_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_doppelbuegel_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "doppelbuegel",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_eckig_gelb_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_eckig_gelb_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "eckig_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_eckig_gelb_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_eckig_gelb_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "eckig_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_eckig_gelb_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_eckig_gelb_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "eckig_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_eckig_gelb_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_eckig_gelb_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "eckig_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_flach_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_flach_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "flach",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_flach_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_flach_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "flach",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_flach_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_flach_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "flach",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_flach_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_flach_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "flach",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_gelb_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_gelb_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "rund_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_gelb_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_gelb_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "rund_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_gelb_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_gelb_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "rund_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_gelb_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_gelb_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "rund_gelb",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_rotweiss_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "heil",
+   "variante": "rund_rotweiss",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "variante": "rund_rotweiss",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "verwittert",
+   "variante": "rund_rotweiss",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
+  },
+  "ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/prellbock/ls_block_prellbock_zapfinsel_rund_rotweiss_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "variante": "rund_rotweiss",
+   "funktion": "statisch",
+   "familie": "prellbock_zapfinsel",
+   "textur_quelle": "cc0:concrete+blue_metal_plate+metal_plate_02+rusty_metal_02 (eigener Warnanstrich)",
+   "quellen": [
+    "Poly Haven CC0: concrete, blue_metal_plate, metal_plate_02, rusty_metal_02"
+   ],
+   "anschluss": "-x: Inselkante (offenes Ende)"
   }
  }
 }
