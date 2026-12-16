@@ -722,7 +722,7 @@
   },
   "ls_block_fallrohr_auslauf_duennwand_1x1": {
    "masse_m": [
-    0.101,
+    0.12,
     0.991,
     0.229
    ],
@@ -734,7 +734,7 @@
   },
   "ls_block_fallrohr_auslauf_duennwand_1x1_verwittert": {
    "masse_m": [
-    0.101,
+    0.12,
     0.991,
     0.229
    ],
@@ -746,7 +746,7 @@
   },
   "ls_block_fallrohr_auslauf_duennwand_1x1_beschaedigt": {
    "masse_m": [
-    0.101,
+    0.12,
     0.991,
     0.229
    ],
@@ -758,7 +758,7 @@
   },
   "ls_block_fallrohr_auslauf_duennwand_1x1_zerstoert": {
    "masse_m": [
-    0.095,
+    0.12,
     0.991,
     0.229
    ],
@@ -770,7 +770,7 @@
   },
   "ls_block_fallrohr_auslauf_vollwand_1x1": {
    "masse_m": [
-    0.101,
+    0.12,
     0.991,
     0.229
    ],
@@ -782,7 +782,7 @@
   },
   "ls_block_fallrohr_auslauf_vollwand_1x1_verwittert": {
    "masse_m": [
-    0.101,
+    0.12,
     0.991,
     0.233
    ],
@@ -794,7 +794,7 @@
   },
   "ls_block_fallrohr_auslauf_vollwand_1x1_beschaedigt": {
    "masse_m": [
-    0.101,
+    0.12,
     0.991,
     0.229
    ],
@@ -806,7 +806,7 @@
   },
   "ls_block_fallrohr_auslauf_vollwand_1x1_zerstoert": {
    "masse_m": [
-    0.095,
+    0.12,
     0.991,
     0.229
    ],
@@ -914,7 +914,7 @@
   },
   "ls_block_fallrohr_gerade_duennwand_1x1": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.109
    ],
@@ -926,7 +926,7 @@
   },
   "ls_block_fallrohr_gerade_duennwand_1x1_verwittert": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.109
    ],
@@ -938,7 +938,7 @@
   },
   "ls_block_fallrohr_gerade_duennwand_1x1_beschaedigt": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.109
    ],
@@ -950,7 +950,7 @@
   },
   "ls_block_fallrohr_gerade_duennwand_1x1_zerstoert": {
    "masse_m": [
-    0.099,
+    0.12,
     1.0,
     0.109
    ],
@@ -962,7 +962,7 @@
   },
   "ls_block_fallrohr_gerade_vollwand_1x1": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.109
    ],
@@ -974,7 +974,7 @@
   },
   "ls_block_fallrohr_gerade_vollwand_1x1_verwittert": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.109
    ],
@@ -986,7 +986,7 @@
   },
   "ls_block_fallrohr_gerade_vollwand_1x1_beschaedigt": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.109
    ],
@@ -998,7 +998,7 @@
   },
   "ls_block_fallrohr_gerade_vollwand_1x1_zerstoert": {
    "masse_m": [
-    0.099,
+    0.12,
     1.0,
     0.109
    ],
@@ -1250,7 +1250,7 @@
   },
   "ls_block_fallrohr_revision_vollwand_1x1": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.123
    ],
@@ -1262,7 +1262,7 @@
   },
   "ls_block_fallrohr_revision_vollwand_1x1_verwittert": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.123
    ],
@@ -1274,7 +1274,7 @@
   },
   "ls_block_fallrohr_revision_vollwand_1x1_beschaedigt": {
    "masse_m": [
-    0.102,
+    0.12,
     1.0,
     0.123
    ],
@@ -1286,7 +1286,7 @@
   },
   "ls_block_fallrohr_revision_vollwand_1x1_zerstoert": {
    "masse_m": [
-    0.099,
+    0.12,
     1.0,
     0.123
    ],

@@ -64,7 +64,8 @@ def angeglichen():
         n = 2048
         L = np.asarray(Image.open(d + "Color.jpg").convert("L").resize((n, n), Image.LANCZOS), np.float32)
         blume = zinkblumen(n, int(round(1000.0 / ZINK_UV / ZELLE_MM)))
-        grund = (L - L.mean()) * (SCAN_STD / float(L.std())) + ZELLE_STD * blume + 7.0 * (_rauschen(np.random.default_rng(48), n, 9, 9) - 0.5)
+        wolke = 10.0 * (_rauschen(np.random.default_rng(48), n, 9, 9) - 0.5) + 6.0 * (_rauschen(np.random.default_rng(49), n, 23, 23) - 0.5)
+        grund = (L - L.mean()) * (SCAN_STD / float(L.std())) + ZELLE_STD * blume + wolke
         q = np.percentile(grund, [0, 5, 50, 95, 100])
         ziel = (ZIEL_P[0] - 8, ZIEL_P[0], ZIEL_P[1], ZIEL_P[2], ZIEL_P[2] + 8)
         L2 = np.interp(grund, q, ziel)
@@ -75,8 +76,8 @@ def angeglichen():
         xy = nm[..., :2] - nm[..., :2].mean((0, 1)); xy = 127.5 + xy * (ZIEL_NORMAL / max(float(xy.std()), 1e-3))
         nrm = np.dstack([np.clip(xy, 0, 255), np.full(nm.shape[:2], 255.0)])
         ro = np.asarray(Image.open(d + "Roughness.jpg").convert("L").resize((n, n), Image.LANCZOS), np.float32)
-        ro = ZIEL_RAU[0] + (ro - ro.mean()) * (ZIEL_RAU[1] / max(float(ro.std()), 1e-3)) + 4.0 * blume
-        me = ZIEL_METALL[0] + (L - L.mean()) * (ZIEL_METALL[1] / max(float(L.std()), 1e-3))
+        ro = ZIEL_RAU[0] + (ro - ro.mean()) * (ZIEL_RAU[1] / max(float(ro.std()), 1e-3)) + 4.0 * blume - 2.2 * wolke
+        me = ZIEL_METALL[0] + (L - L.mean()) * (ZIEL_METALL[1] / max(float(L.std()), 1e-3)) + 2.5 * wolke
         orm = np.dstack([np.full(L.shape, 255.0), np.clip(ro, 0, 255), np.clip(me, 0, 255)])
         _M["scan"] = (_jpg(a, q=88), _jpg(nrm, q=92), _jpg(orm, 1024, 85))
     return _M["scan"]
@@ -129,14 +130,10 @@ def halterblech(st):
     if key in _M: return _M[key]
     n = 256; rng = np.random.default_rng(42)
     a = np.array((32, 32, 35), np.float32) * (1 + 0.18 * (_rauschen(rng, n, 24, 24) - 0.5))[..., None]
-    lauf = np.clip((_rauschen(rng, n, 40, 3) - 0.66) * 4, 0, 1) * _rauschen(rng, n, 16, 5)      # braune Laeufer wie am alten Anthrazitblech
-    a = a * (1 - lauf[..., None]) + np.array((48, 28, 16), np.float32) * lauf[..., None]
     rau = 0.5 + 0.1 * st + 0.1 * _rauschen(rng, n, 40, 40); metall = np.full((n, n), 0.05)
-    fleck = np.clip((_rauschen(rng, n, 11, 11) * 0.6 + _rauschen(rng, n, 48, 48) * 0.4 - 0.66) * 4.5, 0, 1) * 0.85  # Rostflecken und Abrieb schon heil
-    ton = np.array((68, 41, 25), np.float32) * (0.75 + 0.5 * _rauschen(rng, n, 80, 80))[..., None]
+    fleck = np.clip((_rauschen(rng, n, 36, 36) * 0.6 + _rauschen(rng, n, 90, 90) * 0.4 - 0.68) * 6, 0, 1) * 0.7       # nur feine runde Poren
+    ton = np.array((86, 52, 30), np.float32) * (0.65 + 0.7 * _rauschen(rng, n, 80, 80))[..., None]
     a = a * (1 - fleck[..., None]) + ton * fleck[..., None]; rau = rau + 0.25 * fleck
-    kratz = np.clip((_rauschen(rng, n, 9, 90) - 0.74) * 6, 0, 1) * _rauschen(rng, n, 6, 6)
-    a = a * (1 - kratz[..., None]) + np.array((92, 92, 94), np.float32) * kratz[..., None]; metall = metall + 0.5 * kratz
     if st:
         rost = np.clip((_rauschen(rng, n, 48, 48) * 0.6 + _rauschen(rng, n, 9, 9) * 0.4 - (0.66, 0.60, 0.55)[st - 1]) * 6, 0, 1)
         a = a * (1 - rost[..., None]) + np.array((105, 64, 40), np.float32) * rost[..., None]; rau = rau + 0.25 * rost
@@ -169,6 +166,101 @@ def laub():
         m = Mat("ls_herbstlaub", "laub", custom=(_jpg(a, q=80), _jpg(nrm), _jpg(orm)), metal=1.0, rough=1.0); m.double = True
         _M["laub"] = m
     return _M["laub"]
+
+
+def _png(a):
+    b = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA").save(b, "PNG", optimize=True); return b.getvalue()
+
+
+def abzieh_mat(art):
+    """Weiche Auflage (Alpha) fuer Gebrauchsspuren: laeufer (weissliche Patina), kante (Schmutz-/Wasserrand), sediment, kantenrost."""
+    key = ("abzieh", art)
+    if key in _M: return _M[key]
+    n = 256; rng = np.random.default_rng({"laeufer": 51, "kante": 52, "sediment": 53, "kantenrost": 54}[art])
+    u, v = np.meshgrid((np.arange(n) + 0.5) / n, (np.arange(n) + 0.5) / n)
+    fein = _rauschen(rng, n, 48, 48); grob = _rauschen(rng, n, 9, 9)
+    rau = 225; metall = 20
+    if art == "laeufer":                                         # v = 0 oben (Quelle) -> 1 auslaufend
+        ux = (u + (_rauschen(rng, n, 5, 7) - 0.5) * 0.09 + (_rauschen(rng, n, 24, 30) - 0.5) * 0.025) % 1.0
+        spalte = (ux * n).astype(int) % n; zeile = np.arange(n)[:, None]
+        bahn = np.clip((_rauschen(rng, n, 22, 1)[zeile, spalte] - 0.50) * 2.4, 0, 1)
+        laenge = 0.3 + 0.75 * _rauschen(rng, n, 13, 1)[zeile, spalte]
+        alpha = bahn * np.clip(1.0 - v / laenge, 0, 1) ** 0.7 * (0.35 + 0.9 * grob) * (0.6 + 0.8 * fein)
+        alpha = np.clip(alpha, 0, 1) * np.clip(np.minimum(u, 1 - u) * 4, 0, 1) * np.clip(v * 10, 0, 1) * 0.45
+        farbe = np.array((180, 186, 174), np.float32) * (0.88 + 0.24 * fein)[..., None]
+    elif art == "kante":                                         # u entlang, v quer
+        alpha = np.clip(1 - np.abs(v - 0.5) * 2 + (fein - 0.5) * 0.9, 0, 1) * np.clip(0.35 + grob * 1.1, 0, 1) * 0.8
+        farbe = np.array((50, 46, 34), np.float32) * (0.8 + 0.4 * grob)[..., None]
+    elif art == "sediment":                                      # Kachel 40 x 9 cm, damit sich nichts sichtbar wiederholt
+        n = 512; u, v = np.meshgrid((np.arange(n) + 0.5) / n, (np.arange(n) + 0.5) / n)
+        grob = _rauschen(rng, n, 30, 8); fein = _rauschen(rng, n, 150, 40); klumpen = _rauschen(rng, n, 9, 3)
+        rand = np.abs(v - 0.5 + (_rauschen(rng, n, 14, 3) - 0.5) * 0.35)
+        alpha = np.clip((grob * 0.45 + fein * 0.3 + klumpen * 0.5 - 0.52) * 3.0, 0, 1) * np.clip(1.25 - rand * 3.0, 0, 1) * 0.92
+        korn = _rauschen(rng, n, 420, 110)
+        farbe = np.array((86, 74, 50), np.float32) * (0.5 + korn)[..., None]
+        farbe = np.where((_rauschen(rng, n, 56, 14) > 0.68)[..., None], np.array((66, 74, 34), np.float32) * (0.7 + 0.6 * korn)[..., None], farbe)
+    else:                                                        # Rost an Raendern und um das Schraubenloch in der Mitte
+        rand = np.clip(1 - np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) / 0.16, 0, 1)
+        loch = np.clip(1 - np.abs(np.hypot(u - 0.5, v - 0.5) - 0.16) / 0.14, 0, 1)
+        alpha = np.clip((np.maximum(rand, loch) * 1.2 + (fein - 0.5) * 1.8 + (grob - 0.5) * 1.6 - 0.66) * 1.8, 0, 1) * 0.9
+        farbe = np.array((88, 50, 28), np.float32) * (0.55 + 0.9 * _rauschen(rng, n, 80, 80))[..., None]
+        rau = 215
+    a = np.dstack([farbe, alpha * 255])
+    orm = np.zeros((8, 8, 3), np.float32) + (255, rau, metall)
+    nrm = np.zeros((8, 8, 3), np.float32) + (128, 128, 255)
+    m = Mat("ls_spur_" + art, "spur_" + art, custom=(_png(a), _jpg(nrm), _jpg(orm)), metal=1.0, rough=1.0, alpha=1.0)
+    _M[key] = m; return m
+
+
+def auflage(m, art, P, aussen, u=(0.0, 1.0), v=(0.0, 1.0)):
+    """Legt eine Spur als duennes Netz P[nv][nu][3] auf eine Flaeche."""
+    P = np.asarray(P, float); nv, nu = P.shape[:2]
+    UV = [[(u[0] + (u[1] - u[0]) * i / (nu - 1), v[0] + (v[1] - v[0]) * j / (nv - 1)) for i in range(nu)] for j in range(nv)]
+    netz(m, abzieh_mat(art), P, UV, aussen)
+
+
+def rinnenspuren(m, R, rm, t, stellen, frei=()):
+    """Spuren an der halbrunden Rinne. Profilwinkel a: 0 = Rueckkante, pi = Vorderkante; stellen = Laeufer-Positionen s."""
+    def haut(s, a, rr):
+        return R.p(s, -rr * math.cos(a), 0.467 - rr * math.sin(a))
+
+    def band(art, s0, s1, a0, a1, rr, ns, na, u, v):
+        S = np.linspace(s0, s1, ns); A = np.linspace(a0, a1, na)
+        P = [[haut(s, a, rr) for s in S] for a in A]
+        sv = R.seite(0.5 * (s0 + s1))[1]; vz = 1 if rr > rm else -1
+        aus = [[(sv * -math.cos(a) - UP * math.sin(a)) * vz for s in S] for a in A]
+        auflage(m, art, P, np.array(aus), u, v)
+    aussen = rm + t / 2 + 0.00045; innen = rm - t / 2 - 0.00045
+    for i, s in enumerate(stellen):
+        s0, s1 = max(s - 0.045, 0.004), min(s + 0.045, R.L - 0.004)
+        band("laeufer", s0, s1, math.pi * 0.955, math.pi * 0.52, aussen + 0.0001 * (i % 2), 7, 14, (0.13 * i, 0.13 * i + 1.0), (0.0, 1.0))
+    # Schmutzkante unter der Wulst und an der Vorderseite
+    for k in range(len(R.lang)):
+        a_ = sum(R.lang[:k]); b_ = a_ + R.lang[k]; n = max(3, int((b_ - a_) / 0.07))
+        band("kante", a_, b_, math.pi * 0.99, math.pi * 0.86, aussen + 0.0002, n, 4, (a_ * 11, b_ * 11), (0.15, 0.95))
+        S = np.linspace(a_, b_, n); W = np.linspace(1.1 * math.pi, 1.8 * math.pi, 7)
+        sv = R.seite(0.5 * (a_ + b_))[1]
+        P = [[R.p(s, 0.071 + 0.0063 * math.cos(w), 0.468 + 0.0063 * math.sin(w)) for s in S] for w in W]
+        auflage(m, "kante", P, np.array([[sv * math.cos(w) + UP * math.sin(w) for s in S] for w in W]), (a_ * 12 + 0.4, b_ * 12 + 0.4), (0.05, 0.95))
+    # Sediment und Moos in der Sohle
+    teile = [(0.006, R.L - 0.006)]
+    for s_, rr_ in frei: teile = [(x, y) for a_, b_ in teile for x, y in ((a_, min(b_, s_ - rr_)), (max(a_, s_ + rr_), b_)) if y - x > 0.02]
+    for a_, b_ in teile:
+        cuts = [a_] + [c for c in np.cumsum(R.lang)[:-1] if a_ < c < b_] + [b_]
+        for x, y in zip(cuts, cuts[1:]):
+            band("sediment", x, y, math.pi * 0.28, math.pi * 0.72, innen, max(3, int((y - x) / 0.06)), 9, (x * 2.5, y * 2.5), (0.0, 1.0))
+
+
+def moospolster(m, rng, ort, r):
+    """Kleines flaches Moospolster (unregelmaessige Kuppe)."""
+    if "moos" not in _M:
+        g = np.random.default_rng(9); n = 64
+        a = np.array((70, 82, 34), np.float32) * (0.5 + _rauschen(g, n, 24, 24) * 0.7 + _rauschen(g, n, 6, 6) * 0.35)[..., None]
+        _M["moos"] = Mat("ls_moos", "moos", custom=(_jpg(a), _jpg(np.zeros((8, 8, 3)) + (128, 128, 255)), _jpg(np.zeros((8, 8, 3)) + (255, 240, 0))), metal=1.0, rough=1.0, uv=1.0)
+    ang = np.linspace(0, 2 * math.pi, 17); zack = 0.7 + 0.6 * rng.random(16); zack = np.append(zack, zack[0])
+    lagen = [(1.0, 0.0), (0.86, 0.22), (0.6, 0.38), (0.3, 0.46), (0.02, 0.48)]
+    P = [[np.array(ort, float) + np.array((math.cos(a) * r * q * z, r * h * (0.6 + 0.4 * z), math.sin(a) * r * q * z)) for a, z in zip(ang, zack)] for q, h in lagen]
+    netz(m, _M["moos"], P, [[(a / 6.3, q) for a in ang] for q, h in lagen], np.array([[(math.cos(a) * q, 1.0, math.sin(a) * q) for a in ang] for q, h in lagen]))
 
 
 def gummi():
@@ -406,7 +498,7 @@ def stoss(m, mat, R, s, profil, t):
             P = np.array([[R.p(s + ds, *(q + nk * vz * (t / 2 + 0.0002 + h))) for q, nk in zip(pr, nn)] for ds, h in lagen])
             A = np.array([[n_ * nk[0] * vz + UP * nk[1] * vz for nk in nn]] * len(lagen))
             netz(m, mat, P, [[(s + ds + dv, i * 0.01) for i in range(len(pr))] for ds, h in lagen], A, N=A)      # Normalen wie das Blech: keine Glanzkante
-        band(mat, [(-0.012, 0.0), (-0.0112, 0.0005), (0.0112, 0.0005), (0.012, 0.0)], 0.37)
+        band(mat, [(-0.012, 0.0), (-0.0112, 0.00018), (0.0112, 0.00018), (0.012, 0.0)], 0.37)
         band(fuge, [(0.012, 0.00005), (0.0129, 0.00005)], 0.0)    # feine Schattenfuge an der Blechkante
 
 
@@ -596,6 +688,13 @@ def halter_rund(m, R, st, s, kaputt=False):
         block(-0.018, 0.018, 0.461, 0.468, -0.082, -0.073)
     schraube(m, st, welt(0, -0.099, 0.507), welt(0, -0.0944, 0.507))
     niet(m, st, welt(0, -0.0795, 0.506), seite, 0.0044)                # Schraubenkopf vorn auf der Lasche
+    auflage(m, "kantenrost", [[welt(q, -0.07925, y) for q in np.linspace(-0.0188, 0.0188, 5)] for y in np.linspace(0.488, 0.5205, 5)], np.array([[seite] * 5] * 5))
+    if not kaputt:                                               # Rost an den Bandkanten und um den Niet
+        a0_ = 0.8 * math.pi
+        for r_, q0_, q1_ in ((0.08235, -0.0166, 0.0166),):
+            W = np.linspace(a0_ - 0.23, a0_ + 0.19, 9)
+            auflage(m, "kantenrost", [[welt(q, -r_ * math.cos(w), 0.467 - r_ * math.sin(w)) for w in W] for q in np.linspace(q0_, q1_, 5)],
+                    np.array([[seite * -math.cos(w) - UP * math.sin(w) for w in W]] * 5))
 
 
 def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
@@ -619,6 +718,13 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
         halter_rund(m, R, st, s, kaputt=(st == 3 and i == len(halter_s) - 1))
     boden = lambda d: 0.467 - math.sqrt(max(0.0717 ** 2 - d * d, 0.0))
     fuellung(m, k.rng, R, st, boden, 0.066, frei=frei, gr=0.021)
+    stellen = [s + 0.012 for s in halter_s] + ([R.L * 0.5] if len(R.lang) == 1 and R.L > 0.7 else [])
+    rinnenspuren(m, R, rm, 0.0033, stellen, frei=frei)
+    for s0 in [s - 0.035 for s in halter_s] + [R.L * 0.56]:
+        for i in range(int(k.rng.integers(2, 4))):
+            s = min(max(s0 + k.rng.uniform(-0.03, 0.03), 0.02), R.L - 0.02); d = k.rng.uniform(-0.028, 0.028)
+            if any(abs(s - f) < r_ + 0.012 for f, r_ in frei): continue
+            moospolster(m, k.rng, R.p(s, d, boden(d) - 0.0004), k.rng.uniform(0.005, 0.011))
     if ende:                                                     # Endboden mit Boerdelrand
         x1 = achse[-1][0]; zc = achse[-1][2]
         ring = [R.p(R.L, -0.0745 * math.cos(a), 0.4668 - 0.0745 * math.sin(a)) for a in np.linspace(0, math.pi, 33)]
@@ -711,6 +817,19 @@ def kasten(k, m, achse, seiten, halter_s, y0, y1, ende=False, ablauf=None, halte
             stueck(0.0, 0.070, a0, a0 + 0.0058)
     boden = lambda d: y0 + 0.006
     fuellung(m, k.rng, R, st, boden, 0.062, frei=frei, gr=0.02)
+    for kk in range(len(R.lang)):
+        a_ = sum(R.lang[:kk]); b_ = a_ + R.lang[kk]; sv = R.seite(0.5 * (a_ + b_))[1]; S = np.linspace(a_, b_, max(3, int((b_ - a_) / 0.07)))
+
+        def streifen(art, S_, pts, aus, u, v):
+            auflage(m, art, [[R.p(s, d, y) for s in S_] for d, y in pts], np.array([[aus] * len(S_)] * len(pts)), u, v)
+        streifen("kante", S, [(0.0722, y1 - 0.011), (0.0722, y1 - 0.022), (0.0722, y1 - 0.032)], sv, (a_ * 11, b_ * 11), (0.1, 0.95))
+        teile = [(a_ + 0.006, b_ - 0.006)]
+        for s_, rr_ in frei: teile = [(x, y) for p_, q_ in teile for x, y in ((p_, min(q_, s_ - rr_)), (max(p_, s_ + rr_), q_)) if y - x > 0.02]
+        for x, y in teile:
+            streifen("sediment", np.linspace(x, y, max(3, int((y - x) / 0.06))), [(d, y0 + 0.0064) for d in np.linspace(-0.06, 0.06, 7)], UP, (x * 2.5, y * 2.5), (0.0, 1.0))
+    for i, s in enumerate(halter_s):
+        s0, s1 = max(s - 0.04, 0.004), min(s + 0.06, R.L - 0.004); sv = R.seite(s)[1]
+        auflage(m, "laeufer", [[R.p(q, 0.0723, y) for q in np.linspace(s0, s1, 5)] for y in np.linspace(y1 - 0.012, y0 + 0.009, 7)], np.array([[sv] * 5] * 7), (0.17 * i, 0.17 * i + 1), (0.0, 1.0))
     if ende:
         x1 = achse[-1][0]; zc = achse[-1][2]
         kiste(m, zm, x1 - 0.004, x1, y0 + 0.001, y1 - 0.006, zc - 0.073, zc + 0.073, ch=0.0)
@@ -767,7 +886,11 @@ def baue_rund(k, m, name):
 # ------------------------------------------------------------------ Fallrohre
 def rohrform(k, st, orte):
     """Dellen am Rohr (orte = [(punkt, richtung)]); bei zerstoert zusaetzlich tiefer."""
-    if st < 2: return gleich
+    if st < 2:                                                   # gebraucht: zwei flache Stossdellen unten
+        p, v = min(orte, key=lambda o: o[0][1]); p = np.array(p, float)
+        mitte = p - np.array(v, float) / np.linalg.norm(v) * 0.045             # von vorn/seitlich sichtbar eingedrueckt
+        q = np.array((0.75, 0.0, 0.66)); p = mitte + q * 0.045
+        return dellen(k.rng, st, [(p, -q, 0.0095), (p + UP * 0.095, -q, 0.006)], 0.055)
     liste = [(np.array(p, float), np.array(v, float), 0.010 if st == 2 else 0.018) for p, v in (orte if st == 3 else orte[:1])]
     return dellen(k.rng, st, liste, 0.085)
 
@@ -787,10 +910,32 @@ def schelle(m, k, st, z_achse, y, x=0.35):
     for r0, r1, y0, y1 in ((0.0478, 0.0490, -0.008, -0.005), (0.0490, 0.0478, -0.005, 0.0), (0.0478, 0.0490, 0.0, 0.005), (0.0490, 0.0478, 0.005, 0.008)):
         P = np.array([[(x + rr * math.cos(a), y + yy - (0.012 * i / seg if offen else 0), z_achse + rr * math.sin(a)) for i, a in enumerate(ang)] for rr, yy in ((r0, y0), (r1, y1))])
         netz(m, hm, P, [[(a * 0.05, yy) for a in ang] for yy in (y0, y1)], np.array([[(math.cos(a), 0, math.sin(a)) for a in ang]] * 2, float))
-    kiste(m, zm, x - 0.022, x + 0.022, y - 0.028, y + 0.029, w + 0.001, w + 0.008, ch=0.003)
+    kiste(m, zm, x - 0.06, x + 0.06, y - 0.017, y + 0.018, w + 0.001, w + 0.008, ch=0.003)
+    for sx in (-0.052, 0.052):                                   # Duebelschrauben mit Rost und Rostfahne
+        niet(m, st, (x + sx, y, w + 0.008), (0, 0, 1), 0.0045)
+        auflage(m, "kantenrost", [[(x + sx + dx, y + dy, w + 0.00825) for dx in np.linspace(-0.008, 0.008, 3)] for dy in np.linspace(-0.013, 0.012, 3)], np.array([[(0, 0, 1)] * 3] * 3))
+    auflage(m, "kantenrost", [[(x + 0.04545 * math.cos(a) * 1.085, y + dy, z_achse + 0.04545 * math.sin(a) * 1.085) for a in np.linspace(0.15, 1.3, 7)] for dy in (-0.0075, 0.0, 0.0075)],
+            np.array([[(math.cos(a), 0, math.sin(a)) for a in np.linspace(0.15, 1.3, 7)]] * 3))
     kiste(m, hm, x - 0.016, x + 0.016, y - 0.012, y + 0.012, w + 0.006, w + 0.016, ch=0.002)
     if not offen: kiste(m, zm, x + 0.039, x + 0.052, y - 0.012, y + 0.012, z_achse - 0.004, z_achse + 0.009, ch=0.002)
-    for dy in (-0.019, 0.019): schraube(m, st, (x, y + dy, w + 0.0115), (x, y + dy, w + 0.0075))
+    for dy in (-0.012, 0.012): schraube(m, st, (x, y + dy, w + 0.0115), (x, y + dy, w + 0.0075))
+
+
+def rohrlaeufer(m, x, z, y_oben, laenge, mitte, breite=2.2, form=gleich, art="laeufer", r=0.04545, u0=0.0):
+    """Spur auf einem senkrechten Rohrstueck: Winkel mitte (0 = +x, pi/2 = +z), von y_oben nach unten."""
+    W = np.linspace(mitte - breite / 2, mitte + breite / 2, 13); Y = np.linspace(y_oben, y_oben - laenge, 9)
+    auflage(m, art, [[form(np.array((x + r * math.cos(w), y, z + r * math.sin(w)))) for w in W] for y in Y],
+            np.array([[(math.cos(w), 0, math.sin(w)) for w in W] for y in Y]), (u0, u0 + 1.0), (0.0, 1.0))
+
+
+def loetwulst(m, pfad, punkt, form=gleich):
+    """Leichter Loetwulst rund um das Rohr an der Pfadstelle nahe punkt."""
+    P = np.array(pfad, float); i = int(np.argmin(np.linalg.norm(P - np.array(punkt, float), axis=1)))
+    tg = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; tg /= np.linalg.norm(tg)
+    u = np.cross(tg, (0.0, 0.0, 1.0) if abs(tg[2]) < 0.9 else (1.0, 0.0, 0.0)); u /= np.linalg.norm(u); v = np.cross(tg, u)
+    lot = C.flach((150, 156, 150), "ls_loetnaht", 0.55, 0.75, n=8)
+    ring = [form(P[i] + 0.0453 * (math.cos(a) * u + math.sin(a) * v)) for a in np.linspace(0, 2 * math.pi, 33)]
+    schlauch(m, lot, ring, 0.0017, segs=16)
 
 
 def _rohrbox(m, pfad, r=0.047):
@@ -834,6 +979,8 @@ def baue_fallrohr(k, m, name):
         fallrohr(m, k, kurve(pt(0, wand), pt(1, wand)), form, s_riss=0.48 if name != "revision_vollwand" else 0.55)
         ys = 0.67 if name == "revision_vollwand" else 0.60
         schelle(m, k, st, wand, ys)
+        rohrlaeufer(m, X, wand, ys - 0.009, 0.26, math.pi * 0.38, form=form)
+        rohrlaeufer(m, X, wand, 0.99, 0.2, math.pi * 0.7, form=form, u0=0.4)
         drehkoerper(m, zm, X, wand, [(0.004, 0.045), (0.006, 0.0478), (0.062, 0.0478), (0.070, 0.045)])   # Steckmuffe
         wulstring(m, st, X, wand, 0.011, r=0.0468); wulstring(m, st, X, wand, 0.058, r=0.0468)
         if name == "revision_vollwand":
@@ -862,6 +1009,7 @@ def baue_fallrohr(k, m, name):
         form = rohrform(k, st, [(pt(0.78, wand + 0.045), (0, 0, -1)), (pt(0.12, z(-0.33)), (0, -0.7, -0.7))])
         fallrohr(m, k, pfad, form, s_riss=0.45)
         schelle(m, k, st, wand, 0.59)
+        rohrlaeufer(m, X, wand, 0.58, 0.22, math.pi * 0.38, form=form)
         for a, b in ((pfad[-3], pfad[-1]),):                      # Boerdel am Auslauf
             m.tube(zm, pt(0.055, z(-0.279)), pt(0.055, z(-0.2735)), 0.0465, segs=32, caps=False, col=False)
         laubrest(m, k, X, z(-0.30), 0.022, (0, 2, 3, 5)[st])
@@ -878,6 +1026,9 @@ def baue_fallrohr(k, m, name):
         fallrohr(m, k, pfad, form)
         muffe(m, st, X, zo, 0.976)
         wulstring(m, st, X, -0.44, 0.30); wulstring(m, st, X, -0.44, 0.035)
+        for q_ in (pfad[0] + np.array((0, 0.337, 0)), np.array((X, 0.906 if name == "knie_vollwand" else 0.911, 0.084 if name == "knie_vollwand" else 0.400))):
+            loetwulst(m, pfad, q_, form)
+        rohrlaeufer(m, X, -0.44, 0.29, 0.2, math.pi * 0.3, form=form)
     elif name == "knie_duennwand_vorderzelle":
         pfad = kurve(pt(0.3768, -0.5), pt(0.871, 0.0746), ("b", pt(0.897, 0.105), pt(0.943, 0.105)), pt(1, 0.105))
         form = rohrform(k, st, [(pt(0.63, -0.24), (0, -0.65, 0.75)), (pt(0.78, -0.07), (-1, 0, 0))])
