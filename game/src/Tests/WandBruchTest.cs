@@ -227,6 +227,21 @@ public static class WandBruchTest
             float holz = WandBruch.Durchschlag(Fracture.Break.Holz, 0.25f, 4f), ziegel = WandBruch.Durchschlag(Fracture.Break.Ziegel, 0.25f, 4f), blech = WandBruch.Durchschlag(Fracture.Break.Metall, 0.002f, 4f);
             return (holz > 0 && ziegel == 0 && blech > 0, $"Restenergie Holz {holz:0.00}, Ziegel {ziegel:0.00}, Blech {blech:0.00}");
         });
+
+        Try("Wandbruch: Haufen-Ausläufer frei liegend (ganzer Kegel), Wandhaufen angelehnt; Spielstand behält die Kennung", () =>
+        {
+            var aus = new Vector3(0, 0, -1);
+            var wand = new SchuttHaufen(Vector3.Zero, aus, 0.2f, 0.4f, Fracture.Break.Ziegel, 3, 5, true);
+            var frei = new SchuttHaufen(Vector3.Zero, aus, 0.2f, 0.25f, Fracture.Break.Ziegel, 3, 5, false, frei: true);
+            float hinterWand = wand.HoeheBei(-aus * wand.Weite * 0.5f), hinterFrei = frei.HoeheBei(-aus * frei.Weite * 0.5f);
+            var geladen = SchuttHaufen.Laden(frei.Speichern());
+            var alt = SchuttHaufen.Laden(wand.Speichern()[..12]);   // Spielstand ohne 13. Wert
+            // Volumen numerisch: Höhe über dem Raster (ohne Höcker grob), ±35 %
+            float vol = 0, h = 0.02f;
+            for (float x = -2f; x < 2f; x += h) for (float z = -2f; z < 2f; z += h) { float y = frei.HoeheBei(new Vector3(x, 0, z)); if (y > 0) vol += y * h * h; }
+            bool ok = hinterWand < 0 && hinterFrei > 0 && geladen.Frei && !alt.Frei && !wand.Gleich(frei) && MathF.Abs(vol / 0.2f - 1f) < 0.35f;
+            return (ok, $"hinter der Wandlinie: Wandhaufen {hinterWand:0.00}, frei {hinterFrei:0.00} m; geladen frei {geladen.Frei}, alter Stand frei {alt.Frei}; Volumen frei {vol:0.000} m³ (soll 0,2)");
+        });
         return res;
     }
 }
