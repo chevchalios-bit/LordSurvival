@@ -1,0 +1,3733 @@
+{
+ "teile": {
+  "ls_block_fass_explosiv_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_explosiv_1x1_verwittert.glb",
+   "masse_m": [
+    0.563,
+    0.88,
+    0.563
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_explosiv_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_explosiv_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.577,
+    0.897,
+    0.594
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_explosiv_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_explosiv_1x1_zerstoert.glb",
+   "masse_m": [
+    0.762,
+    0.929,
+    0.691
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 3,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_explosiv_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_explosiv_1x1_umgekippt.glb",
+   "masse_m": [
+    0.599,
+    0.563,
+    0.899
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_stahl_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_stahl_1x1_verwittert.glb",
+   "masse_m": [
+    0.488,
+    0.88,
+    0.485
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_stahl_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_stahl_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.495,
+    0.894,
+    0.5
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_stahl_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_stahl_1x1_zerstoert.glb",
+   "masse_m": [
+    0.53,
+    0.906,
+    0.493
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 3,
+    "beute": "fass"
+   }
+  },
+  "ls_block_fass_stahl_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_fass_stahl_1x1_umgekippt.glb",
+   "masse_m": [
+    0.505,
+    0.485,
+    0.895
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "fass"
+   }
+  },
+  "ls_block_gas_tank_klein_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_gas_tank_klein_1x1_verwittert.glb",
+   "masse_m": [
+    0.41,
+    0.642,
+    0.409
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_gas_tank_klein_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_gas_tank_klein_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.41,
+    0.651,
+    0.409
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_gas_tank_klein_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_gas_tank_klein_1x1_zerstoert.glb",
+   "masse_m": [
+    0.525,
+    0.647,
+    0.587
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_gas_tank_klein_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_gas_tank_klein_1x1_umgekippt.glb",
+   "masse_m": [
+    0.41,
+    0.409,
+    0.651
+   ],
+   "zustand": "umgekippt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_generator_tragbar_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_generator_tragbar_1x1_verwittert.glb",
+   "masse_m": [
+    0.818,
+    0.577,
+    0.564
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_generator_tragbar_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_generator_tragbar_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.833,
+    0.585,
+    0.598
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_generator_tragbar_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_generator_tragbar_1x1_zerstoert.glb",
+   "masse_m": [
+    0.827,
+    0.57,
+    0.629
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_generator_tragbar_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_generator_tragbar_1x1_umgekippt.glb",
+   "masse_m": [
+    0.852,
+    0.564,
+    0.662
+   ],
+   "zustand": "umgekippt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_kanister_gruen_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_gruen_1x1_verwittert.glb",
+   "masse_m": [
+    0.36,
+    0.5,
+    0.171
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_gruen_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_gruen_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.362,
+    0.504,
+    0.191
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_gruen_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_gruen_1x1_zerstoert.glb",
+   "masse_m": [
+    0.389,
+    0.513,
+    0.187
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_gruen_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_gruen_1x1_umgekippt.glb",
+   "masse_m": [
+    0.375,
+    0.171,
+    0.499
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_kunststoff_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_kunststoff_1x1.glb",
+   "masse_m": [
+    0.268,
+    0.318,
+    0.341
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_kunststoff_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_kunststoff_1x1_verwittert.glb",
+   "masse_m": [
+    0.268,
+    0.318,
+    0.341
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_kunststoff_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_kunststoff_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.272,
+    0.32,
+    0.344
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_kunststoff_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_kunststoff_1x1_zerstoert.glb",
+   "masse_m": [
+    0.493,
+    0.318,
+    0.567
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_kunststoff_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_kunststoff_1x1_umgekippt.glb",
+   "masse_m": [
+    0.289,
+    0.341,
+    0.334
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_metall_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_metall_1x1.glb",
+   "masse_m": [
+    0.35,
+    0.455,
+    0.172
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_metall_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_metall_1x1_verwittert.glb",
+   "masse_m": [
+    0.35,
+    0.455,
+    0.172
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_metall_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_metall_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.36,
+    0.457,
+    0.185
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_metall_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_metall_1x1_zerstoert.glb",
+   "masse_m": [
+    0.438,
+    0.441,
+    0.451
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 2,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kanister_metall_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kanister_metall_1x1_umgekippt.glb",
+   "masse_m": [
+    0.395,
+    0.172,
+    0.497
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "treibstoff"
+   }
+  },
+  "ls_block_kompressor_alt_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kompressor_alt_1x2_verwittert.glb",
+   "masse_m": [
+    0.598,
+    1.179,
+    1.675
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_kompressor_alt_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kompressor_alt_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.599,
+    1.185,
+    1.681
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_kompressor_alt_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kompressor_alt_1x2_zerstoert.glb",
+   "masse_m": [
+    0.676,
+    1.152,
+    1.724
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_kompressor_alt_1x2_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kompressor_alt_1x2_umgekippt.glb",
+   "masse_m": [
+    0.667,
+    1.675,
+    1.205
+   ],
+   "zustand": "umgekippt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_lagerwagen_industrie_2x2": {
+   "pfad": "res://assets/neue_bloecke/ls_block_lagerwagen_industrie_2x2.glb",
+   "masse_m": [
+    1.603,
+    1.377,
+    1.103
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 30,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_lagerwagen_industrie_2x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_lagerwagen_industrie_2x2_verwittert.glb",
+   "masse_m": [
+    1.603,
+    1.377,
+    1.103
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 30,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_lagerwagen_industrie_2x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_lagerwagen_industrie_2x2_beschaedigt.glb",
+   "masse_m": [
+    1.635,
+    1.4,
+    1.157
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 30,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_lagerwagen_industrie_2x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_lagerwagen_industrie_2x2_zerstoert.glb",
+   "masse_m": [
+    1.68,
+    1.37,
+    1.225
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 15,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_lagerwagen_industrie_2x2_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_lagerwagen_industrie_2x2_umgekippt.glb",
+   "masse_m": [
+    1.785,
+    1.103,
+    1.598
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 30,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_metall_alt_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_metall_alt_1x1.glb",
+   "masse_m": [
+    0.915,
+    1.9,
+    0.6
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_metall_alt_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_metall_alt_1x1_verwittert.glb",
+   "masse_m": [
+    0.915,
+    1.9,
+    0.6
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_metall_alt_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_metall_alt_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.963,
+    1.914,
+    0.651
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_metall_alt_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_metall_alt_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.84,
+    0.884
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_metall_alt_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_metall_alt_1x1_umgekippt.glb",
+   "masse_m": [
+    1.23,
+    0.6,
+    2.03
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_a_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_a_1x2_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.95,
+    0.458
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_a_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_a_1x2_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.964,
+    0.512
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_a_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_a_1x2_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.864,
+    0.638
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_a_1x2_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_a_1x2_umgekippt.glb",
+   "masse_m": [
+    1.318,
+    0.458,
+    2.092
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_b_1x2_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_b_1x2_verwittert.glb",
+   "masse_m": [
+    0.554,
+    2.0,
+    0.469
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_b_1x2_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_b_1x2_beschaedigt.glb",
+   "masse_m": [
+    0.596,
+    2.0,
+    0.504
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_b_1x2_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_b_1x2_zerstoert.glb",
+   "masse_m": [
+    0.731,
+    1.967,
+    0.659
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_regal_stahlrahmen_b_1x2_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_regal_stahlrahmen_b_1x2_umgekippt.glb",
+   "masse_m": [
+    0.888,
+    0.469,
+    2.064
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_lager"
+   }
+  },
+  "ls_block_reifen_alt_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_reifen_alt_1x1_verwittert.glb",
+   "masse_m": [
+    0.6,
+    0.6,
+    0.165
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_reifen_alt_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_reifen_alt_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.601,
+    0.6,
+    0.185
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_reifen_alt_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_reifen_alt_1x1_zerstoert.glb",
+   "masse_m": [
+    0.6,
+    0.549,
+    0.201
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_reifen_alt_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_reifen_alt_1x1_umgekippt.glb",
+   "masse_m": [
+    0.6,
+    0.165,
+    0.6
+   ],
+   "zustand": "umgekippt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_sackkarre_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sackkarre_1x1_verwittert.glb",
+   "masse_m": [
+    0.593,
+    1.403,
+    0.693
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_sackkarre_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sackkarre_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.594,
+    1.408,
+    0.706
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_sackkarre_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sackkarre_1x1_zerstoert.glb",
+   "masse_m": [
+    0.614,
+    1.368,
+    0.716
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_sackkarre_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sackkarre_1x1_umgekippt.glb",
+   "masse_m": [
+    0.728,
+    0.693,
+    1.461
+   ],
+   "zustand": "umgekippt",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_saeulenbohrmaschine_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_saeulenbohrmaschine_1x1_verwittert.glb",
+   "masse_m": [
+    0.527,
+    1.05,
+    0.61
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_saeulenbohrmaschine_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_saeulenbohrmaschine_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.546,
+    1.055,
+    0.592
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_saeulenbohrmaschine_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_saeulenbohrmaschine_1x1_zerstoert.glb",
+   "masse_m": [
+    0.596,
+    1.016,
+    0.637
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_saeulenbohrmaschine_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_saeulenbohrmaschine_1x1_umgekippt.glb",
+   "masse_m": [
+    0.456,
+    0.61,
+    1.11
+   ],
+   "zustand": "umgekippt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_schraubstock_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schraubstock_1x1.glb",
+   "masse_m": [
+    0.2,
+    0.285,
+    0.396
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_schraubstock_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schraubstock_1x1_verwittert.glb",
+   "masse_m": [
+    0.2,
+    0.285,
+    0.396
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_schraubstock_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schraubstock_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.201,
+    0.287,
+    0.397
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_schraubstock_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schraubstock_1x1_zerstoert.glb",
+   "masse_m": [
+    0.443,
+    0.286,
+    0.791
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_schraubstock_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schraubstock_1x1_umgekippt.glb",
+   "masse_m": [
+    0.201,
+    0.396,
+    0.293
+   ],
+   "zustand": "umgekippt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_schweisswagen_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schweisswagen_1x1_verwittert.glb",
+   "masse_m": [
+    0.838,
+    1.563,
+    0.655
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 9,
+    "beute": "werkstatt_schweissen"
+   }
+  },
+  "ls_block_schweisswagen_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schweisswagen_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.852,
+    1.568,
+    0.669
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 9,
+    "beute": "werkstatt_schweissen"
+   }
+  },
+  "ls_block_schweisswagen_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schweisswagen_1x1_zerstoert.glb",
+   "masse_m": [
+    0.843,
+    1.487,
+    0.739
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_schweissen"
+   }
+  },
+  "ls_block_schweisswagen_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_schweisswagen_1x1_umgekippt.glb",
+   "masse_m": [
+    0.962,
+    0.655,
+    1.621
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 9,
+    "beute": "werkstatt_schweissen"
+   }
+  },
+  "ls_block_tischbohrmaschine_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tischbohrmaschine_1x1.glb",
+   "masse_m": [
+    0.354,
+    0.901,
+    0.599
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tischbohrmaschine_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tischbohrmaschine_1x1_verwittert.glb",
+   "masse_m": [
+    0.354,
+    0.901,
+    0.599
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tischbohrmaschine_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tischbohrmaschine_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.355,
+    0.905,
+    0.591
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tischbohrmaschine_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tischbohrmaschine_1x1_zerstoert.glb",
+   "masse_m": [
+    0.68,
+    0.846,
+    0.96
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_tischbohrmaschine_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_tischbohrmaschine_1x1_umgekippt.glb",
+   "masse_m": [
+    0.469,
+    0.599,
+    0.888
+   ],
+   "zustand": "umgekippt",
+   "funktion": "station",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"
+  },
+  "ls_block_werkzeugkasten_metall_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkasten_metall_1x1_verwittert.glb",
+   "masse_m": [
+    0.685,
+    0.652,
+    0.407
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkasten_metall_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkasten_metall_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.688,
+    0.661,
+    0.421
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkasten_metall_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkasten_metall_1x1_zerstoert.glb",
+   "masse_m": [
+    0.889,
+    0.641,
+    0.595
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 6,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkasten_metall_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkasten_metall_1x1_umgekippt.glb",
+   "masse_m": [
+    0.763,
+    0.407,
+    0.756
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkiste_klein_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkiste_klein_1x1.glb",
+   "masse_m": [
+    0.4,
+    0.305,
+    0.271
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkiste_klein_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkiste_klein_1x1_verwittert.glb",
+   "masse_m": [
+    0.4,
+    0.305,
+    0.271
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkiste_klein_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkiste_klein_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.41,
+    0.309,
+    0.276
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkiste_klein_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkiste_klein_1x1_zerstoert.glb",
+   "masse_m": [
+    0.746,
+    0.316,
+    0.703
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 4,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugkiste_klein_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugkiste_klein_1x1_umgekippt.glb",
+   "masse_m": [
+    0.446,
+    0.271,
+    0.366
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 8,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugwagen_gruen_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugwagen_gruen_1x1_verwittert.glb",
+   "masse_m": [
+    1.273,
+    0.965,
+    0.754
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 20,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugwagen_gruen_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugwagen_gruen_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.299,
+    0.977,
+    0.793
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 20,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugwagen_gruen_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugwagen_gruen_1x1_zerstoert.glb",
+   "masse_m": [
+    1.328,
+    0.978,
+    0.954
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 10,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkzeugwagen_gruen_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkzeugwagen_gruen_1x1_umgekippt.glb",
+   "masse_m": [
+    1.383,
+    0.754,
+    1.146
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "container": {
+    "slots": 20,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_hallenleuchte_emaille_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_hallenleuchte_emaille_1x1_verwittert.glb",
+   "masse_m": [
+    0.55,
+    1.355,
+    0.55
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 9,
+    "hoehe_rel": 0.1
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_hallenleuchte_emaille_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_hallenleuchte_emaille_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.55,
+    1.355,
+    0.55
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 9,
+    "hoehe_rel": 0.1
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_hallenleuchte_emaille_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_hallenleuchte_emaille_1x1_zerstoert.glb",
+   "masse_m": [
+    0.55,
+    1.309,
+    0.629
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 9,
+    "hoehe_rel": 0.11
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_kaefigleuchte_haengend_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_haengend_2x1.glb",
+   "masse_m": [
+    1.162,
+    0.75,
+    0.315
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 8,
+    "hoehe_rel": 0.27
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_haengend_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_haengend_2x1_verwittert.glb",
+   "masse_m": [
+    1.162,
+    0.75,
+    0.315
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 8,
+    "hoehe_rel": 0.27
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_haengend_2x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_haengend_2x1_zerbrochen.glb",
+   "masse_m": [
+    1.162,
+    0.75,
+    0.315
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 8,
+    "hoehe_rel": 0.27
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_kaefigleuchte_haengend_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_haengend_2x1_zerstoert.glb",
+   "masse_m": [
+    1.162,
+    0.762,
+    0.422
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 8,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_kaefigleuchte_industrie_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.209
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt",
+   "ersetzt_bestand": true
+  },
+  "ls_block_kaefigleuchte_industrie_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1_verwittert.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.209
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_industrie_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.209
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "flackernd",
+   "ersetzt_bestand": true
+  },
+  "ls_block_kaefigleuchte_industrie_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_industrie_1x1_zerstoert.glb",
+   "masse_m": [
+    0.21,
+    0.32,
+    0.292
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.31
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_kaefigleuchte_wand_a_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_a_1x1.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.206
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_wand_a_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_a_1x1_verwittert.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.206
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_wand_a_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_a_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.206
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_kaefigleuchte_wand_a_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_a_1x1_zerstoert.glb",
+   "masse_m": [
+    0.21,
+    0.326,
+    0.294
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.31
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_kaefigleuchte_wand_b_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_b_1x1.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.209
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_wand_b_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_b_1x1_verwittert.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.209
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_wand_b_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_b_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.21,
+    0.382,
+    0.209
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_kaefigleuchte_wand_b_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_b_1x1_zerstoert.glb",
+   "masse_m": [
+    0.21,
+    0.32,
+    0.292
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.31
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_kaefigleuchte_wand_doppelt_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_doppelt_1x1.glb",
+   "masse_m": [
+    0.556,
+    0.382,
+    0.327
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_wand_doppelt_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_doppelt_1x1_verwittert.glb",
+   "masse_m": [
+    0.556,
+    0.382,
+    0.327
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_kaefigleuchte_wand_doppelt_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_doppelt_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.556,
+    0.382,
+    0.327
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.26
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_kaefigleuchte_wand_doppelt_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kaefigleuchte_wand_doppelt_1x1_zerstoert.glb",
+   "masse_m": [
+    0.556,
+    0.29,
+    0.409
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 7,
+    "hoehe_rel": 0.34
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_rohrleuchte_wand_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rohrleuchte_wand_1x1.glb",
+   "masse_m": [
+    0.183,
+    0.364,
+    0.262
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 5,
+    "hoehe_rel": 0.82
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_rohrleuchte_wand_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rohrleuchte_wand_1x1_verwittert.glb",
+   "masse_m": [
+    0.183,
+    0.364,
+    0.262
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 5,
+    "hoehe_rel": 0.82
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_rohrleuchte_wand_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rohrleuchte_wand_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.183,
+    0.364,
+    0.262
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 5,
+    "hoehe_rel": 0.82
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_rohrleuchte_wand_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_rohrleuchte_wand_1x1_zerstoert.glb",
+   "masse_m": [
+    0.183,
+    0.365,
+    0.286
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 5,
+    "hoehe_rel": 0.82
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_sicherheitsleuchte_wand_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sicherheitsleuchte_wand_1x1_verwittert.glb",
+   "masse_m": [
+    0.323,
+    0.531,
+    0.417
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "halogen",
+    "farbe": [
+     1.0,
+     0.95,
+     0.85
+    ],
+    "reichweite_m": 12,
+    "hoehe_rel": 0.6
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_sicherheitsleuchte_wand_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_sicherheitsleuchte_wand_1x1_zerstoert.glb",
+   "masse_m": [
+    0.323,
+    0.515,
+    0.363
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "halogen",
+    "farbe": [
+     1.0,
+     0.95,
+     0.85
+    ],
+    "reichweite_m": 12,
+    "hoehe_rel": 0.62
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_wandleuchte_industrie_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandleuchte_industrie_1x1.glb",
+   "masse_m": [
+    0.273,
+    0.43,
+    0.14
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 6,
+    "hoehe_rel": 0.5
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_wandleuchte_industrie_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandleuchte_industrie_1x1_verwittert.glb",
+   "masse_m": [
+    0.273,
+    0.43,
+    0.14
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 6,
+    "hoehe_rel": 0.5
+   },
+   "licht_zustand": "intakt"
+  },
+  "ls_block_wandleuchte_industrie_1x1_zerbrochen": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandleuchte_industrie_1x1_zerbrochen.glb",
+   "masse_m": [
+    0.273,
+    0.43,
+    0.14
+   ],
+   "zustand": "zerbrochen",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 6,
+    "hoehe_rel": 0.5
+   },
+   "licht_zustand": "flackernd"
+  },
+  "ls_block_wandleuchte_industrie_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_wandleuchte_industrie_1x1_zerstoert.glb",
+   "masse_m": [
+    0.273,
+    0.419,
+    0.22
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)",
+   "braucht_strom": true,
+   "licht": {
+    "typ": "gluehbirne",
+    "farbe": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "reichweite_m": 6,
+    "hoehe_rel": 0.51
+   },
+   "licht_zustand": "aus"
+  },
+  "ls_block_werkbank_container_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_container_2x1.glb",
+   "masse_m": [
+    2.0,
+    0.84,
+    0.75
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_doppelcontainer_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_doppelcontainer_2x1.glb",
+   "masse_m": [
+    2.0,
+    0.84,
+    0.75
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "tuer_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_lochwand_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lochwand_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.79,
+    0.75
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_kurz_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_kurz_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.84,
+    0.75
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_werkbank_lang_3x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lang_3x1.glb",
+   "masse_m": [
+    3.0,
+    1.79,
+    0.75
+   ],
+   "zustand": "heil",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_werkbank_container_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_container_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    0.84,
+    0.759
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_container_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_container_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.897,
+    0.827
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_container_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_container_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    0.914,
+    0.971
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkbank_doppelcontainer_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_doppelcontainer_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    0.84,
+    0.77
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "tuer_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_doppelcontainer_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_doppelcontainer_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    0.897,
+    0.827
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "tuer_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_doppelcontainer_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_doppelcontainer_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    0.914,
+    0.971
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkbank_kurz_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_kurz_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.84,
+    0.77
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_werkbank_kurz_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_kurz_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.88,
+    0.79
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_werkbank_kurz_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_kurz_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.873,
+    0.927
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkbank_lang_3x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lang_3x1_verwittert.glb",
+   "masse_m": [
+    3.0,
+    1.79,
+    0.77
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_werkbank_lang_3x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lang_3x1_beschaedigt.glb",
+   "masse_m": [
+    3.0,
+    1.861,
+    0.864
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4",
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_werkbank_lang_3x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lang_3x1_zerstoert.glb",
+   "masse_m": [
+    3.0,
+    1.879,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_werkbank_lochwand_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lochwand_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.79,
+    0.759
+   ],
+   "zustand": "verwittert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_lochwand_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lochwand_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.845,
+    0.824
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "werkstatt_werkzeug"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2",
+     "schublade_3",
+     "schublade_4"
+    ]
+   }
+  },
+  "ls_block_werkbank_lochwand_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_werkbank_lochwand_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.839,
+    0.971
+   ],
+   "zustand": "zerstoert",
+   "funktion": "station",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "werkstatt_werkzeug"
+   }
+  },
+  "ls_block_ladenregal_wand_hoch_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_hoch_1x1.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.5
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_niedrig_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_niedrig_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.4,
+    0.5
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.6,
+    0.9
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_kopf_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_kopf_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.6,
+    0.9
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_anthrazit_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_anthrazit_1x1.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.5
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.6,
+    0.912
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.632,
+    0.996
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.57,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_1x1_umgekippt.glb",
+   "masse_m": [
+    1.066,
+    0.912,
+    1.64
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_kopf_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_kopf_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.6,
+    0.912
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_kopf_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_kopf_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.632,
+    0.996
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_kopf_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_kopf_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.57,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_gondel_kopf_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_gondel_kopf_1x1_umgekippt.glb",
+   "masse_m": [
+    1.066,
+    0.912,
+    1.64
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_anthrazit_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_anthrazit_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.506
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_anthrazit_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_anthrazit_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.605
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_anthrazit_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_anthrazit_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.004,
+    0.679
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_anthrazit_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_anthrazit_1x1_umgekippt.glb",
+   "masse_m": [
+    1.083,
+    0.506,
+    2.04
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_hoch_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_hoch_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.506
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_hoch_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_hoch_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    0.605
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_hoch_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_hoch_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.003,
+    0.674
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_hoch_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_hoch_1x1_umgekippt.glb",
+   "masse_m": [
+    1.083,
+    0.506,
+    2.04
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_niedrig_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_niedrig_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.4,
+    0.506
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_niedrig_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_niedrig_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.433,
+    0.584
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_niedrig_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_niedrig_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.417,
+    0.674
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 12,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_ladenregal_wand_niedrig_1x1_umgekippt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_ladenregal_wand_niedrig_1x1_umgekippt.glb",
+   "masse_m": [
+    1.058,
+    0.506,
+    1.44
+   ],
+   "zustand": "umgekippt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 24,
+    "beute": "laden_regal"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_2x1.glb",
+   "masse_m": [
+    2.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ende_graphit_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ende_graphit_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ecke_graphit_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ecke_graphit_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_klappe_graphit_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_klappe_graphit_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.9,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_kassentheke_gerade_verkehrsrot_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_verkehrsrot_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_perlweiss_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_perlweiss_1x1.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ecke_graphit_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ecke_graphit_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.97
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ecke_graphit_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ecke_graphit_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.084,
+    1.0
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ecke_graphit_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ecke_graphit_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.081,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 8,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ende_graphit_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ende_graphit_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ende_graphit_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ende_graphit_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.072,
+    0.892
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_ende_graphit_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_ende_graphit_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.086,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 8,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.071,
+    0.862
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.034,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 8,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_2x1_verwittert.glb",
+   "masse_m": [
+    2.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_2x1_beschaedigt.glb",
+   "masse_m": [
+    2.0,
+    1.088,
+    0.899
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_graphit_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_graphit_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    1.074,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 8,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_perlweiss_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_perlweiss_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_perlweiss_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_perlweiss_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.071,
+    0.862
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_perlweiss_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_perlweiss_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.034,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 8,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_verkehrsrot_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_verkehrsrot_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.05,
+    0.82
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_verkehrsrot_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_verkehrsrot_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.071,
+    0.862
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 16,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_gerade_verkehrsrot_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_gerade_verkehrsrot_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.034,
+    1.0
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 8,
+    "beute": "laden_kasse"
+   }
+  },
+  "ls_block_kassentheke_klappe_graphit_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_klappe_graphit_1x1_verwittert.glb",
+   "masse_m": [
+    0.98,
+    0.9,
+    0.7
+   ],
+   "zustand": "verwittert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_kassentheke_klappe_graphit_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_klappe_graphit_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.94,
+    0.736
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_kassentheke_klappe_graphit_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kassentheke_klappe_graphit_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.929,
+    0.866
+   ],
+   "zustand": "zerstoert",
+   "funktion": "statisch",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0"
+  },
+  "ls_block_kuehlschrank_glastuer_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_1x1.glb",
+   "masse_m": [
+    0.6,
+    2.0,
+    0.66
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 18,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_2tuer_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_2tuer_2x1.glb",
+   "masse_m": [
+    1.2,
+    2.0,
+    0.66
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 30,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_3tuer_2x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_3tuer_2x1.glb",
+   "masse_m": [
+    1.7999999999999998,
+    2.0,
+    0.66
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 42,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_gelb_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_gelb_1x1.glb",
+   "masse_m": [
+    0.6,
+    2.0,
+    0.66
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 18,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_eistruhe_glasdeckel_1x1": {
+   "pfad": "res://assets/neue_bloecke/ls_block_eistruhe_glasdeckel_1x1.glb",
+   "masse_m": [
+    1.0,
+    0.874,
+    0.65
+   ],
+   "zustand": "heil",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 20,
+    "beute": "laden_tiefkuehl"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_eistruhe_glasdeckel_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_eistruhe_glasdeckel_1x1_verwittert.glb",
+   "masse_m": [
+    1.0,
+    0.844,
+    0.65
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 20,
+    "beute": "laden_tiefkuehl"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_eistruhe_glasdeckel_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_eistruhe_glasdeckel_1x1_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    0.872,
+    0.71
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 20,
+    "beute": "laden_tiefkuehl"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_eistruhe_glasdeckel_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_eistruhe_glasdeckel_1x1_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    0.872,
+    0.834
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 10,
+    "beute": "laden_tiefkuehl"
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_1x1_verwittert.glb",
+   "masse_m": [
+    0.6,
+    2.0,
+    0.64
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 18,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.656,
+    2.0,
+    0.691
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 18,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_1x1_zerstoert.glb",
+   "masse_m": [
+    0.82,
+    1.989,
+    0.778
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 9,
+    "beute": "laden_kuehlung"
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_2tuer_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_2tuer_2x1_verwittert.glb",
+   "masse_m": [
+    1.2,
+    2.0,
+    0.64
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 30,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_2tuer_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_2tuer_2x1_beschaedigt.glb",
+   "masse_m": [
+    1.256,
+    2.0,
+    0.713
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 30,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_2tuer_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_2tuer_2x1_zerstoert.glb",
+   "masse_m": [
+    1.42,
+    2.0,
+    0.775
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 15,
+    "beute": "laden_kuehlung"
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_3tuer_2x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_3tuer_2x1_verwittert.glb",
+   "masse_m": [
+    1.8,
+    2.0,
+    0.64
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 42,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_3tuer_2x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_3tuer_2x1_beschaedigt.glb",
+   "masse_m": [
+    1.855,
+    2.0,
+    0.735
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 42,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1",
+     "tuer_2",
+     "tuer_3"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_3tuer_2x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_3tuer_2x1_zerstoert.glb",
+   "masse_m": [
+    2.0,
+    2.0,
+    0.801
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 21,
+    "beute": "laden_kuehlung"
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_gelb_1x1_verwittert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_gelb_1x1_verwittert.glb",
+   "masse_m": [
+    0.6,
+    2.0,
+    0.64
+   ],
+   "zustand": "verwittert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 18,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_gelb_1x1_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_gelb_1x1_beschaedigt.glb",
+   "masse_m": [
+    0.656,
+    2.0,
+    0.691
+   ],
+   "zustand": "beschaedigt",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 18,
+    "beute": "laden_kuehlung"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "tuer_1"
+    ]
+   }
+  },
+  "ls_block_kuehlschrank_glastuer_gelb_1x1_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/ls_block_kuehlschrank_glastuer_gelb_1x1_zerstoert.glb",
+   "masse_m": [
+    0.82,
+    1.989,
+    0.778
+   ],
+   "zustand": "zerstoert",
+   "funktion": "container",
+   "quelle": "Eigenbau Block-Bauer 3 (p32-p35), Texturen Poly Haven CC0",
+   "container": {
+    "slots": 9,
+    "beute": "laden_kuehlung"
+   }
+  }
+ }
+}

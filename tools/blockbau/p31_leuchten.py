@@ -84,7 +84,7 @@ def main(auftrag):
     glas = a.get("glas", ["glass"]); erg = {}
     for i, z in enumerate(a.get("zustaende", list(STUFEN))):
         basis, bruch, schmutz = STUFEN[z]
-        P.reset(); ob = P.laden(a["quelle"], a.get("drehung_z", 0))
+        P.reset(); ob = P.laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
         P.dezimieren(ob, a.get("ziel_dreiecke", 20000)); P.bilder_verkleinern(ob, a.get("tex", 1024))
         emission_aus(ob)
         seed = a.get("seed", 5) + i * 11

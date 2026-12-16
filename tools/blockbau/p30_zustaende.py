@@ -14,6 +14,8 @@ auftrag.json: {"quelle": "<gltf/glb>", "id": "ls_block_...", "aus": "<ordner>", 
                "farbe": null | [h_verschiebung, s_faktor, v_faktor], "metall_lack": true}
 """
 import bpy, bmesh, sys, os, json, math, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import p36_beweglich as BW
 from mathutils import Vector, Matrix
 
 STUFE = {  # Rostanteil, Schmutz, Delle (m), Neigung (Grad)
@@ -32,8 +34,33 @@ def reset():
     sc.render.bake.margin = 6
 
 
-def laden(pfad, drehung_z):
+def ruhelage(aktionen=None):
+    """Behaelter mit Clips: der Import setzt die erste Animation (close beginnt offen) -> Clip open bei Bild 1 = zu, dann Animation weg."""
+    offen = [a for a in (aktionen if aktionen is not None else bpy.data.actions) if a.name.startswith("open")]
+    for o in bpy.context.scene.objects:
+        ad = o.animation_data
+        if not ad or (aktionen is not None and ad.action not in aktionen and not any(s.action in aktionen for t in ad.nla_tracks for s in t.strips)): continue
+        for tr in ad.nla_tracks: tr.mute = True
+        if offen:
+            ad.action = offen[0]
+            try:
+                if ad.action_slot is None:
+                    ad.action_slot = [sl for sl in offen[0].slots if o.name in sl.name_display][0]
+            except Exception:
+                pass
+    bpy.context.scene.frame_set(1)
+    for o in bpy.context.scene.objects:
+        if o.animation_data:
+            mw = o.matrix_world.copy(); o.animation_data_clear(); o.matrix_world = mw
+
+
+def laden(pfad, drehung_z, knoten=None):
+    """knoten: nur diese Netz-Knoten behalten (Poly-Haven-Baukaesten mit mehreren Varianten nebeneinander)."""
     bpy.ops.import_scene.gltf(filepath=pfad)
+    ruhelage()
+    if knoten:
+        for o in [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name.split(".")[0] not in knoten]:
+            bpy.data.objects.remove(o)
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and "col" not in o.name.lower()]
     for o in [o for o in bpy.context.scene.objects if o.type == "MESH" and "col" in o.name.lower()]:
         bpy.data.objects.remove(o)
@@ -41,6 +68,7 @@ def laden(pfad, drehung_z):
     for o in meshes:
         o.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
+    BW.gruppen_markieren(meshes)   # Behaelter: tuer_n/schublade_n ueberleben das Zusammenfuegen als Vertexgruppen
     for o in meshes:  # Eltern loesen, Welt-Transform behalten
         mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
     if len(meshes) > 1:
@@ -104,18 +132,67 @@ def _rost_tex(nt, ordner, datei, skala, farbe=True):
     return t
 
 
+def _uv_kachelt(ob):
+    """Eigenbau mit Weltmass-UVs (Kacheln ueber 0..1 hinaus): Backen braucht eine eigene, ueberlappungsfreie UV."""
+    uv = ob.data.uv_layers.active
+    if uv is None: return False
+    import numpy as np
+    a = np.empty(len(uv.data) * 2, dtype=np.float32); uv.data.foreach_get("uv", a)
+    return bool(len(a)) and (a.min() < -0.02 or a.max() > 1.02)
+
+
+def _bake_uv(ob):
+    orig = ob.data.uv_layers.active.name
+    uvb = ob.data.uv_layers.new(name="bake"); ob.data.uv_layers.active = uvb
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.004)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    uvb.active_render = True
+    return orig
+
+
+def _quellen_auf_uv(nt, orig):
+    """Vorhandene Bildknoten lesen weiter die Original-UV, auch wenn die Back-UV aktiv ist."""
+    for n in list(nt.nodes):
+        if n.type == "TEX_IMAGE" and not n.inputs["Vector"].is_linked:
+            u = nt.nodes.new("ShaderNodeUVMap"); u.uv_map = orig; nt.links.new(u.outputs["UV"], n.inputs["Vector"])
+        if n.type == "NORMAL_MAP":
+            n.uv_map = orig
+
+
+def _uv_zusammen(ob, orig, gebacken):
+    """Eine UV fuer Godot: gebackene Materialien nutzen die Back-UV, ungebackene (Glas, Lochwand) behalten ihre Original-UV."""
+    me = ob.data; uo = me.uv_layers[orig]; ub = me.uv_layers["bake"]
+    for f in me.polygons:
+        if f.material_index not in gebacken:
+            for li in f.loop_indices: ub.data[li].uv = uo.data[li].uv
+    me.uv_layers.remove(uo); ub = me.uv_layers["bake"]; ub.name = "UVMap"; me.uv_layers.active = ub; ub.active_render = True
+
+
 def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
     """Backt Rost/Schmutz in neue Albedo- und ARM-Bilder je Material (Emissions-Bake, Cycles)."""
     rost, schmutz = STUFE[stufe][0], STUFE[stufe][1]
     if rost <= 0: return
     sc = bpy.context.scene
-    for slot in ob.material_slots:
+    kachel = _uv_kachelt(ob)
+    orig = _bake_uv(ob) if kachel else None
+    gebacken = set()
+    for si, slot in enumerate(ob.material_slots):
         alt = slot.material
         mt = alt.copy(); mt.name = f"{alt.name}_{stufe}"; slot.material = mt
         nt, bsdf, img_a, img_r, nrm = _quellen(mt)
-        if img_a is None:
+        if img_a is None or bsdf.inputs["Alpha"].is_linked or "glas" in alt.name.lower():
+            # Glas/Lochwand (Alpha) bleibt unveraendert: Backen schreibt ins aktive Bild jedes Materials -> Platzhalterbild aktiv setzen
+            dn = nt.nodes.new("ShaderNodeTexImage"); dn.image = _bild(f"_platzhalter_{mt.name}", 8)
+            for n in nt.nodes: n.select = False
+            nt.nodes.active = dn; dn.select = True; mt["_platzhalter"] = dn.name
             continue
         L = nt.links; N = nt.nodes
+        gebacken.add(si)
+        if kachel:
+            _quellen_auf_uv(nt, orig)
+            zn = N.new("ShaderNodeTexImage"); zn.image = _bild(f"{ob.name}_{mt.name}_nrm", gr, farbe=False); mt["_bake_n"] = zn.name
         # Masken: grobe Flecken (Objektraum, Seed), Hohlraum-AO, Kanten (Pointiness), Bodenzone
         tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (seed * 3.1, seed * 1.7, seed * 0.9)
         L.new(tc.outputs["Object"], mp.inputs["Vector"])
@@ -156,7 +233,15 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         rt = _rost_tex(nt, rost_ordner, "diff.jpg", 2.0)
         rr = _rost_tex(nt, rost_ordner, "rough.jpg", 2.0, farbe=False)
         mixc = N.new("ShaderNodeMix"); mixc.data_type = "RGBA"; mixc.blend_type = "MIX"
-        L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6]); L.new(rt.outputs["Color"], mixc.inputs[7])
+        L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6])
+        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte"))
+        if rostbar:
+            L.new(rt.outputs["Color"], mixc.inputs[7])
+        else:   # Holz/Kunststoff rosten nicht: vergraut, nachgedunkelt, ausgeblichen statt Rost
+            alt_f = N.new("ShaderNodeMix"); alt_f.data_type = "RGBA"; alt_f.blend_type = "MULTIPLY"; alt_f.inputs["Factor"].default_value = 1.0
+            L.new(img_a.outputs["Color"], alt_f.inputs[6]); alt_f.inputs[7].default_value = (0.62, 0.58, 0.54, 1.0)
+            grau = N.new("ShaderNodeHueSaturation"); grau.inputs["Saturation"].default_value = 0.55
+            L.new(alt_f.outputs[2], grau.inputs["Color"]); L.new(grau.outputs["Color"], mixc.inputs[7])
         dirt = N.new("ShaderNodeMix"); dirt.data_type = "RGBA"; dirt.blend_type = "MULTIPLY"
         dirt.inputs[7].default_value = (0.42, 0.36, 0.29, 1.0)
         L.new(dm2.outputs[0], dirt.inputs["Factor"]); L.new(mixc.outputs[2], dirt.inputs[6])
@@ -189,31 +274,56 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
             N.active = N[za if pas == 0 else zr]; N.active.select = True
         bpy.context.view_layer.objects.active = ob; ob.select_set(True)
         bpy.ops.object.bake(type="EMIT", use_clear=True, margin=6)
+    if kachel:   # Normalen (inkl. Normal-Map der Kachel) in die Back-UV
+        for slot in ob.material_slots:
+            mt = slot.material
+            if "_bake_n" not in mt: continue
+            za, zr, mixc, dirt, comb, em, bsdf, out = mt["_bake"]; N = mt.node_tree.nodes
+            mt.node_tree.links.new(N[bsdf].outputs[0], N[out].inputs["Surface"])
+            for n in N: n.select = False
+            N.active = N[mt["_bake_n"]]; N.active.select = True
+        bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", use_clear=True, margin=6)
     # Material wieder auf PBR schalten, gebackene Bilder einhaengen
     for slot in ob.material_slots:
         mt = slot.material
         if "_bake" not in mt: continue
         za, zr, mixc, dirt, comb, em, bsdf, out = mt["_bake"]; N = mt.node_tree.nodes; L = mt.node_tree.links
         B = N[bsdf]; L.new(B.outputs[0], N[out].inputs["Surface"])
-        for n in [n for n in N if n.type not in ("BSDF_PRINCIPLED", "OUTPUT_MATERIAL", "NORMAL_MAP") and n.name not in (za, zr)
+        for n in [n for n in N if n.type not in ("BSDF_PRINCIPLED", "OUTPUT_MATERIAL", "NORMAL_MAP") and n.name not in (za, zr, mt.get("_bake_n"))
                   and not (n.type == "TEX_IMAGE" and n.outputs["Color"].is_linked and any(l.to_node.type == "NORMAL_MAP" for l in n.outputs["Color"].links))]:
             N.remove(n)
         L.new(N[za].outputs["Color"], B.inputs["Base Color"])
         sp = N.new("ShaderNodeSeparateColor"); L.new(N[zr].outputs["Color"], sp.inputs[0])
         L.new(sp.outputs[1], B.inputs["Roughness"]); L.new(sp.outputs[2], B.inputs["Metallic"])
-        gs = N.new("ShaderNodeGroup") if False else None
+        if "_bake_n" in mt:
+            zn = mt["_bake_n"]
+            for n in [n for n in N if n.type in ("NORMAL_MAP", "TEX_IMAGE") and n.name not in (za, zr, zn)]: N.remove(n)
+            nm = N.new("ShaderNodeNormalMap"); nm.uv_map = "UVMap" if not kachel else "bake"
+            L.new(N[zn].outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], B.inputs["Normal"])
+            del mt["_bake_n"]
         del mt["_bake"]
+    for slot in ob.material_slots:
+        mt = slot.material
+        if "_platzhalter" in mt:
+            n = mt.node_tree.nodes.get(mt["_platzhalter"])
+            if n: bpy.data.images.remove(n.image); mt.node_tree.nodes.remove(n)
+            del mt["_platzhalter"]
+    if kachel:
+        _uv_zusammen(ob, orig, gebacken)
+        for slot in ob.material_slots:
+            for n in slot.material.node_tree.nodes:
+                if n.type == "NORMAL_MAP" and n.uv_map == "bake": n.uv_map = "UVMap"
 
 
-def dellen(ob, staerke, seed):
+def dellen(ob, staerke, seed, faktor=1.0):
     """Keine Flaechen-Verschiebung (duenne Teile wie Kabel wuerden aufgeblasen); zerstoert = Verbiegen um die Hochachse."""
     if staerke < 0.02: return
     rnd = random.Random(seed)
     m = ob.modifiers.new("biegen", "SIMPLE_DEFORM"); m.deform_method = "BEND"; m.deform_axis = "X" if rnd.random() < 0.5 else "Y"
-    m.angle = math.radians(rnd.uniform(10, 16)) * rnd.choice((1, -1))
+    m.angle = math.radians(rnd.uniform(10, 16)) * rnd.choice((1, -1)) * faktor   # Moebel (Theke/Regal/Kuehlschrank) faktor < 1: Korpus bricht eher, als dass er sich biegt
     bpy.context.view_layer.objects.active = ob; bpy.ops.object.modifier_apply(modifier=m.name)
     # gestaucht/eingedrueckt: Verjuengung zu einer Seite (wie getreten/ueberfahren)
-    t = ob.modifiers.new("stauchen", "SIMPLE_DEFORM"); t.deform_method = "TAPER"; t.deform_axis = rnd.choice(("X", "Y")); t.factor = rnd.uniform(0.12, 0.2) * rnd.choice((1, -1))
+    t = ob.modifiers.new("stauchen", "SIMPLE_DEFORM"); t.deform_method = "TAPER"; t.deform_axis = rnd.choice(("X", "Y")); t.factor = rnd.uniform(0.12, 0.2) * rnd.choice((1, -1)) * faktor
     bpy.ops.object.modifier_apply(modifier=t.name)
     ob.scale = (1, 1, rnd.uniform(0.9, 0.95)); bpy.ops.object.transform_apply(scale=True)
 
@@ -241,7 +351,7 @@ def teile_abbrechen(ob, weg, fallen, seed):
             mw = t.matrix_world.copy()
             vs = [mw @ v.co for v in t.data.vertices]
             z0 = min(v.z for v in vs)
-            t.location.z -= z0; t.location.x += rnd.uniform(-0.25, 0.25); t.location.y += rnd.uniform(-0.25, 0.25)
+            t.location.z -= z0; t.location.x += rnd.uniform(-0.12, 0.12); t.location.y += rnd.uniform(-0.12, 0.12)
         behalten.append(t)
     bpy.ops.object.select_all(action="DESELECT")
     for t in behalten: t.select_set(True)
@@ -298,19 +408,45 @@ def kollision(ob, name):
     return co
 
 
-def exportieren(ob, block_id, aus):
+def exportieren(ob, block_id, aus, beweglich=True):
+    """beweglich: Tueren/Schubladen wieder als Knoten mit Clips open/close (Knotenregel); zerstoert/umgekippt bleiben starr."""
     root = bpy.data.objects.new(block_id, None); bpy.context.scene.collection.objects.link(root)
-    ob.name = block_id + "_mesh"; ob.parent = root
-    co = kollision(ob, block_id); co.parent = root
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in (root, ob, co): o.select_set(True)
-    pfad = os.path.join(aus, block_id + ".glb")
-    bpy.ops.export_scene.gltf(filepath=pfad, export_format="GLB", use_selection=True, export_image_format="JPEG",
-                              export_jpeg_quality=90, export_apply=True, export_yup=True)
     vs = [ob.matrix_world @ v.co for v in ob.data.vertices]
     masse = [max(v.x for v in vs) - min(v.x for v in vs), max(v.z for v in vs) - min(v.z for v in vs), max(v.y for v in vs) - min(v.y for v in vs)]
-    for o in (root, co): bpy.data.objects.remove(o)
-    return pfad, [round(x, 3) for x in masse]
+    co = kollision(ob, block_id); co.parent = root
+    teile = BW.trennen(ob) if beweglich else []
+    if not beweglich:
+        for v in list(ob.vertex_groups): ob.vertex_groups.remove(v)
+    ob.name = block_id + "_mesh"; ob.parent = root
+    for t in teile: t.parent = root
+    info = BW.animieren(teile, block_id) if teile else {}
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in [root, ob, co] + teile: o.select_set(True)
+    pfad = os.path.join(aus, block_id + ".glb")
+    BW.export_gltf(pfad, export_image_format="AUTO", export_apply=True)   # AUTO: Alpha (Glas/Lochwand) bleibt; JPEG erst in p30_verkleinern
+    for o in [root, co] + teile: bpy.data.objects.remove(o)
+    return pfad, [round(x, 3) for x in masse], sorted(info)
+
+
+def massstab(ob, skala, zellen):
+    """skala: Quelle in anderer Einheit (Poly Haven steel_frame_shelves_01 = Dezimeter); zellen [B,H,T]: heiler Block passt
+    gleichmaessig verkleinert in ganze Zellen (Blockraster, z. B. Regal 2,14 m -> 2 Bloecke)."""
+    f = skala
+    if zellen:
+        d = (ob.dimensions.x * skala, ob.dimensions.z * skala, ob.dimensions.y * skala)
+        f *= min(1.0, *[z / max(x, 1e-6) for z, x in zip(zellen, d)])
+    if abs(f - 1.0) > 1e-4:
+        ob.scale = (f, f, f); bpy.context.view_layer.objects.active = ob; bpy.ops.object.transform_apply(scale=True); boden(ob)
+
+
+def raster_halten(ob, fp):
+    """Zustaende bleiben in den Zellen des heilen Blocks (Blockraster): Ueberstand durch Neigen/Verbiegen/Fallteile wird
+    auf die Zellen fp=(x,y,z) in Metern zurueckskaliert, Mitte unten bleibt."""
+    sx = fp[0] / ob.dimensions.x if ob.dimensions.x > fp[0] + 0.005 else 1.0
+    sy = fp[1] / ob.dimensions.y if ob.dimensions.y > fp[1] + 0.005 else 1.0
+    sz = fp[2] / ob.dimensions.z if len(fp) > 2 and ob.dimensions.z > fp[2] + 0.005 else 1.0
+    if sx < 1 or sy < 1 or sz < 1:
+        ob.scale = (sx, sy, sz); bpy.context.view_layer.objects.active = ob; bpy.ops.object.transform_apply(scale=True); boden(ob)
 
 
 def bilder_verkleinern(ob, gr):
@@ -326,19 +462,23 @@ def main(auftrag):
     ergebnis = {}
     for i, z in enumerate(a.get("zustaende", ["heil", "verwittert", "beschaedigt", "zerstoert"])):
         reset()
-        ob = laden(a["quelle"], a.get("drehung_z", 0))
+        ob = laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
+        massstab(ob, a.get("skala", 1.0), a.get("zellen"))
         dezimieren(ob, a.get("ziel_dreiecke", 20000))
         bilder_verkleinern(ob, a.get("tex", 2048))
         farbvariante(ob, a.get("farbe"))
         hoehe = ob.dimensions.z
+        fp = [max(1.0, math.ceil(d - 0.03)) for d in (ob.dimensions.x, ob.dimensions.y, ob.dimensions.z)]   # Zellen des heilen Blocks
         seed = a.get("seed", 7) + i * 13
         verwittern(ob, z, a["rost"], a.get("tex", 2048) if z != "heil" else 0, seed, hoehe)
-        dellen(ob, STUFE[z][2], seed)
+        dellen(ob, STUFE[z][2], seed, a.get("dellen", 1.0))
         ob = teile_abbrechen(ob, {"beschaedigt": 0.15, "zerstoert": 0.45, "umgekippt": 0.10}.get(z, 0), {"zerstoert": 0.30}.get(z, 0), seed)
         neigen(ob, STUFE[z][3], seed, umkippen=(z == "umgekippt"))
+        if z != "umgekippt": raster_halten(ob, fp)
         bid = a["id"] + ("" if z == "heil" else "_" + z)
-        pfad, masse = exportieren(ob, bid, a["aus"])
+        pfad, masse, knoten = exportieren(ob, bid, a["aus"], beweglich=z in ("heil", "verwittert", "beschaedigt"))
         ergebnis[bid] = {"pfad": pfad, "masse_m": masse, "zustand": z}
+        if knoten: ergebnis[bid]["beweglich"] = knoten
         print("FERTIG", bid, masse)
     json.dump(ergebnis, open(os.path.join(a["aus"], a["id"] + "_ergebnis.json"), "w"), indent=1)
 

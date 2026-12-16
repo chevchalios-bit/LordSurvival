@@ -1,6 +1,8 @@
 """Tafel fuer P30: mehrere GLB nebeneinander (Cycles CPU), 1,80-m-Masstabsfigur, Beschriftung per PIL.
 Aufruf: python p30_tafel.py <aus.png> <breite_px> <hoehe_px> <glb1> [<glb2> ...]  (env LS_ELEV Grad, LS_AZ Grad, LS_SAMPLES, LS_FIGUR=0/1, LS_NAH=x0,y0,x1,y1 Ausschnitt)"""
 import bpy, sys, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import p30_zustaende as Z
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
@@ -17,7 +19,9 @@ wo.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.66, 0.72, 1)
 x = 0.0; gap = 0.5; spalten = []
 for g in glbs:
     vor = set(bpy.data.objects)
+    vorher = set(bpy.data.actions)
     bpy.ops.import_scene.gltf(filepath=g)
+    Z.ruhelage([a for a in bpy.data.actions if a not in vorher])   # Behaelter mit Clips: Ruhelage = zu
     neu = [o for o in bpy.data.objects if o not in vor]
     for o in neu:
         if o.name.endswith("colonly"): o.hide_render = True

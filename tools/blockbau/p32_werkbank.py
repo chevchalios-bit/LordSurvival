@@ -8,6 +8,8 @@ Aufruf: python p32_werkbank.py <ausordner> <texordner>"""
 import bpy, bmesh, sys, os, math, json
 import numpy as np
 from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import p36_beweglich as BW
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 AUS, TEX = argv[0], argv[1]
@@ -128,29 +130,44 @@ class Bau:
 
 
 def container(B, x0, breite, tiefe, hoehe, fronten, korpus, front, griff, y_front=-0.375):
-    """Schubladencontainer: Korpus + Schubladenfronten (je eigenes Objekt schublade_n) mit Griffleiste und Etikettrahmen."""
-    y0 = y_front + 0.02; z0 = 0.06
-    B.box(korpus, x0, x0 + breite, y0, y0 + tiefe, z0, z0 + hoehe, fase=0.003)
+    """Schubladencontainer (Lord 16.12. 11:36: Behaelter = Container): hohler Korpus (Front offen), Schubladen mit Kasten
+    (Boden, Seiten, Rueckwand) und Front, Griffleiste, Etikettrahmen je Knoten schublade_n; Schranktuer mit Griff = tuer_n."""
+    y0 = y_front + 0.02; z0 = 0.06; w = 0.015; y1 = y0 + tiefe; x1 = x0 + breite
+    for (a, b, c, d, e, f) in ((x0, x0 + w, y0, y1, z0, z0 + hoehe), (x1 - w, x1, y0, y1, z0, z0 + hoehe),     # Seiten
+                               (x0, x1, y0, y1, z0, z0 + w), (x0, x1, y0, y1, z0 + hoehe - w, z0 + hoehe),        # Boden, Deckel
+                               (x0, x1, y1 - w, y1, z0, z0 + hoehe)):                                             # Rueckwand
+        B.box(korpus, a, b, c, d, e, f, fase=0.002)
+    B.box(B.dunkel, x0 + w, x1 - w, y1 - w - 0.002, y1 - w, z0 + w, z0 + hoehe - w, fase=0.0)                     # Innenraum dunkel
     z = z0 + hoehe - 0.01; k = 0
     for h in fronten:
         k += 1; z1 = z; zz = z - h + 0.004
-        if h > 0.3:  # Schranktuer
-            t = B.box(front, x0 + 0.006, x0 + breite - 0.006, y0 - 0.02, y0, zz, z1, fase=0.003, name=f"tuer_{k}")
-            B.box(griff, x0 + breite - 0.06, x0 + breite - 0.045, y0 - 0.045, y0 - 0.02, z1 - 0.18, z1 - 0.04, fase=0.004)
+        if h > 0.3:  # Schranktuer mit Fachboden dahinter
+            n = f"tuer_{k}"
+            B.box(front, x0 + 0.006, x1 - 0.006, y0 - 0.02, y0, zz, z1, fase=0.003, name=n)
+            B.box(griff, x1 - 0.06, x1 - 0.045, y0 - 0.045, y0 - 0.02, z1 - 0.18, z1 - 0.04, fase=0.004, name=n)
+            B.box(korpus, x0 + w, x1 - w, y0 + 0.03, y1 - w, (zz + z1) / 2 - 0.008, (zz + z1) / 2, fase=0.001)     # Fachboden
         else:
-            B.box(front, x0 + 0.006, x0 + breite - 0.006, y0 - 0.02, y0, zz, z1, fase=0.003, name=f"schublade_{k}")
-            B.box(griff, x0 + 0.03, x0 + breite - 0.03, y0 - 0.034, y0 - 0.02, z1 - 0.022, z1 - 0.006, fase=0.003)   # Alu-Griffleiste
-            B.box(griff, x0 + 0.04, x0 + breite - 0.04, y0 - 0.026, y0 - 0.02, z1 - 0.030, z1 - 0.022, fase=0.0)
-            B.box(griff, x0 + breite / 2 - 0.045, x0 + breite / 2 + 0.045, y0 - 0.024, y0 - 0.02, zz + 0.02, zz + 0.05, fase=0.001)  # Etikettrahmen
+            n = f"schublade_{k}"
+            B.box(front, x0 + 0.006, x1 - 0.006, y0 - 0.02, y0, zz, z1, fase=0.003, name=n)
+            B.box(griff, x0 + 0.03, x1 - 0.03, y0 - 0.034, y0 - 0.02, z1 - 0.022, z1 - 0.006, fase=0.003, name=n)   # Alu-Griffleiste
+            B.box(griff, x0 + 0.04, x1 - 0.04, y0 - 0.026, y0 - 0.02, z1 - 0.030, z1 - 0.022, fase=0.0, name=n)
+            B.box(griff, x0 + breite / 2 - 0.045, x0 + breite / 2 + 0.045, y0 - 0.024, y0 - 0.02, zz + 0.02, zz + 0.05, fase=0.001, name=n)  # Etikettrahmen
+            # Schubladenkasten 1 mm Stahlblech (lackiert), innen Antirutschmatte
+            xa, xb, yb = x0 + w + 0.012, x1 - w - 0.012, y1 - w - 0.01; za, zb = zz + 0.01, z1 - 0.025
+            for (a, b, c, d, e, f) in ((xa, xb, y0, yb, za, za + 0.004), (xa, xa + 0.004, y0, yb, za, zb), (xb - 0.004, xb, y0, yb, za, zb),
+                                       (xa, xb, yb - 0.004, yb, za, zb)):
+                B.box(korpus, a, b, c, d, e, f, fase=0.0, name=n)
+            B.box(B.matte, xa + 0.004, xb - 0.004, y0 + 0.002, yb - 0.004, za + 0.004, za + 0.007, fase=0.0, name=n)
         z -= h
     # Sockel
-    B.box(korpus, x0 + 0.02, x0 + breite - 0.02, y0 + 0.03, y0 + tiefe - 0.03, 0.0, z0, fase=0.003)
+    B.box(korpus, x0 + 0.02, x1 - 0.02, y0 + 0.03, y1 - 0.03, 0.0, z0, fase=0.003)
 
 
 def werkbank(name, L, farbe_gestell, farbe_front, cont, lochwand=False, unterboden=True, tiefe=0.75, hoehe=0.84, platte="holz"):
     reset(); B = Bau(name)
     G = mat_lack(farbe_gestell); F = mat_lack(farbe_front); A = mat_einfach("alu_eloxiert", (0.62, 0.63, 0.64), 0.32, 1.0)
     K = mat_einfach("kunststoff_schwarz", (0.03, 0.03, 0.03), 0.6, 0.0)
+    B.dunkel = mat_einfach("innen_dunkel", (0.05, 0.05, 0.055), 0.8, 0.0); B.matte = mat_einfach("gummimatte", (0.035, 0.035, 0.035), 0.9, 0.0)
     H = mat_holz() if platte == "holz" else mat_lack("anthrazit")
     yf, yb = -tiefe / 2, tiefe / 2; d = 0.04; zp = hoehe - 0.04
     # Platte 40 mm, Multiplex-Kante sichtbar (Fase 3 mm)
@@ -181,13 +198,8 @@ def werkbank(name, L, farbe_gestell, farbe_front, cont, lochwand=False, unterbod
         B.rohr(G, (-L / 2 + 0.05, yb - 0.03, hoehe + 0.93), (L / 2 - 0.05, yb - 0.03, hoehe + 0.93), d)
     # Zusammenfuehren: Gestell/Platte ein Netz, Schubladen/Tueren eigene Knoten (spaeter animierbar)
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
-    beweglich = [o for o in B.obs if o.name.startswith(("schublade_", "tuer_"))]
-    fest = [o for o in B.obs if o not in beweglich]
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in fest: o.select_set(True)
-    bpy.context.view_layer.objects.active = fest[0]; bpy.ops.object.join(); korp = bpy.context.view_layer.objects.active
-    korp.name = name + "_korpus"; korp.parent = root
-    for o in beweglich: o.parent = root
+    teile = BW.knoten_bilden(B.obs, name, root, fest_name=name + "_korpus")
+    BW.animieren(teile, name)
     # Kollision: Quader ueber Stellflaeche bis Plattenoberkante (+ Lochwand)
     hz = hoehe + (0.95 if lochwand else 0)
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
@@ -196,7 +208,7 @@ def werkbank(name, L, farbe_gestell, farbe_front, cont, lochwand=False, unterbod
     co = bpy.data.objects.new(name + "-colonly", me); bpy.context.scene.collection.objects.link(co); co.parent = root
     bpy.ops.object.select_all(action="SELECT")
     p = os.path.join(AUS, name + ".glb")
-    bpy.ops.export_scene.gltf(filepath=p, export_format="GLB", use_selection=True, export_image_format="AUTO", export_yup=True)
+    BW.export_gltf(p, export_image_format="AUTO")
     print("FERTIG", name, [L, round(hz, 3), tiefe])
     return p, [L, round(hz, 3), tiefe]
 
