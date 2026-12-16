@@ -14,6 +14,10 @@ namespace LordSurvival.World;
 /// </summary>
 public partial class WandBruchSchau : Node3D
 {
+    private readonly List<Action> _vfxWieder = new();
+    private int _bild;
+    public override void _Process(double delta) { if (_vfxWieder.Count > 0 && ++_bild % 20 == 0) foreach (var a in _vfxWieder) a(); }
+
     public override void _Ready()
     {
         WandBruch.Steine.LadenAusSpiel();
@@ -23,7 +27,7 @@ public partial class WandBruchSchau : Node3D
         var schutt = new WandSchutt { Name = "WandSchutt" };
         AddChild(schutt);
         // LS_WB_VFX=1: Staub und Splitter des VFX-Threads mitfeuern (gleiche Zuordnung wie Main.WandBruchVfx)
-        var vfx = System.Environment.GetEnvironmentVariable("LS_WB_VFX") == "1" ? new LordSurvival.Vfx.VfxSystem(null, new LordSurvival.Vfx.VfxSettings { ParticleCollision = true }) : null;
+        var vfx = System.Environment.GetEnvironmentVariable("LS_WB_VFX") == "1" ? new LordSurvival.Vfx.VfxSystem(null, new LordSurvival.Vfx.VfxSettings { ParticleCollision = true }) { WandBruchDrossel = false } : null;
         if (vfx != null) AddChild(vfx);
         for (int i = 0; i < mats.Length; i++)
         {
@@ -54,7 +58,9 @@ public partial class WandBruchSchau : Node3D
                 {
                     var kind = Fracture.BreakOf(m);
                     var sf = kind switch { Fracture.Break.Holz => LordSurvival.Vfx.Surface.Wood, Fracture.Break.Ziegel => LordSurvival.Vfx.Surface.Brick, Fracture.Break.Metall => LordSurvival.Vfx.Surface.Metal, _ => LordSurvival.Vfx.Surface.Concrete };
-                    vfx.WandBruch(r.E.Punkt, r.Normale, r.E.Richtung, sf, kind == Fracture.Break.Stahlbeton, r.E.Energie, r.E.Art, r.Durch, r.SchuttVolumen, r.Schutt.Count > 0 ? r.Schutt[0].Pos with { Y = 0.05f } : null);
+                    Vector3? fuss = r.Schutt.Count > 0 ? r.Schutt[0].Pos with { Y = 0.05f } : null;
+                    Action feuer = () => vfx.WandBruch(r.E.Punkt, r.Normale, r.E.Richtung, sf, kind == Fracture.Break.Stahlbeton, r.E.Energie, r.E.Art, r.Durch, r.SchuttVolumen, fuss);
+                    feuer(); _vfxWieder.Add(feuer);   // LS_WB_VFX=1 feuert alle 20 Bilder neu: jede Aufnahme sieht einen jungen Ausstoß
                 }
                 GD.Print($"WANDBRUCH {m} {art}: Teile {r.Zuweisung.Count}, weg {r.Weg.Count}, Durchbruch {r.Durch}, Schutt {r.Schutt.Count} ({r.SchuttVolumen * 1000:0} l), {r.Millisekunden:0} ms");
                 foreach (var t in r.Schutt)

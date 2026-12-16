@@ -9,3 +9,6 @@
 
 ## Stand 16.12. 00:30 (Spielbilder)
 Bilder `spiel_*.png` mit echtem Bruchloch (WandBruchSchau, `LS_WB_VFX=1`, spiel_vorschau, Cloud/lavapipe): Ziegel Dynamit (Loch sichtbar, Staub durchscheinend), Beton Zombie x10 (Loch + weiße Brocken am Fuß), Holz Hammer (Späne, braunes Staubwölkchen). Offen ehrlich: Blech/Schuss zeigt in der Schau keine Funken (Zeitpunkt der Aufnahme oder Funken zu klein, in der Testwand sichtbar), Betonstaub bildet noch eine runde Kugel, kein 7-Days-Vergleichsbild, Release-Messung (P) fehlt. Qualität etwa 7/10.
+
+## Stand 16.12. 06:30
+Neu gerendert (Vorschau feuert alle 20 Bilder neu, Drossel aus): Beton Zombie x10 mit Staubfahne + Brocken, Blech Schuss mit Funken (nur Metall, Bewehrung, Explosion). Funken in der Vorschau häufen sich durch das Neufeuern, im Spiel nicht. Offen: Release-Messung P, 7-Days-Vergleichsbild, volle Suite. Qualität etwa 8/10.

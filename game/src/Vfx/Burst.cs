@@ -40,7 +40,7 @@ public static class BurstLayers
         // Funken: hell, unbeleuchtet, additiv
         SparkMesh = new QuadMesh
         {
-            Size = new Vector2(0.03f, 0.14f),
+            Size = new Vector2(0.02f, 0.09f),
             Material = new StandardMaterial3D
             {
                 ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, AlbedoColor = new Color(1f, 0.75f, 0.35f), AlbedoTexture = VfxTextures.Spark,
@@ -70,7 +70,7 @@ public partial class Burst : Node3D
         _chunks = Layer(MaxChunks, 1.4f, BurstLayers.ChunkMesh, out _mc, false);
         _puff = Layer(MaxPuff, 1.7f, BurstLayers.PuffMesh, out _mp, false);
         _drops = Layer(MaxDrops, 1.0f, BurstLayers.DropMesh, out _md, true);
-        _sparks = Layer(MaxSparks, 0.7f, BurstLayers.SparkMesh, out _ms, true);
+        _sparks = Layer(MaxSparks, 0.5f, BurstLayers.SparkMesh, out _ms, true);
         // Nachtropfen aus der Wunde: über 1,6 s verteilt, fallen fast senkrecht (dickes Blut)
         _trickle = Layer(MaxTrickle, 1.6f, BurstLayers.DropMesh, out _mt, true);
         _trickle.Explosiveness = 0f; _trickle.Randomness = 0.6f;

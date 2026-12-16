@@ -26,6 +26,7 @@ public static class VfxWandBruchSpec
             case Surface.Wood:    b.Puff *= 0.35f; b.Chunks = Mathf.Min(1f, b.Chunks * 1.3f); b.PuffColor = new Color(0.60f, 0.50f, 0.38f, 0.40f); break;   // Späne, wenig Staub
             case Surface.Metal:   b.Sparks = 1f; b.Chunks = Mathf.Max(b.Chunks, 0.25f); b.Puff *= 0.5f; break;                                  // Funken und Fetzen
         }
+        if (!bewehrt && art != EinschlagArt.Explosion && (s == Surface.Concrete || s == Surface.Brick)) b.Sparks = 0f;   // Funken nur bei Metall, Bewehrung und Explosion
         if (bewehrt) { b.Chunks = Mathf.Min(1f, b.Chunks + 0.25f); b.Sparks = Mathf.Max(b.Sparks, 0.25f * k); b.ChunkColor = new Color(0.5f, 0.5f, 0.48f); b.Size *= 1.15f; }
         b.Size *= 0.7f + 0.9f * k;
         // kleine Treffer: feiner, durchscheinender Staub; große Wolken dünner, damit das Loch sichtbar bleibt
@@ -52,6 +53,7 @@ public partial class VfxSystem
     private float _wbFlashT;
     private double _wbWindow; private int _wbCount;
     public int WandBruchCulled { get; private set; }
+    public bool WandBruchDrossel = true;
 
     /// <summary>
     /// Ein Wandeinschlag. at = Trefferpunkt, normal = Wandnormale zur Eintrittsseite, dir = Schlag-/Flugrichtung in die Wand,
@@ -61,14 +63,21 @@ public partial class VfxSystem
     public void WandBruch(Vector3 at, Vector3 normal, Vector3 dir, Surface s, bool bewehrt, float energie, EinschlagArt art, bool durch, float schuttVolumen = 0f, Vector3? schuttFuss = null)
     {
         float k = VfxWandBruchSpec.Skala(energie);
-        if (k < 0.4f)
+        if (k < 0.4f && WandBruchDrossel)
         {
             if (_now - _wbWindow > 0.5) { _wbWindow = _now; _wbCount = 0; }
             if (++_wbCount > 4) { WandBruchCulled++; return; }
         }
         var n = normal.LengthSquared() > 0.01f ? normal.Normalized() : -dir.Normalized();
         var vorn = VfxWandBruchSpec.Vorn(s, bewehrt, energie, art);
-        Fire(at + n * 0.1f, n, vorn);
+        if (k < 0.5f && art == EinschlagArt.Schlag)
+        {   // kleiner Schlag: weniger Kugel, dafür eine aufsteigende Staubfahne
+            var staub = new BurstSpec { Puff = 0.5f, PuffColor = vorn.PuffColor, Speed = 1.6f, Size = vorn.Size * 0.7f, Spread = 35f, Sound = "" };
+            var v2 = vorn; v2.Puff *= 0.45f;
+            Fire(at + n * 0.1f, n, v2);
+            Fire(at + n * 0.1f, (Vector3.Up * 0.7f + n * 0.3f).Normalized(), staub);
+        }
+        else Fire(at + n * 0.1f, n, vorn);
         if (k > 0.55f || schuttVolumen > 0.5f)   // zweiter Ausstoß: Brocken fallen nach unten ab
         {
             var low = vorn; low.Puff *= 0.4f; low.Sparks = 0f; low.Spread = 120f; low.Speed *= 0.6f;
