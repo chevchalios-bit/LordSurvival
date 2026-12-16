@@ -115,7 +115,7 @@ public sealed class InteractWorld
         Aabb box = default; bool first = true;
         foreach (var n in model.FindChildren("*", "MeshInstance3D", true, false))
         {
-            var mi = (MeshInstance3D)n; if (mi.Mesh == null) continue;
+            var mi = (MeshInstance3D)n; if (mi.Mesh == null || mi.Name.ToString().EndsWith("-col")) continue;   // Kollisionsnetze zählen nicht zum Maß
             var t = Transform3D.Identity; Node c = mi; while (c != null && c != model) { if (c is Node3D n3) t = n3.Transform * t; c = c.GetParent(); }
             var b = t * mi.Mesh.GetAabb(); box = first ? b : box.Merge(b); first = false;
         }
