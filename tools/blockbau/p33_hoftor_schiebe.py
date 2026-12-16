@@ -135,14 +135,16 @@ def baue(v, w, lage, zust, out):
                   fahrweg_x=round(-L, 3), hinweis="Fluegel faehrt beim Oeffnen um fahrweg_x nach -x in die Nachbarzellen (Zaun/frei)",
                   quellen=["Poly Haven CC0: blue_metal_plate, metal_plate_02, corrugated_iron_02, rusty_corrugated_iron, container_side, rusty_metal_02, concrete"])
     if zust in ("beschaedigt", "zerstoert"):     # Fuellung eingedrueckt: Fluegel leicht verwunden (Schliessende vorgedrueckt)
-        k = 0.07 if zust == "beschaedigt" else 0.0
+        k = 0.07 if zust == "beschaedigt" else 0.14
         for d in B.prims.values():
             P = np.array(d["P"]); P[:, 2] += k * (P[:, 0] / L) ** 2 * np.sin(np.pi * np.clip((P[:, 1] - Y0) / (H - Y0), 0, 1)); d["P"] = [tuple(p) for p in P]
     if zust == "zerstoert":
-        a = math.radians(rng.uniform(55, 70)); yaw = math.radians(rng.uniform(-12, 12))
-        Rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
-        Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
-        mk = ({}, 0); B.xform(mk, Ry @ Rx, (x0b, 0.0, zc + 0.12))       # nach aussen umgekippt, liegt schraeg am Boden
+        # angefahren: Fluegel aus Fangtasche und Rollenbock gedrueckt, Schliessende abgesackt und liegt auf, nach innen verdreht und angelehnt
+        sack = math.radians(rng.uniform(4.5, 7.0)); yaw = math.radians(rng.uniform(8, 14)); lean = math.radians(rng.uniform(5, 9))
+        Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])
+        Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])     # Schliessende nach innen (-z)
+        Rx = np.array([[1, 0, 0], [0, math.cos(-lean), -math.sin(-lean)], [0, math.sin(-lean), math.cos(-lean)]])
+        mk = ({}, 0); B.xform(mk, Rx @ Ry @ Rz, (x0b + 0.15, 0.0, zc))
         lo = min(p[1] for d in B.prims.values() for p in d["P"]); B.xform(mk, None, (0, -lo, 0))
         for k_, d in B.prims.items():
             if k_ in R.prims:
