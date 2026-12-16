@@ -328,35 +328,52 @@ def baue(v, w, h, lage, zust, out):
         P_ = m["kachel"] / m["n"]; nl_ = int(h_zu / P_); i_cut = int(nl_ * 0.48)
         # ausgerissen: unten fehlt die Mitte; Reste haengen links/rechts an den Schienen (Laenge nach unten abnehmend, nie frei schwebend),
         # freie Enden verbogen nach aussen (Pruefstelle 20:48)
+        # Reste haengen links/rechts an den Schienen (jede Lamelle haengt in der Schiene), Laengen unregelmaessig, freie Enden
+        # haengen schraeg herab und sind verdreht, Bruchkanten gezackt, einzelne aus der Schiene gesprungen, Panzer darueber eingebeult
+        # (Pruefstelle 20:57).
         i_lo = i_cut - 18; i_top = i_cut + 3; xa0, xa1 = -w / 2 + 0.035, w / 2 - 0.035; Lmax = (xa1 - xa0)
-        Ll = {}; Lr = {}; l_ = Lmax * rng.uniform(0.22, 0.3); r_ = Lmax * rng.uniform(0.16, 0.24)
-        for i in range(i_cut + 3, i_lo - 1, -1):
-            l_ = max(0.0, l_ - rng.choice((0.0, 0.02, 0.05, 0.16)) * w / 4); r_ = max(0.0, r_ - rng.choice((0.0, 0.03, 0.06, 0.18)) * w / 4)
-            Ll[i] = l_ if l_ > 0.12 else 0.0; Lr[i] = r_ if r_ > 0.12 else 0.0
+        Ll = {}; Lr = {}; sp = {}
+        for i in range(i_top, i_lo - 1, -1):
+            t = (i - i_lo) / (i_top - i_lo)                                  # 1 oben .. 0 unten
+            l_ = Lmax * (0.08 + 0.3 * t) * rng.uniform(0.35, 1.35); r_ = Lmax * (0.06 + 0.24 * t) * rng.uniform(0.35, 1.35)
+            Ll[i] = l_ if l_ > 0.1 else 0.0; Lr[i] = r_ if r_ > 0.1 else 0.0
+            sp[i] = rng.random() < 0.15                                    # aus der Schiene gesprungen (haengt an der Lamelle darueber)
         def cut_l(i):
             if i < i_lo: return (0.0, 0.0)
             if i > i_top: return (xa0, xa1)
-            return (xa0, xa0 + Ll[i])
+            return (xa0 + (0.06 if sp[i] else 0.0), xa0 + Ll[i])
         def cut_r(i):
             if i < i_lo or i > i_top: return (0.0, 0.0)
-            return (xa1 - Lr[i], xa1)
-        zack = {i: Ll[i] for i in Ll}; zr = {i: Lr[i] for i in Lr}
-        i_cut = i_lo
-        def delle(x, y):
-            yy = (y + h_zu) - i_cut * P_
-            f = max(0.0, 1 - yy / (h_zu - i_cut * P_))
-            i = int((y + h_zu - 0.065) / P_)
-            curl = 0.0
-            if i in zack:            # freie Enden der Reste biegen sich nach aussen
-                el = xa0 + zack[i]; er = xa1 - zr[i]
-                if x <= el + 1e-6: curl += 0.18 * math.exp(-max(0.0, el - x) / 0.3) * min(1.0, zack[i] / 0.4)
-                if x >= er - 1e-6: curl += 0.14 * math.exp(-max(0.0, x - er) / 0.3) * min(1.0, zr[i] / 0.4)
-            return 0.26 * f ** 2.2 * (0.55 + 0.45 * (x + w / 2) / w) + curl
+            return (xa1 - Lr[i], xa1 - (0.06 if sp.get(i - 1000, False) else 0.0))
+        droop = {i: rng.uniform(0.03, 0.15) for i in Ll}; twist = {i: rng.uniform(-0.12, 0.16) for i in Ll}
+        jag = rng.uniform(0, 100)
+        bx, by = rng.uniform(-w * 0.15, w * 0.15), -h_zu + (i_top + 4) * P_
+        def delle(x, y):                                                   # Panzer ueber dem Riss nach innen gebeult + Knickfalten
+            d = math.hypot((x - bx) / (w * 0.35), (y - by) / 0.45)
+            return -0.11 * max(0.0, 1 - d) ** 1.6 - 0.025 * max(0.0, 1 - abs(y - by + 0.12) / 0.04) * max(0.0, 1 - abs(x - bx) / (w * 0.3))
+        def haengen(links):
+            def f(P):
+                y = P[:, 1]; x = P[:, 0]
+                i = np.floor((y + h_zu - 0.065) / P_).astype(int)
+                for k in np.unique(i):
+                    if k not in Ll: continue
+                    sel = i == k; L = Ll[k] if links else Lr[k]
+                    if L <= 0: continue
+                    tt = np.clip(((x[sel] - xa0) if links else (xa1 - x[sel])) / L, 0, 1)
+                    e = tt > 0.999                                             # gezackte Bruchkante: Endpunkte je Profilhoehe versetzt
+                    xj = x[sel] + np.where(e, (np.sin(y[sel] * 431 + jag + k) * 0.02) * (1 if links else -1), 0.0)
+                    P[sel, 0] = xj
+                    P[sel, 1] = y[sel] - droop[k] * tt ** 2                    # freies Ende haengt herab
+                    P[sel, 2] = P[sel, 2] + twist[k] * tt ** 2 + (0.03 if sp[k] else 0.0)   # verdreht, gesprungene stehen vor
+                return P
+            return f
         mk = root.mark()
         panzer(root, m, w, h_zu, V, delle=delle, schnitt=cut_r, fenster_reihen=0)
+        _scher(root, mk, haengen(False))
         root.xform(mk, None, (0, ytop, zc))
         mk = root.mark()
         panzer(root, m, w, h_zu, V, delle=delle, schnitt=cut_l, fenster_reihen=0)
+        _scher(root, mk, haengen(True))
         root.xform(mk, None, (0, ytop, zc))
         laub(root, m, w, zc, rng, 30)
         mk = root.mark()
