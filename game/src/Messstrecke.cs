@@ -31,6 +31,9 @@ public partial class Main
     /// <summary>LS_MESS_KAMPF=1 (Gegner-KI 15.12., L8 mit Zerstörung): im Blutmond-Lauf alle 0,3 s den nächsten Jäger im Umkreis von 20 m
     /// erschlagen (Treffer mit Wucht, Leiche in den Körperpool), alle 0,5 s ein Bauteil nahe der Strecke zerbrechen (Brocken), Gefallene am Rand ersetzen.</summary>
     private bool _messKampf;
+    private bool _messWand;
+    private double _messWandNext, _messWandLog;
+    private int _messWandN;
     private double _messKampfNext, _messBruchNext, _messKampfLog;
     private int _messKampfTote, _messKampfBrueche, _messBruchIdx;
     private readonly List<(Structure st, int id)> _messBruch = new();
@@ -42,6 +45,7 @@ public partial class Main
         if (Array.IndexOf(MessSzenen, szene) < 0) { GD.PushError($"--messlauf: unbekannte Szene \"{szene}\" (erlaubt: {string.Join(", ", MessSzenen)})"); GetTree().Quit(2); return; }
         _messSzene = szene;
         _messKampf = szene == "blutmond" && OS.GetEnvironment("LS_MESS_KAMPF") == "1";
+        _messWand = szene == "blutmond" && OS.GetEnvironment("LS_MESS_WANDBRUCH") == "1";   // Wandbruch-VFX alle 0,4 s vor dem Spieler (VFX-Thread 16.12.)
         MessVergleich = szene == "blutmond" && string.Equals(OS.GetEnvironment("LS_MESSBILD"), "vergleich", StringComparison.OrdinalIgnoreCase);
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
@@ -145,6 +149,22 @@ public partial class Main
         _player.Surv.Health = _player.Surv.HealthMax;
         if (MessVergleich) _player.Surv.Effects.Clear();   // kein Blutungshinweis/Rotfilter im Vergleichsbild
         if (_messKampf) MessKampfTick(p);
+        if (_messWand) MessWandTick(p, dir);
+    }
+
+    /// <summary>Blutmond mit LS_MESS_WANDBRUCH=1: alle 0,4 s ein Wandbruch-Effekt 7 m vor dem Spieler (Ziegel, Beton, Holz, Blech, Stahlbeton; Schlag, Hammer, Schuss, Dynamit, Rakete im Wechsel). Zeit steht in VfxMs der Messdatei.</summary>
+    private void MessWandTick(Vector2 p, Vector2 dir)
+    {
+        if (_now < _messWandNext || LordSurvival.Vfx.VfxSystem.I == null) return;
+        _messWandNext = _now + 0.4;
+        int k = _messWandN++;
+        var d = new Vector3(-dir.X, 0, -dir.Y).Normalized();   // Blick (MessFahrtSetzen dreht dir bei Blutmond um)
+        var at = new Vector3(p.X, _w.Height(p.X, p.Y) + 1.3f, p.Y) + d * 7f + new Vector3(-d.Z, 0, d.X) * ((k % 5) - 2) * 1.5f;
+        var sf = (LordSurvival.Vfx.Surface)(k % 4 switch { 0 => (int)LordSurvival.Vfx.Surface.Brick, 1 => (int)LordSurvival.Vfx.Surface.Concrete, 2 => (int)LordSurvival.Vfx.Surface.Wood, _ => (int)LordSurvival.Vfx.Surface.Metal });
+        float e = (k % 5) switch { 0 => 1f, 1 => 3f, 2 => 4f, 3 => 40f, _ => 70f };
+        var art = (k % 5) switch { 2 => EinschlagArt.Projektil, 3 or 4 => EinschlagArt.Explosion, _ => EinschlagArt.Schlag };
+        LordSurvival.Vfx.VfxSystem.I.WandBruch(at, -d, d, sf, k % 7 == 0, e, art, k % 3 == 0, 0.3f);
+        if (_now >= _messWandLog) { _messWandLog = _now + 10; GD.Print($"WANDBRUCH Messung: {_messWandN} Effekte, Ausstöße {LordSurvival.Vfx.VfxSystem.I.BurstsFired}, gedrosselt {LordSurvival.Vfx.VfxSystem.I.WandBruchCulled}"); }
     }
 
     private void MessKampfTick(Vector2 p)
