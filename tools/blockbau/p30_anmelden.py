@@ -34,7 +34,7 @@ REGELN = [
 ZERSTOERT_SLOTS = 0.5   # zerstoerte Behaelter: halbe Slotzahl (Fach/Tuer weg), umgekippt bleibt voll
 
 ERSETZEN = {"ls_block_kaefigleuchte_industrie_1x1", "ls_block_kaefigleuchte_industrie_1x1_zerbrochen"}   # Bestand war ganzer Baukasten (BB1 16.12.: gleiche ID ersetzen)
-EIGENBAU = ("werkbank", "kassentheke", "kuehlschrank", "eistruhe", "ladenregal", "hebebuehne_2saeulen")
+EIGENBAU = ("werkbank", "kassentheke", "kuehlschrank", "eistruhe", "ladenregal", "hebebuehne_2saeulen", "preismast", "preisstele", "schild_")
 
 
 def funktion(bid):
@@ -64,13 +64,13 @@ def main(repo, dateien, ersetzen):
             f, slots, beute = funktion(bid)
             eigen = any(k in bid for k in EIGENBAU)
             t = {"pfad": f"res://assets/neue_bloecke/{bid}.glb", "masse_m": e["masse_m"], "zustand": e["zustand"], "funktion": f,
-                 "quelle": "Eigenbau Block-Bauer 3 (p32-p37), Texturen Poly Haven CC0" if eigen else "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"}
+                 "quelle": "Eigenbau Block-Bauer 3 (p32-p39), Texturen Poly Haven CC0 / eigene Schildgrafik" if eigen else "Poly Haven CC0, Zustaende Block-Bauer 3 (p30/p31)"}
             if slots:
                 t["container"] = {"slots": max(1, int(slots * (ZERSTOERT_SLOTS if e["zustand"] == "zerstoert" else 1))), "beute": beute}
             knoten, anims = glb_knoten(ziel)
             if "open" in anims:   # Knotenregel wie Tueren: Clips open/close, Ruhelage zu
                 t["animiert"] = {"clips": ["open", "close"], "knoten": sorted(k for k in knoten if k.startswith(("tuer_", "schublade_", "hub_")))}
-            for k in ("braucht_strom", "licht", "licht_zustand"):
+            for k in ("braucht_strom", "licht", "licht_zustand", "tausch", "einbaulage"):
                 if k in e: t[k] = e[k]
             if bid in bestand: t["ersetzt_bestand"] = True
             teile[bid] = t; neu += 1

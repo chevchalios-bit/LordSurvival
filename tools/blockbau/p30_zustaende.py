@@ -190,7 +190,8 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         alt = slot.material
         mt = alt.copy(); mt.name = f"{alt.name}_{stufe}"; slot.material = mt
         nt, bsdf, img_a, img_r, nrm = _quellen(mt)
-        if img_a is None or bsdf.inputs["Alpha"].is_linked or "glas" in alt.name.lower():
+        if img_a is None or bsdf.inputs["Alpha"].is_linked or "glas" in alt.name.lower() or alt.name.lower().startswith("schild_"):
+            # schild_*: Zustandstextur kommt fertig vom Bauskript (p38: Risse, Bruch, fehlende Ziffern), nicht ueberbacken
             # Glas/Lochwand (Alpha) bleibt unveraendert: Backen schreibt ins aktive Bild jedes Materials -> Platzhalterbild aktiv setzen
             dn = nt.nodes.new("ShaderNodeTexImage"); dn.image = _bild(f"_platzhalter_{mt.name}", 8)
             for n in nt.nodes: n.select = False
@@ -245,7 +246,7 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         rr = _rost_tex(nt, rost_ordner, "rough.jpg", 2.0, farbe=False)
         mixc = N.new("ShaderNodeMix"); mixc.data_type = "RGBA"; mixc.blend_type = "MIX"
         L.new(rp.outputs["Color"], mixc.inputs["Factor"]); L.new(img_a.outputs["Color"], mixc.inputs[6])
-        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte"))
+        rostbar = not any(k in alt.name.lower() for k in ("holz", "wood", "plywood", "multiplex", "buche", "eiche", "dekor", "laminat", "kunststoff", "plastic", "gummi", "rubber", "matte", "schild_", "beton", "akzent"))
         if rostbar:
             # Rost dunkelbraun statt orange; davor abgeplatzter Lack mit grauer Grundierung (breiterer Rand um den Rost)
             rd = N.new("ShaderNodeMix"); rd.data_type = "RGBA"; rd.blend_type = "MULTIPLY"; rd.inputs["Factor"].default_value = 1.0
@@ -506,7 +507,7 @@ def main(auftrag):
         ergebnis[bid] = {"pfad": pfad, "masse_m": masse, "zustand": z}
         if knoten: ergebnis[bid]["beweglich"] = knoten
         print("FERTIG", bid, masse)
-    json.dump(ergebnis, open(os.path.join(a["aus"], a["id"] + "_ergebnis.json"), "w"), indent=1)
+    json.dump(ergebnis, open(os.path.join(a["aus"], a.get("ergebnis_name", a["id"] + "_ergebnis.json")), "w"), indent=1)
 
 
 if __name__ == "__main__":

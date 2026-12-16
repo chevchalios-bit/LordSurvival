@@ -43,3 +43,11 @@ S21 (Katalog-/Deko-Index, ganze Zellen), S23 (Werkstatt/Shop-Ausstattung, keine 
 - Maß M: 3,85 × 4,00 × 1,87 m (Zellen 4×4×2), Säulenabstand 3,24 m, passt für Pkw laut MASSPRUEFUNG Werkstatt.
 - Funktion: station, animiert (hub_1/hub_2 heben Schlitten + Arme 1,80 m, Clips open/close, Ruhelage unten). Kollision nur Säulen + Traverse (Auto fährt durch).
 - Ehrliche Note: heil 8, Zustände 7,5. Spielnachweis offen (BB1-Bündellauf).
+
+## Nachtrag 16.12.: Preismast / Preisstele TK-01 (p38_preismast.py)
+- Eigenbau; Beton Poly Haven concrete_wall_006 (CC0), Lack-/Alu-Rauheit aus rusty_metal_02 (CC0), Schildgrafik selbst gezeichnet (Liberation Sans, OFL). Quellenprüfung: 7DtD/Poly Haven ohne Preismast; Datenblätter pwm Totem/Ministar als Maßreferenz.
+- 5 Bauarten: Pylon 1x5, Rohrmast 1x5, Zweibein 2x6 (mit Infofeld), Stele 1x3, Betonstele 1x3; je heil/verwittert/beschaedigt/zerstoert = 20 Blöcke (bb3/tankstelle). Alle Maße in ganzen Zellen (B ≤ 1,00 bzw. 2,00 m).
+- Lore (Master v19 S23, Plan 01): Landtank 24h mit Diesel 1,64 / Super E10 1,71 / Propan 0,89; übrige Bauarten tragen generische Lore-Namen (Lore 2.7). Tauschbilder für alle 9 Namen in bb3/tankstelle/tausch (Materialien schild_logo/schild_preis/schild_info, UV 0..1 je Feld).
+- Zustände: Schildtexturen je Zustand selbst gealtert (Ausbleichen/Vergilben, Läufer, Risse, fehlende Prisma-Ziffern, ausgebrochene Acrylstücke mit sichtbarer Röhre), p30 überbackt schild_* nicht mehr; Metall/Beton über p30. Kein Umkippen (Lord 14:07), nur Schiefstand in der Zelle.
+- Licht: Marker ls_light im Logokasten, braucht_strom, licht_zustand an/an/flackert/aus.
+- Ehrliche Note: heil 8, zerstört 8, verwittert 7,5. Spielnachweis offen (BB1-Bündellauf).
