@@ -34,43 +34,77 @@ for _a in ("alu", "stahl", "zink"): FLACH[_a] = FLACH["stuetze"]          # Wand
 TINT = {"gruen": (64, 104, 78), "blaugrau": (96, 112, 132), "": None, "rost": None}
 
 
-def mat(art, zust):
+def mat(art, zust, fuss=False):
+    """fuss: wie art, zusaetzlich Rostsaum an der Unterkante (v nahe 0 bzw. 1) - fuer das unterste Schaftstueck."""
     orig, farbe, rauh, metall = FLACH[art]; st = ZNR[zust]
     if art in ("alu", "stahl", "zink"): art = "stuetze"
-    if st == 0 and orig is not None: return orig
-    key = (art, zust)
+    if st == 0 and orig is not None and not fuss: return orig
+    key = (art, zust, fuss)
     if key in _M: return _M[key]
     s = 4500 + 40 * ["stuetze", "platte", "rost", "dichtung", "kante"].index(art)
-    fein = P._noise(s, N, N, 64, 64) - 0.5; mittel = P._noise(s + 1, N, N, 24, 24) - 0.5
-    a = np.array(farbe, np.float32) * (1 + fein * 0.05 * st + mittel * 0.06 * st)[..., None]
-    ro = np.full((N, N), rauh * 255.0) + 6 * st * mittel; me = np.full((N, N), metall * 255.0); hoehe = mittel * 0.3 * st
+    fein = P._noise(s, N, N, 64, 64) - 0.5
+    a = np.array(farbe, np.float32) * (1 + fein * (0.035 * st))[..., None]
+    ro = np.full((N, N), rauh * 255.0) + 5 * st; me = np.full((N, N), metall * 255.0); hoehe = fein * 0.15 * st
     if art == "kante" and st:
-        a = np.array((122, 74, 42), np.float32) * (1 + fein * 0.5 + mittel * 0.4)[..., None]; me = me * 0.2; ro = ro + 130
-    if st and art not in ("kante", "dichtung"):
-        rost = np.clip((P._noise(s + 4, N, N, 28, 28) + 0.5 * P._noise(s + 5, N, N, 90, 90) - (1.13 - 0.085 * st)) * 4, 0, 1)
-        a = P._misch(a, (104, 58, 32), rost * 0.85); hoehe = hoehe + rost * 1.4; ro = ro + 90 * rost; me = me * (1 - 0.85 * rost)
-    if st:
-        lauf = np.clip((P._noise(s + 6, N, N, 72, 4) - 0.6) * 3, 0, 1); dreck = np.clip((P._noise(s + 7, N, N, 26, 26) - 0.45) * 2, 0, 1)
-        a = P._misch(a, (60, 50, 36), np.clip(lauf * 0.14 * st + dreck * 0.11 * st, 0, 0.6)); ro = ro + 30 * dreck
-    m = V4._fertig(("p45", art, zust), "ls_p45_%s_%s" % (art, zust), a, hoehe, np.clip(ro, 0, 252).astype(np.float32), (me / 1.0).astype(np.float32), nstaerke=0.5)
+        a = np.array((100, 60, 38), np.float32) * (1 + fein * 0.7)[..., None]; me = me * 0.2; ro = ro + 130
+    if st and art not in ("kante", "dichtung"):                                   # feine Laufspuren, keine Flecken
+        lauf = np.clip((P._noise(s + 6, N, N, 90, 3) - 0.66) * 2.5, 0, 1)
+        a = P._misch(a, (70, 56, 40), lauf * 0.10 * st); ro = ro + 14 * st
+    if fuss:
+        v = np.arange(N)[:, None] / N; d = np.minimum(v, 1 - v) * np.ones((1, N))
+        h = (0.022 + 0.022 * st) + 0.055 * P._noise(s + 9, N, N, 40, 1) ** 2 + 0.03 * (P._noise(s + 10, N, N, 110, 3) - 0.5)
+        rost = np.clip((h - d) / 0.018, 0, 1) * (0.8 + 0.4 * P._noise(s + 11, N, N, 90, 90))
+        rost = np.clip(rost, 0, 1)
+        a = P._misch(a, (92, 54, 34), rost * (0.45 + 0.75 * P._noise(s + 12, N, N, 56, 56))); hoehe = hoehe + rost * 0.8; ro = ro * (1 - rost) + 225 * rost; me = me * (1 - 0.85 * rost)
+    name = "ls_p45_%s%s_%s" % (art, "_fuss" if fuss else "", zust)
+    m = V4._fertig(("p45", name), name, a, hoehe, np.clip(ro, 0, 252).astype(np.float32), me.astype(np.float32), nstaerke=0.5)
     _M[key] = m; return m
 
 
+STAERKE = {"heil": 0.3, "verwittert": 0.65, "beschaedigt": 0.85, "zerstoert": 1.0}
+SCHRAUB_Z = (0.085, 0.52, 0.885)
+
+
 def blechfarbe(farbe, zust):
-    """Original-Wellblech (wbmat). rost = im Original die verwitterte Zinktafel, altert deshalb eine Stufe weiter."""
-    if farbe == "rost": zust = {"heil": "verwittert", "verwittert": "beschaedigt"}.get(zust, "zerstoert")
+    """Original-Wellblech (wbmat, heil bzw. rost = verwitterte Zinktafel). Alterung darueber gebacken: Rost nur an Schrauben
+    (Hof + Laeufer gefaelleabwaerts), Traufkante, Tropfkante (v 0..0,013) und Ueberlappungsstoss. UV: u = x, v = z in Metern."""
     key = ("wb", farbe, zust)
-    if key not in _M:
-        o = W.wb_mat(zust, 0, tint=TINT[farbe], dach=True)
-        h = W.wb_mat("heil", 0, tint=TINT[farbe], dach=True)
-        f = 1.0 if (farbe == "rost" and zust == "verwittert") else {"heil": 1.0, "verwittert": 0.55, "beschaedigt": 0.65, "zerstoert": 0.8}[zust]
-        bild = []
-        for i, q in enumerate((70, 50, 62)):
-            A, B = (Image.open(io.BytesIO(x.custom[i])).convert("RGB") for x in (h, o))
-            puf = io.BytesIO(); Image.blend(A, B, f).save(puf, "JPEG", quality=q, optimize=True); bild.append(puf.getvalue())
-        m = Mat(o.name, "ls_wb", custom=tuple(bild),
-                metal=1.0, rough=1.0, uv=1.0, double=True)
-        _M[key] = m
+    if key in _M: return _M[key]
+    h = W.wb_mat("verwittert" if farbe == "rost" else "heil", 0, tint=TINT[farbe], dach=True)
+    A, Nm, O = (np.asarray(Image.open(io.BytesIO(h.custom[i])).convert("RGB"), np.float32).copy() for i in range(3))
+    n = A.shape[0]; L = STAERKE[zust]; st = ZNR[zust]
+    u = (np.arange(n)[None, :] + 0.5) / n; v = (np.arange(n)[:, None] + 0.5) / n
+    fein = P._noise(8100, n, n, 160, 160); korn = P._noise(8101, n, n, 64, 64)
+    lauf = P._noise(8102, n, n, 110, 4)
+    A = A * (1 - 0.05 * st - 0.10 * st * np.clip((lauf - 0.55) * 2.5, 0, 1))[..., None]        # Schmutzfahnen gefaelleabwaerts
+    rost = np.zeros((n, n), np.float32)
+    rng = np.random.default_rng(8103)
+    for j in range(13):
+        for z in SCHRAUB_Z:
+            w = rng.random()
+            if w > 0.25 + 0.75 * L: continue
+            du = (u - j / 13 + 0.5) % 1.0 - 0.5; dz = v - z
+            r = 0.011 + 0.011 * L * rng.uniform(0.6, 1.2)
+            hof = np.clip((r - np.hypot(du, dz) + 0.006 * (fein - 0.5) * 2) / 0.005, 0, 1)
+            ln = (0.03 + 0.17 * rng.random()) * L
+            t = np.clip(dz / max(ln, 1e-3), 0, 1)
+            fahne = np.clip((0.0075 * (1 - 0.6 * t) - np.abs(du + 0.004 * (korn - 0.5))) / 0.003, 0, 1) * (dz > 0) * (dz < ln) * (1 - t) ** 0.5
+            rost = np.maximum(rost, np.maximum(hof, fahne * (0.55 + 0.45 * L)))
+    saum = 0.008 + 0.016 * L + 0.022 * L * P._noise(8104, n, n, 70, 1) ** 2 + 0.008 * (fein - 0.5)     # Traufkante
+    rost = np.maximum(rost, np.clip((v - (0.975 - saum)) / 0.006, 0, 1) * (v < 0.995))
+    rost = np.maximum(rost, np.clip((0.013 + 0.004 - v) / 0.004, 0, 1) * np.clip(korn * 2.2 - 0.9 + L, 0, 1))  # Tropfkante
+    stoss = np.minimum(np.abs((u - 0.014 + 0.5) % 1.0 - 0.5), np.abs((u - 0.514 + 0.5) % 1.0 - 0.5))
+    if st: rost = np.maximum(rost, np.clip((0.0035 + 0.004 * L * korn - stoss) / 0.003, 0, 1) * np.clip(P._noise(8105, n, n, 2, 14) * 2.4 - 1.3 + L, 0, 1))
+    rost = np.clip(rost * (0.62 + 0.55 * fein), 0, 0.92)
+    farb = np.array((104, 58, 32), np.float32) * (0.62 + 0.75 * korn)[..., None]
+    A = A * (1 - rost[..., None]) + farb * rost[..., None]
+    O[..., 1] = (O[..., 1] + 18 * st) * (1 - rost) + 225 * rost; O[..., 2] = O[..., 2] * (1 - 0.3 * st / 3) * (1 - 0.85 * rost)
+    Nm[..., 0] += (fein - 0.5) * 50 * rost; Nm[..., 1] += (korn - 0.5) * 40 * rost
+    bild = []
+    for arr, q in ((A, 80), (Nm, 62), (O, 66)):
+        puf = io.BytesIO(); Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(puf, "JPEG", quality=q, optimize=True); bild.append(puf.getvalue())
+    name = "ls_p45_wb_%s_%s" % (farbe or "zink", zust)
+    _M[key] = Mat(name, "ls_wb", custom=tuple(bild), metal=1.0, rough=1.0, uv=1.0, double=True)
     return _M[key]
 
 
@@ -106,6 +140,11 @@ def schraube(R, p, zust, r=0.010, achse=(0, 1, 0)):
     """Flache Dichtscheibe (6 Dreiecke) + Sechskantkopf."""
     p = np.array(p, float); a = np.array(achse, float)
     u = np.cross(a, (1.0, 0.0, 0.0) if abs(a[0]) < 0.9 else (0.0, 1.0, 0.0)); u /= np.linalg.norm(u); v = np.cross(a, u)
+    if ZNR[zust] and abs(a[2]) > 0.9:                                        # Rosthof + kurzer Laeufer unter Wandschrauben
+        R.poly(mat("kante", zust), [p + a * 0.0012 + r * 1.9 * (math.cos(i * math.pi / 4) * u + math.sin(i * math.pi / 4) * v) for i in range(8)], hint=a)
+        R.tri(mat("kante", zust), p + a * 0.0014 + (-r, -r, 0), p + a * 0.0014 + (r, -r, 0), p + a * 0.0014 + (0.002, -r - 0.012 * ZNR[zust] - 0.008, 0), hint=a)
+    elif ZNR[zust]:
+        R.poly(mat("kante", zust), [p + a * 0.0012 + r * 1.85 * (math.cos(i * math.pi / 4) * u + math.sin(i * math.pi / 4) * v) for i in range(8)], hint=a)
     R.poly(mat("dichtung", zust), [p + a * 0.002 + r * 1.5 * (math.cos(i * math.pi / 3) * u + math.sin(i * math.pi / 3) * v) for i in range(6)], hint=a)
     V4.rohr(R, mat("stuetze", zust), p + a * 0.002, p + a * 0.011, r, 6)
 
@@ -162,17 +201,20 @@ def sparren(R, m, x, z0, z1):
 
 
 def konsole(R, zust, x, strebe=True, haengt=False):
-    """Wandplatte mit zwei Bolzen, Diagonalstrebe zum Sparren, Knotenblech."""
+    """Flache Wandplatte mit zwei Bolzen und Knotenblech mit Untergurt unter dem Sparren; Unterkante y = 0,755 (Bauhoehe wie P1)."""
     s, pl = mat("stahl", zust), mat("alu", zust)
-    V4.quader(R, pl, x - 0.035, x + 0.035, 0.60, 0.832, 0.0, 0.014, 0.004)
-    for y in (0.625, 0.745): schraube(R, (x, y, 0.014), zust, 0.009, (0, 0, 1))
-    if haengt:                                                               # Strebe oben abgerissen, haengt an der Wandplatte
-        V4.rohr(R, s, (x, 0.650, 0.022), (x + 0.012, 0.42, 0.075), 0.014, 8); return
-    if strebe:
-        z1 = 0.43; y1 = ysh(z1) - 0.135
-        zstrang(R, s, rechteck(x - 0.011, x + 0.011, -0.014, 0.014), 0.012, z1, yf=lambda z: 0.652 + (y1 - 0.652) * (z - 0.012) / (z1 - 0.012))
-        V4.quader(R, pl, x - 0.028, x + 0.028, y1 - 0.004, ysh(z1) - 0.118, z1 - 0.05, z1 + 0.04, 0.003)
-        zstrang(R, s, rechteck(x - 0.004, x + 0.004, 0.0, 0.05), 0.012, 0.10, yf=lambda z: 0.66 - 0.0 * z)
+    V4.quader(R, pl, x - 0.045, x + 0.045, 0.757, 0.893, 0.0, 0.012, 0.003)
+    for y in (0.775, 0.868): schraube(R, (x + 0.028, y, 0.012), zust, 0.008, (0, 0, 1))
+    if not strebe and not haengt: return
+    mk = R.mark(); z1 = 0.36; y1 = ysh(z1) - 0.123
+    a, b, c = (0.012, 0.764), (0.012, ysh(0.012) - 0.123), (z1, y1)                   # (z, y)
+    for dx, h in ((-0.004, -1), (0.004, 1)):
+        R.tri(pl, *[(x + dx, q[1], q[0]) for q in (a, b, c)], hint=(h, 0, 0))
+    zstrang(R, s, rechteck(x - 0.018, x + 0.018, -0.008, 0.0), 0.012, z1, yf=lambda z: a[1] + (c[1] - a[1]) * (z - a[0]) / (c[0] - a[0]) + 0.001)
+    V4.quader(R, s, x - 0.026, x + 0.026, y1 - 0.006, y1 + 0.004, z1 - 0.02, z1 + 0.05, 0.002)
+    schraube(R, (x, y1 - 0.006, z1 + 0.025), zust, 0.007, (0, -1, 0))
+    if haengt:                                                               # vom Sparren abgerissen, nach unten verbogen
+        V4.drehen(R, mk, P.dreh_x(math.radians(11)), (x, 0.79, 0.012))
 
 
 def rinne_vorn(R, m, x0, x1, fn=None, n=1, kappen=True):
@@ -306,7 +348,7 @@ def baue_vordach(k, w, farbe, form, seite):
         for d in (0.022, 0.058): schraube(R, (ax - sg * d, 0.918, 0.962), zust, 0.008)
         fallrohr(R, zust, ax, sg)
     if st:
-        V4.laub(R, rng, x0 + 0.08, x1 - 0.12, int(3 * st * w), 0.930, 0.960, 0.800)
+        V4.laub(R, rng, x0 + 0.08, x1 - 0.12, int(2.5 * st * w), 0.930, 0.960, 0.800)
     R.cols = [("box", (x0, x1, 0.79, 0.945, 0.04, 1.0)), ("box", (x0, x1, 0.895, 0.985, 0.0, 0.05))]
     if form == "ecke_aussen":
         px = ax - 0.07 * sg
@@ -358,16 +400,18 @@ def ruine(R, k, w, bm, rm, form, ax, sg):
 def baue_truemmer(k, w):
     """Alte ID *_truemmer: Schutt am Boden, komplett in der Grundflaeche w x 1 m."""
     zust = "zerstoert"; rng = k.rng; R = Mesh(); s = mat("stahl", zust); hw = w / 2
-    zink = blechfarbe("", "beschaedigt")
-    lagen = [(-hw + 0.45, 0.50, 7, 3), (hw - 0.45, 0.47, -13, -7)] if w > 1 else [(0.0, 0.52, 9, 4), (-0.05, 0.42, -15, -8)]
-    if w > 2: lagen.insert(1, (0.0, 0.55, 24, 5))
+    zink = blechfarbe("", "verwittert")
+    bx = 0.48 if w == 1 else 0.50
+    if w > 1: lagen = [(-hw + 0.56, 0.50, 5, 2), (hw - 0.56, 0.49, -6, -4)]
+    else: lagen = [(0.0, 0.50, 3, 2), (0.0, 0.50, -3, -6)]
     for i, (cx, cz, dreh, kipp) in enumerate(lagen):
         mk = R.mark(); zk = rng.uniform(0, 1, 9)
-        ze = lambda x, zk=zk: 0.82 - 0.12 * float(np.interp(x, np.linspace(-0.43, 0.43, 9), zk))
-        blech(R, zink, -0.43, 0.43, ze, lambda x, z, i=i: -(ysh(z) - 0.9) + 0.06 * max(0.0, x - 0.05 * i) ** 1.3 + 0.022 * math.sin(5 * z + i), z0=0.02, tropf=False)
-        R.xform(mk, None, (0, -0.9, -0.42))
+        ze = lambda x, zk=zk: 0.95 - 0.05 * float(np.interp(x, np.linspace(-bx, bx, 9), zk))
+        blech(R, zink, -bx, bx, ze, lambda x, z, i=i: -(ysh(z) - 0.9) + 0.07 * max(0.0, x - 0.1) ** 1.3 * (1 + 4 * z) * (0.4 + 0.6 * i)
+              + 0.018 * math.sin(5 * z + i) * (x + bx), z0=0.02, tropf=False)
+        R.xform(mk, None, (0, -0.9, -0.485))
         V4.drehen(R, mk, P.dreh_y(math.radians(dreh)) @ P.dreh_z(math.radians(kipp)), (0, 0, 0))
-        R.xform(mk, None, (cx, 0.05 + 0.045 * i, cz))
+        R.xform(mk, None, (cx, 0.055 + 0.05 * i, cz))
         P.in_breite(R, mk, -hw, hw)
     def lege(fn, dreh, pos):
         mk = R.mark(); fn(); V4.drehen(R, mk, P.dreh_y(math.radians(dreh)), (0, 0, 0)); R.xform(mk, None, pos); P.in_breite(R, mk, -hw, hw)
@@ -486,31 +530,78 @@ def zacken(R, m, profil, y, rng, hoch):
             R.tri(m, (a[0], y - 0.004 * np.sign(hoch), a[1]), (b[0], y - 0.004 * np.sign(hoch), b[1]), t, hint=(h * (a[0] + b[0]), 0, h * (a[1] + b[1]) + 1e-6))
 
 
+def querschnitte(profil):
+    """Umrisse (x, z) des Profils, Seiten unterteilt (fuer die Stauchfalte)."""
+    def rund_eck(x0, x1, z0, z1, n=5):
+        c = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+        return [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(c, c[1:] + c[:1]) for t in np.linspace(0.08, 0.92, n)]
+    if profil == "rund": return [[(0.057 * math.cos(a), 0.057 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]]
+    if profil == "rohr": return [rund_eck(-0.06, 0.06, -0.06, 0.06)]
+    return [rund_eck(-0.05, 0.05, -0.0045, 0.0045, 3), rund_eck(-0.05, 0.05, -0.05, -0.039, 3), rund_eck(-0.05, 0.05, 0.039, 0.05, 3)]
+
+
+def stauchfalte(R, m, rostm, profil, yb, th, rb, ri):
+    """Bogen um th (rad) in Richtung ri (x, z): Innenseite wirft zwei Falten, Flanken beulen aus. Rueckgabe: Endpunkt der Achse."""
+    d = np.array((ri[0], 0.0, ri[1])); e = np.array((-ri[1], 0.0, ri[0])); up = np.array((0.0, 1.0, 0.0))
+    def achse(phi): return up * yb + d * rb * (1 - math.cos(phi)) + up * rb * math.sin(phi)
+    nt = 12
+    for um in querschnitte(profil):
+        amax = max(abs(x * d[0] + z * d[2]) for x, z in um); bmax = max(abs(x * e[0] + z * e[2]) for x, z in um)
+        ringe = []
+        for i in range(nt + 1):
+            t = i / nt; phi = th * t; A = achse(phi); innen = d * math.cos(phi) - up * math.sin(phi); ring = []
+            for x, z in um:
+                p = np.array((x, 0.0, z)); a = float(p @ d); b = float(p @ e); an = max(a, 0.0) / max(amax, 0.03); bn = b / max(bmax, 0.03)
+                falte = 0.017 * math.exp(-((t - 0.26) / 0.13) ** 2) - 0.022 * math.exp(-((t - 0.52) / 0.10) ** 2) + 0.014 * math.exp(-((t - 0.78) / 0.12) ** 2)
+                bauch = 0.022 * (1 - an) * math.sin(math.pi * t) * bn
+                ring.append(A + innen * (a + falte * an) + e * (b + bauch))
+            ringe.append(ring)
+        for i in range(nt):
+            for j in range(len(um)):
+                k_ = (j + 1) % len(um); q = [ringe[i][j], ringe[i][k_], ringe[i + 1][k_], ringe[i + 1][j]]
+                mitte = sum(q) / 4; h = mitte - achse(th * (i + 0.5) / nt)
+                stoff = rostm if i in (5, 6) and float(h @ d) > 0.02 else m
+                for tri in ((0, 1, 2), (0, 2, 3)):
+                    R.tri(stoff, *[q[n_] for n_ in tri], hint=h, uvs=[((j + (n_ in (1, 2))) * 0.02, yb + 0.01 * (i + (n_ in (2, 3)))) for n_ in tri])
+    return achse(th)
+
+
 def baue_stuetze(k, profil, basis, kopf, form):
     """form: normal (Zustand aus k), schief, abgeknickt (alte IDs)."""
     zust = k.zust; st = ZNR[zust]; rng = k.rng; R = Mesh(); H = 3.0
     m = mat(basis, zust); yt = H - 0.012
+    mf = mat(basis, zust, fuss=True) if basis == "stuetze" else m
     fuss(R, zust, profil, basis, rng, fehl=st >= 2)
+    def unten(y1):
+        schaft(R, mf, profil, 0.016, 0.20); schaft(R, m, profil, 0.20, y1)
     def oben(y0):
-        schaft(R, m, profil, y0, yt); naht(R, mat("stahl", zust), profil, yt - 0.010); kopfteile(R, zust, basis, kopf, yt, fehl=st >= 2)
+        if y0 < 0.1: unten(yt)
+        else: schaft(R, m, profil, y0, yt)
+        naht(R, mat("stahl", zust), profil, yt - 0.010); kopfteile(R, zust, basis, kopf, yt, fehl=st >= 2)
     def abplatzer(y1):
         for i in range(10 if st == 0 else 16):
-            y = rng.uniform(0.05, y1); L = rng.uniform(0.012, 0.05) * (1 + 0.5 * st)
+            y = rng.uniform(0.2, y1); L = rng.uniform(0.012, 0.05) * (1 + 0.5 * st)
             sx = rng.choice((-1, 1)); r = 0.0505 if profil == "ipe" else (0.0575 if profil == "rund" else 0.0605)
             z = 0.0 if profil == "rund" else rng.uniform(0.036, 0.046) if profil == "ipe" else rng.uniform(0.042, 0.05)
             R.quad(mat("kante", zust), (sx * r, y, z), (sx * r, y + L, z), (sx * r, y + L * 0.7, z + 0.006), (sx * r, y + L * 0.2, z + 0.005), hint=(sx, 0, 0))
     if form == "abgeknickt":
-        yb = 2.0
-        schaft(R, m, profil, 0.016, yb); abplatzer(yb - 0.1)
-        naht(R, mat("stahl", zust), profil, yb - 0.015, 0.03)
-        zacken(R, m, profil, yb, rng, 0.06)
-        mk = R.mark(); L = H - yb - 0.012
-        schaft(R, m, profil, 0.0, L); kopfteile(R, zust, basis, kopf, L)
-        V4.drehen(R, mk, P.dreh_y(math.radians(40)) @ P.dreh_x(math.radians(156)), (0, 0, 0)); R.xform(mk, None, (0.03, yb + 0.02, 0.045))
-        cols = [("box", (-0.14, 0.14, 0.0, 0.02, -0.14, 0.14)), ("box", (-0.07, 0.07, 0.02, yb + 0.06, -0.07, 0.07)), ("box", (0.02, 0.42, 1.10, yb, 0.02, 0.45))]
+        yb = 2.22; th = math.radians(62); rb = 0.10; ri = (math.sqrt(0.5), math.sqrt(0.5))
+        unten(yb); abplatzer(yb - 0.1)
+        ende = stauchfalte(R, m, mat("kante", zust), profil, yb, th, rb, ri)
+        L = H - 0.012 - yb - rb * th
+        mk = R.mark(); schaft(R, m, profil, 0.0, L); naht(R, mat("stahl", zust), profil, L - 0.010); kopfteile(R, zust, basis, kopf, L, fehl=True)
+        M = P.dreh_y(math.radians(45)) @ P.dreh_x(th) @ P.dreh_y(math.radians(-45))
+        V4.drehen(R, mk, M, (0, 0, 0)); R.xform(mk, None, tuple(ende))
+        for d in R.prims.values():
+            d["P"] = [(min(max(p[0], -0.495), 0.495), p[1], min(max(p[2], -0.495), 0.495)) for p in d["P"]]
+        cols = [("box", (-0.14, 0.14, 0.0, 0.02, -0.14, 0.14)), ("box", (-0.07, 0.07, 0.02, yb, -0.07, 0.07))]
+        rich = np.array((math.sin(th) * ri[0], math.cos(th), math.sin(th) * ri[1]))
+        for i in range(3):
+            c = ende + rich * L * (i + 0.5) / 3
+            cols.append(("box", (c[0] - 0.09, min(c[0] + 0.09, 0.495), c[1] - 0.13, c[1] + 0.13, c[2] - 0.09, min(c[2] + 0.09, 0.495))))
     elif st == 3:
         h = rng.uniform(0.50, 0.72)
-        mk = R.mark(); schaft(R, m, profil, 0.016, h); zacken(R, m, profil, h, rng, 0.11)
+        mk = R.mark(); unten(h); zacken(R, m, profil, h, rng, 0.11)
         V4.drehen(R, mk, P.dreh_x(math.radians(rng.uniform(2, 4))), (0, 0.016, 0))
         def liegt(L, winkel, pos, extra=None):
             mk = R.mark(); schaft(R, m, profil, -L / 2, L / 2); zacken(R, m, profil, L / 2, rng, 0.07); zacken(R, m, profil, -L / 2, rng, -0.06)
@@ -532,7 +623,7 @@ def baue_stuetze(k, profil, basis, kopf, form):
             mk = R.mark(); oben(0.016); abplatzer(2.8)
             V4.drehen(R, mk, P.dreh_x(math.radians(7)), (0, 0.03, 0)); ang, yk = 7, 0.03
         elif st == 2:                                                                 # leichter Knick in 1,1 m, Anprallstelle
-            schaft(R, m, profil, 0.016, 1.10)
+            unten(1.10)
             mk = R.mark(); oben(1.09)
             V4.drehen(R, mk, P.dreh_x(math.radians(2.3)), (0, 1.10, 0)); ang, yk = 2.3, 1.10
             naht(R, m, profil, 1.085, 0.028); abplatzer(1.0)
@@ -635,6 +726,7 @@ class Teile(Familie):
         return [(v, g, None, z) for v, (g, _) in GRUND.items() for z in self.zustaende] + [(v, g, None, z) for v, (g, z, _) in ALT.items()]
 
 
+TEXQ = "erzeugt:tools/blockbau/wbmat.py (Wellblech), cc0mat.py flach (Stahl/Dichtung), Rost/Schmutz eigenes Rauschen in p45_vordach_stuetzen.py"
 F = Teile("ls_block_p45", varianten=list(GRUND), lagen=(), tiefe=1.0, liefer="bb1/vordach_p1", quellen=["selbst erzeugt: wbmat.wb_mat, cc0mat.flach (wie P1-Original), eigenes Rauschen"])
 
 
@@ -642,6 +734,7 @@ F = Teile("ls_block_p45", varianten=list(GRUND), lagen=(), tiefe=1.0, liefer="bb
 def baue(k):
     t = (ALT[k.variante][2] if k.variante in ALT else GRUND[k.variante][1])(k)
     schlank(t.rahmen)
+    t.extras["textur_quelle"] = TEXQ
     return t
 
 

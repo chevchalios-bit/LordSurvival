@@ -106,20 +106,21 @@ Alle vier Zustände zusammen neu: Dachrinnen/Fallrohre siehe oben, Attika 4,5 MB
 
 Texturquelle Original: selbst erzeugt (Wellblech `wbmat.wb_mat`, Stahl und Dichtung `cc0mat.flach`, einfarbig). Genau diese wiederverwendet, keine Fab-/Megascans-Daten, nichts aus alten GLBs.
 
-Merkmalliste (alt -> neu, gleiche Kamera, `bilder_remaster_bb1/tafel_vordach_p1.jpg`, Software-Vorschau):
+Merkmalliste (alt -> neu, gleiche Kamera, `bilder_remaster_bb1/tafel_vordach_p1.jpg`, Cycles-PBR-Vorschau, kein Spielbild):
 - [x] Wellblech 13 Wellen/m, 4 % Gefälle, 1 m tief, Wand bei z=0; Grundfarbe aus derselben Textur, grün/blaugrau/rost wie alt
 - [x] Wandwinkel stahlgrau (120,124,130) mit schwarzer Dichtung (28,28,30) und Schrauben
 - [x] Schraubenreihen im alten Raster 0,19 m auf den Wellenbergen
 - [x] Seitenrinne, Stirnblech (Ende), Seitenwand (Innenecke), Fallrohr mit dunklen Schellen (Aussenecke)
 - [x] Stützen: Rohr/rund/IPE, Fussplatte (62,66,72), vier Bolzen, Rippen, Kopfplatte, Gabel, Konsole; Rost-Stütze (118,78,52)
 - [~] neu: C-Pfetten, U-Sparren, Wandkonsolen mit Diagonalstrebe, Tropfkante, Kantenverschleiss, Schweissraupen
-- [~] Konsolen reichen bis y 0,60; Bauhöhe des Vordachs dadurch ca. 0,39 statt 0,23 m
+- [x] Konsolen: Wandplatte mit Knotenblech und Untergurt, Unterkante y 0,755, Bauhöhe 0,23 m wie im Original
 - [~] Rinne jetzt U-Profil mit Wulst wie p44; Blech endet in der Rinne statt darüber
 - [~] Rohrstütze mit runden Ecken (glatte Normalen), Rundteile an Stützen 32 Segmente; kleine Schrauben bleiben Sechskant
-- [~] Zustände: verwittert/beschaedigt sind jetzt sichtbar gealtert (alt `_beschaedigt` war blank); der Rost wirkt noch fleckig und unruhiger als gewünscht
-- [~] `_abgeknickt`: Bruch bei 2,0 statt 1,55 m, Oberteil steiler, damit es in der Zelle bleibt; aus manchen Blickwinkeln liegt es vor dem Schaft
-- [~] `_truemmer`: innerhalb der Grundfläche, dafür kleinere Tafeln und verrostet (alt blank)
+- [x] Zustände: Rost nur an Schrauben (Hof + Läufer), Trauf- und Tropfkante, Überlappungsstoß und Stützenfuß, in die Texturen eingebacken (keine Flecken, keine Alpha-Blend-Geometrie); Heil leicht gebraucht
+- [x] `_abgeknickt`: Knick bei 2,22 m um 62 Grad in der Zellendiagonale mit Stauchfalte; bleibt in der Zelle (Original knickt bei 1,55 m stärker und ragt hinaus)
+- [x] `_truemmer`: Tafeln so groß wie im Original (ca. 1,0 x 0,92 m), in der Grundfläche, Rost an Kanten und Schraublöchern
 - [ ] Helligkeit passt nicht zum 3x1 aus p44 (dort dunkleres Zink und anthrazit): P1-Originaltextur hatte Vorrang
+- [x] Leistung: höchstens 8000 Dreiecke je Block (4x1 verwittert); Vorabprüfung 0 Fehler; `extras.textur_quelle` = selbst erzeugt, kein Fab/Megascans
 - [ ] Tiefe 1,0 m gegen 0,78 m beim 3x1 (stand schon so im Original)
 
 Prüfung: `vorab_pruefung` 92 GLB, 0 Fehler, 11 Hinweise (alte Zustands-IDs ohne eigene vier Zustände, ein Überstand 0,049 m an der schrägen Konsole). Neue Ausnahmen: `stahlstuetze_rohr_gabel_1x3_verwittert/_beschaedigt` (Höhe 3,128 m wie das Original). Grösste GLB 399 788 Byte, zusammen 16,6 MB. Godot-Import, Spielbilder, 7-Days-Vergleich und FPS-Messung: offen.

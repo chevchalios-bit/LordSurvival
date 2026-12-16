@@ -3,8 +3,8 @@
   "ls_block_vordach_wellblech_gerade_1x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -15,8 +15,8 @@
   "ls_block_vordach_wellblech_gerade_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_verwittert.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -27,8 +27,8 @@
   "ls_block_vordach_wellblech_gerade_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.568,
+    1.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -39,9 +39,9 @@
   "ls_block_vordach_wellblech_gerade_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.799,
-    0.47
+    0.447
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_gerade_1x1",
@@ -51,8 +51,8 @@
   "ls_block_vordach_wellblech_gerade_2x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1.glb",
    "masse_m": [
-    2.0,
-    0.385,
+    2.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -63,8 +63,8 @@
   "ls_block_vordach_wellblech_gerade_2x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_verwittert.glb",
    "masse_m": [
-    2.0,
-    0.385,
+    2.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -75,8 +75,8 @@
   "ls_block_vordach_wellblech_gerade_2x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_beschaedigt.glb",
    "masse_m": [
-    2.0,
-    0.568,
+    2.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -87,9 +87,9 @@
   "ls_block_vordach_wellblech_gerade_2x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_2x1_zerstoert.glb",
    "masse_m": [
-    2.0,
+    2.01,
     0.765,
-    0.47
+    0.422
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_gerade_2x1",
@@ -99,8 +99,8 @@
   "ls_block_vordach_wellblech_gerade_4x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1.glb",
    "masse_m": [
-    4.0,
-    0.385,
+    4.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -111,8 +111,8 @@
   "ls_block_vordach_wellblech_gerade_4x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_verwittert.glb",
    "masse_m": [
-    4.0,
-    0.385,
+    4.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -123,8 +123,8 @@
   "ls_block_vordach_wellblech_gerade_4x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_beschaedigt.glb",
    "masse_m": [
-    4.0,
-    0.568,
+    4.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -135,7 +135,7 @@
   "ls_block_vordach_wellblech_gerade_4x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_4x1_zerstoert.glb",
    "masse_m": [
-    4.0,
+    4.01,
     0.84,
     0.472
    ],
@@ -147,8 +147,8 @@
   "ls_block_vordach_wellblech_gruen_gerade_3x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1.glb",
    "masse_m": [
-    3.0,
-    0.385,
+    3.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -159,8 +159,8 @@
   "ls_block_vordach_wellblech_gruen_gerade_3x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_verwittert.glb",
    "masse_m": [
-    3.0,
-    0.385,
+    3.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -171,8 +171,8 @@
   "ls_block_vordach_wellblech_gruen_gerade_3x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_beschaedigt.glb",
    "masse_m": [
-    3.0,
-    0.568,
+    3.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -183,7 +183,7 @@
   "ls_block_vordach_wellblech_gruen_gerade_3x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gruen_gerade_3x1_zerstoert.glb",
    "masse_m": [
-    3.0,
+    3.01,
     0.832,
     0.485
    ],
@@ -195,8 +195,8 @@
   "ls_block_vordach_wellblech_rost_gerade_3x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1.glb",
    "masse_m": [
-    3.0,
-    0.385,
+    3.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -207,8 +207,8 @@
   "ls_block_vordach_wellblech_rost_gerade_3x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_verwittert.glb",
    "masse_m": [
-    3.0,
-    0.385,
+    3.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -219,8 +219,8 @@
   "ls_block_vordach_wellblech_rost_gerade_3x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_beschaedigt.glb",
    "masse_m": [
-    3.0,
-    0.568,
+    3.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -231,9 +231,9 @@
   "ls_block_vordach_wellblech_rost_gerade_3x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_rost_gerade_3x1_zerstoert.glb",
    "masse_m": [
-    3.0,
+    3.01,
     0.846,
-    0.47
+    0.41
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_rost_gerade_3x1",
@@ -243,8 +243,8 @@
   "ls_block_vordach_wellblech_blaugrau_gerade_3x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1.glb",
    "masse_m": [
-    3.0,
-    0.385,
+    3.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -255,8 +255,8 @@
   "ls_block_vordach_wellblech_blaugrau_gerade_3x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_verwittert.glb",
    "masse_m": [
-    3.0,
-    0.385,
+    3.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -267,8 +267,8 @@
   "ls_block_vordach_wellblech_blaugrau_gerade_3x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_beschaedigt.glb",
    "masse_m": [
-    3.0,
-    0.568,
+    3.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -279,9 +279,9 @@
   "ls_block_vordach_wellblech_blaugrau_gerade_3x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_blaugrau_gerade_3x1_zerstoert.glb",
    "masse_m": [
-    3.0,
+    3.01,
     0.845,
-    0.47
+    0.41
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_blaugrau_gerade_3x1",
@@ -291,8 +291,8 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_links": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -303,8 +303,8 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_links_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_verwittert.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -315,8 +315,8 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_links_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.568,
+    1.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -327,7 +327,7 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_links_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_links_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.75,
     0.641
    ],
@@ -339,7 +339,7 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_links": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.887,
     1.0
    ],
@@ -351,7 +351,7 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_links_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_verwittert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.887,
     1.0
    ],
@@ -363,7 +363,7 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_links_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_beschaedigt.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.887,
     1.0
    ],
@@ -375,9 +375,9 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_links_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_links_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.871,
-    0.47
+    0.41
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_links",
@@ -387,8 +387,8 @@
   "ls_block_vordach_wellblech_ende_1x1_links": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.236,
     1.0
    ],
    "zustand": "heil",
@@ -399,8 +399,8 @@
   "ls_block_vordach_wellblech_ende_1x1_links_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_verwittert.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -411,8 +411,8 @@
   "ls_block_vordach_wellblech_ende_1x1_links_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.568,
+    1.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -423,7 +423,7 @@
   "ls_block_vordach_wellblech_ende_1x1_links_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_links_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.912,
     0.66
    ],
@@ -435,8 +435,8 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_rechts": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.228,
     1.0
    ],
    "zustand": "heil",
@@ -447,8 +447,8 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_verwittert.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -459,8 +459,8 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.568,
+    1.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -471,7 +471,7 @@
   "ls_block_vordach_wellblech_ecke_innen_1x1_rechts_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_innen_1x1_rechts_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.795,
     0.641
    ],
@@ -483,7 +483,7 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.887,
     1.0
    ],
@@ -495,7 +495,7 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_verwittert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.887,
     1.0
    ],
@@ -507,7 +507,7 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_beschaedigt.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.887,
     1.0
    ],
@@ -519,9 +519,9 @@
   "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ecke_aussen_1x1_rechts_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.871,
-    0.47
+    0.41
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_ecke_aussen_1x1_rechts",
@@ -531,8 +531,8 @@
   "ls_block_vordach_wellblech_ende_1x1_rechts": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.236,
     1.0
    ],
    "zustand": "heil",
@@ -543,8 +543,8 @@
   "ls_block_vordach_wellblech_ende_1x1_rechts_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_verwittert.glb",
    "masse_m": [
-    1.0,
-    0.385,
+    1.01,
+    0.238,
     1.0
    ],
    "zustand": "verwittert",
@@ -555,8 +555,8 @@
   "ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    0.568,
+    1.01,
+    0.295,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -567,7 +567,7 @@
   "ls_block_vordach_wellblech_ende_1x1_rechts_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_ende_1x1_rechts_zerstoert.glb",
    "masse_m": [
-    1.0,
+    1.01,
     0.912,
     0.66
    ],
@@ -1011,9 +1011,9 @@
   "ls_block_vordach_wellblech_gerade_1x1_truemmer": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_1x1_truemmer.glb",
    "masse_m": [
-    0.98,
-    0.224,
-    0.953
+    1.0,
+    0.212,
+    0.963
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_wellblech_gerade_1x1_truemmer",
@@ -1023,8 +1023,8 @@
   "ls_block_vordach_wellblech_gerade_3x1_truemmer": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_vordach_wellblech_gerade_3x1_truemmer.glb",
    "masse_m": [
-    3.0,
-    0.227,
+    2.964,
+    0.212,
     1.0
    ],
    "zustand": "zerstoert",
@@ -1047,9 +1047,9 @@
   "ls_block_stahlstuetze_rohr_1x3_abgeknickt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rohr_1x3_abgeknickt.glb",
    "masse_m": [
-    0.564,
-    2.058,
-    0.628
+    0.635,
+    2.745,
+    0.635
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_stahlstuetze_rohr_1x3_abgeknickt",
@@ -1071,9 +1071,9 @@
   "ls_block_stahlstuetze_rund_1x3_abgeknickt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_rund_1x3_abgeknickt.glb",
    "masse_m": [
-    0.564,
-    2.044,
-    0.628
+    0.635,
+    2.745,
+    0.635
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_stahlstuetze_rund_1x3_abgeknickt",
@@ -1095,9 +1095,9 @@
   "ls_block_stahlstuetze_ipe_1x3_abgeknickt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach_p1/ls_block_stahlstuetze_ipe_1x3_abgeknickt.glb",
    "masse_m": [
-    0.564,
-    2.048,
-    0.628
+    0.635,
+    2.745,
+    0.635
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_stahlstuetze_ipe_1x3_abgeknickt",
