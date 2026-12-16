@@ -25,6 +25,7 @@ AUSSTEIFUNG = True           # Haken p44: Sicherheitstuer hat eigene Querriegel
 BAND_Y = None                # Haken p44: Bandhoehen als Funktion von H
 DELLEN_FN = None             # Haken p44: eigene Beulenliste (zust, rng, xa, xb, H)
 ZERST_SACK = (1.5, 3.0)      # Haken p44: Absacken zerstoert in Grad
+ZERST_AUF = (8, 14)          # Haken p44: Spalt zerstoert in Grad
 ZW, ZT = 0.08, 0.24          # Zarge Ansicht / Tiefe
 BD = 0.12                    # Fluegeldicke
 
@@ -175,7 +176,7 @@ def baue(bauart, v, lage, zust, out):
         raum = 0.47 + abs(zc)
         for i, (n_, B, xh, sg, bw) in enumerate(Bs):
             last = i == len(Bs) - 1
-            oa = -auf * sg * min(math.radians(rng.uniform(8, 14)), math.asin(min(0.95, (raum - 0.1) / bw))) if last else 0.0
+            oa = -auf * sg * min(math.radians(rng.uniform(*ZERST_AUF)), math.asin(min(0.95, (raum - 0.1) / bw))) if last else 0.0
             sack = math.radians(rng.uniform(*ZERST_SACK)) * sg if last else 0.0
             Ry = np.array([[math.cos(oa), 0, math.sin(oa)], [0, 1, 0], [-math.sin(oa), 0, math.cos(oa)]])
             Rz = np.array([[math.cos(-sack), -math.sin(-sack), 0], [math.sin(-sack), math.cos(-sack), 0], [0, 0, 1]])

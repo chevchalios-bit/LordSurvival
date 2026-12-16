@@ -23,11 +23,13 @@ P.ZW = 0.12
 P.ZT = 0.40                                   # alte Zarge war 0,47-0,54 tief: wuchtig
 P.LAGEN.update({"vorn": 0.25, "hinten": -0.25})     # Baender bleiben in der Zelle
 GRUND = {}
-SITB_TON = (66, 71, 70)                       # Sicherheitstuer: am alten Spielbild gemessen (Lord-Regel 19:44: Farbe je Block aus eigenem Bild)
+SITB_TON = (66, 71, 70)
+DT_TON = (70, 76, 68)                         # Doppeltuer 2x2: Blatt am alten Spielbild gemessen (60/63/60 in Sonne), leicht oliv
+DT_ZARGE = (40, 45, 53)                       # Doppeltuer 2x2: Zarge/Beschlaege anthrazit-blau (gemessen 32/37/43)                       # Sicherheitstuer: am alten Spielbild gemessen (Lord-Regel 19:44: Farbe je Block aus eigenem Bild)
 
 
 def name_fn(bauart, v, lage, zust):
-    base = ALT[bauart][0]; CUR["zust"] = zust
+    base = ALT[bauart][0]; CUR["zust"] = zust; CUR["bauart"] = bauart
     if GRUND.get("an"): return base
     return "%s_%s%s" % (base, lage, "" if zust == "heil" else "_" + zust)
 
@@ -65,6 +67,15 @@ def mats(v, zust):
         m["nut"] = PH.farbe("ls_sitb_nut", (26, 28, 28), rough=0.8)
         m["etikett"] = PH.farbe("ls_sitb_etikett%s" % ("_alt" if verw else ""), (182, 180, 170) if not verw else (150, 144, 124), rough=0.7)
         m["griff"] = PH.farbe("ls_sitb_hebel", (30, 30, 28), rough=0.55)
+    if CUR.get("bauart") == "tuer_2x2":   # Doppeltuer nach altem Spielbild: grau-oliver Lack mit feinen Rostpunkten + dunklen Wolken, Zarge anthrazit-blau
+        rr = {"heil": 0.2, "verwittert": 0.4, "beschaedigt": 0.45, "zerstoert": 0.6}[zust]
+        m["lack"] = PH.mat("green_metal_rust", 2.0, name="ls_bdt_lack_%s" % zust, n=1024, metal=0.0, rough_add=0.25, tint=DT_TON, grau=0.0, dunkel=1.0, ruhig=0.0,
+                           rost_von="rusty_metal_02", rost=rr, rost_fein=3, rost_ton=0.75)
+        m["dunkel"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_zarge_%s" % zust, n=1024, metal=0.35, rough_add=0.1, tint=DT_ZARGE, ausschnitt=(0.2, 0.2, 0.8, 0.8),
+                             ruhig=0.3, dunkel=1.0, rost_von="rusty_metal_02", rost=rr * 0.5, rost_flecken=0.05 + 0.12 * verw, saat=17, rost_farbe=(0.7, 0.5, 0.4), rost_fein=3, rost_ton=0.5)
+        m["stahl"] = m["dunkel"]
+        m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bdt_niet", n=128, tint=(34, 38, 44), dunkel=1.0, metal=0.4, flach=0.3)
+        m["rad"] = m["niet"]                                   # Handrad dunkler Stahl wie alt (nicht rostig-orange)
     m["schild"] = PH.farbe("ls_bunker_typenschild_rand", (118, 116, 108), rough=0.55, metal=0.6)
     m["schild_tex"] = typenschild()
     return m
@@ -134,16 +145,18 @@ def nietreihe(B, m, a, b, z, s, abst=0.14):
         p = a + (b - a) * k / n; niet(B, m, p[0], p[1], z, s)
 
 
-def handrad(B, m, cx, cy, z, s, R=0.17, speichen=8):
-    B.box(m["dunkel"], cx - 0.2, cx + 0.2, cy - 0.2, cy + 0.2, min(z, z + s * 0.025), max(z, z + s * 0.025), ch=0.006, col=False)     # Grundplatte
-    zr = z + s * 0.1; n = 24
+def handrad(B, m, cx, cy, z, s, R=0.17, speichen=8, platte=True):
+    if platte: B.box(m["dunkel"], cx - 0.2, cx + 0.2, cy - 0.2, cy + 0.2, min(z, z + s * 0.025), max(z, z + s * 0.025), ch=0.006, col=False)     # Grundplatte
+    mr = m.get("rad", m["dunkel"]); zr = z + s * 0.1; n = 24
+    if "rad" in m:                                       # glatter Torus-Kranz statt Rohrstuecke (kein "Reifen")
+        rad_torus(B, mr, (cx, cy, zr), R, 0.013); n = 0
     for k in range(n):
         a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        B.tube(m["dunkel"], (cx + R * math.cos(a0), cy + R * math.sin(a0), zr), (cx + R * math.cos(a1), cy + R * math.sin(a1), zr), 0.017, segs=8, col=False)
+        B.tube(mr, (cx + R * math.cos(a0), cy + R * math.sin(a0), zr), (cx + R * math.cos(a1), cy + R * math.sin(a1), zr), 0.017, segs=8, col=False)
     for k in range(speichen):
         a = 2 * math.pi * k / speichen + 0.2
-        B.tube(m["dunkel"], (cx, cy, zr), (cx + R * math.cos(a), cy + R * math.sin(a), zr), 0.011, segs=6, col=False)
-    B.tube(m["dunkel"], (cx, cy, z + s * 0.025), (cx, cy, zr + s * 0.02), 0.04, segs=14, col=False)
+        B.tube(mr, (cx, cy, zr), (cx + R * math.cos(a), cy + R * math.sin(a), zr), 0.011, segs=6, col=False)
+    B.tube(mr, (cx, cy, z + s * 0.025), (cx, cy, zr + s * 0.02), 0.04, segs=14, col=False)
     for k in range(4):              # Riegelstangen vom Handrad nach oben/unten/seitlich (Zentralverschluss)
         pass
 
@@ -311,9 +324,20 @@ def sitb_dellen(zust, rng, xa_, xb_, H):
     DELLEN["d"] = d; return d
 
 
+def dt_dellen(zust, rng, xa_, xb_, H):
+    """Doppeltuer: beschaedigt Beule 5 cm + zwei kleine, zerstoert zwei grosse Einschlaege (bis 8 cm) + Streubeulen."""
+    if zust == "beschaedigt":
+        return [((xa_ + xb_) / 2 + rng.uniform(-0.1, 0.1), H * rng.uniform(0.3, 0.45), 0.24, 0.05)] + \
+               [(rng.uniform(xa_ + 0.15, xb_ - 0.15), rng.uniform(0.3, H - 0.3), rng.uniform(0.08, 0.14), rng.uniform(0.015, 0.03)) for _ in range(2)]
+    if zust == "zerstoert":
+        return [((xa_ + xb_) / 2, H * 0.4, 0.4, 0.08), ((xa_ + xb_) / 2 + rng.uniform(-0.15, 0.15), H * 0.75, 0.22, 0.05)] + \
+               [(rng.uniform(xa_ + 0.12, xb_ - 0.12), rng.uniform(0.25, H - 0.25), rng.uniform(0.08, 0.16), rng.uniform(0.015, 0.035)) for _ in range(4)]
+    return []
+
+
 def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
     P.AUSSTEIFUNG = bauart != "tuer_1x2"; P.BAND_Y = (lambda H_: [H_ * 0.2, H_ * 0.86]) if bauart == "tuer_1x2" else None
-    P.DELLEN_FN = sitb_dellen if bauart == "tuer_1x2" else None; DELLEN["d"] = []
+    P.DELLEN_FN = {"tuer_1x2": sitb_dellen, "tuer_2x2": dt_dellen}.get(bauart); DELLEN["d"] = []
     _fl0(B, m, bw, H, sg, v, bauart, zust, rng, hs=hs)
     xa, xb = (0.0, bw) if sg > 0 else (-bw, 0.0); z = P.BD / 2 + 0.012; s = 1
     tor = bauart.startswith("tor"); einzel = bauart == "tuer_1x2"
@@ -369,18 +393,26 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
             B.xform(mk, Rz, (xband + sg * 0.02, y - 0.02, P.BD / 2 + 0.012))
         return
     # Doppelfluegel: Treibstange, Nietreihen an Rand und Feldern, Langbaender, Querriegel
-    xt = xfrei - sg * min(0.28, bw * 0.35)
+    dt = bauart == "tuer_2x2"                             # Doppeltuer nach altem Spielbild (Merkmalliste tore_bb2/MERKMALE_bunkertuer_doppel.md)
+    xt = (xa + xb) / 2 if dt else xfrei - sg * min(0.28, bw * 0.35)
     treibstange(B, m, xt, 0.06, H - 0.06, z, s)
-    for x in (xa + 0.035, xb - 0.035):
-        nietreihe(B, m, (x, 0.08, 0), (x, H - 0.08, 0), z, s)
-    for y in (0.035, H - 0.035) + ((H / 3, 2 * H / 3) if True else ()):
-        nietreihe(B, m, (xa + 0.08, y, 0), (xb - 0.08, y, 0), z + (0.01 if y in (H / 3, 2 * H / 3) else 0), s)
+    rn = 0.017 if dt else 0.011; ab = 0.15 if dt else 0.14
+    for x in (xa + 0.04, xb - 0.04) + ((xfrei - sg * 0.13,) if dt else ()):      # alt: zweite Nietreihe neben der Schlagleiste
+        for k in range(int((H - 0.16) / ab) + 1): niet(B, m, x, 0.08 + k * (H - 0.16) / int((H - 0.16) / ab), z, s, rn)
+    for y in ((0.04, H - 0.04) if dt else (0.035, H - 0.035, H / 3, 2 * H / 3)):
+        nietreihe(B, m, (xa + 0.1, y, 0), (xb - 0.1, y, 0), z + (0.01 if y in (H / 3, 2 * H / 3) else 0), s, 0.15 if dt else 0.14)
     nb = 4 if H > 2.5 else 3
     for i in range(nb):                                   # schwere Langbaender (Flachstahl 120x20) aussen
         y = 0.28 + (H - 0.56) * i / (nb - 1)
-        L = min(0.55, bw * 0.45)
-        B.box(m["dunkel"], min(xband, xband + sg * L), max(xband, xband + sg * L), y - 0.055, y + 0.055, z, z + 0.028, ch=0.006, col=False)
-        for k in range(3): niet(B, m, xband + sg * (0.12 + k * (L - 0.18) / 2), y, z + 0.028, s, 0.014)
+        if dt and zust == "zerstoert" and sg < 0 and i == nb - 1:      # oberes Band des zweiten Fluegels abgerissen: nur verbogener Stumpf
+            mk = B.mark(); B.box(m["dunkel"], 0.0, 0.14, -0.05, 0.05, 0.0, 0.028, ch=0.005, col=False)
+            a_ = math.radians(28); Rz = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]])
+            Rx = np.array([[1, 0, 0], [0, math.cos(0.35), -math.sin(0.35)], [0, math.sin(0.35), math.cos(0.35)]])
+            B.xform(mk, Rx @ Rz, (xband - 0.16, y - 0.06, z + 0.01)); continue
+        L = 0.3 if dt else min(0.55, bw * 0.45)
+        B.box(m["dunkel"], min(xband, xband + sg * L), max(xband, xband + sg * L), y - 0.05, y + 0.05, z, z + 0.028, ch=0.006, col=False)
+        B.box(m["dunkel"], min(xband + sg * L, xband + sg * (L + 0.05)), max(xband + sg * L, xband + sg * (L + 0.05)), y - 0.035, y + 0.035, z, z + 0.022, ch=0.006, col=False)
+        for k in range(2 if dt else 3): niet(B, m, xband + sg * (0.1 + k * 0.14), y, z + 0.028, s, 0.014)
     if tor:                                               # Diagonalsteifen (X) je Feld, flach
         for (y0, y1) in ((0.1, H / 3), (H / 3, 2 * H / 3), (2 * H / 3, H - 0.1)):
             for (p0, p1) in (((xa + 0.1, y0 + 0.05), (xb - 0.1, y1 - 0.05)), ((xa + 0.1, y1 - 0.05), (xb - 0.1, y0 + 0.05))):
@@ -388,20 +420,36 @@ def fluegel(B, m, bw, H, sg, v, bauart, zust, rng, hs=1):
                 mk = B.mark(); B.box(m["lack"], -L / 2, L / 2, -0.02, 0.02, z - 0.004, z + 0.004, ch=0.0, col=False)
                 Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
                 B.xform(mk, Rz, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0.0))
-    if sg > 0:                                            # erster Fluegel: Typenschild im oberen Feld
+    if sg > 0 and not dt:                                 # erster Fluegel: Typenschild im oberen Feld (Doppeltuer alt: keins)
         xm = (xa + xb) / 2; yb = H * 0.74
         schild(B, m, xm - 0.17, xm + 0.17, yb, yb + 0.17, z + 0.004)
     if sg < 0:                                            # zweiter Fluegel: Mittelleiste, Handrad, Querriegel ueber den Stoss
-        B.box(m["dunkel"], xfrei - 0.06, xfrei + 0.07, 0.03, H - 0.03, z, z + 0.03, ch=0.006, col=False)
-        nietreihe(B, m, (xfrei + 0.005, 0.1, 0), (xfrei + 0.005, H - 0.1, 0), z + 0.03, s, 0.16)
-        handrad(B, m, (xa + xb) / 2 + 0.05, H * (0.52 if not tor else 0.6), z, s, R=0.18 if not tor else 0.22)
-        for y in ((H * 0.35, H * 0.7) if tor else (H * 0.5,)):
-            B.box(m["dunkel"], xfrei - 0.32, xfrei + 0.06, y - 0.035, y + 0.035, z + 0.03, z + 0.06, ch=0.005, col=False)
+        if dt:                                            # alt: breite helle Schlagleiste im Lackton mit einer Reihe grosser Niete
+            B.box(m["lack"], xfrei - 0.07, xfrei + 0.07, 0.02, H - 0.02, z, z + 0.022, ch=0.006, col=False)
+            for k in range(int((H - 0.2) / 0.16) + 1): niet(B, m, xfrei, 0.1 + k * (H - 0.2) / int((H - 0.2) / 0.16), z + 0.022, s, 0.019)
+            kn = math.radians({"beschaedigt": 12.0, "zerstoert": 22.0}.get(zust, 0.0)); mk = B.mark()
+            handrad(B, m, 0.0, 0.0, 0.0, s, R=0.16, speichen=6 if zust != "zerstoert" else 5, platte=False)     # verbogen / Speiche ab
+            Rk = np.array([[1, 0, 0], [0, math.cos(kn), -math.sin(kn)], [0, math.sin(kn), math.cos(kn)]]) @ \
+                 np.array([[math.cos(kn * 0.6), 0, math.sin(kn * 0.6)], [0, 1, 0], [-math.sin(kn * 0.6), 0, math.cos(kn * 0.6)]])
+            B.xform(mk, Rk, (xt, H * 0.52, z))
+            B.box(m["dunkel"], xt + 0.12, xb, H * 0.52 - 0.04, H * 0.52 + 0.04, z, z + 0.026, ch=0.005, col=False)     # Riegel zum Rand (alt: Band laeuft ins Rad)
+        else:
+            B.box(m["dunkel"], xfrei - 0.06, xfrei + 0.07, 0.03, H - 0.03, z, z + 0.03, ch=0.006, col=False)
+            nietreihe(B, m, (xfrei + 0.005, 0.1, 0), (xfrei + 0.005, H - 0.1, 0), z + 0.03, s, 0.16)
+            handrad(B, m, (xa + xb) / 2 + 0.05, H * (0.52 if not tor else 0.6), z, s, R=0.18 if not tor else 0.22)
+            for y in ((H * 0.35, H * 0.7) if tor else (H * 0.5,)):
+                B.box(m["dunkel"], xfrei - 0.32, xfrei + 0.06, y - 0.035, y + 0.035, z + 0.03, z + 0.06, ch=0.005, col=False)
     else:                                                 # erster Fluegel: Hebelriegel
-        cx, cy = (xa + xb) / 2 - 0.05, H * (0.5 if not tor else 0.6)
-        B.box(m["dunkel"], cx - 0.12, cx + 0.12, cy - 0.12, cy + 0.12, z, z + 0.03, ch=0.006, col=False)
-        B.box(m["dunkel"], cx - 0.04, cx + 0.04, cy - 0.04, cy + 0.04, z + 0.03, z + 0.07, ch=0.004, col=False)
-        B.box(m["dunkel"], cx - 0.03, cx + 0.22, cy - 0.022, cy + 0.022, z + 0.06, z + 0.085, ch=0.004, col=False)
+        cx, cy = ((xa + xb) / 2, H * 0.52) if dt else ((xa + xb) / 2 - 0.05, H * (0.5 if not tor else 0.6))
+        B.box(m["dunkel"], cx - 0.12, cx + 0.12, cy - 0.11, cy + 0.11, z, z + 0.035, ch=0.006, col=False)
+        B.box(m["dunkel"], cx - 0.04, cx + 0.04, cy - 0.04, cy + 0.04, z + 0.035, z + 0.07, ch=0.004, col=False)
+        if not (dt and zust == "zerstoert"):
+            B.box(m["dunkel"], cx - 0.03, cx + 0.26, cy - 0.022, cy + 0.022, z + 0.06, z + 0.085, ch=0.004, col=False)
+        else:                                             # Hebel abgebrochen: kurzer verbogener Stumpf
+            mk = B.mark(); B.box(m["dunkel"], 0.0, 0.09, -0.022, 0.022, 0.0, 0.025, ch=0.004, col=False)
+            a_ = math.radians(-35); B.xform(mk, np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]]), (cx, cy, z + 0.06))
+        if dt:
+            B.box(m["dunkel"], cx + 0.26, cx + 0.32, cy - 0.05, cy + 0.05, z, z + 0.05, ch=0.005, col=False)          # Riegelkloben am Hebelende
         if tor:
             B.box(m["dunkel"], cx - 0.2, cx + 0.2, H * 0.35 - 0.08, H * 0.35 + 0.08, z, z + 0.03, ch=0.006, col=False)
 
@@ -410,6 +458,15 @@ def zarge_extra(M, m, w, h, zc, auf, bauart, v):
     zf = zc + P.ZT / 2
     if bauart == "tuer_1x2":
         sitb_zarge(M, m, w, h, zc, zf)
+    if bauart == "tuer_2x2":                                                         # alt: schwere Bandrohre aussen auf beiden Pfosten
+        Hl = h - P.ZW - 0.01
+        for i in range(3):
+            y = 0.005 + 0.28 + (Hl - 0.56) * i / 2
+            for sx in (-1, 1):
+                x = sx * (w / 2 - P.ZW + 0.03)
+                M.tube(m["dunkel"], (x, y - 0.15, zf + 0.035), (x, y + 0.15, zf + 0.035), 0.042, segs=18, col=False)
+                M.tube(m["dunkel"], (x, y + 0.15, zf + 0.035), (x, y + 0.18, zf + 0.035), 0.026, segs=14, col=False)
+                M.box(m["dunkel"], min(x, sx * (w / 2 - 0.02)), max(x, sx * (w / 2 - 0.02)), y - 0.06, y + 0.06, zf, zf + 0.02, ch=0.004, col=False)
     for x in (-w / 2 + P.ZW / 2, w / 2 - P.ZW / 2):                                   # Nietreihen auf der Zarge
         if bauart == "tuer_1x2":                                                     # Sicherheitstuer: grosse blanke Schraubkoepfe wie alt
             for y in np.arange(0.25, h - 0.1, 0.45): bolzen(M, m["band"], x, y, zf, 0.02)
@@ -467,7 +524,8 @@ if __name__ == "__main__":
     bs = _arg(2, list(ALT)); ls = _arg(3, list(P.LAGEN)); zs = _arg(4, P.ZUSTAENDE); log = []
     for b in bs:
         v = ALT[b][1]; P.ZT = 0.31 if b == "tuer_1x2" else 0.40          # alte Tiefe je Block (Index-Mass = Modellmass)
-        P.ZW = 0.15 if b == "tuer_1x2" else 0.12; P.ZERST_SACK = (4.0, 6.0) if b == "tuer_1x2" else (1.5, 3.0)   # breite massive Zarge, Blatt haengt schief
+        P.ZW = 0.15 if b == "tuer_1x2" else 0.12; P.ZERST_SACK = {"tuer_1x2": (4.0, 6.0), "tuer_2x2": (4.0, 5.5)}.get(b, (1.5, 3.0))
+        P.ZERST_AUF = (18, 24) if b == "tuer_2x2" else (8, 14)   # breite massive Zarge, Blatt haengt schief
         for l in ls:
             for z in zs:
                 r = P.baue(b, v, l, z, OUT); log.append(r); print(r["name"], r["dreiecke"], round(r["bytes"] / 1e6, 2), "MB", flush=True)
