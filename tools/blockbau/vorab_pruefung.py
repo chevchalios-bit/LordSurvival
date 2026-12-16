@@ -1,8 +1,8 @@
 """Vorabpruefung einer Block-Lieferung vor dem Spieltest (Thread "Block-Bau schneller machen", 16.12.; Master v19 Kap. 04d, S21).
 Prueft ohne Blender/Godot in Sekunden (rekursiv alle *.glb eines Ordners):
 - Zustaende je Grundform (heil/verwittert/beschaedigt/zerstoert), Lagen _mitte/_vorn/_hinten vollstaendig
-- Namensregel Raster (BB1 16.12.): (a) flache/Oeffnungs-/Linienelemente (Fenster, Tueren, Tore, Luken in der Wand, Zaeune, Gelaender,
-  Schranken, Schilder, Wandsets): Name = B x H, Tiefe <= 1 Zelle; (b) Moebel/Geraete/Saeulen/Props: Name = B x T (Grundflaeche, Hoehe frei);
+- Namensregel Raster (BB1 16.12.): (a) Tiefe der Ruhelage <= 1 Zelle (Tueren, Zaeune, Gaskaefig, Zapfsaeule, Regal ...): Name = B x H;
+  (b) Tiefe > 1 Zelle: Name = B x T (Grundflaeche, Hoehe frei);
   (c) liegend (Bodenluken, Schachtdeckel, Gullys): Name = B x T
 - Ueberstand in Ruhelage (zu), auch zerstoert: Fehler > 0,05 m, Hinweis 0,02-0,05 m (erlaubt nur fuer Sohlbank, Tropfkante, Griffe, Beschlaege)
 - Knotenvertrag: blatt -> blatt-col + Clips open/close + extras schwenkraum_m (Hinweis); zerstoert ohne Clips
@@ -16,15 +16,10 @@ FLACH = ("fenster", "tuer", "tor_", "rolltor", "hoftor", "fluegeltor", "bunker",
 LIEGEND = ("schachtdeckel", "gully", "luke")
 
 
-MOEBEL = ("gaskaefig", "kuehlschrank", "kuehlregal", "schrank", "regal", "theke", "truhe")
-
-
-def art(nm, tiefe=None):
-    """BB1 16.12. nach Bauart: liegend -> c (B x T); flache/Oeffnungs-/Linienelemente -> a (B x H); Moebel/Geraete/Saeulen/Props -> b (B x T)."""
+def art(nm, tiefe):
+    """BB1 16.12. 18:42: allein die Tiefe der Ruhelage zaehlt. Liegend -> c (B x T); Tiefe <= 1 Zelle -> a (B x H); sonst b (B x T, Hoehe frei)."""
     if any(w in nm for w in LIEGEND): return "c"
-    if any(w in nm for w in MOEBEL) and "schranke" not in nm: return "b"
-    if any(w in nm for w in FLACH): return "a"
-    return "b"
+    return "a" if tiefe <= 1 + TOL_BESCHLAG else "b"
 
 
 def lade(f):
