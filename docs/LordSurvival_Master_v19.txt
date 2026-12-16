@@ -1874,3 +1874,14 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 NACHTRAG S24 – Leitziel Projektfinale (Lord 15.12.2026 22:04 Berlin)
 Fürs spätere Finale des Projektes soll das Spielgefühl ziemlich genau 1:1 sein wie 7 Days to Die + Undead Legacy + Lords Änderungen. Rangfolge wie bisher: Lord > Undead Legacy > 7 Days > Rest. Leitziel für alle Entscheidungen und Prüfmaßstab der QS: Bei Zweifel gilt das Verhalten von 7 Days bzw. Undead Legacy (Werte, Abläufe, Rückmeldungen, Tempo, Haptik), Abweichungen nur auf Lords Wunsch und als Nachtrag.
 S24 Präzisierung (Lord 15.12.2026 22:06 Berlin): Das Leitziel gilt für ALLES: Spielgefühl, UI, Crafting, Abläufe. Die Optik ist wie besprochen realistischer und besser als 7 Days. Maßstab: Lord will das Projekt spielen und denken, es ist 7 Days + Undead Legacy.
+
+NACHTRAG S25 – Gegenstände frei platzieren (Lord 16.12.2026 11:51 Berlin: "sowas bitte auch eintragen, als Funktion")
+Lord beschreibt eine 7-Days-Mod als Vorbild. Nachbauen (nicht kopieren), Umsetzung später durch Spiel-Thread/Game Designer; Rangfolge Lord > Undead Legacy > 7 Days. Funktion:
+1. Man hält einen Gegenstand (Essen, Getränk, Waffe, Buch, Werkzeug, alles, was kein Block ist), drückt F2: eine durchsichtige Vorschau folgt dem Blick. Linksklick oder E stellt EINEN ab, Strg + Linksklick den ganzen Stapel.
+2. Beim Platzieren: Mausrad/R dreht, F spiegelt, Strg + Mausrad skaliert (30 % bis 250 %), Rechtsklick/Esc/F2 beendet.
+3. Echte Teller-/Getränkemodelle: 37 Modelle decken alle Vanilla-Speisen und -Getränke; Essen aus anderen Mods behält sein eigenes Modell.
+4. Sitzt auf der echten Fläche: Tischplatten, Theken, Regale, Halbblöcke, Raster 1/8 Block; Blick auf eine Wand = Gegenstand aufhängen.
+5. Stapeln: Tasse auf platziertem Buch; wird das untere weggenommen, rutscht das obere herunter. Hohle Theken: Gegenstände auf den Rand, nicht über das Loch.
+6. E auf einen platzierten Gegenstand nimmt ihn zurück (gleiche Qualität, Mods, Haltbarkeit, Anzahl).
+7. Platzierte Gegenstände despawnen nie, haben keine Physik, Landclaims werden respektiert. F2 halten öffnet das Einstellungsfenster.
+Prüfregel: Spielnachweis (Liste W) Pflicht; QS_CHECK nennt den Vergleich zum Vorbild; 0 B je Bild, Speichern/Laden der Platzierungen, keine Physikkörper.
