@@ -64,7 +64,8 @@ def bewegung(ob, block_id):
     d = hi - lo; mitte = (lo + hi) / 2
     n = basis(ob.name)
     if n.startswith("schublade_"):
-        return "schub", mitte, Vector((0, -min(0.8 * d.y, 0.45), 0)), 0.5
+        richtung = 1 if mitte.y > 0.05 else -1   # Schublade auf der Rueckseite (Theke, Personalseite +y) faehrt nach hinten
+        return "schub", mitte, Vector((0, richtung * min(0.8 * d.y, 0.45), 0)), 0.5
     if any(s in block_id for s in SCHIEBEN):
         return "schub", mitte, Vector((0.42 if n.endswith("_1") else -0.0, 0, 0)), 0.6
     if d.z < 0.25 * max(d.x, d.y):   # liegende Klappe: hinten anschlagen, hochklappen

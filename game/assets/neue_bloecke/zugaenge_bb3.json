@@ -2862,6 +2862,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_graphit_2x1": {
@@ -2877,6 +2886,16 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2"
+    ]
    }
   },
   "ls_block_kassentheke_ende_graphit_1x1": {
@@ -2892,6 +2911,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_ecke_graphit_1x1": {
@@ -2943,6 +2971,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1": {
@@ -2958,12 +2995,21 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_ecke_graphit_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_ecke_graphit_1x1_verwittert.glb",
    "masse_m": [
-    1.0,
+    0.97,
     1.05,
     0.97
    ],
@@ -2979,7 +3025,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_ecke_graphit_1x1_beschaedigt.glb",
    "masse_m": [
     1.0,
-    1.084,
+    1.08,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -3010,7 +3056,7 @@
    "masse_m": [
     1.0,
     1.05,
-    0.82
+    0.844
    ],
    "zustand": "verwittert",
    "funktion": "container",
@@ -3018,6 +3064,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_ende_graphit_1x1_beschaedigt": {
@@ -3025,7 +3080,7 @@
    "masse_m": [
     1.0,
     1.072,
-    0.892
+    0.894
    ],
    "zustand": "beschaedigt",
    "funktion": "container",
@@ -3033,14 +3088,23 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_ende_graphit_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_ende_graphit_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.086,
-    1.0
+    1.035,
+    0.965
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -3055,7 +3119,7 @@
    "masse_m": [
     1.0,
     1.05,
-    0.82
+    0.844
    ],
    "zustand": "verwittert",
    "funktion": "container",
@@ -3063,6 +3127,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_graphit_1x1_beschaedigt": {
@@ -3070,7 +3143,7 @@
    "masse_m": [
     1.0,
     1.071,
-    0.862
+    0.872
    ],
    "zustand": "beschaedigt",
    "funktion": "container",
@@ -3078,14 +3151,23 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_graphit_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_graphit_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.034,
-    1.0
+    1.035,
+    0.965
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -3100,7 +3182,7 @@
    "masse_m": [
     2.0,
     1.05,
-    0.82
+    0.844
    ],
    "zustand": "verwittert",
    "funktion": "container",
@@ -3108,6 +3190,16 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_graphit_2x1_beschaedigt": {
@@ -3115,7 +3207,7 @@
    "masse_m": [
     2.0,
     1.088,
-    0.899
+    0.909
    ],
    "zustand": "beschaedigt",
    "funktion": "container",
@@ -3123,6 +3215,16 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1",
+     "schublade_2"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_graphit_2x1_zerstoert": {
@@ -3130,7 +3232,7 @@
    "masse_m": [
     2.0,
     1.074,
-    1.0
+    0.986
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -3145,7 +3247,7 @@
    "masse_m": [
     1.0,
     1.05,
-    0.82
+    0.844
    ],
    "zustand": "verwittert",
    "funktion": "container",
@@ -3153,6 +3255,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1_beschaedigt": {
@@ -3160,7 +3271,7 @@
    "masse_m": [
     1.0,
     1.071,
-    0.862
+    0.872
    ],
    "zustand": "beschaedigt",
    "funktion": "container",
@@ -3168,14 +3279,23 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_perlweiss_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_perlweiss_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.034,
-    1.0
+    1.035,
+    0.965
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -3190,7 +3310,7 @@
    "masse_m": [
     1.0,
     1.05,
-    0.82
+    0.844
    ],
    "zustand": "verwittert",
    "funktion": "container",
@@ -3198,6 +3318,15 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_verkehrsrot_1x1_beschaedigt": {
@@ -3205,7 +3334,7 @@
    "masse_m": [
     1.0,
     1.071,
-    0.862
+    0.872
    ],
    "zustand": "beschaedigt",
    "funktion": "container",
@@ -3213,14 +3342,23 @@
    "container": {
     "slots": 16,
     "beute": "laden_kasse"
+   },
+   "animiert": {
+    "clips": [
+     "open",
+     "close"
+    ],
+    "knoten": [
+     "schublade_1"
+    ]
    }
   },
   "ls_block_kassentheke_gerade_verkehrsrot_1x1_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_gerade_verkehrsrot_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    1.034,
-    1.0
+    1.035,
+    0.965
    ],
    "zustand": "zerstoert",
    "funktion": "container",
@@ -3235,7 +3373,7 @@
    "masse_m": [
     0.98,
     0.9,
-    0.7
+    0.705
    ],
    "zustand": "verwittert",
    "funktion": "statisch",
@@ -3256,7 +3394,7 @@
    "masse_m": [
     1.0,
     0.94,
-    0.736
+    0.741
    ],
    "zustand": "beschaedigt",
    "funktion": "statisch",
@@ -3276,8 +3414,8 @@
    "pfad": "res://assets/neue_bloecke/bb3/laden/ls_block_kassentheke_klappe_graphit_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    0.929,
-    0.866
+    0.933,
+    0.927
    ],
    "zustand": "zerstoert",
    "funktion": "statisch",
