@@ -370,12 +370,12 @@ void fragment() {
 			vec3 m = vec3(0.0);
 			for (int i = 0; i < 6; i++) { int j = i * 5 % n_norm; m += textureLod(alb, (vec2(float(j % per_row), float(j / per_row)) + 0.5) * cell_px / atlas_px, 6.0).rgb; }
 			m /= 6.0;
-			vec3 wand = mix(m, vec3(0.16, 0.14, 0.12), 0.14) * 0.93;
+			vec3 wand = mix(m, vec3(0.14, 0.12, 0.10), 0.12) * 0.88;
 			wand *= 0.94 + 0.12 * vn(wpos * 0.6);                                 // ruhige grosse Flecken, damit die Wand nicht einfarbig wird
 			vec3 stein = wand;
 			if (ist_stein > 0.5 || (ist_laib > 0.5 && laib_mort < 0.5)) stein = mix(wand, textureLod(alb, (floor(uv * atlas_px / cell_px) + 0.5) * cell_px / atlas_px, 6.0).rgb, 0.65);
 			float fl = (vn(wpos * vec3(4.0, 6.0, 4.0)) - 0.5) * (1.0 - smoothstep(0.08, 0.16, px)) * 0.45 + (vn(wpos * vec3(1.6, 2.4, 1.6) + 11.0) - 0.5) * 0.36;      // Steingruppen: auch bei 50 m bleibt die Wand koernig
-			ALBEDO = mix(ALBEDO, mix(stein, wand, f2 * 0.85) * (1.0 + fl * f2), f1);
+			ALBEDO = mix(ALBEDO, mix(stein, wand, f2 * 0.6) * (1.0 + fl * f2), f1);
 			NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), f1);
 			AO = mix(AO, 1.0, f1);
 			ROUGHNESS = mix(ROUGHNESS, 0.92, f1);
@@ -402,6 +402,8 @@ void fragment() {
 			for (int i = 0; i < 9; i++) if (zz >= FU[i]) br += 1.0;
 			float lauf = wm.x / 2.3 + h31(vec3(br, 3.0, 11.0));      // Brettlaenge 2,3 m, je Brett versetzt; jedes Brettstueck eigener Scan-Ausschnitt -> keine Wiederholung
 			t.x += h31(vec3(br, floor(lauf), 19.0));
+			if (zz >= 249.0 && zz < 429.0) t.y += 1112.0 / 2048.0;      // zwei Scan-Zeilen tragen ein auffaelliges Lunkernest: andere Bretter nehmen
+			else if (zz >= 429.0 && zz < 653.0) t.y += 460.0 / 2048.0;
 			misch = 0.0;
 			stoss = (1.0 - smoothstep(0.0, max(0.004, fwidth(wm.x)), min(fract(lauf), 1.0 - fract(lauf)) * 2.3)) * clamp(0.006 / max(fwidth(wm.x), 0.0001), 0.0, 1.0);
 		}
@@ -409,7 +411,12 @@ void fragment() {
 		if (beton_verw > 0.5) { ba = textureGrad(b_albv, t, tx, ty).rgb; bn = textureGrad(b_nrmv, t, tx, ty).rgb; bo = textureGrad(b_armv, t, tx, ty).rgb; }
 		else if (art < 0.5) { ba = mix(textureGrad(b_alb0, t, tx, ty).rgb, textureGrad(b_alb0, t2, tx, ty).rgb, misch); bn = mix(textureGrad(b_nrm0, t, tx, ty).rgb, textureGrad(b_nrm0, t2, tx, ty).rgb, misch); bo = mix(textureGrad(b_arm0, t, tx, ty).rgb, textureGrad(b_arm0, t2, tx, ty).rgb, misch); }
 		else { ba = textureGrad(b_alb1, t, tx, ty).rgb; bn = textureGrad(b_nrm1, t, tx, ty).rgb; bo = textureGrad(b_arm1, t, tx, ty).rgb; }
-		if (beton_verw < 0.5 && art < 0.5) ba = max(ba, textureGrad(b_alb0, t, tx * 24.0, ty * 24.0).rgb * 0.82);      // nur die schwaerzesten Ausreisser kappen: dieselben Lunkernester fielen sonst je Brettstueck wieder auf
+		float nest = 0.0;
+		if (beton_verw < 0.5 && art < 0.5) {      // Lunkernester (dunkle Ausreisser) flacher und heller: sie fielen je Brettstueck als dasselbe Muster auf
+			vec3 weich = textureGrad(b_alb0, t, tx * 24.0, ty * 24.0).rgb;
+			nest = smoothstep(0.02, 0.10, dot(weich - ba, vec3(0.333)));
+			ba = mix(ba, max(ba, weich * 0.9), nest);
+		}
 		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
 		vec3 c = mix(vec3(lum), ba, 0.5);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
 		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * 1.28 + vec3(0.22));      // Brettbahnen kraeftig wie im Foto, auch aus der Ferne
@@ -429,7 +436,7 @@ void fragment() {
 			bn.xy = clamp(vec2(0.5) + (bn.xy - vec2(0.5)) * 1.0 + (textureGrad(b_nrmv, td, dFdx(td), dFdy(td)).xy - vec2(0.5)) * 0.5, 0.0, 1.0);
 		}
 		if (max(an.x, max(an.y, an.z)) < 0.96) c *= 0.72 + 0.35 * vn(wpos * 60.0);      // Fase und Abplatzer: dunkle, koernige Bruchflaeche (keine weissen Punkte)
-		bn.xy = mix(bn.xy, vec2(0.5), fern * 0.4); bo.r = mix(bo.r, 1.0, fern * 0.5);
+		bn.xy = mix(bn.xy, vec2(0.5), max(fern * 0.4, nest * 0.85)); bo.r = mix(bo.r, 1.0, nest * 0.8); bo.r = mix(bo.r, 1.0, fern * 0.5);
 		if (beton_verw < 0.5 && art < 0.5 && an.y < 0.5) {      // Brettbahnen als ruhiges Makro: je Brett +-3,5 % Helligkeit, duenne Fuge genau auf den Fugen des Scans
 			float zeile = fract(t.y) * 2048.0, brett = floor(t.y) * 9.0, ab = 2048.0;
 			const float FUGEN[9] = { 14.0, 249.0, 429.0, 653.0, 889.0, 1128.0, 1361.0, 1595.0, 1828.0 };
