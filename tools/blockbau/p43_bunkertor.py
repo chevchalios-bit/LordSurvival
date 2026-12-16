@@ -148,7 +148,7 @@ def baue(bauart, v, lage, zust, out):
     rng = np.random.default_rng(zlib.crc32(repr((bauart, v, lage, zust)).encode()))
     m = mats(v, zust); M = Mesh()
     schott = bauart.startswith("schott"); sw = 0.25 if schott else 0.0          # Schott: hohe Schwelle
-    for (a, b, c, d) in ((-w / 2, -w / 2 + ZW, 0.0, h), (w / 2 - ZW, w / 2, 0.0, h), (-w / 2, w / 2, h - ZW, h)) + (((-w / 2, w / 2, 0.0, sw),) if schott else ()):
+    for (a, b, c, d) in ((-w / 2, -w / 2 + ZW, 0.0, h - ZW), (w / 2 - ZW, w / 2, 0.0, h - ZW), (-w / 2, w / 2, h - ZW, h)) + (((-w / 2, w / 2, 0.0, sw),) if schott else ()):
         M.box(m["stahl"], a, b, c, d, zc - ZT / 2, zc + ZT / 2, ch=0.006, col=False)
         M.cols.append(("box", (a, b, c, d, zc - ZT / 2, zc + ZT / 2)))
     auf = 1 if lage == "vorn" else -1                                               # vorn -> nach aussen, sonst nach innen

@@ -13,3 +13,8 @@ ls_rolltor_lamelle_*, ls_stahl_anthrazit_*, ls_dichtung_* = Bilder aus dem alten
 metal_plate_02 (5 % Helligkeit, 35 % Normal) eingemischt, Rauheit leicht mitmoduliert. Flecken/Farbe unverändert.
 ls_beton_*, ls_chrom_matt_* = aus altem ls_block_stahltuer_lager_1x2.glb (CC0-Sets der Welle 14/15, LIZENZEN.json). Türblatt der
 alten Lagertür = ls_stahl_verzinkt (= stahl_verzinkt_rostadern), Zarge ls_stahl_anthrazit.
+
+## lack_gruen (16.12. ~22:30, BB2)
+lack_gruen_* = Original-Lack der alten Bunkertore (mat_fluegel_aussen/innen/seite von ls_block_bunkertor_doppel_3x2), CC0 Poly Haven
+green_metal_rust laut bunker_tueren/LIZENZEN.json; Kopie aus BB1 docs/qs/alt_texturen_bb2/lack_gruen (claude/bloecke-katalog-anmeldung,
+HERKUNFT.md), 1024², Kachel ~1,01 m. Lord-Regel 20:04: CC0-Original weiterverwenden.
