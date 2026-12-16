@@ -43070,6 +43070,7536 @@
    "variante": "industrie",
    "form": "tor_2x2",
    "hoehe_m": 2.0
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_natur_tor_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_natur_tor_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_latten_weiss_tor_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "latten_weiss",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_jaeger_natur_tor_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "jaeger_natur",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_sicht_tor_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_sicht",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_gerade_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "gerade_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ende_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ende_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_ecke_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "ecke_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    0.89
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x1_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x1",
+   "hoehe_m": 0.95
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_mitte_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "innen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_vorn_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_verwittert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_beschaedigt.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "animiert",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "oeffnung_licht": [
+    0.79,
+    1.74
+   ],
+   "aufschlag": "aussen"
+  },
+  "ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz/ls_block_zaun_holz_bretter_dunkel_tor_1x2_hinten_zerstoert.glb",
+   "masse_m": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "funktion": "statisch",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "bretter_dunkel",
+   "form": "tor_1x2",
+   "hoehe_m": 1.8
   }
  }
 }
