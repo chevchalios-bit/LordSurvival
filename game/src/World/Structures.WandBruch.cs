@@ -446,8 +446,9 @@ public sealed partial class Structure
                 var fuss = basis + rahmen.N * (ebene - rahmen.N.Dot(basis));
                 fuss.Y = hp.FloorY;
                 // Explosion wirft das Material auf der Abseite weit: flacher Haufen, etwas von der Wand weg
+                // Höhe/Weite 0,5 an der Wand (~27°, Schüttwinkel loser Ziegel/Betonbrocken 30–40°, der Fuß läuft flach aus)
                 bool weit = e.Art == EinschlagArt.Explosion && seite == 1;
-                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.15f : 0.4f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
+                if (!weit) { r.Haufen.Add(new SchuttHaufen(fuss, aussen, hv, hitKind == Fracture.Break.Holz ? 0.15f : 0.5f, hitKind, hp.Block, e.Seed * 31 + seite, seite == 0)); continue; }
                 // Abseite nach Explosion: Material fliegt weit → ein flacher Hauptkegel an der Wand und 2–3 verstreute Ausläufer
                 int n = 3 + (int)(rng.NextU() % 2);
                 for (int i = 0; i < n; i++)
@@ -455,7 +456,7 @@ public sealed partial class Structure
                     float R() => (rng.NextU() & 0xFFFF) / 65535f;
                     float anteilI = i == 0 ? 0.45f : 0.55f / (n - 1);
                     var f = fuss + aussen * (i == 0 ? 0.1f : 0.6f + 1.8f * R() * MathF.Sqrt(e.Energie / 40f)) + la * ((R() - 0.5f) * (i == 0 ? 0.2f : 1.6f));
-                    r.Haufen.Add(new SchuttHaufen(f, aussen, hv * anteilI, (i == 0 ? 0.35f : 0.25f) * (hitKind == Fracture.Break.Holz ? 0.5f : 1f), hitKind, hp.Block, e.Seed * 31 + seite + i * 7, false, frei: i > 0));
+                    r.Haufen.Add(new SchuttHaufen(f, aussen, hv * anteilI, (i == 0 ? 0.42f : 0.25f) * (hitKind == Fracture.Break.Holz ? 0.5f : 1f), hitKind, hp.Block, e.Seed * 31 + seite + i * 7, false, frei: i > 0));
                 }
             }
         }

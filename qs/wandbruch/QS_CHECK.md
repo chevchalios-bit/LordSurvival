@@ -46,8 +46,10 @@ Geprüft wurden: das vorhandene Fracture-System (wird weiterverwendet, nicht dup
 Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, Blick von unten): kein Himmel durch heile Wand, keine Lichtspalte an Blockgrenzen. Es fehlt noch das 7-Days-Vergleichsbild.
 - wb45_lod_nah_oben_fern_unten (LOD-Vergleich aus 5 m)
 - wb46_haufen_hinten, wb46_haufen_nah (Haufenform unregelmäßiger)
+- wb48_haufen_steiler (Haufen an der Wand steiler, Übersicht + Seite)
 
 ## Tests
+- 16.12. ~10:30 Berlin: Netzaufbau ~105 → 77 ms/Block (Halt/Zacken aus dem Formgitter, Krater-Abstand einmal je Krater, Normalen weit vom Krater nur aus der Form, Ring ohne Dictionary), Netz bitgleich: Hash-Vergleich 5 Baustoffe × 3 Einschlagarten gegen den alten Stand. Volle Suite auf 1f01f793: 340/340.
 - Volle Suite 16.12. ~09:35 Berlin (Kopf eeee7fcc): 338/340. Rot: Blutmond-Pulk (Rauschen) und Wandbruch-Netzzeit 123 ms/Block gegen Grenze 120 (einzeln 108–110). **Offen:** Netzzeit wirklich senken (Profil Carve/SDF), nicht die Grenze anheben.
 - Volle Suite 16.12. ~09 Uhr Berlin (Kopf 6415ac32, LOD + Haufen): 339/340, einziger Fehler Blutmond-Pulk (Zeitmessung, Cloud-Rauschen; bei 5afbbcee grün). Rauchtest: „Motorfehler: 0 … alles ok“.
 - Volle Suite 16.12. ~07:45 Berlin (Kopf 5afbbcee, Zwischenspeicher): 339/339.
@@ -57,6 +59,6 @@ Gegenlicht durch das Loch (wb47_gegenlicht_ziegel_holz, Sonne hinter der Wand, B
 - Volle Suite 16.12. ~03 Uhr Berlin (Kopf 16e95a40): 337/337. Rauchtest: „Motorfehler: 0 … alles ok“. (Vorher 335/336: VorbildHpTest erwartete Stahlbeton 5000, auf Lords Wert 7500 angepasst.)
 
 ## Offen bis 9/10
-Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen: seit 16.12. 08:45 schiefe Grundform, seitliches Abrutschen und 3 Nebenhügel je Seed (wb46, Note ~7, Haufen noch eher flach), Beton-Krater auf der Schattenseite als dunkler weicher Fleck: Ursache ist die globale SSAO (Radius 1,2 m, EnvController) – Gegenprobe Vorderseite LS_AUS=ssao,ssil (wb44_ohneao_beton) deutlich heller; Abstimmung mit TA nötig, nicht im Wandbruch lösbar. Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
+Blech als massiver Würfel (dünne Wandsets sehen gut aus, Vorschlag an Lord/Block-Bauer offen), Beton-Krater noch etwas dunkel (SSAO), Haufen: seit 16.12. 08:45 schiefe Grundform, seitliches Abrutschen und 3 Nebenhügel je Seed (wb46, Note ~7), Höhe/Weite an der Wand 0,4 → 0,5 (wb48, Seitenbild: sichtbarer Kegel), Beton-Krater auf der Schattenseite als dunkler weicher Fleck: Ursache ist die globale SSAO (Radius 1,2 m, EnvController) – Gegenprobe Vorderseite LS_AUS=ssao,ssil (wb44_ohneao_beton) deutlich heller; Abstimmung mit TA nötig, nicht im Wandbruch lösbar. Fugen-/Kachelraster der heilen Wand sichtbar (Blockshader, nicht Wandbruch), Treppenrisse dezent (sichtbar ab ~2 m nur im Ausschnitt), `material_defs` zur Laufzeit lesen (nach dem Merge des Block-Bauer-Branches), `loch:`-Vorsilbe für Verfallsstufen in Prefabs, 7DtD-Energieabgleich.
 
 Anschlüsse (ruhende Threads, nicht geweckt): Spiel-Thread (Raketenwerfer, Dynamit, Schuss → `Structure.Einschlag`), Gegner-KI (Zombieschläge), Leistungsprüfer (Hordennacht-Budget), Feuer-Plan.
