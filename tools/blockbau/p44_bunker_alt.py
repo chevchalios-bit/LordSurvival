@@ -38,13 +38,13 @@ def mats(v, zust):
     m["stahl"] = m["dunkel"]
     # Lack aus dem Scan green_metal_rust (Poly Haven CC0, echter Militaerlack mit Rostlaeufern/Abplatzern): oliv = Scan leicht entsaettigt,
     # stahlgrau = Scan grau; heil ruhiger, verwittert/zerstoert mit vollem Scan + zusaetzlichem Rost
-    r = {"heil": 0.18, "verwittert": 0.4, "beschaedigt": 0.45, "zerstoert": 0.6}[zust]          # auch heil benutzt (Lord 18:35: Charakter, kein Neuzustand)
-    m["lack"] = PH.mat("green_metal_rust", 2.0, name="ls_bunker_altlack_%s%s" % (v, "_" + zust if verw else ""), n=1024, metal=0.0, rough_add=0.1,
-                       tint=PH.MILITAER_OLIV if v == "oliv" else None, grau=0.0 if v == "oliv" else 0.92, dunkel=0.55 if v == "oliv" else 0.8, ruhig=0.0,
+    r = {"heil": 0.35, "verwittert": 0.5, "beschaedigt": 0.55, "zerstoert": 0.7}[zust]          # auch heil benutzt (Lord 18:35: Charakter, kein Neuzustand)
+    m["lack"] = PH.mat("green_metal_rust", 2.0, name="ls_bunker_altlack_%s%s" % (v, "_" + zust if verw else ""), n=1024, metal=0.0, rough_add=0.3,
+                       tint=PH.MILITAER_OLIV if v == "oliv" else None, grau=0.0 if v == "oliv" else 0.92, dunkel=0.7 if v == "oliv" else 0.8, ruhig=0.0,
                        rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6)
     m["niet"] = PH.mat("metal_plate_02", 2.0, name="ls_bunker_niet", n=128, grau=0.8, dunkel=0.35)
-    m["gelb"] = PH.mat("blue_metal_plate", 2.5, name="ls_bunker_warn_gelb%s" % ("_alt" if verw else ""), tint=(214, 162, 30), ruhig=0.4, n=512, metal=0.0, flach=0.3,
-                       rost_von="rusty_metal_02" if verw else None, rost=0.3, rost_fein=3, rost_ton=0.6)
+    m["gelb"] = PH.mat("blue_metal_plate", 2.5, name="ls_bunker_warn_gelb_%s" % zust, tint=(184, 140, 34), dunkel=0.85, ruhig=0.0, n=512, metal=0.0, flach=0.1,
+                       rost_von="rusty_metal_02", rost=r, rost_fein=3, rost_ton=0.6)          # auch heil verschmutzt wie alt
     m["schild"] = PH.farbe("ls_bunker_typenschild_rand", (118, 116, 108), rough=0.55, metal=0.6)
     m["schild_tex"] = typenschild()
     return m

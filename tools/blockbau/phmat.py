@@ -20,7 +20,7 @@ ROOT_BETON = os.path.join(os.path.dirname(ROOT), "polyhaven_beton_16-12")
 
 # Lord 16.12. 18:42 "Das gruen war schon sehr geil, generell fuer Militaer": dunkles, warmes Khaki-Oliv der alten Bunkertore
 # (Spielbild alt ~ RGB 55/57/48 im Tageslicht). Fester Ton fuer alle Militaer-/Bunker-/Einsatzbloecke (tint= mit dunkel ~0,7).
-MILITAER_OLIV = (80, 74, 38)
+MILITAER_OLIV = (84, 78, 40)
 
 
 def lade(pid):
