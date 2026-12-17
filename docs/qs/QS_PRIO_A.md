@@ -725,3 +725,15 @@ Merkmale gegen das Original (`remaster_w14_markise_stoff`, Ecke/Ende `welle14`):
 - Zustände: beschädigt mit Rissen (Maske, stehengebliebene Fäden, hängender Zipfel), rechte Seite sackt ab; zerstört mit Fetzen an der Walze, Reststück am schräg hängenden Fallstab, rechter Unterarm lose. Alles zwischen y 0 und dem Original-Umriss.
 - Offen: nichts in Godot geprüft (Alpha-Maske, Mipmaps der Fäden und Fransen); Stoff aus der Ferne ruhig, Wasserränder nur nah gut lesbar; keine Animation (wie p44).
 - Leistung: heil 2,7k bis 5,6k Dreiecke (p44 1,1k bis 2,4k). Je Block und Zustand eine eigene Stoffbahn, zusammen rund 6 MB. `vorab_pruefung.py` 0 Fehler.
+
+## Vordach Wellblech 3x1: CC0-Scan, Rost an Kanten und Schrauben (17.12., Master v19 Kap. 04d/13d)
+
+Muster, **nicht ausgerollt**, nicht im Index, keine Note. Generator `tools/blockbau/p62_vordach_wellblech_muster.py`, GLBs `bilder_prio_a/wellblechdach_muster_glb/` (4 Zustände), Bild `bilder_prio_a/wellblechdach_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).
+
+Merkmale gegen das Original (`remaster_w14_vordach_gefaelle`):
+- Gleich: ID, Maße, 146 mm Gefälle, 13 Wellen je m, hellgrau matt verzinkt, U-Rinne mit Wulst, Wandprofil anthrazit, drei Wandplatten.
+- Blech: eigene Bahn über das ganze Dach (512 Pixel je Meter) aus Poly Haven CC0 `corrugated_iron_02`, Wellenteilung und Phase auf die Geometrie gebracht; verwittert zusätzlich `worn_corrugated_iron`. Die gefleckte Zinkblume von p44 ist weg.
+- Rost (`rusty_corrugated_iron`) an Traufe, Wandkante, Enden, zwei Überlappungsstößen und um die Schrauben mit Abläufern; Staub in den Wellentälern.
+- Zustände: beschädigt mit durchgerosteten Löchern (Maske) und verbogener Ecke; zerstört mit abgeklapptem Feld und einer abgerissenen, geknickten Tafel. Alles in der Zelle.
+- Offen: Rost ab verwittert kräftig (Geschmack); Rinne bleibt recht glatt; die Stöße sind nur Textur, keine zweite Blechkante; nichts in Godot geprüft.
+- Leistung: rund 5,9k Dreiecke (wie p44). `vorab_pruefung.py` 0 Fehler.
