@@ -154,7 +154,8 @@ public sealed record VehicleDef
         Kurbel = 0f,
         // Fahrerkörper (Lord 17.12.): Auge/Schultern aus der sitzenden Spielerfigur (Fahrerbild, Reichweite 0,47 m → Oberkörper 12° vor), Auge 8 cm vor dem Kopf
         SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.824f, AugeVor = 0.16f, BlickAufsteigen = 30f, Oberkoerper = new(0f, -0.124f, 0.170f), Reichweite = 0.47f,
-        GriffVersatz = new(0f, 0.025f, 0.02f), GriffEinwaerts = 0.04f,   // Griffmarker lag 2,5 cm unter der Gummimitte, Faust ragte übers Lenkerende (Nahbild 17.12.); Hand 2 cm zurück, 1 cm weiter innen (Lord 17.12. 20:23)
+        GriffVersatz = new(0f, 0.025f, 0.02f), GriffEinwaerts = 0.04f, GriffAchsAnteil = 0.75f,   // Faust zu ¾ auf die Griffachse (ganz: Volleinschlag 66° > 65°)
+          // Griffmarker lag 2,5 cm unter der Gummimitte, Faust ragte übers Lenkerende (Nahbild 17.12.); Hand 2 cm zurück, 1 cm weiter innen (Lord 17.12. 20:23)
         Sattel = new(0f, 0.99f, 0.22f), Rast = new(0.21f, 0.40f, 0.08f),
         Hand7L = new(new(0.13f, -0.262f, 0.956f), new(-0.216f, 0.934f, 0.285f), new(-0.968f, -0.244f, 0.064f)),   // 7 Days vehicleMotorcycle
         Hand7R = new(new(0.226f, 0.384f, -0.895f), new(-0.163f, -0.891f, -0.423f), new(-0.96f, 0.241f, -0.139f)),   // Sattel hinter der Mitte, aufrechte Enduro-Haltung

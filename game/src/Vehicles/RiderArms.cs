@@ -248,7 +248,7 @@ public partial class RiderArms : Node3D
     }
 
     private static readonly float[] RollWinkel = { 0f, -20f, 20f, -40f, 40f, -60f, 60f, -90f, 90f, 120f, -120f, 150f, -150f, 180f };
-    private static readonly float[] Schwenk = { 0f, -20f, 20f, -40f, 40f };
+    private static readonly float[] Schwenk = { 0f, -20f, 20f, -40f, 40f, -60f, 60f };   // ±60°: rechte Fahrradhand Handgelenk 28° → 21° (Fahrerbild 17.12. 21:10)
     private static readonly float Pronation = float.TryParse(System.Environment.GetEnvironmentVariable("LS_PRON"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var pr) ? pr : 130f;   // Ruhebild (Schläger-Haltung) ist rechts ~68° anders verdreht als links: rechte Hand brauchte am Fahrrad −122°, bei 85° blieb sie verdreht (Lord 17.12. 20:23 „Fahrrad falscher Handwinkel“)
     private const float Vorschub = 0.12f;
 
