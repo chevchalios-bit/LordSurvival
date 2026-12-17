@@ -712,3 +712,16 @@ Merkmale gegen das Original (`remaster_w14_vordach_gefaelle`, Ecke `welle14`):
 - Zustände: verwittert Rost an den Stangen; beschädigt rechtes Spannschloss gerissen; zerstört linke Stange trägt das abgeklappte Feld, rechts Rest am Anker.
 - Offen: Zugstangen ohne eigene Kollision; Traufe und Traufschiene wie p44; nichts in Godot geprüft.
 - Leistung: rund 2,9k Dreiecke (p44 rund 1,9k). `vorab_pruefung.py` 0 Fehler. p44 bekam nur den Schalter `STUETZEN` (24 p44-GLB danach byte-gleich).
+
+## Markise: Stoff, Gelenkarme, Zustände (17.12., Master v19 Kap. 04d/13d)
+
+Muster, **nicht ausgerollt**, nicht im Index, keine Note. Generator `tools/blockbau/p61_markise_muster.py`, GLBs `bilder_prio_a/markise_muster_glb/` (12: gerade 2x1, Ecke, Ende; je 4 Zustände), Bild `bilder_prio_a/markise_alt_neu.jpg` (**Blender-Vorschau, kein Spielbild**).
+
+Merkmale gegen das Original (`remaster_w14_markise_stoff`, Ecke/Ende `welle14`):
+- Gleich: IDs, Breite (2,04 / 1 m), Ausladung, grauer Kasten mit dunkler Wandschiene und zwei Halterfeldern, Fallstab vorn, Streifen 0,25 m in den alten Farben (graubeige, dunkelrot, oliv, braun), Streifen laufen über Blockgrenzen weiter.
+- Stoff: eigene UVs über die ganze Bahn (512 Pixel je Meter), Gewebe aus ambientCG CC0 Carpet016 (im Projekt liegt kein CC0-Markisenstoff), ungleiche Fäden, Ausbleichen nach außen, Wasserränder, Schmutz vorn, Nähte und Saum mit Stichen; verwittert dazu Moos und Stockflecken.
+- Falten: als Geometrie (Durchhang je Bahn, Zugfalten zu den Armen, Wellen an der Walze und am Saum) und in der Normal-Map.
+- Gelenkarme: Schulterlager, zwei Flachprofile, Ellbogen mit Bolzen zur Mitte ausgestellt, Federzug. Glatter Lack am Kasten statt der gekörnten p44-Fläche. Ecke/Ende: Original hatte eine Treppenstufen-Bahn, hier glatte Bahn wie bei der geraden.
+- Zustände: beschädigt mit Rissen (Maske, stehengebliebene Fäden, hängender Zipfel), rechte Seite sackt ab; zerstört mit Fetzen an der Walze, Reststück am schräg hängenden Fallstab, rechter Unterarm lose. Alles zwischen y 0 und dem Original-Umriss.
+- Offen: nichts in Godot geprüft (Alpha-Maske, Mipmaps der Fäden und Fransen); Stoff aus der Ferne ruhig, Wasserränder nur nah gut lesbar; keine Animation (wie p44).
+- Leistung: heil 2,7k bis 5,6k Dreiecke (p44 1,1k bis 2,4k). Je Block und Zustand eine eigene Stoffbahn, zusammen rund 6 MB. `vorab_pruefung.py` 0 Fehler.
