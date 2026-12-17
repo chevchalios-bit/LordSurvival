@@ -55,6 +55,8 @@ public sealed record VehicleDef
     public Godot.Basis? Hand7L, Hand7R;
     /// <summary>Fahrerkörper (Zweirad): Sitzpunkt (Sitzfläche) im Modellraum; Rast = rechte Fußraste (links gespiegelt), null = Pedale.</summary>
     public Godot.Vector3? Sattel, Rast;
+    /// <summary>Auto: Ballenpunkte auf Kupplung/Bremse (links) und Gas (rechts) im Modellrahmen, statt gespiegelter Raste (Fahrersitz sitzt seitlich).</summary>
+    public Godot.Vector3? PedalL, PedalR;
     /// <summary>Abstand Schultermitte → Griffmitte, auf den sich der Oberkörper des Fahrerkörpers neigt (m).</summary>
     public float Reichweite = 0.56f;
     /// <summary>Fahrerkörper: Hüftmitte über dem Sitzpunkt (m). Fahrrad tiefer, sonst reicht das Bein nicht ans untere Pedal.</summary>
@@ -194,8 +196,10 @@ public sealed record VehicleDef
         LenkMax = 35f, LenkRate = 90f, NeigungMax = 0f, LenkradFaktor = 15f,   // Lenkübersetzung 15:1 wie im Vorbild: Volleinschlag = 1,5 Umdrehungen
         ReifenBreite = 0.185f, Bodenfreiheit = 0.22f, Federweg = 0.12f, Daempfung = 0.4f, Haftung = 1.0f, LeistungKW = 59f, Zugkraft = 9000f, CwA = 1.15f, Stabi = 0.6f, Allrad = true,
         BoxBreite = 1.66f, BoxHoehe = 1.15f, KastenLaenge = 3.55f, KastenUnten = 0.40f,
-        SitzX = -0.386f, SitzZ = 0.12f, SitzY = 0f, Auge = 1.40f, BlickAufsteigen = 28f,   // Augen ~0,35 m hinter dem Lenkrad (Fahrersitz vorn wie im Niva)
+        SitzX = -0.386f, SitzZ = 0.12f, SitzY = 0f, Auge = 1.42f, AugeVor = -0.12f, BlickAufsteigen = 28f, BlickUnten = 50f,   // Auge der Fahrerfigur (Sitz eingesunken, Lehne 26° zurück, Kopf unter dem Dachhimmel; Fahrerbild 17.12.), 3 cm vor ihrem Auge
         Oberkoerper = new(0f, 0f, 0f),   // aufrecht an der Lehne, Ellbogen leicht gebeugt
+        // Fahrerkörper im Auto (Lord 17.12. „Innenraum und Hände am Lenkrad im Spiel sehen“): Sitzfläche, Füße auf den Pedalen (Fahrerbild geschätzt)
+        Sattel = new(-0.386f, 0.58f, 0.10f), Becken = 0.09f, Reichweite = 0.53f, PedalL = new(-0.49f, 0.50f, -0.62f), PedalR = new(-0.25f, 0.50f, -0.62f),
         SprintAusdauer = 0f, Laerm = 35f, LaermSprint = 55f,
         Stauraum = 40, Haltbarkeit = 4000f, Treibstoff = true, TankLiter = 42f, Verbrauch = 10f,
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },

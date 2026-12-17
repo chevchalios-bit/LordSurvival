@@ -128,7 +128,7 @@ public partial class Main
             {
                 // Fahrerkörper (Lord 17.12.): erst Körper (Becken, Neigung, Beine), dann Arme an seinen Schultern, dann Oberarme zu den Ellbogen
                 r.FussZiele(out var fl, out var fr, out var bl, out var br);
-                _riderBody.Setze(sattel, fl, fr, bl, br, r.GriffMitteBild, r.Sim.Steer * RiderArms.SchulterMitLenker, true);
+                _riderBody.Setze(sattel, fl, fr, bl, br, r.GriffMitteBild, r.HatLenkrad ? 0f : r.Sim.Steer * RiderArms.SchulterMitLenker, true);
                 _riderArms.KoerperSchulter = _riderBody.SchulterMitte;
                 _riderArms.Grip(r.GripL, r.GripR, r);
                 _riderBody.Oberarme(_riderArms);
@@ -161,7 +161,7 @@ public partial class Main
         else _riderArms.MitKoerper = false;
         // Blick beim Aufsteigen in Fahrtrichtung, leicht gesenkt (PC-Bild 16.12.: Blick ging zur Seite)
         var vf = -v.GlobalTransform.Basis.Z;
-        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), -Mathf.DegToRad(v.Def.BlickAufsteigen) + (v.Def.Sattel != null ? Player.ZweiradNicken(v) : 0f));
+        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), -Mathf.DegToRad(v.Def.BlickAufsteigen) + (v.Def.Sattel != null && !v.Vierrad ? Player.ZweiradNicken(v) : 0f));
         if (!v.Motor || v.Benzin > 0f) _hud.Message($"{v.Def.Name}: {v.Def.Steuerung}", _now, 6);
     }
 

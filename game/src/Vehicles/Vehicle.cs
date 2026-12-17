@@ -103,11 +103,12 @@ public partial class Vehicle : CharacterBody3D
         var b = _lean.GlobalTransform.Basis.Orthonormalized();
         Vector3 x = b.X, y = b.Y, z = b.Z;
         Vector3 pl, pr;
-        if (Def.Rast is Vector3 r) { pl = _lean.GlobalTransform * new Vector3(-r.X, r.Y, r.Z); pr = _lean.GlobalTransform * r; }
+        if (Def.PedalL is Vector3 ql && Def.PedalR is Vector3 qr) { pl = _lean.GlobalTransform * ql; pr = _lean.GlobalTransform * qr; }
+        else if (Def.Rast is Vector3 r) { pl = _lean.GlobalTransform * new Vector3(-r.X, r.Y, r.Z); pr = _lean.GlobalTransform * r; }
         else if (_pedL != null && _pedR != null) { pl = _pedL.GlobalPosition - x * 0.06f; pr = _pedR.GlobalPosition + x * 0.06f; }
         else { pl = _lean.GlobalTransform * new Vector3(-0.15f, 0.3f, 0.1f); pr = _lean.GlobalTransform * new Vector3(0.15f, 0.3f, 0.1f); }
         // Raste: Stiefelsohle unter dem Ballen ist dicker als am Pedal gemessen (Fahrerbild: Raste stach bei 2 cm durch die Sohle)
-        float sohle = Def.Rast != null ? SohleRaste : SohlePedal;
+        float sohle = Def.Rast != null || Def.PedalL != null ? SohleRaste : SohlePedal;
         ballL = pl + y * sohle; ballR = pr + y * sohle;
         fussL = pl + y * (sohle + 0.08f) + z * 0.08f; fussR = pr + y * (sohle + 0.08f) + z * 0.08f;
     }
@@ -185,6 +186,7 @@ public partial class Vehicle : CharacterBody3D
         if (_pedL != null) _pedL0 = _pedL.Transform; if (_pedR != null) _pedR0 = _pedR.Transform;
         if (_stand != null) _stand0 = _stand.Transform;
         BaueZubehoer();
+        KlareScheiben(_model);
         // Leistung: ab 120 m ausblenden (Fahrrad ist klein), Godot-LODs der glb übernehmen die Zwischenstufen
         foreach (var n in _model.FindChildren("*", "GeometryInstance3D", true, false))
             if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = 120f; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled; }

@@ -79,7 +79,7 @@ public partial class RiderBody : Node3D
         var griffe = invGez * griffMitte;
         float w0 = 0f;
         {
-            float lo = -0.2f, hi = 1.3f;
+            float lo = -0.45f, hi = 1.3f;   // bis 26° zurückgelehnt (Autositz mit Lehne)
             for (int it = 0; it < 14; it++)
             {
                 float w = (lo + hi) * 0.5f;

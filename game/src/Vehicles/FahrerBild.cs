@@ -100,6 +100,13 @@ public partial class FahrerBild : Node3D
             await Bild(Schau(auge + new Vector3(-3.4f, -0.5f, -0.3f), auge + new Vector3(0, -1.0f, -0.3f)), $"{n}_ganz.png", 45f);
             await Bild(Schau(auge + new Vector3(0f, 0.25f, 2.4f), auge + new Vector3(0, -0.45f, -0.3f)), $"{n}_hinten_mitte.png", 45f);
             await Bild(Schau(auge + new Vector3(-1.1f, -1.0f, -0.25f), auge + new Vector3(0, -1.35f, -0.1f)), $"{n}_fuss.png", 40f);
+            // Nahbilder der Griffe (Lord 17.12. 20:00 „Hände noch nicht 100 % am Lenker“): von vorn-außen und von oben
+            foreach (var (g, sx, nm) in new[] { (_v.GripR, 1f, "re"), (_v.GripL, -1f, "li") })
+            {
+                var gp = g.GlobalPosition;
+                await Bild(Schau(gp + new Vector3(sx * 0.22f, 0.12f, -0.30f), gp), $"{n}_hand_{nm}_vorn.png", 35f);
+                await Bild(Schau(gp + new Vector3(sx * 0.05f, 0.40f, 0.02f), gp), $"{n}_hand_{nm}_oben.png", 35f);
+            }
         }
         GetTree().Quit();
     }
@@ -109,7 +116,7 @@ public partial class FahrerBild : Node3D
         if (_koerper == null) return;
         _koerper.Ego = ego;
         _v.FussZiele(out var fl, out var fr, out var bl, out var br);
-        _koerper.Setze(_v.Def.Sattel.Value, fl, fr, bl, br, _v.GriffMitteBild, _v.Sim.Steer * RiderArms.SchulterMitLenker, false);
+        _koerper.Setze(_v.Def.Sattel.Value, fl, fr, bl, br, _v.GriffMitteBild, _v.HatLenkrad ? 0f : _v.Sim.Steer * RiderArms.SchulterMitLenker, false);
         _arme.KoerperSchulter = _koerper.SchulterMitte;
         _arme.Grip(_v.GripL, _v.GripR, _v);
         _koerper.Oberarme(_arme);

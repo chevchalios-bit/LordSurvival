@@ -108,4 +108,29 @@ public partial class Vehicle
     {
         _sprungT = MathF.Max(0f, _sprungT - dt); _federT = MathF.Max(0f, _federT - dt); _signalT = MathF.Max(0f, _signalT - dt);
     }
+
+    private static readonly System.Collections.Generic.Dictionary<Material, Material> _scheibe = new();
+    /// <summary>Scheiben klarer (Lord 17.12. „Innenraum im Spiel sehen“; Fahrerbild: Frontscheibe milchig, Kratzer-Textur deckte ~60 %).
+    /// Glas-Materialien (Name enthält „glass“) bekommen Alpha × 0,4, je Material einmal geteilt (keine Kopie je Fahrzeug).</summary>
+    public static void KlareScheiben(Node wurzel)
+    {
+        foreach (var n in wurzel.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.Mesh == null) continue;
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+            {
+                var m = mi.GetActiveMaterial(s);
+                if (m is not BaseMaterial3D bm || !(bm.ResourceName ?? "").Contains("glass", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!_scheibe.TryGetValue(m, out var klar))
+                {
+                    var k = (BaseMaterial3D)bm.Duplicate();
+                    var c = k.AlbedoColor; c.A *= 0.4f; k.AlbedoColor = c;
+                    k.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+                    _scheibe[m] = klar = k;
+                }
+                mi.SetSurfaceOverrideMaterial(s, klar);
+            }
+        }
+    }
 }
