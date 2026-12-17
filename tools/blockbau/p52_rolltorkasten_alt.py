@@ -14,6 +14,7 @@ def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.ar
 BREITEN = [3, 4, 5, 7]
 LAGEN = ["mitte", "vorn", "hinten"]
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
+KF = 2.2                     # Kachel Frontblech in m (Originalwolken seltener/groesser)
 T = 0.375; Y0, Y1 = 0.0, 0.62   # direkt auf der Torkante (BB1 17.12.: alt Unterkante 0,40 liess 0,40 m Luecke zum Rolltor)
 ZC = {"mitte": 0.0275, "vorn": 0.5 - 0.005 - T / 2, "hinten": -0.5 + 0.005 + T / 2}   # mitte wie alt (z -0,16..0,215)
 
@@ -22,9 +23,9 @@ def mats(zust, w=4):
     r = {"heil": 0.34, "verwittert": 0.5, "beschaedigt": 0.55, "zerstoert": 0.7}[zust]
     # Originaltexturen (CC0, Welle 16) GENAU weiterverwendet (Lord 16.12. 20:04): Frontblech = ls_stahl_verzinkt = stahl_verzinkt_rostadern
     # (die orange-braunen Flecken SIND diese Textur), Korpus/Kopfplatten = ls_stahl_anthrazit = alu_profil_anthrazit_pulverlack. Kachel 1 m wie alt.
-    extra = {"heil": 0.0, "verwittert": 0.06, "beschaedigt": 0.09, "zerstoert": 0.14}[zust]   # BB1 17.12.: grosse Wolken wirkten wie Tarnmuster -> wenige, kleiner   # Zustaende: zusaetzliche Scan-Rostflecken
-    rk = dict(rost_von="rusty_metal_02", rost=1.0, rost_ton=0.8, rost_flecken=extra, rost_farbe=(1.0, 0.72, 0.5)) if extra else {}
-    return dict(blech=PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_kasten_alt_front_%s" % zust, n=2048, saat=w, flach=0.5, ruhig=0.3, dunkel=1.25, grau=0.85, ausschnitt=(0.62, 0.55, 0.98, 0.92), **rk),   # grau: Orange-Adern der Kachel wiederholten sich je 1 m (BB1 "Tarnmuster"), Rost nur noch per Zustand
+    extra = {"heil": 0.0, "verwittert": 0.25, "beschaedigt": 0.35, "zerstoert": 0.5}[zust]   # Zustandsrost als feiner Schleier, KEINE gestempelten Flecken (Pruefstelle 17.12.)
+    rk = dict(rost_von="rusty_metal_02", rost=extra, rost_fein=2, rost_ton=0.6) if extra else {}
+    return dict(blech=PH.mat("stahl_verzinkt_rostadern_hq", KF, name="ls_kasten_alt_front_%s" % zust, n=2048, saat=w, flach=0.15, dunkel=1.15, **rk),   # Originalwolken bleiben (Charakter), Kachel 2,2 m: seltener und groesser; Lage je Block per saat
                 kopf=PH.mat("alu_profil_anthrazit_pulverlack_hq", 1.0, name="ls_kasten_alt_korpus_%s" % zust, n=2048, saat=w + 7, flach=0.35, dunkel=1.2, grau=0.6, **rk),
                 zink=PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_kasten_alt_zink", n=512, grau=1.0, dunkel=1.5),
                 schraube=PH.farbe("ls_kasten_alt_schraube", (40, 40, 40), rough=0.5, metal=1.0),
@@ -53,7 +54,7 @@ def baue(w, lage, zust, out, grund=False):
     beulen = [] if not delle else [(rng.uniform(-B * 0.6, B * 0.3), rng.uniform(Y0 + 0.1, yf - 0.1), rng.uniform(0.12, 0.3), rng.uniform(0.02, 0.035))
                                    for _ in range(1 if not kaputt else 3)]
     if kaputt: beulen.append((rng.uniform(-B * 0.3, 0.0), Y0 + 0.22, 0.4, 0.06))              # eingedrueckte Front
-    P = []; UV = []
+    uoff = float(rng.uniform(0, 2.2)); P = []; UV = []                                 # Wolkenlage je Block verschieden
     for y in ys:
         row = []; ru = []
         for x in xs:
@@ -62,8 +63,11 @@ def baue(w, lage, zust, out, grund=False):
                 d += bt * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * br * br))
             if kaputt and x > B * 0.3:                                                        # Rissrand nach aussen gebogen, Unterkante gezackt
                 f = (x - B * 0.3) / (xr0 - B * 0.3); aus = 0.08 * f * f * (1 - (y - Y0) / (yf - Y0)) + 0.01 * math.sin(y * 57 + x * 13)
-            row.append((x, y, zf - s * 0.012 - s * d + s * aus))
-            ru.append((x, y))
+            xx = x
+            if kaputt and abs(x - xr0) < 1e-6:                                                 # gezackte Risskante
+                xx = xr0 - 0.07 * abs(math.sin(y * 31 + 1.3)) - 0.04 * abs(math.sin(y * 73)); aus += 0.03
+            row.append((xx, y, zf - s * 0.012 - s * d + s * aus))
+            ru.append(((x + uoff) / KF, y / KF))   # gitter nimmt UV roh: Kachelmass selbst anwenden
         P.append(row); UV.append(ru)
     M.gitter(m["blech"], P, UV, hint=np.array((0, 0, float(s))))
     if kaputt:                                                                                 # abgerissener Rest am rechten Ende: nach aussen aufgebogen, haengt nur oben am Falz
@@ -71,7 +75,8 @@ def baue(w, lage, zust, out, grund=False):
         for y in ys:
             t = 1 - (y - Y0) / (yf - Y0); row = []; ru = []
             for x in xs2:
-                row.append((x, y + 0.04 * t * t, zf - s * 0.012 + s * (0.13 * t * t + 0.02 * math.sin(x * 21)))); ru.append((x, y))
+                xx = x + (0.06 * abs(math.sin(y * 29 + 0.7)) + 0.03 * abs(math.sin(y * 67)) if abs(x - xr1) < 1e-6 else 0.0)   # gezackte Risskante
+                row.append((xx, y + 0.04 * t * t, zf - s * 0.012 + s * (0.16 * t * t + 0.03 * t * math.sin(x * 21 + y * 9)))); ru.append(((xx + uoff) / KF, y / KF))
             P2.append(row); U2.append(ru)
         M.gitter(m["blech"], P2, U2, hint=np.array((0, 0, float(s))))
         M.box(m["innen"], xr0, xr1, Y0 + 0.012, yf - 0.004, min(zb, zb + s * 0.014), max(zb, zb + s * 0.014), ch=0.0, col=False)   # dunkles Kasteninneres im Loch

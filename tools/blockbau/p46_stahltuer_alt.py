@@ -32,8 +32,9 @@ def mats(art, zust):
              beton=PH.mat("concrete", 4.0, name="ls_stt_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, dunkel=1.05 if not verw else 0.9))
     m["niet"] = m["stahl"]
     if art == "industrie":       # grau, feiner Flugrost wie alt (viele kleine rote Punkte)
-        m["blatt"] = PH.mat("blue_metal_plate", 2.5, name="ls_stt_ind_%s" % zust, tint=(150, 158, 160), grau=0.55, dunkel=0.8, n=1024, metal=0.0,
-                            rough_add=0.3, rost_von="rusty_metal_02", rost=r * 1.4, rost_fein=6, rost_ton=0.6)
+        m["blatt"] = PH.mat("blue_metal_plate", 2.5, name="ls_stt_ind_%s" % zust, tint=(150, 164, 172), grau=0.55, dunkel=0.85, n=1024, metal=0.0,
+                            rough_add=0.3, rost_von="rusty_metal_02", rost={"heil": 0.28, "verwittert": 0.45, "beschaedigt": 0.55, "zerstoert": 0.7}[zust],
+                            rost_fein=8, rost_ton=0.7, rost_farbe=(0.85, 0.5, 0.45))   # Original: blassgrau-blau mit feinen ROTEN Sprenkeln in Gruppen, heil sparsam (Pruefstelle 17.12.)
         m["tritt"] = PH.mat("metal_plate_02", 2.0, name="ls_stt_tritt", n=512, grau=0.6, dunkel=0.95, rost_von="rusty_metal_02", rost=0.2, rost_fein=4, rost_ton=0.6)
     else:                        # Lords Texturregel 20:04: Original-CC0 des alten Blocks (ls_stahl_verzinkt = stahl_verzinkt_rostadern, 2K-Fassung),
         # Zarge ls_stahl_anthrazit, Stufe ls_beton (aus altem GLB); metallisch wie alt (spiegelt den Himmel = blau mit Rostwolken im Spiel)
@@ -42,7 +43,7 @@ def mats(art, zust):
         m["blatt"] = PH.mat("stahl_verzinkt_rostadern_hq", 1.0, name="ls_stt_lager_%s" % zust, n=1024, metal=1.0, dunkel=0.72, rough_add=0.05 * verw, **ro)
         m["dunkel"] = PH.mat("ls_stahl_anthrazit", 1.0, name="ls_stt_lager_zarge%s" % ("_alt" if verw else ""), n=512, metal=1.0 if not verw else 0.7, ausschnitt=(0.2, 0.2, 0.8, 0.8),
                              **(dict(rost_von="rusty_metal_02", rost=0.3, rost_fein=2, rost_ton=0.5, dunkel=1.5, grau=0.4, rough_add=0.3) if verw else {}))   # verwittert: ausgeblichen
-        m["beton"] = PH.mat("concrete_wall_006", 2.0, name="ls_stt_lager_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, tint=(168, 140, 98), dunkel=0.95 if not verw else 0.82)   # beige wie alt
+        m["beton"] = PH.mat("concrete_wall_006", 2.0, name="ls_stt_lager_stufe%s" % ("_alt" if verw else ""), n=1024, metal=0.0, tint=(168, 140, 98), dunkel=0.85 if not verw else 0.74)   # beige wie alt, etwas gedeckter (BB1: "heller Sandstein")
         m["blank"] = PH.mat("ls_chrom_matt", 1.0, name="ls_stt_lager_griff_abgegriffen", n=256, metal=1.0, dunkel=1.6, rough_add=-0.25)
         m["dreck"] = PH.mat("rusty_metal_02", 0.6, name="ls_stt_lager_dreck", n=256, metal=0.0, tint=(52, 46, 36), dunkel=0.5, rough_add=0.3)
         m["stahl"] = m["niet"] = PH.mat("ls_chrom_matt", 1.0, name="ls_stt_lager_beschlag", n=256, metal=1.0)
@@ -58,9 +59,10 @@ def zarge(M, m, zf, art):
     M.box(m["gummi"], -0.5 + ZB, 0.5 - ZB, H - ZB - 0.008, H - ZB, zf - 0.01, zf + 0.01, ch=0.0, col=False)
     for x in (-0.5 + ZB, 0.5 - ZB - 0.008): M.box(m["gummi"], x, x + 0.008, 0.02, H - ZB, zf - 0.01, zf + 0.01, ch=0.0, col=False)
     if art == "lager":           # Betonstufe vor der Tuer (in der Zelle) + Schwelle
-        # flache Stahlschwelle statt heller Betonstufe (BB1 17.12.: Stufe ragte vor, auch in der Wandoeffnung)
-        M.box(m["dunkel"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.025, zv, min(0.5, zv + 0.06), ch=0.004)
-        M.box(m["dreck"], -0.5 + ZB, 0.5 - ZB, 0.025, 0.0255, zv, min(0.5, zv + 0.05), ch=0.0, col=False)        # Schmutz/Abrieb auf der Schwelle
+        # beige Betonstufe bleibt (Merkmal Original, Pruefstelle 17.12.), aber nur zwischen den Zargenpfosten, niedriger und kuerzer:
+        # BB1 17.12.: volle Zellbreite ragte in Nachbar-Wandoeffnungen
+        M.box(m["beton"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.12, zv, min(0.5, zv + 0.2), ch=0.012)
+        M.box(m["dreck"], -0.5 + ZB, 0.5 - ZB, 0.12, 0.1205, zv, min(0.5, zv + 0.06), ch=0.0, col=False)        # Schmutz an der Kante zur Tuer
         M.box(m["dunkel"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.02, zh, zv, ch=0.003)
     else:
         M.box(m["stahl"], -0.5 + ZB, 0.5 - ZB, 0.0, 0.012, zh, zv, ch=0.002)

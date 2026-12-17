@@ -67,86 +67,86 @@
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte",
   "dreiecke": 268,
-  "bytes": 249460
+  "bytes": 250708
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_verwittert",
   "dreiecke": 268,
-  "bytes": 249536
+  "bytes": 250788
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_beschaedigt",
   "dreiecke": 268,
-  "bytes": 249544
+  "bytes": 250796
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_zerstoert",
   "dreiecke": 9430,
-  "bytes": 247288
+  "bytes": 248556
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_mitte_offen",
   "dreiecke": 9430,
-  "bytes": 247132
+  "bytes": 248384
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn",
   "dreiecke": 268,
-  "bytes": 249460
+  "bytes": 250680
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_verwittert",
   "dreiecke": 268,
-  "bytes": 249536
+  "bytes": 250760
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_beschaedigt",
   "dreiecke": 268,
-  "bytes": 249544
+  "bytes": 250768
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_zerstoert",
   "dreiecke": 9430,
-  "bytes": 247268
+  "bytes": 248540
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_vorn_offen",
   "dreiecke": 9430,
-  "bytes": 247088
+  "bytes": 248340
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten",
   "dreiecke": 268,
-  "bytes": 249468
+  "bytes": 250736
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_verwittert",
   "dreiecke": 268,
-  "bytes": 249544
+  "bytes": 250816
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_beschaedigt",
   "dreiecke": 268,
-  "bytes": 249552
+  "bytes": 250824
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_zerstoert",
   "dreiecke": 9430,
-  "bytes": 247296
+  "bytes": 248564
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_hinten_offen",
   "dreiecke": 9430,
-  "bytes": 247120
+  "bytes": 248372
  },
  {
   "name": "ls_block_stahltuer_lager_1x2",
   "dreiecke": 268,
-  "bytes": 249428
+  "bytes": 250680
  },
  {
   "name": "ls_block_stahltuer_lager_1x2_offen",
   "dreiecke": 9430,
-  "bytes": 247104
+  "bytes": 248352
  }
 ]

@@ -108241,7 +108241,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.207
+    0.347
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108286,7 +108286,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.187
+    0.327
    ],
    "lage": "hinten",
    "zustand": "heil",
@@ -108331,7 +108331,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.187
+    0.327
    ],
    "lage": "hinten",
    "zustand": "beschaedigt",
@@ -108376,7 +108376,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.396
+    0.457
    ],
    "lage": "hinten",
    "zustand": "heil",
@@ -108416,7 +108416,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.187
+    0.327
    ],
    "lage": "hinten",
    "zustand": "verwittert",
@@ -108461,7 +108461,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.323
+    0.42
    ],
    "lage": "hinten",
    "zustand": "zerstoert",
@@ -108500,7 +108500,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.207
+    0.347
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108545,7 +108545,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.207
+    0.347
    ],
    "lage": "mitte",
    "zustand": "beschaedigt",
@@ -108590,7 +108590,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.608
+    0.748
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108630,7 +108630,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.207
+    0.347
    ],
    "lage": "mitte",
    "zustand": "verwittert",
@@ -108675,7 +108675,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.484
+    0.624
    ],
    "lage": "mitte",
    "zustand": "zerstoert",
@@ -108714,7 +108714,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.608
+    0.748
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -108754,7 +108754,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.227
+    0.247
    ],
    "lage": "vorn",
    "zustand": "heil",
@@ -108799,7 +108799,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.227
+    0.247
    ],
    "lage": "vorn",
    "zustand": "beschaedigt",
@@ -108884,7 +108884,7 @@
    "masse_m": [
     1.0,
     2.0,
-    0.227
+    0.247
    ],
    "lage": "vorn",
    "zustand": "verwittert",
@@ -116641,7 +116641,7 @@
    "masse_m": [
     2.984,
     0.62,
-    0.401
+    0.406
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -116777,7 +116777,7 @@
    "masse_m": [
     2.984,
     0.62,
-    0.505
+    0.541
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -116913,7 +116913,7 @@
    "masse_m": [
     2.984,
     0.62,
-    0.401
+    0.406
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -117083,7 +117083,7 @@
    "masse_m": [
     3.984,
     0.62,
-    0.401
+    0.406
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -117219,7 +117219,7 @@
    "masse_m": [
     3.984,
     0.62,
-    0.506
+    0.544
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -117355,7 +117355,7 @@
    "masse_m": [
     3.984,
     0.62,
-    0.401
+    0.406
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -117525,7 +117525,7 @@
    "masse_m": [
     4.984,
     0.62,
-    0.401
+    0.406
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -117661,7 +117661,7 @@
    "masse_m": [
     4.984,
     0.62,
-    0.506
+    0.544
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -117797,7 +117797,7 @@
    "masse_m": [
     4.984,
     0.62,
-    0.401
+    0.406
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -117967,7 +117967,7 @@
    "masse_m": [
     6.984,
     0.62,
-    0.4
+    0.405
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -118103,7 +118103,7 @@
    "masse_m": [
     6.984,
     0.62,
-    0.5
+    0.537
    ],
    "funktion": "statisch",
    "lage": "mitte",
@@ -118239,7 +118239,7 @@
    "masse_m": [
     6.984,
     0.62,
-    0.4
+    0.405
    ],
    "funktion": "statisch",
    "lage": "vorn",

@@ -17,7 +17,7 @@
  {
   "name": "ls_block_rolltor_kasten_3x1_mitte_zerstoert",
   "dreiecke": 952,
-  "bytes": 53188
+  "bytes": 53192
  },
  {
   "name": "ls_block_rolltor_kasten_3x1_vorn",
@@ -102,7 +102,7 @@
  {
   "name": "ls_block_rolltor_kasten_4x1_vorn_zerstoert",
   "dreiecke": 1132,
-  "bytes": 59256
+  "bytes": 59252
  },
  {
   "name": "ls_block_rolltor_kasten_4x1_hinten",
@@ -122,7 +122,7 @@
  {
   "name": "ls_block_rolltor_kasten_4x1_hinten_zerstoert",
   "dreiecke": 1124,
-  "bytes": 58720
+  "bytes": 58716
  },
  {
   "name": "ls_block_rolltor_kasten_4x1",
