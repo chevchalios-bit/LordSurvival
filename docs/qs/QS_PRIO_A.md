@@ -54,3 +54,39 @@ Die Fensterzelle ist insgesamt dunkler als die Wand, die hellsten Teile (Rahmen)
 - Kein Echtfoto und kein 7-Days-Vergleich daneben.
 - Schwächen im Bild: Holz und PVC haben ähnliche Farbtöne; der Schmutz in den Ecken ist aus 5 m kaum zu sehen; die Gardine liest sich im Schatten dunkel; Aufkleberschrift nur aus der Nähe lesbar; die Rollschicht beim Holzfenster hat fast keine neuen Spuren.
 - Beim Ausrollen: Variante _v2 in den Index, Zustände und übrige Größen, Flächenzahl (14–17 je Fenster) im Blick behalten.
+
+---
+
+# QS Prio A – dünne Wandsets Holz und Wellblech, 4 cm: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Stand: nur Muster, **nicht ausgerollt**, keine Note, nicht „fertig“. Index und Spielcode unverändert.
+Bild: `bilder_prio_a/wandset_muster.jpg` (Blender Cycles, **kein Spielbild**). Muster-GLBs: `bilder_prio_a/wandset_muster_glb/` (außerhalb von `game/`).
+Generator: `python tools/blockbau/p47_wandset_duenn_muster.py <glb-ordner> --tafel <ziel.jpg> <arbeitsordner>`.
+
+## Bestand und was beibehalten ist
+- Alte Sets `ls_block_wandset_holz_*` / `_wellblech_*` (1 m tief, `_neue_bloecke/welle34_wandsets`, Generatoren p18/p21) sind zurückgezogen und nicht im Index. ID-Schema, Raster 1x1 und Charakter übernommen: Holz braune Stülpschalung mit Ständerwerk, Nägeln, Ästen; Blech verzinkte Welle mit 13 Wellen je Meter, Schraubenrost, Eckwinkel; `ende` = oberer Abschluss mit Blechabdeckung wie im alten Holz/Wellblech-Set (beim Klinker ist „Ende“ das Wandende).
+- **Abweichung:** Tiefe 4 cm statt 1 m (Lord-Regel). Die Wand sitzt bündig an der Außenfläche (z 0,46–0,50); Lagen `_mitte`/`_hinten` gibt es noch nicht.
+- Neu als Handschrift: Reste von Scheunenrot, ein helles Flickbrett (`halb_unten`), ein rostrotes Flickblech (`halb_unten`).
+
+## Muster (je Material)
+`voll` (heil = gebraucht, verwittert, beschaedigt, zerstoert), `halb_unten`, `viertel_ul`, `ecke`, `ende`, `sockel`, `giebel_links`, `sturz` (nur heil). Holz: 8 Bretter auf Ständern, Riegeln, Strebe. Blech: Welle 18 mm auf 3 C-Riegeln mit Windband.
+
+## A / G / M
+- A: Haut und Unterkonstruktion als echte Geometrie, Innenseite sichtbar, Kollision `-colonly`, alle Teile und Trümmer in der Zelle.
+- G: Holz 208–1548, Wellblech 420–3896 Dreiecke je Block (Grenze 8000).
+- M: je Art und Zustand ein Atlas-Material, 6 Seiten-Slots. Eigene Texturen (numpy); Maserungsdetail aus ambientCG Planks037A (CC0), Sockel ambientCG Concrete034 (CC0). Keine Alpha-Blend-Flächen.
+
+## P – Leistung
+Nicht im Spiel gemessen. 6 Surfaces und 1 Material je Block. Die Muster betten den Atlas je GLB ein (zusammen 16 MB); beim Ausrollen Texturen gemeinsam ablegen (`EXTERN_TEX`).
+
+## Prüfung
+- `vorab_pruefung.py`: 0 Fehler, 16 Hinweise (14 x nur Zustand heil, 2 x Texeldichte knapp unter 200 bei einfarbigen Kleinflächen).
+- `uv_pruefung.py`: 20 von 22 melden „Dichte schwankt“. Vermutete Ursache: der Prüfer vergleicht UV-Einheiten, der Atlas ist nicht quadratisch, die einfarbigen Streifen und senkrechten Eckbretter liegen anders. Nicht Fläche für Fläche nachgewiesen; vor dem Ausrollen klären.
+
+## Offen und Schwächen im Bild
+- Nichts in Godot geprüft (Import, Mipmaps im Atlas, Kollision, Fernwirkung). Kein Echtfoto, kein 7-Days-Vergleich.
+- Wiederholung alle 1 m gut zu sehen (Maserung, rote Reste, Rostflecken): Varianten `_v2`–`_v4` fehlen.
+- Holz: Maserung wirkt wellig und etwas künstlich; Eckbrett streifig.
+- Blech: heil und verwittert liegen nah beieinander; Rost in der 5-m-Ansicht schwach; Flickblech wirkt wie ein Aufkleber; Zerstört zeigt freistehende Riegel.
+- Sockelbeton wirkt eher wie Stoff oder Putz als wie Beton.
+- Giebel nur `links` (Bild: rechte Seite gespiegelt nur für die Vorschau); Schadenszustände nur am Vollstück.
