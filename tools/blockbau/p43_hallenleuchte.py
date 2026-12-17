@@ -44,7 +44,7 @@ def streuscheibe_mat(alt=False):
     from PIL import Image, ImageDraw, ImageFilter
     import random
     p = os.path.join(W.AUS, nm + ".png"); r = random.Random(43 + alt)
-    grund = (200, 182, 128, 215) if alt else (214, 208, 186, 205)
+    grund = (176, 168, 140, 215) if alt else (214, 208, 186, 205)   # alt: Nikotin grau-gelblich (Pruefstelle v7c), nicht butterig
     im = Image.new("RGBA", (1024, 256), grund); d = ImageDraw.Draw(im)
     for v in (69, 187):   # zwei hellere Roehrenbaender (Roehren bei y = +-0,03 scheinen durch)
         for k in range(22):
@@ -55,6 +55,11 @@ def streuscheibe_mat(alt=False):
     for _ in range(8):   # Staubwolken: schwach, weich
         x, y = r.randrange(1024), r.randint(30, 226); rr = r.randint(60, 140)
         do.ellipse((x - rr, y - rr * 0.3, x + rr, y + rr * 0.3), fill=(150, 135, 105, 22 if alt else 12))
+    if alt:   # dunklere fleckige Fliegen-/Schmutzzone an beiden Enden
+        for x0 in (0, 1023):
+            for _ in range(14):
+                x = abs(x0 - int(abs(r.gauss(0, 90)))); y = r.randint(20, 236); rr = r.randint(25, 70)
+                do.ellipse((x - rr, y - rr * 0.6, x + rr, y + rr * 0.6), fill=(95, 82, 58, 40))
     for _ in range(55 if alt else 18):   # tote Fliegen innen, gesammelt an den Enden, klein
         x = int(abs(r.gauss(0, 150))); x = x if r.random() < 0.5 else 1023 - x
         y = r.randint(40, 216); s_ = r.randint(3, 6)
@@ -134,7 +139,7 @@ def leuchte(name, art):
         if not (art == "abgehaengt" and s > 0):
             kette(B, Kd, x, 0.11 + lift, 0.395)                                                       # Kette (alter Look)
         else:
-            kette(B, Kd, x, 0.33, 0.395)                                                       # Rest oben am Baldachin
+            kette(B, Kd, x, 0.21, 0.395)                                                       # gerissener Kettenrest haengt an der rechten Platte
         pend.append(B.obs[p0:])
         B.box(G, x - 0.075, x + 0.075, -0.032, 0.032, 0.395, 0.42, fase=0.003)               # Deckenplatte rechteckig (Original)
     if art == "zerbrochen":   # Delle: Gehaeuse in der Mitte eingeknickt (von unten sichtbar)
@@ -146,10 +151,10 @@ def leuchte(name, art):
     if art == "abgehaengt":   # rechtes Ende sackt ab: Drehung um das linke Pendel, bleibt in der Zelle (z >= 0)
         um = Vector((-(L2 - 0.15), 0, 0.105 + lift))
         m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(80), 4, "Y") @ Matrix.Translation(-um)
-        for o in wanne + pend[1]: o.data.transform(m)
+        for o in wanne: o.data.transform(m)   # Kettenrest rechts bleibt an der Platte (v7c: schwebte mitgedreht in der Luft)
         st = m @ Vector(((L2 - 0.15), 0, 0.11 + lift))                                                # Stutzen rechts nach dem Absacken
         pass   # Stutzen rechts abgerissen, kein freies Kettenstueck (Pruefstelle 17.12.)
-        zmin = min((o.matrix_world @ v.co).z for o in wanne + pend[1] for v in o.data.vertices)
+        zmin = min((o.matrix_world @ v.co).z for o in wanne for v in o.data.vertices)
         if zmin < 0:
             for o in B.obs: o.data.transform(Matrix.Translation((0, 0, -zmin)))
             sh = -zmin

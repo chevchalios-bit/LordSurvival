@@ -19,7 +19,7 @@ VARIANTEN = [
     ("ls_block_karton_mittel_1x1", 0.60, 0.40, 0.40, "KUECHE\nGLAS!", False, 1),
     ("ls_block_karton_umzug_1x1", 0.64, 0.38, 0.40, "BUECHER\nWOHNZ.", True, 1),
     ("ls_block_karton_lang_1x1", 0.95, 0.30, 0.25, "LEISTEN", False, 1),
-    ("ls_block_karton_stapel_1x1", 0.60, 0.40, 0.40, "LAGER 3", False, 3),
+    ("ls_block_karton_stapel_1x2", 0.60, 0.40, 0.40, "LAGER 3", False, 3),
 ]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
