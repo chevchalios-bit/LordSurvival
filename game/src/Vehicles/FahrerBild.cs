@@ -17,6 +17,7 @@ public partial class FahrerBild : Node3D
     private Vehicle _v;
     private Node3D _auge;
     private RiderArms _arme;
+    private RiderBody _koerper;
     private Camera3D _cam;
 
     public override async void _Ready()
@@ -46,6 +47,7 @@ public partial class FahrerBild : Node3D
         AddChild(_auge);
         _arme = new RiderArms { Name = "FahrerArme" };
         _auge.AddChild(_arme);
+        if (_v.Def.Sattel != null && System.Environment.GetEnvironmentVariable("LS_FB_KOERPER") != "0") { _koerper = new RiderBody { Name = "Fahrerkoerper", Reichweite = def.Reichweite }; if (F("LS_FB_REICH") is float rw) _koerper.Reichweite = rw; _v.ModellWurzel.AddChild(_koerper); _arme.MitKoerper = true; }
         _cam = new Camera3D { Fov = 80f, Near = 0.05f, Far = 200f, Current = true };
         AddChild(_cam);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -82,17 +84,31 @@ public partial class FahrerBild : Node3D
             var auge = _v.SeatFoot + Vector3.Up * def.Auge + fwd * def.AugeVor;
             _auge.GlobalTransform = new Transform3D(Basis.Identity, auge);
             float err = _arme.Grip(_v.GripL, _v.GripR, _v);
-            GD.Print($"FAHRERBILD {art} Lenk {grad:0}°: Faust re {err * 100f:0.0} cm · {_arme.Info}");
+            Koerper(true);
+            GD.Print($"FAHRERBILD {art} Lenk {grad:0}°: Faust re {err * 100f:0.0} cm · {_arme.Info}" + (_koerper != null ? $" · Körper: Fuß li {_koerper.FussFehlerL * 100f:0.0} cm re {_koerper.FussFehlerR * 100f:0.0} cm, Schulter {_koerper.SchulterFehler * 100f:0.0} cm, Neigung {Mathf.RadToDeg(_koerper.Neigung):0}°, Auge über Sitzfuß {(_v.GlobalTransform.Basis.Inverse() * (_koerper.AugeWelt - _v.SeatFoot))}, Schultern zum Auge L {(_koerper.SchulterWeltL - _koerper.AugeWelt)} R {(_koerper.SchulterWeltR - _koerper.AugeWelt)}" : ""));
             string n = $"{aus}/{art}_lenk{grad:0}";
             // Ich-Sicht geradeaus (leicht nach unten wie beim Fahren) und steil nach unten
             await Bild(new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(-12f)), auge), $"{n}_ego.png", 80f);
             await Bild(new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(-45f)), auge), $"{n}_ego_unten.png", 80f);
+            await Bild(new Transform3D(new Basis(Vector3.Right, Mathf.DegToRad(float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_STEIL"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var stl) ? stl : -75f)), auge), $"{n}_ego_steil.png", 80f);
             // außen: Seite links, oben, hinten-oben (Arme in der Lage zum Auge prüfen)
+            Koerper(false);
             await Bild(Schau(auge + new Vector3(-1.8f, 0.1f, -0.35f), auge + new Vector3(0, -0.25f, -0.35f)), $"{n}_seite.png", 45f);
             await Bild(Schau(auge + new Vector3(0.01f, 1.8f, -0.35f), auge + new Vector3(0, -0.3f, -0.35f)), $"{n}_oben.png", 45f);
             await Bild(Schau(auge + new Vector3(0.6f, 0.5f, 1.2f), auge + new Vector3(0, -0.3f, -0.4f)), $"{n}_hinten.png", 50f);
         }
         GetTree().Quit();
+    }
+
+    private void Koerper(bool ego)
+    {
+        if (_koerper == null) return;
+        _koerper.Ego = ego;
+        _v.FussZiele(out var fl, out var fr, out var bl, out var br);
+        _koerper.Setze(_v.Def.Sattel.Value, fl, fr, bl, br, _v.GriffMitteBild, _v.Sim.Steer * RiderArms.SchulterMitLenker, false);
+        _arme.KoerperSchulter = _koerper.SchulterMitte;
+        _arme.Grip(_v.GripL, _v.GripR, _v);
+        _koerper.Oberarme(_arme);
     }
 
     private static Transform3D Schau(Vector3 von, Vector3 nach) => new Transform3D(Basis.Identity, von).LookingAt(nach, Vector3.Up);

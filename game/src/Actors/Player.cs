@@ -90,7 +90,7 @@ public partial class Player : CharacterBody3D
     public void SetLook(float yaw, float pitch)
     {
         Rotation = new Vector3(0, yaw, 0);
-        _pitch = Math.Clamp(pitch, -1.5f, 1.5f);
+        _pitch = Math.Clamp(pitch, Riding is Vehicles.Vehicle { Def.Sattel: not null } ? -1.3f : -1.5f, 1.5f);   // auf dem Zweirad höchstens 75° nach unten (Halsansatz der Figur bleibt außer Sicht)
         UpdateCam();
     }
 

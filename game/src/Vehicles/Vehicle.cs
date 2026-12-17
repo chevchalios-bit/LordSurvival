@@ -87,6 +87,27 @@ public partial class Vehicle : CharacterBody3D
     private float _hoehe;
     /// <summary>Senkung des Modells gegenüber dem Körperursprung (m, ≤ 0), damit beide Räder am Hang aufliegen.</summary>
     public float ModellSenkung => _hoehe;
+    /// <summary>Knoten, der Neigung/Nicken des Modells trägt (Fahrerkörper hängt hier, Master v19 Kap. 11).</summary>
+    public Node3D ModellWurzel => _lean;
+    public Node3D PedalL => _pedL;
+    /// <summary>Gezeichnete (bildinterpolierte) Lage relativ zur Physiklage: Welt-Physik → Welt-Bild.</summary>
+    public Transform3D BildKorrektur => IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated() * GlobalTransform.AffineInverse() : Transform3D.Identity;
+    /// <summary>Griffmitte in der gezeichneten Lage.</summary>
+    public Vector3 GriffMitteBild => GripL != null && GripR != null ? BildKorrektur * ((GripL.GlobalPosition + GripR.GlobalPosition) * 0.5f) : GlobalPosition;
+    /// <summary>Fußziele des Fahrers in Weltkoordinaten: Fußgelenk und Fußballen je Seite. Pedal: Ballen auf dem Pedal, Gelenk 10 cm darüber
+    /// und 5 cm dahinter, 6 cm nach außen (Werte aus 7 Days vehicles.xml IKFootL/RPosition, ROT nur Zahlen). Raste: Ballen auf der Raste.</summary>
+    public void FussZiele(out Vector3 fussL, out Vector3 fussR, out Vector3 ballL, out Vector3 ballR)
+    {
+        var b = _lean.GlobalTransform.Basis.Orthonormalized();
+        Vector3 x = b.X, y = b.Y, z = b.Z;
+        Vector3 pl, pr;
+        if (Def.Rast is Vector3 r) { pl = _lean.GlobalTransform * new Vector3(-r.X, r.Y, r.Z); pr = _lean.GlobalTransform * r; }
+        else if (_pedL != null && _pedR != null) { pl = _pedL.GlobalPosition - x * 0.06f; pr = _pedR.GlobalPosition + x * 0.06f; }
+        else { pl = _lean.GlobalTransform * new Vector3(-0.15f, 0.3f, 0.1f); pr = _lean.GlobalTransform * new Vector3(0.15f, 0.3f, 0.1f); }
+        ballL = pl + y * 0.02f; ballR = pr + y * 0.02f;
+        fussL = pl + y * 0.10f + z * 0.08f; fussR = pr + y * 0.10f + z * 0.08f;
+    }
+    public Node3D PedalR => _pedR;
     private float _parkLean;
 
     public const string Meta = "fahrzeug";

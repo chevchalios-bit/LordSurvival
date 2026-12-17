@@ -28,6 +28,7 @@ public partial class Main
 {
     private readonly List<Vehicle> _vehicles = new();
     private RiderArms _riderArms;
+    private RiderBody _riderBody;
     private Vehicle _vehHold; private float _vehHoldT;
     /// <summary>Neue Welt: Fundrad aufstellen, sobald die Figur am Start auf festem Boden steht (Gelände-Kollision geladen).</summary>
     private bool _starterBike;
@@ -113,7 +114,22 @@ public partial class Main
             }
             else { MountVehicle(_vehHold); _vehHold = null; }
         }
-        if (_player?.Riding is Vehicle r && _riderArms != null) _riderArms.Grip(r.GripL, r.GripR, r);
+        // Zittern (Lord 17.12.): Main läuft vor Player._Process; ohne diesen Aufruf rechneten die Arme mit der Kamera des Vorbilds
+        // und wanderten danach mit der Kamera vom Griff weg (je Bild um den Kameraweg). Erst Kamera setzen, dann greifen.
+        if (_player?.Riding is Vehicle r && _riderArms != null)
+        {
+            _player.UpdateCam();
+            if (_riderBody != null && r.Def.Sattel is Vector3 sattel && GodotObject.IsInstanceValid(_riderBody))
+            {
+                // Fahrerkörper (Lord 17.12.): erst Körper (Becken, Neigung, Beine), dann Arme an seinen Schultern, dann Oberarme zu den Ellbogen
+                r.FussZiele(out var fl, out var fr, out var bl, out var br);
+                _riderBody.Setze(sattel, fl, fr, bl, br, r.GriffMitteBild, r.Sim.Steer * RiderArms.SchulterMitLenker, true);
+                _riderArms.KoerperSchulter = _riderBody.SchulterMitte;
+                _riderArms.Grip(r.GripL, r.GripR, r);
+                _riderBody.Oberarme(_riderArms);
+            }
+            else { _riderArms.KoerperSchulter = null; _riderArms.Grip(r.GripL, r.GripR, r); }
+        }
     }
 
     private void MountVehicle(Vehicle v)
@@ -130,6 +146,17 @@ public partial class Main
         _riderArms ??= new RiderArms { Name = "FahrerArme" };
         if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
         _riderArms.Visible = true;
+        // Körper mit Beinen auf Zweirädern (Lord 17.12.), hängt am Modell und neigt sich mit
+        if (v.Def.Sattel != null)
+        {
+            _riderBody = new RiderBody { Name = "Fahrerkoerper", Reichweite = v.Def.Reichweite };
+            v.ModellWurzel.AddChild(_riderBody);
+            _riderArms.MitKoerper = true;
+        }
+        else _riderArms.MitKoerper = false;
+        // Blick beim Aufsteigen in Fahrtrichtung, leicht gesenkt (PC-Bild 16.12.: Blick ging zur Seite)
+        var vf = -v.GlobalTransform.Basis.Z;
+        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), Mathf.DegToRad(-12f));
         if (!v.Motor || v.Benzin > 0f) _hud.Message($"{v.Def.Name}: {v.Def.Steuerung}", _now, 6);
     }
 
@@ -143,7 +170,9 @@ public partial class Main
         _player.GlobalPosition = foot;
         _player.Velocity = Vector3.Zero;
         _player.Rig.Versteckt = false; _player.Rig.Visible = true;
-        if (_riderArms != null) _riderArms.Visible = false;
+        if (_riderArms != null) { _riderArms.Visible = false; _riderArms.KoerperSchulter = null; }
+        if (_riderBody != null && GodotObject.IsInstanceValid(_riderBody)) _riderBody.QueueFree();
+        _riderBody = null;
     }
 
     private void PickupVehicle(Vehicle v)

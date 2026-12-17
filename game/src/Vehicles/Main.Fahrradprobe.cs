@@ -20,6 +20,7 @@ public partial class Main
     private int _fpFails;
     private string _fpDir;
     private string _fpId = "fahrrad";
+    private FahrHandMesser _fpMesser;
 
     /// <summary>Räder gegen Gelände (Lord 17.12.: „Fahrrad steckt in der Erde“): Radnabe − Radius je Rad minus Geländehöhe darunter, in cm (negativ = im Boden).</summary>
     private string FpBodenkontakt(Vehicle v, out float schlimmst)
@@ -171,6 +172,24 @@ public partial class Main
         await FpE(0f);
         await FpTicks(10);
         FpLine(_player.Riding == v ? "Aufsteigen (E über Eingabe): ok" : "FEHLER Aufsteigen über E");
+        await FpFrames(5);
+        {
+            // Lord 17.12.: Waffe beim Fahren in der Hand, mehr Arme als ein Mensch hat, Blick zur Seite, kein Körper
+            bool waffeWeg = !_player.Rig.IsVisibleInTree();
+            FpLine($"Waffe beim Fahren weggesteckt: {(waffeWeg ? "ok" : "FEHLER Waffe/Waffenarme sichtbar")}");
+            var cf = -_player.Cam.GlobalTransform.Basis.Z; cf.Y = 0; var vf = -v.GlobalTransform.Basis.Z; vf.Y = 0;
+            float blick = Mathf.RadToDeg(cf.Normalized().AngleTo(vf.Normalized()));
+            FpLine($"Blick beim Aufsteigen: {blick:0} ° zur Fahrtrichtung {(blick < 5f ? "ok" : "FEHLER")}");
+            if (v.Def.Sattel != null)
+            {
+                bool da = _riderBody != null && GodotObject.IsInstanceValid(_riderBody) && _riderBody.IsVisibleInTree();
+                FpLine(da ? $"Körper: Füße li {_riderBody.FussFehlerL * 100f:0.0} cm re {_riderBody.FussFehlerR * 100f:0.0} cm vom Pedal/von der Raste, Schultern {_riderBody.SchulterFehler * 100f:0.0} cm an den Armen, Neigung {Mathf.RadToDeg(_riderBody.Neigung):0}° {(MathF.Max(_riderBody.FussFehlerL, _riderBody.FussFehlerR) < 0.08f && _riderBody.SchulterFehler < 0.03f ? "ok" : "FEHLER")}"
+                            : "FEHLER Körper: kein Fahrerkörper auf dem Zweirad");
+            }
+        }
+        _fpMesser ??= new FahrHandMesser { Name = "FahrHandMesser" };
+        if (_fpMesser.GetParent() == null) AddChild(_fpMesser);
+        _fpMesser.Arme = _riderArms; _fpMesser.Fahrzeug = v; _fpMesser.Max = 0; _fpMesser.Summe = 0; _fpMesser.Bilder = 0;
         if (v.Motor) FpLine($"Tanken beim Aufsteigen: Tank {v.Benzin:0.0} L, Benzin im Gepäck {_player.Inv.Count("benzin")} {(v.Benzin >= 9.9f && _player.Inv.Count("benzin") == 0 ? "ok" : "FEHLER")}");
         if (_player.Riding != v) return;
         await FpShot("02_aufgestiegen_ego");
@@ -213,6 +232,8 @@ public partial class Main
         await FpTicks(120 * 3);
         float err = MathF.Abs(Mathf.RadToDeg(Mathf.Wrap(look - v.Sim.Yaw, -Mathf.Pi, Mathf.Pi)));
         FpLine($"Blicklenkung: Abweichung nach 3 s {err:0} ° {(err < 10f ? "ok" : "FEHLER")}");
+        if (_fpMesser != null && _fpMesser.Bilder > 0 && !float.IsNaN(_riderArms?.LetzteFaustL ?? float.NaN))
+            FpLine($"Hände am Griff (gezeichnet, jedes Bild nach Kamera, {_fpMesser.Bilder} Bilder in Fahrt/Kurve): max {_fpMesser.Max * 100f:0.00} cm, Mittel {_fpMesser.Summe / _fpMesser.Bilder * 100f:0.00} cm {(_fpMesser.Max < 0.015f ? "ok" : "FEHLER")}");
         inp.BlickYaw = float.NaN;
         // 7) Bremsen aus Reisetempo
         await FpTicks(120 * 2);

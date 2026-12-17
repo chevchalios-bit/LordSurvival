@@ -37,6 +37,10 @@ public sealed record VehicleDef
     /// <summary>Handknochen-Lage am Lenker aus 7 Days (vehicles.xml IKHand*Rotation am Lenker-Transform, nach Godot umgerechnet:
     /// Fahrzeugrahmen bei Lenkung 0, X/Y/Z-Spalten). null = Hand rollt frei um den Griff (Lenkrad).</summary>
     public Godot.Basis? Hand7L, Hand7R;
+    /// <summary>Fahrerkörper (Zweirad): Sitzpunkt (Sitzfläche) im Modellraum; Rast = rechte Fußraste (links gespiegelt), null = Pedale.</summary>
+    public Godot.Vector3? Sattel, Rast;
+    /// <summary>Abstand Schultermitte → Griffmitte, auf den sich der Oberkörper des Fahrerkörpers neigt (m).</summary>
+    public float Reichweite = 0.56f;
     /// <summary>Sitz seitlich (m, negativ = links; Pkw: Fahrer links).</summary>
     public float SitzX;
     /// <summary>Lenker/Lenkrad dreht sich um Radeinschlag × Faktor (Quad 1,4; Pkw-Lenkrad mehr, aber begrenzt, damit die Hände am Kranz bleiben).</summary>
@@ -87,7 +91,9 @@ public sealed record VehicleDef
         Beschleunigung = 3.2f, Bremsen = 6.5f, Rollen = 0.35f,
         LenkMax = 32f, LenkRate = 140f, NeigungMax = 28f,
         Kurbel = 0.45f,
-        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.60f, AugeVor = -0.10f,
+        // Fahrerkörper (Lord 17.12.): Auge und Schultern aus der sitzenden Spielerfigur gemessen (Fahrerbild, Reichweite 0,58 m → Oberkörper 43° vor)
+        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.76f, AugeVor = 0.20f, Oberkoerper = new(0f, -0.083f, 0.244f), Reichweite = 0.58f,   // Auge 8 cm vor dem Kopf der Figur: Halsansatz bleibt beim Blick nach unten außer Sicht
+        Sattel = new(0f, 1.06f, 0.36f),   // am Modell gemessen: Sattel-Oberkante 1,05–1,07 m bei z 0,2–0,5
         Hand7L = new(new(-0.034f, 0.075f, 0.997f), new(0.005f, 0.997f, -0.075f), new(-0.999f, 0.003f, -0.034f)),   // 7 Days vehicleBicycle
         Hand7R = new(new(-0.073f, -0.115f, -0.991f), new(0.018f, -0.993f, 0.114f), new(-0.997f, -0.01f, 0.074f)),   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
         SprintAusdauer = 4f,
@@ -110,7 +116,9 @@ public sealed record VehicleDef
         Beschleunigung = 5.5f, Bremsen = 8.0f, Rollen = 0.6f,
         LenkMax = 30f, LenkRate = 120f, NeigungMax = 42f,
         Kurbel = 0f,
-        SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.64f, AugeVor = 0.06f,
+        // Fahrerkörper (Lord 17.12.): Auge/Schultern aus der sitzenden Spielerfigur (Fahrerbild, Reichweite 0,47 m → Oberkörper 12° vor), Auge 8 cm vor dem Kopf
+        SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.824f, AugeVor = 0.16f, Oberkoerper = new(0f, -0.124f, 0.170f), Reichweite = 0.47f,
+        Sattel = new(0f, 0.99f, 0.22f), Rast = new(0.21f, 0.40f, 0.08f),
         Hand7L = new(new(0.13f, -0.262f, 0.956f), new(-0.216f, 0.934f, 0.285f), new(-0.968f, -0.244f, 0.064f)),   // 7 Days vehicleMotorcycle
         Hand7R = new(new(0.226f, 0.384f, -0.895f), new(-0.163f, -0.891f, -0.423f), new(-0.96f, 0.241f, -0.139f)),   // Sattel hinter der Mitte, aufrechte Enduro-Haltung
         SprintAusdauer = 0f,

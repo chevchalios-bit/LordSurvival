@@ -43,7 +43,11 @@ public partial class RiderArms : Node3D
     public float HandgelenkL => _l?.Handgelenk ?? 0f;
     /// <summary>Restabstand der linken Faustmitte zum Griff (m) der letzten Lösung.</summary>
     public float LetzteFaustL;
-    public Vector3 SchulterR, GriffR;
+    /// <summary>Drehung des Oberkörpers mit dem Lenker (rad, um die Hochachse), für den Fahrerkörper.</summary>
+    public float Mitdrehung;
+    /// <summary>Schultermitte im Raum der Arm-Wurzel (7DtD-Paket, gemessen: Schultern ±0,17 m, 0,174 m unter und 0,028 m vor der Wurzel).</summary>
+    private static readonly Vector3 SchulterMitteLokal = new(0f, -0.1736f, -0.0276f);
+    public Vector3 SchulterR, SchulterL, EllbogenR, EllbogenL, GriffR, GriffMitte;
     private Transform3D _korr = Transform3D.Identity;
     public const string Ruheclip = "FP_Bat_Hold";
 
@@ -104,7 +108,11 @@ public partial class RiderArms : Node3D
         var y = d; var x = MathF.Abs(y.Dot(Vector3.Up)) < 0.9f ? Vector3.Up.Cross(y).Normalized() : Vector3.Right.Cross(y).Normalized();
         mi.Transform = new Transform3D(new Basis(x, y, x.Cross(y)), y * (0.07f / sk));
         att.AddChild(mi);
+        _aermel.Add(mi);
     }
+    private readonly System.Collections.Generic.List<MeshInstance3D> _aermel = new();
+    /// <summary>Mit Fahrerkörper (<see cref="RiderBody"/>) trägt dessen Oberarm samt T-Shirt-Ärmel; die Ersatz-Ärmel entfallen.</summary>
+    public bool MitKoerper { set { foreach (var a in _aermel) a.Visible = !value; } }
     private static StandardMaterial3D _stoff;
     private static StandardMaterial3D AermelStoff => _stoff ??= new StandardMaterial3D { AlbedoColor = new Color(0.20f, 0.22f, 0.17f), Roughness = 0.95f };
 
@@ -172,6 +180,15 @@ public partial class RiderArms : Node3D
     }
 
     /// <summary>Hände auf die Griffe legen (Weltlage der Marker). Gibt den Restabstand der rechten Faustmitte zum Griff zurück (Prüfwert).</summary>
+    /// <summary>Schultermitte vom Fahrerkörper (Welt, gezeichnet): die Arme setzen dort an (Zweirad mit <see cref="RiderBody"/>).</summary>
+    public Vector3? KoerperSchulter;
+    /// <summary>Faustmitte in Weltkoordinaten, so wie sie gerade gezeichnet wird (Probe: Zittern/Abstand zum Griff).</summary>
+    public Vector3 FaustWelt(bool rechts)
+    {
+        var s = rechts ? _r : _l;
+        if (s == null || _sk == null) return Vector3.Zero;
+        return _sk.GlobalTransform * (Global(s.Hand) * s.O).Origin;
+    }
     public float Grip(Node3D gripL, Node3D gripR, Node3D body = null)
     {
         if (_r == null || gripL == null || gripR == null) return float.NaN;
@@ -193,8 +210,10 @@ public partial class RiderArms : Node3D
         _arms.Position = vv != null ? vv.Def.Oberkoerper : Vector3.Zero;
         // Lenker: Oberkörper dreht einen Teil des Einschlags mit (Schultern folgen den Griffen, wie beim echten Fahren im Stand)
         float mit = vv != null && !vv.HatLenkrad ? vv.Sim.Steer * SchulterMitLenker : 0f;
-        _arms.Basis = new Basis(Vector3.Up, mit);
-        if (mit != 0f) _arms.Position = new Basis(Vector3.Up, mit) * _arms.Position;
+        _arms.Basis = new Basis(Vector3.Up, mit); Mitdrehung = mit;
+        // Drehpunkt = Schultermitte (Wirbelsäule), damit Fahrerkörper und Arme gemeinsam drehen (Lord 17.12. Körper)
+        if (mit != 0f) _arms.Position += SchulterMitteLokal - new Basis(Vector3.Up, mit) * SchulterMitteLokal;
+        if (KoerperSchulter is Vector3 ks) _arms.Position = GlobalTransform.AffineInverse() * ks - _arms.Basis * SchulterMitteLokal;
         bool rad = vv != null && vv.HatLenkrad;
         float sinn = vv?.LenkradSinn ?? 1f;
         var inv = _sk.GlobalTransform.AffineInverse();
@@ -204,8 +223,8 @@ public partial class RiderArms : Node3D
         bool fest = !rad && vv != null && vv.Def.Hand7R is Basis && Hand7An;
         if (fest)
         {
-            zr = Hand7Ziel(_r, vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv);
-            zl = Hand7Ziel(_l, vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv);
+            zr = Hand7Ziel(_r, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv);
+            zl = Hand7Ziel(_l, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv);
         }
         float eR = Loese(_r, zr, fest), eL = Loese(_l, zl, fest);
         for (int k = 0; k < 2; k++)
@@ -214,8 +233,8 @@ public partial class RiderArms : Node3D
             Setze(s.Arm); Setze(s.Unter); Setze(s.Hand);
         }
         LetztesHandgelenk = MathF.Max(_r.Handgelenk, _l.Handgelenk);
-        var sh = _sk.GlobalTransform * Global(_r.Arm).Origin; SchulterR = sh;
-        _infoAbst = sh.DistanceTo(_korr * gripR.GlobalPosition); GriffR = _korr * gripR.GlobalPosition; _infoArm = (_r.A + _r.B) * _sk.GlobalTransform.Basis.Scale.X; _infoL = eL; LetzteFaustL = eL;
+        var sh = _sk.GlobalTransform * Global(_r.Arm).Origin; SchulterR = sh; SchulterL = _sk.GlobalTransform * Global(_l.Arm).Origin; EllbogenR = _sk.GlobalTransform * Global(_r.Unter).Origin; EllbogenL = _sk.GlobalTransform * Global(_l.Unter).Origin;
+        _infoAbst = sh.DistanceTo(_korr * gripR.GlobalPosition); GriffR = _korr * gripR.GlobalPosition; GriffMitte = (GriffR + _korr * gripL.GlobalPosition) * 0.5f; _infoArm = (_r.A + _r.B) * _sk.GlobalTransform.Basis.Scale.X; _infoL = eL; LetzteFaustL = eL;
         return eR;
     }
 

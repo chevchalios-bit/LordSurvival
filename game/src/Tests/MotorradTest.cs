@@ -136,7 +136,8 @@ public static partial class TestRunner
         var lines = text.Split('\n').Where(l => l.Contains("FAHRRADPROBE ")).Select(l => l[(l.IndexOf("FAHRRADPROBE ") + 13)..].Trim()).ToList();
         var fehler = lines.Where(l => l.Contains("FEHLER")).ToList();
         var pflicht = new System.Collections.Generic.List<string> { "Aufstellen: ok", "Blick auf Fahrzeug: ok", "Aufsteigen (E über Eingabe): ok", "Sitz:", "Absteigen: ok", "Speichern/Laden:", "Aufheben: ok", "ERGEBNIS: alles bestanden" };
-        pflicht.AddRange(new[] { "Kurve links:", "Bremsen:", "Arme: rechte Hand" });
+        pflicht.AddRange(new[] { "Kurve links:", "Bremsen:", "Arme: rechte Hand", "Waffe beim Fahren weggesteckt: ok", "Blick beim Aufsteigen:", "Hände am Griff", "Bodenkontakt (abgestellt):", "Bodenkontakt (Fahrt):" });
+        if (VehicleDef.All[id].Sattel != null) pflicht.Add("Körper:");   // Lord 17.12.: Körper mit Beinen auf Zweirädern
         if (VehicleDef.All[id].Raeder == 4) pflicht.AddRange(new[] { "Federung in Ruhe:", "Schlamm:", "Eingraben:" });
         var fehlt = pflicht.Where(p => !lines.Any(l => l.StartsWith(p))).ToList();
         Check($"Fahrzeuge: Verdrahtung im echten Spiel – {VehicleDef.All[id].Name} (Gürtel, E auf/ab/halten, Fahren, Sitz, Arme, Speichern, Aufheben)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,

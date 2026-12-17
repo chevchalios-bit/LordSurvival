@@ -112,3 +112,6 @@ Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfah
 Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.
 
 **ROT (nur privat, vor Weitergabe ersetzen):** Die Handlagen am Lenker (VehicleDef.Hand7L/Hand7R für Fahrrad, Motorrad und Quad) sind Zahlenwerte aus 7 Days to Die (Data/Config/vehicles.xml, IKHand*Rotation, sowie die Lenker-Transforms der Fahrzeug-Prefabs aus vehicles.bundle, The Fun Pimps). Lord hat sie am 15.12. um 19:15 freigegeben. Übernommen wurden nur Zahlen, keine Modelle und keine Dateien; die Kopie liegt in I:\LordSurvival\_projektablage\7dtd_waffen\fahrzeuge\.
+
+**Fahrerkörper (17.12., 0.43.1):** `game/assets/spieler/spieler_v21.glb` = Spielerfigur v2.1 (MakeHuman/MPFB-Grundkörper und -Kleidung CC0, Quaternius Universal Animation Library CC0, eigene Nachbearbeitung lordsurvival/assets/spieler/v2_1/) – frei. **ROT (nur privat):** Fußlage am Pedal (Fußgelenk 10 cm über, 5–8 cm hinter, 6 cm außen am Pedal) sind Zahlenwerte aus 7 Days to Die (vehicles.xml, vehicleBicycle IKFootL/RPosition); keine Modelle/Animationen übernommen.
+
