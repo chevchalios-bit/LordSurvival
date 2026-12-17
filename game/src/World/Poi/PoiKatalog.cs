@@ -56,14 +56,16 @@ public static class PoiKatalog
         return root;
     }
 
-    public static string ErzeugenJson(string planOrdner = null) => Erzeugen(planOrdner).ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = PoiPrefab.JsonOptions.Encoder });
+    static readonly JsonSerializerOptions JsonOpt = new() { WriteIndented = true, Encoder = PoiPrefab.JsonOptions.Encoder, TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver() };
+
+    public static string ErzeugenJson(string planOrdner = null) => Erzeugen(planOrdner).ToJsonString(JsonOpt);
 
     /// <summary>Schreibt den Katalog (Ordner wird angelegt); gibt den vollständigen Pfad zurück.</summary>
     public static string Schreiben(string pfad = null, JsonObject katalog = null)
     {
         pfad = Path.GetFullPath(pfad ?? Standardausgabe());
         Directory.CreateDirectory(Path.GetDirectoryName(pfad)!);
-        File.WriteAllText(pfad, (katalog ?? Erzeugen()).ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = PoiPrefab.JsonOptions.Encoder }), new System.Text.UTF8Encoding(false));
+        File.WriteAllText(pfad, (katalog ?? Erzeugen()).ToJsonString(JsonOpt), new System.Text.UTF8Encoding(false));
         return pfad;
     }
 
