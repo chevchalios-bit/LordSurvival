@@ -310,7 +310,7 @@ def baue_vordach(k, deck, ecke):
             mk = R.mark(); (traufe if deck == "glas" else rinne)(R, rmat, cut + 0.004, rw)     # Rinnenende haengt an der Sparrenschraube
             drehen(R, mk, P.dreh_z(math.radians(-10 if ecke else -8)), (cut, 0.90, 0.68))
             P.in_breite(R, mk, -rw, rw)
-        if deck == "glas":
+        if deck == "glas" and STUETZEN:
             xs = 0.46 if ecke else 1.46
             strebe(R, -xs, st); strebe(R, xs, st, "geknickt" if st == 2 else "heil")
         if st:
@@ -323,7 +323,7 @@ def baue_vordach(k, deck, ecke):
         M = P.dreh_x(math.radians(46 if ecke else 40)); piv = np.array([0.0, 0.985, 0.02])
         drehen(R, mk, M, piv)
         klemmen(R, mk, -rw, rw)
-        if deck == "glas":
+        if deck == "glas" and STUETZEN:
             xs = 0.46 if ecke else 1.46
             ziel = piv + M @ (np.array([-xs, STREBE_VORN[0], STREBE_VORN[1]]) - piv)       # wo der Traeger jetzt haengt
             quader(R, alu, -xs - 0.028, -xs + 0.028, 0.20, 0.31, -0.02, 0.016, 0.004); quader(R, alu, -xs - 0.018, -xs + 0.018, 0.30, 1.01, -0.02, 0.006, 0.003)
@@ -345,6 +345,7 @@ def baue_vordach(k, deck, ecke):
     return Teil(R)
 
 
+STUETZEN = True                                        # False: ohne Streben von unten (p60: Zugstangen von oben)
 STREBE_Y, STREBE_VORN = 0.40, (0.795, 0.65)            # Wandpunkt (y), Anschluss unter dem vorderen Traeger (y, z)
 
 

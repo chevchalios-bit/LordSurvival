@@ -699,3 +699,16 @@ Muster, **nicht ausgerollt**, keine Note. Bild `bilder_prio_a/fenster_spruenge.j
 - Nur die 14 `_beschaedigt`-Muster neu; heil und verwittert bleiben byte-gleich. `p22` (`_gesprungen`) unveraendert.
 - Pruefung: `vorab_pruefung.py` auf `fenster_muster_glb/` 0 Fehler, 106 Hinweise.
 - Offen: im Spiel ungeprueft (Sortierung der durchsichtigen Flaeche ueber dem Glas-Shader, Sichtbarkeit ab 5 m).
+
+## Glasvordach: Zugstangen von oben (17.12., Master v19 Kap. 04d/13d)
+
+Muster, **nicht ausgerollt**, nicht im Index, keine Note. Generator `tools/blockbau/p60_glasvordach_muster.py`, GLBs `bilder_prio_a/glasvordach_muster_glb/` (8), Bild `bilder_prio_a/glasvordach_zugstangen.jpg` (**Blender-Vorschau, kein Spielbild**).
+
+Merkmale gegen das Original (`remaster_w14_vordach_gefaelle`, Ecke `welle14`):
+- Gleich: ID, Breite 3 m / 1 m, Ausladung, 146 mm Gefälle, drei Scheiben mit Klemmleisten, Wandprofil, Wandplatten, Traufschiene.
+- Neu: zwei Zugstangen schräg zur Wand, Wandanker mit zwei Schrauben oben und einer unten, Gabelkopf mit Bolzen an beiden Enden, offenes Spannschloss mit Kontermuttern. Die Streben von unten (p44) entfallen.
+- **Abweichung:** Das ganze Dach sitzt 20 cm tiefer in der Zelle, damit die Abhängung darüber Platz hat (Winkel rund 25°, alles unter y = 1,0).
+- Weder das Original noch p44 hatten eine Abhängung von oben (nachgesehen: welle14 nur 3 cm lange Stummel unter dem Glas); sie ist nach Auftrag neu entworfen.
+- Zustände: verwittert Rost an den Stangen; beschädigt rechtes Spannschloss gerissen; zerstört linke Stange trägt das abgeklappte Feld, rechts Rest am Anker.
+- Offen: Zugstangen ohne eigene Kollision; Traufe und Traufschiene wie p44; nichts in Godot geprüft.
+- Leistung: rund 2,9k Dreiecke (p44 rund 1,9k). `vorab_pruefung.py` 0 Fehler. p44 bekam nur den Schalter `STUETZEN` (24 p44-GLB danach byte-gleich).
