@@ -15,7 +15,7 @@ NAME = "ls_block_wandset_stahlbeton_voll_1x1"
 TIEF = 0.33
 ZV = 0.452          # Ebene der stehenden Staebe, die liegenden 17 mm davor
 # Ausbrueche (x, y, rx, ry, Tiefe)
-SCHADEN = {"verwittert": [(0.17, 0.46, 0.062, 0.27, 0.070), (-0.25, 0.80, 0.085, 0.065, 0.055)],
+SCHADEN = {"verwittert": [(0.17, 0.53, 0.062, 0.25, 0.070), (-0.25, 0.80, 0.085, 0.065, 0.055)],
            "beschaedigt": [(-0.08, 0.53, 0.29, 0.25, 0.125), (0.28, 0.17, 0.13, 0.11, 0.085)]}
 MATTE_X = (-0.31, -0.13, 0.05, 0.17, 0.33)      # stehende Staebe
 MATTE_Y = (0.14, 0.32, 0.50, 0.68, 0.84)        # liegende Staebe (davor)
@@ -83,15 +83,36 @@ def bewehrung(zust, liste):
 
 
 def rostfahne(ordner):
-    """Rostfahne als koernige Maske (keine Blend-Auflage), oben dicht, nach unten in Faeden."""
-    w, h = 64, 256; r = M.rng_("p56fahne")
+    """Rostfahne als Maske (keine Blend-Auflage): mehrere Laeufer, Kern deckend und dunkelbraun, Raender koernig, hellbrauner Saum, unten Tropfennase."""
+    w, h = 96, 512; r = M.rng_("p56fahne2")
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); t = yy / h
-    streif = np.asarray(Image.fromarray((r.random((8, 12)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255
-    a = np.clip(1.0 - np.abs(xx / w * 2 - 1) / np.maximum(1 - 0.75 * t, 0.1), 0, 1) * (1 - t) ** 1.2 * (0.2 + 1.8 * streif ** 2)
-    farbe = np.array((100, 72, 52), np.float32) * (0.8 + 0.4 * streif)[..., None]
-    rgba = np.dstack([farbe, (r.random((h, w)) < a * 0.7) * 255]).clip(0, 255).astype(np.uint8)
+    welle = lambda zeilen: np.asarray(Image.fromarray((r.random((zeilen, 1)) * 255).astype(np.uint8)).resize((1, h), Image.BICUBIC), np.float32) / 255 - 0.5
+    kern = np.zeros((h, w), np.float32); saum = np.zeros((h, w), np.float32)
+    for mitte, breit, lang, stark in ((0.46, 0.15, 1.0, 1.0), (0.23, 0.07, 0.68, 0.9), (0.72, 0.09, 0.82, 0.95), (0.84, 0.045, 0.45, 0.8), (0.60, 0.05, 0.93, 0.85)):
+        u = np.clip(t / lang, 0, 1)
+        m = (mitte + 0.10 * welle(9) * u) * w
+        b = breit * w * (1.0 - 0.55 * u) * (1.0 + 0.5 * welle(26)) + 1.0
+        b = b * (1.0 + 0.35 * np.exp(-((u - 0.95) / 0.035) ** 2))                  # Tropfennase am Ende
+        d = np.abs(xx - m) / b
+        ende = np.clip((1.0 - t / lang) / 0.04, 0, 1)
+        kern = np.maximum(kern, np.clip(1.5 - d * 1.5, 0, 1) * ende * stark)
+        saum = np.maximum(saum, np.clip(1.9 - d, 0, 1) * ende * stark * 0.6)
+    anlauf = np.clip(1 - t / 0.10, 0, 1)                                                              # Ansatz unter der Abbruchkante
+    saum = np.maximum(saum, anlauf * np.clip(1.5 - np.abs(xx / w - 0.48) * 4.2, 0, 1))
+    korn = np.asarray(Image.fromarray((r.random((128, 24)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255
+    a = np.clip(np.maximum(kern * 1.15, saum * (0.45 + 1.1 * korn)) * (1 - 0.25 * t ** 3), 0, 1)
+    dunkel, hell = np.array((74, 45, 29), np.float32), np.array((116, 84, 60), np.float32)
+    mi = np.clip(kern * 1.2 - 0.6 * (korn - 0.5), 0, 1)[..., None]
+    farbe = (hell + (dunkel - hell) * mi) * (0.85 + 0.3 * korn)[..., None] * (1 + 0.35 * welle(17))[:, :, None]
+    rgba = np.dstack([farbe, ((a > 0.30 + 0.45 * r.random((h, w))) | (a > 0.72)) * 255]).clip(0, 255).astype(np.uint8)
     os.makedirs(os.path.join(ordner, "tex"), exist_ok=True)
     Image.fromarray(rgba, "RGBA").save(os.path.join(ordner, "tex", "p56_rostfahne.png"), optimize=True)
+
+
+def randhoehe(ring, x):
+    """Unterkante eines Ausbruchs an der Stelle x (None, wenn x ihn nicht trifft)."""
+    ys = [a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(ring, ring[1:] + ring[:1]) if (a[0] - x) * (b[0] - x) <= 0 and abs(b[0] - a[0]) > 1e-9]
+    return min(ys) if ys else None
 
 
 def umriss(cx, cy, rx, ry, saat, n=24):
@@ -183,12 +204,19 @@ def baue(zust, aus):
     f["pbrMetallicRoughness"].update(baseColorTexture={"index": len(j["textures"]) - 1}, metallicFactor=0.0)
     j["materials"].append(f)
     fm = len(j["materials"]) - 1
-    for x, oben_y, lang, br in ([(0.17, 0.21, 0.19, 0.075), (-0.25, 0.745, 0.20, 0.055)] if zust == "verwittert" else [(-0.16, 0.29, 0.27, 0.12), (0.04, 0.30, 0.22, 0.07), (0.30, 0.075, 0.07, 0.09)]):
-        oben_y = next((float(y) for y in np.arange(oben_y + 0.12, oben_y - 0.12, -0.004) if y > 0.02 and M.wert(D, x, float(y)) < 0.0005), oben_y)
-        lang = min(lang, oben_y - 0.005)
-        ecken = [(x - br / 2, oben_y - lang, 0.5008), (x + br / 2, oben_y - lang, 0.5008), (x + br / 2, float(oben_y), 0.5008), (x - br / 2, float(oben_y), 0.5008)]
-        uv = [(0, 1), (1, 1), (1, 0), (0, 0)]
-        for a, b, c in ((0, 1, 2), (0, 2, 3)): S.tri(fm, (ecken[a], ecken[b], ecken[c]), [uv[a], uv[b], uv[c]], (0, 0, 1))
+    # je Fahne: Ausbruch, x (unter einem stehenden Stab), Laenge 0,20..0,40 m, Breite; die Oberkante folgt spaltenweise dem gezackten Bruchrand
+    for i, x, lang, br in ([(0, 0.17, 0.28, 0.11), (1, -0.25, 0.35, 0.10)] if zust == "verwittert" else [(0, -0.31, 0.25, 0.09), (0, -0.13, 0.31, 0.14), (0, 0.05, 0.22, 0.10)]):
+        cx, cy, rx, ry, _ = liste[i]; ring = umriss(cx, cy, rx, ry, "%s%d" % (zust, i))
+        xs = [x - br / 2 + br * k / 8 for k in range(9)]
+        rand = [randhoehe(ring, v) for v in xs]
+        tief_y = min(v for v in rand if v is not None)
+        rand = [tief_y + 0.03 if v is None else min(v, tief_y + 0.05) for v in rand]      # am Seitenrand nicht hochziehen
+        unten = [max(v - lang, 0.004) for v in rand]
+        for k in range(8):
+            ecken = [(xs[k], unten[k], 0.5008), (xs[k + 1], unten[k + 1], 0.5008), (xs[k + 1], rand[k + 1], 0.5008), (xs[k], rand[k], 0.5008)]
+            uv = [(k / 8, (rand[k] - unten[k]) / lang), ((k + 1) / 8, (rand[k + 1] - unten[k + 1]) / lang), ((k + 1) / 8, 0), (k / 8, 0)]
+            for a, b, c in ((0, 1, 2), (0, 2, 3)): S.tri(fm, (ecken[a], ecken[b], ecken[c]), [uv[a], uv[b], uv[c]], (0, 0, 1))
+        print("  Rostfahne x %.2f: %.0f cm" % (x, max(a - b for a, b in zip(rand, unten)) * 100))
 
     S.anhaengen(prims)
     netze[vis] = [p for p in prims if len(p["idx"])]

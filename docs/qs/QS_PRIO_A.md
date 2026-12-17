@@ -649,7 +649,8 @@ Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `to
 - Ausgang ist der Spielblock `ls_block_wandset_stahlbeton_voll_1x1` (Masse, Kollision, Shader-Materialnamen); Bruchgrund, Stabrost und Risse sind Verweise auf vorhandene Texturen, neu ist nur eine kleine Rostfahne.
 - Verwittert: schmale Abplatzung längs eines rostenden Stabs und eine kleine zweite. Beschädigt: grosser Ausbruch mit Matte aus gerippten Stäben, ein Stab gerissen und herausgebogen, zweiter kleiner Ausbruch, Körner, Haarrisse.
 - 308 -> 1396 / 3655 Dreiecke, 9 Flächen je Block. `vorab_pruefung.py`: 0 Fehler, 4 Hinweise.
-- Offen: nichts in Godot geprüft (insbesondere ob der Stahlbeton-Shader die neuen Flächen mit UV2 wie erwartet zeichnet). Die Flächenalterung fehlt in der Vorschau, die heile Wand sieht darum zu sauber aus. Bruchwände wirken gestreift und facettiert, die Rostfahnen sind blass. Keine Rückseiten- oder Kantenschäden, kein `zerstoert`.
+- Offen: nichts in Godot geprüft (insbesondere ob der Stahlbeton-Shader die neuen Flächen mit UV2 wie erwartet zeichnet). Die Flächenalterung fehlt in der Vorschau, die heile Wand sieht darum zu sauber aus. Bruchwände wirken gestreift und facettiert. Keine Rückseiten- oder Kantenschäden, kein `zerstoert`.
+- Nachbesserung Rostfahnen: mehrere Läufer 22 bis 35 cm, braun (nicht orange), Kern deckend, Tropfennasen; Oberkante folgt spaltenweise dem Bruchrand. Der Ausbruch bei `verwittert` sitzt dafür 7 cm höher. Bild `bilder_prio_a/stahlbeton_rost.jpg` ALT/NEU (Blender, kein Spielbild); `stahlbeton_bruch.jpg` zeigt noch den Stand davor. Offen: Die Läufer sind unter sich ähnlich (eine Textur).
 
 ## Dachrinnen-System: Fallrohr-Bogen, Rohrschelle, Standrohr: MUSTER (17.12., Master v19 Kap. 04d/13d)
 
