@@ -45,10 +45,15 @@ ds = sc(rost); hs = sc(hell); dd = np.stack([sc(d[..., i]) for i in range(3)], -
 vv, uu = np.mgrid[0:HP, 0:WP].astype(np.float32); u = uu / WP; v = 1 - vv / HP     # Bildzeile 0 = v 1 (hinten)
 # Abplatzer: Scan-Rostmaske 4x quer gestreckt -> laengliche, gestreifte Inseln; Zone = Vorderkante (zerrissen) + Ecke
 ab = norm(quer(weich(ds * 0.35, 3) + weich(ds * 0.35, 10), 4, 1))
-riss = norm(weich(hs, 40)) ; riss = np.clip((riss - 0.30) * 2.5, 0, 1)                     # grosse Luecken entlang der Kante
-zone = np.exp(-v / 0.09) * riss * 1.3 + np.exp(-((u - 0.82) ** 2 / 0.03 + (v - 0.10) ** 2 / 0.008)) * 0.75 + 0.10
-wert = ab * zone
-abpl = (wert > np.percentile(wert, 94.5)).astype(np.float32)
+# v8 (Pruefstelle 17.12. v7): Lage wie im Original-Nahbild abgelesen: grosse Flaeche an der HINTERKANTE links,
+# laengliche Streifen quer durch Mitte/links, einzelne rechts; Vorderkante ruhig.
+def ell(cu, cv, ru, rv): return np.exp(-(((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2))
+zone = (ell(0.22, 0.97, 0.20, 0.07) * 1.5 + ell(0.26, 0.62, 0.13, 0.03) + ell(0.46, 0.76, 0.11, 0.025) + ell(0.40, 0.32, 0.11, 0.025)
+        + ell(0.62, 0.50, 0.09, 0.02) * 0.9 + ell(0.90, 0.42, 0.06, 0.02) * 0.9 + ell(0.14, 0.42, 0.07, 0.02) * 0.8 + np.exp(-v / 0.03) * 0.15 + 0.08)
+def rang(a): r_ = np.empty(a.size, np.float32); r_[a.ravel().argsort()] = np.linspace(0, 1, a.size, dtype=np.float32); return r_.reshape(a.shape)
+ab2 = rang(quer(weich(ds, 1.5) + 0.5 * weich(hs, 2), 3, 1)); ab = rang(ab)   # Rang statt min/max: Ausreisser stauchen sonst alles   # feiner, kontrastreich -> zerrissene Raender, Splitter
+wert = zone + 0.9 * (ab2 - 0.5) + 0.4 * (ab - 0.5)   # Rauschen addiert: zerrissene Raender, Loecher, Splitter
+abpl = (wert > np.percentile(wert, 93.5)).astype(np.float32)
 blank = (wert > np.percentile(wert, 99.6)).astype(np.float32)                        # blankes Metall nur im Kern, grau (kein Rostring)
 lack = np.array([0.40, 0.085, 0.07], np.float32)                     # stumpfes Signalrot, ~15 % weniger gesaettigt als v6
 creme = np.array([0.66, 0.60, 0.48], np.float32)
@@ -56,7 +61,7 @@ glatt_p = hs - weich(hs, 10)
 var = glatt_p[..., None] * 0.18 + (weich(hs, 60) - hs.mean())[..., None] * np.array([0.40, 0.11, 0.09], np.float32)
 alb = lack[None, None] + var
 alb = alb * (1 - abpl[..., None]) + (creme[None, None] + var * 0.3) * abpl[..., None]
-alb = alb * (1 - blank[..., None]) + (np.array([0.42, 0.42, 0.43], np.float32)[None, None] * 0.8 + dd * 0.2) * blank[..., None]
+alb = alb * (1 - blank[..., None]) + (np.array([0.30, 0.28, 0.26], np.float32)[None, None] * 0.8 + dd * 0.2) * blank[..., None]
 # Kratzer + Schlagstellen (Arbeitsrichtung x, haeufiger vorn), hell = Grundierung
 kr = Image.new("L", (WP, HP), 0); dr = ImageDraw.Draw(kr)
 for _ in range(260):
@@ -71,13 +76,11 @@ alb = alb * (1 - 0.8 * kr) + creme[None, None] * 0.8 * kr
 mk = quer(np.random.RandomState(7).rand(HP, WP).astype(np.float32), 30, 1); mk = np.clip((mk - 0.55) * 4, 0, 1)[..., None]
 alb = alb + mk * 0.05
 # Oel/Wisch: gerichtete Bahnen (quer verschmiertes Rauschen) in Huellen, Zone hinten rechts verschmiert fast schwarz, Tropfen
-wb = norm(quer(weich(hs, 3), 18, 1))
-def huelle(cu, cv, ru, rv): return np.exp(-(((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2) ** 1.5)
-h_ = huelle(0.86, 0.86, 0.26, 0.16) * 1.5 + huelle(0.42, 0.60, 0.30, 0.06) * 0.9 + huelle(0.25, 0.30, 0.18, 0.04) * 0.8
-wb2 = norm(quer(weich(hs[::-1, ::-1].copy(), 6), 8, 1))
-dunkel = np.clip((h_ * (0.2 + 1.0 * wb + 0.6 * wb2) - 0.55) * 1.8, 0, 0.96)
+fahne = norm(quer(weich(hs, 8), 10, 2))                                          # leichte Wischfahnen nach links
+dunkel = np.clip(ell(0.80, 0.84, 0.20, 0.15) ** 0.8 * 0.95 * (0.75 + 0.35 * fahne) + ell(0.58, 0.84, 0.22, 0.07) * 0.35 * fahne, 0, 0.95)
+dunkel = weich(dunkel, 12)
 tr = Image.new("L", (WP, HP), 0); dt = ImageDraw.Draw(tr)
-for _ in range(14):   # Oeltropfen, unregelmaessig
+for _ in range(6):   # wenige Oeltropfen, unregelmaessig
     x = rng.uniform(0.15, 0.95) * WP; y = rng.uniform(0.05, 0.6) * HP; r_ = rng.uniform(4, 14)
     dt.ellipse([x - r_, y - r_ * rng.uniform(0.6, 1.0), x + r_ * rng.uniform(1.0, 1.8), y + r_], fill=rng.randint(120, 220))
 dunkel = np.maximum(dunkel, weich(np.asarray(tr).astype(np.float32) / 255.0, 2) * 0.8)[..., None]
