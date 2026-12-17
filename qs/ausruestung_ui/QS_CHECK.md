@@ -36,3 +36,8 @@ Stand: nach Bild-QS- und Code-QS-Befunden (beide GESPERRT). Quelle: Lords Wünsc
 - Karte, Hauptmenü, Tod: neue 1920×1080-Bilder in diesem Ordner.
 - Volle Suite: 330 bestanden, 1 Fehler (Blutmond-Pulk, CPU-Timing unter Last, nicht UI); alle 4 Ausrüstungs-Tests grün, Verdrahtungsprobe 22 s.
 - Offen: echtes GPU-Spielbild + Release-Messung beim PC-Lauf.
+
+## PC-Lauf (BB1, RTX 4080, Build 511240f63)
+- 8 Fenster in 1920×1080 aus der Engine: qs/ausruestung_ui/pc/ (inkl. ausruestung_spiel.png, Probe-Log). Ausrüstungsprobe: alle Schritte ok, Exit 0.
+- Vorschau mit offenem Rucksack-Fenster ohne Welt: ~1400 FPS (Debug, kein Release). Frametime mit offenem Ausrüstungsfenster im Spiel NICHT gemessen (P offen, Release-Lauf nötig).
+- Hinweis: Version "0.35" im Hauptmenü ist ein Vorschau-Platzhalter (UiPreview), im Spiel liefert Main die echte Version. Leere Werte-Spalte der Karte in der Vorschau = Fake-Daten, wird geprüft.
