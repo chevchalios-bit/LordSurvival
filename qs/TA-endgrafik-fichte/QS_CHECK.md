@@ -96,3 +96,17 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
   Neue Kosten: Impostor-Quads im Schattenpass bis 160/220 m → in die Liste-P-Anmeldung beim Leistungsprüfer aufgenommen.
 - Tests BaumScanTest 42/42; der Halter-Test erwartet jetzt Impostor mit Schatten.
 - Selbstnote: Rinde 8 (Farbe mittags gut, Schuppen zu grob), Impostor-Übergang 8,5.
+
+## Runde 6 (Bild-QS R5: Rinde gesperrt – mittags bläulich/halb so hell, Platten 3–5× zu grob, kein Flechtenweiß; Impostor 120→140 m +13–26 % heller)
+- **Quellenprüfung Rinde:** Poly Haven (keine Fichtenrinde, Kiefer zu grob, R4/R5), Megascans/Fab-Fichte nur Zweigatlas ohne Rinde, BlenderKit/Sketchfab nach Namen ohne Fichte.
+  Gewählt: das Referenzfoto selbst, Wikimedia Commons „Norway Spruce bark detail.jpg“ (MONGO, gemeinfrei), über den Asset-Thread geladen. Eigenbau nur der Aufbereitung.
+- **Rinde aus Foto** (`fichte_scan.py rinde_foto`): Quadrat aus der Mitte, Licht entfernt (durch weichgezeichnete Helligkeit n/8 geteilt), kachelbar (Mischung mit verschobener Kopie an den Rändern),
+  Albedo 2k, Median sRGB 159/153/148 (Foto 152/151/151; +3 R/−4 B gegen das Himmelsblau im Spiel). Normale (OpenGL) und AO aus der Helligkeit (Hochpass n/32), 1k. Spec 0,5 → 0,3, Rauheit 0,9.
+  Maßstab: 3 Kacheln um den Stamm, 0,55 m je Kachel in der Höhe (Schuppen 1–3 cm wie im Foto). Flechtenweiß, Rotbraun unter abgeplatzten Schuppen kommen jetzt aus dem Foto.
+- **Spielbild 12 Uhr Stamm (0,75 m):** Median 111/117/123 (R5: 72/74/81) → Helligkeit +55 %. B>R bleibt etwas: senkrechte Fläche mittags nur Himmelslicht.
+- **Impostor-Ton:** TON fichte 0,44/0,46/0,78 linear (R5 0,80/0,84/0,96 wirkte kaum). Folge 120/140/160 m bei 25°: 65/71/57 → 63/67/59 → 65/69/61, kein Helligkeitssprung mehr.
+  Tafel `stufe5c_fichte/impostor_ton_r6.jpg` (mit Schattenweite 220 m, Impostor wirft Schatten).
+- Tafel Rinde: `stufe5c_fichte/fichte_rinde_r6_tafel.jpg` (Foto | Albedo | Spiel nah | Blick in die Krone).
+- Lizenz: LIZENZEN.md Zeile Fichten, Rinde jetzt gemeinfrei (Commons), Poly-Haven-pine_bark entfällt.
+- Spielnachweis/Liste P: beim Leistungsprüfer angemeldet (Nachtlauf), noch offen.
+- Selbstnote (streng): Rinde nah 8,5, Krone von unten 7,5, Impostor-Übergang 8,5 → gesamt unter 9, noch keine Endfreigabe-Abgabe. Nächster Hebel: Krone von unten (Zweigdichte, Hängetriebe), Fab-Fichten/Tannen am PC ab 00:30.

@@ -15,7 +15,7 @@ FW, FH, N = 128, 192, 8
 RINGE, RING_GRAD, RAHMEN = 3, [0, 25, 50], 1.2
 # Farbangleich je Baumart an den vollen Baum (Bildfolge 120/140/160 m, 17.12.: Fichten-Impostor ~18 % heller und gelber,
 # weil die gebackene Krone ohne Eigenschatten ist); linear auf die Albedo
-TON = {"fichte": (0.80, 0.84, 0.96)}
+TON = {"fichte": (0.44, 0.46, 0.78)}   # R5 (0,80/0,84/0,96) war zu schwach: 25°-Folge 120→140 m noch +26 % und oliv (Bild-QS)
 masse = [l.split() for l in open(os.path.join(SRC, "masse.txt")) if l.strip()]
 alb = np.zeros((FH * len(masse) * RINGE, FW * N, 4), np.float32)
 nor = np.zeros((FH * len(masse) * RINGE, FW * N, 3), np.float32)

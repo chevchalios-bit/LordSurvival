@@ -301,7 +301,7 @@ def stamm(H, r0, rng):
             wr = r * (1 + 0.9 * math.exp(-max(h, 0) / 0.55) * rippe)
             P.append([mx + math.cos(a) * wr, h, mz + math.sin(a) * wr]); N.append(list(norm(np.array([math.cos(a), 0.15, math.sin(a)]))))
             T.append([-math.sin(a), 0.0, math.cos(a), 1.0])
-            U.append([i / seiten, -h / 2.0])   # Rinde 2 m je Kachel (pine_bark 2 × 2 m)
+            U.append([3 * i / seiten, -h / 0.55])   # Foto-Rinde: 3 Kacheln rundum, 0,55 m hoch (Foto zeigt ~0,5 m Stamm)
     for j in range(len(hoehen) - 1):
         for i in range(seiten):
             a = j * (seiten + 1) + i; b = a + seiten + 1
@@ -534,26 +534,74 @@ def schreibe_glb(pfad, teile, materialien):
 
 
 def rinde(quelle, aus):
-    """Fichtenrinde aus Poly Haven „pine_bark“ (CC0, 2 × 2 m, schuppige Platten mit tiefen Rissen; Bild-QS 17.12.: die
-    vorige knotted_pine_bark war Kiefernrinde ohne Schuppenrelief). Kiefernrot entsättigt ins Grau-Rotbraune der Fichte,
-    Risse aus der Höhenkarte zusätzlich in AO. smra = (Spec 0,5, Metall, Rauheit, AO).
-    quelle = Ordner mit pb_diff/_nor_gl/_arm/_disp.jpg (2k)."""
+    """Fichtenrinde aus Poly Haven „pine_bark“ (CC0, schuppige Platten mit tiefen Rissen), an ein Fichtenfoto angeglichen
+    (Commons „Norway Spruce bark detail“, gemeinfrei: grau, Median sRGB 156/153/152, kleine Schuppen, Flechtenweiß).
+    Farbe fast grau, Plattenoberseiten heller als Risse (Höhenkarte), Hauch Flechtenweiß auf den höchsten Platten, danach auf den
+    Foto-Median skaliert. Im Spiel 3 Kacheln rundum / 0,7 m hoch (Platten 3× kleiner als im Scan).
+    smra = (Spec 0,5, Metall, Rauheit, AO). quelle = Ordner mit pb_diff/_nor_gl/_arm/_disp.jpg (2k)."""
     d = np.asarray(Image.open(os.path.join(quelle, "pb_diff.jpg")).convert("RGB"), np.float32) / 255
+    h = np.asarray(Image.open(os.path.join(quelle, "pb_disp.jpg")).convert("L"), np.float32) / 255
     lin = d ** 2.2
     l = (lin @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
-    lin = (l + (lin - l) * 0.25) * np.array([1.02, 1.0, 1.03]) * 1.5   # Foto Commons (PD) grau R/B 1,0; Soll im Spiel R/B ≤ 1,25 (Bild-QS 17.12.)
+    lin = (l + (lin - l) * 0.12) * np.array([1.0, 1.0, 1.01])
+    lin = lin * (0.5 + 1.0 * h[..., None])                        # Platten hell, Risse dunkel
+    # Flechtenweiß: weiche Flecken (Rauschen) nur auf hohen Platten, ~12 % der Fläche
+    fl = np.clip((h - 0.6) * 2.5, 0, 0.45)                      # Flechtenweiß nur als Hauch auf den höchsten Platten
+    lin = lin * (1 - fl[..., None]) + l * 1.6 * fl[..., None]
+    ziel = (np.array([156, 153, 152]) / 255.0) ** 2.2
+    lin = lin * (ziel / np.median(lin.reshape(-1, 3), 0))
     Image.fromarray(np.clip(lin ** (1 / 2.2) * 255, 0, 255).astype(np.uint8)).save(os.path.join(aus, "fichte_rinde_albedo.webp"), "WEBP", quality=92)
     Image.open(os.path.join(quelle, "pb_nor_gl.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
     a = np.asarray(Image.open(os.path.join(quelle, "pb_arm.jpg")).convert("RGB"), np.float32)
-    h = np.asarray(Image.open(os.path.join(quelle, "pb_disp.jpg")).convert("L"), np.float32) / 255
     ao = a[..., 0] * np.clip(0.45 + 0.75 * h, 0, 1)
     smra = np.stack([np.full(a.shape[:2], 128.0), a[..., 2], a[..., 1], ao], -1)
     Image.fromarray(np.clip(smra, 0, 255).astype(np.uint8), "RGBA").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_smra.webp"), "WEBP", lossless=True)
 
 
+def rinde_foto(foto, aus, n=2048):
+    """Fichtenrinde aus einem echten Foto (Wikimedia Commons „Norway Spruce bark detail“, MONGO, gemeinfrei; Bild-QS 17.12.:
+    Poly-Haven-Kiefernrinde zu grob). Quadrat aus der Bildmitte, Licht entfernt (durch weichgezeichnete Helligkeit teilen),
+    kachelbar gemacht (Überblendung mit halb verschobener Kopie an den Rändern), Höhe aus der Helligkeit (Risse dunkel = tief),
+    daraus Normale (OpenGL) und AO. smra = (Spec 0,3, Metall 0, Rauheit 0,9, AO)."""
+    from scipy.ndimage import gaussian_filter
+    im = Image.open(foto).convert("RGB")
+    w, h = im.size; k = min(w, h)
+    im = im.crop(((w - k) // 2, (h - k) // 2, (w - k) // 2 + k, (h - k) // 2 + k)).resize((n, n), Image.LANCZOS)
+    lin = (np.asarray(im, np.float32) / 255) ** 2.2
+    l = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    weich = gaussian_filter(l, n / 8, mode="reflect")
+    lin = lin * (np.median(l) / np.maximum(weich, 1e-4))[..., None]          # Licht raus, Mittel bleibt
+    # kachelbar: gewichtete Mischung mit der um n/2 verschobenen Kopie, Gewicht 0 in der Mitte, 1 an den Rändern
+    t = np.abs(np.linspace(-1, 1, n, dtype=np.float32))
+    wx = np.clip((t - 0.55) / 0.45, 0, 1) ** 1.5
+    wgt = np.maximum(wx[None, :], wx[:, None])[..., None]
+    lin = lin * (1 - wgt) + np.roll(lin, (n // 2, n // 2), (0, 1)) * wgt
+    # Foto-Median 156/153/152 (Bild-QS-Sollwert), leicht wärmer (+3/−4 sRGB): das Foto ist auf bedeckten Himmel
+    # abgeglichen, im Spiel kommt Himmelsblau dazu (R6-Nahbild Mittag sonst B−R = +17)
+    ziel = (np.array([159, 153, 148]) / 255.0) ** 2.2
+    lin = lin * (ziel / np.median(lin.reshape(-1, 3), 0))
+    Image.fromarray(np.clip(lin ** (1 / 2.2) * 255, 0, 255).astype(np.uint8)).save(os.path.join(aus, "fichte_rinde_albedo.webp"), "WEBP", quality=92)
+    # Höhe: Helligkeit, mittlere Frequenzen (Risse tief, Schuppen hoch)
+    l = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    hoehe = gaussian_filter(l ** 0.5, 1.5, mode="wrap")
+    hoehe = hoehe - gaussian_filter(hoehe, n / 32, mode="wrap")
+    hoehe = hoehe / (np.abs(hoehe).max() + 1e-6)
+    gx = (np.roll(hoehe, -1, 1) - np.roll(hoehe, 1, 1)) * 0.5
+    gy = (np.roll(hoehe, -1, 0) - np.roll(hoehe, 1, 0)) * 0.5
+    st = 6.0
+    nm = np.stack([-gx * st, gy * st, np.ones_like(gx)], -1)                 # OpenGL: grün = oben
+    nm /= np.linalg.norm(nm, axis=-1, keepdims=True)
+    Image.fromarray(((nm * 0.5 + 0.5) * 255).astype(np.uint8)).resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
+    ao = np.clip(0.55 + 0.6 * (hoehe + 0.5), 0.35, 1.0) * 255
+    smra = np.stack([np.full(ao.shape, 77.0), np.zeros(ao.shape), np.full(ao.shape, 230.0), ao], -1)   # Spec 0,3: weniger Himmelsspiegel
+    Image.fromarray(smra.astype(np.uint8), "RGBA").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_smra.webp"), "WEBP", lossless=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "atlas":
         atlas(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "rinde_foto":
+        rinde_foto(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "rinde":
         rinde(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "bauen":
