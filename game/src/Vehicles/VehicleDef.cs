@@ -119,7 +119,8 @@ public sealed record VehicleDef
         LenkMax = 28f, LenkRate = 130f, NeigungMax = 28f,   // Lenkwinkel und -tempo aus 7 Days vehicles.xml (steerAngleMax 28, steerRate 130; ROT nur Zahlen); Neigung bleibt Fahrphysik (7 Days tiltAngleMax 20 ist nur Optik)
         Kurbel = 0.45f,
         // Fahrerkörper (Lord 17.12.): Auge und Schultern aus der sitzenden Spielerfigur gemessen (Fahrerbild, Reichweite 0,58 m → Oberkörper 43° vor)
-        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.76f, AugeVor = 0.10f, BlickUnten = 50f, BlickAufsteigen = 40f, GriffVersatz = new(0f, -0.01f, 0f), GriffEinwaerts = 0.025f, Oberkoerper = new(0f, -0.083f, 0.244f), Reichweite = 0.58f,   // Auge 10 cm vor dem Kopf der Figur (Lenker 25 cm vor dem Auge sichtbar), Blick höchstens 50° nach unten: Halsansatz bleibt außer Sicht (Fahrerbild 17.12.)
+        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.76f, AugeVor = 0.10f, BlickUnten = 50f, BlickAufsteigen = 40f, GriffVersatz = new(0f, 0.005f, 0f), GriffEinwaerts = 0.025f,   // 0,5 cm über Marker: Finger schließen um den Gummi (Nahbild 17.12. 20:40)
+        Oberkoerper = new(0f, -0.083f, 0.244f), Reichweite = 0.58f,   // Auge 10 cm vor dem Kopf der Figur (Lenker 25 cm vor dem Auge sichtbar), Blick höchstens 50° nach unten: Halsansatz bleibt außer Sicht (Fahrerbild 17.12.)
         Sattel = new(0f, 1.06f, 0.36f), Becken = 0.06f,   // Becken 6 cm: unteres Pedal mit leicht gestreckter Fußspitze erreichbar (Fahrerbild 17.12.)   // am Modell gemessen: Sattel-Oberkante 1,05–1,07 m bei z 0,2–0,5
         Hand7L = new(new(-0.034f, 0.075f, 0.997f), new(0.005f, 0.997f, -0.075f), new(-0.999f, 0.003f, -0.034f)),   // 7 Days vehicleBicycle
         Hand7R = new(new(-0.073f, -0.115f, -0.991f), new(0.018f, -0.993f, 0.114f), new(-0.997f, -0.01f, 0.074f)),   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
@@ -148,7 +149,7 @@ public sealed record VehicleDef
         Kurbel = 0f,
         // Fahrerkörper (Lord 17.12.): Auge/Schultern aus der sitzenden Spielerfigur (Fahrerbild, Reichweite 0,47 m → Oberkörper 12° vor), Auge 8 cm vor dem Kopf
         SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.824f, AugeVor = 0.16f, BlickAufsteigen = 30f, Oberkoerper = new(0f, -0.124f, 0.170f), Reichweite = 0.47f,
-        GriffVersatz = new(0f, 0.025f, 0f), GriffEinwaerts = 0.03f,   // Griffmarker lag 2,5 cm unter der Gummimitte, Faust ragte übers Lenkerende (Nahbild 17.12.)
+        GriffVersatz = new(0f, 0.025f, 0.02f), GriffEinwaerts = 0.04f,   // Griffmarker lag 2,5 cm unter der Gummimitte, Faust ragte übers Lenkerende (Nahbild 17.12.); Hand 2 cm zurück, 1 cm weiter innen (Lord 17.12. 20:23)
         Sattel = new(0f, 0.99f, 0.22f), Rast = new(0.21f, 0.40f, 0.08f),
         Hand7L = new(new(0.13f, -0.262f, 0.956f), new(-0.216f, 0.934f, 0.285f), new(-0.968f, -0.244f, 0.064f)),   // 7 Days vehicleMotorcycle
         Hand7R = new(new(0.226f, 0.384f, -0.895f), new(-0.163f, -0.891f, -0.423f), new(-0.96f, 0.241f, -0.139f)),   // Sattel hinter der Mitte, aufrechte Enduro-Haltung
