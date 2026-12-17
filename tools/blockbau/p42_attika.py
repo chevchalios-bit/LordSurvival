@@ -22,8 +22,19 @@ ALT_GLB = r"I:\LordSurvival\_neue_bloecke\dach_attika_k1\glb\ls_block_attika_ger
 
 # ------------------------------------------------------------------ Profile (s = quer zur Wand, + = aussen; y)
 PUTZ = [(-0.132, 0.0), (0.132, 0.0), (0.14, 0.009), (0.14, 0.525), (0.127, 0.5627), (-0.127, 0.5537), (-0.14, 0.525), (-0.14, 0.009)]   # oben bis unters Blech
-BL_AUSSEN = runden([(0.178, 0.461), (0.187, 0.463), (0.194, 0.471), (0.190, 0.534), (0.184, 0.569), (0.169, 0.582),
-                    (-0.179, 0.567), (-0.192, 0.542), (-0.194, 0.472), (-0.190, 0.465), (-0.182, 0.468)], 0.012, 5, offen=True)
+def _fasen(pts, c=0.0015):
+    """Kantblech: jede Innenecke eines offenen Linienzugs mit einer 1,5-mm-Fase statt Rundung."""
+    out = [pts[0]]
+    for a, p, b in zip(pts, pts[1:], pts[2:]):
+        for q in (a, b):
+            l = math.dist(p, q); t = min(c, 0.4 * l) / l
+            out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+    return out + [pts[-1]]
+
+
+# gekantet: Tropfkante (steht 8 mm vor, scharfer Ruecksprung), gerade Schuerze, 3 mm Aufkantung an der Aussenkante, Gefaelle zum Dach
+BL_AUSSEN = _fasen([(0.180, 0.461), (0.188, 0.461), (0.194, 0.468), (0.194, 0.4715), (0.186, 0.479), (0.186, 0.582), (0.179, 0.582), (0.1765, 0.5785),
+                    (-0.186, 0.567), (-0.186, 0.479), (-0.194, 0.4715), (-0.194, 0.470), (-0.190, 0.465), (-0.182, 0.468)])
 BL_INNEN = runden([(-0.178, 0.539), (-0.169, 0.552), (0.167, 0.564), (0.176, 0.532)], 0.006, 3, offen=True)
 BLECH = BL_AUSSEN + BL_INNEN
 # Dachseite, alles buendig an der Wand (s = -0.14): Bitumenbahn bis zur Dachflaeche, Kappleiste, Silikonfuge oben
@@ -117,6 +128,16 @@ def putz(st, b):
     a = a * (1 - d2[..., None]) + np.array([50, 46, 38], np.float32) * d2[..., None]
     gruen = np.clip((_rauschen(81 + b, n, 11, 11) + 0.6 * _rauschen(83 + b, n, 60, 60) - 0.72) * 2.4, 0, 1) * np.clip(1 - y / (0.13 + 0.05 * st), 0, 1) ** 0.6
     a = a * (1 - 0.5 * gruen[..., None]) + np.array([72, 86, 44], np.float32) * 0.5 * gruen[..., None]
+    # Laeufer unter der Tropfkante: einzelne scharfe Fahnen (dunkler Schmutz mit hellem Zinkabtrag daneben)
+    u = (np.arange(n) + 0.5)[None, :] / n; rl = np.random.default_rng(91 + b)
+    for _ in range(9 + 2 * st):
+        cx = rl.uniform(0.02, 0.98); br = rl.uniform(0.004, 0.012); ln = rl.uniform(0.09, 0.30)
+        d = np.abs((u - cx - 0.006 * (_rauschen(93, n, 3, 30) - 0.5) * 2 + 0.5) % 1.0 - 0.5)
+        t = np.clip((0.466 - y) / ln, 0, 1)
+        f = np.clip(1 - d / (br * (1 - 0.6 * t)), 0, 1) * (1 - t) ** 0.7 * (y < 0.475)
+        a = a * (1 - 0.6 * f[..., None]) + np.array([46, 42, 34], np.float32) * 0.6 * f[..., None]
+        h = np.clip(1 - np.abs(d - br * 1.5) / (br * 0.6), 0, 1) * (1 - t) ** 1.5 * (y < 0.475) * 0.3
+        a = a * (1 - h[..., None]) + np.array([200, 200, 192], np.float32) * h[..., None]
     if st:
         alge = np.clip((_rauschen(31 + b, n, 14, 14) - 0.5) * 2.5, 0, 1) * np.clip(1 - y / 0.3, 0, 1) * 0.25 * st
         a = a * (1 - alge[..., None]) + np.array([74, 84, 48], np.float32) * alge[..., None]
@@ -151,8 +172,15 @@ def blech(st, falz=False):
     wolke = np.clip((_rauschen(54, n, 6, 6) + 0.55 * _rauschen(55, n, 38, 38) - 0.78) * 2.2, 0, 1) * (0.5 + 0.5 * _rauschen(56, n, 200, 200))
     pat = np.clip(0.34 * streif + 0.34 * wolke + 0.06 * _rauschen(57, n, 140, 140), 0, 0.55)
     a = a * (1 - pat[..., None]) + np.array([168, 173, 175], np.float32) * pat[..., None]
-    ro = 135 + 45 * staub / 0.3 + 8 * st + 25 * kr + 70 * pat
-    me = 85.0 * (1 - 0.55 * pat)
+    # Zinkblume (Kristallfelder) und leichter Glanz der Verzinkung; Farbton bleibt Anthrazit
+    pkt = np.random.default_rng(59).uniform(0, n, (420, 2)); yy_, xx_ = np.mgrid[0:n, 0:n]
+    from scipy.spatial import cKDTree
+    q = np.stack([(xx_ + 14 * (_rauschen(58, n, 30, 30) - 0.5)) % n, (yy_ + 14 * (_rauschen(60, n, 30, 30) - 0.5)) % n], -1).reshape(-1, 2)
+    zelle = cKDTree(pkt, boxsize=n).query(q)[1].reshape(n, n)
+    blume = np.random.default_rng(62).uniform(-1, 1, 420)[zelle]
+    a = a * (1 + 0.055 * blume)[..., None]
+    ro = 88 + 14 * blume + 80 * staub / 0.3 + 14 * st + 25 * kr + 80 * pat
+    me = (150.0 - 18 * st) * (1 - 0.55 * pat)
     if st >= 1:
         rost = np.clip((_rauschen(47, n, 96, 96) - (0.93 - 0.035 * st)) * 6, 0, 1) * 0.65
         a = a * (1 - rost[..., None]) + np.array([92, 54, 32], np.float32) * rost[..., None]; ro = ro + 90 * rost; me = me * (1 - rost)
@@ -540,7 +568,8 @@ def baue(k):
         c0 = B.seg[0][1]
         falz(0, c0, (-0.009, -0.005, 0.0), (-0.0004, 0.0021, 0.0028))
         falz(1, c0, (0.0, 0.005, 0.009), (0.0028, 0.0021, -0.0004))
-    elif st < 3:                                                # Stoss: Lasche + stehender Falz + dunkle Schattenfuge
+    elif st < 3 and v != "gerade_b":                            # Stoss alle 2 m: gerade_b bleibt ohne Stehfalz (Wechsel gerade / gerade_b)
+        # Stoss: Lasche + stehender Falz + dunkle Schattenfuge
         falz(0, uj, (-0.022, -0.020, -0.006, -0.004, 0.004, 0.006, 0.020, 0.022), (-0.0004, 0.0016, 0.002, 0.0095, 0.0095, 0.002, 0.0016, -0.0004))
         falz(0, uj + 0.0255, (-0.0025, 0.0, 0.0025), (-0.0002, 0.0007, -0.0002), dunkel=True)
     if not ecke:                                                # Haftbuegel: Blechlaschen um beide Tropfkanten
@@ -548,9 +577,9 @@ def baue(k):
             if luecke and luecke[0] - 0.14 < u < luecke[1] + 0.14: continue
             x = B.pos(0, u, 0, 0)[0]
             for sg in (1, -1):
-                za, zb = sorted((sg * 0.1925, sg * 0.1955)); R.box(MZ, x - 0.012, x + 0.012, 0.452, 0.495, za, zb, ch=0.001, col=False)
+                za, zb = sorted((sg * 0.1935, sg * 0.1955)); R.box(MZ, x - 0.012, x + 0.012, 0.452, 0.4735, za, zb, ch=0.001, col=False)
                 za, zb = sorted((sg * 0.168, sg * 0.1955)); R.box(MZ, x - 0.012, x + 0.012, 0.450, 0.454, za, zb, ch=0.001, col=False)
-                R.tube(MZ, (x, 0.481, sg * 0.195), (x, 0.481, sg * 0.198), 0.0042, segs=8, col=False)
+                R.tube(MZ, (x, 0.468, sg * 0.195), (x, 0.468, sg * 0.1975), 0.0036, segs=8, col=False)
 
     # Endkappe
     ende = {"ende_links": 0.0, "ende_rechts": B.L}.get(v)
@@ -581,7 +610,7 @@ def baue(k):
     else: stellen = [(0, 0.16 * B.L), (0, 0.85 * B.L)]
     for j, (i, u) in enumerate(stellen):
         n = B.seg[i][5]
-        for s, y, vf in ((-0.160, 0.0955, v_leiste), (-0.1935, 0.492, v_blech)):
+        for s, y, vf in ((-0.160, 0.0955, v_leiste), (-0.1855, 0.497, v_blech)):
             if st >= 2 and j == 1 and y < 0.2: continue                 # Schraube fehlt
             if luecke and y > 0.2 and luecke[0] - 0.02 < u < luecke[1] + 0.02: continue
             s2, y2 = vf(u, s, y)
@@ -609,7 +638,7 @@ def baue(k):
             if st == 3 and y0 > 0.4: continue
             E = np.array([p + n * q for p in (a_, b_) for q in (-s, s)])
             R.cols.append(("box", (E[:, 0].min(), E[:, 0].max(), y0, y1, E[:, 2].min(), E[:, 2].max())))
-    glaetten(R, [MB, MF], 24.0 if st >= 2 else 40.0)          # Schadensknicke bleiben hart
+    glaetten(R, [MB, MF], 20.0)                               # Kantungen und Schadensknicke bleiben hart
     glaetten(R, [MZ], 40.0)
     glaetten(R, [bruch()], 55.0)
     if st >= 2: glaetten(R, [MP], 40.0)
