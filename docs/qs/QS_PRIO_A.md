@@ -314,3 +314,24 @@ python tools/neue_bloecke_index.py --nur-zugaenge --lauf-ersetzen
 Offen: verwittert (270) und beschaedigt (3172) liegen ueber 200. Zeichenaufrufe unveraendert (gleiche Materialien). Nur Blender-Vorschau, **kein Spielbild**.
 
 **Pruefpunkte Tageslauf:** 1,4 m und 5 m: Abplatzer unten lesbar, nicht als Zaehne; keine Loecher an Sockelkante und Seitenflaechen (Stahlbeton auch von der Seite und von hinten); in 1 m Hoehe keine helle Linie.
+
+## QS-Lauf 17.12. Nacharbeit 4: Duenne Wandsets Holz/Wellblech, Weltwahl im Shader (Master v19 Kap. 04d/13d)
+
+Weiter nur Muster (Index unveraendert). **Kein Spielbild, keine Note**, Shader noch nie von Godot uebersetzt (nur `dotnet build`: 0 Fehler).
+
+- Neu `game/assets/materials/wandduenn.gdshader`, Zuordnung in `WandsetStein.Anwenden` ueber den Materialnamen `ls_wandduenn_*`. Teilklasse ueber den AO-Wert der ORM-Textur (Brett 0,9 / Blech 0,8 / Sockel 0,7).
+- Holz: je Brett nach Welt eigener Maserungsausschnitt, Spiegelung, Ton; Brettstoesse auf Staendern (0,5-m-Raster) zufaellig; Naegel mit Rostfahne und Luecken (verwittert/beschaedigt/zerstoert) im Shader. Maserung in `p47` weiter und ruhiger, laengs, ohne gemalte Nagelfahnen.
+- Wellblech: Rost, Blechbahnen (0,76 m) und Loecher nach Welt. Tafel geometrisch immer voll: kein Spalt mehr zwischen den Reihen.
+- Sockel: Betonbild richtig abgebildet (vorher auf 12 cm gestaucht = Zackenstreifen), gedeckter, ohne Ankerlochraster, Schmutz nach Welt.
+- Dreiecke: Holz voll heil 1176 -> 216, zerstoert 524; Wellblech voll heil 1644, zerstoert 1884. Flaechen/Zeichenaufrufe je Block unveraendert (6 Seiten-Slots). Keine neuen Texturen im Spiel.
+- Test "Duenne Wandsets: Material ..." in `NeueBloeckeTest` ergaenzt, **nicht gelaufen**.
+- Selbstkontrolle nur mit numpy-Nachbau der Shader-Logik (Frontansicht ohne Licht).
+
+**Pruefpunkte Tageslauf:**
+1. Shader uebersetzt unter Forward+, kein Fehler im Log; Test gruen.
+2. Muster 3x10, 5 m und 20 m: keine Wiederholung je Meter, Maserung laengs, Sockel ruhig; Kamera bewegen: Naegel, Stossfugen und Lochraender flimmern nicht.
+3. Zerstoert: Oeffnung deckt sich etwa mit der Kollision (Mitte offen: Holz ab 2. Brett, Blech Loch um 0,6 m Hoehe, Kollision ist dort groesser als das Blechloch: durchgehbar trotz Blech? pruefen), Loecher auch im Schatten, Rueckseite deckungsgleich.
+4. Lagen `_vorn/_mitte/_hinten` und Ecke (Seitenwand): Muster laeuft wie auf der Front.
+5. GPU-Zeit mit bildschirmfuellender Wand (discard und Rauschen im Pixel-Shader) vorher/nachher.
+
+**Offen:** Loecher sind nur Shader (Treffer/Kollision unveraendert); gesplitterte Holzenden und aufgebogene Blechzungen gibt es nicht mehr; Flickblech-Variante weiter fest gebacken.

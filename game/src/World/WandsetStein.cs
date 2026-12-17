@@ -324,6 +324,27 @@ public static class WandsetStein
         return _glasFeld[key] = feld;
     }
 
+    static readonly Dictionary<ulong, ShaderMaterial> _duenn = new();
+    /// <summary>
+    /// Duenne Wandsets Holz/Wellblech (p47, Material "ls_wandduenn_&lt;art&gt;_&lt;zustand&gt;_t*"): Brettstoesse, Maserungslage, Naegel, Rost und Loecher
+    /// waehlt der Shader nach Weltposition, damit sich nichts je Meter wiederholt.
+    /// </summary>
+    static ShaderMaterial Duenn(BaseMaterial3D bm)
+    {
+        var m = Duenne.Match(bm.ResourceName ?? "");
+        if (!m.Success || bm.AlbedoTexture == null) return null;
+        var key = bm.AlbedoTexture.GetRid().Id;
+        if (_duenn.TryGetValue(key, out var sm) && GodotObject.IsInstanceValid(sm)) return sm;
+        sm = new ShaderMaterial { ResourceName = bm.ResourceName, Shader = GD.Load<Shader>("res://assets/materials/wandduenn.gdshader") };
+        sm.SetShaderParameter("alb", bm.AlbedoTexture);
+        sm.SetShaderParameter("nrm", bm.NormalTexture);
+        sm.SetShaderParameter("orm", bm.RoughnessTexture ?? bm.AOTexture);
+        sm.SetShaderParameter("holz", m.Groups[1].Value == "holz");
+        sm.SetShaderParameter("zustand", System.Array.IndexOf(new[] { "heil", "verwittert", "beschaedigt", "zerstoert" }, m.Groups[2].Value));
+        return _duenn[key] = sm;
+    }
+    static readonly Regex Duenne = new(@"^ls_wandduenn_(holz|wellblech)_(heil|verwittert|beschaedigt|zerstoert)_", RegexOptions.Compiled);
+
     /// <summary>Fensterscheiben (nicht Risse und Scherben) bekommen den Glas-Shader: durchsichtig mit Spiegelung (Lord 16.12. „die fenster sind durchsichtig ?“).</summary>
     static ShaderMaterial Glas(Mesh mesh, int flaeche, BaseMaterial3D bm)
     {
@@ -350,6 +371,7 @@ public static class WandsetStein
             {
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
                 if (Glas(mesh, s, bm) is { } glas) { mi.SetSurfaceOverrideMaterial(s, glas); n++; continue; }
+                if (Duenn(bm) is { } duenn) { mi.SetSurfaceOverrideMaterial(s, duenn); n++; continue; }
                 if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; if (BodenHoehe != null) { var bp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position; mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(bp.X, bp.Z)); } continue; }
                 if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
                 if (PvcWeiss(bm.ResourceName) is { } pvc) { mi.SetSurfaceOverrideMaterial(s, pvc); n++; continue; }

@@ -168,6 +168,21 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (n > 0 && errs.Count == 0, errs.Count == 0 ? $"{n} Scheibenflächen, uv_feld passt" : string.Join(" | ", errs));
         });
+        Try("Dünne Wandsets: Material ls_wandduenn_* bekommt den Welt-Shader (Holz/Wellblech, Zustand)", () =>
+        {
+            var errs = new List<string>();
+            var tex = Godot.ImageTexture.CreateFromImage(Godot.Image.CreateEmpty(4, 4, false, Godot.Image.Format.Rgb8));
+            foreach (var (name, holz, zustand) in new[] { ("ls_wandduenn_holz_heil_t1.seite_pz", true, 0), ("ls_wandduenn_wellblech_zerstoert_t1.seite_nz", false, 3) })
+            {
+                var mesh = new Godot.BoxMesh { Material = new Godot.StandardMaterial3D { ResourceName = name, AlbedoTexture = tex } };
+                var root = new Godot.Node3D(); var mi = new Godot.MeshInstance3D { Mesh = mesh }; root.AddChild(mi);
+                WandsetStein.Anwenden(root);
+                if (mi.GetSurfaceOverrideMaterial(0) is not Godot.ShaderMaterial m || !m.Shader.ResourcePath.EndsWith("wandduenn.gdshader")) errs.Add(name + " ohne Shader");
+                else if (m.GetShaderParameter("holz").AsBool() != holz || m.GetShaderParameter("zustand").AsInt32() != zustand) errs.Add(name + " falsche Werte");
+                root.Free();
+            }
+            return (errs.Count == 0, errs.Count == 0 ? "2 Materialien getauscht" : string.Join(" | ", errs));
+        });
         Try("Neue Blöcke: Lampen haben Leucht-Marker ls_light und braucht_strom, Stahl-/Schwertore braucht_strom (Lord 15.12., Master S21)", () =>
         {
             var errs = new List<string>(); int nl = 0, nt = 0;
