@@ -32,6 +32,30 @@ public static class AusruestungTest
         var ok = new H();
         yield return ("Ausrüstung: Muster vollständig", CharacterWindow.Validate(ok) == null, CharacterWindow.Validate(ok) ?? "6 Kleidung, 5 Waffen, 5 Gürtel, 5 Taschen");
         yield return ("Ausrüstung: fehlender Waffenplatz wird erkannt", CharacterWindow.Validate(new H { Weap = 4 }) != null, "");
+        yield return Verdrahtung();
         yield return ("Ausrüstung: Magazin über Größe wird erkannt", CharacterWindow.Validate(new H { Mags = new[] { new MagView("munition_9x18", 9, 8) } }) != null, "");
+    }
+
+    /// <summary>Verdrahtung im echten Spiel (Bild-QS 17.12.): Taste P öffnet und schließt das Fenster, Inhalt kommt aus Gepäck und Gürtel.</summary>
+    private static (string, bool, string) Verdrahtung()
+    {
+        var exe = OS.GetExecutablePath();
+        var res = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
+        string oldXdg = OS.GetEnvironment("XDG_DATA_HOME");
+        string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ls_ausruestungsprobe");
+        if (OS.GetName() == "Linux") OS.SetEnvironment("XDG_DATA_HOME", tmp);
+        var outp = new Godot.Collections.Array();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        int code = OS.Execute(exe, new[] { "--headless", "--path", res, "--", "--ausruestungsprobe" }, outp, true);
+        if (OS.GetName() == "Linux") { if (string.IsNullOrEmpty(oldXdg)) OS.UnsetEnvironment("XDG_DATA_HOME"); else OS.SetEnvironment("XDG_DATA_HOME", oldXdg); }
+        var text = string.Join("\n", System.Linq.Enumerable.Select(outp, x => x.AsString()));
+        var lines = new List<string>();
+        foreach (var l in text.Split('\n')) { int i = l.IndexOf("AUSRUESTUNGSPROBE "); if (i >= 0) lines.Add(l[(i + 18)..].Trim()); }
+        var fehler = lines.FindAll(l => l.Contains("FEHLER"));
+        string[] pflicht = { "Öffnen mit Taste P: ok", "Pistole belegt: ok", "Nahkampf belegt: ok", "Werkzeug belegt: ok", "Schnellzugriff 6–0", "Magazine: ok", "Werte aus dem Spiel: ok", "Anlegen auf Schnellzugriff 0: ok", "Schließen mit Taste P: ok", "Gegenprobe (ungebundene Taste öffnet nichts): ok" };
+        var fehlt = new List<string>();
+        foreach (var p in pflicht) if (!lines.Exists(l => l.StartsWith(p))) fehlt.Add(p);
+        return ("Ausrüstung: Verdrahtung im echten Spiel (Taste P, Gepäck, Gürtel, Magazine, Schließen)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,
+            $"Ausrüstungsprobe Exit {code} in {sw.Elapsed.TotalSeconds:0} s, {lines.Count} Zeilen" + (fehler.Count > 0 ? "; " + string.Join("; ", fehler).Replace("|", "/") : "") + (fehlt.Count > 0 ? "; fehlt: " + string.Join(", ", fehlt) : ""));
     }
 }
