@@ -132649,7 +132649,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.529
+    0.487
    ],
    "unterkante_y": 0.01,
    "lage": "hinten",
@@ -132823,7 +132823,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.52
+    0.499
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -132997,7 +132997,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.538
+    0.507
    ],
    "unterkante_y": 0.01,
    "lage": "vorn",
@@ -133022,6 +133022,573 @@
     "Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"
    ],
    "textur_quelle": "cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_innentuer_holz_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.533
+   ],
+   "unterkante_y": 0.01,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_innentuer_holz_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.519
+   ],
+   "unterkante_y": 0.01,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "aussen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"
+  },
+  "ls_block_innentuer_holz_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    2.0,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.854
+  },
+  "ls_block_innentuer_holz_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/holztuer_alt/ls_block_innentuer_holz_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.98,
+    1.98,
+    0.537
+   ],
+   "unterkante_y": 0.01,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "innentuer",
+   "bauart": "innentuer_holz_1x2",
+   "remaster_von_alt": true,
+   "oeffnung_licht": [
+    0.844,
+    1.93
+   ],
+   "aufschlag": "innen",
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "alt_masse_m": [
+    1.0,
+    2.055,
+    0.175
+   ],
+   "quellen": [
+    "Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"
+   ],
+   "textur_quelle": "cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)",
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Blatt abgesackt und verkantet, Bretter herausgebrochen"

@@ -18,13 +18,15 @@ from glbbau import Mesh, write_glb
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p60"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
-ARTEN = ["kellertuer", "haustuer"]
+ARTEN = ["kellertuer", "haustuer", "innentuer"]
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 H = 2.0
 
 # Bauart je Tuer: Zargenbreite ZB (Ansicht), Tiefe ZT, Blattdicke FT, Lagen-Mittelpunkt (in der Zelle)
 BAU = {"kellertuer": dict(ZB=0.085, ZT=0.20, FT=0.042, schwelle=0.035, lagen={"mitte": 0.0, "vorn": 0.395, "hinten": -0.395}),
-       "haustuer": dict(ZB=0.075, ZT=0.18, FT=0.052, schwelle=0.02, lagen={"mitte": 0.0, "vorn": 0.405, "hinten": -0.405})}
+       "haustuer": dict(ZB=0.075, ZT=0.18, FT=0.052, schwelle=0.02, lagen={"mitte": 0.0, "vorn": 0.405, "hinten": -0.405}),
+       "innentuer": dict(ZB=0.07, ZT=0.17, FT=0.04, schwelle=0.0, lagen={"mitte": 0.0, "vorn": 0.41, "hinten": -0.41})}
+INNEN_K = 1.83        # oak_veneer_01: Echtmass 1,83 m
 TUER_K = 0.9          # Kachel Haustuer (medieval_wood, dunkelbraun gebeizt wie alt holz_tuer)
 BLATT_K = 0.64        # Kachel Blatt (old_planks_02: 7 Bretter je Kachel -> Brett 0,092 m, 9 Bretter wie das Original)
 FUGE_U = 32 / 2048    # erste Brettfuge im Scan (u), aus der Hoehenkarte
@@ -34,6 +36,8 @@ QUELLE = {
     "kellertuer": dict(alt_masse_m=[1.0, 2.0, 0.22], quellen=["Poly Haven CC0: old_planks_02, weathered_planks, concrete_wall_008, rusty_metal_02, rust_coarse_01"],
                        textur_quelle="cc0:old_planks_02+weathered_planks+concrete_wall_008 (Originalsets holz_alt/holz_scheune/beton, auf Messwerte angeglichen); "
                                      "Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)"),
+    "innentuer": dict(alt_masse_m=[1.0, 2.055, 0.175], quellen=["Poly Haven CC0: oak_veneer_01, metal_plate_02, rusty_metal_02"],
+                      textur_quelle="cc0:oak_veneer_01 (Originalset holz_innen, auf Messwerte angeglichen); Baender/Druecker fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab)"),
     "haustuer": dict(alt_masse_m=[1.0, 2.0, 0.187], quellen=["Poly Haven CC0: medieval_wood, metal_plate_02, rusty_metal_02, rust_coarse_01"],
                      textur_quelle="cc0:medieval_wood (Originalset holz_tuer, dunkelbraun gebeizt, auf Messwerte angeglichen); "
                                    "Beschlag/Schwelle/Briefschlitz fab-angeglichen:rusty_metal_02+metal_plate_02 (Original stahl/alu Fab), Glas eigen")}
@@ -42,6 +46,7 @@ QUELLE = {
 def mats(art, zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
     if art == "haustuer": return mats_haus(st)
+    if art == "innentuer": return mats_innen(st)
     # Messwerte alt (HERKUNFT.md / Albedo-Mittel): holz_alt (83,67,53), holz_scheune (89,54,41), beton (133,125,102)
     blatt_t = [(83, 67, 53), (108, 102, 93), (112, 106, 98)][st]             # verwittert: Altholz vergraut silbrig
     zarge_t = [(89, 54, 41), (112, 80, 66), (116, 88, 74)][st]               # Rotbraun bleicht aus
@@ -67,6 +72,15 @@ def mats_haus(st):
                              rost_von="rust_coarse_01" if st else None, rost=0.15 * st, rost_fein=3, rost_ton=0.6),
                 zink=PH.mat("metal_plate_02", 0.5, name="ls_ht_zink" + sfx, n=256, metal=0.9, grau=0.8, dunkel=1.35 - 0.15 * st, rough_add=0.05 * st),
                 schwelle=PH.mat("metal_plate_02", 1.0, name="ls_ht_schwelle", n=256, metal=0.8, tint=(40, 40, 40)))
+
+
+def mats_innen(st):
+    """Innentuer: Eiche furniert (alt holz_innen = oak_veneer_01, Mittel 121,90,60), Baender/Druecker schwarz, Dichtung schwarz."""
+    t = [(121, 90, 60), (128, 104, 80), (126, 106, 86)][st]; sfx = ["", "_alt", "_kaputt"][st]
+    holz = PH.mat("oak_veneer_01", INNEN_K, name="ls_it_holz" + sfx, n=1024, metal=0.0, tint=t, rough_add=0.05 * st)
+    return dict(holz=holz, zarge=holz,
+                eisen=PH.mat("metal_plate_02", 0.5, name="ls_it_beschlag" + sfx, n=256, metal=0.85, tint=(38, 38, 38), flach=0.4, rough_add=0.1 + 0.08 * st),
+                schwelle=PH.farbe("ls_it_dichtung", (22, 22, 22), rough=0.85))
 
 
 def quer(B, mat, x0, x1, y0, y1, z0, z1, ch=0.003):
@@ -118,6 +132,7 @@ def decal_mats(art, zust, fugen=0, hell=False):
         return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize(n, Image.BICUBIC), np.float32) / 255
     W, Hh = 512, 256; yy = np.linspace(1, 0, Hh)[:, None] * np.ones((1, W))          # v 0 oben -> Bild oben = 0,45 m, unten = Boden
     n1 = rausch((W, Hh), (6, 24)); n2 = rausch((W, Hh), (16, 64)); n3 = rausch((W, Hh), (32, 128))
+    innen = art == "innentuer"
     feucht = np.clip((1 - yy) ** 1.6 * 1.25 * (0.75 + 0.5 * n1) - 0.12, 0, 1) * min(1.0, 0.75 * st)
     xx = np.ones((Hh, 1)) * np.linspace(0, 1, W)[None, :]
     fm = np.exp(-((((xx * fugen) + 0.5) % 1.0 - 0.5) / 0.09) ** 2) if fugen else np.zeros_like(xx)       # in den Fugen hoeher hinauf
@@ -127,7 +142,9 @@ def decal_mats(art, zust, fugen=0, hell=False):
     col = np.zeros((Hh, W, 3), np.float32) + (np.array([96, 92, 80]) if hell else np.array([38, 30, 22]))     # dunkles Holz: Spritzschmutz hell
     col = col * (1 - moos[..., None]) + np.array([66, 84, 34]) * (0.75 + 0.6 * n3[..., None]) * moos[..., None]
     col = col * (1 - faeule[..., None]) + np.array([24, 18, 14]) * faeule[..., None]
-    al = np.clip(np.maximum(feucht * 0.75, np.maximum(moos * 0.95, faeule)), 0, 1)
+    if innen:                                                          # Innenraum: keine Algen, nur Schmutz/Trittspuren am Fuss
+        moos = moos * 0; faeule = faeule * 0.25; col = col * 0 + np.array([64, 54, 44])
+    al = np.clip(np.maximum(feucht * 0.75, np.maximum(moos * 0.95, faeule)), 0, 1) * (0.6 if innen else 1.0)
     def png(c, a):
         bio = io.BytesIO(); Image.fromarray(np.dstack([np.clip(c, 0, 255), a * 255]).astype(np.uint8), "RGBA").save(bio, "PNG"); return bio.getvalue()
     def flach(n):
@@ -138,7 +155,7 @@ def decal_mats(art, zust, fugen=0, hell=False):
     W2, H2 = 64, 256; y2 = np.linspace(0, 1, H2)[:, None]; x2 = np.linspace(-1, 1, W2)[None, :]
     breit = 0.35 + 0.5 * y2; nn = rausch((W2, H2), (4, 16))
     a2 = np.clip(1 - np.abs(x2) / breit, 0, 1) ** 1.5 * np.clip(1 - y2, 0, 1) ** 0.8 * (0.6 + 0.6 * nn) * min(1.0, 0.7 * st)
-    c2 = np.zeros((H2, W2, 3)) + np.array([92, 52, 28])
+    c2 = np.zeros((H2, W2, 3)) + (np.array([44, 36, 30]) if innen else np.array([92, 52, 28]))   # innen: Griffschmutz statt Rost
     lauf = Mat("ls_ht_rostlauf_%s_%s" % (art, zust), "x", custom=(png(c2, np.clip(a2, 0, 1)), nb, ob), metal=0.0, rough=1.0, alpha=1.0); lauf.noatlas = True
     return fuss, lauf
 
@@ -249,6 +266,110 @@ def zarge_haus(M, m, b, zc):
             M.tube(m["eisen"], (x, y, z1), (x, y, z1 + 0.003), 0.0075, segs=7, col=False)
 
 
+_GLAS = {}
+
+
+def glas_mat(zust):
+    """Fensterglas als Aufleger-Textur (UV 0..1 je Scheibe): dunkel spiegelnd, gruenlicher Rand, Staub-/Regenschlieren, Schmutz in den
+    Kittfalz-Ecken, Fliegendreck und ein Spinnweb in einer Ecke. Eigen (prozedural), Alpha-Blend."""
+    if zust in _GLAS: return _GLAS[zust]
+    from PIL import Image, ImageDraw, ImageFilter
+    import io
+    from glbbau import Mat
+    st = {"heil": 0.0, "verwittert": 1.0, "beschaedigt": 1.1, "zerstoert": 1.3}[zust]; rng = np.random.default_rng(zlib.crc32(("glas" + zust).encode()))
+    N = 512; yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
+    def rausch(cells, n=N):
+        r = rng.random(cells).astype(np.float32)
+        return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255
+    rand = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))
+    col = np.zeros((N, N, 3), np.float32) + np.array([12, 16, 17]); al = np.full((N, N), 0.93, np.float32)
+    gr = np.clip(1 - rand / 0.03, 0, 1); col = col * (1 - gr[..., None]) + np.array([40, 62, 52]) * gr[..., None]; al = np.maximum(al, 0.8 * gr)
+    # Staubschleier + Regenschlieren (senkrecht, von oben nach unten auslaufend)
+    staub = np.clip(rausch((6, 6)) * 0.6 + rausch((24, 24)) * 0.4 - 0.35, 0, 1) * (0.24 + 0.26 * st)
+    streif = np.tile(rng.random(28)[None, :], (N, 1))
+    streif = np.asarray(Image.fromarray((streif * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
+    lauf = np.clip((streif - 0.7) * 3.0, 0, 1) * np.clip(yy * 1.3, 0, 1) * (0.5 + 0.5 * rausch((8, 32))) * (0.22 + 0.3 * st)
+    hell = np.clip(staub + lauf, 0, 1)
+    col = col * (1 - hell[..., None]) + np.array([104, 100, 90]) * hell[..., None]; al = np.clip(al + 0.22 * hell, 0, 1)
+    # Schmutz in den Ecken des Kittfalzes
+    ecke = np.zeros((N, N), np.float32)
+    for cx, cy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        ecke = np.maximum(ecke, np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * 0.085 ** 2))))
+    ecke = np.clip(ecke * (0.6 + 0.6 * rausch((30, 30))) - 0.15, 0, 1) * (0.7 + 0.3 * st)
+    col = col * (1 - ecke[..., None]) + np.array([58, 48, 36]) * ecke[..., None]; al = np.clip(al + 0.3 * ecke, 0, 1)
+    im = Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA"); d = ImageDraw.Draw(im)
+    for _ in range(int(40 + 60 * st)):                                    # Fliegendreck
+        x, y = rng.uniform(0.05, 0.95) * N, rng.uniform(0.05, 0.95) * N; r = rng.uniform(0.6, 1.6)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(30, 26, 20, 240))
+    cx, cy = (0.0, 0.0) if rng.random() < 0.5 else (N, 0.0)              # Spinnweb in einer oberen Ecke
+    sx = 1 if cx == 0 else -1; L = N * rng.uniform(0.22, 0.32)
+    rays = [math.radians(a) for a in np.linspace(5, 85, 7)]
+    ends = [(cx + sx * L * math.cos(a), cy + L * math.sin(a)) for a in rays]
+    for e in ends: d.line((cx, cy, e[0], e[1]), fill=(215, 215, 208, 190), width=2)
+    for k in range(1, 7):
+        f = k / 7.0; pts = [(cx + (e[0] - cx) * f * rng.uniform(0.92, 1.05), cy + (e[1] - cy) * f * rng.uniform(0.92, 1.05)) for e in ends]
+        d.line(pts, fill=(215, 215, 208, 160), width=2)
+    bio = io.BytesIO(); im.save(bio, "PNG")
+    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG")
+    rau = np.clip(55 + 110 * hell[::8, ::8] + 40 * st, 0, 255)                     # Schmutz/Schlieren matter als das blanke Glas
+    b1 = io.BytesIO(); Image.fromarray(np.dstack([np.full_like(rau, 255), rau, np.zeros_like(rau)]).astype(np.uint8)).save(b1, "JPEG")
+    g = Mat("ls_ht_glas_%s" % zust, "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
+    _GLAS[zust] = g
+    return g
+
+
+def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
+    """Scheibe als Flaeche (UV 0..1). beschaedigt: Loch mit radialen Rissen, spitze Scherben im Rahmen, Spruenge ueber die Restflaeche;
+    zerstoert: nur Scherbenreste am Rahmen."""
+    uv = lambda x, y: ((x - xa) / (xb - xa), 1 - (y - ya) / (yb - ya))
+    def flaeche(pts, dz=0.0, tilt=0.0):
+        c = np.mean(pts, axis=0)
+        for p, q in zip(pts, pts[1:] + pts[:1]):
+            P = [(c[0], c[1]), p, q]; Z = [z + dz + tilt * (pp[1] - c[1]) for pp in P]
+            B.tri(mat, (P[0][0], P[0][1], Z[0]), (P[1][0], P[1][1], Z[1]), (P[2][0], P[2][1], Z[2]), hint=np.array([0, 0, 1.0]), uvs=[uv(*P[0]), uv(*p), uv(*q)])
+    if zust in ("heil", "verwittert"):
+        flaeche([(xa, ya), (xb, ya), (xb, yb), (xa, yb)]); return
+    cx, cy = rng.uniform(xa + 0.3 * (xb - xa), xb - 0.3 * (xb - xa)), rng.uniform(ya + 0.3 * (yb - ya), yb - 0.35 * (yb - ya))
+    nr = int(rng.integers(7, 10)); angs = np.sort(rng.uniform(0, 2 * math.pi, nr))
+    def rand_pt(a):                                           # Strahl vom Bruchzentrum zum Scheibenrand
+        dx, dy = math.cos(a), math.sin(a); ts = []
+        if dx: ts += [t for t in ((xa - cx) / dx, (xb - cx) / dx) if t > 0]
+        if dy: ts += [t for t in ((ya - cy) / dy, (yb - cy) / dy) if t > 0]
+        t = min(ts); return (cx + dx * t, cy + dy * t)
+    ecken = [(xa, ya), (xb, ya), (xb, yb), (xa, yb)]
+    def ang(p): return math.atan2(p[1] - cy, p[0] - cx) % (2 * math.pi)
+    lochr = rng.uniform(0.05, 0.09) if zust == "beschaedigt" else 1.0
+    for i in range(nr):
+        a0, a1 = angs[i], angs[(i + 1) % nr] + (2 * math.pi if i == nr - 1 else 0)
+        if zust == "beschaedigt" and rng.random() < 0.3: continue              # ganze Scherbe fehlt
+        r0 = lochr * rng.uniform(0.7, 1.5); r1 = lochr * rng.uniform(0.7, 1.5)
+        if zust == "zerstoert":                                             # nur Reste am Rahmen: innere Spitze weit draussen
+            p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
+            f0, f1 = rng.uniform(0.55, 0.85), rng.uniform(0.55, 0.85)
+            i0 = (cx + (p0[0] - cx) * f0, cy + (p0[1] - cy) * f0); i1 = (cx + (p1[0] - cx) * f1, cy + (p1[1] - cy) * f1)
+        else:
+            i0 = (cx + math.cos(a0) * r0, cy + math.sin(a0) * r0); i1 = (cx + math.cos(a1) * r1, cy + math.sin(a1) * r1)
+            p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
+        am = (a0 + a1) / 2; spitze = (cx + math.cos(am) * lochr * rng.uniform(0.3, 0.9), cy + math.sin(am) * lochr * rng.uniform(0.3, 0.9)) if zust == "beschaedigt" else None
+        zw = [e for e in ecken if a0 < (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi) < a1]
+        zw.sort(key=lambda e: (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi))
+        poly = [i0, p0] + zw + [p1, i1] + ([spitze] if spitze else [])
+        c = np.mean(poly, axis=0); poly = [(c[0] + (p[0] - c[0]) * 0.985, c[1] + (p[1] - c[1]) * 0.985) for p in poly]        # Rissfuge
+        if zust == "beschaedigt" and rng.random() < 0.5:                    # Sprung ueber die Restflaeche: Scherbe nochmals geteilt
+            k = len(poly) // 2; flaeche(poly[:k + 1], dz=rng.uniform(-0.001, 0.001), tilt=rng.uniform(-0.01, 0.01)); flaeche([poly[0]] + poly[k:], dz=rng.uniform(-0.001, 0.001))
+        else:
+            flaeche(poly, dz=rng.uniform(-0.0012, 0.0012), tilt=rng.uniform(-0.012, 0.012))
+
+
+def scherben_boden(M, mat, x0, x1, z0, z1, rng):
+    """Ein paar Glasscherben flach am Boden (in der Zelle)."""
+    for _ in range(int(rng.integers(8, 13))):
+        x, zz = rng.uniform(x0, x1), rng.uniform(z0, z1); r = rng.uniform(0.04, 0.09); a = rng.uniform(0, 6.28); hy = [rng.uniform(0.003, 0.018) for _ in range(3)]
+        pts = [(x + r * rng.uniform(0.5, 1.0) * math.cos(a + k * 2.1), zz + r * rng.uniform(0.5, 1.0) * math.sin(a + k * 2.1)) for k in range(3)]
+        M.tri(mat, (pts[0][0], hy[0], pts[0][1]), (pts[1][0], hy[1], pts[1][1]), (pts[2][0], hy[2], pts[2][1]), hint=np.array([0, 1.0, 0]),
+              uvs=[(0.004, 0.40), (0.02, 0.45), (0.004, 0.50)])            # gruenlicher Rand = Bruchkante sichtbar
+
+
 def blatt_haus(m, b, zust, rng):
     """Haustuer-Blatt (alt welle4): Rahmen aus Friesen, oben zweigeteiltes Fenster mit Sprosse, darunter zwei Querbretter (alter offener
     Schlitz geschlossen), unten Fuellung aus schmalen senkrechten Brettern, Briefschlitz Zink, Langschild-Druecker schwarz."""
@@ -266,21 +387,7 @@ def blatt_haus(m, b, zust, rng):
     for i, (xa, xb) in enumerate(((F, xm - 0.018), (xm + 0.018, bw - F))):
         for (ax0, ax1, ay0, ay1) in ((xa, xb, gy0, gy0 + 0.02), (xa, xb, gy1 - 0.02, gy1), (xa, xa + 0.02, gy0, gy1), (xb - 0.02, xb, gy0, gy1)):
             B.box(h, ax0, ax1, ay0, ay1, 0.006, z1 - 0.008, ch=0.002, col=False)
-        if i in kaputt:                                         # Scherben: Restzacken im Falz, Mitte fehlt
-            for (cx, cy) in ((xa + 0.02, gy0 + 0.02), (xb - 0.02, gy0 + 0.02), (xa + 0.02, gy1 - 0.02), (xb - 0.02, gy1 - 0.02)):
-                sx = 1 if cx < (xa + xb) / 2 else -1; sy = 1 if cy < (gy0 + gy1) / 2 else -1
-                a_, c_ = rng.uniform(0.04, 0.2), rng.uniform(0.05, 0.3)          # gezackte Restscherbe: Faecher vom Eck ueber 3 Zacken
-                pts = [(cx + sx * a_, cy)]
-                for t in (0.3, 0.55, 0.8):
-                    r_ = rng.uniform(0.35, 1.05)
-                    pts.append((cx + sx * a_ * (1 - t) * r_, cy + sy * c_ * t * r_))
-                pts.append((cx, cy + sy * c_))
-                for p, q in zip(pts[:-1], pts[1:]):
-                    B.tri(m["glas"], (cx, cy, 0.0), (p[0], p[1], 0.0), (q[0], q[1], 0.0), hint=np.array([0, 0, 1.0]))
-            if zust == "beschaedigt":                            # halbe Scheibe steckt noch
-                B.tri(m["glas"], (xa + 0.02, gy0 + 0.02, 0.0), (xb - 0.02, gy0 + 0.02, 0.0), (xa + 0.02, gy0 + rng.uniform(0.25, 0.4), 0.0), hint=np.array([0, 0, 1.0]))
-        else:
-            B.box(m["glas"], xa + 0.012, xb - 0.012, gy0 + 0.012, gy1 - 0.012, -0.003, 0.003, ch=0.0, col=False)
+        scheibe(B, glas_mat(zust), xa + 0.012, xb - 0.012, gy0 + 0.012, gy1 - 0.012, 0.0, zust if i in kaputt else ("verwittert" if zust != "heil" else "heil"), rng)
     # Fuellung: schmale senkrechte Bretter, zurueckgesetzt
     nb = 9; px0, px1 = F, bw - F; w_ = (px1 - px0) / nb; fy0, fy1 = y0 + 0.12, 1.10
     loch = {}
@@ -317,6 +424,96 @@ def blatt_haus(m, b, zust, rng):
     return B, bw
 
 
+def zarge_innen(M, m, b, zc):
+    """Innentuer-Zarge (Futter + Bekleidung vorn und hinten, alt 2,055 hoch -> in die Zelle), Dichtung schwarz im Falz, Schrauben."""
+    ZB, ZT = b["ZB"], b["ZT"]; z0, z1 = zc - ZT / 2, zc + ZT / 2; BK = 0.014
+    for x0 in (-0.5 + 0.012, 0.5 - ZB):
+        M.box(m["zarge"], x0, x0 + ZB - 0.012, 0.0, H - ZB, z0 + BK, z1 - BK, ch=0.003)
+    quer(M, m["zarge"], -0.5 + 0.012, 0.5 - 0.012, H - ZB, H - 0.012, z0 + BK, z1 - BK, ch=0.003)
+    for zz0, zz1 in ((z1 - BK, z1), (z0, z0 + BK)):                    # Bekleidung (Zierleiste) beidseitig, Gehrung oben
+        for x0, x1 in ((-0.5, -0.5 + ZB), (0.5 - ZB, 0.5)):
+            M.box(m["zarge"], x0, x1, 0.0, H - ZB, zz0, zz1, ch=0.004, col=False)
+        quer(M, m["zarge"], -0.5, 0.5, H - ZB, H, zz0, zz1, ch=0.004)
+    za0, za1 = zc - b["FT"] / 2 - 0.022, zc - b["FT"] / 2 - 0.004
+    for x0, x1 in ((-0.5 + ZB, -0.5 + ZB + 0.018), (0.5 - ZB - 0.018, 0.5 - ZB)):
+        M.box(m["zarge"], x0, x1, 0.0, H - ZB, za0, za1, ch=0.002, col=False)
+        M.box(m["schwelle"], x0 - 0.004 if x0 < 0 else x0, x1 if x0 < 0 else x1 + 0.004, 0.0, H - ZB, za1, za1 + 0.006, ch=0.0, col=False)
+    M.box(m["zarge"], -0.5 + ZB, 0.5 - ZB, H - ZB - 0.018, H - ZB, za0, za1, ch=0.002, col=False)
+    M.box(m["schwelle"], -0.5 + ZB, 0.5 - ZB, H - ZB - 0.022, H - ZB - 0.018, za1, za1 + 0.006, ch=0.0, col=False)
+    for x in (-0.5 + ZB / 2, 0.5 - ZB / 2):
+        for y in (0.3, 1.0, 1.75):
+            M.tube(m["eisen"], (x, y, z1), (x, y, z1 + 0.002), 0.0055, segs=7, col=False)
+
+
+def blatt_innen(m, b, zust, rng):
+    """Innentuer-Blatt (alt welle_5): zwei Fuellungen mit Profilrahmen, Friese mit richtiger Faserrichtung, Aufsatzbaender schwarz,
+    Rosettendruecker + Schluesselrosette schwarz."""
+    FT = b["FT"]; bw = 1.0 - 2 * b["ZB"] - 0.006; y0, y1 = 0.008, H - b["ZB"] - 0.004
+    B = Mesh(); h = m["holz"]; F = 0.12; z0, z1 = -FT / 2, FT / 2
+    B.box(h, 0.0, F, y0, y1, z0, z1, ch=0.003, col=False); B.box(h, bw - F, bw, y0, y1, z0, z1, ch=0.003, col=False)
+    quer(B, h, F, bw - F, y1 - F, y1, z0, z1); quer(B, h, F, bw - F, y0, y0 + 0.2, z0, z1); quer(B, h, F, bw - F, 0.98, 1.22, z0, z1)
+    felder = [(y0 + 0.2, 0.98), (1.22, y1 - F)]
+    loch = None
+    if zust == "beschaedigt": loch = (0, rng.uniform(0.25, 0.45), rng.uniform(0.15, 0.25))      # Faustloch untere Fuellung
+    if zust == "zerstoert": loch = (0, 0.0, 1.0)                                               # untere Fuellung herausgetreten
+    for i, (fy0, fy1) in enumerate(felder):
+        fx0, fx1 = F, bw - F; zf0, zf1 = -0.008, 0.008                 # Fuellung duenner, zurueckgesetzt
+        if loch and loch[0] == i:
+            if loch[2] >= 1.0:
+                for (xa, xb, ya, yb) in ((fx0, fx0 + 0.05, fy0, fy1), (fx1 - 0.07, fx1, fy0, fy0 + 0.35)):
+                    B.box(h, xa, xb, ya, yb, zf0, zf1, ch=0.001, col=False)
+                splitter(B, h, fx0 + 0.05, fx0 + 0.14, fy0 + 0.02, 1, 0.016, rng, n=3)
+                splitter(B, h, fx1 - 0.16, fx1 - 0.07, fy1 - 0.02, -1, 0.016, rng, n=3)
+            else:
+                # Faustloch: ausgefranster Umriss aus schmalen Streifen (Furnier reisst laengs der Faser), Spaene nach innen gebogen
+                cx = fx0 + (fx1 - fx0) * rng.uniform(0.38, 0.55); cy = fy0 + loch[1] + loch[2] / 2
+                rx, ry = rng.uniform(0.08, 0.11), loch[2] / 2 + 0.02; ns = 40; sw = (fx1 - fx0) / ns
+                wa = np.convolve(rng.normal(0, 1, ns + 6), np.ones(4) / 4, 'valid')[:ns + 3]; wb = np.convolve(rng.normal(0, 1, ns + 6), np.ones(4) / 4, 'valid')[:ns + 3]
+                for j in range(ns):
+                    xa = fx0 + j * sw; xm_ = xa + sw / 2; u = (xm_ - cx) / rx
+                    if abs(u) >= 1.0:
+                        B.box(h, xa, xa + sw, fy0, fy1, zf0, zf1, ch=0.0, col=False); continue
+                    hh = ry * math.sqrt(1 - u * u)
+                    sp = lambda: (0.35 if rng.random() < 0.12 else 0.0)
+                    ya = cy - hh * (1 + 0.28 * wa[j] + sp()) - 0.012; yb = cy + hh * (1 + 0.28 * wb[j] + sp()) + 0.012
+                    B.box(h, xa, xa + sw, fy0, ya, zf0, zf1, ch=0.0, col=False); B.box(h, xa, xa + sw, yb, fy1, zf0, zf1, ch=0.0, col=False)
+                    for (yk, sg_) in ((ya, 1), (yb, -1)):
+                        if rng.random() < 0.55:
+                            L = rng.uniform(0.015, 0.06); mk = B.mark()
+                            B.box(h, xa + 0.001, xa + sw - 0.001, 0.0 if sg_ > 0 else -L, L if sg_ > 0 else 0.0, -0.003, 0.003, ch=0.0, col=False)
+                            kn = -sg_ * rng.uniform(0.2, 0.9)
+                            R = np.array([[1, 0, 0], [0, math.cos(kn), math.sin(kn)], [0, -math.sin(kn), math.cos(kn)]])
+                            B.xform(mk, R, (0.0, yk + (0.0 if sg_ > 0 else 0.0), 0.0))
+        else:
+            B.box(h, fx0, fx1, fy0, fy1, zf0, zf1, ch=0.002, col=False)
+        for sg in (1, -1):                                              # Profilleiste (Kehlstoss) um die Fuellung, beidseitig
+            zz = (zf1, z1 - 0.004) if sg > 0 else (z0 + 0.004, zf0)
+            L = 0.016
+            B.box(h, fx0, fx1, fy0, fy0 + L, *zz, ch=0.004, col=False); B.box(h, fx0, fx1, fy1 - L, fy1, *zz, ch=0.004, col=False)
+            B.box(h, fx0, fx0 + L, fy0, fy1, *zz, ch=0.004, col=False); B.box(h, fx1 - L, fx1, fy0, fy1, *zz, ch=0.004, col=False)
+    # Aufsatzbaender (Bandseite links, auf der Aussenseite sichtbar wie alt)
+    for yb_ in (1.62, 0.32):
+        B.box(m["eisen"], 0.012, 0.052, yb_ - 0.04, yb_ + 0.04, z1, z1 + 0.004, ch=0.002, col=False)
+        B.tube(m["eisen"], (0.004, yb_ - 0.045, z1 + 0.006), (0.004, yb_ + 0.045, z1 + 0.006), 0.009, segs=10, col=False)
+        for (dx, dy) in ((0.022, -0.022), (0.042, -0.022), (0.022, 0.022), (0.042, 0.022)):
+            B.tube(m["eisen"], (dx, yb_ + dy, z1 + 0.004), (dx, yb_ + dy, z1 + 0.006), 0.004, segs=6, col=False)
+    # Rosettendruecker + Schluesselrosette (aussen + innen)
+    xd = bw - 0.06
+    for sg in (1, -1):
+        zz = z1 if sg > 0 else z0
+        B.tube(m["eisen"], (xd, 1.06, zz), (xd, 1.06, zz + sg * 0.01), 0.026, segs=14, col=False)
+        B.tube(m["eisen"], (xd, 1.06, zz + sg * 0.01), (xd, 1.06, zz + sg * 0.055), 0.009, segs=10, col=False)
+        B.tube(m["eisen"], (xd, 1.06, zz + sg * 0.055), (xd - 0.13, 1.06, zz + sg * 0.06), 0.0095, segs=10, col=False)
+        B.tube(m["eisen"], (xd, 0.95, zz), (xd, 0.95, zz + sg * 0.008), 0.02, segs=14, col=False)
+        B.box(m["schwelle"], xd - 0.003, xd + 0.003, 0.94, 0.958, zz + sg * 0.008 if sg > 0 else zz - 0.0085, zz + 0.0085 if sg > 0 else zz + sg * 0.008, ch=0.0, col=False)
+    if zust != "heil":
+        fuss, lauf = decal_mats("innentuer", zust)
+        aufleger(B, fuss, 0.0, bw, y0, y0 + 0.35, z1 + 0.0025)
+        aufleger(B, lauf, xd - 0.11, xd + 0.03, 0.9, 1.16, z1 + 0.0025)
+    B.cols.append(("box", (0.0, bw, y0, y1, z0, z1)))
+    return B, bw
+
+
 def name(art, lage, zust, grund=False):
     base = "ls_block_%s_holz_1x2" % art
     if grund: return base
@@ -338,7 +535,11 @@ def baue(art, lage, zust, out, grund=False):
     rng = np.random.default_rng(zlib.crc32(repr((art, lage, zust)).encode()))
     m = mats(art, zust); M = Mesh()
     if art == "haustuer": zarge_haus(M, m, b, zc); B, bw = blatt_haus(m, b, zust, rng)
+    elif art == "innentuer": zarge_innen(M, m, b, zc); B, bw = blatt_innen(m, b, zust, rng)
     else: zarge(M, m, b, zc, rng); B, bw = blatt(m, b, zust, rng)
+    if art == "haustuer" and zust == "zerstoert":
+        d_ = 1.0 if zc < -0.01 else -1.0
+        scherben_boden(M, glas_mat(zust), -0.35, 0.35, *sorted((zc + d_ * 0.05, zc + d_ * 0.3)), rng)
     zfl = zc + 0.0                                    # Blatt vor dem Falz
     xb = -0.5 + b["ZB"] + 0.003
     # Schliesskloben auf der Zarge rechts, nimmt die Riegelstange auf
