@@ -70,9 +70,14 @@ public sealed class Landscape
     public readonly bool SoftRim;
     public const float SoftRimWidth = 384f;
 
-    public Landscape(ulong seedHash, float size, bool softRim = false)
+    /// <summary>ab ls-gen-3.3: Hangbegrenzung. Kein Hang wird steiler als SlopeBaseDeg bis SlopeBaseDeg + SlopeMountainDeg (Flachland bis Hochgebirge) im 8-m-Raster;
+    /// die Erosion arbeitet damit, statt nachträglich Wände abzuschneiden (Lord 17.12.: Geländewände mit 60–80° darf es in keiner Welt geben).</summary>
+    public readonly bool SlopeLimit;
+    public const float SlopeBaseDeg = 27f, SlopeMountainDeg = 9f;
+
+    public Landscape(ulong seedHash, float size, bool softRim = false, bool slopeLimit = false)
     {
-        SoftRim = softRim;
+        SoftRim = softRim; SlopeLimit = slopeLimit;
         Seed = Rng.Mix(seedHash, 0x1A4D5CA9E);
         Size = size; Half = size * 0.5f;
         M = (int)(size / C) + 1;
@@ -99,8 +104,10 @@ public sealed class Landscape
             Hydrology();
             StreamPower();
             if (it % 3 == 2) Talus(1);
+            if (SlopeLimit) Relax(it == Iterations - 1 ? 300 : 4);
         }
         Diffuse(2);
+        if (SlopeLimit) Relax(400);
         Hydrology();
         FindLakes();
         TraceRivers();
@@ -409,6 +416,48 @@ public sealed class Landscape
         }
     }
 
+    /// <summary>ab 3.3: überschüssiges Gefälle über der Grenzneigung zwischen Nachbarzellen verteilen (Masse bleibt erhalten, Kuppen runden, Fuß füllt sich).
+    /// Grenzwinkel wächst mit dem Gebirgsanteil, dazu ein wenig Rauschen, damit die Böschung nicht gleichmäßig wirkt.</summary>
+    float[] _relaxTan;
+    void Relax(int passes)
+    {
+        if (_relaxTan == null)
+        {
+            _relaxTan = new float[M * M];
+            Parallel.For(0, M, j => { for (int i = 0; i < M; i++)
+            {
+                float rough = 0.94f + 0.12f * _detail.Get(i * C * 0.004f + 7f, j * C * 0.004f - 3f);
+                _relaxTan[j * M + i] = MathF.Tan((SlopeBaseDeg + SlopeMountainDeg * Mountain[j * M + i]) * rough * (MathF.PI / 180f)) * C;
+            } });
+        }
+        for (int p = 0; p < passes; p++)
+        {
+            float worst = 0f;
+            for (int jj = 1; jj < M - 1; jj++)
+            {
+                int j = (p & 1) == 0 ? jj : M - 1 - jj;
+                for (int ii = 1; ii < M - 1; ii++)
+                {
+                    int i = (p & 1) == 0 ? ii : M - 1 - ii;
+                    int c = j * M + i;
+                    float tan = _relaxTan[c] / C;
+                    for (int k = 0; k < 8; k++)
+                    {
+                        int nc = (j + DJ[k]) * M + i + DI[k];
+                        float diff = H[c] - H[nc] - tan * C * DL[k];
+                        if (diff > 0f) { H[c] -= diff * 0.5f; H[nc] += diff * 0.5f; worst = MathF.Max(worst, diff); }
+                        else
+                        {
+                            diff = H[nc] - H[c] - tan * C * DL[k];
+                            if (diff > 0f) { H[nc] -= diff * 0.5f; H[c] += diff * 0.5f; worst = MathF.Max(worst, diff); }
+                        }
+                    }
+                }
+            }
+            if (worst < 0.25f) break;
+        }
+    }
+
     // ───────── Seen ─────────
 
     void FindLakes()
@@ -587,6 +636,19 @@ public sealed class Landscape
                 H[c] = h2; Mountain[c] *= 1f - t;
             }
         });
+        if (SlopeLimit)
+        {
+            // ab 3.3: das Überblenden von Gebirge in die Grundebene darf keine Wand ergeben; Hangbegrenzung nochmals, Wasser und Flussspiegel gehen mit
+            var before = (float[])H.Clone();
+            Relax(400);
+            for (int c = 0; c < H.Length; c++) { float dh = H[c] - before[c]; if (dh != 0f) Fill[c] += dh; }
+            foreach (var rp in Rivers)
+            {
+                for (int k = 0; k < rp.X.Count; k++)
+                    if (T(rp.X[k], rp.Z[k]) > 0) rp.Level[k] += Sample(H, rp.X[k], rp.Z[k]) - Sample(before, rp.X[k], rp.Z[k]);
+                for (int k = 1; k < rp.X.Count; k++) rp.Level[k] = MathF.Min(rp.Level[k], rp.Level[k - 1]);
+            }
+        }
         // Seen im Randstreifen: Spiegel nie über dem neuen Ufer (sonst läuft die Wasserfläche über flaches Land), trockene Zellen fallen heraus
         foreach (var lk in Lakes)
         {
@@ -625,6 +687,13 @@ public sealed class Landscape
             float maxD = 0;
             foreach (int c in lk.Cells) { Fill[c] = lk.Level; maxD = MathF.Max(maxD, lk.Level - H[c]); }
             lk.MaxDepth = maxD; lk.AreaM2 = lk.Cells.Count * C * C;
+        }
+        if (SlopeLimit)
+        {
+            // ab 3.3: Ufer, die der Seenabgleich hochgezogen hat, dürfen ebenfalls keine Stufe bilden
+            var before = (float[])H.Clone();
+            Relax(400);
+            for (int c = 0; c < H.Length; c++) { float dh = H[c] - before[c]; if (dh != 0f) Fill[c] = LakeOf[c] >= 0 ? MathF.Max(Fill[c], H[c]) : Fill[c] + dh; }
         }
     }
 
