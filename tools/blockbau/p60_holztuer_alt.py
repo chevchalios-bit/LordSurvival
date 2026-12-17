@@ -18,18 +18,21 @@ from glbbau import Mesh, write_glb
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/p60"
 def _arg(i, alle): return sys.argv[i].split(",") if len(sys.argv) > i and sys.argv[i] else alle
-ARTEN = ["kellertuer"]
+ARTEN = ["kellertuer"]          # haustuer in Arbeit
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 H = 2.0
 
 # Bauart je Tuer: Zargenbreite ZB (Ansicht), Tiefe ZT, Blattdicke FT, Lagen-Mittelpunkt (in der Zelle)
-BAU = {"kellertuer": dict(ZB=0.085, ZT=0.20, FT=0.042, schwelle=0.035, lagen={"mitte": 0.0, "vorn": 0.395, "hinten": -0.395})}
-BLATT_K = 0.85        # Kachel Blatt (old_planks_02: 7 Bretter je Kachel -> Brett 0,121 m wie alt)
+BAU = {"kellertuer": dict(ZB=0.085, ZT=0.20, FT=0.042, schwelle=0.035, lagen={"mitte": 0.0, "vorn": 0.395, "hinten": -0.395}),
+       "haustuer": dict(ZB=0.075, ZT=0.18, FT=0.052, schwelle=0.02, lagen={"mitte": 0.0, "vorn": 0.405, "hinten": -0.405})}
+TUER_K = 0.7          # Kachel Haustuer (medieval_wood, dunkelbraun gebeizt wie alt holz_tuer)
+BLATT_K = 0.64        # Kachel Blatt (old_planks_02: 7 Bretter je Kachel -> Brett 0,092 m, 9 Bretter wie das Original)
 FUGE_U = 32 / 2048    # erste Brettfuge im Scan (u), aus der Hoehenkarte
 
 
 def mats(art, zust):
     st = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}[zust]
+    if art == "haustuer": return mats_haus(st)
     # Messwerte alt (HERKUNFT.md / Albedo-Mittel): holz_alt (83,67,53), holz_scheune (89,54,41), beton (133,125,102)
     blatt_t = [(83, 67, 53), (108, 102, 93), (112, 106, 98)][st]             # verwittert: Altholz vergraut silbrig
     zarge_t = [(89, 54, 41), (112, 80, 66), (116, 88, 74)][st]               # Rotbraun bleicht aus
@@ -42,6 +45,25 @@ def mats(art, zust):
         eisen=PH.mat("rusty_metal_02", 0.6, name="ls_kt_eisen" + sfx, n=256, metal=0.6, tint=(34, 33, 32), flach=0.55 - 0.2 * min(st, 1), rough_add=0.15,
                      rost_von="rust_coarse_01" if st else None, rost=0.2 * st, rost_fein=3, rost_ton=0.6),
     )
+
+
+def mats_haus(st):
+    """Haustuer: alles holz_tuer = medieval_wood dunkelbraun gebeizt (alt Mittel 86,58,38); Beschlag/Schwelle schwarz (alt Fab stahl/alu),
+    Briefschlitz Zink (alt Fab alu -> metal_plate_02 hell), Glas dunkel mit Kratzern."""
+    holz_t = [(86, 58, 38), (104, 80, 60), (110, 88, 70)][st]; sfx = ["", "_alt", "_kaputt"][st]
+    holz = PH.mat("medieval_wood", TUER_K, name="ls_ht_holz" + sfx, n=1024, metal=0.0, tint=holz_t, rough_add=0.06 * st)
+    glas = PH.farbe("ls_ht_glas" + sfx, (58, 66, 70) if st == 0 else (74, 78, 74), rough=0.08 + 0.2 * st); glas.alpha = 0.62 + 0.1 * st; glas.double = True
+    return dict(holz=holz, quer=holz, zarge=holz, glas=glas,
+                eisen=PH.mat("rusty_metal_02", 0.6, name="ls_ht_eisen" + sfx, n=256, metal=0.6, tint=(36, 35, 34), flach=0.6 - 0.2 * min(st, 1), rough_add=0.12,
+                             rost_von="rust_coarse_01" if st else None, rost=0.15 * st, rost_fein=3, rost_ton=0.6),
+                zink=PH.mat("metal_plate_02", 0.5, name="ls_ht_zink" + sfx, n=256, metal=0.9, grau=0.8, dunkel=0.95 - 0.1 * st, rough_add=0.05 * st),
+                schwelle=PH.mat("metal_plate_02", 1.0, name="ls_ht_schwelle", n=256, metal=0.8, tint=(40, 40, 40)))
+
+
+def quer(B, mat, x0, x1, y0, y1, z0, z1, ch=0.003):
+    """Waagerechtes Holzteil mit Laengsmaserung (senkrecht bauen und drehen)."""
+    L, h = x1 - x0, y1 - y0; mk = B.mark(); B.box(mat, 0.3 - h / 2, 0.3 + h / 2, 0.1, 0.1 + L, z0, z1, ch=ch, col=False)
+    B.xform(mk, None, (-0.3, -0.1 - L / 2, 0.0)); B.xform(mk, np.array([[0.0, -1, 0], [1, 0, 0], [0, 0, 1]]), ((x0 + x1) / 2, (y0 + y1) / 2, 0.0))
 
 
 def ring(B, mat, c, R, r, n=14, ebene="xy"):
@@ -75,50 +97,121 @@ def zarge(M, m, b, zc, rng):
             M.tube(m["eisen"], (x, yy, z1), (x, yy, z1 + 0.003), 0.007, segs=7, col=False)
 
 
+def decal_mats(art, zust):
+    """Feuchte-/Rostspuren als Alpha-Aufleger (verwittert+): Fuss = dunkler feuchter Saum mit Algen/Moos und Faeule an den Brettenden,
+    Laeufer = Rostfahne unter dem Beschlag. Prozedural (eigen), Farben aus den Scans rust_coarse_01 / Moos gemessen."""
+    from PIL import Image
+    import io
+    from glbbau import Mat
+    st = {"verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32((art + zust).encode()))
+    def rausch(n, cells):
+        r = rng.random(cells).astype(np.float32)
+        return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize(n, Image.BICUBIC), np.float32) / 255
+    W, Hh = 512, 256; yy = np.linspace(1, 0, Hh)[:, None] * np.ones((1, W))          # v 0 oben -> Bild oben = 0,45 m, unten = Boden
+    n1 = rausch((W, Hh), (6, 24)); n2 = rausch((W, Hh), (16, 64)); n3 = rausch((W, Hh), (32, 128))
+    feucht = np.clip((1 - yy) ** 1.6 * 1.25 * (0.75 + 0.5 * n1) - 0.12, 0, 1) * min(1.0, 0.75 * st)
+    moos = np.clip((n2 - 0.42) * 3.0, 0, 1) * np.clip((1 - yy) ** 2.2 * 1.6, 0, 1) * min(1.0, 0.9 * st)
+    faeule = np.clip((1 - yy) ** 8 * 2.0 * (0.6 + 0.6 * n3), 0, 1) * min(1.0, st)
+    col = np.zeros((Hh, W, 3), np.float32) + np.array([38, 30, 22])
+    col = col * (1 - moos[..., None]) + np.array([66, 84, 34]) * (0.75 + 0.6 * n3[..., None]) * moos[..., None]
+    col = col * (1 - faeule[..., None]) + np.array([24, 18, 14]) * faeule[..., None]
+    al = np.clip(np.maximum(feucht * 0.75, np.maximum(moos * 0.95, faeule)), 0, 1)
+    def png(c, a):
+        bio = io.BytesIO(); Image.fromarray(np.dstack([np.clip(c, 0, 255), a * 255]).astype(np.uint8), "RGBA").save(bio, "PNG"); return bio.getvalue()
+    def flach(n):
+        bio = io.BytesIO(); Image.new("RGB", (n, n), (128, 128, 255)).save(bio, "JPEG"); nb = bio.getvalue()
+        bio = io.BytesIO(); Image.new("RGB", (n, n), (255, 235, 0)).save(bio, "JPEG"); return nb, bio.getvalue()
+    nb, ob = flach(8)
+    fuss = Mat("ls_ht_fuss_%s_%s" % (art, zust), "x", custom=(png(col, al), nb, ob), metal=0.0, rough=1.0, alpha=1.0); fuss.noatlas = True
+    W2, H2 = 64, 256; y2 = np.linspace(0, 1, H2)[:, None]; x2 = np.linspace(-1, 1, W2)[None, :]
+    breit = 0.35 + 0.5 * y2; nn = rausch((W2, H2), (4, 16))
+    a2 = np.clip(1 - np.abs(x2) / breit, 0, 1) ** 1.5 * np.clip(1 - y2, 0, 1) ** 0.8 * (0.6 + 0.6 * nn) * min(1.0, 0.7 * st)
+    c2 = np.zeros((H2, W2, 3)) + np.array([92, 52, 28])
+    lauf = Mat("ls_ht_rostlauf_%s_%s" % (art, zust), "x", custom=(png(c2, np.clip(a2, 0, 1)), nb, ob), metal=0.0, rough=1.0, alpha=1.0); lauf.noatlas = True
+    return fuss, lauf
+
+
+def aufleger(B, mat, x0, x1, y0, y1, z):
+    """Rechteck in der Ebene z (Blick +z), UV 0..1 (v = 0 oben)."""
+    B.tri(mat, (x0, y0, z), (x1, y0, z), (x1, y1, z), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 1), (1, 0)])
+    B.tri(mat, (x0, y0, z), (x1, y1, z), (x0, y1, z), hint=np.array([0, 0, 1.0]), uvs=[(0, 1), (1, 0), (0, 0)])
+
+
+def splitter(B, mat, x0, x1, yb, s, FT, rng, n=4, innen=True):
+    """Gesplitterte Bruchkante quer zur Faser: n laengs gerissene Spaene verschiedener Laenge, einige nach innen (-z) gebogen."""
+    w_ = (x1 - x0) / n
+    for j in range(n):
+        L = rng.uniform(0.03, 0.16); xa = x0 + j * w_ + rng.uniform(0, 0.003); xb = xa + w_ * rng.uniform(0.6, 0.95)
+        za, zb = -FT / 2 + rng.uniform(0, FT * 0.3), FT / 2 - rng.uniform(0, FT * 0.3)
+        mk = B.mark(); B.box(mat, xa, xb, 0.0 if s > 0 else -L, L if s > 0 else 0.0, za, zb, ch=0.0008, col=False)
+        kn = rng.uniform(0.0, 0.5) if (innen and rng.random() < 0.6) else rng.uniform(-0.08, 0.08)          # Knick nach innen (-z)
+        kn *= s
+        R = np.array([[1, 0, 0], [0, math.cos(kn), math.sin(kn)], [0, -math.sin(kn), math.cos(kn)]])
+        B.xform(mk, R, (0.0, yb, 0.0))
+
+
 def blatt(m, b, zust, rng):
-    """Blatt lokal: Bandachse x = 0 (links), Blatt nach +x, Aussenseite +z."""
+    """Kellertuer-Blatt lokal: Bandachse x = 0 (links), Blatt nach +x, Aussenseite +z. 9 schmale Bretter mit tiefer V-Fuge
+    (Fase 6 mm) wie das Original, Nagelreihen oben und unten auf den Querriegeln dahinter."""
     FT = b["FT"]; bw = 1.0 - 2 * b["ZB"] - 0.006; y0, y1 = b["schwelle"] + 0.008, H - b["ZB"] - 0.004
-    B = Mesh(); nb = 7; w_ = bw / nb
-    fehlt = {}
-    if zust == "beschaedigt": k = int(rng.integers(1, nb - 1)); fehlt[k] = (0.05, rng.uniform(0.35, 0.6))
-    if zust == "zerstoert":
-        for k in rng.choice(np.arange(1, nb - 1), 2, replace=False): lo = rng.uniform(0.0, 0.5); fehlt[int(k)] = (lo, lo + rng.uniform(0.5, 0.9))
+    B = Mesh(); nb = 9; w_ = bw / nb
+    loch = {}
+    if zust == "beschaedigt":                                  # laengliches, entlang der Faser gesplittertes Loch + abgebrochenes Brettende
+        k = int(rng.integers(2, nb - 3)); lo = rng.uniform(0.18, 0.4); loch[k] = (lo, lo + rng.uniform(0.35, 0.55))
+        loch[k + 1] = (lo + 0.08, lo + rng.uniform(0.2, 0.3)); loch[nb - 2] = (0.0, rng.uniform(0.07, 0.12))
+    if zust == "zerstoert":                                    # eingetreten: zwei Bretter weitgehend weg, Nachbarn angebrochen
+        k = int(rng.integers(2, nb - 4))
+        loch[k] = (0.0, rng.uniform(1.0, 1.4)); loch[k + 1] = (rng.uniform(0.15, 0.3), rng.uniform(1.1, 1.5)); loch[k + 2] = (rng.uniform(0.4, 0.6), rng.uniform(0.75, 0.95))
     for k in range(nb):
-        slot = int(rng.integers(0, 7)); u0 = (FUGE_U + slot / 7.0) * BLATT_K + 0.006       # Brett zeigt genau ein Scan-Brett
-        xa, xb = k * w_, (k + 1) * w_; dx = u0 - xa; dz = rng.uniform(-0.0012, 0.0012)
+        slot = int(rng.integers(0, 7)); u0 = (FUGE_U + slot / 7.0) * BLATT_K + 0.004
+        xa, xb = k * w_, (k + 1) * w_; dx = u0 - xa; dz = rng.uniform(-0.0015, 0.0015)
         teile = [(y0, y1)]
-        if k in fehlt:
-            a, c = fehlt[k]; teile = [(y0, y0 + a), (y0 + c, y1)]
+        if k in loch: a, c = loch[k]; teile = [(y0, y0 + a), (y0 + c, y1)]
         for (ya, yb) in teile:
-            if yb - ya < 0.04: continue
-            mk = B.mark(); B.box(m["blatt"], xa + dx, xb + dx, ya, yb, -FT / 2 + dz, FT / 2 + dz, ch=0.0025, col=False); B.xform(mk, None, (-dx, 0, 0))
-        if k in fehlt:                                                         # Zacken an der Bruchkante
-            for yb_, s in ((y0 + fehlt[k][0], 1), (y0 + fehlt[k][1], -1)):
-                if yb_ - y0 < 0.03: continue
-                for j in range(3):
-                    hh = rng.uniform(0.02, 0.08); xx0 = xa + j * w_ / 3
-                    B.box(m["blatt"], xx0, xx0 + w_ / 3, yb_ if s > 0 else yb_ - hh, yb_ + hh if s > 0 else yb_, -FT / 2, FT / 2 * 0.9, ch=0.001, col=False)
-        for y in (y1 - 0.06, y0 + 0.08):                                      # Nagelkoepfe (je Brett 2, auf Hoehe der Riegel innen)
-            for xx in (xa + w_ * 0.3, xa + w_ * 0.7):
-                if k in fehlt and y0 + fehlt[k][0] < y < y0 + fehlt[k][1]: continue
-                nagel(B, m["eisen"], xx + rng.uniform(-0.006, 0.006), y + rng.uniform(-0.01, 0.01), FT / 2)
-    # Innenseite: Riegel (alt: mat_fluegel_innen, Brettrueckseite) - nur flache Querleisten, aussen unsichtbar
-    for y in (y0 + 0.08, 1.0, y1 - 0.06):
-        B.box(m["blatt_innen"], 0.05, bw - 0.05, y - 0.06, y + 0.06, -FT / 2 - 0.022, -FT / 2, ch=0.003, col=False)
-    # Schubriegel (aussen, Hoehe 1,12): Kasten + Stange zum Kloben auf der Zarge + Knebel nach unten
+            if yb - ya < 0.03: continue
+            mk = B.mark(); B.box(m["blatt"], xa + dx, xb + dx, ya, yb, -FT / 2 + dz, FT / 2 + dz, ch=0.006, col=False); B.xform(mk, None, (-dx, 0, 0))
+        if k in loch:
+            a, c = loch[k]
+            if a > 0.03: splitter(B, m["blatt"], xa + 0.004, xb - 0.004, y0 + a, 1, FT, rng)
+            if y0 + c < y1 - 0.03: splitter(B, m["blatt"], xa + 0.004, xb - 0.004, y0 + c, -1, FT, rng)
+        for y in (y1 - 0.075, y0 + 0.1):                                       # Nagelreihen auf den Querriegeln
+            if k in loch and y0 + loch[k][0] - 0.02 < y < y0 + loch[k][1] + 0.02: continue
+            for xx in (xa + w_ * 0.32, xa + w_ * 0.68):
+                yy = y + rng.uniform(-0.012, 0.012)
+                B.tube(m["eisen"], (xx, yy, FT / 2 + dz - 0.001), (xx, yy, FT / 2 + dz + 0.004), 0.0085, segs=8, col=False)
+    for y in (y0 + 0.1, 1.0, y1 - 0.075):                                      # Querriegel innen
+        B.box(m["blatt_innen"], 0.04, bw - 0.04, y - 0.065, y + 0.065, -FT / 2 - 0.024, -FT / 2, ch=0.004, col=False)
     ze = FT / 2; yr = 1.12; xk0, xk1 = bw - 0.30, bw - 0.08
-    B.box(m["eisen"], xk0 - 0.10, xk0, yr - 0.022, yr + 0.022, ze, ze + 0.006, ch=0.001, col=False)            # Lasche
-    B.box(m["eisen"], xk0, xk1, yr - 0.03, yr + 0.03, ze, ze + 0.028, ch=0.003, col=False)                     # Kasten
-    B.tube(m["eisen"], (xk0 + 0.02, yr, ze + 0.034), (bw + 0.035, yr, ze + 0.034), 0.0125, segs=10, col=False)  # Riegelstange
-    xkn = xk0 + 0.06; B.tube(m["eisen"], (xkn, yr, ze + 0.034), (xkn, yr - 0.085, ze + 0.04), 0.0075, segs=8, col=False)   # Knebel
-    for xx in (xk0 - 0.07, xk0 + 0.02, xk1 - 0.02): nagel(B, m["eisen"], xx, yr, ze + 0.006)
-    # Ringgriff an Rosette (0,88)
+    B.box(m["eisen"], xk0 - 0.10, xk0, yr - 0.022, yr + 0.022, ze, ze + 0.006, ch=0.001, col=False)
+    B.box(m["eisen"], xk0, xk1, yr - 0.03, yr + 0.03, ze, ze + 0.028, ch=0.003, col=False)
+    B.tube(m["eisen"], (xk0 + 0.02, yr, ze + 0.034), (bw + 0.035, yr, ze + 0.034), 0.0125, segs=10, col=False)
+    xkn = xk0 + 0.06; B.tube(m["eisen"], (xkn, yr, ze + 0.034), (xkn, yr - 0.085, ze + 0.04), 0.0075, segs=8, col=False)
+    for xx in (xk0 - 0.07, xk0 + 0.02, xk1 - 0.02): B.tube(m["eisen"], (xx, yr, ze + 0.006), (xx, yr, ze + 0.01), 0.0065, segs=7, col=False)
     xr, yg = bw - 0.16, 0.88
     B.tube(m["eisen"], (xr, yg, ze), (xr, yg, ze + 0.012), 0.032, segs=14, col=False)
     B.tube(m["eisen"], (xr, yg + 0.005, ze + 0.012), (xr, yg + 0.005, ze + 0.026), 0.009, segs=8, col=False)
     ring(B, m["eisen"], (xr, yg - 0.04, ze + 0.03), 0.045, 0.0065, ebene="xy")
+    if zust != "heil":                                                          # Feuchte am Fuss + Rostlaeufer unter Riegel und Ring
+        fuss, lauf = decal_mats("kellertuer", zust)
+        aufleger(B, fuss, 0.0, bw, y0, y0 + 0.45, ze + 0.0025)
+        aufleger(B, lauf, xk0 + 0.01, xk0 + 0.09, yr - 0.38, yr - 0.03, ze + 0.0028)
+        aufleger(B, lauf, xk1 - 0.06, xk1 + 0.01, yr - 0.30, yr - 0.03, ze + 0.0029)
+        aufleger(B, lauf, xr - 0.04, xr + 0.04, yg - 0.42, yg - 0.03, ze + 0.0027)
     B.cols.append(("box", (0.0, bw, y0, y1, -FT / 2, FT / 2)))
     return B, bw
+
+
+def kloben(M, m, b, zc, ze, rng=None, gerissen=False):
+    """Schliesskloben (Winkel) auf der Zarge rechts; gerissen: haengt an einer Schraube schief herunter."""
+    mk = M.mark()
+    xk = 0.5 - b["ZB"]                                  # Kloben-Winkel: Platte auf der Zargen-Vorderseite, Lasche bis vor die Riegelstange
+    M.box(m["eisen"], xk - 0.012, xk + 0.05, 1.12 - 0.05, 1.12 + 0.05, zc + b["ZT"] / 2, zc + b["ZT"] / 2 + 0.006, ch=0.002, col=False)
+    M.box(m["eisen"], xk - 0.012, xk - 0.004, 1.12 - 0.045, 1.12 + 0.045, ze + 0.014, zc + b["ZT"] / 2, ch=0.001, col=False)
+    M.tube(m["eisen"], (xk + 0.03, 1.035, zc + b["ZT"] / 2), (xk + 0.03, 1.035, zc + b["ZT"] / 2 + 0.006), 0.009, segs=7, col=False)
+    if gerissen:
+        xk = 0.5 - b["ZB"]; p = np.array([xk + 0.03, 1.035, 0.0]); a = math.radians(-35)
+        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
+        M.xform(mk, None, -p); M.xform(mk, R, p)
 
 
 def name(art, lage, zust, grund=False):
@@ -140,16 +233,14 @@ def merge(M, B):
 def baue(art, lage, zust, out, grund=False):
     b = BAU[art]; zc = b["lagen"][lage]; nm = name(art, lage, zust, grund)
     rng = np.random.default_rng(zlib.crc32(repr((art, lage, zust)).encode()))
-    m = mats(art, zust); M = Mesh(); zarge(M, m, b, zc, rng)
-    B, bw = blatt(m, b, zust, rng)
+    m = mats(art, zust); M = Mesh()
+    if art == "haustuer": zarge_haus(M, m, b, zc); B, bw = blatt_haus(m, b, zust, rng)
+    else: zarge(M, m, b, zc, rng); B, bw = blatt(m, b, zust, rng)
     zfl = zc + 0.0                                    # Blatt vor dem Falz
     xb = -0.5 + b["ZB"] + 0.003
     # Schliesskloben auf der Zarge rechts, nimmt die Riegelstange auf
     ze = zfl + b["FT"] / 2
-    xk = 0.5 - b["ZB"]                                  # Kloben-Winkel: Platte auf der Zargen-Vorderseite, Lasche bis vor die Riegelstange
-    M.box(m["eisen"], xk - 0.012, xk + 0.05, 1.12 - 0.05, 1.12 + 0.05, zc + b["ZT"] / 2, zc + b["ZT"] / 2 + 0.006, ch=0.002, col=False)
-    M.box(m["eisen"], xk - 0.012, xk - 0.004, 1.12 - 0.045, 1.12 + 0.045, ze + 0.014, zc + b["ZT"] / 2, ch=0.001, col=False)
-    M.tube(m["eisen"], (xk + 0.03, 1.035, zc + b["ZT"] / 2), (xk + 0.03, 1.035, zc + b["ZT"] / 2 + 0.006), 0.009, segs=7, col=False)
+    if art == "kellertuer": kloben(M, m, b, zc, ze, gerissen=(zust == "zerstoert"))
     auf = 1 if lage != "vorn" else -1
     extras = dict(block_masse=[1, 2, 1], lage=lage, zustand=zust, variante=art, bauart="%s_holz_1x2" % art, remaster_von_alt=True,
                   oeffnung_licht=[round(bw - 0.01, 3), round(H - b["ZB"] - b["schwelle"], 3)], aufschlag="aussen" if auf > 0 else "innen",
@@ -159,8 +250,9 @@ def baue(art, lage, zust, out, grund=False):
                                 "Beschlag fab-angeglichen:rusty_metal_02 (Original lack_anthrazit Fab)")
     if zust == "zerstoert":       # oberes Band ausgerissen: Blatt kippt um das untere Band, haengt verkantet einen Spalt offen in der Zarge
         mk = ({}, 0)
-        a = math.radians(rng.uniform(1.8, 3.0)); R = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
-        yaw = auf * math.radians(rng.uniform(12, 18)); Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
+        a = math.radians(rng.uniform(4.0, 5.5)); R = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
+        d = 1.0 if zc < -0.01 else -1.0                                       # eingetreten nach innen (-z), hinten nur Richtung Zellmitte
+        yaw = -d * math.radians(rng.uniform(20, 26)); Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
         B.xform(mk, Ry @ R, (xb, -0.006, zfl))
         merge(M, B); M.einpassen((-0.5, 0.0, -0.5), (0.5, 2.0, 0.5), rand=0.01)
         os.environ["LS_COLNAME"] = "-colonly"

@@ -131991,10 +131991,10 @@
    ],
    "masse_m": [
     1.0,
-    2.0,
+    2.005,
     0.206
    ],
-   "unterkante_y": 0.0,
+   "unterkante_y": -0.005,
    "lage": "hinten",
    "zustand": "beschaedigt",
    "variante": "kellertuer",
@@ -132082,7 +132082,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.267
+    0.551
    ],
    "unterkante_y": 0.01,
    "lage": "hinten",
@@ -132256,7 +132256,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.4
+    0.521
    ],
    "unterkante_y": 0.01,
    "lage": "mitte",
@@ -132430,7 +132430,7 @@
    "masse_m": [
     0.98,
     1.98,
-    0.284
+    0.488
    ],
    "unterkante_y": 0.01,
    "lage": "vorn",
