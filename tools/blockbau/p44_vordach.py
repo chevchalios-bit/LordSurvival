@@ -82,6 +82,26 @@ def mat(art, zust):
     return _fertig(key, name, a, hoehe, np.asarray(ro, np.float32) * np.ones((N, N), np.float32), me, alpha, double, nst)
 
 
+def glas(zust):
+    """Scheibe: Materialname ls_fensterglas* -> im Spiel durchsichtig mit Spiegelung (fensterglas.gdshader). Eine einzelne doppelseitige
+    Flaeche je Feld, UV 0..1 je Scheibe; Rauheit (ORM.g ab 30) = Schmutzmaske, Albedo dort = Schmutzfarbe."""
+    key = ("scheibe", zust)
+    if key in _M: return _M[key]
+    st = ZNR[zust]; n = 512; xx, yy = np.meshgrid((np.arange(n) + 0.5) / n, (np.arange(n) + 0.5) / n)
+    r = lambda s, fx, fy: P._noise(700 + s, n, n, fx, fy)
+    wolke = np.clip((r(1, 7, 7) + 0.5 * r(2, 28, 28) - 0.86) * 1.8, 0, 1)
+    lauf = np.clip((r(3, 46, 3) - 0.62) * 3.2, 0, 1) * (0.4 + 0.9 * r(4, 90, 24))
+    pocken = np.clip((r(5, 120, 120) - 0.72) * 5, 0, 1)
+    rinnrand = np.clip((yy - 0.86) / 0.14, 0, 1) * (0.3 + r(6, 24, 24))                # Schmutz sammelt sich an der Traufe (v = 1 vorn)
+    mask = np.clip((0.06 + 0.11 * st) * (wolke * 2.2 + lauf * 1.6) + 0.10 * pocken + rinnrand * (0.22 + 0.12 * st), 0, 0.82)
+    a = np.array([96, 88, 66], np.float32) * (0.75 + 0.5 * r(7, 40, 40))[..., None]
+    nrm = np.zeros((n, n), np.float32)
+    orm = np.dstack([np.full((n, n), 255.0), 30 + mask * 200, np.zeros((n, n))])
+    m = Mat("ls_fensterglas_vordach_%s" % zust, "ls_fensterglas", custom=(P._jpg(a, 85), P._jpg(P._normal(nrm, 0.0), 70), P._jpg(orm, 85)),
+            metal=1.0, rough=1.0, alpha=0.2 + 0.07 * st, double=True)
+    _M[key] = m; return m
+
+
 # ====================================================================== Geometrie
 def strang(R, m, x0, x1, prof, kappen=True, fn=None, n=1):
     """Profil [(z, y)] entlang x ziehen. fn(punkt) -> punkt verformt; n = Teilstuecke in x."""
@@ -158,6 +178,14 @@ def rinne(R, m, x0, x1, fn=None, n=1):
     strang(R, m, x0, x1, RINNE, fn=fn, n=n); strang(R, m, x0 - (0.01 if x0 < -0.5 and x1 - x0 < 1.2 else 0), x1 + (0.01 if x1 - x0 < 1.2 and x1 > 0.5 else 0), WULST, fn=fn, n=n)
 
 
+TRAUFE = [(0.612, 0.800), (0.770, 0.800), (0.784, 0.812), (0.784, 0.846), (0.772, 0.846), (0.768, 0.818), (0.612, 0.818)]
+
+
+def traufe(R, m, x0, x1, fn=None, n=1):
+    """Glasvordach: schlanke dunkle Traufschiene, bleibt unter der Scheibenkante (kein Wannenrand)."""
+    strang(R, m, x0, x1, TRAUFE, fn=fn, n=n)
+
+
 def scherben(R, m, rng, xa, xb, za, zb, st):
     """Zersplitterte Scheibe: Zacken haengen rundum im Rahmen, Mitte fehlt. Zacken liegen in der Dachebene."""
     V = lambda x, z: np.array([x, yd(z) - 0.004, z])
@@ -170,7 +198,11 @@ def scherben(R, m, rng, xa, xb, za, zb, st):
             if rng.random() < (0.55 if st == 3 else 0.12): continue
             p, q = a + (b - a) * (j / k), a + (b - a) * ((j + 1) / k)
             t = p + (q - p) * rng.uniform(0.1, 0.9); t = t + (mitte - t) * rng.uniform(0.12, 0.55 if st == 2 else 0.35)
-            R.tri(m, V(*p), V(*q), V(*t), hint=(0, 1, 0))
+            R.tri(m, V(*p), V(*q), V(*t), hint=(0, 1, 0), uvs=[((c[0] - xa) / (xb - xa), (c[1] - za) / (zb - za)) for c in (p, q, t)])
+            kante = P.C.flach((150, 168, 166), "ls_w14_glaskante", 0.3)
+            for u, v in ((p, t), (t, q)):                          # Bruchkante glitzert: schmaler heller Streifen entlang der Zacke
+                d = v - u; n = np.array([-d[1], d[0]]) / (np.linalg.norm(d) + 1e-9) * 0.003
+                R.quad(kante, *[V(*c) + (0, 0.001, 0) for c in (u + n, u - n, v - n, v + n)], hint=(0, 1, 0))
 
 
 def riss(R, rng, xa, xb, za, zb):
@@ -200,7 +232,9 @@ def baue_vordach(k, deck, ecke):
     st = ZNR[k.zust]; R = Mesh(); rng = np.random.default_rng(4400 + st + (10 if ecke else 0) + (20 if deck == "glas" else 0))
     w = k.w; hw = w / 2.0
     alu, stahl, zink, dicht = (mat(a, k.zust) for a in ("alu", "stahl", "zink", "dichtung"))
+    if deck == "glas": stahl = alu                                   # Glasvordach: alles dunkel lackiert, keine gesprenkelte Front
     rmat = stahl if ecke else zink; rw = 0.54 if ecke else hw
+    if deck == "glas": rmat = alu
     # ---- bleibt immer an der Wand
     quader(R, alu, -hw, hw, 1.000, 1.060, -0.02, 0.06, 0.008)
     quader(R, alu, -hw, hw, 1.052, 1.060, 0.055, 0.07, 0.002)                     # Tropfnase
@@ -219,16 +253,14 @@ def baue_vordach(k, deck, ecke):
         for i in fl:
             a, b = felder[i]
             if deck == "glas":
-                gm = mat("glas", k.zust)
+                gm = glas(k.zust)
                 if (st == 2 and i == len(felder) // 2) or st == 3:
                     scherben(R, gm, rng, a + 0.02, b - 0.02, ZA + 0.01, ZE - 0.015, st)
                 else:
-                    V = lambda x, z: np.array([x, yd(z) - 0.002, z])
-                    for t, y in ((1, 0.0), (-1, -0.008)):
-                        q = [V(a + 0.012, ZA) + (0, y, 0), V(b - 0.012, ZA) + (0, y, 0), V(b - 0.012, ZE) + (0, y, 0), V(a + 0.012, ZE) + (0, y, 0)]
-                        uv = [(a, ZA), (b, ZA), (b, ZE), (a, ZE)]
-                        for tri_ in ((0, 1, 2), (0, 2, 3)): R.tri(gm, *[q[j] for j in tri_], hint=(0, t, 0), uvs=[uv[j] for j in tri_])
-                    strang(R, gm, a + 0.012, b - 0.012, [(ZE - 0.006, yd(ZE) - 0.01), (ZE, yd(ZE) - 0.01), (ZE, yd(ZE) - 0.002), (ZE - 0.006, yd(ZE) - 0.002)])
+                    V = lambda x, z: np.array([x, yd(z) - 0.004, z])
+                    q = [V(a + 0.012, ZA), V(b - 0.012, ZA), V(b - 0.012, ZE), V(a + 0.012, ZE)]; uv = [(0, 0), (1, 0), (1, 1), (0, 1)]
+                    for tri_ in ((0, 1, 2), (0, 2, 3)): R.tri(gm, *[q[j] for j in tri_], hint=(0, 1, 0), uvs=[uv[j] for j in tri_])
+                    strang(R, alu, a + 0.012, b - 0.012, [(ZE - 0.01, yd(ZE) - 0.016), (ZE + 0.004, yd(ZE) - 0.016), (ZE + 0.004, yd(ZE) + 0.001), (ZE - 0.01, yd(ZE) + 0.001)])
                     if st == 2: riss(R, rng, a + 0.04, b - 0.04, ZA + 0.04, ZE - 0.04)
             else:
                 nx = int(round((b - a) * 13 * 5)); xs = np.linspace(a, b, nx + 1)
@@ -264,19 +296,23 @@ def baue_vordach(k, deck, ecke):
                 strang(R, alu, x0_, x1_, schraeg(ZA, ZE, 0.004, 0.018))
         if traeger:
             quader(R, stahl, xa, xb, 0.780, yd(0.62) - 0.008, 0.540, 0.620, 0.008)
-            rinne(R, rmat, *gutter)
+            if deck == "glas": traufe(R, alu, *gutter)
+            else: rinne(R, rmat, *gutter)
 
     if st < 3:
         if st < 2:
             deckteil(list(range(len(felder))), (-rw, rw))
             if ecke:
-                for x in (-rw, rw - 0.008): quader(R, rmat, x, x + 0.008, 0.805, 0.951, 0.596, 0.762, 0.002)
+                for x in (-rw, rw - 0.008): quader(R, rmat, x, x + 0.008, 0.800, 0.848 if deck == "glas" else 0.951, 0.612 if deck == "glas" else 0.596, 0.784 if deck == "glas" else 0.762, 0.002)
         else:
             cut = -0.1 if ecke else 0.5
             deckteil(list(range(len(felder))), (-rw, cut))
-            mk = R.mark(); rinne(R, rmat, cut + 0.004, rw)                           # Rinnenende haengt an der Sparrenschraube
+            mk = R.mark(); (traufe if deck == "glas" else rinne)(R, rmat, cut + 0.004, rw)     # Rinnenende haengt an der Sparrenschraube
             drehen(R, mk, P.dreh_z(math.radians(-10 if ecke else -8)), (cut, 0.90, 0.68))
             P.in_breite(R, mk, -rw, rw)
+        if deck == "glas":
+            xs = 0.46 if ecke else 1.46
+            strebe(R, -xs, st); strebe(R, xs, st, "geknickt" if st == 2 else "heil")
         if st:
             laub(R, rng, -hw + 0.05, hw - 0.3, (5 if ecke else 14) * st, 0.64, 0.73, 0.818)
         cols = [("box", (-hw, hw, 0.80, 1.06, -0.02, 0.78))]
@@ -284,8 +320,16 @@ def baue_vordach(k, deck, ecke):
         mk = R.mark()
         fl = [0]
         deckteil(fl, (-rw, rw) if ecke else (-1.5, -0.62))
-        drehen(R, mk, P.dreh_x(math.radians(46 if ecke else 40)) , (0.0, 0.985, 0.02))
+        M = P.dreh_x(math.radians(46 if ecke else 40)); piv = np.array([0.0, 0.985, 0.02])
+        drehen(R, mk, M, piv)
         klemmen(R, mk, -rw, rw)
+        if deck == "glas":
+            xs = 0.46 if ecke else 1.46
+            ziel = piv + M @ (np.array([-xs, STREBE_VORN[0], STREBE_VORN[1]]) - piv)       # wo der Traeger jetzt haengt
+            quader(R, alu, -xs - 0.028, -xs + 0.028, 0.20, 0.31, -0.02, 0.016, 0.004); quader(R, alu, -xs - 0.018, -xs + 0.018, 0.30, 1.01, -0.02, 0.006, 0.003)
+            for y in (0.222, 0.288): schraube(R, -xs, y, 0.016, st, 0.008)
+            rohr(R, mat("stahl", "verwittert"), (-xs, 0.26, 0.02), ziel, 0.016)
+            strebe(R, xs, st, "ab")
         if not ecke:                                                                 # abgeknickte Sparren haengen an den Wandplatten
             for x, dx, l in ((0.0, 0.10, 0.50), (1.15, -0.08, 0.34)):
                 rohr(R, alu, (x, 0.95, 0.085), (x + dx, 0.95 - l, 0.14), 0.018, 6)
@@ -294,6 +338,25 @@ def baue_vordach(k, deck, ecke):
         cols = [("box", (-hw, hw, 0.92, 1.06, -0.02, 0.10)), ("box", (xr[0], xr[1], 0.40, 0.95, 0.0, 0.62))]
     R.cols = cols
     return Teil(R)
+
+
+STREBE_Y, STREBE_VORN = 0.40, (0.795, 0.65)            # Wandpunkt (y), Anschluss unter dem vorderen Traeger (y, z)
+
+
+def strebe(R, x, st, art="heil"):
+    """art: heil | geknickt (Stange nach unten ausgebeult) | ab (nur der Stumpf haengt an der Wandplatte)."""
+    stange = mat("stahl", "heil" if st == 0 else "verwittert"); alu = mat("alu", "heil")
+    quader(R, alu, x - 0.028, x + 0.028, STREBE_Y - 0.06, STREBE_Y + 0.05, -0.02, 0.016, 0.004)          # Wandplatte
+    quader(R, alu, x - 0.018, x + 0.018, STREBE_Y + 0.04, 1.01, -0.02, 0.006, 0.003)                      # Wandlasche hoch bis zum Wandprofil
+    for y in (STREBE_Y - 0.038, STREBE_Y + 0.028): schraube(R, x, y, 0.016, st, 0.008)
+    a = np.array([x, STREBE_Y, 0.03]); b = np.array([x, STREBE_VORN[0], STREBE_VORN[1]])
+    quader(R, stange, x - 0.012, x + 0.012, STREBE_Y - 0.018, STREBE_Y + 0.018, 0.012, 0.045, 0.004)       # Gabel unten
+    if art == "heil": rohr(R, stange, a, b, 0.016)
+    elif art == "geknickt":
+        k = a + (b - a) * 0.55 + np.array([0.0, -0.09, 0.05]); rohr(R, stange, a, k, 0.016); rohr(R, stange, k, b, 0.016)
+    else:
+        k = a + np.array([-0.012, -0.10, 0.19]); rohr(R, stange, a, k, 0.016); rohr(R, stange, k, k + (-0.02, -0.14, 0.05), 0.016); return
+    quader(R, stange, x - 0.014, x + 0.014, STREBE_VORN[0] - 0.012, STREBE_VORN[0] + 0.022, STREBE_VORN[1] - 0.025, STREBE_VORN[1] + 0.025, 0.004)
 
 
 # ====================================================================== Markise

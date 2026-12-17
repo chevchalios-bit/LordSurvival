@@ -52,7 +52,7 @@
    "masse_m": [
     1.0,
     0.39,
-    0.064
+    0.094
    ],
    "zustand": "heil",
    "variante": "gerade",
@@ -64,7 +64,7 @@
    "masse_m": [
     1.0,
     0.39,
-    0.064
+    0.094
    ],
    "zustand": "verwittert",
    "variante": "gerade",
@@ -74,7 +74,7 @@
   },
   "ls_block_vordach_stahl_blende_1x1_beschaedigt": {
    "masse_m": [
-    0.995,
+    1.0,
     0.399,
     0.172
    ],
@@ -88,7 +88,7 @@
    "masse_m": [
     1.0,
     0.442,
-    0.302
+    0.927
    ],
    "zustand": "zerstoert",
    "variante": "gerade",
@@ -100,7 +100,7 @@
    "masse_m": [
     2.0,
     0.39,
-    0.064
+    0.094
    ],
    "zustand": "heil",
    "variante": "gerade",
@@ -112,7 +112,7 @@
    "masse_m": [
     2.0,
     0.39,
-    0.064
+    0.094
    ],
    "zustand": "verwittert",
    "variante": "gerade",
@@ -122,7 +122,7 @@
   },
   "ls_block_vordach_stahl_blende_2x1_beschaedigt": {
    "masse_m": [
-    1.995,
+    2.0,
     0.407,
     0.179
    ],
@@ -136,7 +136,7 @@
    "masse_m": [
     2.0,
     0.5,
-    0.324
+    0.927
    ],
    "zustand": "zerstoert",
    "variante": "gerade",
@@ -148,7 +148,7 @@
    "masse_m": [
     3.0,
     0.39,
-    0.064
+    0.094
    ],
    "zustand": "heil",
    "variante": "gerade",
@@ -160,7 +160,7 @@
    "masse_m": [
     3.0,
     0.39,
-    0.064
+    0.094
    ],
    "zustand": "verwittert",
    "variante": "gerade",
@@ -170,7 +170,7 @@
   },
   "ls_block_vordach_stahl_blende_3x1_beschaedigt": {
    "masse_m": [
-    2.995,
+    3.0,
     0.407,
     0.18
    ],
@@ -184,7 +184,7 @@
    "masse_m": [
     3.0,
     0.493,
-    0.368
+    0.927
    ],
    "zustand": "zerstoert",
    "variante": "gerade",
@@ -196,7 +196,7 @@
    "masse_m": [
     1.012,
     0.39,
-    0.919
+    0.939
    ],
    "zustand": "heil",
    "variante": "ecke_links",
@@ -208,7 +208,7 @@
    "masse_m": [
     1.012,
     0.39,
-    0.919
+    0.939
    ],
    "zustand": "verwittert",
    "variante": "ecke_links",
@@ -220,7 +220,7 @@
    "masse_m": [
     1.012,
     0.41,
-    0.907
+    0.927
    ],
    "zustand": "beschaedigt",
    "variante": "ecke_links",
@@ -232,7 +232,7 @@
    "masse_m": [
     1.012,
     0.442,
-    0.907
+    0.927
    ],
    "zustand": "zerstoert",
    "variante": "ecke_links",
@@ -244,7 +244,7 @@
    "masse_m": [
     1.012,
     0.39,
-    0.919
+    0.939
    ],
    "zustand": "heil",
    "variante": "ecke_rechts",
@@ -256,7 +256,7 @@
    "masse_m": [
     1.012,
     0.39,
-    0.919
+    0.939
    ],
    "zustand": "verwittert",
    "variante": "ecke_rechts",
@@ -266,9 +266,9 @@
   },
   "ls_block_vordach_stahl_blende_ecke_1x1_rechts_beschaedigt": {
    "masse_m": [
-    1.011,
+    1.012,
     0.409,
-    0.907
+    0.927
    ],
    "zustand": "beschaedigt",
    "variante": "ecke_rechts",
@@ -280,7 +280,7 @@
    "masse_m": [
     1.012,
     0.442,
-    0.907
+    0.927
    ],
    "zustand": "zerstoert",
    "variante": "ecke_rechts",

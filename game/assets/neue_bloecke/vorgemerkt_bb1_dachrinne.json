@@ -27,7 +27,7 @@
   "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.136,
+    0.165,
     0.181
    ],
    "zustand": "beschaedigt",
@@ -39,8 +39,8 @@
   "ls_block_dachrinne_halbrund_bestand_gerade_voll_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.146,
-    0.18
+    0.192,
+    0.176
    ],
    "zustand": "zerstoert",
    "variante": "dachrinne_halbrund_bestand_gerade_voll",
@@ -75,8 +75,8 @@
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_beschaedigt": {
    "masse_m": [
     0.5,
-    0.136,
-    0.18
+    0.145,
+    0.181
    ],
    "zustand": "beschaedigt",
    "variante": "dachrinne_halbrund_bestand_gerade_halb_rand",
@@ -87,7 +87,7 @@
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_rand_1x1_zerstoert": {
    "masse_m": [
     0.5,
-    0.139,
+    0.159,
     0.176
    ],
    "zustand": "zerstoert",
@@ -123,8 +123,8 @@
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_beschaedigt": {
    "masse_m": [
     0.5,
-    0.137,
-    0.178
+    0.145,
+    0.181
    ],
    "zustand": "beschaedigt",
    "variante": "dachrinne_halbrund_bestand_gerade_halb_mitte",
@@ -135,7 +135,7 @@
   "ls_block_dachrinne_halbrund_bestand_gerade_halb_mitte_1x1_zerstoert": {
    "masse_m": [
     0.5,
-    0.137,
+    0.151,
     0.176
    ],
    "zustand": "zerstoert",
@@ -171,7 +171,7 @@
   "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.136,
+    0.165,
     0.181
    ],
    "zustand": "beschaedigt",
@@ -183,8 +183,8 @@
   "ls_block_dachrinne_halbrund_bestand_ende_voll_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.146,
-    0.181
+    0.192,
+    0.177
    ],
    "zustand": "zerstoert",
    "variante": "dachrinne_halbrund_bestand_ende_voll",
@@ -219,8 +219,8 @@
   "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_beschaedigt": {
    "masse_m": [
     0.5,
-    0.137,
-    0.176
+    0.145,
+    0.181
    ],
    "zustand": "beschaedigt",
    "variante": "dachrinne_halbrund_bestand_ende_halb",
@@ -231,7 +231,7 @@
   "ls_block_dachrinne_halbrund_bestand_ende_halb_1x1_zerstoert": {
    "masse_m": [
     0.5,
-    0.138,
+    0.159,
     0.176
    ],
    "zustand": "zerstoert",
@@ -279,7 +279,7 @@
   "ls_block_dachrinne_halbrund_bestand_ablauf_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.512,
+    0.511,
     0.176
    ],
    "zustand": "zerstoert",
@@ -315,8 +315,8 @@
   "ls_block_dachrinne_halbrund_aussenecke_1x1_beschaedigt": {
    "masse_m": [
     0.687,
-    0.136,
-    0.686
+    0.165,
+    0.682
    ],
    "zustand": "beschaedigt",
    "variante": "dachrinne_halbrund_aussenecke",
@@ -327,7 +327,7 @@
   "ls_block_dachrinne_halbrund_aussenecke_1x1_zerstoert": {
    "masse_m": [
     0.682,
-    0.142,
+    0.191,
     0.682
    ],
    "zustand": "zerstoert",
@@ -363,7 +363,7 @@
   "ls_block_dachrinne_halbrund_innenecke_1x1_beschaedigt": {
    "masse_m": [
     0.494,
-    0.137,
+    0.171,
     0.494
    ],
    "zustand": "beschaedigt",
@@ -375,7 +375,7 @@
   "ls_block_dachrinne_halbrund_innenecke_1x1_zerstoert": {
    "masse_m": [
     0.494,
-    0.143,
+    0.19,
     0.494
    ],
    "zustand": "zerstoert",
@@ -411,7 +411,7 @@
   "ls_block_dachrinne_kasten_bestand_gerade_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.125,
+    0.16,
     0.153
    ],
    "zustand": "beschaedigt",
@@ -423,7 +423,7 @@
   "ls_block_dachrinne_kasten_bestand_gerade_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.135,
+    0.197,
     0.151
    ],
    "zustand": "zerstoert",
@@ -459,7 +459,7 @@
   "ls_block_dachrinne_kasten_bestand_ende_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.125,
+    0.16,
     0.153
    ],
    "zustand": "beschaedigt",
@@ -471,7 +471,7 @@
   "ls_block_dachrinne_kasten_bestand_ende_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.135,
+    0.197,
     0.151
    ],
    "zustand": "zerstoert",
@@ -507,7 +507,7 @@
   "ls_block_dachrinne_kasten_bestand_ecke_1x1_beschaedigt": {
    "masse_m": [
     1.003,
-    0.125,
+    0.161,
     1.003
    ],
    "zustand": "beschaedigt",
@@ -519,7 +519,7 @@
   "ls_block_dachrinne_kasten_bestand_ecke_1x1_zerstoert": {
    "masse_m": [
     1.003,
-    0.129,
+    0.184,
     1.003
    ],
    "zustand": "zerstoert",
@@ -555,7 +555,7 @@
   "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.145,
+    0.18,
     0.153
    ],
    "zustand": "beschaedigt",
@@ -567,8 +567,8 @@
   "ls_block_dachrinne_kasten_bestand_traufe_1_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.153,
-    0.153
+    0.216,
+    0.151
    ],
    "zustand": "zerstoert",
    "variante": "dachrinne_kasten_bestand_traufe_1",
@@ -603,7 +603,7 @@
   "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_beschaedigt": {
    "masse_m": [
     1.0,
-    0.145,
+    0.18,
     0.153
    ],
    "zustand": "beschaedigt",
@@ -615,8 +615,8 @@
   "ls_block_dachrinne_kasten_bestand_traufe_2_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.153,
-    0.152
+    0.217,
+    0.151
    ],
    "zustand": "zerstoert",
    "variante": "dachrinne_kasten_bestand_traufe_2",
@@ -650,9 +650,9 @@
   },
   "ls_block_dachrinne_rund_bestand_gross_1x1_beschaedigt": {
    "masse_m": [
-    1.0,
+    1.019,
     0.503,
-    1.0
+    1.001
    ],
    "zustand": "beschaedigt",
    "variante": "dachrinne_rund_bestand_gross",
@@ -662,8 +662,8 @@
   },
   "ls_block_dachrinne_rund_bestand_gross_1x1_zerstoert": {
    "masse_m": [
-    1.005,
-    0.513,
+    1.009,
+    0.503,
     1.0
    ],
    "zustand": "zerstoert",
@@ -700,7 +700,7 @@
    "masse_m": [
     1.0,
     0.252,
-    0.5
+    0.501
    ],
    "zustand": "beschaedigt",
    "variante": "dachrinne_rund_bestand_klein",
@@ -711,7 +711,7 @@
   "ls_block_dachrinne_rund_bestand_klein_1x1_zerstoert": {
    "masse_m": [
     1.0,
-    0.262,
+    0.252,
     0.5
    ],
    "zustand": "zerstoert",

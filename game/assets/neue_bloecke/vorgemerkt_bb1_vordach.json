@@ -4,7 +4,7 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1.glb",
    "masse_m": [
     3.0,
-    0.28,
+    0.72,
     0.804
    ],
    "zustand": "heil",
@@ -16,7 +16,7 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1_verwittert.glb",
    "masse_m": [
     3.0,
-    0.28,
+    0.72,
     0.804
    ],
    "zustand": "verwittert",
@@ -28,7 +28,7 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1_beschaedigt.glb",
    "masse_m": [
     3.0,
-    0.393,
+    0.72,
     0.804
    ],
    "zustand": "beschaedigt",
@@ -40,8 +40,8 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_gerade_3x1_zerstoert.glb",
    "masse_m": [
     3.0,
-    0.685,
-    0.61
+    0.906,
+    0.536
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_glas_gerade_3x1",
@@ -51,8 +51,8 @@
   "ls_block_vordach_glas_ecke_1x1": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1.glb",
    "masse_m": [
-    1.1,
-    0.28,
+    1.08,
+    0.72,
     0.804
    ],
    "zustand": "heil",
@@ -63,8 +63,8 @@
   "ls_block_vordach_glas_ecke_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1_verwittert.glb",
    "masse_m": [
-    1.1,
-    0.28,
+    1.08,
+    0.72,
     0.804
    ],
    "zustand": "verwittert",
@@ -75,8 +75,8 @@
   "ls_block_vordach_glas_ecke_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1_beschaedigt.glb",
    "masse_m": [
-    1.09,
-    0.365,
+    1.061,
+    0.72,
     0.804
    ],
    "zustand": "beschaedigt",
@@ -88,8 +88,8 @@
    "pfad": "res://assets/neue_bloecke/bb1/vordach/ls_block_vordach_glas_ecke_1x1_zerstoert.glb",
    "masse_m": [
     1.08,
-    0.729,
-    0.554
+    0.906,
+    0.471
    ],
    "zustand": "zerstoert",
    "variante": "ls_block_vordach_glas_ecke_1x1",

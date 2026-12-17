@@ -733,43 +733,52 @@ for _i in range(len(PROFIL)): BOGEN.append(BOGEN[-1] + math.dist(PROFIL[_i], PRO
 
 
 def blech(zust, falz=False):
-    """Originales Anthrazit (einfarbig wie alt), u = Laenge / 2 m, v = Bogenlaenge. Kratzer als feine Rillen (Normalkarte,
-    leicht dunkler), Rost nur an der Unterkante, Staub."""
+    """Lackiertes Blech (blaugrau, seidenmatt): Lackwolken, Rollerspuren, Orangenhaut, Schmutzlaeufer von der Oberkante, Schmutzrand
+    unten, Abplatzer mit Grundierung und Rost samt Rostfahnen. u = Laenge / 2 m (kachelbar), v = Bogenlaenge. Alles deckend."""
     key = ("bl", zust, falz)
     if key in _M: return _M[key]
-    st = ZNR[zust]; L = BOGEN[-1]; rng = np.random.default_rng(91)
-    a = np.array([62, 66, 72], np.float32) * (1 + (_noise(93, TH, TW, 14, 6) - 0.5) * 0.045 + (_noise(94, TH, TW, 300, 110) - 0.5) * 0.05)[..., None]
+    st = ZNR[zust]; L = BOGEN[-1]
+    a = np.array([88, 114, 130], np.float32) * (1 + (_noise(93, TH, TW, 11, 5) - 0.5) * 0.22 + (_noise(94, TH, TW, 46, 16) - 0.5) * 0.11
+                                                 + (_noise(95, TH, TW, 150, 3) - 0.5) * 0.09 + (_noise(96, TH, TW, 420, 170) - 0.5) * 0.07)[..., None]
     v = (np.arange(TH) + 0.5) / TH * L
     ecken = np.array(PROFIL + [PROFIL[0]])
-    s_v = np.interp(v, BOGEN, ecken[:, 0])[:, None]; y_v = np.interp(v, BOGEN, ecken[:, 1])[:, None]
-    fein = _noise(95, TH, TW, 260, 100); grob = _noise(97, TH, TW, 30, 8)
-    unten = np.clip(1 - (y_v - 0.600) / 0.020, 0, 1) * (s_v > -0.005)
-    kratz = np.zeros((TH, TW), np.float32)
-    for _ in range(16 + 16 * st):
-        x, y = rng.integers(0, TW), rng.integers(0, TH); s = rng.uniform(-0.6, 0.6); t = rng.uniform(0.45, 1.0); n_ = int(rng.integers(6, 40))
-        for i in range(n_): kratz[int(y + i * s) % TH, (x + i) % TW] = t * math.sin(math.pi * (i + 1) / (n_ + 1)) ** 0.4
-    a = a * (1 - 0.18 * kratz[..., None])
-    rost = np.clip((unten * 0.8 + grob * 0.6 + fein * 0.5 - (1.34 - 0.12 * st)) * 2.6, 0, 1) * np.clip(unten * 2, 0, 1)
-    rton = np.array([86, 50, 32], np.float32) + (fein - 0.5)[..., None] * np.array([60, 36, 20], np.float32)
-    a = a * (1 - rost[..., None]) + rton * rost[..., None]
-    lauf = np.clip((_noise(101, TH, TW, 190, 2) - 0.68) * 3.5, 0, 1) * np.clip(1 - (y_v - 0.6) / 0.22, 0, 1)
-    a = _misch(a, (96, 64, 42), lauf * 0.1 * st)
-    staub = np.clip((_noise(103, TH, TW, 20, 8) - 0.45) * 2, 0, 1) * (0.05 + 0.035 * st)
-    a = _misch(a, (122, 112, 94), staub); a *= 1 - 0.03 * st
-    ro = 132 + 14 * staub / 0.3 + 100 * rost + 30 * kratz + 8 * st
-    me = 204 * (1 - 0.8 * rost)
-    nm = _normal(-ndi.gaussian_filter(kratz, 0.7, mode="wrap") + rost * fein * 0.8, 0.9)
-    a = a * 0.86                                                       # Ton wie das Original im Bild (dunkles Anthrazit)
-    if falz: a = a * 1.08; ro = ro - 6
-    _M[key] = _mat(_name("ls_stahl_falz" if falz else "ls_stahl_anthrazit2", zust), a, nm, ro, me, qa=80, qn=66)
+    y_v = np.interp(v, BOGEN, ecken[:, 1])[:, None]
+    fein = _noise(97, TH, TW, 260, 100); grob = _noise(98, TH, TW, 36, 14)
+    # Schmutzlaeufer: von der Oberkante, je Spalte verschieden lang
+    lang = 0.05 + 0.34 * _noise(99, 1, TW, 90, 1) ** 2
+    spalte = np.clip((_noise(100, 1, TW, 120, 1) + 0.35 * _noise(101, 1, TW, 330, 1) - 0.66) * 3.2, 0, 1)
+    lauf = spalte * np.clip(1 - (0.99 - y_v) / lang, 0, 1) ** 0.55 * (0.55 + 0.9 * _noise(102, TH, TW, 300, 24))
+    a = _misch(a, (52, 46, 36), np.clip(lauf * (0.45 + 0.15 * st), 0, 0.88))
+    oben = np.clip((y_v - 0.962) / 0.022, 0, 1) * (0.35 + grob)
+    unten = np.clip(1 - (y_v - 0.600) / 0.075, 0, 1) * (0.25 + 1.3 * grob) * (0.5 + fein)
+    a = _misch(a, (78, 68, 50), np.clip(oben * 0.5 + unten * (0.55 + 0.1 * st), 0, 0.85))
+    # Abplatzer: heller Grundierungssaum, Rostkern, darunter die Rostfahne (v waechst mit y, nach unten = kleinere Zeile)
+    feld = _noise(103, TH, TW, 56, 24) + 0.55 * _noise(104, TH, TW, 170, 70) + 0.25 * np.clip(1 - (y_v - 0.6) / 0.05, 0, 1)
+    schwelle = 1.33 - 0.075 * st
+    saum = np.clip((feld - schwelle + 0.05) * 14, 0, 1); kern = np.clip((feld - schwelle) * 14, 0, 1)
+    fahne = np.zeros((TH, TW), np.float32)
+    for n_ in range(2, 62, 3): fahne = np.maximum(fahne, np.roll(kern, -n_, 0) * (1 - n_ / 62))
+    fahne *= 0.45 + 1.1 * _noise(105, TH, TW, 340, 9)
+    a = _misch(a, (128, 74, 38), np.clip(fahne * (0.5 + 0.12 * st), 0, 0.8))
+    a = _misch(a, (176, 170, 152), saum)
+    a = _misch(a, (104, 56, 30), kern)
+    a = _misch(a, (60, 32, 20), kern * np.clip((fein - 0.55) * 4, 0, 1))
+    staub = np.clip((_noise(106, TH, TW, 20, 8) - 0.45) * 2, 0, 1) * (0.08 + 0.06 * st)
+    a = _misch(a, (134, 122, 98), staub); a *= 1 - 0.045 * st
+    ro = 118 + 70 * np.clip(lauf + unten, 0, 1) + 100 * kern + 60 * staub + 10 * st
+    me = 12 * np.ones((TH, TW), np.float32) + 60 * kern
+    hoehe = fein * 0.35 + _noise(107, TH, TW, 460, 190) * 0.3 + saum * 0.9 - kern * 1.3
+    nm = _normal(hoehe, 0.8)
+    if falz: a = a * 1.12; ro = ro - 6
+    _M[key] = _mat(_name("ls_stahl_falz_lack" if falz else "ls_stahl_lack", zust), a, nm, np.clip(ro, 0, 250) * np.ones((TH, TW)), me, qa=82, qn=68)
     return _M[key]
 
 
 def verz(zust):
     key = ("vz", zust)
     if key not in _M:
-        st = ZNR[zust]; n = 128; a = _arr("Metal063", "Color", n, n); a = a / a.mean() * np.array([120, 123, 130], np.float32)
-        rost = np.clip((_noise(105, n, n, 12, 12) - (0.86 - 0.11 * st)) * 4, 0, 1)
+        st = ZNR[zust]; n = 256; a = _arr("Metal063", "Color", n, n); a = a / a.mean() * np.array([120, 123, 130], np.float32)
+        rost = np.clip((_noise(105, n, n, 9, 9) + 0.45 * _noise(109, n, n, 37, 37) + 0.2 * _noise(111, n, n, 110, 110) - (1.22 - 0.1 * st)) * 2.5, 0, 1)
         a = _misch(a, (112, 68, 40), rost * 0.85); a *= 1 - 0.06 * st
         _M[key] = _mat(_name("ls_stahl_verz2", zust), a, _arr("Metal063", "NormalGL", n, n), 100 + 30 * st + 100 * rost, 230 * (1 - rost), uv=4.0)
     return _M[key]
@@ -786,10 +795,14 @@ def falzleiste(R, mat, x, z):
 
 
 def rostfleck(R, mat, x, y, z, rng, lauf):
-    """Unregelmaessiger Rosthof um eine Schraube (hauchduenn auf der Sichtflaeche), ab verwittert mit kurzer Fahne."""
-    pts = [(x + math.cos(w) * r_, y + math.sin(w) * r_ * (1 if math.sin(w) > 0 else 1 + lauf), z + 0.0005)
-           for w, r_ in ((2 * math.pi * k / 16, rng.uniform(0.0128, 0.0165)) for k in range(16))]
+    """Unregelmaessiger Rosthof um eine Schraube (hauchduenn auf der Sichtflaeche) mit spitz zulaufender Rostfahne darunter."""
+    pts = [(x + math.cos(w) * r_, y + math.sin(w) * r_, z + 0.0005)
+           for w, r_ in ((2 * math.pi * k / 16, rng.uniform(0.014, 0.019)) for k in range(16))]
     R.poly(mat, pts, hint=(0, 0, 1))
+    for dx, br, l in ((0.001, 0.008, 0.07 + 0.11 * lauf), (-0.009, 0.0035, 0.035 + 0.07 * lauf)):
+        l *= rng.uniform(0.7, 1.15); versatz = rng.uniform(-0.004, 0.004)
+        R.poly(mat, [(x + dx - br, y - 0.01, z + 0.0004), (x + dx + br, y - 0.01, z + 0.0004), (x + dx + br * 0.45 + versatz, y - l * 0.6, z + 0.0004),
+                     (x + dx + versatz, max(0.615, y - l), z + 0.0004), (x + dx - br * 0.45 + versatz, y - l * 0.55, z + 0.0004)], hint=(0, 0, 1))
 
 
 def blech_zug(R, mat, pts, ua=0.0, ub=None, verform=None, schritt=9.0, u_tex=0.0, riss=(0, 0), fein=0.0):
@@ -915,7 +928,7 @@ def baue_blende(k):
     from glbbau import Mesh
     st = ZNR[k.zust]; R = Mesh(); w = k.w; x0, x1 = -w / 2, w / 2
     MB, MZ, MF = blech(k.zust), verz(k.zust), blech(k.zust, True); MD = C.flach((28, 28, 30), "ls_dichtung2", 0.9, 0.0)
-    MR = C.flach((74, 46, 32), "ls_rosthof", 0.95, 0.0); rng = np.random.default_rng(77 + st)
+    MR = C.flach((124, 70, 36), "ls_rosthof", 0.95, 0.0); rng = np.random.default_rng(77 + st)
     ecke = None if k.variante == "gerade" else k.variante.split("_")[1]
     if ecke == "rechts": pfad = [(x0, ZF), (x1 - 0.022, ZF), (x1 - 0.022, 0.02)]; start = 0.0
     elif ecke == "links": pfad = [(x0 + 0.022, 0.02), (x0 + 0.022, ZF), (x1, ZF)]; start = ZF - 0.02       # u, bei dem die Front beginnt
@@ -926,7 +939,25 @@ def baue_blende(k):
 
     def halter(xs=None):
         for x in (stellen if xs is None else xs):
-            R.box(MZ, x - 0.025, x + 0.025, 0.74, 0.86, ZF - 0.03, ZF, ch=0.003, col=False)
+            R.box(MZ, x - 0.025, x + 0.025, 0.74, 0.975, ZF - 0.03, ZF - 0.002, ch=0.003, col=False)
+
+    def traeger():
+        """Tragschiene hinter dem Blech ueber die ganze Breite (laeuft im Nachbarblock weiter); an ihr haengen die Halter."""
+        R.box(MZ, x0, x1 if ecke != "rechts" else x1 - 0.04, 0.925, 0.975, ZF - 0.06, ZF - 0.024, ch=0.004, col=False)
+        if ecke:
+            a, b = (x1 - 0.082, x1 - 0.046) if ecke == "rechts" else (x0 + 0.046, x0 + 0.082)
+            R.box(MZ, a, b, 0.925, 0.975, 0.0, ZF - 0.024, ch=0.004, col=False)
+
+    def arme():
+        """Kragarme von der Wand (z = 0) zur Schiene: Wandplatte, Gurt, Schraegstrebe."""
+        xs = [x0 + 0.075, x1 - 0.075] + ([0.0] if w == 3 else [])
+        for x in xs:
+            if ecke == "rechts" and x > x1 - 0.2: x = x1 - 0.064
+            if ecke == "links" and x < x0 + 0.2: x = x0 + 0.064
+            R.box(MZ, x - 0.035, x + 0.035, 0.63, 0.995, 0.0, 0.014, ch=0.003, col=False)
+            R.box(MZ, x - 0.018, x + 0.018, 0.928, 0.968, 0.012, ZF - 0.05, ch=0.003, col=False)
+            R.tube(MZ, (x, 0.66, 0.012), (x, 0.935, ZF - 0.3), 0.014, segs=8, col=False)
+            for y in (0.66, 0.90): R.tube(MD, (x + 0.022, y, 0.012), (x + 0.022, y, 0.024), 0.009, segs=8, col=False)
 
     def zier(xa, xb):
         """Deckfalz je Meter und Schrauben auf der Frontflaeche zwischen xa und xb."""
@@ -943,8 +974,9 @@ def baue_blende(k):
         for i, (z, y) in enumerate(((0.12, 0.80), (0.45, 0.80), (0.79, 0.80))):
             if not (fehlt and i == 1): schraube(R, MZ, MD, (x, y, z), (sg, 0, 0))
 
-    if st < 2: halter()
+    traeger()
     if st < 2:
+        halter()
         blech_zug(R, MB, pfad)
         zier(x0, x1)
         if ecke: seite()
@@ -987,7 +1019,7 @@ def baue_blende(k):
         stuecke = {1: [(0.0, 0.58, True, 15, 0.24, 46), (0.73, 1.0, False, 26, 0.09, 38)],
                    2: [(0.0, 0.36, True, 19, 0.36, 48), (0.66, 1.0, False, 11, 0.30, -0)],
                    3: [(0.0, 0.27, True, 17, 0.40, 50), (0.43, 0.55, True, 31, 0.16, 35), (0.71, 1.0, False, 12, 0.42, 42)]}[w]
-        halter()
+        halter(); arme()
         for nr, (fa, fb, links, neig, kn, wk) in enumerate(stuecke):
             ua, ub = front[0] + fa * L, front[0] + fb * L
             xa, xb = x0 + ua - start, x0 + ub - start
@@ -1002,11 +1034,13 @@ def baue_blende(k):
                 kx = halt + r * min(kn, (xb - xa) * 0.62)
                 _falten(R, mk, (kx, 0.80), r * 0.45, wk, r)
             _falten(R, mk, (frei - r * 0.07, 0.66), -r * 1.1, -0.0 if nr else -28, r)                        # umgebogene Ecke
-            px = min(max(halt + r * 0.11, x0 + 0.04), x1 - 0.04)
+            px = min(max(halt + r * min(0.11, kn * 0.6 if wk else 0.11), x0 + 0.04), x1 - 0.04)
             piv = np.array([px, 0.955, ZF])
             kipp = dreh_z(math.radians(-neig * r)) @ dreh_x(-0.05)
             R.xform(mk, kipp, piv - kipp @ piv)
             in_breite(R, mk, x0, x1)
+            halter([px])                                             # das Stueck haengt sichtbar mit einer Schraube am Halter
+            schraube(R, MZ, MD, (px, 0.955, ZF + 0.022), (0, 0, 1))
         for m_, d in R.prims.items():
             d["P"] = [(x, min(y, 0.999), min(z, ZF + 0.022)) for x, y, z in d["P"]]
         cols = [("box", (x0, x1, 0.6, 0.99, ZF - 0.02, ZF + 0.022))]
