@@ -55,7 +55,13 @@ public static class NeueBloeckeTest
                 if (!seen.Add(kv.Name)) errs.Add("doppelt " + kv.Name);   // JsonDocument behält Doppel-Schlüssel in der Aufzählung
                 if (haupt.Contains(kv.Name)) errs.Add("Konflikt mit Hauptindex: " + kv.Name);
                 var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
-                if (m.Length != 3 || m.Any(v => v < 0.02f || v > 12f)) errs.Add("Maße " + kv.Name);
+                // Flache Aufputz-Anbauteile (Steckdose, Lichtschalter; Fab "Outlets") messen real 1 bis 3 cm Tiefe: für sie
+                // gilt für die kleinste Kante 0,005 m statt 0,02 m (die 2-cm-Grenze gilt für Vollblöcke); die beiden anderen Kanten bleiben >= 0,02 m.
+                bool flachAnbau = kv.Name.StartsWith("ls_block_steckdose_") || kv.Name.StartsWith("ls_block_lichtschalter");
+                float minKante = flachAnbau ? 0.005f : 0.02f;
+                bool masseOk = m.Length == 3 && m.All(v => v <= 12f)
+                    && (flachAnbau ? m.Count(v => v < 0.02f) <= 1 && m.All(v => v >= minKante) : m.All(v => v >= minKante));
+                if (!masseOk) errs.Add("Maße " + kv.Name);
                 if (!kv.Value.GetProperty("pfad").GetString().StartsWith("res://assets/neue_bloecke/") || !kv.Value.GetProperty("pfad").GetString().EndsWith(".glb")) errs.Add("Pfad " + kv.Name);
             }
             var ids = DekoModelle.NeueBloeckeIds();
