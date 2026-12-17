@@ -105,7 +105,7 @@ public sealed class Survival
         Protect = RespawnProtect;
     }
 
-    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount * GameRules.DamageTaken); }
+    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount * GameRules.DamageTaken * GameRules.DifficultyTaken); }
 
     /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
     /// <param name="gameMinutes">vergangene Spielminuten in diesem Schritt</param>

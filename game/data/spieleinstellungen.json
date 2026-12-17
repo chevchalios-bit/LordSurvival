@@ -13,7 +13,8 @@
     6
    ],
    "vorbild": "7DtD GameDifficulty 0–5",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Damage (Schaden an der Figur: 0,5 / 0,75 / 1 / 1,25 / 1,5 / 2)"
   },
   {
    "schluessel": "spielerschaden_gegeben",

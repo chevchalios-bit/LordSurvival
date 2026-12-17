@@ -46,7 +46,7 @@ public static class GameRules
     private static readonly Dictionary<string, float> _values = new();
 
     // Vorab gerechnete Faktoren für heiße Pfade (1 = Standard).
-    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, InfectionRate = 1f, RespawnHealth = 60f;
+    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, DifficultyTaken = 1f, InfectionRate = 1f, RespawnHealth = 60f;
 
     private static Doc Load()
     {
@@ -108,6 +108,9 @@ public static class GameRules
     /// <summary>Einstellung tod_verlust als Text (nichts / Gürtel / Rucksack / alles / alles löschen).</summary>
     public static string DeathLossMode() { var d = Find("tod_verlust"); int i = (int)Get("tod_verlust"); return d.Options[Math.Clamp(i, 0, d.Options.Length - 1)]; }
 
+    /// <summary>Schaden an der Figur je Schwierigkeit 1–6 (Annahme, Standard 3 = 1,0; 7DtD-Werte stehen noch aus).</summary>
+    public static readonly float[] DifficultyTakenTable = { 0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f };
+
     private static void Recalc()
     {
         ZombieSpeedDay = Get("zombie_tempo_tag") / 100f;
@@ -116,6 +119,7 @@ public static class GameRules
         HungerRate = Get("hunger_faktor") / 100f;
         ThirstRate = Get("durst_faktor") / 100f;
         DamageGiven = Get("spielerschaden_gegeben") / 100f;
+        DifficultyTaken = DifficultyTakenTable[Math.Clamp((int)Get("schwierigkeit") - 1, 0, 5)];
         DamageTaken = Get("spielerschaden_erhalten") / 100f;
         InfectionRate = Get("infektion_faktor") / 100f;
         RespawnHealth = Get("wiedereinstieg_gesundheit");

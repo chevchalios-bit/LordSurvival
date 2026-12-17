@@ -184,7 +184,9 @@ public static class GameDesignTest
             GameRules.Set("tod_erfahrungsmalus", 50); var x2 = new PlayerXp(); x2.Add(20000); int lvl = x2.Level; x2.DeathPenalty(50); int steps = 0; var x3 = new PlayerXp { Level = 5, Xp = 1 }; x3.DeathPenalty(50); steps = x3.Level;
             bool wired = MathF.Abs(s1.Health - 80f) < 0.01f && (i1.InfectionLevel - 1f) > (inf0 - 1f) * 2.9f && MathF.Abs(r1.Health - 100f) < 0.01f
                 && lost1 == 1000 && x1.Xp == 9000 && x2.Level == lvl && steps == 5 && x3.Xp == 1;
-            bool loss0 = GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
+            GameRules.Set("spielerschaden_erhalten", 100); GameRules.Set("schwierigkeit", 6); var d6 = new Survival(); d6.Damage(10f); GameRules.Set("schwierigkeit", 1); var d1 = new Survival(); d1.Damage(10f); GameRules.Set("schwierigkeit", 3);
+            bool diff = MathF.Abs(d6.Health - 80f) < 0.01f && MathF.Abs(d1.Health - 95f) < 0.01f;
+            bool loss0 = diff && GameRules.DeathLossMode() == "alles"; GameRules.Set("tod_verlust", 0); bool loss1 = GameRules.DeathLossMode() == "nichts"; GameRules.Set("tod_verlust", 4); bool loss2 = GameRules.DeathLossMode() == "alles löschen";
             GameRules.Set("spielerschaden_gegeben", 300); bool given = loss0 && loss1 && loss2 && MathF.Abs(GameRules.DamageGiven - 3f) < 0.001f;
             return (defaults && wired && given, $"Standard: 10 Schaden → {base10:0}, Verlust {lost0}, Wiedereinstieg {r0.Health:0}; 200 % Schaden → {s1.Health:0}, Infektion ×3 {i1.InfectionLevel:0.00} statt {inf0:0.00}, Wiedereinstieg {r1.Health:0}, 10 % Malus −{lost1}, Stufe bleibt {x2.Level}/{steps}, Schaden gegeben ×{GameRules.DamageGiven:0.0}");
         }
@@ -412,7 +414,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "schwierigkeit" };
 
     private static (bool, string) SettingsValid()
     {
