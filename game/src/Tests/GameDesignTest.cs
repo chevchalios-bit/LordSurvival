@@ -60,6 +60,20 @@ public static class GameDesignTest
             return (a && b && c, $"kippen {a}, halten {b}, Sprint {c}");
         });
         Try("7-Days-Abgleich 17.12.: Durchsuchen mit sofortigem Fenster, Balken und Schließen bei Entfernung", SearchWindowRule);
+        Try("7-Days-Abgleich 17.12.: Blockschaden (Spieler/Zombies/Blutmond) und Blutmond-Tempo wirken, Standard 100 %", () =>
+        {
+            try
+            {
+                GameRules.ResetAll();
+                bool std = GameRules.BlockDmgPlayer == 1f && GameRules.BlockDmgZombie == 1f && GameRules.BlockDmgBlood == 1f && GameRules.ZombieSpeedBlood == 1f;
+                GameRules.Set("blockschaden_spieler", 50); GameRules.Set("blockschaden_zombies", 200); GameRules.Set("blockschaden_blutmond", 150); GameRules.Set("zombie_tempo_blutmond", 130);
+                bool set = GameRules.BlockDmgPlayer == 0.5f && GameRules.BlockDmgZombie == 2f && GameRules.BlockDmgBlood == 1.5f && GameRules.ZombieSpeedBlood == 1.3f;
+                string sim = Godot.FileAccess.GetFileAsString("res://src/Actors/ZombieSim.cs"), main = Godot.FileAccess.GetFileAsString("res://src/Main.cs");
+                bool wired = sim.Contains("BloodMark[i] != 0 ? GameRules.ZombieSpeedBlood") && main.Contains("GameRules.BlockDmgPlayer") && main.Contains("GameRules.BlockDmgBlood") && main.Contains("GameRules.BlockDmgZombie");
+                return (std && set && wired, $"Standard {std}, Werte {set}, im Spiel verdrahtet {wired}");
+            }
+            finally { GameRules.ResetAll(); }
+        });
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
     }
@@ -468,7 +482,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "zombie_tempo_blutmond", "blockschaden_spieler", "blockschaden_zombies", "blockschaden_blutmond", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden" };
 
     private static (bool, string) SettingsValid()
     {

@@ -2375,7 +2375,7 @@ public partial class Main : Node3D
             var door = _houseDoor[dh.House];
             if (door == null || door.State != 0) continue;
             float dd = door.BasePos.DistanceTo(p);
-            if (_iw.Damage(door, dh.Damage, out float fr))
+            if (_iw.Damage(door, dh.Damage * GameRules.BlockDmgZombie, out float fr))
             {
                 if (dd < 60f) _hud.Message("Krachend gibt eine Tür nach. Sie kommen rein!", _now, 4);
             }
@@ -2386,7 +2386,7 @@ public partial class Main : Node3D
         {
             int rec = _build.RecOfBox(box);
             if (rec < 0) continue;
-            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg);
+            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg * (_sim.BloodMark[zi] != 0 ? GameRules.BlockDmgBlood : GameRules.BlockDmgZombie));   // 7DtD BlockDamageAI / AIBM
             var zp = new Vector3(_sim.X[zi], _sim.Y[zi] + 1.2f, _sim.Z[zi]);
             if (zp.DistanceTo(p) < 30f) { var bp = _build.St.Pieces[_build.PieceOfRec(rec)].C; var bd = (bp - zp).Normalized(); LordSurvival.Vfx.VfxSystem.I?.Impact(zp + bd * 0.5f, -bd, bd, LordSurvival.Vfx.VfxCatalog.FromMat(_build.St.Pieces[_build.PieceOfRec(rec)].Mat), 0.5f); }
             if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
@@ -3181,7 +3181,7 @@ public partial class Main : Node3D
     private float StructureDamage(Harvest.ToolClass c)
     {
         var t = StructureTool(c);
-        float d = Harvest.BlockDamage(t, c);
+        float d = Harvest.BlockDamage(t, c) * GameRules.BlockDmgPlayer;   // Einstellung blockschaden_spieler (7DtD BlockDamagePlayer)
         if (t != null) { d *= _player.Inv.Effect(t); WearTool(t); }
         return d;
     }
