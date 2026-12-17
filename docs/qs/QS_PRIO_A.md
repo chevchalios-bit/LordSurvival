@@ -92,3 +92,35 @@ Gegenprobe im Generator (Texel je Meter über die Flächen-Jacobi-Matrix, textur
 - Zustände nur am Vollstück; Lagen `_mitte`/`_hinten` fehlen. Beim Ausrollen Texturen gemeinsam ablegen (GLBs zusammen 17 MB).
 
 **Nachtrag Blechton:** Wellblech in allen Zuständen und Varianten auf den dunklen Grundton des alten Sets gebracht (heil dunkles Blaugrau, verwittert+ fast schwarzgrau), Rost gedeckter. Bild ersetzt. Neu ist es weiterhin etwas heller als das alte, damit Welle und Rost lesbar bleiben.
+
+## Beton / Stahlbeton Wandblöcke: Muster (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht ausgerollt**, keine Note. Index und Spielcode unverändert. Generator `tools/blockbau/p48_beton_muster.py` (+ `_tafel.py`), GLBs `bilder_prio_a/beton_muster_glb/` (34 Stück, Texturen geteilt in `tex/`), Bild `bilder_prio_a/beton_muster.jpg`.
+
+### Merkmale alt (Spielbild v35) und neu
+| Alt | Neu |
+|---|---|
+| Beton: Sichtbeton concrete_wall_006, warmes Hellgrau | gleicher Scan, Ton in gleicher Kamera ALT 154/151/150, NEU 154/151/150 |
+| Stahlbeton: Brettschalung concrete_layers_02, dunkler und neutraler | gleicher Scan, auf das Verhältnis aus v35 gesetzt: ALT 145/144/144, NEU 144/144/143 |
+| Ankerlöcher gemalt bzw. selten | Trichter als Geometrie (Beton 0 bis 2 je Block, Stahlbeton 2) mit Rost und Rostfahnen |
+| Fuge nur im Shader | Fugenfase 9 mm als Arbeitsfuge über Sockel, Sockel-Ecke und `voll_v4` |
+| Spritzwasser im Shader | eigene Sockelreihe mit Spritzschmutz, Moos, Salzrand; Sockel-Ecke = `ecke_v2` |
+| Laibung glatt | `fenster`: Öffnung 0,72 x 0,68 m, Fase, Sohlbank mit Gefälle, Schmutzfahnen innerhalb der Zelle |
+| Schäden aus Quadern | Ausbrüche mit Zuschlagkorn; Beton unbewehrt, Stahlbeton mit Bewehrungsnetz, im Durchbruch verbogene Stäbe |
+
+Gegen die 1-m-Wiederholung: Varianten `voll` v1 bis v4 (verwittert v1 bis v3), am Blockrand gleich, innen anderer Scan-Ausschnitt, eigene Tonwolken und Spuren.
+
+### Prüfung
+- `vorab_pruefung.py`: 0 Fehler, 16 Hinweise (Zustände nicht an jeder Form, Texturquellen-Protokoll).
+- `spalt_pruefung.py`: 34 geprüft, 0 mit Spalt > 1 mm. PBR 34 vollständig.
+- `uv_pruefung.py`: 8 von 34 mit „Dichte schwankt“. Vermutete Ursache (Bild von vorn projiziert, über Ausbruchränder und Bruchflächen gestreckt), nicht je Fall nachgemessen.
+- 1096 bis 6326 Dreiecke je Block, 1024 Texel/m auf der Sichtfläche, Alterung selbst gerechnet (keine weiteren Quellen).
+
+### Offen / Schwächen
+- Nichts in Godot geprüft (Import, Kollision, Fernwirkung, Ladezeit, Speicher). Kein Echtfoto, kein 7-Days-Vergleich. ALT in der Tafel ist ein Nachbau in Blender; das echte Spielbild steht nur daneben.
+- **Vor dem Ausrollen zu klären:** Das Spiel zeichnet Beton und Stahlbeton heute mit Weltkoordinaten-Shadern. Die Muster tragen gebackene Bilder mit eigenen Materialnamen. Ausrollen heißt entweder diese Bilder statt Shader (Fensterblock-Laibung muss dann angepasst werden) oder die Merkmale in den Shader.
+- Gebackene Bilder kosten je Variante eigenen Texturspeicher (29 MB für 34 GLBs); der Shader braucht das nicht. Leistung nicht gemessen.
+- Fugenfase hängt an der Form; die Welt muss reihenweise wählen. Die großen Schaltafeln 2,5 x 1,25 m des alten Betons gibt es im Muster nicht.
+- Im Bild: Ausbruchränder stellenweise treppig; Bruchwände im Durchbruch wirken knittrig; Ankerraster beim Stahlbeton sehr regelmäßig; Regenläufer und Algenflecken ähneln sich von Block zu Block; Sockelrand läuft als gleichmäßiges Band.
+- `ende`, `krone`, Giebel, Halb- und Viertelstücke fehlen; Zustände nicht an allen Formen.
+- `beton_voll_v2..v4` und die `fenster`-Blöcke sind neue IDs; die übrigen Namen gibt es schon.
