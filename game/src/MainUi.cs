@@ -23,6 +23,7 @@ namespace LordSurvival;
 public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHost, UI.Build.IShapeHost
 {
     private CanvasLayer _uiLayer;
+    private UI.FahrzeugHud _fahrzeugHud;
     private Control _window;          // offenes Fenster (Rucksack, Station, Karte)
     private MainMenu _menu;
     private Label _status;
@@ -36,6 +37,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         _hud.AddChild(hv);
         _hud.MoveChild(hv, 0);
         _hud.View = hv;
+        _fahrzeugHud = new UI.FahrzeugHud(); _hud.AddChild(_fahrzeugHud);   // Tacho beim Fahren (Lord 17.12.)
         _hud.Menu.Visible = false;
         _uiLayer = new CanvasLayer { Layer = 5 };
         AddChild(_uiLayer);
