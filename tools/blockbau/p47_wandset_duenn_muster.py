@@ -19,12 +19,12 @@ from p2_ausstattung import rot_x, rot_y, rot_z
 Z0, ZU, ZF = 0.460, 0.478, 0.500          # Rueckseite, Grenze Unterkonstruktion/Haut, Aussenflaeche
 ZUST = ("heil", "verwittert", "beschaedigt", "zerstoert")
 STUFE = {"heil": 0.25, "verwittert": 0.95, "beschaedigt": 0.95, "zerstoert": 1.0}
-FORMEN = ("voll", "halb_unten", "viertel_ul", "ecke", "ende", "sockel", "giebel_links", "giebel_rechts", "sturz")
+FORMEN = ("voll", "halb_unten", "viertel_ul", "ecke", "ende", "sockel", "giebel_unten_links", "giebel_unten_rechts", "sturz")
 BEREICH = {"voll": (-0.5, 0.5, 0.0, 1.0), "halb_unten": (-0.5, 0.5, 0.0, 0.5), "viertel_ul": (-0.5, 0.0, 0.0, 0.5), "ecke": (-0.5, 0.5, 0.0, 1.0),
-           "ende": (-0.5, 0.5, 0.0, 0.945), "sockel": (-0.5, 0.5, 0.29, 1.0), "giebel_links": (-0.5, 0.5, 0.0, 1.0), "giebel_rechts": (-0.5, 0.5, 0.0, 1.0), "sturz": (-0.5, 0.5, 0.765, 1.0)}
+           "ende": (-0.5, 0.5, 0.0, 0.945), "sockel": (-0.5, 0.5, 0.29, 1.0), "giebel_unten_links": (-0.5, 0.5, 0.0, 1.0), "giebel_unten_rechts": (-0.5, 0.5, 0.0, 1.0), "sturz": (-0.5, 0.5, 0.765, 1.0)}
 NPF = 8; BH = 1.0 / NPF                   # Bretter je Meter
 # Texturvariante je Form (voll: eigene Bloecke _v2.._v4). Alle Varianten sind an der Blockgrenze gleich (u = 0,5), damit sie beliebig nebeneinander passen.
-TEXVAR = {"voll": 1, "sockel": 2, "halb_unten": 3, "sturz": 4, "ende": 2, "ecke": 3, "viertel_ul": 4, "giebel_links": 4, "giebel_rechts": 2}
+TEXVAR = {"voll": 1, "sockel": 2, "halb_unten": 3, "sturz": 4, "ende": 2, "ecke": 3, "viertel_ul": 4, "giebel_unten_links": 4, "giebel_unten_rechts": 2}
 _TV = [1]
 
 
@@ -43,7 +43,7 @@ _PATCH = [0]                                  # Merkmalsvariante 5..8 eines voll
 
 def top_x(form, x):
     """Obergrenze an Schraegen (Giebel); sonst unbegrenzt."""
-    return 0.5 - x if form == "giebel_links" else x + 0.5 if form == "giebel_rechts" else 9.0
+    return 0.5 - x if form == "giebel_unten_links" else x + 0.5 if form == "giebel_unten_rechts" else 9.0
 
 
 def grenzblende(n, breite):
@@ -468,12 +468,12 @@ def holz_front(m, form, zust, rng):
 def _brett_i(m, mat, ya, yb, a, b, x0, xmax, form, i):
     voll_h = BH + 0.014
     ys = [ya, yb]; xl = [min(max(a, x0), xmax)] * 2; xr = [min(max(b, x0), xmax)] * 2
-    if form == "giebel_rechts":                                  # Schraege: y <= x + 0,5
+    if form == "giebel_unten_rechts":                                  # Schraege: y <= x + 0,5
         yb = min(yb, xr[-1] + 0.5)
         if yb - ya < 0.006: return
         ys = [ya, yb]; xl = [max(xl[0], ya - 0.5), max(xl[-1], yb - 0.5)]
         xl = [min(xl[0], xr[0]), min(xl[1], xr[1])]
-    if form == "giebel_links":                                   # Schraege: y <= 0,5 - x
+    if form == "giebel_unten_links":                                   # Schraege: y <= 0,5 - x
         yb = min(yb, 0.5 - xl[0])
         if yb - ya < 0.006: return
         ys = [ya, yb]; xr = [min(xr[0], 0.5 - ya), min(xr[-1], 0.5 - yb)]
@@ -502,7 +502,7 @@ def holz_unterbau(m, form, zust, rng):
         a, b = max(px, x0), min(px + (0.03 if px in (-0.5,) else 0.06), x1)
         if px == 0.44: a, b = max(0.47, x0), min(0.5, x1)          # Randstaender: zwei Haelften ergeben mit dem Nachbarn einen Pfosten
         if b - a < 0.01: continue
-        oben = top(b if form == "giebel_links" else a)
+        oben = top(b if form == "giebel_unten_links" else a)
         if oben - y0 < 0.03: continue
         if zust == "zerstoert" and px == -0.03:
             kasten(m, altholz(), a, b, y0, y0 + 0.36, Z0, ZU); kasten(m, bruchholz(), a + 0.008, a + 0.024, y0 + 0.36, y0 + 0.43, Z0 + 0.003, ZU - 0.003)
@@ -510,8 +510,8 @@ def holz_unterbau(m, form, zust, rng):
         else: kasten(m, altholz(), a, b, y0, oben, Z0, ZU)
     for ry in (y0, 0.47, y1 - 0.06):                                 # Riegel
         if ry < y0 - 0.001 or ry + 0.06 > y1 + 0.001: continue
-        r = x1 if form != "giebel_links" else min(x1, 0.5 - ry - 0.06)
-        l = x0 if form != "giebel_rechts" else max(x0, ry + 0.06 - 0.5)
+        r = x1 if form != "giebel_unten_links" else min(x1, 0.5 - ry - 0.06)
+        l = x0 if form != "giebel_unten_rechts" else max(x0, ry + 0.06 - 0.5)
         for a, b in ((-0.47, -0.03), (0.03, 0.47)):
             a, b = max(a, l), min(b, r)
             if zust == "zerstoert" and ry == 0.47 and a > 0: continue
@@ -647,8 +647,8 @@ def blech_riegel(m, form, zust):
     if form == "sturz": hs = [0.91]
     oben, loecher, _ = schaeden(form, zust)
     for h in hs:
-        a, b = x0, x1 if form != "giebel_links" else min(x1, 0.5 - h - 0.03)
-        if form == "giebel_rechts": a = max(x0, h + 0.03 - 0.5)
+        a, b = x0, x1 if form != "giebel_unten_links" else min(x1, 0.5 - h - 0.03)
+        if form == "giebel_unten_rechts": a = max(x0, h + 0.03 - 0.5)
         if b - a < 0.05: continue
         stuecke = [(a, b, 0.0)]
         if zust == "zerstoert":                                   # Riegel nur dort, wo noch Blech daran haengt (nichts steht frei)
@@ -671,7 +671,7 @@ def blech_riegel(m, form, zust):
                 c = np.array((q, h, 0.0)); R = rot_z(knick); m.xform(mk, R, c - R @ c)
     if form in ("voll", "ecke", "ende", "sockel") and x0 <= -0.5 + 1e-6:     # Windverband innen
         h = min(0.90, y1 - 0.06)
-        if zust != "zerstoert" and form != "giebel_links":
+        if zust != "zerstoert" and form != "giebel_unten_links":
             brett(m, stahl(), [max(0.12, y0), h], [-0.47, 0.43], [-0.45, 0.45], [0.4638] * 2, [Z0] * 2)
 
 
@@ -712,13 +712,13 @@ def abschluss(m, art, form, zust, rng):
         if art == "holz": brett(m, holz(zust, 3), [0.75, 0.802], [-0.5] * 2, [0.5] * 2, [0.4998] * 2, [Z0] * 2)
         else: kasten(m, zink(), -0.5, 0.5, 0.75, 0.79, Z0, ZF, ch=0.004)
         kasten(m, zink(), -0.5, 0.5, 0.802 if art == "holz" else 0.79, 0.810 if art == "holz" else 0.80, 0.49, ZF, ch=0.0)
-    if form == "giebel_rechts":
+    if form == "giebel_unten_rechts":
         mk = m.mark(); L = math.sqrt(2)
         if art == "holz": brett(m, holz(zust, 1), [-0.082, 0.0], [0.08, 0.04], [L - 0.04, L], [0.4998] * 2, [0.488] * 2)
         else: kasten(m, zink(), 0.05, L - 0.03, -0.065, 0.0, 0.4955, ZF, ch=0.0015)
         m.xform(mk, rot_z(math.pi / 4), (-0.5, 0.0, 0.0))
         _klemmen(m, mk, -0.5, 0.5, 0.0, 1.0)
-    if form == "giebel_links":                                        # Ortgangbrett / -blech entlang der Schraege
+    if form == "giebel_unten_links":                                        # Ortgangbrett / -blech entlang der Schraege
         mk = m.mark(); L = math.sqrt(2)
         if art == "holz": brett(m, holz(zust, 1), [-0.082, 0.0], [0.04, -0.0], [L - 0.04, L - 0.08 + 0.0], [0.4998] * 2, [0.488] * 2)
         else: kasten(m, zink(), 0.03, L - 0.05, -0.065, 0.0, 0.4955, ZF, ch=0.0015)
@@ -765,9 +765,9 @@ def kollision(m, form, zust):
     if form == "ende": y1 = 1.0
     if form == "sturz": y0 = 0.75
     def k(a, b, c, d): m.cols.append(("box", (a, b, c, d, Z0, ZF)))
-    if form == "giebel_links":
+    if form == "giebel_unten_links":
         for i in range(8): k(-0.5, 0.5 - (i + 0.5) / 8, i / 8, (i + 1) / 8)
-    elif form == "giebel_rechts":
+    elif form == "giebel_unten_rechts":
         for i in range(8): k(-0.5 + (i + 0.5) / 8, 0.5, i / 8, (i + 1) / 8)
     elif zust == "zerstoert":
         k(-0.5, 0.5, 0.0, 0.18); k(-0.5, -0.3, 0.18, 1.0); k(0.34, 0.5, 0.45, 1.0)
@@ -985,7 +985,7 @@ def tafel_bild(ziel, arbeit, alle):
         teile = [(h("sockel"), (-2, 0, 0)), (h("sockel"), (0, 0, 0)), (h("sockel"), (1, 0, 0)), (h("ecke"), (2, 0, 0)),
                  (v(1), (-2, 1, 0)), (h("sturz"), (-1, 1, 0)), (v(5), (0, 1, 0)), (h("halb_unten"), (1, 1, 0)), (h("ecke"), (2, 1, 0)),
                  (v(2), (-2, 2, 0)), (v(4), (-1, 2, 0)), (v(1), (0, 2, 0)), (h("sturz"), (1, 2, 0)), (h("ecke"), (2, 2, 0)),
-                 (h("giebel_rechts"), (-2, 3, 0)), (v(3), (-1, 3, 0)), (h("giebel_links"), (0, 3, 0)), (h("viertel_ul"), (1, 3, 0)), (h("ende"), (2, 3, 0))]
+                 (h("giebel_unten_rechts"), (-2, 3, 0)), (v(3), (-1, 3, 0)), (h("giebel_unten_links"), (0, 3, 0)), (h("viertel_ul"), (1, 3, 0)), (h("ende"), (2, 3, 0))]
         job(art + "_wand", titel + ": 5 m Hauswand aus den Teilen, Blick aus 6 m (hinter den Oeffnungen nichts)", teile, [0.1, 1.9, 0.2, 26, 4, 5.8, 63], 1000, 760)
         job(art + "_nah", titel + ": nah (2,3 m), Ecke, Halbteil und Sockel", teile, [2.0, 0.9, 0.4, 36, 10, 2.3, 56], 1000, 640)
         for z in ZUST:

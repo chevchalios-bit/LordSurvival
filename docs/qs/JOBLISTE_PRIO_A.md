@@ -32,7 +32,7 @@ Die Zahlen beschreiben den Vollausbau. "Muster" = GLB, die heute in
 | Job | Größen / Formen | Farben | Varianten | Zustände | Lagen | Rechnung |
 |---|---|---|---|---|---|---|
 | V1 | 1x1; PVC einflügel, Holz Sprossen | weiss, braun, anthrazit | 5 | heil, verschmutzt, gesprungen, zerbrochen, zugenagelt, ausgerissen | ohne, vorn, mitte, hinten bei heil, gesprungen, zerbrochen (wie heute im Index) | 2 x 5 x 3 x (3x4 + 3) |
-| V2 | voll, halb_unten, viertel_ul, ecke, ende, sockel, giebel_links, giebel_rechts, sturz | keine GLB-Farben (Weltshader) | voll: Holz 8, Blech 7; sockel 4; übrige 1 | heil, verwittert, beschädigt, zerstört (für v1 aller Formen, voll und sockel bis v4) | 4, nur heil | Holz 36+7+3+27+9+9 = 91; Blech 36+6+3+27+9+9 = 90 |
+| V2 | voll, halb_unten, viertel_ul, ecke, ende, sockel, giebel_unten_links, giebel_unten_rechts, sturz (dazu als p58-Muster: halb_oben, halb_links, halb_rechts, giebel_oben_links, giebel_oben_rechts; in der Rechnung noch nicht enthalten) | keine GLB-Farben (Weltshader) | voll: Holz 8, Blech 7; sockel 4; übrige 1 | heil, verwittert, beschädigt, zerstört (für v1 aller Formen, voll und sockel bis v4) | 4, nur heil | Holz 36+7+3+27+9+9 = 91; Blech 36+6+3+27+9+9 = 90 |
 | V3a | voll, sockel, ecke, ende, krone, fenster | keine | voll 4, ecke 4, übrige 1 | heil, verwittert, beschädigt, zerstört (voll v2-v4 ohne zerstört) | keine | 32 IDs im Index + 9 (voll v2-v4) + 4 (fenster) |
 | V3b | alle 44 IDs im Index (voll, halb, viertel, sockel, ecke, ende, giebel, krone, krone_ecke) + fenster | keine | wie im Index (meist 4) | heil, verwittert, beschädigt; zerstört nur das vorhandene voll-Muster | keine | (44 + 1) x 3 + 1 |
 | V4 | 1x1, 2x1 | keine | 5 | heil, verwittert, beschädigt | offen | 2 x 5 x 3 |
