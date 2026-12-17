@@ -126,9 +126,9 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     x0, x1, y0, y1 = -0.36, 0.36, -0.40, 0.32
     pts = [(y0 + 0.13, 0.03), (y0 + 0.13, 0.15), (y0 + 0.02, 0.22), (y0, 0.62), (y0 + 0.06, 0.78), (y1, 0.78), (y1, 0.03)]
     if schaden < 2:
-        profil(B, lack, x0, x1, pts)
+        korpus = profil(B, lack, x0, x1, pts)
     else:   # Seitenklappe rechts fehlt: Innenleben sichtbar
-        profil(B, lack, x0, x1 - 0.18, pts)
+        korpus = profil(B, lack, x0, x1 - 0.18, pts)
         B.box(lack, x1 - 0.20, x1, y1 - 0.02, y1, 0.03, 0.78, fase=0.004)                     # Rueckwand-Rest
         B.box(lack, x1 - 0.20, x1, y0 + 0.06, y1, 0.76, 0.78, fase=0.004)                     # Deckelrand
         zyl(B, guss, (x1 - 0.09, 0.0, 0.32), 0.085, 0.24, "Z", 20)                             # Motor
@@ -171,9 +171,57 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         xx, yy = -0.4 + r.random() * 0.8, y0 - 0.06 + r.random() * 0.12
         B.box(abrieb, xx, xx + 0.012, yy, yy + 0.006, 0.0, 0.003, fase=0.0)
 
+    # Gebrauchsspuren auch bei heil (Pruefstelle 17.12. v5): Oelschlieren oben und Laeufer ueber die Frontkante,
+    # Staubrand unten am Kasten
+    for k, (ox, oy, rad) in enumerate(((-0.22, -0.30, 0.07), (0.20, -0.32, 0.05), (0.25, 0.18, 0.06), (-0.12, 0.22, 0.045))):
+        fleck(B, oel, (ox, oy), rad, 0.7812, seed + 20 + k, (1.5, 0.7))
+    for k in range(2):
+        lx = -0.20 + 0.32 * k + r.uniform(-0.03, 0.03); ll = r.uniform(0.04, 0.10)
+        zz0 = 0.62 - ll
+        B.box(WB.mat_einfach("matte_oellaeufer", (0.05, 0.042, 0.032), 0.3, 0.0), lx, lx + r.uniform(0.004, 0.007), y0 - 0.0014 + 0.02 * (0.62 - 0.62) / 0.40, y0 - 0.0004, zz0, 0.62, fase=0.0)
+    staub = WB.mat_einfach("matte_staubrand", (0.24, 0.22, 0.19), 0.95, 0.0)
+    for sx in (x0 - 0.0012, x1):
+        B.box(staub, sx, sx + 0.0012, y0 + 0.13, y1, 0.03, 0.075, fase=0.0)
+    B.box(staub, x0, x1, y1, y1 + 0.0012, 0.03, 0.075, fase=0.0)
+    if schaden >= 1:   # sichtbare Delle in der Kastenfront mit Lackabplatzer im Zentrum
+        # Tasche in die Front schneiden, sonst verdeckt die Gehaeusefront die nach innen gedrueckte Delle
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.14, y0 + 0.02, 0.41))
+        cut = bpy.context.active_object; cut.scale = (0.236, 0.09, 0.216)
+        md = korpus.modifiers.new("delle_tasche", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = cut; md.solver = "EXACT"
+        bpy.context.view_layer.objects.active = korpus; bpy.ops.object.modifier_apply(modifier=md.name)
+        bpy.data.objects.remove(cut, do_unlink=True)
+        bm = bmesh.new(); n = 16; uvl = bm.loops.layers.uv.new("UVMap"); vs = {}
+        for i in range(n + 1):
+            for j in range(n + 1):
+                xx = 0.02 + 0.24 * i / n; zz = 0.30 + 0.22 * j / n
+                yy = y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0006
+                dd = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2)) * (math.sin(math.pi * i / n) * math.sin(math.pi * j / n)) ** 0.5
+                vs[i, j] = bm.verts.new((xx, yy + 0.048 * dd, zz))
+        for i in range(n):
+            for j in range(n):
+                f = bm.faces.new((vs[i, j], vs[i + 1, j], vs[i + 1, j + 1], vs[i, j + 1]))
+                for l in f.loops: l[uvl].uv = (l.vert.co.x, l.vert.co.z)
+        for f in bm.faces: f.smooth = True   # Reihenfolge x,z ergibt Normale -y (aussen); glatt gegen Rastermuster
+        me = bpy.data.meshes.new("delle"); bm.to_mesh(me); bm.free(); me.materials.append(lack)
+        o = bpy.data.objects.new("delle", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
+        bm = bmesh.new(); pts = []
+        for k in range(14):   # Abplatzer: blankes Blech, unregelmaessig, in der Dellenmitte
+            a = k / 14 * 2 * math.pi; rr = 0.028 * (1 + r.uniform(-0.4, 0.4))
+            xx = 0.14 + rr * math.cos(a) * 1.3; zz = 0.41 + rr * math.sin(a)
+            dd = math.exp(-(((xx - 0.14) / 0.06) ** 2 + ((zz - 0.41) / 0.055) ** 2)) * 0.97
+            pts.append(bm.verts.new((xx, y0 + 0.02 - 0.02 * (zz - 0.22) / 0.40 - 0.0014 + 0.048 * dd, zz)))
+        bm.faces.new(pts); uvl = bm.loops.layers.uv.new("UVMap")
+        for f in bm.faces:
+            for l in f.loops: l[uvl].uv = (l.vert.co.x * 3, l.vert.co.z * 3)
+        me = bpy.data.meshes.new("abplatzer"); bm.to_mesh(me); bm.free(); me.materials.append(WB.mat_einfach("matte_grundierung_blech", (0.16, 0.13, 0.11), 0.7, 0.3))
+        o = bpy.data.objects.new("abplatzer", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
+
     # --- Drehteller, Spannbacken, Paste/Abrieb ---
     tc = Vector((0.0, -0.05, 0.80))
     zyl(B, guss, tc + Vector((0, 0, 0.025)), 0.27, 0.05, n=48)
+    for k in range(4):   # schwarzer Gummiabrieb um die Spannbacken
+        a_ = math.pi / 4 + k * math.pi / 2 + 0.25
+        fleck(B, abrieb, (tc.x + 0.19 * math.cos(a_), tc.y + 0.19 * math.sin(a_)), 0.045, tc.z + 0.0505, seed + 40 + k, (1.3, 0.8))
     zyl(B, stahl, tc + Vector((0, 0, 0.055)), 0.05, 0.012, n=20)
     for k in range(4):
         if schaden >= 1 and k == 1: continue
