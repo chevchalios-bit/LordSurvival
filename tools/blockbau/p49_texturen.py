@@ -29,25 +29,29 @@ def speichern(ordner, alb, rough):
 
 
 # --- Platte: rotes Lackfeld, Abplatzer = vergroeberte Rostflecken; Rand des Abplatzers creme, Kern dunkler Stahl/Rost ---
-ab = weich(rost, 6)
-abpl = (ab > np.percentile(ab, 78)).astype(np.float32)      # Abplatzer ~22 % der Flaeche (Original: Lack ueberwiegt)
-k2 = weich(rost, 2); kern = ((k2 > np.percentile(k2, 92)) * abpl).astype(np.float32)   # dunkler Kern im Abplatzer
-lack = np.array([0.60, 0.10, 0.08], np.float32)            # Signalrot, leicht gealtert (Original ~ sRGB 160/30/25)
+ab = weich(rost * 0.35, 6) + weich(rost * 0.35, 18)   # unter 1 halten, sonst saettigt die Maske und das Perzentil greift nicht
+abpl = (ab > np.percentile(ab, 86)).astype(np.float32)      # Abplatzer ~22 % der Flaeche (Original: Lack ueberwiegt)
+kern = (ab > np.percentile(ab, 95.5)).astype(np.float32)   # dunkler Kern nur in der Mitte grosser Abplatzer, Rand bleibt creme
+lack = np.array([0.50, 0.075, 0.06], np.float32)            # Signalrot, leicht gealtert (Original ~ sRGB 160/30/25)
 creme = np.array([0.86, 0.80, 0.66], np.float32)
 stahl = np.array([0.30, 0.28, 0.27], np.float32)
-var = (hell - hell.mean())[..., None] * 0.6                  # Scan-Struktur im Lack behalten
+glatt = hell - weich(hell, 10); var = glatt[..., None] * 0.25   # nur Feinstruktur des Scans, keine Rostpunkte im Lack
 alb = lack[None, None] + var
 alb = alb * (1 - abpl[..., None]) + (creme[None, None] + var * 0.5) * abpl[..., None]
 alb = alb * (1 - kern[..., None]) + (stahl[None, None] * 0.6 + d * 0.4) * kern[..., None]
-schmutz = weich(1 - hell, 24)[..., None]                    # dunkle Schlieren (Original: schwarze Wischspuren)
-alb = alb * (1 - 0.35 * schmutz)
+schmutz = weich(1 - hell, 30); schmutz = ((schmutz - schmutz.min()) / np.ptp(schmutz))[..., None]   # dunkle Wischspuren, normiert
+alb = alb * (1 - 0.7 * schmutz ** 2)
 rough = 0.55 + 0.25 * abpl + 0.15 * kern
 speichern(os.path.join(TEX, "wb_platte_rot"), alb, rough)
 
 # --- Beine/Zarge: grau verwitterter Stahl, Rostlaeufer (Scan entsaettigt, abgedunkelt, Rost braun) ---
-grau = hell[..., None] * np.array([0.55, 0.56, 0.57], np.float32)
-rostfarbe = d * np.array([0.62, 0.48, 0.38], np.float32)
-rb = np.clip((rost - np.percentile(rost, 70)) / 0.4, 0, 1) * 0.8   # nur Rostlaeufer/Flecken, Grau ueberwiegt
+grau = (0.62 + glatt * 0.5 + (weich(hell, 40) - hell.mean()) * 0.6)[..., None] * np.array([0.50, 0.51, 0.52], np.float32)   # Grau ohne Scan-Rostpunkte
+rostfarbe = np.array([0.30, 0.17, 0.09], np.float32)[None, None] * (0.8 + 0.4 * d)
+roh = (r - b); rb = np.clip((roh - np.percentile(roh, 82)) / (np.percentile(roh, 99.8) - np.percentile(roh, 82) + 1e-4), 0, 1) * 0.8   # Rost-Rohwert (ungesaettigt), nur obere 18 %
+# Laeufer von oben statt Punkte (Pruefstelle 16.12.): Maske senkrecht verschmieren (Kachel-V = Hoehe am Bein)
+hh, ww_ = rb.shape
+lauf = np.asarray(Image.fromarray((rb * 255).astype(np.uint8)).resize((ww_, hh // 16), Image.BILINEAR).resize((ww_, hh), Image.BICUBIC)).astype(np.float32) / 255.0
+rb = np.clip(lauf * 2.2, 0, 0.9)
 alb = grau * (1 - rb[..., None]) + rostfarbe * rb[..., None]
 rough = 0.62 + 0.3 * rb
 speichern(os.path.join(TEX, "wb_bein_grau"), alb, rough)

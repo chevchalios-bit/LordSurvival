@@ -11,22 +11,29 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p32_werkbank as WB
 
 NAME = "ls_block_werkbank_rostig_1x1"
-B_, T_, H_ = 0.98, 0.74, 0.83
+B_, T_, H_ = 0.99, 0.72, 0.83   # Original 1,04 x 0,75 (Platte ~1,4:1), in der Zelle
 
 
-def bein(B, mat, x, y, oben=0.06, unten=0.035, z1=H_ - 0.06):
-    """Verjuengtes Vierkantbein (Blech gekantet), Fussplatte."""
+def bein(B, mat, x, y, sx, sy, z1):
+    """Breites Trapez-Blechbein wie im Original (Pruefstelle 16.12.): Vorderflaeche oben 0,13 m, unten 0,04 m breit,
+    Aussenkante senkrecht, Innenkante schraeg; Tiefe 0,05 -> 0,03 m (gekantetes Blech), kleine Fusslasche."""
     bm = bmesh.new()
-    vs = [bm.verts.new((x + sx * s / 2, y + sy * s / 2, z)) for z, s in ((0.0, unten), (z1, oben)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)): bm.faces.new([vs[i] for i in f])
-    bmesh.ops.bevel(bm, geom=[e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.1], offset=0.004, segments=2, affect="EDGES")
+    def ring(z, bx, by):
+        # Aussenecke fest bei (x, y), Bein waechst nach innen (-sx, -sy)
+        return [bm.verts.new((x + px, y + py, z)) for px, py in ((0, 0), (-sx * bx, 0), (-sx * bx, -sy * by), (0, -sy * by))]
+    u = ring(0.0, 0.04, 0.03); o = ring(z1, 0.13, 0.05)
+    for f in ((0, 1, 2, 3), (4, 5, 6, 7)): bm.faces.new([(u + o)[i] for i in f])
+    for i in range(4):
+        j = (i + 1) % 4; bm.faces.new([u[i], u[j], o[j], o[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.bevel(bm, geom=[e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.1], offset=0.003, segments=2, affect="EDGES")
     uv = bm.loops.layers.uv.new("UVMap")
     for fc in bm.faces:
         ax = max(range(3), key=lambda i: abs(fc.normal[i]))
         for l in fc.loops:
             c = l.vert.co; l[uv].uv = [(c.y, c.z), (c.x, c.z), (c.x, c.y)][ax]
     me = bpy.data.meshes.new("bein"); bm.to_mesh(me); bm.free(); me.materials.append(mat)
-    o = bpy.data.objects.new("bein", me); bpy.context.scene.collection.objects.link(o); B.obs.append(o)
+    o_ = bpy.data.objects.new("bein", me); bpy.context.scene.collection.objects.link(o_); B.obs.append(o_)
 
 
 def mat_scan(nm, ordner, metall=0.85):
@@ -55,25 +62,17 @@ def bank():
     st = mat_scan("stahl_grau_verwittert", "wb_bein_grau", 0.55)
     pl = mat_scan("lack_platte_rot_abgeplatzt", "wb_platte_rot", 0.15)
     naht = WB.mat_einfach("stahl_schweissnaht", (0.20, 0.19, 0.18), 0.7, 1.0)
-    ue = 0.03                                                                                   # Plattenueberstand
-    B.box(st, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - 0.045, H_ - 0.002, fase=0.006)              # Platte 45 mm, Kante grau
+    ue = 0.035                                                                                  # Plattenueberstand
+    pd = 0.03                                                                                   # Platte 30 mm, liegt direkt auf den Beinen (keine Zarge)
+    B.box(st, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - pd, H_ - 0.002, fase=0.005)
     B.box(pl, -B_ / 2 + 0.004, B_ / 2 - 0.004, -T_ / 2 + 0.004, T_ / 2 - 0.004, H_ - 0.004, H_, fase=0.002)   # Lackflaeche oben
-    bx, by = B_ / 2 - ue - 0.04, T_ / 2 - ue - 0.04
+    bx, by = B_ / 2 - ue, T_ / 2 - ue
     for sx in (-1, 1):
         for sy in (-1, 1):
-            bein(B, st, sx * bx, sy * by, oben=0.08, unten=0.03, z1=H_ - 0.045)
-            B.box(st, sx * bx - 0.03 + sx * 0.012, sx * bx + 0.03 + sx * 0.012, sy * by - 0.022, sy * by + 0.022, 0.0, 0.005, fase=0.0015)   # Fusslasche (Original)
-            B.box(naht, sx * bx - 0.042, sx * bx + 0.042, sy * by - 0.042, sy * by + 0.042, H_ - 0.052, H_ - 0.045, fase=0.002)
-    # Zarge 110 mm, zwischen den Beinen, 6 mm Blech
-    zt = H_ - 0.045 - 0.11
-    for y in (-by, by):
-        B.box(st, -bx + 0.04, bx - 0.04, y - 0.003, y + 0.003, zt, H_ - 0.045, fase=0.002)
-    for x in (-bx, bx):
-        B.box(st, x - 0.003, x + 0.003, -by + 0.04, by - 0.04, zt, H_ - 0.045, fase=0.002)
-    # Sechskantschrauben der Platte (Zarge vorn), Schraubstock-Bohrungen in der Platte
-    for x in (-0.3, 0.0, 0.3):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.008, depth=0.006, location=(x, -by - 0.006, zt + 0.055), rotation=(math.pi / 2, 0, 0))
-        c = bpy.context.object; c.data.materials.append(naht); B.obs.append(c)
+            bein(B, st, sx * bx, sy * by, sx, sy, H_ - pd)
+            B.box(st, sx * bx - (0.05 if sx > 0 else -0.01), sx * bx + (0.01 if sx > 0 else 0.05), sy * by - 0.02 * (sy > 0) - 0.02, sy * by + 0.02 * (sy < 0) + 0.0, 0.0, 0.005, fase=0.0015)   # Fusslasche
+    zt = H_ - pd - 0.035
+    # Bohrungen in der Platte (Schraubstock frueher)
     for x in (-B_ / 2 + 0.06, -B_ / 2 + 0.16):
         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.007, depth=0.002, location=(x, -T_ / 2 + 0.06, H_ + 0.0005))
         c = bpy.context.object; c.data.materials.append(naht); B.obs.append(c)

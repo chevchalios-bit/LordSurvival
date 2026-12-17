@@ -11495,7 +11495,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11520,7 +11524,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11545,7 +11553,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11570,7 +11582,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11595,7 +11611,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11620,7 +11640,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11645,7 +11669,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11672,6 +11700,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11696,7 +11728,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11721,7 +11757,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11748,6 +11788,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11772,7 +11816,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11797,7 +11845,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11824,6 +11876,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11848,7 +11904,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11873,7 +11933,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11900,6 +11964,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -11924,7 +11992,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11949,7 +12021,11 @@
    "strom_fallback": "keiner",
    "strom_knoten": "strom_in",
    "an_aus": {
-    "standard": "aus",
+    "standard": "an",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": false
    },
    "spezial": "tanken"
@@ -11976,6 +12052,10 @@
    "strom_knoten": "strom_in",
    "an_aus": {
     "standard": "aus",
+    "materialien": [
+     "schild_zs_display",
+     "schild_zs_topper"
+    ],
     "defekt": true
    },
    "spezial": "tanken"
@@ -12776,9 +12856,9 @@
   "ls_block_reifenmontiermaschine_1x2": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2.glb",
    "masse_m": [
-    0.882,
-    1.815,
-    0.95
+    0.992,
+    1.855,
+    0.93
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -12801,9 +12881,9 @@
   "ls_block_reifenmontiermaschine_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2_beschaedigt.glb",
    "masse_m": [
-    0.891,
-    1.82,
-    0.949
+    0.985,
+    1.861,
+    0.935
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -12826,9 +12906,9 @@
   "ls_block_reifenmontiermaschine_1x2_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2_verwittert.glb",
    "masse_m": [
-    0.882,
-    1.815,
-    0.95
+    0.992,
+    1.855,
+    0.93
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -12851,9 +12931,9 @@
   "ls_block_reifenmontiermaschine_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_1x2_zerstoert.glb",
    "masse_m": [
-    0.96,
-    1.698,
-    0.875
+    0.977,
+    1.688,
+    0.888
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13523,9 +13603,9 @@
   "ls_block_wuchtmaschine_rot_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_wuchtmaschine_rot_1x2_zerstoert.glb",
    "masse_m": [
-    0.954,
-    1.098,
-    0.835
+    1.0,
+    1.15,
+    0.803
    ],
    "zustand": "zerstoert",
    "funktion": "station",
