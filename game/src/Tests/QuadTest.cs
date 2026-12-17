@@ -51,7 +51,7 @@ public static partial class TestRunner
         bool werte = q.Raeder == 4 && q.Klasse == VehicleClass.Quad && q.MasseKg > m.MasseKg * 2f && q.Stauraum > m.Stauraum && q.Treibstoff
             && q.Spur > 0.6f && q.TempoSprint > m.TempoSprint && q.Schwerpunkt < q.Spur && VehicleDef.All.ContainsKey("quad");
         // Kippgrenze statisch (Spur/2 ÷ Schwerpunkt) liegt über der Querbeschleunigung der Lenkhilfe (0,5 g)
-        bool kipp = q.Spur * 0.5f / q.Schwerpunkt > 0.5f * 1.3f;
+        bool kipp = q.Spur * 0.5f / q.Schwerpunkt > 0.5f * 1.3f && MathF.Min(0.8f, 0.6f * q.Spur * 0.5f / q.Schwerpunkt) <= 0.51f;
         var ids = new[] { "quad", "quadrahmen", "quadrad" };
         bool items = ids.All(i => Inventory.Defs.ContainsKey(i) && LordSurvival.World.Trade.Value.ContainsKey(i) && Craft.All.Any(r => r.Out.id == i)) && Player.Usable.Contains("quad");
         var rq = Craft.All.First(r => r.Out.id == "quad");
@@ -80,5 +80,82 @@ public static partial class TestRunner
         var v = new Vehicle(); v.Init(q); v.Teile.Remove("batterie"); bool teile = !v.Fahrbereit && v.Motor && MathF.Abs(v.Benzin - q.TankLiter * 0.5f) < 1e-3f; v.Free();
         Check("Quad: Werte, Kippgrenze, Gegenstände/Rezept, Modellknoten und Maße, Teile", werte && kipp && items && rezept && modell && teile,
             $"Werte {werte}, Kipp {kipp} ({q.Spur * 0.5f / q.Schwerpunkt:0.00} g), Gegenstände {items}, Rezept {rezept}, Modell {modell} ({knoten}), Teile {teile}");
+    }
+}
+
+public static partial class TestRunner
+{
+    // Lord 15.12. „erstes Auto“; Master v19 Kap. 11h (Geländewagen), 11i (Teile); Lord-Regel: keine Marken/Logos
+    private static void GelaendewagenWerteUndModell()
+    {
+        var g = VehicleDef.Gelaendewagen; var q = VehicleDef.Quad;
+        bool werte = g.Raeder == 4 && g.Allrad && g.Klasse == VehicleClass.Gelaendewagen && g.MasseKg > q.MasseKg * 3f && g.Stauraum > q.Stauraum
+            && g.Treibstoff && g.SitzX < -0.2f && g.Spur * 0.5f / g.Schwerpunkt > 1.0f && VehicleDef.All.ContainsKey("gelaendewagen");
+        var ids = new[] { "gelaendewagen", "fahrgestell_4x4", "autozubehoer", "autorad", "automotor" };
+        bool items = ids.All(i => Inventory.Defs.ContainsKey(i) && LordSurvival.World.Trade.Value.ContainsKey(i) && Craft.All.Any(r => r.Out.id == i)) && Player.Usable.Contains("gelaendewagen");
+        var rg = Craft.All.First(r => r.Out.id == "gelaendewagen");
+        bool rezept = rg.Station == StationKind.Werkbank && rg.In.Any(x => x.id == "autorad" && x.n == 4) && rg.In.Any(x => x.id == "automotor") && rg.In.Any(x => x.id == "batterie");
+        bool modell = false; string info = "Modell fehlt";
+        if (ResourceLoader.Exists(g.Modell))
+        {
+            var n = GD.Load<PackedScene>(g.Modell).Instantiate<Node3D>();
+            var namen = new[] { "Rad_VL", "Rad_VR", "Rad_HL", "Rad_HR", "Lenkrad", "Griff_L", "Griff_R", "Sitz" };
+            var fehlt = namen.Where(x => n.FindChild(x, true, false) == null).ToList();
+            Vector3 P(string x) { var o = (Node3D)n.FindChild(x, true, false); var t = o.Transform; for (var p = o.GetParent() as Node3D; p != null && p != n; p = p.GetParent() as Node3D) t = p.Transform * t; return t.Origin; }
+            // Marke entfernt: keine Knoten/Bilder mit Markennamen, kein Emblem/Kennzeichen
+            var alle = n.FindChildren("*", "", true, false).Select(x => x.Name.ToString().ToLowerInvariant()).ToList();
+            bool marke = !alle.Any(x => x.Contains("niva") || x.Contains("lada") || x.Contains("badge") || x.Contains("number_plate"))
+                && !System.IO.Directory.GetFiles(ProjectSettings.GlobalizePath("res://assets/fahrzeuge/gelaendewagen")).Any(f => f.ToLowerInvariant().Contains("niva"));
+            if (fehlt.Count == 0)
+            {
+                float rs = P("Rad_VL").DistanceTo(P("Rad_HL")), spur = P("Rad_VL").DistanceTo(P("Rad_VR")), rr = P("Rad_VL").Y;
+                var lr = P("Lenkrad"); var sitz = P("Sitz");
+                bool fahrer = lr.X < -0.2f && sitz.X < -0.2f && lr.Z < sitz.Z;   // links vorn
+                modell = MathF.Abs(rs - g.Radstand) < 0.03f && MathF.Abs(spur - g.Spur) < 0.03f && MathF.Abs(rr - g.Radradius) < 0.02f && fahrer && marke
+                    && MathF.Abs(sitz.X - g.SitzX) < 0.05f;
+                info = $"Radstand {rs:0.000}, Spur {spur:0.000}, Radradius {rr:0.000}, Fahrer links {fahrer}, Sitz x {sitz.X:0.00}, ohne Marke {marke}";
+            }
+            else info = "fehlend: " + string.Join(",", fehlt);
+            n.Free();
+        }
+        Check("Geländewagen: Werte (Allrad, Masse, Kippgrenze), Gegenstände/Rezept, Modell (Maße, Fahrer links, ohne Marke)", werte && items && rezept && modell,
+            $"Werte {werte}, Gegenstände {items}, Rezept {rezept}, Modell {modell} ({info})");
+    }
+}
+
+public static partial class TestRunner
+{
+    // Lord 15.12. PFLICHT: Gelände verformt sich beim Durchfahren, Festfahren möglich (Plan Schritt 5, Master v19 Kap. 11b)
+    private static void SpurrillenUndFestfahren()
+    {
+        var k = new SpurKarte(); int neu = 0; k.Neu = _ => neu++;
+        // fester Boden: keine Spur; weich trocken flach; weich nass tief; Schlupf gräbt
+        float fest = SpurKarte.Einsinken(3000f, 0.185f, 0.05f, 1f, 0f), trocken = SpurKarte.Einsinken(3000f, 0.185f, 1f, 0f, 0f), nass = SpurKarte.Einsinken(3000f, 0.185f, 1f, 1f, 0f);
+        float graben = SpurKarte.Einsinken(3000f, 0.185f, 1f, 1f, 1f);
+        bool einsinken = fest == 0f && trocken > 0f && trocken < 0.03f && nass > 0.08f && graben > nass && graben <= SpurKarte.MaxTiefe;
+        // Karte: Rille mit Profil, nur vertiefen, über Kachelgrenzen (auch negativ)
+        k.Druecken(-0.05f, 10f, 0.4f, 0.10f);   // breite Spur (Traktorreifen) über die Kachelgrenze x = 0
+        float mitte = k.Tiefe(-0.05f, 10f), rand = k.Tiefe(-0.05f + 0.07f, 10f), daneben = k.Tiefe(1f, 10f);
+        k.Druecken(-0.05f, 10f, 0.4f, 0.03f);
+        bool karte = mitte > 0.08f && rand < mitte && rand > 0f && daneben == 0f && MathF.Abs(k.Tiefe(-0.05f, 10f) - mitte) < 1e-4f && k.Anzahl == 2 && neu == 2;
+        // Wirkung: tiefe nasse Spur bremst stark und rutscht; Festfahren: Rollwiderstand übersteigt die übertragbare Zugkraft
+        var (r0, h0) = SpurKarte.Wirkung(0f, 1f); var (r1, h1) = SpurKarte.Wirkung(0.2f, 1f);
+        float haftung = VierradPhysik.Untergrund(1f, 1f, 1f) * h1;
+        bool fest2 = r0 == 0f && h0 == 1f && r1 > haftung;   // auf allen vier Rädern: Widerstand > Antrieb → steckt fest (ohne Hilfe)
+        // Bild: 64-m-Fenster über die Kachelgrenze, Tiefe im Fenster = Karte (Shader liest spur_tex)
+        var bild = new SpurBild(); bild.Setze(k); bild.FensterUm(new Vector3(-0.05f, 0f, 10f)); bild.Fuelle();
+        float imBild = bild.TiefeImBild(-0.05f, 10f), karteZelle = k.Tiefe(-0.0625f, 10.0625f);
+        bool bildOk = MathF.Abs(imBild - karteZelle) < 0.0015f && imBild > 0.05f && bild.TiefeImBild(1f, 10f) == 0f && bild.Fuellungen == 1;
+        bild.Free();
+        // Regel R (Code-QS 15.12.): Fahrt über weichen Boden belegt keinen Speicher – Kachel-Vorrat, weit entfernte Kacheln werden wiederverwendet
+        var k2 = new SpurKarte(); k2.Druecken(0.1f, 0.1f, 0.3f, 0.05f);
+        long b0 = System.GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 4000; i++) { float x = i * 1.0f; k2.Druecken(x, 5f, 0.3f, 0.06f); k2.Druecken(x, 6.5f, 0.3f, 0.06f); }   // 4 km geradeaus = 125 Kacheln
+        long beleg = System.GC.GetAllocatedBytesForCurrentThread() - b0;
+        bool vorrat = beleg == 0 && k2.Anzahl <= SpurKarte.MaxKacheln && k2.Tiefe(3999f, 5f) > 0.04f && k2.Tiefe(0.1f, 0.1f) == 0f;
+        Check("Spurrillen: 4 km Fahrt über weichen Boden ohne Speicherbelegung (Kachel-Vorrat, Wiederverwendung)", vorrat,
+            $"Belegung {beleg} B, Kacheln {k2.Anzahl}/{SpurKarte.MaxKacheln}, Spur am Ende {k2.Tiefe(3999f, 5f) * 100f:0.0} cm, Start wiederverwendet {k2.Tiefe(0.1f, 0.1f) == 0f}");
+        Check("Spurrillen und Festfahren: Einsinken nach Boden/Nässe/Schlupf, Rillenprofil, Kacheln, Widerstand > Haftung, Shader-Fenster", einsinken && karte && fest2 && bildOk,
+            $"Einsinken fest {fest * 100f:0.0} / trocken {trocken * 100f:0.0} / nass {nass * 100f:0.0} / graben {graben * 100f:0.0} cm; Rille Mitte {mitte * 100f:0.0} Rand {rand * 100f:0.0} cm, Kacheln {k.Anzahl}; 20 cm nass: Widerstand {r1:0.00}·Fz, Haftung {haftung:0.00}·Fz; Fenster {imBild * 100f:0.0} cm (Karte {karteZelle * 100f:0.0})");
     }
 }

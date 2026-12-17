@@ -102,10 +102,13 @@ Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (
 | Teil (glb) | Werk | Urheber | Lizenz | Quelle |
 |---|---|---|---|---|
 | quad/quad.glb | Quad Bike 3d | Tech developers (Deepu.Dra) | CC BY 4.0 – Namensnennung: „This work is based on "Quad Bike 3d" by Tech developers licensed under CC-BY-4.0“ | https://sketchfab.com/3d-models/quad-bike-3d-aa9d465112c8419a832f204e0d97fa52 |
-| fahrrad/fahrrad.glb | Vintage Roadster Bicycle | EmberAssets | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
-| motorrad/motorrad.glb | Post Apocalyptic Motorcycle | Fab-Gratisinhalt | Fab-Standardlizenz (gratis, nur im Projekt) | Fab |
+| gelaendewagen/gelaendewagen.glb | Lada Niva (Marke im Spiel entfernt: Emblem, Kennzeichen, Reifen- und Mattenschrift) | Greg McKechnie | CC BY 4.0 – Namensnennung: „This work is based on "Lada Niva" by Greg McKechnie licensed under CC-BY-4.0“ | https://sketchfab.com/3d-models/lada-niva-26ebf5872bce4ff4ad2baee41882d6b2 |
+| fahrrad/fahrrad.glb (+ Texturen) | Vintage Roadster Bicycle (Teile getrennt, Ständer klappbar, keine Schrift im Modell) | EmberAssets | Fab-Standardlizenz (gratis über Lords Fab-Bibliothek 15.12., im Spiel erlaubt, Rohdateien nicht weitergeben) | https://www.fab.com/listings/32693945-5bcf-4336-8248-97d75537560f |
+| motorrad/motorrad.glb (+ Texturen, „Dirty“-Satz) | Post Apocalyptic Motorcycle – Rigged Off Road Enduro Bike (Logos entfernt: Tank-Schädel, Reifenschrift, tools/fahrzeuge/logo_weg.py) | Fab-Gratisinhalt aus Lords Fab-Bibliothek (06.12., Liste fab_neu_9-12.md) | Fab-Standardlizenz (gratis, im Spiel erlaubt, Rohdateien nicht weitergeben) | Fab, Rohdaten I:\LordSurvival\_quellen\texturen\fab_gratis\Post_Apocalyptic_Motorcycle |
 
-Tank-Aufkleber (motorrad/aufkleber/) und Bauskripte tools/fahrzeuge/ sind eigene Arbeit.
+Tank-Aufkleber (motorrad/aufkleber/tank_rabe.jpg, tank_rabenmark.jpg, Generator tools/fahrzeuge/tank_aufkleber.py) und alle Bauskripte tools/fahrzeuge/ sind eigenes Werk. Die Fab-Standardlizenz gilt laut Fab-Nutzungsbedingungen für jeden Fab-Inhalt (auch gratis); sie liegt mit dem Bibliothekseintrag in Lords Epic-Konto vor.
+
+**ROT (nur privat, vor Weitergabe ersetzen):** Die Handlagen am Lenker (VehicleDef.Hand7L/Hand7R für Fahrrad, Motorrad und Quad) sind Zahlenwerte aus 7 Days to Die (Data/Config/vehicles.xml, IKHand*Rotation, sowie die Lenker-Transforms der Fahrzeug-Prefabs aus vehicles.bundle, The Fun Pimps). Lord hat sie am 15.12. um 19:15 freigegeben. Übernommen wurden nur Zahlen, keine Modelle und keine Dateien; die Kopie liegt in I:\LordSurvival\_projektablage\7dtd_waffen\fahrzeuge\.
 
 Blender-Werkzeuge `tools/blender/` (nur Export-Pipeline, nicht im Spiel): Verfahren (Strahlentest für verdeckte Flächen, Höhenschnitt-Vergleich) angelehnt an arthur-pedro/blender-object-bundle (MIT), Code neu geschrieben, nichts kopiert. Grün, keine Nennungspflicht.
 Eigensynthese Sound-Designer 15.12. (numpy, `tools/sound/fahrzeuge_waffen_synth.py`; keine fremden Aufnahmen, frei im Projekt): `assets/sounds/fahrzeuge/*` (Motorrad, Fahrrad, Reifen, Ständer) und `assets/sounds/waffen/huelse_*`.

@@ -41,3 +41,14 @@ occlusion_culling/use_occlusion_culling=false
 environment/volumetric_fog/volume_size=64
 environment/volumetric_fog/volume_depth=48
 textures/default_filters/anisotropic_filtering_level=3
+
+[shader_globals]
+
+spur_tex={
+"type": "sampler2D",
+"value": ""
+}
+spur_rahmen={
+"type": "vec4",
+"value": Vector4(0, 0, 64, 0)
+}
