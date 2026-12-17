@@ -82,6 +82,11 @@ public sealed class Inventory
         ["fahrradkette"] = new("fahrradkette", "Fahrradkette", 0.4f, "Fahrzeugteil (Passform Fahrrad)"),
         // Motorrad (Master v19 Kap. 11h/11i, Lord 15.12.): Teile wie im Vorbild 7 Days (Rahmen, Lenker, 2 Räder, Motor, Batterie) plus Tank;
         // Gewicht als Gegenstand wie im Vorbild tragbar gehalten (echt ~120 kg), Benzin 1 Stück = 1 Liter
+        ["gelaendewagen"] = new("gelaendewagen", "Geländewagen", 120.0f, "aufstellen; E einsteigen (tankt Benzin aus dem Gepäck), E halten aufheben"),
+        ["fahrgestell_4x4"] = new("fahrgestell_4x4", "Fahrgestell 4×4", 45.0f, "Fahrzeugteil (Passform Geländewagen): Leiterrahmen, Achsen, Allrad-Verteilergetriebe"),
+        ["autozubehoer"] = new("autozubehoer", "Autozubehör", 15.0f, "Fahrzeugteil (Pkw): Sitze, Lenkrad, Scheiben, Lichter"),
+        ["autorad"] = new("autorad", "Autorad", 14.0f, "Fahrzeugteil (Pkw): Reifen 16 Zoll auf Stahlfelge"),
+        ["automotor"] = new("automotor", "Automotor", 60.0f, "Fahrzeugteil (Pkw): Vierzylinder mit Getriebe"),
         ["quad"] = new("quad", "Quad", 60.0f, "aufstellen; E aufsteigen (tankt Benzin aus dem Gepäck), E halten aufheben"),
         ["quadrahmen"] = new("quadrahmen", "Quadrahmen", 20.0f, "Fahrzeugteil (Passform Quad), Rohrrahmen mit Gepäckträgern"),
         ["quadrad"] = new("quadrad", "Quadrad", 9.0f, "Fahrzeugteil (Passform Quad), Geländereifen 25 Zoll auf Felge"),

@@ -101,8 +101,23 @@ public partial class Player : CharacterBody3D
     {
         if (Cam == null || !IsInsideTree()) return;
         var o = IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated().Origin : GlobalPosition;
-        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + new Vector3(0, _eyeY, 0));
+        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + AugeHoch * _eyeY + AugeVor);
     }
+
+    /// <summary>Richtung der Augenhöhe: im Auto entlang der Fahrzeug-Hochachse (Kopf bleibt bei Schräglage über dem Sitz), sonst senkrecht.</summary>
+    /// <summary>Kopf beim Fahren nach vorn gebeugt (VehicleDef.AugeVor, waagerecht in Fahrtrichtung).</summary>
+    private Vector3 AugeVor
+    {
+        get
+        {
+            if (Riding is not Vehicles.Vehicle v || v.Def.AugeVor == 0f) return Vector3.Zero;
+            var b = v.IsPhysicsInterpolatedAndEnabled() ? v.GetGlobalTransformInterpolated().Basis : v.GlobalTransform.Basis;
+            var f = new Vector3(-b.Z.X, 0f, -b.Z.Z);
+            return f.LengthSquared() > 1e-6f ? f.Normalized() * v.Def.AugeVor : Vector3.Zero;
+        }
+    }
+
+    private Vector3 AugeHoch => Riding is Vehicles.Vehicle v && v.Vierrad ? v.GlobalTransform.Basis.Y.Normalized() : Vector3.Up;
 
     public override void _Process(double delta) => UpdateCam();
 
@@ -166,8 +181,9 @@ public partial class Player : CharacterBody3D
         NahkampfZeitgeber(dt);
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
+        // Fahrer bleibt auch bei eingefrorener Steuerung (Fenster, Dialog, Pause) auf dem Sitz – sonst bleibt die Figur zurück, während das Fahrzeug weiterrollt
+        if (Riding != null && !Surv.Dead) { RideStep(dt); return; }
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
-        if (Riding != null) { RideStep(dt); return; }
         if (SeatFoot is Vector3 seat) { GlobalPosition = seat; Velocity = Vector3.Zero; _eyeY = Mathf.Lerp(_eyeY, SeatEye, Math.Clamp(dt * 6f, 0, 1)); return; }
 
         if (_climbing) { ClimbStep(dt); return; }
@@ -796,7 +812,7 @@ public partial class Player : CharacterBody3D
             }
     }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad", "quad", "aufkleber_rabe", "aufkleber_rabenmark" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika", "fahrrad", "motorrad", "quad", "gelaendewagen", "aufkleber_rabe", "aufkleber_rabenmark" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -819,6 +835,7 @@ public partial class Player : CharacterBody3D
             case "fahrrad":
             case "motorrad":
             case "quad":
+            case "gelaendewagen":
                 if (Inv.Count(id) > 0 && OnPlace != null && OnPlace(id)) Inv.Take(id);
                 break;
             case "aufkleber_rabe":

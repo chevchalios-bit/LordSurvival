@@ -25,6 +25,9 @@ public interface IWeaponMotion
 /// </summary>
 public partial class WeaponRig : Node3D
 {
+    /// <summary>Beim Fahren ausgeblendet (Hände am Lenker statt Waffe; Lord 15.12. PC-Bild: Stahlrohr im Bild beim Fahren).</summary>
+    public bool Versteckt;
+
     public const string ArmsScene = "res://assets/waffen/arme/spieler_arme.glb";
     /// <summary>Pfad der Arme; Tests setzen einen fehlenden Pfad, um den Betrieb ohne Arme zu prüfen (LP-12).</summary>
     internal static string ArmsPath = ArmsScene;
@@ -383,7 +386,7 @@ public partial class WeaponRig : Node3D
         else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / EquipDauer(true));
         // Start: Ich-Sicht leer, bis vorgewärmt und die erste Waffe fertig gezogen ist (Ober-QS 10.12.: beim Start nichts Halbes)
         if (_startLeer && _warmFrames <= 0 && _curId == _wantId && _equip >= 1f) { _startLeer = false; if (WarmBelegAn) WarmBild(4); }
-        Visible = (_curId != "\u0001" || _equip > 0f) && !_startLeer;
+        Visible = !Versteckt && (_curId != "\u0001" || _equip > 0f) && !_startLeer;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
         _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)

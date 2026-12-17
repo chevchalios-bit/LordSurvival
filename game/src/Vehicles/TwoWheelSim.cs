@@ -89,7 +89,10 @@ public sealed class TwoWheelSim
 
         // Lenkung: Tasten direkt, sonst zur Blickrichtung (wie im Vorbild); bei Tempo weniger Einschlag (stabil)
         float max = d.LenkMax * MathF.PI / 180f;
-        float speedLimit = max / (1f + 0.35f * Speed * Speed / 4f);   // bei Tempo kleiner Einschlag: 24 km/h → Radius ≈ 10 m
+        // Einschlag bei Tempo durch die größte Schräglage begrenzt (Querbeschleunigung g·tan(NeigungMax)), wie ein echter Fahrer:
+        // Fahrrad 24 km/h → ~7°, Radius ~9 m; Motorrad 44 km/h → ~5°, Radius ~17 m (vorher 2°/35 m: Lord 15.12. „lenkt keins wirklich“)
+        float ayMax = G * MathF.Tan(MathF.Max(15f, d.NeigungMax) * MathF.PI / 180f);
+        float speedLimit = MathF.Min(max, MathF.Atan(ayMax * d.Radstand / MathF.Max(1f, Speed * Speed)));
         float want;
         if (MathF.Abs(inp.Lenken) > 0.05f) want = -inp.Lenken * speedLimit;
         else if (!float.IsNaN(inp.BlickYaw) && MathF.Abs(Speed) > 0.1f)

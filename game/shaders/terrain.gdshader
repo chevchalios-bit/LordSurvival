@@ -38,6 +38,9 @@ uniform float baum_weite = 0.0;            // Walddach (Bau/Welt P1 8.12.): Bäu
 uniform vec2 baum_mitte = vec2(0.0);       // Mittelpunkt der Baumabschnitte (Spielerposition beim Abtasten)
 uniform float krone_hoehe = 14.0;          // Höhe des Walddachs über dem Boden in m
 
+// Spurrillen der Fahrzeuge (Master v19 Kap. 11b, Vehicles/SpurBild.cs): Tiefe in mm/1000 je 12,5-cm-Pixel, Rahmen (x0, z0, Größe, an)
+global uniform sampler2D spur_tex : filter_linear, repeat_disable;
+global uniform vec4 spur_rahmen;
 varying vec3 wpos;
 varying vec3 wnrm;
 varying float krone;
@@ -340,6 +343,21 @@ void fragment() {
 	c = mix(c, c * vec3(0.55, 0.52, 0.45) + vec3(0.004, 0.005, 0.005), aue_pf);   // Wasser über Schlamm: dunkel, leicht trüb
 	wet = max(wet, ba.g * 0.35);                                                // feuchter Auenboden
 	// Pfütze (Bild-/Ober-QS #73 R2: waren hellgraue matte Platten): Wasser über Schlamm fast schwarz, das Bild macht die Spiegelung
+	// Spurrillen: nasse, dunkle Erde, Rillenkanten über die Normale, bei Regen Wasser in tiefen Rillen
+	float spur = 0.0; vec2 spur_g = vec2(0.0);
+	if (spur_rahmen.w > 0.5) {
+		vec2 su = (wpos.xz - spur_rahmen.xy) / spur_rahmen.z;
+		if (su.x > 0.002 && su.y > 0.002 && su.x < 0.998 && su.y < 0.998) {
+			float px = 1.0 / 512.0;
+			spur = texture(spur_tex, su).r * 0.255;
+			spur_g = vec2(texture(spur_tex, su + vec2(px, 0.0)).r - texture(spur_tex, su - vec2(px, 0.0)).r,
+			              texture(spur_tex, su + vec2(0.0, px)).r - texture(spur_tex, su - vec2(0.0, px)).r) * 0.255 / 0.25;
+		}
+	}
+	float spur_m = smoothstep(0.004, 0.03, spur);
+	c = mix(c, vec3(0.074, 0.058, 0.042) * (1.0 - 0.3 * smoothstep(0.04, 0.2, spur)), spur_m);
+	wet = max(wet, spur_m * 0.6);
+	puddle = max(puddle, wetness * smoothstep(0.07, 0.14, spur) * 0.85);
 	ALBEDO = c * (1.0 - 0.38 * wet) * (1.0 - 0.35 * pf_rand) * mix(1.0, 0.18, puddle);
 	// nasses Gras bleibt matt (Halme streuen), nasser Asphalt glänzt
 	ROUGHNESS = mix(mix(s_rough, 0.82 + 0.08 * wear, road_m), mix(0.78, 0.42, road_m), wet);
@@ -350,13 +368,14 @@ void fragment() {
 	if (scans_aktiv) {
 		// Gelände hat keine Tangenten: Scan-Normal in Weltkoordinaten aufsetzen (u = +x, v = +z)
 		float nd = (1.0 - krone) * mix(1.0, 0.0, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
-		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
+		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd * (1.0 - spur_m) - vec3(spur_g.x, 0.0, spur_g.y) * 4.0);
 		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 		// Scan-AO steht für Hohlräume unter Blattgröße: dunkelt Sonne und Himmelslicht gleich ab. Mit 0,3 nur im Schatten
 		// wirkte, fiel der Bodenschatten auf Laub auf 22 % (QS-Maß ≥ 35 %).
 		AO = mix(1.0, s_ao, 0.8 * (1.0 - road_m) * (1.0 - snow_m));
 		AO_LIGHT_AFFECT = 1.0;
 	} else {
+		if (spur_m > 0.0) NORMAL = normalize((VIEW_MATRIX * vec4(normalize(wnrm - vec3(spur_g.x, 0.0, spur_g.y) * 4.0), 0.0)).xyz);
 		NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
 		NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6) * (1.0 - krone);
 	}

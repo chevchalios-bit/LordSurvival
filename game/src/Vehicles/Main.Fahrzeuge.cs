@@ -36,10 +36,34 @@ public partial class Main
 
     internal IReadOnlyList<Vehicle> Vehicles => _vehicles;
 
+    private SpurBild _spurBild;
+
+    /// <summary>Spurrillen der Welt (Plan Schritt 5): Karte je Welt neu, Abziehbilder unter der Weltwurzel.</summary>
+    private void SpurenNeu()
+    {
+        Vehicle.Spuren = new SpurKarte();
+        if (_spurBild == null || !GodotObject.IsInstanceValid(_spurBild)) { _spurBild = new SpurBild { Name = "Spurrillen" }; _worldRoot.AddChild(_spurBild); }
+        _spurBild.Mitte = () => _player != null && GodotObject.IsInstanceValid(_player) ? _player.GlobalPosition : null;
+        _spurBild.Setze(Vehicle.Spuren);
+    }
+
+    /// <summary>Bodenweichheit am Aufstandspunkt (0 fest … 1 weiche Erde): nur auf dem Gelände selbst (nicht auf Blöcken/Straßen);
+    /// Feldwege/Erde weicher als Wiese; Straßen fest.</summary>
+    private float Bodenweich(Vector3 p)
+    {
+        if (_w == null || MathF.Abs(p.Y - _w.Height(p.X, p.Z)) > 0.25f) return 0f;
+        float strasse = _w.RoadMask(p.X, p.Z);
+        return (1f - strasse) * (0.6f + 0.4f * _w.DirtMask(p.X, p.Z));
+    }
+
     internal Vehicle SpawnVehicle(VehicleDef def, Vector3 pos, float yaw)
     {
         var v = Vehicle.Create(def, pos, yaw);
         v.Message = m => _hud?.Message(m, _now);
+        v.Untergrund = Bodenweich;
+        v.Regen = () => _env?.RainAmt ?? 0f;
+        v.BodenNass = () => _env?.Wetness ?? 0f;
+        if (Vehicle.Spuren == null || _spurBild == null || !GodotObject.IsInstanceValid(_spurBild)) SpurenNeu();
         _worldRoot.AddChild(v);
         _vehicles.Add(v);
         return v;
@@ -47,6 +71,8 @@ public partial class Main
 
     private void ClearVehicles()
     {
+        if (_spurBild != null && GodotObject.IsInstanceValid(_spurBild)) { _spurBild.Setze(null); _spurBild.QueueFree(); }
+        _spurBild = null; Vehicle.Spuren = null;
         if (_player?.Riding != null) DismountVehicle();
         foreach (var v in _vehicles) if (GodotObject.IsInstanceValid(v)) v.QueueFree();
         _vehicles.Clear();
@@ -100,7 +126,7 @@ public partial class Main
         v.Mount(_player);
         _player.Riding = v;
         RayExclude.Add(v.Koerper.GetRid());
-        _player.Rig.Visible = false;
+        _player.Rig.Versteckt = true; _player.Rig.Visible = false;
         _riderArms ??= new RiderArms { Name = "FahrerArme" };
         if (_riderArms.GetParent() == null) _player.Cam.AddChild(_riderArms);
         _riderArms.Visible = true;
@@ -116,7 +142,7 @@ public partial class Main
         RayExclude.Remove(v.Koerper.GetRid());
         _player.GlobalPosition = foot;
         _player.Velocity = Vector3.Zero;
-        _player.Rig.Visible = true;
+        _player.Rig.Versteckt = false; _player.Rig.Visible = true;
         if (_riderArms != null) _riderArms.Visible = false;
     }
 
