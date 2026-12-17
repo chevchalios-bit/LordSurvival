@@ -20,11 +20,11 @@ B_, T_, H_ = 0.98, 0.98, 1.40
 
 # name, Lackfarbe, Haube (unten|oben), Rad auf der Welle, Pult (digital|analog)
 VARIANTEN = [
-    ("ls_block_wuchtmaschine_1x2", "lichtgrau", "unten", True, "digital"),
-    ("ls_block_wuchtmaschine_blau_1x2", "enzianblau", "oben", False, "digital"),
+    ("ls_block_wuchtmaschine_1x2", "maschinengrau", "unten", True, "digital"),
+    ("ls_block_wuchtmaschine_blau_1x2", "taubenblau", "oben", False, "digital"),
     ("ls_block_wuchtmaschine_rot_1x2", "werkstattrot", "oben", False, "digital"),
-    ("ls_block_wuchtmaschine_gruen_alt_1x2", "resedagruen", "oben", False, "analog"),
-    ("ls_block_wuchtmaschine_gelb_1x2", "verkehrsgelb", "unten", False, "digital"),
+    ("ls_block_wuchtmaschine_gruen_alt_1x2", "gruen_verblasst", "oben", False, "analog"),
+    ("ls_block_wuchtmaschine_gelb_1x2", "werkstattgelb", "unten", False, "digital"),
 ]
 
 
@@ -40,6 +40,9 @@ def drehen(B, ab, M):
 
 def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))
+    # gleiche gealterte Toene wie p50 (Pruefstelle 16./17.12.: Normfarben zu satt/frisch)
+    WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43)); WB.RAL.setdefault("werkstattgelb", (0.53, 0.39, 0.12))
+    WB.RAL.setdefault("maschinengrau", (0.45, 0.47, 0.46)); WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
@@ -55,7 +58,9 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
 
     # --- Gehaeuse rechts, Gewichteablage oben, Fuesse, Bremspedal ---
     x0, x1, y0, y1 = -0.06, 0.40, -0.30, 0.30
-    B.box(lack, x0, x1, y0, y1, 0.04, 0.86, fase=0.012)
+    B.box(lack, x0, x1, y0, y1, 0.04, 0.86, fase=0.03)   # Pruefstelle v4: Korpus mit gerundeten Kanten
+    for k in range(7):   # Lueftungsschlitze rechte Seitenwand unten
+        B.box(dunkel, x1 - 0.002, x1 + 0.001, y0 + 0.10 + k * 0.05, y0 + 0.13 + k * 0.05, 0.14, 0.26, fase=0.002)
     B.box(dunkel, x0 - 0.01, x1 + 0.01, y0 - 0.01, y1 + 0.01, 0.86, 0.88, fase=0.006)
     for sx in (x0 + 0.05, x1 - 0.05):
         for sy in (y0 + 0.05, y1 - 0.05):
@@ -107,7 +112,11 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
         B.box(dunkel, xm - 0.16, xm + 0.16, y1 - 0.207, y1 - 0.204, pz0 + 0.19, pz0 + 0.30, fase=0.004)
         for k, xx in enumerate((xm - 0.075, xm + 0.075)):
             B.box(glas, xx - 0.07, xx + 0.07, y1 - 0.208, y1 - 0.205, pz0 + 0.20, pz0 + 0.29, fase=0.0)
-            if schaden >= 1 and k == 1: continue   # Anzeige eingeschlagen
+            if schaden >= 1 and k == 1:   # Anzeige eingeschlagen: Glas mit Sprunglinien
+                for a_, l_ in ((0.6, 0.09), (-0.9, 0.06), (2.2, 0.05)):
+                    o = B.box(kreide, -l_ / 2, l_ / 2, -0.0004, 0.0004, -0.0007, 0.0007, fase=0.0)
+                    o.data.transform(Matrix.Translation((xx + 0.01, y1 - 0.2087, pz0 + 0.245)) @ Matrix.Rotation(a_, 4, "Y") @ Matrix.Translation((l_ / 2 - 0.01, 0, 0)))
+                continue
             ld = K.aufkleber_mat(f"anzeige_{k}", "0 0 0", (60, 18, 14), (230, 60, 40))
             o = B.box(ld, xx - 0.06, xx + 0.06, y1 - 0.2095, y1 - 0.208, pz0 + 0.215, pz0 + 0.275, fase=0.0); K.flaeche_uv(o, 0, 2)
         for k in range(8):
@@ -139,6 +148,14 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     stab(B, stahl, (x0 - 0.005, wy - 0.10, wz - 0.12), (x0 - 0.14, wy - 0.10, wz - 0.12), 0.016)  # Abstands-Messarm
     B.box(gummi, x0 - 0.17, x0 - 0.13, wy - 0.12, wy - 0.08, wz - 0.14, wz - 0.10, fase=0.004)
 
+    if not rad:   # Pruefstelle v4: Spannkonus + Schnellspannmutter mit Griffen auf der Welle
+        bpy.ops.mesh.primitive_cone_add(vertices=28, radius1=0.055, radius2=0.024, depth=0.06, location=(x0 - 0.16, wy, wz), rotation=(0, -math.pi / 2, 0))
+        o = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False); o.data.materials.append(stahl); B.obs.append(o)
+        if schaden < 2:
+            zyl(B, gummi, (x0 - 0.27, wy, wz), 0.048, 0.05, "X", 24)
+            zyl(B, stahl, (x0 - 0.30, wy, wz), 0.03, 0.012, "X", 20)
+            for sg in (-1, 1):
+                stab(B, gummi, (x0 - 0.27, wy, wz + sg * 0.04), (x0 - 0.27, wy, wz + sg * 0.11), 0.016)
     # --- Rad auf der Welle (Var. 1): Reifen + Felge, Achse x ---
     if rad:
         ab = len(B.obs)
@@ -170,11 +187,29 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < wz - 0.02 or v.co.y < wy - 0.30], context="VERTS")
         bm.to_mesh(t.data); bm.free(); t.data.materials.append(haube_m); B.obs.append(t)
         for pg in t.data.polygons: pg.use_smooth = True
+    for xx in (x0 - 0.40, x0 - 0.084):   # Pruefstelle v4: Halbschale mit Seitenwangen (Ringsegment)
+        bm = bmesh.new(); vs = []
+        for i in range(25):
+            th = 2.42 * i / 24
+            vs.append((bm.verts.new((xx, wy + 0.40 * math.cos(th), wz + 0.40 * math.sin(th))), bm.verts.new((xx, wy + 0.26 * math.cos(th), wz + 0.26 * math.sin(th)))))
+        for i in range(24):
+            bm.faces.new((vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]))
+        me = bpy.data.meshes.new("wange"); bm.to_mesh(me); bm.free()
+        w = bpy.data.objects.new("wange", me); bpy.context.scene.collection.objects.link(w)
+        bpy.context.view_layer.objects.active = w
+        md = w.modifiers.new("d", "SOLIDIFY"); md.thickness = 0.008; md.offset = 0
+        bpy.ops.object.select_all(action="DESELECT"); w.select_set(True); bpy.ops.object.modifier_apply(modifier="d")
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.smart_project(); bpy.ops.object.mode_set(mode="OBJECT")
+        w.data.materials.append(haube_m); B.obs.append(w)
+    stab(B, dunkel, (x0 - 0.04, wy + 0.40, wz), (x0 - 0.075, wy + 0.12, wz + 0.30), 0.026)   # Klapparm Gelenk -> Wange
     zyl(B, dunkel, (x0 - 0.24, wy + 0.40, wz), 0.014, 0.34, "X", 12)                            # Scharnierrohr an der Haubenkante (dreht mit)
     o = B.box(dunkel, x0 - 0.10, x0 - 0.02, wy + 0.30, wy + 0.43, wz - 0.025, wz + 0.035, fase=0.008)   # Haubenhebel bis ins Gelenk (dreht mit)
     if schaden == 2:   # Haube abgerissen: liegt schraeg vor der Maschine am Boden (in der Zelle)
         piv = Vector((x0 - 0.24, wy, wz))
         drehen(B, ab, Matrix.Translation((0.10, -0.02, -0.30)) @ Matrix.Translation(piv) @ Matrix.Rotation(1.35, 4, "X") @ Matrix.Rotation(0.3, 4, "Z") @ Matrix.Translation(-piv))
+    elif schaden == 1:   # verbogen: halb heruntergeklappt und verdreht (Pruefstelle v4)
+        piv = Vector((0, wy + 0.40, wz))
+        drehen(B, ab, Matrix.Translation(piv) @ Matrix.Rotation(-0.55 if haube == "oben" else -0.12, 4, "X") @ Matrix.Rotation(0.07, 4, "Y") @ Matrix.Translation(-piv))
     elif haube == "oben":   # hochgeklappt: Schale um das Gelenk (Achse x) nach hinten oben drehen
         piv = Vector((0, wy + 0.40, wz))
         drehen(B, ab, Matrix.Translation(piv) @ Matrix.Rotation(-0.85, 4, "X") @ Matrix.Translation(-piv))
