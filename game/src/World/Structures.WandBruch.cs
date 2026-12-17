@@ -376,19 +376,21 @@ public sealed partial class Structure
             if (!p.Alive || !p.Collide) continue;
             var faces = p.BruchKollision;
             if (p.Kind == PieceKind.Shaped && _chunks.TryGetValue(ChunkKey(p), out var ch) && ch.Pieces.Remove(p.Id)) _chunkDirty.Add(ChunkKey(p));
-            if (p.ShapeOwner == Piece.NoShape)
-            {
-                p.ShapeOwner = Body.CreateShapeOwner(Body);
-                _ownerPiece[p.ShapeOwner] = p.Id;
-            }
-            else Body.ShapeOwnerClearShapes(p.ShapeOwner);
-            Body.ShapeOwnerSetTransform(p.ShapeOwner, Transform3D.Identity);
+            // Kasten-Form am großen Körper (Kastenteile) weg, die Lochform bekommt einen eigenen kleinen Körper
+            if (p.ShapeOwner != Piece.NoShape) { Body.RemoveShapeOwner(p.ShapeOwner); _ownerPiece.Remove(p.ShapeOwner); p.ShapeOwner = Piece.NoShape; }
             if (faces != null && faces.Length >= 3)
             {
                 var shape = new ConcavePolygonShape3D { BackfaceCollision = true };
                 shape.SetFaces(faces);
-                Body.ShapeOwnerAddShape(p.ShapeOwner, shape);
+                if (p.LochKoerper == null)
+                {
+                    p.LochKoerper = TeilKoerper("Loch");
+                    p.LochKoerper.SetMeta("piece", p.Id);
+                    p.LochKoerper.AddChild(new CollisionShape3D { Shape = shape });
+                }
+                else ((CollisionShape3D)p.LochKoerper.GetChild(0)).Shape = shape;
             }
+            else if (p.LochKoerper != null) { p.LochKoerper.QueueFree(); p.LochKoerper = null; }
         }
         FlushChunks();
     }

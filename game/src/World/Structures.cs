@@ -57,6 +57,9 @@ public sealed class Piece
     /// <summary>Kollisionsdreiecke nach Lochform (aus dem Netz-Task), null = Form des heilen Blocks.</summary>
     public Vector3[] BruchKollision;
     internal volatile bool KollisionNeu;
+    /// <summary>Eigener kleiner Körper für die Lochkollision (Leistungsprüfer 18.12.: eine Form am großen Körper ändern baut dessen ganze
+    /// Sammelform neu, Physik-Spitze 140 ms je Rakete).</summary>
+    internal StaticBody3D LochKoerper;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
 
@@ -182,7 +185,8 @@ public sealed partial class Structure
         // Netz (mit Außenanalyse Stufe 6) im Hintergrund bauen, während der Hauptfaden die Kollision anlegt (Regel R, Code-QS 15.12.):
         // BuildArrays ist rein (läuft auch beim Umbau nach Schaden im Task), Godot-Objekte entstehen erst in Upload.
         var snap = Pieces.ToArray();
-        var netz = Task.Run(() => Vorbereitet(BuildArrays(snap, null)));
+        var vorher = NetzWiederverwenden ? _vorher : null;   // erster Bau füllt die Tabelle schon, dann baut die erste Rakete nur Geändertes
+        var netz = Task.Run(() => Vorbereitet(BuildArrays(snap, null, vorher)));
         _batch = true;
         foreach (var p in Pieces) if (p.Alive && p.Collide) AttachShape(p);
         _batch = false; FlushChunks();
@@ -231,12 +235,24 @@ public sealed partial class Structure
     // ------------------------------------------------------------------ Kollision geformter Blöcke je Abschnitt
 
     public const float ChunkSize = 16f;
-    private sealed class ShapeChunk { public CollisionShape3D Cs; public readonly HashSet<int> Pieces = new(); public int[] FacePiece = System.Array.Empty<int>(); }
+    private sealed class ShapeChunk { public CollisionShape3D Cs; public StaticBody3D Koerper; public readonly HashSet<int> Pieces = new(); public int[] FacePiece = System.Array.Empty<int>(); }
     private readonly Dictionary<(int, int, int), ShapeChunk> _chunks = new();
     private readonly HashSet<(int, int, int)> _chunkDirty = new();
     private bool _batch;
     public int ChunkCount => _chunks.Count(c => c.Value.Cs != null);
     public int ChunkRebuilds { get; private set; }
+
+    /// <summary>Gehört der getroffene Körper zu diesem Bau (großer Körper, Abschnitt oder Lochkörper)?</summary>
+    public bool Gehoert(GodotObject o) => o is Node n && n.HasMeta("structure") && n.GetMeta("structure").AsInt32() == Id && Body != null && (n == Body || n.GetParent() == Root);
+
+    /// <summary>Eigener statischer Körper unter dem Bau, gleiche Ebenen und Kennung wie der große Körper.</summary>
+    private StaticBody3D TeilKoerper(string name)
+    {
+        var k = new StaticBody3D { Name = name, CollisionLayer = Body.CollisionLayer, CollisionMask = Body.CollisionMask };
+        k.SetMeta("structure", Id);
+        Root.AddChild(k);
+        return k;
+    }
 
     private static (int, int, int) ChunkKey(Piece p) =>
         ((int)MathF.Floor(p.C.X / ChunkSize), (int)MathF.Floor(p.C.Y / ChunkSize), (int)MathF.Floor(p.C.Z / ChunkSize));
@@ -260,16 +276,18 @@ public sealed partial class Structure
             ch.FacePiece = faces.ToArray();
             if (faces.Count == 0)
             {
-                if (ch.Cs != null) { ch.Cs.Disabled = true; ch.Cs.QueueFree(); ch.Cs = null; }
+                if (ch.Cs != null) { ch.Cs.Disabled = true; ch.Koerper.QueueFree(); ch.Cs = null; ch.Koerper = null; }
                 continue;
             }
             var shape = new ConcavePolygonShape3D { BackfaceCollision = true };
             shape.SetFaces(mb.V.ToArray());
             if (ch.Cs == null)
             {
+                // je Abschnitt ein eigener Körper: ein Treffer ändert nur diesen, nicht die Sammelform des ganzen Baus
+                ch.Koerper = TeilKoerper("Abschnitt");
+                ch.Koerper.SetMeta("chunk", true);
                 ch.Cs = new CollisionShape3D { Shape = shape };
-                ch.Cs.SetMeta("chunk", true);
-                Body.AddChild(ch.Cs);
+                ch.Koerper.AddChild(ch.Cs);
             }
             else ch.Cs.Shape = shape;
             ChunkRebuilds++;
@@ -281,6 +299,15 @@ public sealed partial class Structure
     public int PieceFromHit(Godot.Collections.Dictionary r)
     {
         if (Body == null || r.Count == 0) return -1;
+        if (r.ContainsKey("collider") && r["collider"].AsGodotObject() is StaticBody3D kb && kb != Body)
+        {
+            if (kb.HasMeta("piece")) return kb.GetMeta("piece").AsInt32();
+            if (!kb.HasMeta("chunk") || !r.ContainsKey("face_index")) return -1;
+            int fk = r["face_index"].AsInt32();
+            foreach (var ch in _chunks.Values)
+                if (ch.Koerper == kb) return fk >= 0 && fk < ch.FacePiece.Length ? ch.FacePiece[fk] : -1;
+            return -1;
+        }
         uint owner = Body.ShapeFindOwner(r["shape"].AsInt32());
         if (_ownerPiece.TryGetValue(owner, out int pid)) return pid;
         if (Body.ShapeOwnerGetOwner(owner) is not Node sn) return -1;
@@ -338,15 +365,29 @@ public sealed partial class Structure
         return m;
     }
 
-    internal static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
+    internal static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups) => BuildArrays(pieces, groups, null);
+
+    /// <summary>Netze bauen. Mit <paramref name="vorher"/> (Signatur und Prüfsumme je Schlüssel vom letzten Bau dieses Baus): Schlüssel, deren
+    /// Teile sich nicht geändert haben, werden nicht neu gebaut, sondern als Platzhalter mit alter Prüfsumme geliefert (kein Speicher, kein Upload;
+    /// Leistungsprüfer 18.12.: ~200 MB Belegung je Rakete → GC-Pausen). Die Tabelle wird für die gebauten Gruppen aktualisiert.</summary>
+    internal static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups, Dictionary<(int g, int m), (ulong sig, ulong pruef, int zahl)> vorher)
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
         LochNetzeVorrechnen(pieces, groups);
+        Dictionary<(int g, int m), ulong> sigs = null; HashSet<(int g, int m)> gleich = null;
+        if (vorher != null)
+        {
+            sigs = Signaturen(pieces, groups);
+            gleich = new HashSet<(int g, int m)>();
+            foreach (var (k, sg) in sigs) if (k.m != OccluderKey && vorher.TryGetValue(k, out var v) && v.sig == sg) gleich.Add(k);
+        }
         AussenFlaechen aussen = null;   // Stufe 6: außen/innen je Fläche (CUSTOM0.r), erst bei der ersten Hausfläche aufgebaut
+        var kk = gleich != null && gleich.Count > 0 ? new List<(int g, int m)>(4) : null;
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
+            if (kk != null) { kk.Clear(); SchluesselVon(p, kk); bool alle = true; foreach (var k in kk) if (!gleich.Contains(k)) { alle = false; break; } if (alle) continue; }
             // Lochblöcke (Wandbruch) in eigene Netze je 8-m-Zelle: nah fein, ab LochLod gröber (LOD je Zelle über Sichtweite)
             bool loch = p.Loecher != null && !p.Detail && (p.Kind == PieceKind.Shaped ? Blocks.CraterOk(p.ShapeId) : p.Kind == PieceKind.Box && p.Mat != Mat.Glass);
             var key = loch ? (p.Group, LochKey(p, false)) : (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
@@ -406,7 +447,67 @@ public sealed partial class Structure
             if (fern != null) LochFernFertig(b, start, fern, fstart, p, pieces, ref aussen);
             if (p.Haus != 0) { if (AussenFlaechen.Aktiv) { aussen ??= new AussenFlaechen(pieces); aussen.Markiere(b, start, p.Haus); } else b.Custom0(start, 0, p.Haus, 0, 0); }
         }
+        if (vorher != null)
+        {
+            foreach (var k in gleich) { var v = vorher[k]; res[k] = MeshBuilder.Unveraendert(v.pruef, v.zahl); }
+            // Tabelle der gebauten Gruppen erneuern (Prüfsumme der neu gebauten Netze; Vorbereiten läuft ohnehin im Hintergrund)
+            foreach (var k in vorher.Keys.Where(k => groups == null || groups.Contains(k.g)).ToList()) vorher.Remove(k);
+            foreach (var (k, b) in res)
+            {
+                if (k.m == OccluderKey || b.Count == 0 || !sigs.TryGetValue(k, out var sg)) continue;
+                b.Vorbereiten();
+                vorher[k] = (sg, b.Pruefsumme, b.Count);
+            }
+        }
         return res;
+    }
+
+    /// <summary>Alle Schlüssel, in die ein Teil schreibt (Hauptnetz, Fern-Netz, Beiteile, Verdecker) – gleiche Regeln wie BuildArrays.</summary>
+    private static void SchluesselVon(Piece p, List<(int g, int m)> kk)
+    {
+        bool loch = p.Loecher != null && !p.Detail && (p.Kind == PieceKind.Shaped ? Blocks.CraterOk(p.ShapeId) : p.Kind == PieceKind.Box && p.Mat != Mat.Glass);
+        kk.Add(loch ? (p.Group, LochKey(p, false)) : (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0)));
+        if (loch) kk.Add((p.Group, LochKey(p, true)));
+        if (p.Kind == PieceKind.Shaped)
+        {
+            int tf = Blocks.All[p.ShapeId].TrimFrom;
+            if (tf > 0 && DamageStage(p) == 0 && p.Block >= 0 && p.Block != (int)Blocks.TrimMat) kk.Add((p.Group, 100 + (int)Blocks.TrimMat + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0)));
+        }
+        else if (p.Kind != PieceKind.Gable)
+        {
+            int stg = p.Kind == PieceKind.Rubble || p.Indestructible ? 0 : DamageStage(p);
+            if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S)) kk.Add((p.Group, OccluderKey));
+        }
+    }
+
+    /// <summary>Signatur je Schlüssel: Zustand aller Teile, die hineinschreiben, plus die Menge stehender Teile des ganzen Baus
+    /// (Halt- und Außen/Innen-Erkennung hängen an den Nachbarn). Bezüge (Löcher, Lochnetz-Speicher) zählen mit ihrer Identität.</summary>
+    private static Dictionary<(int g, int m), ulong> Signaturen(IReadOnlyList<Piece> pieces, HashSet<int> groups)
+    {
+        ulong lebend = 1469598103934665603UL;
+        foreach (var p in pieces) lebend = (lebend ^ (ulong)(p.Alive ? p.Id * 2 + 1 : p.Id * 2)) * 1099511628211UL;
+        lebend ^= AussenFlaechen.Aktiv ? 0x9E3779B97F4A7C15UL : 0;
+        var sigs = new Dictionary<(int g, int m), ulong>();
+        var kk = new List<(int g, int m)>(4);
+        foreach (var p in pieces)
+        {
+            if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
+            ulong h = (ulong)p.Id;
+            void M(ulong x) => h = (h ^ x) * 1099511628211UL;
+            M((ulong)p.Kind); M((ulong)p.Mat); M((ulong)(byte)p.Block); M(p.ShapeId); M(p.Rot4); M(p.Haus); M((ulong)DamageStage(p));
+            M(BitConverter.SingleToUInt32Bits(p.Hp)); M(BitConverter.SingleToUInt32Bits(p.MaxHp));
+            M(BitConverter.SingleToUInt32Bits(p.C.X)); M(BitConverter.SingleToUInt32Bits(p.C.Y)); M(BitConverter.SingleToUInt32Bits(p.C.Z));
+            M(BitConverter.SingleToUInt32Bits(p.S.X)); M(BitConverter.SingleToUInt32Bits(p.S.Y)); M(BitConverter.SingleToUInt32Bits(p.S.Z));
+            M(BitConverter.SingleToUInt32Bits(p.Yaw)); M(BitConverter.SingleToUInt32Bits(p.Pitch)); M(BitConverter.SingleToUInt32Bits(p.Rise));
+            M((p.RidgeX ? 1UL : 0) | (p.Detail ? 2UL : 0) | (p.Innen ? 4UL : 0) | (p.Indestructible ? 8UL : 0));
+            M((ulong)System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(p.Loecher) << 1 | (p.Loecher != null ? 1UL : 0));
+            M((ulong)(p.Loecher?.Count ?? 0));
+            M((ulong)System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(p.LochCache));
+            kk.Clear(); SchluesselVon(p, kk);
+            foreach (var k in kk) { sigs.TryGetValue(k, out var a); sigs[k] = (a ^ h) * 1099511628211UL + 0x2545F4914F6CDD1DUL; }
+        }
+        foreach (var k in sigs.Keys.ToList()) sigs[k] = (sigs[k] ^ lebend) * 1099511628211UL;
+        return sigs;
     }
 
     /// <summary>Mehrkern C (Lord 17.12.): Lochnetze aller Lochblöcke vorab parallel rechnen; jedes landet im Zwischenspeicher seines Teils
@@ -535,6 +636,13 @@ public sealed partial class Structure
     {
         b.Vorbereiten();
         if (_groupMeshes.TryGetValue(key, out var mi) && mi.Mesh != null && _groupPruef.TryGetValue(key, out var alt) && alt == b.Pruefsumme) { UploadGespart++; return null; }
+        if (b.NurSumme)
+        {
+            // Platzhalter passt nicht zum hochgeladenen Netz (sollte nicht vorkommen): altes Netz behalten, Gruppe voll neu bauen
+            GD.PushWarning($"Structure {Name}: Netz {key} unverändert gemeldet, aber nicht hochgeladen – Gruppe wird neu gebaut");
+            _vorherUngueltig = true; _dirty.Add(key.g);
+            return null;
+        }
         UploadNetze++;
         return b.Commit(MatFor(IstLochKey(key.m) ? key.m % 1000 : key.m % DetailKey));
     }
@@ -657,15 +765,24 @@ public sealed partial class Structure
         _dirty.Clear();
         var snap = Pieces.ToArray();
         var groups = _building;
-        _task = Task.Run(() => Vorbereitet(BuildArrays(snap, groups)));
+        if (_vorherUngueltig) { _vorher.Clear(); _vorherUngueltig = false; }   // hier läuft kein Task, die Tabelle ist frei
+        var vorher = NetzWiederverwenden ? _vorher : null;   // nur ein Neuaufbau-Task zur Zeit: die Tabelle gehört ihm, bis Poll das Ergebnis übernimmt
+        _task = Task.Run(() => Vorbereitet(BuildArrays(snap, groups, vorher)));
     }
+
+    /// <summary>Signatur, Prüfsumme und Größe je Netzschlüssel vom letzten Neuaufbau (Wiederverwendung unveränderter Netze).</summary>
+    private readonly Dictionary<(int g, int m), (ulong sig, ulong pruef, int zahl)> _vorher = new();
+    private bool _vorherUngueltig;
+    /// <summary>Aus für Vergleichsmessung/Test: jeder Neuaufbau baut alle Netze der Gruppe.</summary>
+    public static bool NetzWiederverwenden = System.Environment.GetEnvironmentVariable("LS_NETZ_VOLL") != "1";
 
     /// <summary>Sofort neu aufbauen (Laden eines Spielstands).</summary>
     public void RebuildNow()
     {
         _task?.Wait(); _task = null; _building = null; _dirty.Clear();
         _upload = null; _uploadGruppe = null; _uploadNeu = null; _uploadOffen = null;
-        if (_built) { Upload(BuildArrays(Pieces, null), null); LochKollision(); }
+        _vorher.Clear();
+        if (_built) { Upload(BuildArrays(Pieces, null, NetzWiederverwenden ? _vorher : null), null); LochKollision(); }
     }
 
     // ------------------------------------------------------------------ Schaden und Statik
@@ -767,6 +884,7 @@ public sealed partial class Structure
             hitGroups.Add(q.Group);
             if (q.Kind == PieceKind.Shaped && _built && _chunks.TryGetValue(ChunkKey(q), out var qc) && qc.Pieces.Remove(q.Id)) _chunkDirty.Add(ChunkKey(q));
             if (q.ShapeOwner != Piece.NoShape) { Body?.RemoveShapeOwner(q.ShapeOwner); _ownerPiece.Remove(q.ShapeOwner); q.ShapeOwner = Piece.NoShape; }
+            if (q.LochKoerper != null) { q.LochKoerper.QueueFree(); q.LochKoerper = null; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
             if (_built) Broken?.Invoke(this, q);

@@ -483,6 +483,7 @@ public static class Fracture
     }
 
     /// <summary>Surface Nets über das Feld; schreibt Dreiecke, Normalen, Farbe und UV2 (Bruch) in den Baukasten.</summary>
+    private static (int u, int w) Kante(int q, int a, int b, int c) => q == 0 ? (a, b) : q == 1 ? (b, c) : (c, a);
     public static int Mesh(MeshBuilder b, Field f, Color col)
     {
         f.Prepare();
@@ -568,8 +569,11 @@ public static class Fracture
                 {
                     int i = I(x, y, z);
                     if (!drop[i] || s0[i] < -h * 1.2f) continue;
-                    foreach (int j in new[] { i - 1, i + 1, i - nx * ny, i + nx * ny, i - nx, i + nx })
+                    for (int q = 0; q < 6; q++)
+                    {
+                        int j = q switch { 0 => i - 1, 1 => i + 1, 2 => i - nx * ny, 3 => i + nx * ny, 4 => i - nx, _ => i + nx };   // ohne Feld je Zelle (Speicher, Leistungsprüfer 18.12.)
                         if (s[j] < 0 && !drop[j] && s0[j] >= -h * 1.2f) { edge[i] = true; break; }
+                    }
                 }
                 for (int i = 0; i < s.Length; i++) if (drop[i] && (!edge[i] || NoEdgeKeep)) s[i] = h * 0.5f;
             }
@@ -629,7 +633,7 @@ public static class Fracture
                         int i = I(x, y, z);
                         if (s[i] >= 0 || sup[i] > 0) continue;
                         int best = 9;
-                        foreach (int j in new[] { i - 1, i + 1, i - nx * ny, i + nx * ny }) if (sup[j] > 0) best = Math.Min(best, sup[j]);
+                        for (int q = 0; q < 4; q++) { int j = q switch { 0 => i - 1, 1 => i + 1, 2 => i - nx * ny, _ => i + nx * ny }; if (sup[j] > 0) best = Math.Min(best, sup[j]); }
                         if (best < 3) sup[i] = (byte)(best + 1);
                     }
                 for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++) { int i = I(x, y, z); if (s[i] < 0 && sup[i] == 0) s[i] = h * 0.5f; }
@@ -701,7 +705,7 @@ public static class Fracture
             foreach (var (t0, t1, t2, t3) in tetra)
             {
                 int ni = 0, no = 0;
-                foreach (int c in new[] { ci[t0], ci[t1], ci[t2], ci[t3] }) { if (s[c] < 0) tin[ni++] = c; else tout[no++] = c; }
+                for (int q = 0; q < 4; q++) { int c = ci[q switch { 0 => t0, 1 => t1, 2 => t2, _ => t3 }]; if (s[c] < 0) tin[ni++] = c; else tout[no++] = c; }
                 if (ni == 0 || ni == 4) continue;
                 var cin = Vector3.Zero; var cout = Vector3.Zero;
                 for (int k = 0; k < ni; k++) cin += P(tin[k] % nx, tin[k] / nx % ny, tin[k] / (nx * ny));
@@ -740,7 +744,7 @@ public static class Fracture
         {
             var nb = new List<int>[verts.Count];
             foreach (var (ta, tb, tc) in triList)
-                foreach (var (u, w) in new[] { (ta, tb), (tb, tc), (tc, ta) })
+                for (int q3 = 0; q3 < 3; q3++) if (Kante(q3, ta, tb, tc) is var (u, w))
                 {
                     if (fallen[u]) (nb[u] ??= new List<int>()).Add(w);
                     if (fallen[w]) (nb[w] ??= new List<int>()).Add(u);
@@ -797,7 +801,7 @@ public static class Fracture
                     var n0 = (pre[tc] - pre[ta]).Cross(pre[tb] - pre[ta]);
                     var n1 = (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]);
                     if (n1.Dot(n0) >= -1e-6f * n0.LengthSquared()) continue;
-                    foreach (var k in new[] { ta, tb, tc }) if (verts[k] != pre[k]) { verts[k] = pre[k]; any = true; }
+                    for (int q3 = 0; q3 < 3; q3++) if ((q3 == 0 ? ta : q3 == 1 ? tb : tc) is var k) if (verts[k] != pre[k]) { verts[k] = pre[k]; any = true; }
                 }
                 if (!any) break;
             }
@@ -947,14 +951,14 @@ public static class Fracture
                 var rim = new bool[verts.Count];
                 var rnb = new List<int>[verts.Count];
                 foreach (var (ta, tb, tc) in triList)
-                    foreach (var (u, w) in new[] { (ta, tb), (tb, tc), (tc, ta) })
+                    for (int q3 = 0; q3 < 3; q3++) if (Kante(q3, ta, tb, tc) is var (u, w))
                     {
                         if (fallen[u] && !fallen[w]) rim[w] = true;
                         if (fallen[w] && !fallen[u]) rim[u] = true;
                     }
                 for (int i = 0; i < verts.Count; i++) if (rim[i] && (f.IsBreak(verts[i]) || MathF.Abs(f.ShapeSdf(verts[i])) > 2e-3f)) rim[i] = false;
                 foreach (var (ta, tb, tc) in triList)
-                    foreach (var (u, w) in new[] { (ta, tb), (tb, tc), (tc, ta) })
+                    for (int q3 = 0; q3 < 3; q3++) if (Kante(q3, ta, tb, tc) is var (u, w))
                         if (rim[u] && rim[w]) { (rnb[u] ??= new List<int>()).Add(w); (rnb[w] ??= new List<int>()).Add(u); }
                 var rt = verts.ToArray();
                 for (int it = 0; it < 6; it++)
@@ -982,7 +986,7 @@ public static class Fracture
                     var n0 = (orig[tc] - orig[ta]).Cross(orig[tb] - orig[ta]);
                     var n1 = (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]);
                     if (n1.Dot(n0) >= -1e-6f * n0.LengthSquared()) continue;   // entartet (Fase fällt auf die Kante) ist erlaubt, umgeklappt nicht
-                    foreach (var k in new[] { ta, tb, tc }) if (verts[k] != orig[k]) { verts[k] = orig[k]; any = true; }
+                    for (int q3 = 0; q3 < 3; q3++) if ((q3 == 0 ? ta : q3 == 1 ? tb : tc) is var k) if (verts[k] != orig[k]) { verts[k] = orig[k]; any = true; }
                 }
                 if (!any) break;
             }
@@ -1056,7 +1060,7 @@ public static class Fracture
             {
                 var fn = (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]);
                 fn = fn.LengthSquared() > 1e-14f ? fn.Normalized() : nrm[ta];
-                foreach (var k in new[] { ta, tb, tc })
+                for (int q3 = 0; q3 < 3; q3++) if ((q3 == 0 ? ta : q3 == 1 ? tb : tc) is var k)
                 {
                     fb.V.Add(verts[k]); fb.N.Add(fn); fb.C.Add(brk[k] ? fresh : col);
                     fb.U2.Add(new Vector2(brk[k] ? 1f : 0f, brk[k] ? Math.Clamp((f.BruchTiefe != null ? f.BruchTiefe(verts[k]) : -f.ShapeSdf(verts[k])) / 0.25f, 0f, 1f) : 0f));
@@ -1072,7 +1076,7 @@ public static class Fracture
             bool flat = brk[ta] && brk[tb] && brk[tc] || eben != null && (!f.DellenImFeld || (eben[ta] || eben[tb] || eben[tc]) && (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]).Length() > 2f * h * h);
             var fn = flat ? (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]) : Vector3.Zero;
             if (flat) fn = fn.LengthSquared() > 1e-14f ? fn.Normalized() : nrm[ta];
-            foreach (var k in new[] { ta, tb, tc })
+            for (int q3 = 0; q3 < 3; q3++) if ((q3 == 0 ? ta : q3 == 1 ? tb : tc) is var k)
             {
                 b.V.Add(verts[k]); b.N.Add(flat ? fn : nrm[k]); b.C.Add(brk[k] ? fresh : col);
                 // UV2: x = 1 Bruchfläche, y = Tiefe im Krater (0 Rand … 1 Grund, 25 cm)
@@ -1090,6 +1094,7 @@ public static class Fracture
 
     /// <summary>Wie <see cref="EbenAusduennen"/>; mit tol &gt; 0 (Fern-Netz) auch Bruchpunkte, deren Ring ganz Bruch ist, und Abweichung
     /// bis tol (aufsummiert je Punkt), Dreiecke kippen höchstens ~25°. Die Grenze heil/Bruch bleibt stehen.</summary>
+    [ThreadStatic] private static List<List<int>> _anVorrat;
     internal static bool[] Ausduennen(List<Vector3> verts, List<(int a, int b, int c)> tris, bool[] brk, float tol)
     {
         bool grob = tol > 0f;
@@ -1098,8 +1103,12 @@ public static class Fracture
         int nv = verts.Count, nt = tris.Count;
         var t = tris.ToArray();
         var lebt = new bool[nt]; Array.Fill(lebt, true);
+        // Nachbarlisten je Punkt aus einem Vorrat je Faden (Leistungsprüfer 18.12.: ~55 MB Belegung je Rakete allein hier); Reihenfolge wie vorher
+        var vorrat = _anVorrat ??= new List<List<int>>();
+        int genutzt = 0;
+        List<int> Neu() { if (genutzt == vorrat.Count) vorrat.Add(new List<int>(8)); var l = vorrat[genutzt++]; l.Clear(); return l; }
         var an = new List<int>[nv];
-        for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; (an[a] ??= new()).Add(i); (an[b] ??= new()).Add(i); (an[c] ??= new()).Add(i); }
+        for (int i = 0; i < nt; i++) { var (a, b, c) = t[i]; (an[a] ??= Neu()).Add(i); (an[b] ??= Neu()).Add(i); (an[c] ??= Neu()).Add(i); }
         Vector3 Nrm(in (int a, int b, int c) x) => (verts[x.c] - verts[x.a]).Cross(verts[x.b] - verts[x.a]);
         var eben = new bool[nv];
         // Ring als Listen in Einfügereihenfolge (wie vorher die Dictionary-Aufzählung, aber ohne Hashing)

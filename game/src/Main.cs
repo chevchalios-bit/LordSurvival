@@ -1794,13 +1794,13 @@ public partial class Main : Node3D
                     int rec0 = first, pid0 = _build.PieceOfRec(rec0);
                     Godot.Collections.Dictionary Down() { var q = PhysicsRayQueryParameters3D.Create(new Vector3(gx + 0.5f, gy + 0.9f, gz + 0.5f), new Vector3(gx + 0.5f, gy - 0.2f, gz + 0.5f)); q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() }; return GetWorld3D().DirectSpaceState.IntersectRay(q); }
                     var h1 = Down();
-                    int hitPid = h1.Count > 0 && h1["collider"].AsGodotObject() == _build.St.Body ? _build.St.PieceFromHit(h1) : -1;
+                    int hitPid = h1.Count > 0 && _build.St.Gehoert(h1["collider"].AsGodotObject()) ? _build.St.PieceFromHit(h1) : -1;
                     float hitY = h1.Count > 0 ? ((Vector3)h1["position"]).Y - gy : -1;
                     _build.St.Kill(pid0);
                     await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                     await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                     var h2 = Down();
-                    bool freed = h2.Count == 0 || h2["collider"].AsGodotObject() != _build.St.Body || _build.St.PieceFromHit(h2) != pid0;
+                    bool freed = h2.Count == 0 || !_build.St.Gehoert(h2["collider"].AsGodotObject()) || _build.St.PieceFromHit(h2) != pid0;
                     SmokeLine($"RAUCHTEST Blockwelt: 64 Formblöcke in {addMs:0} ms, Abschnitte {_build.St.ChunkCount}, Treffer Teil {hitPid == pid0} (Höhe {hitY:0.00}), nach Zerstören frei {freed}");
                     for (int k = first + 1; k < _build.Recs.Count; k++) if (_build.Recs[k].Alive) _build.St.Kill(_build.PieceOfRec(k), false);
                     _build.Settle();

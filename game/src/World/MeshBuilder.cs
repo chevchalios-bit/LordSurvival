@@ -16,7 +16,12 @@ public sealed class MeshBuilder
     public List<Vector2> U2;
     /// <summary>Optional CUSTOM0 (RGBA8 unorm, 4 Byte je Punkt): r Anstrich-ID, g Haus-Kennung, b Unterkante, a Alter (Block-Designer/TA 9.12.). Null = kein Kanal.</summary>
     public List<byte> C0;
-    public int Count => V.Count;
+    public int Count => _nurSumme ? _zahl : V.Count;
+    /// <summary>Platzhalter für ein unverändertes Netz (Wiederverwendung, Leistungsprüfer 18.12.): nur Prüfsumme und Punktzahl, keine Daten.
+    /// Der Upload erkennt die gleiche Prüfsumme und lädt nichts; Daten werden nie gelesen.</summary>
+    public static MeshBuilder Unveraendert(ulong pruef, int zahl) => new() { _nurSumme = true, _zahl = zahl, Pruefsumme = pruef };
+    public bool NurSumme => _nurSumme;
+    private bool _nurSumme; private int _zahl;
 
     private static readonly Vector3[] Normals = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
 
@@ -73,7 +78,7 @@ public sealed class MeshBuilder
     /// (Liste → Array → Packed-Array ist die große Kopie; im Hauptfaden bleibt nur AddSurfaceFromArrays).</summary>
     public void Vorbereiten()
     {
-        if (_fertig != null) return;
+        if (_fertig != null || _nurSumme) return;
         if (U2 != null) { while (U2.Count < V.Count) U2.Add(Vector2.Zero); if (U2.Count > V.Count) U2.RemoveRange(V.Count, U2.Count - V.Count); }
         if (C0 != null) { while (C0.Count < V.Count * 4) C0.Add(0); if (C0.Count > V.Count * 4) C0.RemoveRange(V.Count * 4, C0.Count - V.Count * 4); }
         ulong h = 1469598103934665603UL;
@@ -105,6 +110,7 @@ public sealed class MeshBuilder
     /// <summary>Nur auf dem Hauptthread aufrufen. Ohne vorheriges <see cref="Vorbereiten"/> geschieht das hier.</summary>
     public ArrayMesh Commit(Material m)
     {
+        if (_nurSumme) throw new InvalidOperationException("Platzhalter ohne Daten kann nicht hochgeladen werden");
         Vorbereiten();
         var mesh = new ArrayMesh();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, _fertig, null, null, _format);

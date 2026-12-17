@@ -97,8 +97,10 @@ public static class WandBruchTest
         var res = new List<(string, bool, string)>();
         var only = System.Environment.GetEnvironmentVariable("LS_TEST");
         if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains("WandBruchTest")) return res;
+        var nur = System.Environment.GetEnvironmentVariable("LS_WB_NUR");   // Einzeltest beim Fehlersuchen: Teil des Namens
         void Try(string name, Func<(bool, string)> f)
         {
+            if (!string.IsNullOrEmpty(nur) && !name.Contains(nur)) return;
             try { var (ok, d) = f(); res.Add((name, ok, d)); }
             catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/") + " " + e.StackTrace?.Split('\n').FirstOrDefault()?.Trim().Replace("|", "/"))); }
         }
@@ -382,6 +384,90 @@ public static class WandBruchTest
                 info.Add($"{m}: {lb} Lochblöcke, einkernig {ta:0} ms, parallel {tb:0} ms (×{ta / Math.Max(1, tb):0.0}), Netz {ha:X16} / {hb:X16}");
             }
             return (ok, string.Join("; ", info) + $"; {System.Environment.ProcessorCount} Kerne (Cloud), Fäden ≤ Kerne − 1");
+        });
+
+        Try("Wandbruch: Netz-Wiederverwendung – unveränderte Schlüssel nicht neu gebaut, Prüfsummen gleich dem vollen Neubau, weniger Speicher je Rakete", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            // zwei gleiche Häuser, gleiche Raketen: eins baut mit Wiederverwendung, eins voll (jedes mit eigenem Lochnetz-Speicher)
+            var gcAlt = System.Runtime.GCSettings.LatencyMode; System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;   // wie im Spiel (Main.cs)
+            var st = Haus(BMat.Ziegel, 30, 20, 8); var st2 = Haus(BMat.Ziegel, 30, 20, 8);
+            var vorher = new Dictionary<(int g, int m), (ulong sig, ulong pruef, int zahl)>();
+            Structure.BuildArrays(st.Pieces.ToArray(), null, vorher);
+            Structure.BuildArrays(st2.Pieces.ToArray(), null);
+            long sumMit = 0, sumOhne = 0; int wieder = 0, gesamt = 0;
+            for (int k = 0; k < 4; k++)
+            {
+                st.EinschlagSofort(Einschlag.Rakete(new Vector3(-10f + 6 * k, 3.5f, -10f), vorn, 50 + k));
+                st2.EinschlagSofort(Einschlag.Rakete(new Vector3(-10f + 6 * k, 3.5f, -10f), vorn, 50 + k));
+                long g0 = GC.GetTotalAllocatedBytes(true); var p0 = GC.GetTotalPauseDuration(); int c0 = GC.CollectionCount(0), c1 = GC.CollectionCount(1), c2 = GC.CollectionCount(2);
+                var mit = Structure.BuildArrays(st.Pieces.ToArray(), null, vorher);
+                foreach (var bb in mit.Values) bb.Vorbereiten();
+                long g1 = GC.GetTotalAllocatedBytes(true);
+                info.Add($"GC-Pause {(GC.GetTotalPauseDuration() - p0).TotalMilliseconds:0.0} ms, Läufe {GC.CollectionCount(0) - c0}/{GC.CollectionCount(1) - c1}/{GC.CollectionCount(2) - c2}");
+                var voll = Structure.BuildArrays(st2.Pieces.ToArray(), null);
+                foreach (var bb in voll.Values) bb.Vorbereiten();
+                long g2 = GC.GetTotalAllocatedBytes(true);
+                sumMit += g1 - g0; sumOhne += g2 - g1;
+                int w = mit.Values.Count(bb => bb.NurSumme), falsch = 0;
+                foreach (var (key, bb) in voll)
+                {
+                    if (bb.Count == 0) continue;
+                    if (!mit.TryGetValue(key, out var m2) || m2.Pruefsumme != bb.Pruefsumme || m2.Count != bb.Count) falsch++;
+                }
+                if (mit.Count(kv => kv.Value.Count > 0) != voll.Count(kv => kv.Value.Count > 0)) falsch++;
+                wieder += w; gesamt += mit.Count;
+                if (falsch > 0) ok = false;
+                var neuGebaut = string.Join(" ", mit.Where(kv => !kv.Value.NurSumme && kv.Value.Count > 0).Select(kv => $"{kv.Key.m}:{kv.Value.Count / 3}"));
+                info.Add($"Rakete {k}: {w}/{mit.Count} Netze wiederverwendet, abweichend {falsch}, {(g1 - g0) / 1048576.0:0} MB statt {(g2 - g1) / 1048576.0:0} MB (neu gebaut Schlüssel:Dreiecke {neuGebaut})");
+            }
+            System.Runtime.GCSettings.LatencyMode = gcAlt;
+            if (wieder == 0 || sumMit >= sumOhne) ok = false;
+            return (ok, string.Join("; ", info));
+        });
+
+        Try("Wandbruch: Lochkollision auf eigenen kleinen Körpern (großer Körper unverändert), Treffer findet das Teil, Abriss räumt auf", () =>
+        {
+            var info = new List<string>(); bool ok = true;
+            if (Structure.Mats == null) Structure.InitMaterials();
+            foreach (var m in new[] { BMat.Ziegel, BMat.Holz })
+            {
+                Structure st;
+                if (m == BMat.Holz)
+                {
+                    st = new Structure(79, "Dünnwand", 5);
+                    for (int y = 0; y < 3; y++) for (int x = 0; x < 4; x++)
+                        st.Add(new Piece { Kind = PieceKind.Box, Mat = BaseBuilder.PieceMat(m), Block = (sbyte)m, C = new Vector3(-2 + x + 0.5f, y + 0.5f, 0.02f), S = new Vector3(1f, 1f, 0.04f), FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+                }
+                else st = Wand(m, 8, 4);   // breit genug, dass heile Blöcke im Abschnitt bleiben
+                var root = st.Instantiate();
+                int ownerVor = st.PieceShapeCount;
+                st.EinschlagSofort(Einschlag.Rakete(new Vector3(0f, 1.5f, -0.01f), vorn, 81));
+                st.RebuildNow();
+                var loch = st.Pieces.Where(p => p.Alive && p.LochKoerper != null).ToList();
+                int ownerNach = st.PieceShapeCount;
+                int treffer = 0;
+                foreach (var p in loch)
+                {
+                    var hit = new Godot.Collections.Dictionary { ["collider"] = p.LochKoerper, ["shape"] = 0 };
+                    if (st.PieceFromHit(hit) == p.Id && st.Gehoert(p.LochKoerper)) treffer++;
+                }
+                bool ohneForm = loch.All(p => p.ShapeOwner == Piece.NoShape);
+                // Abschnitte (geformte Blöcke) liegen auf eigenen Körpern, Treffer über face_index
+                int chunkTreffer = -1, abschnitte = 0;
+                foreach (var abschnitt in root.GetChildren().OfType<StaticBody3D>().Where(k => k.HasMeta("chunk")))
+                { abschnitte++; chunkTreffer = Math.Max(chunkTreffer, st.PieceFromHit(new Godot.Collections.Dictionary { ["collider"] = abschnitt, ["shape"] = 0, ["face_index"] = 0 })); }
+                int ohneLoch = st.Pieces.Count(p => p.Alive && p.Loecher == null);
+                bool fremd = !st.Gehoert(new StaticBody3D());
+                var erstes = loch.FirstOrDefault();
+                bool weg = false;
+                if (erstes != null) { st.Kill(erstes.Id); weg = erstes.LochKoerper == null; }
+                bool g = loch.Count > 0 && treffer == loch.Count && ohneForm && fremd && weg && (m == BMat.Holz ? ownerNach == ohneLoch : ownerNach == ownerVor && chunkTreffer >= 0);
+                if (!g) ok = false;
+                info.Add($"{m}: Abschnitt-Körper {abschnitte}, ohne Loch {ohneLoch}; {loch.Count} Lochkörper, Treffer {treffer}, Formen am großen Körper {ownerVor} → {ownerNach}, Abschnitt-Treffer Teil {chunkTreffer}, Abriss räumt auf {weg}");
+                root.Free();
+            }
+            return (ok, string.Join("; ", info));
         });
 
         Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen, Kollision aus dem Fern-Netz", () =>
