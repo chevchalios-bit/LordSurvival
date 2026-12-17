@@ -127271,6 +127271,4626 @@
    "strom_fallback": "keiner",
    "verbrauch_w": 0,
    "clips": []
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_hinten.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.144
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_hinten_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.945,
+    0.371
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_mitte.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.139
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_mitte_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.945,
+    0.564
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_vorn.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.129
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_vorn_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_3x3_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.945,
+    0.438
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_hinten.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_hinten_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.136
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_hinten_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_hinten_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.945,
+    0.547
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_mitte.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_mitte_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.144
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_mitte_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_mitte_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.945,
+    0.541
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_vorn.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_vorn_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.132
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_vorn_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_gruen_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_4x3_vorn_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.945,
+    0.463
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_hinten.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_hinten_beschaedigt.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.139
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_hinten_verwittert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_hinten_zerstoert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.945,
+    0.575
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_mitte.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_mitte_beschaedigt.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.136
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_mitte_verwittert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_mitte_zerstoert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.945,
+    0.512
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_vorn.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_vorn_beschaedigt.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.137
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_vorn_verwittert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_gruen_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_gruen_5x3_vorn_zerstoert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.945,
+    0.478
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_hinten.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.139
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_hinten_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.945,
+    0.417
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_mitte.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.138
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_mitte_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.945,
+    0.345
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_vorn.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.148
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_vorn_verwittert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_3x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_3x3_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    3,
+    1
+   ],
+   "masse_m": [
+    2.994,
+    2.945,
+    0.355
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    2.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_hinten.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_hinten_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.153
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_hinten_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_hinten_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.945,
+    0.496
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_mitte.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_mitte_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.136
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_mitte_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_mitte_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.945,
+    0.502
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_vorn.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_vorn_beschaedigt.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.125
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_vorn_verwittert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.964
+  },
+  "ls_block_tor_eisen_doppel_schwarz_4x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_4x3_vorn_zerstoert.glb",
+   "raster": [
+    4,
+    3,
+    1
+   ],
+   "masse_m": [
+    3.994,
+    2.945,
+    0.454
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    3.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_hinten.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_hinten_beschaedigt.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.132
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_hinten_verwittert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_hinten_zerstoert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.945,
+    0.702
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_mitte.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_mitte_beschaedigt.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.134
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_mitte_verwittert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_mitte_zerstoert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.945,
+    0.574
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_vorn.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_vorn_beschaedigt.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.139
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_vorn_verwittert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 2.462
+  },
+  "ls_block_tor_eisen_doppel_schwarz_5x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_doppel_schwarz_5x3_vorn_zerstoert.glb",
+   "raster": [
+    5,
+    3,
+    1
+   ],
+   "masse_m": [
+    4.994,
+    2.945,
+    0.617
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "doppel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    4.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_hinten.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.136
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.945,
+    0.45
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_mitte.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.137
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.945,
+    0.514
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_vorn.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.14
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_gruen_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_gruen_2x3_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.945,
+    0.553
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_hinten.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.142
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.945,
+    0.561
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_mitte.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.135
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.945,
+    0.451
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_vorn.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.133
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 1.845
+  },
+  "ls_block_tor_eisen_einzel_schwarz_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_einzel_schwarz_2x3_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.945,
+    0.497
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "einzel",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    1.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.142
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.945,
+    0.358
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.165
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.945,
+    0.35
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.185
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_gruen_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_gruen_1x3_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.945,
+    0.318
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_gruen",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.156
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.123
+   ],
+   "unterkante_y": -0.007,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.945,
+    0.275
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.13
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.844
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.945,
+    0.292
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "innen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.146
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.846
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.952,
+    0.124
+   ],
+   "unterkante_y": -0.007,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 2.2,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.845
+  },
+  "ls_block_tor_eisen_pforte_schwarz_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/tor_eisen/ls_block_tor_eisen_pforte_schwarz_1x3_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.945,
+    0.355
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "eisen_schwarz",
+   "form": "pforte",
+   "familie": "tor_eisen",
+   "oeffnung_licht": [
+    0.8,
+    2.771
+   ],
+   "aufschlag": "aussen",
+   "textur_quelle": "cc0:large_iron_gate (Poly Haven Scan)",
+   "quellen": [
+    "Poly Haven CC0: large_iron_gate, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "Fluegel aus dem oberen Band gerissen, abgesackt und verkantet, Staebe herausgebrochen, Delle"
   }
  }
 }
