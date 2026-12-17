@@ -139745,6 +139745,1474 @@
     "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
    ],
    "zustand_info": "Matte aufgerissen, Staebe abgeknickt, Pfosten am Fuss gebogen"
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.628,
+    1.99,
+    0.581
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.161,
+    1.99,
+    0.188
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.209,
+    1.99,
+    0.186
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.233,
+    1.99,
+    0.204
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.239,
+    1.99,
+    0.163
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.628,
+    1.99,
+    0.581
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.639,
+    1.991,
+    0.591
+   ],
+   "unterkante_y": -0.001,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.623,
+    1.99,
+    0.581
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.637,
+    1.998,
+    0.581
+   ],
+   "unterkante_y": -0.008,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.99,
+    1.001
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.99,
+    1.001
+   ],
+   "unterkante_y": -0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.99,
+    1.001
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ecke_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    1.999,
+    1.007
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.168
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.198
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.184
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.997,
+    1.978,
+    0.507
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.168
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.206
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.162
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.984,
+    0.473
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.197
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.99,
+    0.192
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_ende_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.996,
+    1.992,
+    0.392
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.184
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.003,
+    1.99,
+    0.21
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    2.008,
+    0.16
+   ],
+   "unterkante_y": -0.018,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.987,
+    0.438
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.184
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.162
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.994,
+    0.185
+   ],
+   "unterkante_y": -0.004,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.003,
+    1.983,
+    0.493
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.162
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.185
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    2.008,
+    0.16
+   ],
+   "unterkante_y": -0.018,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_metall_hof_2m_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_metall_hof_2m_gerade_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.979,
+    0.498
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": false,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.177
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.211
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.194
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.98,
+    0.497
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.177
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.995,
+    0.16
+   ],
+   "unterkante_y": -0.005,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    2.021,
+    0.183
+   ],
+   "unterkante_y": -0.031,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.982,
+    0.493
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.173
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.99,
+    0.186
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ]
+  },
+  "ls_block_zaun_uebergang_1m_2m_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_metall_hof_2m_alt/ls_block_zaun_uebergang_1m_2m_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    1.992,
+    0.399
+   ],
+   "unterkante_y": -0.01,
+   "funktion": "statisch",
+   "form": "uebergang",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    1.99,
+    0.26
+   ],
+   "textur_quelle": "fab-angeglichen:blue_metal_plate (Lack anthrazit wie mat_pfosten/R7_Lackdunkel, Ton aus altem Spielbild), cc0:rusty_metal_02, cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
+   ],
+   "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
   }
  }
 }
