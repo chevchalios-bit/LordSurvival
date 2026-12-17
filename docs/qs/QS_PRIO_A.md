@@ -185,3 +185,35 @@ Ecke: beide Waende wandern mit und werden an der neuen Ecke abgeschnitten; bei `
 - Gardinenfransen wirken stellenweise wellig; Abplatzer am Holzfenster rundlich.
 - Ersatzbretter und Blechschaeden fallen bei vielen Bloecken nebeneinander als wiederkehrende Motive auf (nur 4 Varianten).
 - Lagen nicht fuer `_v2` bis `_v4` und die Zustaende; neue IDs nicht im Index.
+
+## Beton / Stahlbeton: Muster-Geometrie in den Spielmodellen (17.12., Master v19 Kap. 04d/13d)
+
+11 vorhandene GLBs in `game/assets/neue_bloecke/` ersetzt (gleiche IDs, Pfade, Masse, Kollision, `.import`). Eigene Wandsets aus p21 (getrackt). Generator `tools/blockbau/p49_beton_geometrie.py` (liest immer den Stand b0a4575e2; nach einem neuen p21-Lauf dort BASIS anpassen). Vorschau `bilder_prio_a/beton_geometrie.jpg` (Blender, Einheitsfarben, **kein Spielbild**, keine Note).
+
+| Familie | Zustaende | Geometrie |
+|---|---|---|
+| beton_voll | verwittert, beschaedigt | 2 flache Poren; 3 Ausbrueche bis ca. 5,5 cm mit Zuschlagkorn |
+| beton_sockel | heil, verwittert, beschaedigt | Arbeitsfugen-Fase 9 mm oben, Kantenabplatzer unten, Schaeden wie voll |
+| beton_ende | verwittert, beschaedigt | Poren bzw. Ausbrueche unter der Blechabdeckung |
+| stahlbeton_sockel v1-v4 | heil | Fase oben, Abplatzer unten (je Variante anders gesetzt) |
+
+- Shader: Materialnamen `ls_beton_*` und `*.seite_pz/bruch/py`, UV-Ausschnitt und UV2 = (0, -2) bleiben. Neu `ls_bruch_beton` / `ls_bruch_korn*` mit den vorhandenen CC0-Karten `materials/beton/concrete_wall_007` (Verweis, keine neue Datei).
+- Freie Bewehrung nur noch als Kreuz im groessten Ausbruch von `beschaedigt` (vorher Staebe ueber den ganzen Block). Abweichung vom Muster: dort ist Beton unbewehrt.
+- Bewusst nicht: Ankertrichter (Anker zeichnet der Shader in Weltkoordinaten, Trichter laegen daneben); `voll_v4`-Fuge (zufaellig gewaehlte Variante gaebe verstreute Fugen).
+- Unveraendert: `voll` heil (glatt wie im Muster), `ecke`/`krone` (Abplatzer aus p29), `zerstoert` (hat schon Durchbruch), Stahlbeton `voll/ende/giebel/halb/viertel`. Stahlbeton hat keine beschaedigten Zustaende im Index.
+
+### Leistung (P): Dreiecke je Block, sichtbares Netz
+| Block | vorher | nachher |
+|---|---|---|
+| beton_voll verwittert / beschaedigt | 168 / 852 | 474 / 3179 |
+| beton_sockel heil / verwittert / beschaedigt | 36 / 168 / 780 | 1063 / 1612 / 3733 |
+| beton_ende verwittert / beschaedigt | 232 / 940 | 612 / 3755 |
+| stahlbeton_sockel v1 / v2 / v3 / v4 | 352 je | 1331 / 1258 / 1312 / 1292 |
+
+Deutlich mehr als vorher (Sockelreihe heil: Faktor 4 bis 30), Grenze 8000 eingehalten; Godot erzeugt LOD beim Import. FPS und Speicher nicht gemessen.
+
+### Pruefung und offen
+- `vorab_pruefung.py` ALT und NEU: je 0 Fehler, 26 Hinweise. Frontflaeche je Block lueckenlos (projiziert 1,0 m2).
+- `spalt_pruefung.py` / `uv_pruefung.py` nicht gelaufen: sie brechen bei GLBs mit ausgelagerten Bildern ab (auch auf dem alten Stand).
+- Nichts in Godot geprueft (Import, Aussehen des Bruchmaterials unter Spiellicht, Tests). Kein Echtfoto, kein 7-Days-Vergleich.
+- Ausbruchraender im Raster 1/64 m stellenweise treppig.

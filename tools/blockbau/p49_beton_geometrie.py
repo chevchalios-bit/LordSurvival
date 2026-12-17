@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""P49 Geometrie aus dem Muster p48 in die vorhandenen Beton-/Stahlbeton-Wandsets (Master v19 Kap. 04d/13d).
+Gleiche IDs, Dateien, Masse, Kollision und Materialnamen (die Welt-Shader haengen an den Namen). Ersetzt wird nur die Frontschicht:
+Hoehenfeld mit Arbeitsfugen-Fase (Sockel oben), Kantenabplatzern (Sockel unten), flachen Poren (verwittert) und Ausbruechen (beschaedigt).
+Ankertrichter fehlen absichtlich: die Anker zeichnet der Shader in Weltkoordinaten, Trichter im Block laegen daneben.
+Bruchmaterial = vorhandener CC0-Scan concrete_wall_007 (Verweis, keine neue Datei).
+Quelle ist immer der Stand vor P49 (git BASIS), ein zweiter Lauf ergibt dieselben Dateien.
+Aufruf: python p49_beton_geometrie.py [--aus <ordner>]   (ohne --aus: game/assets/neue_bloecke wird ersetzt)"""
+import json, math, os, struct, subprocess, sys
+import numpy as np
+import glbbau
+import p48_beton_muster as M
+
+WURZEL = M.WURZEL
+BASIS = "b0a4575e2"
+REL = "game/assets/neue_bloecke/"
+N, X, Y = M.N, M.X, M.Y
+PLAN = ([("beton", "voll", z, 1) for z in ("verwittert", "beschaedigt")] +
+        [("beton", "sockel", z, 1) for z in ("heil", "verwittert", "beschaedigt")] +
+        [("beton", "ende", z, 1) for z in ("verwittert", "beschaedigt")] +
+        [("stahlbeton", "sockel", "heil", v) for v in (1, 2, 3, 4)])
+R = 64                       # feinste Zelle 1/64 m
+KANTEN = [(-0.31, 0.0, 0.07, 0.030), (0.18, 0.0, 0.045, 0.022), (0.41, 0.005, 0.03, 0.018)]
+
+
+def name_von(art, form, zust, var):
+    return "ls_block_wandset_%s_%s%s_1x1%s" % (art, form, "" if var == 1 else "_v%d" % var, "" if zust == "heil" else "_" + zust)
+
+
+# ------------------------------------------------------------------ GLB lesen/schreiben
+TYP = {5126: "<f4", 5123: "<u2", 5125: "<u4"}
+BREITE = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def lies(daten):
+    n = struct.unpack("<I", daten[12:16])[0]; j = json.loads(daten[20:20 + n]); blob = daten[28 + n:]
+
+    def acc(i):
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; k = BREITE[a["type"]]; dt = np.dtype(TYP[a["componentType"]])
+        assert v.get("byteStride") in (None, dt.itemsize * k)
+        return np.frombuffer(blob, dt, a["count"] * k, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, k).copy()
+
+    assert not j.get("animations") and all("uri" in im for im in j.get("images", []))
+    netze = []
+    for m in j["meshes"]:
+        prims = []
+        for p in m["primitives"]:
+            att = {k: acc(v) for k, v in p["attributes"].items()}
+            idx = acc(p["indices"]).ravel().astype(np.int64) if "indices" in p else np.arange(len(att["POSITION"]))
+            prims.append({"att": att, "idx": idx, "mat": p.get("material")})
+        netze.append(prims)
+    return j, netze
+
+
+def schreibe(pfad, j, netze):
+    blob = bytearray(); views, accs = [], []
+
+    def neu(a, typ, ct, target, grenzen=False):
+        while len(blob) % 4: blob.append(0)
+        b = a.astype(TYP[ct]).tobytes(); views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(b), "target": target}); blob.extend(b)
+        d = {"bufferView": len(views) - 1, "componentType": ct, "count": len(a), "type": typ}
+        if grenzen: d["min"] = a.astype("<f4").min(0).tolist(); d["max"] = a.astype("<f4").max(0).tolist()
+        accs.append(d); return len(accs) - 1
+
+    for m, prims in zip(j["meshes"], netze):
+        m["primitives"] = []
+        for p in prims:
+            if not len(p["idx"]): continue
+            nutz, um = np.unique(p["idx"], return_inverse=True)
+            e = {"attributes": {k: neu(v[nutz], "VEC%d" % v.shape[1], 5126, 34962, k == "POSITION") for k, v in p["att"].items()}}
+            e["indices"] = neu(um.reshape(-1, 1), "SCALAR", 5125 if len(nutz) > 65535 else 5123, 34963)
+            if p["mat"] is not None: e["material"] = p["mat"]
+            m["primitives"].append(e)
+    while len(blob) % 4: blob.append(0)
+    j["accessors"], j["bufferViews"], j["buffers"] = accs, views, [{"byteLength": len(blob)}]
+    js = json.dumps(j, separators=(",", ":")).encode(); js += b" " * (-len(js) % 4)
+    with open(pfad, "wb") as f:
+        f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(js) + len(blob)) + struct.pack("<I4s", len(js), b"JSON") + js + struct.pack("<I4s", len(blob), b"BIN\0") + bytes(blob))
+
+
+def material(j, name, faktor):
+    """Neues Material mit den Karten von concrete_wall_007 (liegt schon im Spiel)."""
+    for i, m in enumerate(j["materials"]):
+        if m["name"] == name: return i
+    ids = []
+    for karte in ("diff", "nor_gl", "arm"):
+        uri = "../materials/beton/concrete_wall_007_%s_2k.jpg" % karte
+        q = next((i for i, im in enumerate(j["images"]) if im["uri"] == uri), None)
+        if q is None: j["images"].append({"name": "concrete_wall_007_" + karte, "uri": uri}); q = len(j["images"]) - 1
+        t = next((i for i, x in enumerate(j["textures"]) if x["source"] == q), None)
+        if t is None: j["textures"].append({"source": q, "sampler": 0}); t = len(j["textures"]) - 1
+        ids.append(t)
+    j["materials"].append({"name": name, "doubleSided": False, "pbrMetallicRoughness": {"baseColorTexture": {"index": ids[0]}, "baseColorFactor": [*faktor, 1.0],
+                           "metallicFactor": 1.0, "roughnessFactor": 1.0, "metallicRoughnessTexture": {"index": ids[2]}},
+                           "normalTexture": {"index": ids[1]}, "occlusionTexture": {"index": ids[2]}})
+    return len(j["materials"]) - 1
+
+
+# ------------------------------------------------------------------ Tiefenfeld
+def felder(art, form, zust, var):
+    """(D = Tiefe hinter der Sichtebene in m, B = Bruchflaeche 0..1, Ausbruchliste)."""
+    k = (art, form, zust, var)
+    D = np.zeros((N, N), np.float32); B = np.zeros((N, N), np.float32)
+    spiegel = {"voll": 1, "sockel": -1, "ende": 1}[form]
+    liste = [(cx * spiegel, cy - (0.07 if form == "ende" else 0.0), rx, ry, t) for cx, cy, rx, ry, t in M.schadensliste("beton", form, zust, var)] if art == "beton" else []
+    rand = M.stufe(np.minimum(np.minimum(0.5 - np.abs(X), Y), (0.93 if form == "ende" else 1.0) - Y), 0.004, 0.035)
+    for i, (cx, cy, rx, ry, tief) in enumerate(liste):
+        d, m = M.abplatzer(cx, cy, rx, ry, tief, i, *k)
+        d = (d + m * (M.rauschen(14, 14, "korn", i, *k) - 0.5) * min(0.014, tief * 0.4)) * rand
+        D = np.maximum(D, d); B = np.maximum(B, m * (rand > 0.5))
+    if form == "sockel":
+        heil = zust == "heil"
+        kanten = [(cx + (0.0 if var == 1 else float(M.rng_("kx", var, i).uniform(-0.09, 0.07))), cy, rx, ry) for i, (cx, cy, rx, ry) in enumerate(KANTEN)]
+        for i, (cx, cy, rx, ry) in enumerate(kanten):
+            d, m = M.abplatzer(cx, cy, rx * (1.0 + 0.5 * (not heil)), ry * (1.0 + 0.5 * (not heil)), 0.016 if heil else 0.026, "k%d" % i, *k)
+            D = np.maximum(D, d); B = np.maximum(B, m)
+        D = np.where((Y < 0.25) & (D <= 0.0005), -0.002, D)          # 2-mm-Vorsprung der Sockelzone wie bisher
+        D = np.maximum(D, 0.009 * np.clip(1 - (1 - Y) / 0.010, 0, 1))    # Arbeitsfuge: Fase an der Oberkante
+    return D, B, liste
+
+
+def netz(D, B):
+    """Quadtree ueber das Hoehenfeld ohne T-Stoesse. Liefert (Dreiecke [(3 Punkte, bruch)], Randlinie gegen den Uhrzeigersinn)."""
+    xs = np.linspace(-0.5, 0.5, R + 1); ys = np.linspace(0.0, 1.0, R + 1)
+    for e in ((0.2496, 0.2504, 0.99) if D.min() < -0.001 else (0.99,) if D.max() > 0 else ()):
+        frei = [i for i in range(1, R) if ys[i] not in (0.2496, 0.2504, 0.99)]
+        ys[min(frei, key=lambda i: abs(ys[i] - e))] = e
+    ys.sort()
+    d = np.array([[M.wert(D, x, y) for x in xs] for y in ys])
+    b = np.array([[M.wert(B, (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2) > 0.3 for i in range(R)] for j in range(R)])
+    blaetter = []
+
+    def teile(i, j, s):
+        flach = s <= 16 and (b[j:j + s, i:i + s] == b[j, i]).all()
+        if flach and s > 1:
+            tx = (xs[i:i + s + 1] - xs[i]) / (xs[i + s] - xs[i]); ty = ((ys[j:j + s + 1] - ys[j]) / (ys[j + s] - ys[j]))[:, None]
+            soll = (d[j, i] * (1 - tx) + d[j, i + s] * tx) * (1 - ty) + (d[j + s, i] * (1 - tx) + d[j + s, i + s] * tx) * ty
+            flach = np.abs(soll - d[j:j + s + 1, i:i + s + 1]).max() < 0.0007
+        if flach or s == 1: blaetter.append((i, j, s)); return
+        h = s // 2
+        for dj in (0, h):
+            for di in (0, h): teile(i + di, j + dj, h)
+
+    teile(0, 0, R)
+    ecken = {(a, c) for i, j, s in blaetter for a in (i, i + s) for c in (j, j + s)}
+    P = lambda i, j: (float(xs[i]), float(ys[j]), float(0.5 - d[j, i]))
+    tris = []
+    for i, j, s in blaetter:
+        um = ([(a, j) for a in range(i, i + s)] + [(i + s, c) for c in range(j, j + s)] + [(a, j + s) for a in range(i + s, i, -1)] + [(i, c) for c in range(j + s, j, -1)])
+        um = [p for p in um if p in ecken]
+        pts = [P(*p) for p in um]
+        if len(pts) == 4: tris += [((pts[0], pts[1], pts[2]), bool(b[j, i])), ((pts[0], pts[2], pts[3]), bool(b[j, i]))]
+        else:
+            cx, cy = float((xs[i] + xs[i + s]) / 2), float((ys[j] + ys[j + s]) / 2); c = (cx, cy, 0.5 - M.wert(D, cx, cy))
+            tris += [((c, pts[n], pts[(n + 1) % len(pts)]), bool(b[j, i])) for n in range(len(pts))]
+    rand = ([(a, 0) for a in range(R)] + [(R, c) for c in range(R)] + [(a, R) for a in range(R, 0, -1)] + [(0, c) for c in range(R, 0, -1)])
+    return tris, [P(*p) for p in rand if p in ecken]
+
+
+# ------------------------------------------------------------------ Umbau
+class Sammler:
+    """Neue Dreiecke je Material, Attribute passend zum Ziel (UV2 = (0, -2) wie die Kachelflaechen der Atlas-Wandsets)."""
+    def __init__(s, uv2): s.d = {}; s.uv2 = uv2
+
+    def tri(s, mat, pts, uvs, hint=None, normalen=None):
+        a, b, c = (np.asarray(v, float) for v in pts); n = np.cross(b - a, c - a); l = np.linalg.norm(n)
+        if l < 1e-10: return
+        n /= l; pts, uvs = [a, b, c], list(uvs)
+        if hint is not None and np.dot(n, hint) < 0:
+            pts = [a, c, b]; uvs = [uvs[0], uvs[2], uvs[1]]; n = -n
+            if normalen is not None: normalen = [normalen[0], normalen[2], normalen[1]]
+        e = s.d.setdefault(mat, {"P": [], "N": [], "T": []})
+        e["P"] += pts; e["N"] += [n] * 3 if normalen is None else list(normalen); e["T"] += uvs
+
+    def anhaengen(s, prims):
+        for mat, e in s.d.items():
+            att = {"POSITION": np.array(e["P"], "<f4"), "NORMAL": np.array(e["N"], "<f4"), "TEXCOORD_0": np.array(e["T"], "<f4")}
+            if s.uv2: att["TEXCOORD_1"] = np.tile(np.array((0.0, -2.0), "<f4"), (len(e["P"]), 1))
+            alle = np.hstack(list(att.values()))
+            _, erst, um = np.unique(alle.round(6), axis=0, return_index=True, return_inverse=True)
+            att = {k: v[erst] for k, v in att.items()}; idx = um.ravel()
+            ziel = next((p for p in prims if p["mat"] == mat and set(p["att"]) == set(att)), None)
+            if ziel is None: prims.append({"att": att, "idx": idx, "mat": mat}); continue
+            n0 = len(ziel["att"]["POSITION"])
+            ziel["att"] = {k: np.vstack([ziel["att"][k], att[k]]) for k in att}; ziel["idx"] = np.concatenate([ziel["idx"], idx + n0])
+
+
+def uv_abbildung(prim, auswahl, achsen):
+    """Affine UV = f(Position) aus den vorhandenen Dreiecken (damit der Atlasausschnitt bleibt)."""
+    v = np.unique(prim["idx"].reshape(-1, 3)[auswahl].ravel())
+    P = prim["att"]["POSITION"][v]; A = np.c_[P[:, list(achsen)], np.ones(len(v))]
+    koef = np.linalg.lstsq(A, prim["att"]["TEXCOORD_0"][v], rcond=None)[0]
+    return lambda p: tuple(np.r_[np.asarray(p, float)[list(achsen)], 1.0] @ koef)
+
+
+def ecken_von(prim): return prim["att"]["POSITION"][prim["idx"].reshape(-1, 3)]
+
+
+def behalten(prim, maske): prim["idx"] = prim["idx"].reshape(-1, 3)[maske].ravel()
+
+
+def korn(S, mat, mitte, g, r):
+    """Zuschlagkorn: flaches, unregelmaessiges Oktaeder im Ausbruchgrund."""
+    c = np.asarray(mitte, float)
+    pts = [c + np.array(v, float) * g * r.uniform(0.6, 1.3) for v in ((1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0))]
+    spitze = c + (r.uniform(-0.3, 0.3) * g, r.uniform(-0.3, 0.3) * g, g * 0.65)
+    for i in range(4):
+        a, b = pts[i], pts[(i + 1) % 4]; h = (a + b) / 2 - c + (0, 0, g * 0.6)
+        S.tri(mat, (a, b, spitze), [(q[0], -q[1]) for q in (a, b, spitze)], h)
+
+
+def baue(art, form, zust, var, aus):
+    name = name_von(art, form, zust, var); rel = REL + name + ".glb"
+    quelle = subprocess.run(["git", "-C", WURZEL, "show", BASIS + ":" + rel], capture_output=True, check=True).stdout
+    j, netze = lies(quelle)
+    vis = next(n for n in j["nodes"] if "mesh" in n and "-col" not in n["name"])["mesh"]
+    prims = netze[vis]; mname = lambda p: j["materials"][p["mat"]]["name"]
+    vorher = sum(len(p["idx"]) // 3 for p in prims)
+    lo0 = np.min([p["att"]["POSITION"].min(0) for p in prims], 0); hi0 = np.max([p["att"]["POSITION"].max(0) for p in prims], 0)
+    D, B, liste = felder(art, form, zust, var)
+    tris, rand = netz(D, B)
+    S = Sammler(art == "stahlbeton")
+
+    if art == "beton":
+        front = next(p for p in prims if mname(p).startswith("ls_beton_")); kern = next(p for p in prims if mname(p).startswith("ls_mauergrund"))
+        vorn = front["mat"]; tief = 0.47
+        uv_vorn = lambda p: (p[0] * 0.5, -p[1] * 0.5)
+        behalten(front, np.zeros(len(front["idx"]) // 3, bool))
+        behalten(kern, ecken_von(kern)[..., 2].min(1) < 0.4855)      # Kern-Vorderseite und Sockelauflage weg
+        kp = kern["att"]["POSITION"]; kp[:, 2] = np.where(kp[:, 2] > tief, tief, kp[:, 2])
+        kante = {s: (vorn, lambda p, s=s: (p[2] * 0.5 if s in "lr" else p[0] * 0.5, -p[2] * 0.5 if s in "ou" else -p[1] * 0.5)) for s in "lrou"}
+    else:
+        front = next(p for p in prims if mname(p).endswith(".seite_pz")); kern = next(p for p in prims if mname(p).endswith(".seite_bruch"))
+        oben = next(p for p in prims if mname(p).endswith(".seite_py"))
+        vorn = front["mat"]; tief = 0.33
+        T = ecken_von(front); uv_vorn = uv_abbildung(front, np.abs(T[..., 2] - 0.5).max(1) < 1e-4, (0, 1))
+        T = ecken_von(kern); uv_l = uv_abbildung(kern, (np.abs(T[..., 0] + 0.5).max(1) < 1e-4) & (T[..., 2].min(1) > 0.329), (2, 1))
+        T = ecken_von(oben); uv_o = uv_abbildung(oben, np.abs(T[..., 1] - 1.0).max(1) < 1e-4, (0, 2))
+        for p in prims: behalten(p, ecken_von(p)[..., 2].max(1) < 0.3305)       # komplette Frontschicht neu
+        kante = {"l": (kern["mat"], uv_l), "r": (kern["mat"], uv_l), "u": (kern["mat"], lambda p: uv_l((p[0], p[0], p[2]))), "o": (oben["mat"], uv_o)}
+
+    bruch = material(j, "ls_bruch_beton", (0.86, 0.80, 0.72)) if B.max() > 0.3 else None
+    for pts, ist_bruch in tris:
+        if ist_bruch: S.tri(bruch, pts, [(p[0] * 1.6, -p[1] * 1.6) for p in pts], (0, 0, 1))
+        else: S.tri(vorn, pts, [uv_vorn(p) for p in pts], (0, 0, 1))
+    for a, b in zip(rand, rand[1:] + rand[:1]):                  # Raender nach hinten
+        if abs(a[1]) < 1e-6 and abs(b[1]) < 1e-6: s, h = "u", (0, -1, 0)
+        elif abs(a[1] - 1) < 1e-6 and abs(b[1] - 1) < 1e-6: s, h = "o", (0, 1, 0)
+        elif a[0] < 0: s, h = "l", (-1, 0, 0)
+        else: s, h = "r", (1, 0, 0)
+        mat, uv = kante[s]; qa, qb = (a[0], a[1], tief), (b[0], b[1], tief)
+        S.tri(mat, (a, b, qb), (uv(a), uv(b), uv(qb)), h); S.tri(mat, (a, qb, qa), (uv(a), uv(qb), uv(qa)), h)
+
+    # Zuschlagkoerner im Ausbruch
+    r = M.rng_("p49", art, form, zust, var)
+    if zust == "beschaedigt":
+        kmat = material(j, "ls_bruch_korn", (1.0, 0.93, 0.82)); dmat = material(j, "ls_bruch_korn_dunkel", (0.45, 0.40, 0.35))
+        for cx, cy, rx, ry, t in liste:
+            gesetzt = 0
+            while gesetzt < 7:
+                x = float(np.clip(cx + r.uniform(-0.7, 0.7) * rx, -0.47, 0.47)); y = float(np.clip(cy + r.uniform(-0.7, 0.7) * ry, 0.03, 0.9 if form == "ende" else 0.97))
+                gesetzt += 1; d = M.wert(D, x, y)
+                if d < 0.012: continue
+                korn(S, kmat if r.uniform() < 0.55 else dmat, (x, y, 0.5 - d), float(r.uniform(0.006, min(0.012, d * 0.6))), r)
+
+    # Risse folgen der Flaeche und enden am Ausbruch
+    for p in prims:
+        if mname(p) == "ls_riss" and len(p["idx"]):
+            T = ecken_von(p)
+            behalten(p, np.array([all(M.wert(B, v[0], v[1]) < 0.05 for v in t) for t in T]))
+            pos = p["att"]["POSITION"]
+            for v in pos: v[2] = min(v[2] - M.wert(D, v[0], v[1]) + 0.0004, 0.5024)
+    # Bewehrung: nur im groessten Ausbruch des beschaedigten Blocks
+    for p in prims:
+        if mname(p) == "ls_rost_bewehrung":
+            behalten(p, np.zeros(len(p["idx"]) // 3, bool))
+            assert zust == "beschaedigt" and liste
+            cx, cy, rx, ry, t = max(liste, key=lambda e: e[2] * e[3])
+            stab = glbbau.Mesh(); dummy = type("Rost", (), {"uv": 1.0})(); z = 0.5 - t * 0.55
+            for fest, a, b, quer in ((cy - ry * 0.25, cx - rx * 1.15, cx + rx * 1.15, True), (cx + rx * 0.2, cy - ry * 1.15, cy + ry * 1.15, False)):
+                pts = []
+                for u in np.linspace(a, b, 9):
+                    x, y = (u, fest) if quer else (fest, u)
+                    x = float(np.clip(x, -0.47, 0.47)); y = float(np.clip(y, 0.03, 0.9 if form == "ende" else 0.97))
+                    d = M.wert(D, x, y)
+                    pts.append((x, y, (z if d > t * 0.3 else 0.5 - d - 0.014) + (0.004 if quer else -0.004)))
+                for q0, q1 in zip(pts, pts[1:]):
+                    if np.linalg.norm(np.subtract(q1, q0)) > 1e-4: stab.tube(dummy, q0, q1, 0.0065, segs=6, caps=True, col=False)
+            e = stab.prims[dummy]; I = np.array(e["I"]).reshape(-1, 3)
+            for tri_ in I: S.tri(p["mat"], [e["P"][v] for v in tri_], [e["T"][v] for v in tri_], None, [np.asarray(e["N"][v], float) for v in tri_])
+
+    S.anhaengen(prims)
+    netze[vis] = [p for p in prims if len(p["idx"])]
+    lo = np.min([p["att"]["POSITION"].min(0) for p in netze[vis]], 0); hi = np.max([p["att"]["POSITION"].max(0) for p in netze[vis]], 0)
+    assert np.abs(lo - lo0).max() < 0.0025 and np.abs(hi - hi0).max() < 0.0025, (name, lo0, hi0, lo, hi)
+    nachher = sum(len(p["idx"]) // 3 for p in netze[vis]); assert nachher <= 8000, (name, nachher)
+    j.setdefault("extras", {})["ls_geo_muster"] = 1
+    schreibe(os.path.join(aus, name + ".glb"), j, netze)
+    print(name, vorher, "->", nachher, "Dreiecke", flush=True)
+    return name, vorher, nachher
+
+
+if __name__ == "__main__":
+    aus = sys.argv[sys.argv.index("--aus") + 1] if "--aus" in sys.argv else os.path.join(WURZEL, REL)
+    os.makedirs(aus, exist_ok=True)
+    for spez in PLAN: baue(*spez, aus)
