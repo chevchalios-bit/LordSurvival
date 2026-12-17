@@ -273,7 +273,7 @@ public partial class Main
             else FpLine($"Tank leer: Tempo mit Gas {vLeer * 3.6f:0.0} km/h {(vLeer < 0.3f ? "ok" : "FEHLER")}");
             v.Benzin = rest;
         }
-        if (!v.Vierrad) { var altIn = v.InputOverride; await FpZubehoer(v); v.InputOverride = altIn; inp.Gas = 0f; }
+        { var altIn = v.InputOverride; await FpZubehoer(v); v.InputOverride = altIn; inp.Gas = 0f; }   // alle Fahrzeuge (Lord 17.12. 21:16: Quad/Lada mit Licht, Hupe, Gepäck)
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"GES v={v.Sim.Speed:0.0} z={v.Zustand:0} lin={v.Velocity}");
         if (v.Vierrad && Vehicle.Spuren != null)
         {
@@ -400,15 +400,27 @@ public partial class Main
         await FpShot("06_licht_an_ego");
         Taste("lampe"); await FpFrames(3);
         FpLine($"Licht (Taste F): an {an}, wieder aus {!v.Licht}, Handlampe unverändert {_player.Lamp.LightEnergy == lampe}, Reichweite {v.Def.LichtReichweite:0} m, Kegel {v.Def.LichtKegel:0}° {(!vorher && an && !v.Licht && _player.Lamp.LightEnergy == lampe ? "ok" : "FEHLER")}");
-        // Springen: Leertaste in Fahrt (7 Days hopForce) – auf freiem Platz (nach den Bremsproben kann ein Baum vor dem Rad stehen)
-        await FpEbenerPlatz(v);
-        inp.Gas = 1f; await FpTicks(120 * 2);
-        if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"ZUB vor Sprung: v {v.Sim.Speed:0.0} boden {v.IsOnFloor()} benzin {v.Benzin:0.0} fahrbereit {v.Fahrbereit}");
-        int sp = v.Spruenge, fed = v.Federstoesse; float y0 = v.GlobalPosition.Y, hoch = 0f;
-        inp.Springen = true; await FpTicks(1); inp.Springen = false;
-        for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); hoch = MathF.Max(hoch, v.GlobalPosition.Y - y0); }
-        float soll = v.Def.SprungKraft * VehicleDef.SprungTempoJeKraft; float hSoll = soll * soll / (2f * TwoWheelSim.G);
-        FpLine($"Springen (Leertaste in Fahrt): {v.Spruenge - sp}×, Höhe {hoch * 100f:0} cm (Wurf {hSoll * 100f:0} cm), Federung danach {v.Federstoesse - fed}× {(v.Spruenge - sp == 1 && hoch > hSoll * 0.5f && hoch < hSoll * 1.6f + 0.1f && (hSoll < 0.1f || v.Federstoesse > fed) ? "ok" : "FEHLER")}");
+        float Tempo() => v.Vierrad ? v.Fahrgestell.LinearVelocity.Dot(-v.Fahrgestell.GlobalTransform.Basis.Z) : v.Sim.Speed;
+        if (v.Def.SprungKraft > 0f)
+        {
+            // Springen: Leertaste in Fahrt (7 Days hopForce) – auf freiem Platz (nach den Bremsproben kann ein Baum vor dem Rad stehen)
+            await FpEbenerPlatz(v);
+            inp.Gas = 1f; await FpTicks(120 * 2);
+            if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"ZUB vor Sprung: v {v.Sim.Speed:0.0} boden {v.IsOnFloor()} benzin {v.Benzin:0.0} fahrbereit {v.Fahrbereit}");
+            int sp = v.Spruenge, fed = v.Federstoesse; float y0 = v.GlobalPosition.Y, hoch = 0f;
+            inp.Springen = true; await FpTicks(1); inp.Springen = false;
+            for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); hoch = MathF.Max(hoch, v.GlobalPosition.Y - y0); }
+            float soll = v.Def.SprungKraft * VehicleDef.SprungTempoJeKraft; float hSoll = soll * soll / (2f * TwoWheelSim.G);
+            FpLine($"Springen (Leertaste in Fahrt): {v.Spruenge - sp}×, Höhe {hoch * 100f:0} cm (Wurf {hSoll * 100f:0} cm), Federung danach {v.Federstoesse - fed}× {(v.Spruenge - sp == 1 && hoch > hSoll * 0.5f && hoch < hSoll * 1.6f + 0.1f && (hSoll < 0.1f || v.Federstoesse > fed) ? "ok" : "FEHLER")}");
+        }
+        else
+        {
+            // Vierrad: kein Springen (Vorbild 7 Days: nur Fahrrad/Motorrad haben hopForce); Leertaste bleibt Handbremse
+            await FpEbenerPlatz(v);
+            inp.Gas = 1f; await FpTicks(120 * 2);
+            int sp0 = v.Spruenge; inp.Springen = true; await FpTicks(1); inp.Springen = false; await FpTicks(60);
+            FpLine($"Springen (Leertaste in Fahrt): Vierrad ohne Sprung, {v.Spruenge - sp0}× {(v.Spruenge == sp0 ? "ok" : "FEHLER")}");
+        }
         // Gepäck: Tab öffnet das Behälterfenster; 150 % Traglast → halbes Höchsttempo
         inp.Gas = 0f; inp.Handbremse = true; await FpTicks(120); inp.Handbremse = false;
         Taste("rucksack"); await FpFrames(3);
@@ -421,14 +433,14 @@ public partial class Main
         {
             await FpEbenerPlatz(v);
             inp.Gas = 1f; float m = 0f;
-            for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); m = MathF.Max(m, v.Sim.Speed); }
+            for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); m = MathF.Max(m, Tempo()); }
             inp.Gas = 0f; return m;
         }
         float vLeer = await Fahrt5s();
         int n = (int)MathF.Ceiling(v.Def.Zuladung * 1.5f / LordSurvival.Actors.Inventory.Defs["benzin"].Mass);
         v.Gepaeck.Add("benzin", n);
         float vmax = await Fahrt5s();
-        float tf = v.Sim.TempoFaktor, lf = v.Sim.Lastfaktor;
+        float tf = v.Vierrad ? Vehicle.TempoFaktor(v.Def, v.Gepaeck.Mass) : v.Sim.TempoFaktor, lf = v.Vierrad ? v.Def.MasseKg / (float)v.Fahrgestell.Mass : v.Sim.Lastfaktor;
         v.Gepaeck.Take("benzin", n);
         bool gepOk = fenster && MathF.Abs(tf - 0.5f) < 0.01f && lf < 0.95f && vmax < vLeer * 0.8f;
         FpLine($"Gepäck (Taste Tab): Fenster {fenster}, {v.Def.Stauraum} Plätze, Traglast {v.Def.Zuladung:0} kg (geschätzt), mit {n * LordSurvival.Actors.Inventory.Defs["benzin"].Mass:0} kg Höchsttempo {vmax * 3.6f:0} km/h statt {vLeer * 3.6f:0} leer (gleiche Strecke), Tempofaktor {tf:0.00}, Antrieb {lf:0.00} {(gepOk ? "ok" : "FEHLER")}");
