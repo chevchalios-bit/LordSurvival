@@ -73,6 +73,11 @@ def punkte(g, bn):
     return np.vstack(pts) if pts else np.zeros((1, 3))
 
 
+def ecke_nxn(nm):
+    """BB1 17.12.: Ecken-Formen (ecke_*) mit Raster NxN (N >= 2) sind L-Ecken ueber mehrere Zellen, nicht flach."""
+    m = re.search(r"ecke[a-z_]*?_(\d+)x(\d+)(?:_|$)", nm); return bool(m) and m.group(1) == m.group(2) and int(m.group(1)) >= 2
+
+
 def raster(nm):
     m = re.search(r"_(\d+)x(\d+)(?:_|$)", nm); return (int(m.group(1)), int(m.group(2))) if m else None
 
@@ -183,7 +188,7 @@ def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
         gleich = bool(alt) and len(ausnahmen[nm]) == 3 and all(abs(float(e_) - float(m_)) <= TOL for e_, m_ in zip(ext, ausnahmen[nm]))
         ziel = hinweise if gleich else fehler; pf = "alt_mass_gleich: " if gleich else ""      # BB1 17.12.: Remaster mit Originalmass (+-2 cm) = gewollt (Lord "gleiche Masse")
         if r and nm not in MASSE_FREI:     # Tiefe und Ueberstand auch fuer bestehende IDs (BB1 16.12.), ausser Freigabe nur_masse_frei
-            if any(w in nm for w in FLACH) and ext[2] > 1 + TOL_BESCHLAG: ziel[pf + "flaches Element tiefer als 1 Zelle"].append(nm)
+            if any(w in nm for w in FLACH) and not ecke_nxn(nm) and ext[2] > 1 + TOL_BESCHLAG: ziel[pf + "flaches Element tiefer als 1 Zelle"].append(nm)
             gx, gy = (r[0], r[1]) if a == "a" else (r[0], None); gz = 1 if a == "a" else (r[1] if a in "bc" else 1)
             ueber = max(ext[0] - gx, ext[2] - gz, (ext[1] - gy) if gy else 0.0)
             if ueber > TOL_BESCHLAG: ziel[pf + "Ueberstand > 0,05 m"].append("%s: %.3f m" % (nm, ueber))
