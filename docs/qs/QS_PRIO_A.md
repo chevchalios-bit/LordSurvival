@@ -391,3 +391,18 @@ Offen: Sohlen wirken facettierter und glatter als vorher (weniger koernig). `bet
 1. Mit Fenstern 6 s und 60 s. Faellt der Wert bei 60 s auf 0 bis 1 B, ist es ein einmaliger Betrag; bleibt er bei etwa 5 B, ist es eine Belegung je Bild.
 2. Dieselbe Szene ohne Fenster, ebenfalls 60 s.
 3. Nur falls es bleibt: in `Messen` zusaetzlich `GC.GetAllocatedBytesForCurrentThread()` ausgeben (Haupt-Thread gegen uebrige Threads) und mit `GetTotalAllocatedBytes(true)` zaehlen.
+
+## QS-Lauf 17.12. Nacharbeit 10: Beton beschaedigt leichter, Ausbrueche weich schattiert (Master v19 Kap. 04d/13d)
+
+`p49_beton_geometrie.py`: `beton_voll` und `beton_ende` beschaedigt sind jetzt wie der Sockel gezeichnet statt Hoehenfeld (ebene Wandflaeche mit Loechern). Jeder Ausbruch: Rand mit 20 Ecken (gleiche Maske wie vorher, Spitzen gekappt, Rand leicht gebrochen), Schulter, Sohlenring, Mitte. Weiche Normalen innerhalb der Ausbrueche, am Rand halb zur Wandnormalen (Bevel-Normale); Wandflaechen bleiben hart und plan. Sockel beschaedigt ebenso, samt Kantenabplatzern unten. Keine Normalmap und keine neuen Texturen noetig. Keine Fase oben (Assert bleibt). Nur diese drei GLBs geaendert.
+
+| Block beschaedigt | vorher | jetzt |
+|---|---|---|
+| beton_voll | 2788 | 762 |
+| beton_ende | 3174 | 794 |
+| beton_sockel | 572 | 746 |
+
+`vorab_pruefung.py` (die geaenderten GLBs): 0 Fehler. Bild `bilder_prio_a/beton_geometrie.jpg` (Blender, Einheitsfarben, **kein Spielbild, keine Note**).
+Offen: Bruchgrund glatter als vorher (Korn nur noch ueber die Normalmap des Scans und 4 Zuschlagkoerner je Ausbruch), kleine Nebensplitter am Ausbruch fehlen jetzt. `ecke`/`krone` beschaedigt (1163 bis 2021, aus p21/p29) sind nicht angefasst.
+
+**Pruefpunkte Tageslauf:** 1,4 m und 5 m, `voll`, `ende`, `sockel` beschaedigt: Schaden aus 5 m lesbar, liest sich als Bruch (nicht als glatte Mulde oder Stern); Rand ohne dunklen Saum oder Schattierungsflecken auf der Wandflaeche; keine helle Linie in 1 m Hoehe; Risse und Bewehrung schweben nicht.

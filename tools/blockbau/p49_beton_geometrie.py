@@ -2,8 +2,9 @@
 """P49 Geometrie aus dem Muster p48 in die vorhandenen Beton-/Stahlbeton-Wandsets (Master v19 Kap. 04d/13d).
 Gleiche IDs, Dateien, Masse, Kollision und Materialnamen (die Welt-Shader haengen an den Namen). Ersetzt wird nur die Frontschicht:
 Hoehenfeld mit Kantenabplatzern (Sockel unten), flachen Poren (verwittert) und Ausbruechen (beschaedigt).
-Sockel: wenige gezeichnete Flaechen statt Hoehenfeld (heil/verwittert Ziel <= 200 Dreiecke ohne Risse, beschaedigt <= 600;
-Ausbrueche als Vieleck entlang derselben Maske wie im Hoehenfeld).
+Sockel (alle Zustaende) und jeder beschaedigte Block: wenige gezeichnete Flaechen statt Hoehenfeld (Ausbrueche als Vieleck entlang
+derselben Maske wie im Hoehenfeld, zwei Stufen; Sockel heil/verwittert Ziel <= 200 Dreiecke ohne Risse, beschaedigt <= 1000).
+An den Ausbruechen weiche Normalen (am Rand zur Wand hin abgerundet), die Wandflaechen bleiben hart und plan.
 Die Ausbruchraender sind nicht an das Raster gebunden: Rasterpunkte werden auf die Randlinie gezogen (keine Treppenstufen, keine zusaetzlichen Punkte).
 Ankertrichter fehlen absichtlich: die Anker zeichnet der Shader in Weltkoordinaten, Trichter im Block laegen daneben.
 Bruchmaterial = vorhandener CC0-Scan concrete_wall_007 (Verweis, keine neue Datei).
@@ -233,41 +234,79 @@ def ohren(aussen, loecher=()):
     tris.append(tuple(ring)); return tris
 
 
-def umriss(i, eintrag, k, ecken=16):
+def umriss(i, eintrag, k, ecken=20):
     """Umriss eines Ausbruchs als Vieleck: entlang von Strahlen bis zum Rand derselben Maske wie im Hoehenfeld (gleiche Silhouette)."""
     cx, cy, rx, ry, tief = eintrag
     _, m = M.abplatzer(cx, cy, rx, ry, tief, i, *k)
-    pts = []
-    for w in (math.tau * (n + 0.37) / ecken for n in range(ecken)):
+    winkel = [math.tau * (n + 0.37) / ecken for n in range(ecken)]; weit = []
+    for w in winkel:
         f = 0.3
         while f < 1.6 and M.wert(m, cx + rx * math.cos(w) * (f + 0.02), cy + ry * math.sin(w) * (f + 0.02)) >= 0.5: f += 0.02
+        weit.append(f)
+    pts = []; zufall = M.rng_("p49rand", i, cx, cy, *k)
+    for n, w in enumerate(winkel):
+        f = min(weit[n], 0.6 * (weit[n - 1] + weit[(n + 1) % ecken])) * float(zufall.uniform(0.86, 1.12))   # keine Spitzen, aber gebrochener Rand
         pts.append((float(np.clip(cx + rx * math.cos(w) * f, -0.49, 0.49)), float(np.clip(cy + ry * math.sin(w) * f, 0.012, 0.985))))
     return pts                                                     # gegen den Uhrzeigersinn
 
 
+def schluessel(p): return tuple(round(float(v), 5) for v in p[:3])
+
+
+def weiche_normalen(tris, rand=()):
+    """Je Eckpunkt das flaechengewichtete Mittel der Bruchdreiecke; Randpunkte (zur ebenen Wand) zur Haelfte auf die Wandnormale (Bevel-Normale)."""
+    summe = {}
+    for pts, _ in tris:
+        a, b, c = (np.asarray(p[:3], float) for p in pts); n = np.cross(b - a, c - a)
+        if n[2] < 0: n = -n
+        for p in pts: summe[schluessel(p)] = summe.get(schluessel(p), 0.0) + n
+    for p in rand:
+        k = schluessel(p)
+        if k in summe: summe[k] = summe[k] / max(np.linalg.norm(summe[k]), 1e-12) + (0.0, 0.0, 1.0)
+    return {k: n / max(np.linalg.norm(n), 1e-12) for k, n in summe.items()}
+
+
 def mulde(ring, mitte, D):
-    """Ausbruch: Rand (Vorderebene) -> Sohlenring (65 % Radius) -> Mitte. Liefert (Dreiecke, Sohlenring, Sohlenmitte)."""
+    """Ausbruch: Rand (Vorderebene) -> Schulter (86 % Radius) -> Sohlenring (60 %) -> Mitte. Liefert (Dreiecke, Sohlenring, Sohlenmitte)."""
     cx, cy, tief = mitte; tris = []
-    innen = []
-    for x, y, z in ring:
-        xi, yi = cx + (x - cx) * 0.65, cy + (y - cy) * 0.65
-        innen.append((xi, yi, z - float(np.clip(M.wert(D, xi, yi), tief * 0.6, tief * 1.15))))
+
+    def stufe(anteil, lo, hi):
+        aus = []
+        for x, y, z in ring:
+            xi, yi = cx + (x - cx) * anteil, cy + (y - cy) * anteil
+            aus.append((xi, yi, z - float(np.clip(M.wert(D, xi, yi), tief * lo, tief * hi))))
+        return aus
+
+    schulter, innen = stufe(0.86, 0.35, 0.7), stufe(0.60, 0.75, 1.15)
     xm = cx + 0.18 * (innen[0][0] - cx); ym = cy + 0.18 * (innen[0][1] - cy)        # Sohlenmitte ausser der Mitte: kein Stern
-    c = (xm, ym, 0.5 - float(np.clip(M.wert(D, cx, cy), tief * 0.7, tief * 1.2)))
+    c = (xm, ym, 0.5 - float(np.clip(M.wert(D, cx, cy), tief * 0.8, tief * 1.2)))
     for i in range(len(ring)):
         j = (i + 1) % len(ring)
-        if math.dist(ring[i][:2], ring[j][:2]) > 1e-6: tris += [((ring[i], ring[j], innen[j]), True), ((ring[i], innen[j], innen[i]), True)]
-        else: tris.append(((ring[i], innen[j], innen[i]), True))
+        for aussen, inner in ((ring, schulter), (schulter, innen)):
+            if math.dist(aussen[i][:2], aussen[j][:2]) > 1e-6: tris += [((aussen[i], aussen[j], inner[j]), True), ((aussen[i], inner[j], inner[i]), True)]
+            else: tris.append(((aussen[i], inner[j], inner[i]), True))
         tris.append(((innen[i], innen[j], c), True))
     return tris, innen, c
 
 
+def netz_beschaedigt(form, zust, var, D, liste):
+    """Vollblock/Ende beschaedigt: ebene Wandflaeche mit Loechern, darin die Ausbrueche. Liefert (Dreiecke, Randlinie, Sohlen, Normalen)."""
+    eck = [(-0.5, 0.0, 0.5), (0.5, 0.0, 0.5), (0.5, 1.0, 0.5), (-0.5, 1.0, 0.5)]
+    tris = []; loecher = []; sohlen = []; weich = {}
+    for i, e in enumerate(liste):
+        ring = [(x, y, 0.5) for x, y in umriss(i, e, ("beton", form, zust, var))]
+        t, innen, c = mulde(ring, (e[0], e[1], e[4]), D)
+        tris += t; loecher.append(ring[::-1]); sohlen.append((innen, c)); weich.update(weiche_normalen(t, ring))
+    tris += [(t, False) for t in ohren(eck, loecher)]
+    return tris, eck, sohlen, weich
+
+
 def netz_sockel(art, zust, var, D=None, liste=()):
     """Wie netz(), aber Kantenabplatzer, Poren und Ausbrueche als gezeichnete Vielecke (wenige Dreiecke je Block).
-    Liefert (Dreiecke, Randlinie, Ausbruchsohlen [(Ring, Mitte)])."""
+    Liefert (Dreiecke, Randlinie, Ausbruchsohlen [(Ring, Mitte)], weiche Normalen der Ausbrueche)."""
     heil = zust == "heil"; vorn = 0.502; ya, yb = 0.2496, 0.2504
     r = M.rng_("p49flach", art, zust, var)
-    tris = []; kette = [(-0.5, 0.0, vorn)]; rand = [(-0.5, 0.0, vorn)]
+    tris = []; kette = [(-0.5, 0.0, vorn)]; rand = [(-0.5, 0.0, vorn)]; weich = {}
     for i, (cx, cy, rx, ry) in enumerate(KANTEN):
         if var != 1: cx += float(M.rng_("kx", var, i).uniform(-0.09, 0.07))
         g = 1.0 if heil else 1.5; rx *= g; ry *= g; hinten = 0.5 - (0.013 if heil else 0.022)
@@ -276,7 +315,7 @@ def netz_sockel(art, zust, var, D=None, liste=()):
         um = [links]                                               # Bruchkante: ungleich lange, gebrochene Stuecke
         for u, h in ((-0.82, 0.55), (-0.40, 0.72), (-0.12, 1.05), (0.30, 0.78), (0.72, 0.66)):
             um.append((cx + rx * (u + float(r.uniform(-0.08, 0.08))), ry * h * float(r.uniform(0.8, 1.2)), vorn))
-        um.append(rechts)
+        um.append(rechts); n0 = len(tris)
         innen = [links, (cx - rx * 0.48, ry * 0.34, hinten), (cx + rx * 0.34, ry * 0.46, hinten + 0.003), rechts]
         boden = [links, (cx - rx * 0.55, 0.0, hinten), (cx + rx * 0.42, 0.0, hinten + 0.002), rechts]
         a, b = 0, 0                                                # Streifen zwischen Bruchkante und Sohle
@@ -288,6 +327,7 @@ def netz_sockel(art, zust, var, D=None, liste=()):
             if abs(flaeche2(*t)) > 1e-9: tris.append((t, True))
         for t in ((links, boden[1], innen[1]), (boden[1], boden[2], innen[2]), (boden[1], innen[2], innen[1]), (boden[2], rechts, innen[2])):
             tris.append((t, True))
+        if zust == "beschaedigt": weich.update(weiche_normalen(tris[n0:], um))
         kette += um; rand += boden
     kette += [(0.5, 0.0, vorn), (0.5, ya, vorn), (-0.5, ya, vorn)]
     rand += [(0.5, 0.0, vorn), (0.5, ya, vorn), (0.5, yb, 0.5), (0.5, 1.0, 0.5), (-0.5, 1.0, 0.5), (-0.5, yb, 0.5), (-0.5, ya, vorn)]
@@ -315,7 +355,7 @@ def netz_sockel(art, zust, var, D=None, liste=()):
                 ring = [drei(p) for p in um]
                 (unten if tief_y else oben).append(ring[::-1])
             t, innen, c = mulde(ring, (e[0], e[1], e[4]), D)
-            tris += t; sohlen.append((innen, c))
+            tris += t; sohlen.append((innen, c)); weich.update(weiche_normalen(t, ring))
     kette = kette[:-2] + oben_kante
     for i, (cx, cy, rx, ry, tief) in enumerate(M.schadensliste("beton", "sockel", zust, var) if art == "beton" and zust == "verwittert" else []):
         z = vorn if cy < ya else 0.5
@@ -331,7 +371,7 @@ def netz_sockel(art, zust, var, D=None, liste=()):
         a, d = links; b, c = (xl, ya, vorn), (xlb, yb, 0.5)
         tris += [((a, b, c), False), ((a, c, d), False)]
         if xr is not None: links = (xr, ya, vorn), (xrb, yb, 0.5)
-    return tris, rand, sohlen
+    return tris, rand, sohlen, weich
 
 
 def kern_als_quader(kern, tief):
@@ -420,8 +460,10 @@ def baue(art, form, zust, var, aus):
     vorher = sum(len(p["idx"]) // 3 for p in prims)
     lo0 = np.min([p["att"]["POSITION"].min(0) for p in prims], 0); hi0 = np.max([p["att"]["POSITION"].max(0) for p in prims], 0)
     D, B, liste, D0 = felder(art, form, zust, var)
-    flach = form == "sockel"
-    if flach: tris, rand, sohlen = netz_sockel(art, zust, var, D, liste)
+    flach = form == "sockel" or zust == "beschaedigt"            # gezeichnet statt Hoehenfeld
+    weich = {}
+    if form == "sockel": tris, rand, sohlen, weich = netz_sockel(art, zust, var, D, liste)
+    elif flach: tris, rand, sohlen, weich = netz_beschaedigt(form, zust, var, D, liste)
     else: tris, rand = netz(D, B, D0); sohlen = []
     S = Sammler(art == "stahlbeton")
 
@@ -442,11 +484,13 @@ def baue(art, form, zust, var, aus):
         T = ecken_von(oben); uv_o = uv_abbildung(oben, np.abs(T[..., 1] - 1.0).max(1) < 1e-4, (0, 2))
         for p in prims: behalten(p, ecken_von(p)[..., 2].max(1) < 0.3305)       # komplette Frontschicht neu
         kante = {"l": (kern["mat"], uv_l), "r": (kern["mat"], uv_l), "u": (kern["mat"], lambda p: uv_l((p[0], p[0], p[2]))), "o": (oben["mat"], uv_o)}
-        if flach: kern_als_quader(kern, tief).anhaengen(prims)
+        if form == "sockel": kern_als_quader(kern, tief).anhaengen(prims)
 
     bruch = material(j, "ls_bruch_beton", (0.86, 0.80, 0.72)) if B.max() > 0.3 else None
     for pts, ist_bruch in tris:
-        if ist_bruch: S.tri(bruch, pts, [(p[0] * 1.6, -p[1] * 1.6) for p in pts], (0, 0, 1))
+        if ist_bruch:
+            nn = [weich.get(schluessel(p)) for p in pts]
+            S.tri(bruch, pts, [(p[0] * 1.6, -p[1] * 1.6) for p in pts], (0, 0, 1), None if any(n is None for n in nn) else nn)
         else: S.tri(vorn, pts, [uv_vorn(p) for p in pts], (0, 0, 1))
     for a, b in zip(rand, rand[1:] + rand[:1]):                  # Raender nach hinten
         if abs(a[1]) < 1e-6 and abs(b[1]) < 1e-6: s, h = "u", (0, -1, 0)
@@ -466,13 +510,6 @@ def baue(art, form, zust, var, aus):
                 q = innen[(i * len(innen)) // 4 + int(r.integers(0, 3))]; f = float(r.uniform(0.25, 0.75))
                 p = [c[k] + (q[k] - c[k]) * f for k in range(3)]
                 korn(S, kmat if r.uniform() < 0.55 else dmat, p, float(r.uniform(0.009, 0.014)), r)
-        for cx, cy, rx, ry, t in [] if flach else liste:
-            gesetzt = 0
-            while gesetzt < 7:
-                x = float(np.clip(cx + r.uniform(-0.7, 0.7) * rx, -0.47, 0.47)); y = float(np.clip(cy + r.uniform(-0.7, 0.7) * ry, 0.03, 0.9 if form == "ende" else 0.97))
-                gesetzt += 1; d = M.wert(D, x, y)
-                if d < 0.012 or M.wert(B, x, y) < 0.9: continue        # nur sicher innerhalb des Randes
-                korn(S, kmat if r.uniform() < 0.55 else dmat, (x, y, 0.5 - d), float(r.uniform(0.006, min(0.012, d * 0.6))), r)
 
     # Risse folgen der Flaeche und enden am Ausbruch
     for p in prims:

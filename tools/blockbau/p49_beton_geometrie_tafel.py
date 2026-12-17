@@ -5,7 +5,7 @@ import json, os, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__)); WURZEL = os.path.dirname(os.path.dirname(HIER))
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
-BASIS = "c9682a28c"          # Stand vor den kantigen Ausbruchraendern
+BASIS = "155b9401e"          # Stand vor den weichen Ausbruechen
 STUECKE = [("voll verwittert", "beton_voll_1x1_verwittert"), ("voll beschaedigt", "beton_voll_1x1_beschaedigt"), ("Sockel heil", "beton_sockel_1x1"),
            ("Sockel beschaedigt", "beton_sockel_1x1_beschaedigt"), ("Ende beschaedigt", "beton_ende_1x1_beschaedigt"), ("Stahlbeton-Sockel", "stahlbeton_sockel_1x1")]
 
