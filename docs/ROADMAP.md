@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 17.12.2026, 21:45 Uhr (Entwurf, bis Lord bestätigt) · main mit Beta 0.43 und 0.43.1 (Zombie-Arten, Spielkern-Regler, Ausrüstungsfenster, PR 101 af0713c); Branches: Fahrzeuge 0.43.1 (claude/fahrrad-0431), Wandbruch, Remaster-Tafeln BB1–BB3, Zombie-Aussehen-Platzhalter; Master-Entwurf v20 (S24–S38)  
+**Stand:** 17.12.2026, 21:45 Uhr (von Lord bestätigt: Master v20, 143 FPS) · main mit Beta 0.43 und 0.43.1 (Zombie-Arten, Spielkern-Regler, Ausrüstungsfenster, PR 101 af0713c); Branches: Fahrzeuge 0.43.1 (claude/fahrrad-0431), Wandbruch, Remaster-Tafeln BB1–BB3, Zombie-Aussehen-Platzhalter; Master v20 (S28–S42)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -460,7 +460,7 @@ Lord 17.12. 20:24: Mehrkern für alle sinnvollen und nötigen Systeme, alte wie 
 - Hängt ab von: Messlauf (nach Block-Bauer-Lauf oder 3-Uhr-Nachtlauf), Lords Wort je Umbau.
 - Zuständig: Leistungsprüfer, Spiel-Thread, Gegner-KI
 - Fertig, wenn: Messbericht liegt vor; je Umbau Seeds bit-gleich und Bildzeit gleich oder besser.
-- Stand: [17.12.] Regeln beschlossen (Master S32). Ist-Stand: parallel sind TerrainManager, WorldGen, Structures-Netze, Speichern; einkernig ZombieSim.Update (größter Hebel, Schätzung 2–4 Tage), Flow-Field, Spielschleife; Physik-/Render-Faden ungetestet. Umbau nicht gestartet.
+- Stand: [17.12.] Regeln beschlossen (Master S36). Ist-Stand: parallel sind TerrainManager, WorldGen, Structures-Netze, Speichern; einkernig ZombieSim.Update (größter Hebel, Schätzung 2–4 Tage), Flow-Field, Spielschleife; Physik-/Render-Faden ungetestet. Umbau nicht gestartet.
 
 ## Priorität 2: Zombies und Spieler
 
@@ -550,7 +550,7 @@ Verzögert sich ein Schritt auf dieser Linie, rutscht alles dahinter mit.
 - **Block-Katalog:** Block-Bauer hat PC-Vorrang. Jobliste Prio A: 1067 Modelle, 881 offen; Remaster-Familien brauchen je 2–5 Prüfrunden (Prüfstelle). Das ist weiter der größte Hebel für Prio 1 und gefährdet den Richtwert 17.12. (Annahme).
 - **Nur ein Godot am PC:** Beta-Lauf, Block-Bauer, Leistungsprüfer (Mehrkern-Messung), Fahrzeug-Bilder und Wandbruch-Messung brauchen denselben PC. Lord: gebündelt 1× täglich plus 3-Uhr-Lauf.
 - **Cloud ohne GPU:** Fensterläufe mit Vulkan hängen in der Cloud, Bilder für Fahrzeuge kommen nur vom PC (oder Cloud-Bildwerkzeug fahrerbild.sh ohne Welt).
-- **Master-Fassung:** Repo-v19 endet bei S18; S19–S23 liegen nur auf Lords PC. v20 baut auf der Repo-Fassung und muss mit der PC-Fassung zusammengeführt werden.
+- **Master-Fassung:** Repo-v19 endet bei S18. S19–S27 lagen in drei parallelen Reihen auf Branches (A 11.12., B 12.–13.12., C 15.–16.12.) mit doppelten Nummern; v20 enthält sie im Anhang mit Suffix A/B/C. Endgültige Nummerierung offen.
 
 ## Später, ab Mai
 

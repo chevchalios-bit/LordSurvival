@@ -20,7 +20,7 @@ Die Kapitel beginnen mit der Spielregel und enden mit einer Abnahmeprobe. Der An
 
 Änderungen in Version 20 (17.12.2026, von Lord bestätigt)
 
-v20 = v19 + Nachträge S24–S38 am Ende dieser Datei (Lord-Vorgaben und Beschlüsse 10.–17.12.2026). Lord hat v20 am 17.12.2026 21:44 als verbindlich bestätigt und 143 FPS als Leistungsziel festgelegt. Der Haupttext ist unverändert; bei Widerspruch gilt der jüngere Nachtrag. Jeder Eintrag ist als beschlossen, umgesetzt, Plan, vorgemerkt oder offen gekennzeichnet. Datei v19 bleibt erhalten.
+v20 = v19 + Nachträge S28–S42 und Anhang Reihe A/B/C (S19–S27, bisher nur auf Branches) am Ende dieser Datei. Lord hat v20 am 17.12.2026 21:44 als verbindlich bestätigt und 143 FPS als Leistungsziel festgelegt. Der Haupttext ist unverändert; bei Widerspruch gilt der jüngere Nachtrag. Datei v19 bleibt erhalten.
 
 Änderungen in Version 18
 
@@ -1846,12 +1846,12 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 
 ==============================
 NACHTRÄGE SEIT v19 (10.12.–17.12.2026) – gelten vor dem Haupttext und vor älteren Nachträgen
-v20 = v19 + diese Nachträge, Stand 17.12.2026. Strom-Nachtrag (S24) steht vollständig unten.
+Stand 17.12.2026.
 ==============================
 
 # Nachtrag Master v20 (Stand 17.12.2026, 21:40 Berlin)
 
-v20 = v19 + alle Lord-Vorgaben und Beschlüsse vom 10.12. bis 17.12.2026 aus Projekt-Memory, Repo und Thread-Berichten. **Von Lord am 17.12.2026 21:44 als verbindlich bestätigt** (v19-Datei bleibt unverändert erhalten). Bei Widerspruch gilt der jüngere Nachtrag; über allem steht Lords aktuelle Aussage.
+v20 = v19 + alle Lord-Vorgaben und Beschlüsse vom 10.12. bis 17.12.2026 aus Projekt-Memory, Repo und Thread-Berichten. **Entwurf für Ober-QS und Lord.** Bis Lord v20 bestätigt, gilt v19 weiter (Datei bleibt unverändert). Bei Widerspruch gilt der jüngere Nachtrag; über allem steht Lords aktuelle Aussage.
 
 **Kennzeichnung je Eintrag:**
 - **[beschlossen]** = Lord hat es gesagt oder ausdrücklich bestätigt (Datum und Uhrzeit Berlin).
@@ -1862,19 +1862,19 @@ v20 = v19 + alle Lord-Vorgaben und Beschlüsse vom 10.12. bis 17.12.2026 aus Pro
 
 Quelle je Eintrag steht in Klammern (Memory-Datei oder Repo-Pfad). Nichts in diesem Nachtrag ist erfunden; Zahlen mit „Schätzung“ sind ungemessen.
 
-**Wichtiger Hinweis zur Fassung:** Die Repo-Kopie von v19 (`docs/LordSurvival_Master_v19.txt`) endet bei Nachtrag S18. Nach Projektnotizen enthält die vollständige Fassung auf Lords PC (`I:\LordSurvival\docs`) die Nachträge bis S23 (u. a. S19 Scavenger-UI-Teile, S20 Real Limbs, S21 Prefab-Format, S22 Endgrafik, S23 Vollblock). S19, S22 und S23 wurden am 17.12. vom PC übernommen (am Ende dieser Datei), S21 als Verweis auf `docs/POI_PREFAB_FORMAT.md`; S20 ist nicht auffindbar. Die Strom-Nachtrag-Nummer ist laut Entwurf „nächste freie nach S23“, deshalb beginnt v20 bei **S24**. Die Nummern vergibt endgültig die Ober-QS.
+**Wichtiger Hinweis zur Fassung (Abgleich 17.12. 22:00):** Die Master-Datei v19 im Repo (und auf Lords PC, byte-gleich) endet bei S18. Die Nachträge S19 und höher sind in **drei parallelen Reihen** auf verschiedenen Branches entstanden, die dieselben Nummern S19–S23 unterschiedlich belegen: Reihe A (11.12., Branch `master-s19-mod-slots`/`rr7usl`: Scavenger-UI, Real Limbs, Nanite-light, Blut), Reihe B (12.–13.12., Branch `bloecke-katalog-anmeldung`/`musterhaus-v13`/`hash-plattform`: Lore, Animation/Waffen, Prefab-Format, Endgrafik, Tankstelle) und Reihe C (15.–16.12., Branch `project-thread-eb1oja`: Werkzeuge, Lampen, Strom, Geschütztürme, Leitziel, Platzieren, Waffen-Baukasten, P24/Fahrzeugphysik). Keine Reihe ist auf main. v20 übernimmt alle drei **unverändert im Anhang** (Reihe A/B/C, Nummern mit Suffix, z. B. S19A, S19B) und nummeriert die neuen Nachträge dieser Fassung ab **S28** (Reihe C reicht bis S27). Die endgültige Nummernvergabe macht die Ober-QS.
 
 ---
 
-## S24 Strom, Stromtüren, Fallen und Geschütztürme [beschlossen, Schritt 1 umgesetzt]
+## S28 Strom, Stromtüren, Fallen und Geschütztürme [beschlossen, Schritt 1 umgesetzt]
 
-Lord 15.12. 10:04–10:07, Regel 13:47. Kapitel 11 „Netz“, 10g, 08, 01b, 09b. Der vollständige Text steht im Entwurf `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md` und gilt unverändert als S24.
+Lord 15.12. 10:04–10:07, Regel 13:47. Kapitel 11 „Netz“, 10g, 08, 01b, 09b. Der vollständige Text steht im Entwurf `docs/nachtraege/MASTER_v19_NACHTRAG_STROM_15-12.md` und gilt unverändert als S28.
 - Stand: Code `game/src/Power/`, Test `StromTest` grün, Einbau eb1ff886 (Quelle: strom-fallen-geschuetze.md).
 - **[beschlossen]** Fallen und Türme werden von Zombies wie jeder andere Block angegriffen, keine Sonderbehandlung (Lord 15.12. 12:47/13:47).
 - **[vorgemerkt]** Rest (Einbau in Blöcke, UL-Fenster, Items, Kabelwerkzeug, POI-Netze) ruht bis März (Lord 15.12. 19:52); POI-Netze nur nach Lords Ja.
 - **[offen]** Annahmen im Entwurf (Ladeleistung, Kapazität in Wattminuten, 25 W Turm) sind nicht gegen den UL-Code geprüft.
 
-### S24 Volltext (Entwurf der Ober-QS-Vorlage vom 15.12.)
+### S28 Volltext (Entwurf der Ober-QS-Vorlage vom 15.12.)
 
 # Entwurf Master-Nachtrag (für Ober-QS): Strom, Stromtüren, Fallen und Geschütztürme (Lord 15.12.2026)
 
@@ -1901,7 +1901,7 @@ Vorschlag Nummer: nächste freie S-Nummer nach S23 (Ober-QS vergibt). Ergänzt K
 **Stand Code 15.12.:** `game/src/Power/` (PowerGrid, TurretSystem, TrapSystem, DoorPower, TurretCameraPreview, PowerWorld), Spielstand-Feld `Power`, Test `StromTest` 15/15. Offen: Einbau in Welt/Blöcke, Fenster (UI), Rezepte/Gegenstände, POI-Netze, Release-Messung. Design: docs/STROM_FALLEN_GESCHUETZE.md.
 
 
-## S25 Block-Regeln: Fenster, Türen, Lagen, Wandstärke, Container [beschlossen]
+## S29 Block-Regeln: Fenster, Türen, Lagen, Wandstärke, Container [beschlossen]
 
 Kapitel 04d, 04f, 01e. Gilt für Block-Bauer, Planer, Gebäude-Bauer, Prüfer, Ober-QS (Quellen: regeln-lord-bau-details.md, gebaeude-regeln-16-12.md, docs/wissen/gebaeude-regeln-16-12.md).
 1. Fenster, Türen, Tore, Zugbrücken, Luken sind **eigene Blöcke**, nie Wandblöcke mit Öffnung (Lord 15.12. 21:06). Öffnungen immer in ganzen Rasterzellen, auch Türen (16.12. 08:23).
@@ -1910,9 +1910,9 @@ Kapitel 04d, 04f, 01e. Gilt für Block-Bauer, Planer, Gebäude-Bauer, Prüfer, O
 4. **Wandstärke:** Holz- und Blech-Hauswände nur als dünne Wandsets (4 cm), Ziegel, Beton, Stahlbeton als Vollblock. Stahlbeton ist härter als Beton (Sprengen 1,5×, auch Abbauen und Zombies) (16.12. 06:45, „Ja“).
 5. **Container:** alle Behälter (Schränke, Kisten, Kommoden, Theken usw.) lagern und liefern Beute (16.12. 12:36).
 6. **Geräte** (Herd, Toaster, Mikrowelle, Kühlschrank u. ä.) werden später Station + Container + Strom (Essen und Getränke). Index-Felder `container`, `station`, `strom` werden jetzt vorgemerkt; Gerätewörter ohne diese Felder sind bei neuen IDs ein Fehler (16.12. 18:47). Spiel- und Stromlogik **[vorgemerkt]**.
-7. **[offen]** Der Verweis „S21 a“ für Vollblock in älteren Prompts ist falsch, richtig ist S23 (laut gebaeude-regeln-16-12.md). Mega-Prompt v1.4 kennt die Regeln 1–5 nicht; v1.5 liegt in der Projektablage.
+7. **[offen]** Der Verweis „S21 a“ für Vollblock in älteren Prompts ist falsch, richtig ist S23 (laut gebaeude-regeln-16-12.md; gemeint ist S23B). Mega-Prompt v1.4 kennt die Regeln 1–5 nicht; v1.5 liegt in der Projektablage.
 
-## S26 Qualität und Varianten für alle Blöcke [beschlossen]
+## S30 Qualität und Varianten für alle Blöcke [beschlossen]
 
 Quelle: regeln-lord-bau-details.md (Lord 15.12.).
 - Mindestmaß **9–10 von 10 für alles** (13:09, ersetzt 8–9). Threads bewerten sich im Mittel 1,5 Punkte zu hoch, deshalb streng benoten und ein Echtfoto danebenlegen (14:12).
@@ -1923,7 +1923,7 @@ Quelle: regeln-lord-bau-details.md (Lord 15.12.).
 - Eigene Blöcke (Rinnen, GLB, Billboards, Schilder) aktiv nutzen, **7 Days ist Maßstab, keine Grenze**; eigene Blöcke vor Fab (07:26, 08:41).
 - Reihenfolge: **erst alle Blöcke, Decals und das `glb:<name>`-Format fertig, dann Hausbau** (10:22). Gebäudepläne: viele Grundstücksgrößen und -formen ohne Limit, mehrstöckig und mit Kellerebenen, Asphalt und Schotter wo sinnvoll (12:43).
 
-## S27 Alte Blöcke behalten, Remaster, Stil, Prüfstelle [beschlossen]
+## S31 Alte Blöcke behalten, Remaster, Stil, Prüfstelle [beschlossen]
 
 Kapitel 04d, 04a. Quellen: MEMORY.md, pruefstelle-remaster.md, audit-alte-bloecke-16-12.md, blockbau-beschleunigen.md.
 - **Alte Blöcke behalten** (Lord 16.12. 17:36): Sie gefielen ihm sehr (z. B. Stahl- und Bunkertüren). Die meisten bleiben im Look und werden nur auf AAA 10 aufgewertet (gleiche ID, gleiche Maße), **nicht durch neues Design ersetzt**. Alte IDs werden erst zurückgezogen, wenn Lord pro Familie nach Vergleichstafel alt/neu entscheidet.
@@ -1934,7 +1934,7 @@ Kapitel 04d, 04a. Quellen: MEMORY.md, pruefstelle-remaster.md, audit-alte-bloeck
 - **Tempo-Hebel** (16.12. 18:49 „mach alle 5“): Regeln einfrieren (Wünsche gebündelt), Prio-A-Familien zuerst, Muster auf 9, dann Varianten per Sonnet/Haiku, Cloud-Spieltest, PC höchstens 1× täglich. Skills `ls-blockfamilie-bauen`, `ls-block-remaster` gespeichert (16.12. 20:13), außerdem `ls-vorschautafel`, `ls-abnahme-vergleich`, `ls-gebaeude-bauabnahme`, `ls-fertig-pruefen`, `ls-fehler-suchen`.
 - **Jobliste Prio A** (Block-Bauer 1, 17.12.): 1067 Modelle, davon 881 offen, werden voll ausgerollt, je Familie erst nach Spielbild ≥ 8,5 (Quelle: bb1-lauf-1812.md). **[offen]** Was das für den Termin der Tankstelle heißt, steht in der Roadmap (R32a).
 
-## S28 Animierte Blöcke und dynamischer Wandbruch [beschlossen, Wandbruch Branch]
+## S32 Animierte Blöcke und dynamischer Wandbruch [beschlossen, Wandbruch Branch]
 
 Kapitel 04d, 10f. Quellen: regeln-lord-bau-details.md, offen-zerstoerung-loecher.md.
 - 107 animierte Blöcke existieren, der Spielcode spielte keine Clips ab. Regel (Lord 15.12. 20:23): **Ein animierter Block ist erst fertig, wenn er sich im Spiel bewegt.** Die Ober-QS prüft die Funktion IM SPIEL (sonst P1), auch rückwirkend. Fehler bei Blöcken und Gebäuden werden sofort behoben; Lücken in anderen Bereichen nur in der Rollendatei notieren, ruhende Threads nicht wecken (20:26). Spikes, Minen und Draht bleiben statisch.
@@ -1942,7 +1942,7 @@ Kapitel 04d, 10f. Quellen: regeln-lord-bau-details.md, offen-zerstoerung-loecher
 - **[umgesetzt auf Branch]** `claude/project-thread-bsgyaw` (WandBruch.cs, Tests); Eigennote 7; offen: Anschluss Waffen und KI, PC-Messung (Speicher ca. 0,6 MB je Lochblock), Beton-Krater im Schatten (TA).
 - **Feuer** **[Plan]** (Lord 15.12. 21:52): Plan liegt in `docs/FEUER_PLAN.md` (Branch `claude/project-thread-eqla60`), nichts eingebaut. Kernzahlen: Zellenlogik 4 Hz, max. 4096 aktive Zellen, Budget Vorschlag 0,6 ms GPU und 0,3 ms CPU. Bau erst nach Blockbau.
 
-## S29 Spielgefühl-Ziel und Vergleichsliste [beschlossen / Plan]
+## S33 Spielgefühl-Ziel und Vergleichsliste [beschlossen / Plan]
 
 Kapitel 02, 05–09, 11, 12a. Quellen: regeln-lord-bau-details.md, vergleichsliste-7dtd-ul.md, `spielgefuehl/VERGLEICHSLISTE_7DTD_UL.md`.
 - **Ziel Finale** (Lord 15.12. 22:04): Spielgefühl, UI, Crafting und Abläufe ziemlich genau 1:1 wie 7 Days + Undead Legacy + Lords Änderungen, Optik realistischer. „Ich will spielen und denken, es ist 7 Days + Undead Legacy.“
@@ -1952,7 +1952,7 @@ Kapitel 02, 05–09, 11, 12a. Quellen: regeln-lord-bau-details.md, vergleichslis
 - **[offen]** Bewegung, Überleben und UI sind erst „grün“, wenn am PC gespielt wurde (Spielnachweis steht überall aus).
 - Zusätzlich **[beschlossen]:** Lord 17.12. 07:12–07:22: alles außer PC-Testen darf ohne ihn vorangehen; Zombie-Arten (R28) vorgezogen.
 
-## S30 Zombie-Arten und Zombie-Werte [beschlossen, umgesetzt in Beta 0.43]
+## S34 Zombie-Arten und Zombie-Werte [beschlossen, umgesetzt in Beta 0.43]
 
 Kapitel 10. Quellen: zombie-arten-17-12.md, MEMORY.md; Commits d450c11, d9abd52, 080cb79, 5e7871b, 090e3b5, 1a719cf.
 - 35 Arten aus den echten Spieldateien (`D:\Steam\...\7 Days To Die`, Data\Config und Mods\UndeadLegacy\Config, nur lesend freigegeben) per Generator `tools/zombie_arten_aus_vorbild.py` nach `game/data/zombie_arten.json`: 28 aktiv, 7 ohne Spawn (offen), 5 Varianten (Feral, Radiated, Charged, Infernal u. a.), Rüstung und Regeneration. Index 0 ist Boe.
@@ -1962,7 +1962,7 @@ Kapitel 10. Quellen: zombie-arten-17-12.md, MEMORY.md; Commits d450c11, d9abd52,
 - Verdrahtet: Wanderhorden, `zombie_wahrnehmung` (Standard aus), Rüstung, Regeneration.
 - **[offen]** Spawn je POI-Art und Biom, eigene Modelle, Sonderangriffe der 7 offenen Arten, Spielgefühl-Test „Boe 200 Leben“ am PC (Auflage der Ober-QS).
 
-## S31 Zombie-Aussehen, Leichen, Ragdoll, Überfahren [teils beschlossen, Rest Plan]
+## S35 Zombie-Aussehen, Leichen, Ragdoll, Überfahren [teils beschlossen, Rest Plan]
 
 Kapitel 10, 10f. Quellen: zombie-arten-17-12.md, leichen-verwitterung.md, ragdoll-plan-17-12.md, gegner-ki.md.
 - **Aussehen [beschlossen, Zeitpunkt später]** (Lord 17.12. 14:05–15:36): Heute gibt es nur 8 MakeHuman-VAT-Körper für 35 Arten, alle Zivilisten, „absolut nicht AAA“. Ziel: eigenes Aussehen je Art, an 7 Days orientiert, Körper auf AAA, **erst nach dem Blockbau**. Lord sagte „alle 3“ Ja: MetaHuman-Grundkörper (UE 5.8 einmal am PC), 7-Days-Spielbild je Art als interne Tafel-Referenz (keine Assets), Firefighter bleibt. Plan `docs/ZOMBIE_AUSSEHEN_PLAN.md`: ca. 22 Netze, 30–40 Thread-Tage (Schätzung). Pflicht für Endmodelle: UE-Standard-Skelett und 12 Gore-Bereiche.
@@ -1973,27 +1973,27 @@ Kapitel 10, 10f. Quellen: zombie-arten-17-12.md, leichen-verwitterung.md, ragdol
 - **Real Limbs / Skelett-Zombies** **[vorgemerkt]** (Lord 11.12. 19:33, 15.12. 10:09 „unbedingt“): abtrennbare Gliedmaßen mit echten Gelenken, Hybrid VAT fern und Skelett-Puppe nah (Plan-Doc, Schätzung 0,3–0,7 ms).
 - Gliedverlust mit Folgen (Kriechen, einhändig) und Trefferreaktion Stufe 2 sind auf main (Stand 7.12.).
 
-## S32 Mehrkern-Regel und Leistungsmessung [beschlossen / Messlauf angemeldet]
+## S36 Mehrkern-Regel und Leistungsmessung [beschlossen / Messlauf angemeldet]
 
 Kapitel 10d, 10e, 13. Quellen: mehrkern-regel.md, MEMORY.md.
 - **Lord 17.12. 20:24 „Ja, für alle sinnvollen und nötigen Systeme, nicht nur für neue“.** Fünf Regeln: (1) reine Rechnung auf Feldern statt Godot-Objekte in Schleifen, (2) Ergebnisse sammeln und im Hauptfaden anwenden, (3) eigener Zufallsgenerator je Gruppe (Seeds bleiben bit-gleich), (4) kein gemeinsamer Zustand ohne Plan, (5) QS_CHECK-Feld „Mehrkern-tauglich“.
 - **Messen zuerst** (Lord 17.12. 19:42 „Ja unbedingt messen“): Der Leistungsprüfer misst im Release bei Hordennacht mit mindestens 100 Zombies getrennt: Zombie-Schleife, Physik, Hauptfaden-Render, GPU, Kernauslastung, dazu 20–30 echte Ragdolls (nach dem Block-Bauer-Lauf, sonst im 3-Uhr-Nachtlauf).
 - **Ist-Stand:** parallel sind TerrainManager, WorldGen, Structures-Netze, Speichern. Einkernig sind ZombieSim.Update (größter Hebel, Schätzung 2–4 Tage), Flow-Field, Spielschleife. Physik-Faden und Render-Faden sind ungetestet. **[Plan]** Umbau je System erst auf Lords Wort; Kandidaten: ZombieSim, Flow-Field/Raumhash, Wandbruch, Gras, Wasser, Feuer, Leichen.
-- **Leistungsziel:** Master v19 nennt 143 echte FPS (6,99 ms). Projektnotizen und CLAUDE.md nennen 144. **[beschlossen]** Lord 17.12. 21:44: **143 FPS** gilt; CLAUDE.md ist angepasst. Die Prüfregel R (kein Bild über 13,99 ms beim Öffnen von Fenstern) und 0 B Belegung je Bild bleiben.
+- **Leistungsziel:** Master v19 nennt 143 echte FPS (6,99 ms). Projektnotizen und CLAUDE.md nennen 144. **[offen]** Welche Zahl gilt; bis Lord entscheidet gilt der Master (143). Die Prüfregel R (kein Bild über 13,99 ms beim Öffnen von Fenstern) und 0 B Belegung je Bild bleiben.
 - Lords PC: PC-Läufe 1× täglich gebündelt plus 3-Uhr-Nachtlauf, PC-Jobs beim Leistungsprüfer anmelden. Messungen nur im Release-Build. Vorgemerkt, Vorbild ZombiesEvolve_Sparen: kein ganzes Rudel sucht im selben Bild.
 
-## S33 Fahrzeuge [teils umgesetzt, Eigenbau pausiert]
+## S37 Fahrzeuge [teils umgesetzt, Eigenbau pausiert]
 
 Kapitel 13f (M3), 11b. Quellen: fahrzeuge-fahrrad.md, fahrzeuge-zubehoer-0431.md, fahrzeug-teilesystem.md.
 - **[umgesetzt auf Branch]** `claude/fahrrad` / `claude/fahrrad-0431`: Fahrrad (Fab Vintage Roadster, 7-Days-Fahrrad, nicht Minibike), Motorrad mit Benzin und Tanken, Tank-Aufkleber herstellbar, Quad und Geländewagen mit Vierrad-Physik (SnowRunner-Stil mit Jolt, kein Softbody), Lada. **Gelände verformt sich** beim Durchfahren, Festfahren möglich (Pflicht Lord 15.12. 10:49); Schlamm und Spurrillen sind gebaut. **Nicht auf main**; Ehrliche Note 7, PC-Bilder Hände und Lenker noch nicht bestanden (Stand 17.12.).
 - Zubehör (Lord 17.12. 18:18/18:19, 21:12–21:16): Klingel/Hupe (X, Lärm an Zombies), Fahrzeuglicht (F), Springen mit Leertaste ab 1,5 m/s, Gepäckfenster (Tab) mit **Stauraum nach Undead Legacy, Gewicht zählt**. 7-Days-Werte sind belegt (Licht 35 m/52°/0,7; Sprungkraft Fahrrad 4/0,05, Motorrad 1/0,8). **Traglast (Rad 25, Motorrad 40, Quad 100, Lada 400 kg) und Lärmradien sind Schätzungen**; die UL-Werte kann nur Lord am PC freigeben („erst später“).
 - **Fahrzeug-HUD** (Lord 17.12. 20:17): Tacho unten mittig für alle Fahrzeuge **[in Arbeit]**; Entwurf `entwurf_tacho_v1/v2.png` wartet auf Lords Ja. **[offen]** Zeigt die Gangzahl nur an?
-- **Fahrrad-Skill** (Lord 17.12. 19:02) **[vorgemerkt]**: weniger Ausdauerverbrauch beim Treten, weniger Tempoverlust bei voller Beladung (Fahrrad 25 bzw. 38 kg), als Learning by doing (siehe S34).
+- **Fahrrad-Skill** (Lord 17.12. 19:02) **[vorgemerkt]**: weniger Ausdauerverbrauch beim Treten, weniger Tempoverlust bei voller Beladung (Fahrrad 25 bzw. 38 kg), als Learning by doing (siehe S38).
 - **Teilesystem** **[Plan, pausiert]** (Lord 17.12. 15:44–15:58): Fahrzeuge aus Einzelteilen mit Zustand (Batterie, Motor, Zündkerzen, Bremsscheiben usw.) wie Project Zomboid; bei voller Ladung steigen Verschleiß und Benzinverbrauch (20:04); **Benzinsystem** wie Zomboid (Kanister, Zapfsäule nur mit Strom, Abzapfen, Tankleck unter 70 % Zustand) (16:48). **Modulares Auto-System** (Lord 20:06/20:13 „Leg das mal so an“): tauschbare Achsen, Federung, Reifen (Riesenreifen ca. 1,1 m), Getriebe, Höherlegung, Anbauteile mit Werten je Teil; Lords Beispielbilder nur als Stilvorlage. Schätzung 21–34 Tage Cloud inkl. ca. 31 Modelle, ungemessen. Reihenfolge A→B→D→C→E→F→G, erstes Auto Rock-Crawler. **Bau erst auf Lords Startwort.**
 - **Autos [beschlossen]** (Lord 17.12. 15:58): Fürs Spiel eigener Neubau nach Ansichten und Datenblättern (3–10 Tage je Auto, Note 8,5–9); der Olds 442 (Workshop, **rote Lizenz**, nur privat) bleibt Platzhalter und Größenreferenz (Branch `claude/project-thread-41gnxx`, nicht auf main, nicht im Export). Nur gratis Referenzen (US-Armee-TMs gemeinfrei, Wikimedia mit Lizenzprüfung). **[offen]** Was mit den Fahrzeugen aus der Fab-Bibliothek geschieht.
 - Vorbilder: Zomboid-Fahrzeugsystem nur als Konzept (Lord 17.12. 15:38), Physik SnowRunner-Stil; Fahrphysik-Wissensseite (vehicle-fundamentals) (MIT-0-Snippets nutzbar) als Abgleich vorgemerkt (16.12. 12:04).
 
-## S34 Grundmechanik, Überleben, Fortschritt [teils umgesetzt, Rest Plan]
+## S38 Grundmechanik, Überleben, Fortschritt [teils umgesetzt, Rest Plan]
 
 Kapitel 02, 08, 09, 12a. Quellen: kern-mechanik-17-12.md, spielkern-sparmodus-16-12.md.
 - **[umgesetzt]** Überlebensregler (Schaden gegeben/erhalten, Infektion, Wiedereinstieg), `tod_verlust` (nichts/alles/alles löschen), Erfahrungsmalus beim Tod als Einstellung mit Standard 0 % (Lords Entscheid), Test G5 (Commits 93fb836, 504af9c).
@@ -2002,7 +2002,7 @@ Kapitel 02, 08, 09, 12a. Quellen: kern-mechanik-17-12.md, spielkern-sparmodus-16
 - **[Plan]** Verstohlenheit, Beute-Respawn/Suchzeit, Rezept- und Gegenstandsliste aus UL, Fernkampf, später Tiere (Lückenliste im Kern-Mechanik-Thread, sparsam).
 - Sparmodus des Kern-Threads (Lord 17.12. 19:57).
 
-## S35 Beta 0.43 und 0.43.1 [beschlossen / Termin]
+## S39 Beta 0.43 und 0.43.1 [beschlossen / Termin]
 
 Quelle: beta-0-43.md, bb1-lauf-1812.md.
 - **Termin** (Lord 17.12. 14:07): Beta 0.43 und 0.43.1 **bis 18.12. 12:00 Berlin**. Version `M2-0.43.0-beta`.
@@ -2011,7 +2011,7 @@ Quelle: beta-0-43.md, bb1-lauf-1812.md.
 - Beta-Upload macht Lord selbst am PC (4 Zip-Teile und .bat, 7,4 GB). Ein Beta-Zip enthält Möbel und Deko teils mit **halbierten Texturen**; der Beta-Thread baut neu, wenn der PC frei ist (Lord 17.12. 18:12).
 - Update auf Lords PC: `Aktualisieren.bat`.
 
-## S36 Weitere Vormerkungen [vorgemerkt, nichts bauen]
+## S40 Weitere Vormerkungen [vorgemerkt, nichts bauen]
 
 Quellen: ideen-spaeter.md, MEMORY.md.
 - **Gegenstände frei platzieren** (Lord 16.12. 11:51): Item halten, F2 = Vorschau, Klick oder E setzt, Strg = Stapel, drehen und spiegeln, skalieren 30–250 %, auf echten Oberflächen im 1/8-Block-Raster, an Wände hängen, stapeln, mit E ohne Verlust zurücknehmen, kein Despawn, keine Physik, Landclaim beachten; Essen und Getränke als Teller- und Glasmodelle. Nachbauen, nicht kopieren. Nach dem Blockbau.
@@ -2024,7 +2024,7 @@ Quellen: ideen-spaeter.md, MEMORY.md.
 - **Verweise:** Nanite-light-Wälder und Scavenger-UI-Teile liegen in S19–S21 der PC-Fassung (nicht im Repo geprüft).
 - **Nahkampf-Griffe** gelten nur vorläufig (Lord 8.12., „später absolut inakzeptabel“), Makarov-Handhaltung kaputt (11.12.), noch offen.
 
-## S37 Arbeitsregeln für alle Threads [beschlossen]
+## S41 Arbeitsregeln für alle Threads [beschlossen]
 
 Quellen: MEMORY.md, tempo-und-modelle.md, regeln-lord-bau-details.md.
 - **Master-Treue** (Lord 11.12. 20:21): Vor jedem Bauschritt das Master-Kapitel lesen; die QS_CHECK nennt je Funktion das Kapitel mit Zitat, sonst P1.
@@ -2037,25 +2037,59 @@ Quellen: MEMORY.md, tempo-und-modelle.md, regeln-lord-bau-details.md.
 - **Endfreigabe** der Ober-QS geht direkt auf main (der Spiel-Thread mergt). Discord nur freigegebene Bilder (Tests „ungeprüft“, Konzepte „Konzept“), die Webhook-URL nie ins Repo.
 - Lords PC: Vor langen Cloud-Software-Renders Lord fragen, ob lieber auf dem PC (15.12. 16:25). Löschen nur mit Lords Ja (der Olds-Cache `I:\LordSurvival\_olds442`, ca. 20 GB, bleibt).
 
-## S38 Offene Entscheidungen für Lord (Sammelliste)
+## S42 Offene Entscheidungen für Lord (Sammelliste)
 
-1. ~~143 oder 144 FPS~~ erledigt: 143 (Lord 17.12. 21:44).
-2. Zombie-Aussehen und Ragdoll: erst mit End-Modellen? Ragdoll Stufe A jetzt (nur Messfall beschlossen). (S31)
-3. Tacho: Gang nur Anzeige? Ja zum Entwurf. (S33)
+1. Gilt 143 oder 144 FPS als Ziel? (S36)
+2. Zombie-Aussehen und Ragdoll: erst mit End-Modellen? Ragdoll Stufe A jetzt (nur Messfall beschlossen). (S35)
+3. Tacho: Gang nur Anzeige? Ja zum Entwurf. (S37)
 4. Startwort für Teilesystem/modulares Auto, Gras-Wuchs, Mehrkern-Umbau, Leichen, Feuer, Gegenstände platzieren.
-5. Fab-Fahrzeuge: was wird daraus? (S33)
-6. UL-Ordner für Fahrzeugwerte und Perk-Config: Zugriff nur am PC. (S33, S34)
-7. S20 (Animations- und Waffen-Stand) fehlt weiterhin; S19, S21–S23 sind übernommen.
-8. ~~v20 verbindlich~~ erledigt (Lord 17.12. 21:44), CLAUDE.md zeigt auf v20.
+5. Fab-Fahrzeuge: was wird daraus? (S37)
+6. UL-Ordner für Fahrzeugwerte und Perk-Config: Zugriff nur am PC. (S37, S38)
+7. Werden S19–S23 aus der PC-Fassung ins Repo übernommen, damit v20 vollständig ist?
+8. Bestätigt Lord v20 als verbindlich (CLAUDE.md und Projektnotizen verweisen bis dahin auf v19)?
+
 
 ==============================
-ÜBERNOMMENE NACHTRÄGE S19–S23 (aus Lords PC, I:\LordSurvival\docs, übernommen 17.12.2026)
-Diese Nachträge standen auf dem PC als Einzeldateien; in der Master-Datei v19 (txt, PC und Repo identisch) fehlten sie trotz anderslautender Vermerke. Sie gelten als Teil von v20. Text unverändert.
+ANHANG: NACHTRÄGE DER REIHEN A, B, C (bisher nur auf Branches, unverändert übernommen am 17.12.2026)
+Die Nummern S19–S23 sind dreifach vergeben. Zählung in v20: Suffix A (11.12.), B (12.–13.12.), C (15.–16.12.).
+A: S19A Scavenger-UI, S20A Real Limbs, S21A Nanite-light, S22A Blut.
+B: S19B Lore und Wahrzeichen, S20B Animations- und Waffen-Stand, S21B POI-Prefab-Format, S22B Endgrafik, S23B Tankstelle und Gewerbe.
+C: S20C Werkzeuge (+S20Cb), S21C Lampen, S22C Strom aus UL, S23C Geschütztürme, S24C Leitziel, S25C Gegenstände platzieren, S26C Waffen-Baukasten, S27C P24, Fahrzeugphysik-Leitfaden, Rock-Crawler.
+Bei gleichem Thema gilt der jüngere Eintrag (Reihe C vor B vor A); S22C/S23C werden durch S28 ergänzt.
 ==============================
 
-# Master v19 – Nachtrag 12.12. (Lord): Rabenmark-Lore und Gebäude-Häufigkeit (S19)
 
-Stand 12.12.2026. Gilt als Teil von `docs/LordSurvival_Master_v19.txt` (dort am Ende als „S19“ eingetragen). Die `.docx`-Fassung wurde am 13.12.2026 ebenfalls um S19 ergänzt (`.txt` und `.docx` aktualisiert). Pläne: `docs/poi_plaene/README.md`. Aktualisiert 12.12.2026 (Lore Phase 3, bb_56–bb_70, 70 Werbetafeln) und 13.12.2026 (Punkte f und g; Lore Phase 4, bb_71–bb_85, 85 Werbetafeln, 78 Pläne).
+##### REIHE A (11.12.2026)
+
+## S19 Ausrüstung und Zielen nach Idee „Scavenger UI“ (Lord 11.12. 18:09, Nexus-Mod 14428 als Ideengeber, nur Mechanik, nichts übernommen)
+- Quelle der Idee: Mod „Scavenger UI“ für 7 Days to Die. Übernommen wird nur die Spielidee; kein Code, keine Texte, keine Assets. Rangfolge bleibt Lord > Undead Legacy > 7 Days (Lords Werte und UL-Regeln gehen vor).
+- Vier Teile, Reihenfolge: (1) Bild-in-Bild-Zielfernrohre, (2) Rasterinventar, (3) Gewicht und realistische Ausrüstung (Traglast), (4) Waffenteile und Zusammenbau. Nicht gewünscht: Magazine als eigene Gegenstände, Medkit-Rad (Lord nannte sie nicht).
+- S19.1 PiP-Scopes: Beim Zielen zeigt eine zweite Kamera die Vergrößerung nur innerhalb der Linse; Rest des Bildes unvergrößert. Je Zielfernrohr eigener Rahmen, Absehen, Vergrößerung (Werte, z. B. Rotpunkt 1x, 4x, 8x). Zweite Kamera läuft nur beim Zielen, mit eigener Auflösung und Sichtweite. Leistung: Liste P gilt (Messung vorher/nachher, Bild unter 13,99 ms, 0 B je Bild).
+- S19.5 MOD-SLOTS AN WAFFEN (Lord 11.12. 20:20, FESTE REGEL, wie 7 Days; gilt für alle Anbauteile): Jede Schusswaffe hat Mod-Slots mit Typ (Visier, Mündung, Unterlauf …). Ein Anbauteil (Zielfernrohr, Rotpunkt, Schalldämpfer …) liegt zuerst als Gegenstand im Gepäck und ist erst an der Waffe und wirksam, wenn der Spieler es in einen passenden Slot der Waffe einsetzt. NIE automatisch aufsetzen, auch nicht „wenn im Gepäck“. Ausbauen legt das Teil zurück ins Gepäck. Der Zustand gehört zur Waffe und wird gespeichert (passt zu Kapitel 06: „Einbauten“ bleiben am Gegenstand erhalten). Bedienung später im Waffen-/Rasterfenster nach 12a (Slots wie 7 Days).
+- Hinweis S19.2 / 12a: 12a verlangt die Oberfläche „sehr stark nach Undead Legacy“. Das Raster ist Lords Wunsch vom 11.12. (Lord geht vor); Fenster-Aufbau, Anordnung und Farbcodierung der Qualitätsstufen bleiben nach UL, nur der Rucksack wird zum Raster. Vor dem Bau legt der UI-Designer die Vergleichstafel an (12a „Vorgehen“).
+- S19.2 Rasterinventar: Gegenstände belegen B×H Felder nach Größe, Drehen mit R, Platzieren und Stapeln. Ersetzt das Slot-Inventar (Annahme, Lord kann widersprechen). Größen und Gewichte aus dem Katalog.
+- S19.3 Gewicht und Traglast: Jeder Gegenstand hat Gewicht; Überlast verlangsamt. Rucksack, Taschen und Rüstung schalten zusätzliche Raster-Reihen frei und erhöhen das Limit.
+- S19.4 Waffenteile und Zusammenbau: Waffen aus Einzelteilen (Anbauteile getrennt, Zusammenbau im Menü), anschließend an die Waffen-Umwandlung (waffen-design).
+- Prüfung: je Teil Test und QS_CHECK.md; Optik mit Vorher/Nachher-Spielbild; UI nach UL-Vorbild und Bild-QS.
+
+## S20 Real Limbs: abtrennbare Gliedmaßen bei Zombies (Lord 11.12. 18:33, vorgemerkt „für später“)
+- Zombies bekommen später abtrennbare Gliedmaßen (Arme, Beine, Kopf) bei Treffern, Idee wie die gleichnamige 7DtD-Mod; nur die Idee, nichts aus der Mod übernommen.
+- Anknüpfung: vorhandene Gore-Stümpfe der MakeHuman-Zombies (VFX/Gore) und Zombie-Treffzonen. Abgetrennte Teile als eigene Objekte mit Physik, Lebensdauer begrenzt (Leistungsbudget Liste P, Hordennacht ≥100 Zombies, Effekte einstellbar in Stufen).
+- Folgen im Spiel (Kriechen ohne Beine, Verhalten ohne Arm) mit Game Designer klären. Nicht vor PiP-Scopes und Rasterinventar.
+
+## S21 „Nanite-light“ für Wälder (Lord 11.12. 18:37, vorgemerkt „für später“)
+- Eigenbau in Godot, kein volles Nanite: automatische LODs je Baum (z. B. meshoptimizer), GPU-getriebene Instanzen mit Compute-Culling (Frustum + Verdeckung), Occlusion Culling und Impostors (Octahedral) für ferne Bäume.
+- Ziel: dichte Wälder bei 144 echten FPS ohne sichtbaren Verlust (Liste P, Bild unter 13,99 ms, 0 B je Bild, Messung nur im Release-Build am Lords PC). Qualität einstellbar in Stufen.
+- Zuständig später: Technical Artist, Welt, Leistungsprüfer. Nicht vor PiP-Scopes und Rasterinventar.
+
+## S22 Dynamisches, realistisch fließendes Blut (Lord 11.12. 18:46, vorgemerkt „für später“, erweitert 10f Absatz „Blut“)
+- Stand im Master: 10f beschreibt prozedurales Blut (Spritzer nach Schlagrichtung, Lachen unter Toten, Eintrocknen, Budget 256 Decals und 64 Lachen). Nicht beschrieben war das Fließverhalten; das kommt hier dazu.
+- Verhalten (Lords Vorgabe 6.12., VfxBloodFlow): Blut ist dickflüssig, fließt langsam, bleibt liegen, läuft an Wänden herab, tropft ab, bildet unten eine neue Lache und reagiert auf den Untergrund (Neigung, Material, Saugfähigkeit, Wasser/Regen verdünnt). Kein echtes Fluidsystem; Näherung per Shader, Decals und wenigen Tropfenpartikeln.
+- Leistung: gehört in das Gore-/Blutbudget nach 10f (0,8 ms GPU, 0,3 ms CPU, Liste P), Fließeffekte nur nah und sichtbar, sinken zuerst bei Knappheit; einstellbar in Stufen.
+- Zuständig später: VFX-Rolle mit Technical Artist und Leistungsprüfer. Nach PiP-Scopes und Rasterinventar.
+
+
+##### REIHE B (12.–13.12.2026)
 
 ## S19 Rabenmark-Lore verbindlich; einmalige Wahrzeichen und wiederholbare Gebäude (Lord 12.12.2026, FESTE REGEL)
 Lord 12.12.2026: „Die Lore muss an das Master gebunden werden. Bestimmte Gebäude sollte es nur einmalig geben, andere dürfen sich wiederholen, brauchen aber dann mehrere Variationen der Gebäude.“ Ergänzend 12.12.2026: „Dass wir alles von den Billboards abdecken.“ Ergänzt 01, 01a, 01d, 04d und S15 (Vielfalt der Zufallswelt).
@@ -2092,11 +2126,56 @@ Lord 13.12.2026: „Du solltest beim planen das 7 Days Block Raster beachten …
 - Es gibt **keine Spiel-Art ohne Lore-Anker mehr:** `School` (Plan 67) und `Prison` (Plan 69) sind durch Phase 4 belegt.
 - Die Phase-4-Lore (bb_71–bb_85) liegt bisher nur als Box-Datei vor (`/workspace/billboards_w3/LORE_ERGAENZUNG_BB71_85.md`) und ist **nicht** in `_billboards\LORE_FIRMEN_MARKEN.md` eingetragen [Offen: Lords Entscheidung]. Phase-4-Unstimmigkeiten (Adressen, Namen, Telefon-Doppelnummer 1924, Krähenau B47/L312, Rabenforst/Krähenau) stehen als [Offen] in `docs\poi_plaene\README.md` Punkt 9; die frühere Doppelnummer 05341-2400 ist durch Tageblatt-Abo 05341 / 2600 aufgelöst.
 
-----
+## S20 Animations- und Waffen-Stand (laufend gepflegt ab 12./13.12.2026)
+Laufendes Protokoll der Animations-, Handhaltungs- und Waffen-Arbeiten (Bot „Animationen“, Basis `origin/main` `8cef19bc`).
 
-# Master v19 – Nachtrag 13.12. (Grafik): Endgrafik-Stand, Boden-Ausbau v6c & Grafik-QS (S22)
+**a) Blasse-Haut-Diagnose im Release-Build (12.12.2026, 2560×1440, `_makarov_fix`).**
+- **Nebel ausgeschlossen:** Normal (ACES) und `LS_AUS=nebel` liefern identische Haut-sRGB-Werte (Makarov Ruhe: `225/199/182`).
+- **Tonemapping (`LS_AGX=1`) erklärt ca. 15 %:** dunkelt auf `190/165/150` (Makarov) bzw. `183/159/144` (Rohr) ab, bleibt aber entsättigter als die Textur (`~204/160/131`, B/R 0,79 statt 0,64). Restverdacht: `assets/waffen/viewmodel.gdshader`.
+- **Offen:** Makarov-Griffhaltung ist noch nicht abnahmefähig (Finger gestreckt, Daumen quer über Griff, Zeigefinger nicht am Abzug); Rohr zeigt plausible Schwungfaust, Ruhehand greift noch unterhalb des schwarzen Griffbands.
 
-Stand 13.12.2026. Gilt als Teil von `docs/LordSurvival_Master_v19.txt` (dort am Ende als „S22“ eingetragen). Die `.docx`-Fassung wurde am 13.12.2026 ebenfalls um S22 ergänzt (`.txt` und `.docx` aktualisiert). Hinweis zur Nummerierung: „S20“ (Animations- und Waffen-Stand, nur in der `.txt`-Fassung) und „S21“ (POI-Prefab-Format, Katalog und POI-Editor) sind bereits vergeben; dieser Grafik-Nachtrag wird daher als „S22“ geführt.
+**b) Branch `claude/makarov-schussbild` (Worktree `I:\LordSurvival\_makarov_fix`, ab `8cef19bc`).**
+- `Messstrecke.cs` löst bei Schusswaffen `Fire()` statt `Swing()` aus; `WeaponRig.cs` führt `SchussDauer()` (`max(0,1 s, Clip)` = 0,3 s bei Makarov), `SchussPhase` und `SchussClipAktiv` ein; `WaffenTest.cs` ergänzt `MakarovSchussbildTest` und behebt den deutschen Windows-Dezimalkomma-Fehler (`CultureInfo.InvariantCulture` für `Ego7AusDemBild`-Schlüssel in `NahkampfLeistungTest`).
+- **Einzel-Gesamtsuite (13.12.2026):** 259/261 bestanden, alle 48/48 Waffentests grün; die einzigen 2 Fehler (`POIs aus Blöcken`, `Alte Welten bleiben gleich`) sind vorbestehende Windows/Intel-Welthash-Abweichungen gegenüber der Linux-Xeon-Referenz vom 6.12. (identisch zu `_nachtlauf` auf `f0efcdce`, 11.12.).
+- **Status:** Lokaler Commit auf `claude/makarov-schussbild` am 13.12.2026 erfolgt (kein Push/Merge auf `main`).
+
+**c) Branch `claude/spitzhacke-ego-7dtd` (Worktree `I:\LordSurvival\_spitzhacke`, ab `8cef19bc`).**
+- Alle 10 Spitzhacken-Clips (`FP_PickaxeIron_*`, `FP_Pickaxe_*`) headless aus lokalem Archiv `common.bundle` exportiert; 5 `FP_PickaxeIron_*`-Clips in `game/assets/animation/ego7/ego_7d_1zu1_v21.glb` aufgenommen (jetzt 39 Clips, `FP_Axe_Hold` 0,0 Diff); `waffen.json` (`spitzhacke` `ego7`-Block, `dauer: 0.967`), `tools/animation/arm7/*`, `tools/animation/sieben/unity.py`, `docs/LIZENZEN.md` (ROT-Eintrag) und `LIESMICH.md` aktualisiert.
+- `LinkeHandStielTest` nach Korrektur grün (Ruhe 17 mm, Schlag-Median 25 mm); `NahkampfLeistungTest` inkl. der 3 Spitzhacken-S19-Ausnahmen (`FP_Pickaxe_Hold@ruhe`, `FP_Pickaxe_Fire@0.80`, `FP_Pickaxe_Fire@0.85`) grün.
+- **Einzel-Gesamtsuite (13.12.2026):** 259/261 bestanden, alle 48/48 Waffentests grün (dieselben 2 vorbestehenden Windows-Welthash-Tests).
+- **Status:** Lokaler Commit auf `claude/spitzhacke-ego-7dtd` am 13.12.2026 erfolgt (kein Push/Merge auf `main`); 2560×1440-Release-Build-Sichtprüfung der Spitzhacke läuft.
+
+## S21 POI-Prefab-Format, Katalog und POI-Editor (Lord 13.12.2026, Stufe 1 bis 3 umgesetzt)
+Lord 13.12.2026: Ein POI-Editor wie bei 7 Days to Die, damit die Bots Gebäude und Prefabs einfach erstellen können; Freigaben „Unbedingt, das klingt alles super“ (Stufe 1) und „Ja“ (Stufe 2); „das größte 7-Days-POI sollte unsere maximale Größe sein“.
+
+**a) Format `ls-poi` v1 (Stufe 1).**
+- Ein POI ist eine JSON-Textdatei und bildet `PoiBlocks.Plan` eins zu eins ab: örtliche Koordinaten (x/z ab 0, Haustür an +z, y = 0 = Fußboden `Plan.Yg`, Fundament bei y < 0), Blöcke über eine Palette mit stabilen Katalogschlüsseln (`Blocks.Find`, nie Ganzzahl-Ids) samt Lage `rot` 0–63, `BMat` und `Part`; Zellen als Ebenen-Raster (`ebenen`) und/oder Einzelzellen (`zellen`), dazu `extra`, `boden`, `schutt`, `tueren`, `kisten`, `schlaefer`, `props`, `kleinkram`, `deko`, `fassaden`, `flags`, `zustand`/`zustaende`.
+- Code: `game\src\World\Poi\PoiPrefab.cs` (`FromPlan`, `ToPlan`/`TryToPlan` mit Drehung auf jede Türseite, `ToJson`/`FromJson`, `SaveToFile`/`LoadFromFile`) und `PoiPrefabValidator.cs` (`ValidationReport` mit ok, fehler, warnungen, statistik; prüft Format, Version, Größe, Palette, Beutetabellen gegen `beute.json` und die Statik über `PoiBlocks.Settle`: im intakten Zustand darf keine Zelle entfallen).
+- Reine Zusatzdateien: `ls-gen-3.0` bleibt unverändert. Der Einbau von Prefabs in Welten (`PoiBlocks.Kinds`) ist erst ab `ls-gen-3.1` vorgesehen und mit dem POI-Designer abzustimmen [Offen: Lords Freigabe].
+
+**b) Größengrenze aus 7 Days to Die V2.6 (Messung 13.12.2026).**
+- Alle `.tts`-Köpfe unter `Data\Prefabs` wurden nur lesend vermessen (844 POIs, 58 RWG-Tiles, 97 Test-Prefabs). Größte Grundfläche: `desert_town_blk_01` mit 150 × 161 (Stadtblock); größte Einzelgebäude höchstens 100 × 100 (`factory_01`/`factory_02`, `hospital_01`); höchstes POI `skyscraper_01` mit 108 Blöcken; RWG-Tiles 150 × 150, Höhe bis 44.
+- Festgelegt (`PoiPrefab`): **MaxWidth 192, MaxDepth 192, MaxHeight 128**, dazu **MaxBelow 32** Zellen unter y = 0.
+
+**c) Planverknüpfung (Stufe 2, optional im selben `ls-poi` v1).**
+- `planDatei` (z. B. `docs/poi_plaene/02_birkenhof.md`), `einmalig` (S19: einmaliges Wahrzeichen oder wiederholbares Gebäude), `werbetafeln` (`bb_01`–`bb_85`) und `tags`. Ohne Angabe bleibt das JSON unverändert; der Prüfer warnt nur (Pfad mit `..` oder absolut, falsches `bb_XX`, doppelte Einträge).
+
+**d) Werkzeuge (Stufe 2).**
+- `--poi-katalog [out.json]` (Standard `docs\poi_katalog.json`) schreibt einen lebenden Katalog aus Code und Daten: Grenzen, Kategorien, 2357 Formen, 11 Baustoffe, 13 Teile, 29 Beutetabellen, Deko (21 Namen, 109 Teile, 42 Möbel) und den Index der 78 Pläne mit Titel und Werbetafeln (alle 85 vergeben). Code: `PoiKatalog.cs`, `PoiCli.cs`.
+- `--poi-pruefen <datei> [--bericht out.json] [--json]` prüft ein Prefab ohne Szene; Exit-Code 0 = gültig, 1 = Fehler im Prefab, 2 = Aufruf- oder Dateifehler.
+- `LS_POI_DATEI=<datei>` (optional `LS_POI_ZUSTAND=Intakt|Zerstoert|Ruine`) lässt `PoiVorschau` ein Prefab statt eines Generator-POIs bauen (`PoiVorschauDatei.cs`, 1,80-m-Figur, `LS_POI_SCHNITT` gilt); `LS_POI=…` bleibt unverändert. Dafür ist `PoiBlocks.Build` in `Build` und `BuildPlan` geteilt (gleiches Verhalten). Alle drei Zustände bauen headless fehlerfrei.
+- Eingriffe in bestehende Dateien: je eine Zeile in `Main.cs` (`PoiCli.Handle`), `PoiVorschau.cs` und `TestRunner.cs`, dazu die Teilung in `PoiBlocks.cs`.
+
+**e) Tests und Stand (13.12.2026).**
+- `PoiPrefabTest` (9 Prüfungen): Rundlauf Plan → JSON → Plan für 20 echte Entwürfe (Musterhaus, Bauernhaus) verlustfrei (größte Abweichung 2·10⁻⁶ m), Drehung über alle vier Türseiten, 14 Ablehnungsfälle, Planverknüpfung, Katalogzählungen, CLI-Exit-Codes. Lauf mit `LS_TEST=PoiPrefabTest`: 34/34 bestanden (inkl. 3 Editor-Tests und 1 Test zur Einbindung ins Hauptmenü). Die volle Suite und `--smoke` wurden dafür nicht neu abgeschlossen; „POIs aus Blöcken“ (Hash) gehört zu den vorbestehenden Windows/Intel-Abweichungen (siehe S20 b).
+
+**f) Nachschlagen und Roadmap.**
+- Doku: `docs\POI_PREFAB_FORMAT.md`; Katalog: `docs\poi_katalog.json` (nach Änderungen an Formen, Beutetabellen oder Plänen mit `--poi-katalog` neu erzeugen).
+- Stufe 3 (umgesetzt 13.12.2026): `game\scenes\poi_editor.tscn` mit `game\src\Tools\PoiEditor\`: `PoiEditorState.cs` (Modell ohne Oberfläche: Setzen/Entfernen, Boden, Türen, Kisten, Schläfer, Deko, Pipette, R/H/N, Rückgängig/Wiederholen bis 50 Schritte, Neu aus Plan, Export eines Generator-POIs, Live-Prüfung mit Zellen ohne Halt), `PoiEditorView3D.cs` (echte Spielformen `Blocks.Mesh` und Materialien `Art.BlockMaterial`, Raster, Umriss, Türpfeil +z, 1,80-m-Figur, Marker, Geistervorschau, Y-Schnitt, Zustandsvorschau Intakt/Zerstoert/Ruine), `PoiEditorScene.cs` (Werkzeugleiste, Katalog links, Metadaten mit Plantext und Prüfung rechts).
+- Start: `tools\poi_editor.ps1 [-Datei x.lspoi.json] [-NoBuild]` oder `Godot --path game -- --poi-editor [datei]` (eine Zeile in `Main.cs`); `LS_POI_EDITOR_SMOKE=1` baut Szene, Oberfläche und ein Bild (Rauchtest, Exit 0). Tasten: Links setzen, Rechts/X/Entf entfernen, Mitte Pipette, R/H/N, Strg+Z/Y/S/O, Bild auf/ab Y-Schnitt, rechte Maus + WASD/Q/E Kamera.
+- Fest im Spiel (13.12.2026, Lord: „Der sollte fest ins Spiel mit eingebaut werden, mit einem Menü dort zum starten“): Im Hauptmenü öffnet der bisher gesperrte Eintrag „Editoren“ ein Untermenü mit „POI-Editor“ (Gebäude als POI-Prefab bauen, prüfen und speichern) und „Karteneditor · kommt später“. „POI-Editor“ wechselt in res://scenes/poi_editor.tscn (Maus sichtbar, LS_POI_EDITOR_DATEI geleert, Start als leeres POI). Im Editor führt der Knopf „Hauptmenü“ in der Werkzeugleiste oder Esc zurück in die Startszene aus project.godot (application/run/main_scene, res://scenes/Main.tscn). Bei ungespeicherten Änderungen fragt ein Dialog „Speichern und zurück“ / „Ohne Speichern zurück“ / „Abbrechen“; als ungespeichert gelten Bausteine (Dirty) sowie geänderte Metadaten und Größe. Wurde der Editor per --poi-editor bzw. tools\poi_editor.ps1 gestartet, führt „Hauptmenü“ ebenfalls ins Hauptmenü; damit Main._Ready nicht sofort wieder den Editor öffnet, wird --poi-editor für diesen Rückweg einmal übersprungen (PoiEditorScene.ZurueckZumHauptmenue). Code: game\src\UI\Menu\MainMenu.cs (ShowEditors), game\src\Tools\PoiEditor\PoiEditorScene.cs. Prüfung: dotnet build 0 Fehler; LS_TEST=PoiPrefabTest 34/34 bestanden (neuer Test für Menüeintrag, Rückweg und Hauptmenü-Szene); LS_POI_EDITOR_SMOKE=1 Exit 0, stderr leer.
+- Erweiterbarkeit: neue Blöcke, Deko, Texturen/Baustoffe, Beutetabellen und Pläne werden ohne Editor-Anpassung automatisch geladen (`Blocks.All`/`Blocks.Categories`, `BMat` mit `Art.BlockMaterial`, `PoiBlocks.Part`, `LootData`, Möbel `m:` und Deko-Teile `dm:` über `PoiKatalog`, Deko-Grundarten aus `PoiPrefabValidator.DekoPrefixes`, `docs/poi_plaene/*.md`).
+- [Offen] Einbau von Prefabs in `ls-gen-3.1`-Welten nach Lords Freigabe.
 
 ## S22 Endgrafik-Stand, Boden-Ausbau v6c & Grafik-QS 13.12.2026
 Stand 13.12.2026 (laufend gepflegt). Hinweis zur Nummerierung: „S20“ (Animations- und Waffen-Stand) und „S21“ (POI-Prefab-Format, Katalog und POI-Editor) sind bereits vergeben; dieser Grafik-Nachtrag wird daher als „S22“ geführt.
@@ -2128,8 +2207,6 @@ Stand 13.12.2026 (laufend gepflegt). Hinweis zur Nummerierung: „S20“ (Animat
 **e) `origin/claude/endgrafik-licht` (`8e3e2fc9`, Worktree `F:\pruef_licht`) — IN ARBEIT (2 P2-Fixes & Messlauf laufen).**
 - 5 neue `EndgrafikTest`-Tests und `LS_AUS`-Schalter grün.
 - Offene Punkte aus QS: (1) dunkles, rauchiges Horizont-Dunstband um 08:00 Uhr, (2) Abendlicht 18:54 zu beige-grau und Mittag 12:00 um −14 % dunkler, (3) offener 1440p-GPU-Messlauf (Liste P). Nach Abschluss werden die finalen Messwerte hier ergänzt.
-
-----
 
 # Master v19 – Nachtrag 13.12. (Lord): Tankstelle – Bau- und Qualitätsregeln, Lore-Marken, Asset-Stand und offene Lücken (S23)
 
@@ -2196,10 +2273,70 @@ Lord 13.12.2026: „Halte auch gerne das alles im master Dokumente fest! Und erg
 **j) Pflege des Masters.**
 - Neue Projektentscheidungen, Bauregeln, Asset-Standards, Meilensteine und offene Asset-Lücken werden ohne erneute Aufforderung als Nachtrag im Master (`docs/LordSurvival_Master_v19.txt` und `docs/nachtraege/`) festgehalten; bisheriger Inhalt bleibt unverändert erhalten.
 
-----
 
-## S21 POI-Prefab-Format, Katalog und POI-Editor (Verweis)
-Der Text von S21 steht als eigene Datei `docs/POI_PREFAB_FORMAT.md` (Format ls-poi v1, Stand 13.12.2026, Größengrenze aus 7 Days gemessen). Gilt als S21.
+##### REIHE C (15.–16.12.2026)
 
-## S20 Animations- und Waffen-Stand (13.12.2026) – **nicht auffindbar**
-S20 soll nur in einer älteren txt-Fassung gestanden haben. Weder Master-Datei noch nachtraege-Ordner auf dem PC enthalten den Text. **[offen]** Lord oder Ober-QS müssen sagen, wo S20 liegt; nichts dazu erfunden.
+- Lord 10.12. 13:20 (Kamin-Freigabe beanstandet): Abstand jeder Öffnung inkl. Laden zu Kamin/Sockel/Anbau ≥ 1 volle Blockzelle freie Wand; Kamin ohne sichtbar versetzte Stufen (zweistufig = P1). Messwert im Bild Pflicht.
+
+## S20 Werkzeug- und Technikentscheidungen (Lord 15.12. 08:52 „Ja, aber alles andere was für uns etwas wäre auch“)
+- Physik: Jolt bleibt (in Godot 4.7 eingebaut). Ragdolls nur für die nächsten Zombies mit Obergrenze; Trümmer mit Schlafmodus; die Horde läuft ohne Physikkörper.
+- Wegfindung: Horden-Wegfindung als gemeinsames Flussfeld auf dem Blockraster statt Navmesh (Kap. KI/Weg bleibt, Umsetzung Gegner-KI).
+- Asset-Pipeline: gltfpack/meshoptimizer (MIT) für Möbel- und POI-GLBs (TA, nach Stufe 6 R2, mit Vorher/Nachher Dreiecke/VRAM/Bild, Eintrag LIZENZEN.md); Impostor für Bäume (seit Stufe 5, Erweiterung Fichten/Rotbuche, Schalter in GRAFIKOPTIONEN); Material Maker als Texturwerkzeug (Block-Bauer).
+- VFX: Effekseer nur als Editor; Effekte als Bildfolgen für unser VFX-System, kein Laufzeit-Plugin. Animation: Mixamo-Retarget/IK nur mit Godot-Bordmitteln (Lizenz je Clip in LIZENZEN.md prüfen).
+- Abgelehnt: Terrain3D, Voxel Tools (für W7 Höhlen später GDExtension-Probe), Roh-Recast, Motion Matching, eigene Engine. Alles Genannte gratis (MIT/zlib).
+- Prüfung: Ober-QS prüft jede Umsetzung nach Liste P (Ragdoll-Obergrenze, Schlafmodus, Flussfeld ≤ Budget, Horde 100+ ohne Physikkörper) und Liste Z (Kapitel+Zitat).
+
+## S20b Werkzeug-Nachtrag (Lord 15.12. 08:54 „Auch was für Fahrzeuge, Animation etc. … absolut alles was uns nutzen kann“)
+- Übernommen: Godot-IK (TwoBoneIK3D, FABRIK3D, LookAt, ab 4.6), SpringBoneSimulator3D, Mixamo-Retarget mit Bordmitteln, OpenVAT (Blender, GPL, nur Werkzeug, Ergebnis eigen), Shader-Vorkompilieren (Leistungsprüfer), Asset-Werkzeuge Auto-Kollision/Goblend/Instant Meshes/License Manager (Asset-Verteiler), Godot-AdvancedVehicle als Vorlage (Fahrrad-Thread), Tracy/RenderDoc (Leistungsprüfer), FSR 2 (Endgrafik, als Option).
+- Später vorgemerkt: LimboAI (Tiere/Händler/Banditen), Steamworks.NET/GodotSteam (Koop-Lobby; Koop sonst Godot-ENet), Shift Advanced Vehicle Physics (Autos), Verdeckungs-Culling in Städten neu messen, DLSS/XeSS über Streamline, Voxel Tools für W7.
+- Abgelehnt: Mesh-Slicer zur Laufzeit, netfox, Beehave, friflo ECS, ProtonScatter/Spatial Gardener, Lua-Modding.
+- Prüfung: jede Übernahme mit Lizenzzeile (Liste Z/LIZENZEN.md, Eingaben und Werkzeug getrennt), Messung nach Liste P; GPL-Werkzeuge (OpenVAT) nur als Werkzeug, nie ins Spiel.
+
+## S21 Lampen (Lord 15.12. 09:04, FESTE REGEL)
+- Lampenschirme und -gläser sind durchsichtig, leicht verschmutzt (Staub/Fliegenschmutz, kein undurchsichtiges Weiß); im Inneren sind Birne bzw. Röhre, Fassung und Kabel sichtbar. Die Lampen leuchten (Lichtquelle, Hohlraumregel/Fülllicht und Liste P beachten) und brauchen später Strom (Stromsystem vormerken: Leitungen/Generator/Schalter; bis dahin Zustand „Strom an/aus“ als Datenfeld je Lampe, nicht fest verdrahtet).
+- Prüfung (Bild-QS + Block/Asset-Prüfung): jede neue Lampe/Leuchte (Decke, Wand, Steh-, Tisch-, Straßen-, Neonröhren) mit Nahbild: Schirm durchscheinend, Birne/Röhre erkennbar, leichter Schmutz, kein weiß ausgebrannter Körper; fehlende Durchsicht/Birne = P1. Leuchten auch im Dunkeln mit Licht prüfen (Lichtkegel, Blendung, Schatten ≥35 %-Regel).
+- Umsetzung: Block-Bauer rüstet die bestehenden Leuchten nach; Stromsystem als Vormerkung in der Roadmap (Game Designer).
+
+## S22 Stromsystem aus Undead Legacy, Strom für Tore (Lord 15.12. 09:06, FESTE REGEL, ergänzt S21)
+- Das Stromsystem wird aus Undead Legacy übernommen (Rangfolge Lord > UL > 7 Days): Generatoren, Leitungen, Schalter, Verbraucher, für ALLES (Lampen S21, Stationen, Geräte, Tore). Regeln und Werte aus UL, nicht kopieren (eigene Umsetzung, eigene Grafiken, Master 12a „Dateien aus UL nicht übernehmen“).
+- Türen und Tore aus Stahl oder sehr dick und schwer funktionieren nur mit Strom: Rolltore, Hallentore, Stahltüren, Tresor-/Bunkertüren. Diese Gebäude-/Blockteile tragen einen Marker „braucht Strom“ (Datenfeld) und lassen sich ohne Strom nicht öffnen/schließen (Notöffnung/Aufbrechen später per Regel). Gewöhnliche Holztüren und leichte Tore bleiben ohne Strom.
+- Prüfung: Marker je betroffenem Block/Tor im QS_CHECK der Block-/POI-Abgabe (Zeile Zitat S22), Verhalten im Test (ohne Strom zu, mit Strom auf), Liste P für Leitungsnetz (Flussfeld/Graph, keine Bildkosten). Fehlt der Marker bei Stahl-/Rolltoren neuer Abgaben = P1. Umsetzung des Netzes: Game Designer/Code (Stromsystem), Block-Bauer setzt Marker bei den bestehenden Toren.
+
+- Lord 15.12. 09:06 Ergänzung: Strom gilt auch für Fallen, Geschütztürme und alle Verteidigungsanlagen, die in Undead Legacy Strom brauchen (Marker „braucht Strom“ wie bei Toren; ohne Strom inaktiv). Umsetzung des Stromsystems später auf Lords Wort.
+
+## S23 Geschütztürme (Lord 15.12. 09:07, FESTE REGEL, ergänzt S22)
+- Geschütztürme bekommen alle Eigenschaften aus 7 Days: Munitionsinventar (Munition einlegen/entnehmen, Anzeige), Stromanschluss (S22, ohne Strom inaktiv), Einstellungen (Ziele, Reichweite, Feuermodus, Freund/Feind nach 7-Days-Muster), Kamera-Vorschau zum Ausrichten, Besitz/Bedienung, Schaden und Reparatur. Wo Undead Legacy abweicht, hat UL Vorrang (Rangfolge Lord > UL > 7 Days).
+- Prüfung: je Eigenschaft ein Test (Munition verbraucht und nachfüllbar, ohne Strom/Munition kein Schuss, Einstellungen wirken, Vorschau-Kamera nur beim Ausrichten, Speichern/Laden), Liste G-Wirkung (Treffer bis Hp/Kill über Spielweg), Liste P (mehrere Türme + Horde 100+). QS_CHECK mit Zitat S23 und 7-Days-/UL-Vergleichsbild der Bedienung. Umsetzung später auf Lords Wort.
+
+NACHTRAG S24 – Leitziel Projektfinale (Lord 15.12.2026 22:04 Berlin)
+Fürs spätere Finale des Projektes soll das Spielgefühl ziemlich genau 1:1 sein wie 7 Days to Die + Undead Legacy + Lords Änderungen. Rangfolge wie bisher: Lord > Undead Legacy > 7 Days > Rest. Leitziel für alle Entscheidungen und Prüfmaßstab der QS: Bei Zweifel gilt das Verhalten von 7 Days bzw. Undead Legacy (Werte, Abläufe, Rückmeldungen, Tempo, Haptik), Abweichungen nur auf Lords Wunsch und als Nachtrag.
+S24 Präzisierung (Lord 15.12.2026 22:06 Berlin): Das Leitziel gilt für ALLES: Spielgefühl, UI, Crafting, Abläufe. Die Optik ist wie besprochen realistischer und besser als 7 Days. Maßstab: Lord will das Projekt spielen und denken, es ist 7 Days + Undead Legacy.
+
+NACHTRAG S25 – Gegenstände frei platzieren (Lord 16.12.2026 11:51 Berlin: "sowas bitte auch eintragen, als Funktion")
+Lord beschreibt eine 7-Days-Mod als Vorbild. Nachbauen (nicht kopieren), Umsetzung später durch Spiel-Thread/Game Designer; Rangfolge Lord > Undead Legacy > 7 Days. Funktion:
+1. Man hält einen Gegenstand (Essen, Getränk, Waffe, Buch, Werkzeug, alles, was kein Block ist), drückt F2: eine durchsichtige Vorschau folgt dem Blick. Linksklick oder E stellt EINEN ab, Strg + Linksklick den ganzen Stapel.
+2. Beim Platzieren: Mausrad/R dreht, F spiegelt, Strg + Mausrad skaliert (30 % bis 250 %), Rechtsklick/Esc/F2 beendet.
+3. Echte Teller-/Getränkemodelle: 37 Modelle decken alle Vanilla-Speisen und -Getränke; Essen aus anderen Mods behält sein eigenes Modell.
+4. Sitzt auf der echten Fläche: Tischplatten, Theken, Regale, Halbblöcke, Raster 1/8 Block; Blick auf eine Wand = Gegenstand aufhängen.
+5. Stapeln: Tasse auf platziertem Buch; wird das untere weggenommen, rutscht das obere herunter. Hohle Theken: Gegenstände auf den Rand, nicht über das Loch.
+6. E auf einen platzierten Gegenstand nimmt ihn zurück (gleiche Qualität, Mods, Haltbarkeit, Anzahl).
+7. Platzierte Gegenstände despawnen nie, haben keine Physik, Landclaims werden respektiert. F2 halten öffnet das Einstellungsfenster.
+Prüfregel: Spielnachweis (Liste W) Pflicht; QS_CHECK nennt den Vergleich zum Vorbild; 0 B je Bild, Speichern/Laden der Platzierungen, keine Physikkörper.
+
+NACHTRAG S26 (Lord 16.12. 10:52): Waffen-Teile-Baukasten, Lackieren und Anpassungsbildschirm für ALLE Waffen
+Vorbild: eine 7-Days-Mod (Waffenfamilie mit Baukasten). Nachbauen, nicht kopieren: eigene Namen, eigene Gestaltung passend zur Undead-Legacy-UI. Umsetzung später (Waffen-Thread, UI-Thread, Game Designer); jetzt nur eintragen, nichts wecken.
+1. Gilt für alle möglichen Waffen (Gewehre, Pistolen, Schrotflinten, MGs, später auch Nahkampf wo sinnvoll), nicht nur eine Familie. Erste Ausbaustufe: Sturmgewehrfamilie (AR-15/AR-10-Bauart, rund 10 Modelle, Typen eigene Namen).
+2. Teile-Baukasten: je Waffe Teilegruppen (Gehäuse/Receiver, Läufe, Handschutze, Schäfte, Pistolengriffe usw.; Richtwert 53 Teile je Familie, 11 Läufe, 13 Handschutze, 12 Schäfte, 12 Griffe). Alle Schäfte/Griffe passen an alle Waffen der Familie; Unpassendes wird nicht angeboten.
+3. Werte je Teil: Lauflänge, Gewicht, Griff usw. wirken auf Schaden, Reichweite, Rückstoß, Streuung, Handling; Anzeige in der Werte-Tafel (Schaden, Magazin, Kadenz, Reichweite, Haltbarkeit).
+4. Vordergriffe mit eigener Haltung (Unterarm folgt dem Handgelenk auf den Spielerarmen) und Rückstoßminderung (Richtwerte −20 bis −30 %). Echte Visiere (Tragegriff, Klappvisier; Optik verdeckt Korn). Aufsätze/Anbauteile.
+5. Lackieren je Teil: 3 Farben, Muster, Oberfläche, Mustergröße, -winkel, Verschleiß; Kopieren auf andere Teile; Farben/Muster/Oberflächen aus dem Crafting-Core-Vorbild nachgebaut.
+6. Anpassungsbildschirm: Reiter Anbauteile / Lackieren / Bauen / Klassische Ansicht; drehbares 3D-Modell mit Teilbeschriftungen; Anbauteile per Slot durchschalten (nur Passendes aus dem Rucksack, Abgebautes zurück in den Rucksack); Leuchtpunktfarbe; Werte-Tafel. Stil wie unsere UL-UI.
+7. Eigenes Handling je Familie (Halte-/Nachladeanimationen), Schussklang je Lauflänge, ausgeworfene Hülsen mit untergrundabhängigem Aufprallklang (Hülsen brauchen eigenen Master-Text, bisher ohne).
+8. Freischaltung über Crafting-Stufe (Maschinengewehre ab Stufe 26, Qualitätsstufen bis 60, Spezialmodell BR-20 ab 61); Herstellung an der Waffenwerkbank.
+Prüfregel: Liste Z (Master-Zitat), Spielnachweis (Liste W: Teile im Spiel tauschen, Werte ändern sich, Lackierung sichtbar am Modell im Spiel), 0 B je Bild, Speichern/Laden der Konfiguration, Lizenz je Modell. Mindestqualität 9–10.
+
+NACHTRAG S27 (Lord 16.12. 11:43–12:28, vorgemerkt, Umsetzung später): P24, Fahrzeugphysik-Leitfaden, Rock-Crawler
+1. Paket P24 Militär-/Einsatz-Einrichtung (Lord 11:43–11:45): Bildtafeln eines Militär-Mods nur als Anregung (nachbauen, nicht kopieren), mit Zivil-Varianten (Polizei, Feuerwehr). Funktionsblöcke je Art: animiert, Container, Werkbank, Anzeige-Container (Waffenständer zeigen eingelagerte Waffen in 3D). Eintrag in FEHLLISTE_MASTER §10 und BLOCKBEDARF_GESAMT mit Spalte „Funktion“. Gilt für Planer, Block-Bauer und Gebäude-Bauer; gebaut wird nach Tankstelle/Werkstatt. Prüfung: Spielnachweis (Liste W) je Funktionsblock (Container nimmt Gegenstände auf, Werkbank stellt her, Waffenständer zeigt die eingelagerte Waffe im Spiel).
+2. Fahrzeugphysik-Leitfaden (Lord 12:04): https://vehicle-fundamentals.prototypeeverything.com/ (auch llms-full.txt) als Grundlage der SnowRunner-artigen Fahrphysik: Raycast-Federung, Reifenschlupf, Ackermann, Antriebsstrang, Bremsen, ABS/Traktionskontrolle. Code-Snippets stehen unter MIT-0 und sind nutzbar (Lizenzzeile in docs/LIZENZEN.md), der Doku-Text wird nicht kopiert. Abgleich mit VierradPhysik.cs bei Wiederaufnahme der Fahrzeuge. Ergänzt Kap. 11 (Terrain-Verformung, Festfahren). Prüfung: Fahrversuch im Spiel, Liste P (0 B je Bild).
+3. Rock-Crawler (Lord 12:28): fahrbares Geländefahrzeug, gebaut im Blender-Skript-Thread (Quellen/Werkzeuge zuerst prüfen, Liste Quellenprüfung); BlenderMCP (Addon + MCP-Server) vorerst nicht, höchstens später ausprobieren. Muss wie die anderen Fahrzeuge Spielnachweis haben (Einsteigen, Fahren, Hände am Lenkrad, Speichern), Lizenz je Modell, Mindestqualität 9–10.
+
