@@ -1,10 +1,10 @@
 """P52 MUSTER Sturz-Bloecke je Material (Master v19 Kap. 04d/13d). Noch nicht ausgerollt: nicht im Index, Spielcode unveraendert.
 Block w x 1 x 1 m (w = Fensterbreite wie p25/p46), Ursprung unten Mitte, Front +Z, alles in der Zelle. Unten 0,25 m Sturz,
 darueber Wand im Slot ls_laibung_putz (das Spiel belegt ihn mit dem Nachbar-Wandmaterial), innen Innenputz.
-klinker = Grenadierschicht (12 Steine je m) auf Stahlwinkel; beton = Fertigteilsturz; stahlbeton = Ortbeton mit Brettschalung und Tropfnut.
-Texturen: ambientCG Bricks097 und Poly Haven concrete_wall_006 / concrete_layers_02 (alle CC0), Alterung und Rost selbst gerechnet.
+klinker = Grenadierschicht (13 Steine je m, Einzelsteine) auf duenner Stahlwinkelkante, Auflager in eigenen Nachbarbloecken; beton = Fertigteilsturz; stahlbeton = Ortbeton mit Brettschalung und Tropfnut.
+Texturen: Klinker-Steinpool der Wand (ambientCG, steinpool_cc0.json) und Poly Haven concrete_wall_006 / concrete_layers_02 (alle CC0), Alterung und Rost selbst gerechnet.
 Aufruf: python p52_sturz_muster.py <ausgabeordner>"""
-import io, math, os, sys, zlib
+import io, json, math, os, sys, zlib
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -272,113 +272,242 @@ def beton_sturz(art, w, zust):
 
 
 # ------------------------------------------------------------------ Klinker-Grenadiersturz
-_ziegel = []
+# Einzelsteine aus dem Steinpool der Klinkerwand (steinpool_cc0.json), Grenadier etwas dunkler. Fuge 10 mm, 12 mm tief, Fase 5 mm.
+PRO_M = 13                              # Grenadiere je Meter (Stein 67 mm + Fuge 10 mm)
+TEIL = 1.0 / PRO_M
+AUF = 2 * TEIL                          # Auflager: 2 Steine = 15,4 cm in die Laibung (liegt im Nachbarblock)
+FUGE_G = 0.010
+ZF, ZM, ZH = 0.5, 0.488, 0.385          # Steinvorderseite, Fugenmoertel, Steinrueckseite
+Y0 = 0.007                              # Steine liegen auf der 6-mm-Kante des Winkels
+CH = 0.005
+_pool = []
 
 
-def ziegelbilder():
-    """6 hochkant gestellte Steine aus Bricks097 (ambientCG, CC0) als Streifen 6 x (80 x 256)."""
-    if not _ziegel:
-        boxen = C.ziegel_steine("Bricks097", 12)
-        im = Image.open(C.ROOT + "Bricks097/Bricks097_1K-JPG_Color.jpg").convert("RGB")
-        for i in range(6):
-            x, y, w, h = boxen[(i * 2 + 1) % len(boxen)]
-            t = im.crop((x, y, x + w, y + h)).resize((256, 80), Image.LANCZOS).rotate(90, expand=True)
-            _ziegel.append(np.asarray(t, np.float32))
-    return _ziegel
+def steinpool():
+    """Kacheln (Albedo 80 x 256, hochkant) aller Steine des Wandpools; Faerbung wie cc0mat.crop_mat, ohne 'dunkel'."""
+    if not _pool:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "steinpool_cc0.json"), encoding="utf-8") as f:
+            U = json.load(f)
+        for q in U["quellen"]:
+            if q["gruppe"] == "dunkel":
+                continue
+            pre = C.ROOT + q["mid"] + "/" + q["mid"] + "_1K-JPG_"
+            for k, bx in enumerate(q["boxen_xywh_1k"]):
+                m = C.crop_mat("Bricks097", tuple(bx) + (pre,), "ls_klinker_pool_%s_%d" % (q["mid"], k), 0.24, tint=tuple(q["tints"][k % len(q["tints"])]))
+                t = Image.open(io.BytesIO(m.custom[0])).convert("RGB").rotate(90, expand=True)
+                _pool.append(np.asarray(t, np.float32))
+    return _pool
 
 
-def klinker_atlas(n, zust):
-    """n Steine nebeneinander, je 96 x 256 (Front) und darunter 96 x 384 (Unterseite)."""
-    bilder = ziegelbilder(); r = rng_("klinker", n, zust)
-    alb = np.zeros((640, 96 * n, 3), np.float32)
-    wahl = r.integers(0, len(bilder), n)
+def kl(a, b, key):
+    return np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize(key, Image.LANCZOS), np.float32)
+
+
+def klinker_atlas(n, zust, key):
+    """n Steine nebeneinander, je 80 x 288 (Front) und darunter 80 x 136 (Unterseite). Ausbluehungen nur als schmale Laeufer unter den Fugen."""
+    pool = steinpool(); r = rng_("klinker", key, zust)
+    BW, FH, UH = 80, 288, 136
+    alb = np.zeros((FH + UH, BW * n, 3), np.float32)
+    wahl = r.permutation(len(pool))
     for i in range(n):
-        ton = r.uniform(0.82, 1.14)
-        a = bilder[wahl[i]] * (0.80, 0.60, 0.53) * ton
-        if r.random() < 0.18:
-            a = a * (0.62, 0.64, 0.72)                                   # ueberbrannter Stein
-        if r.random() < 0.5:
-            a = a[::-1]
-        a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((96, 640), Image.LANCZOS), np.float32)
-        a[:256] = np.asarray(Image.fromarray(a.astype(np.uint8)).resize((96, 256), Image.LANCZOS), np.float32)
-        alb[:, i * 96:(i + 1) * 96] = a
-    hoehe = alb.mean(2) / 255.0 * 3.0
-    front = altern(alb[:256], zust, "kl%d%s" % (n, zust))
-    for i in range(int(n / 4) + 1):                                      # Rost zieht vom Winkel in die Steine hoch
-        front = laeufer(front[::-1], r.uniform(0, 96 * n), 0, r.uniform(8, 20), r.uniform(20, 55) * (1 if zust == "heil" else 2.2), ROST, 0.25 if zust == "heil" else 0.4, "kr", n, zust, i)[::-1]
-    alb[:256] = front
-    u = mix(alb[256:], SCHMUTZ, np.clip(rauschen(384, 96 * n, 60, "ku", n, zust) - 0.3, 0, 1) * 0.9 + 0.2)
-    u = mix(u, ROST, np.clip(1 - np.mgrid[0:384, 0:96 * n][0] / (60.0 if zust == "heil" else 170.0), 0, 1) * rauschen(384, 96 * n, 17, "kur", n) * 1.1)
-    alb[256:] = u
-    return material("ls_sturz_klinker_%d_%s" % (n, zust), alb, hoehe, 0.85)
+        ton = r.uniform(0.76, 0.94) * (0.78 if r.random() < 0.12 else 1.0)
+        f = pool[wahl[i % len(pool)]]
+        u = pool[wahl[(i + n) % len(pool)]]
+        alb[:FH, i * BW:(i + 1) * BW] = kl(f[::-1] if r.random() < 0.5 else f, None, (BW, FH)) * ton
+        alb[FH:, i * BW:(i + 1) * BW] = kl(u[40:160], None, (BW, UH)) * ton * 0.9
+    korn = rauschen(FH + UH, BW * n, 3, key, "korn")
+    alb *= (0.9 + 0.2 * korn)[..., None]
+    W = BW * n
+    front = alb[:FH]
+    for i in range(n):                                        # Schmutz am Fugenrand jedes Steins
+        yy, xx = np.mgrid[0:FH, 0:BW].astype(np.float32)
+        rand = np.clip(1 - np.minimum(np.minimum(xx, BW - 1 - xx), np.minimum(yy, FH - 1 - yy)) / 11.0, 0, 1)
+        front[:, i * BW:(i + 1) * BW] = mix(front[:, i * BW:(i + 1) * BW], SCHMUTZ, rand * (0.35 if zust == "heil" else 0.55) * rauschen(FH, BW, 7, key, "rd", i))
+    for i in range(int(n / 4) + 1):                           # duenne Dreckfahnen von der oberen Lagerfuge
+        front = laeufer(front, r.uniform(0, W), 0, r.uniform(4, 9), r.uniform(60, 210), SCHMUTZ, 0.45 if zust == "heil" else 0.65, key, "d", i)
+    if zust != "heil":                                        # wenige, schmale Kalklaeufer: beginnen unter einer Stossfuge oben
+        anz = max(1, round(n / 5.0)) if zust == "verwittert" else max(1, round(n / 7.0))
+        for i, fu in enumerate(r.choice(np.arange(1, n), anz, replace=False)):
+            x = fu * BW + r.uniform(-7, 7)
+            front = laeufer(front, x, 0, r.uniform(4, 8), r.uniform(110, 250), SALZ, r.uniform(0.7, 0.95), key, "s", i)
+            front = laeufer(front, x + r.uniform(-9, 9), 0, r.uniform(2, 3.5), r.uniform(50, 140), SALZ, 0.7, key, "s2", i)
+        moos = np.clip((rauschen(FH, W, 18, key, "moos") - 0.66) * 4, 0, 1) * np.clip(1 - np.mgrid[0:FH, 0:W][0] / 40.0, 0, 1)
+        front = mix(front, MOOS, moos * 0.8)
+    for i in range(int(n / 5) + 1):                           # Rost zieht vom Winkel wenig in die Steine
+        front = laeufer(front[::-1], r.uniform(0, W), 0, r.uniform(6, 14), r.uniform(10, 26) * (1 if zust == "heil" else 2.2), ROST, 0.3 if zust == "heil" else 0.5, key, "kr", i)[::-1]
+    alb[:FH] = front
+    u = mix(alb[FH:], SCHMUTZ, np.clip(rauschen(UH, W, 40, key, "ku") - 0.35, 0, 1) * 0.8 + 0.08)
+    u = mix(u, ROST, np.clip(1 - np.mgrid[0:UH, 0:W][0] / (22.0 if zust == "heil" else 50.0), 0, 1) * rauschen(UH, W, 11, key, "kur"))
+    alb[FH:] = u
+    return material("ls_sturz_klinker_%s_%s" % (key, zust), alb, alb.mean(2) / 255.0 * 2.2 + korn * 0.8, 0.85)
 
 
 def moertel(zust):
-    a = np.ones((256, 512, 3), np.float32) * np.array((104, 97, 84), np.float32)
+    a = np.ones((256, 512, 3), np.float32) * np.array((116, 108, 96), np.float32)      # Farbton wie der Wandmoertel (p21 KERN)
     k = rauschen(256, 512, 4, "mo", zust)
     a *= (0.78 + 0.42 * k)[..., None]
-    a = mix(a, SCHMUTZ, np.clip(rauschen(256, 512, 40, "mos", zust) - 0.35, 0, 1) * (0.9 if zust == "heil" else 1.5))
+    a = mix(a, SCHMUTZ, np.clip(rauschen(256, 512, 40, "mos", zust) - 0.4, 0, 1) * (0.9 if zust == "heil" else 1.5))
     if zust != "heil":
         a = mix(a, ROST, np.clip((rauschen(256, 512, 22, "mor", zust) - 0.68) * 4, 0, 1) * 0.35)
     return material("ls_sturz_moertel_" + zust, a, k * 2, 0.97)
 
 
+def stein(m, K, i, n, a, b, y0, y1, r, versatz=0.0, bruch=None):
+    """bruch=(links, rechts): unteres Ende schraeg und zackig weggebrochen (m ueber y0)."""
+    # Ein Grenadier a..b x y0..y1: leicht unebene Front mit Kantenfase und kleinen Kantenschaeden, Seiten bis ZH, Unterseite sichtbar
+    BW, FH, UH = 80, 288, 136
+    nx, ny = 3, 6
+    xs = np.linspace(a + CH, b - CH, nx + 1); ys = np.linspace(y0 + CH, y1 - CH, ny + 1)
+    zf = ZF - float(r.uniform(0.0, 0.0025)) - versatz
+    Z = zf + r.uniform(-0.0014, 0.0009, (ny + 1, nx + 1))
+    P = [[np.array((xs[x], ys[y], min(Z[y, x], ZF)), float) for x in range(nx + 1)] for y in range(ny + 1)]
+    ecke = [(0, 0), (0, nx), (ny, 0), (ny, nx)]
+    for y, x in ecke:                                          # abgestossene Ecken, ungleich
+        g = float(r.uniform(0.0, 0.0055))
+        P[y][x] = P[y][x] + np.array((g if x == 0 else -g, g if y == 0 else -g, -g * 0.4))
+    for y in range(1, ny):
+        for x in (0, nx):
+            P[y][x] = P[y][x] + np.array((float(r.uniform(-0.0016, 0.0016)), 0, 0))
+    if bruch:
+        for x in range(nx + 1):
+            hoch = bruch[0] + (bruch[1] - bruch[0]) * x / nx + float(r.uniform(-0.012, 0.012))
+            P[0][x] = P[0][x] + np.array((0, hoch, -0.004)); P[1][x] = P[1][x] + np.array((0, max(0.0, hoch - 0.025), 0))
+    uv = lambda p: (((i * BW + 2) + np.clip((p[0] - a) / (b - a), 0, 1) * (BW - 4)) / (BW * n), float(np.clip((y1 - p[1]) / (y1 - y0), 0, 1)) * FH / (FH + UH))
+    for y in range(ny):
+        for x in range(nx):
+            q = [P[y][x], P[y][x + 1], P[y + 1][x + 1], P[y + 1][x]]
+            platte(m, K, q, [uv(p) for p in q], (0, 0, 1))
+    rand = [P[0][x] for x in range(nx + 1)] + [P[y][nx] for y in range(1, ny + 1)] + [P[ny][x] for x in range(nx - 1, -1, -1)] + [P[y][0] for y in range(ny - 1, 0, -1)]
+    hints = [(0, -1, 0)] * nx + [(1, 0, 0)] * ny + [(0, 1, 0)] * nx + [(-1, 0, 0)] * ny
+
+    def aussen(p):                                             # Punkt auf der Huelle (hinter der Fase)
+        return np.array((a if p[0] < a + CH + 0.006 and abs(p[0] - a) < abs(p[0] - b) else (b if p[0] > b - CH - 0.006 else p[0]),
+                         y0 if p[1] < y0 + CH + 0.006 and abs(p[1] - y0) < abs(p[1] - y1) else (y1 if p[1] > y1 - CH - 0.006 else p[1]), zf - CH))
+
+    uu = lambda x, z: (((i * BW + 2) + np.clip((x - a) / (b - a), 0, 1) * (BW - 4)) / (BW * n), (FH + float(np.clip((ZF - z) / (ZF - ZH), 0, 1)) * UH) / (FH + UH))
+    if bruch:                                                  # Bruchgrund: Scherben knapp vor dem Moertel, bis zur Bruchlinie
+        xx = np.linspace(a, b, nx + 1)
+        for x in range(nx):
+            q = [np.array((xx[x], y0 + 0.012, ZM + 0.004)), np.array((xx[x + 1], y0 + 0.012, ZM + 0.004)),
+                 np.array((xx[x + 1], P[0][x + 1][1] + 0.004, ZM + float(r.uniform(0.001, 0.008)))), np.array((xx[x], P[0][x][1] + 0.004, ZM + float(r.uniform(0.001, 0.008))))]
+            platte(m, scherben(), q, [(v[0] * 3, v[1] * 3) for v in q], (0, 0, 1))
+    for k, h in enumerate(hints):
+        p, q = rand[k], rand[(k + 1) % len(rand)]
+        if bruch and h[1] < 0:                                 # Bruchflaeche: frischer, heller Scherben
+            P2, Q2 = np.array((p[0], p[1] + 0.012, ZH + 0.06)), np.array((q[0], q[1] + 0.004, ZH + 0.06))
+            B_ = scherben()
+            platte(m, B_, [p, q, Q2, P2], [(v[0] * 3, v[2] * 3) for v in (p, q, Q2, P2)], (0, -1, 0.3))
+            continue
+        P1, Q1 = aussen(p), aussen(q)
+        platte(m, K, [p, q, Q1, P1], [uv(p), uv(q), uv(q), uv(p)], (h[0], h[1], 1))
+        P2, Q2 = P1.copy(), Q1.copy(); P2[2] = Q2[2] = ZH
+        if h[1] < 0:                                           # Unterseite des Steins
+            platte(m, K, [P1, Q1, Q2, P2], [uu(P1[0], P1[2]), uu(Q1[0], Q1[2]), uu(Q2[0], ZH), uu(P2[0], ZH)], h)
+        else:
+            d = 0.45 / n                                        # Seiten: Ausschnitt nach innen abgewickelt statt gestreckt
+            if h[0]:
+                s_ = -h[0] * d
+                platte(m, K, [P1, Q1, Q2, P2], [uv(P1), uv(Q1), (uv(Q1)[0] + s_, uv(Q1)[1]), (uv(P1)[0] + s_, uv(P1)[1])], h)
+            else:
+                platte(m, K, [P1, Q1, Q2, P2], [(uv(P1)[0], 0.02), (uv(Q1)[0], 0.02), (uv(Q2)[0], 0.14), (uv(P2)[0], 0.14)], h)
+
+
+def scherben():
+    a = np.ones((256, 256, 3), np.float32) * np.array((150, 82, 58), np.float32)
+    k = rauschen(256, 256, 5, "sch"); g = rauschen(256, 256, 17, "sch2")
+    a *= (0.7 + 0.45 * k + 0.2 * g)[..., None]
+    a = mix(a, (186, 140, 110), np.clip((rauschen(256, 256, 3, "sch3") - 0.7) * 5, 0, 1))
+    return material("ls_sturz_scherben", a, k * 5 + g * 4, 0.95)
+
+
+def winkel(m, x0, x1, bauch):
+    """Stahlwinkel: nur die 6 mm hohe Vorderkante und 25 mm Schenkel; dahinter sieht man die Steinunterseiten."""
+    S = rostmat()
+    seg = max(2, int(round(8 * (x1 - x0))))
+    for k in range(seg):
+        a, b = x0 + k * (x1 - x0) / seg, x0 + (k + 1) * (x1 - x0) / seg
+        la, lb = bauch(a), bauch(b)
+        platte(m, S, [(a, la, 0.5015), (b, lb, 0.5015), (b, lb + 0.006, 0.5015), (a, la + 0.006, 0.5015)], [(a, 0.6), (b, 0.6), (b, 0.55), (a, 0.55)], (0, 0, 1))
+        platte(m, S, [(a, la + 0.006, 0.5015), (b, lb + 0.006, 0.5015), (b, lb + 0.006, 0.486), (a, la + 0.006, 0.486)], [(a, 0.3), (b, 0.3), (b, 0.2), (a, 0.2)], (0, 1, 0))
+        platte(m, S, [(a, la, 0.475), (b, lb, 0.475), (b, lb, 0.5015), (a, la, 0.5015)], [(a, 0.9), (b, 0.9), (b, 0.7), (a, 0.7)], (0, -1, 0))
+        platte(m, S, [(a, la, 0.475), (b, lb, 0.475), (b, lb + 0.006, 0.475), (a, la + 0.006, 0.475)], [(a, 0.4), (b, 0.4), (b, 0.35), (a, 0.35)], (0, 0, -1))
+
+
+def bett(m, MO, x0, x1, zust, durch=None):
+    """Moertel hinter den Fugen (12 mm zurueck), an der Unterseite 10 mm ueber den Steinunterkanten; dahinter zweite Steinreihe."""
+    w = x1 - x0
+    platte(m, MO, [(x0, 0.014, ZM), (x1, 0.014, ZM), (x1, H, ZM), (x0, H, ZM)], [(0, 1), (2 * w, 1), (2 * w, 0), (0, 0)], (0, 0, 1))
+    platte(m, MO, [(x0, H, ZM), (x1, H, ZM), (x1, H, ZF), (x0, H, ZF)], [(0, 0.1), (2 * w, 0.1), (2 * w, 0), (0, 0)], (0, -1, 0))
+    platte(m, MO, [(x0, 0.017, 0.27), (x1, 0.017, 0.27), (x1, 0.017, ZM), (x0, 0.017, ZM)], [(0, 1), (2 * w, 1), (2 * w, 0.1), (0, 0.1)], (0, -1, 0))
+
+
+def reihe_hinten(m, K, n, x0, anz, r):
+    """Unterseiten der Hintermauerung (zweite Steinreihe z 0,27..0,375), um einen halben Stein versetzt."""
+    BW, FH, UH = 80, 288, 136
+    for i in range(anz + 1):
+        a, b = x0 + (i - 0.5) * TEIL + FUGE_G / 2, x0 + (i + 0.5) * TEIL - FUGE_G / 2
+        a, b = max(a, x0), min(b, x0 + anz * TEIL)
+        if b - a < 0.01:
+            continue
+        y = 0.008 + float(r.uniform(-0.0015, 0.0015))
+        s = (i * 5 + 3) % n
+        u0, u1 = (s * BW + 2) / (BW * n), (s * BW + 2 + (BW - 4) * (b - a) / TEIL) / (BW * n)
+        v0, v1 = FH / (FH + UH), 1.0
+        platte(m, K, [(a, y, 0.375), (b, y, 0.375), (b, y, 0.27), (a, y, 0.27)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], (0, -1, 0))
+        for x, h_ in ((a, -1), (b, 1)):
+            platte(m, K, [(x, y, 0.27), (x, y, 0.375), (x, 0.017, 0.375), (x, 0.017, 0.27)], [(u0, v0), (u0, v1), (u1, v1), (u1, v0)], (h_, 0, 0))
+        platte(m, K, [(a, y, 0.375), (b, y, 0.375), (b, 0.017, 0.375), (a, 0.017, 0.375)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], (0, 0, 1))
+
+
+def bauch_fn(zust, lx0, lx1):
+    """Unterkante des Winkels ueber die Oeffnung lx0..lx1 (beschaedigt haengt er durch; in den Auflagern liegt er auf)."""
+    durch = {"heil": 0.0, "verwittert": 0.002, "beschaedigt": 0.009}[zust]
+    return lambda x: -durch * max(0.0, math.sin(math.pi * min(1.0, max(0.0, (x - lx0) / (lx1 - lx0)))))
+
+
 def klinker_sturz(art, w, zust):
-    m = Mesh(); rumpf(m, w)
-    n = int(round(12 * w)); teil = w / n; fuge = 0.010
-    K = klinker_atlas(n, zust); MO = moertel(zust); S = rostmat()
+    m = Mesh(); L = B.laibung(False); PL = B.innenputz(False)
     x0, x1 = -w / 2, w / 2
+    m.box(L, x0, x1, H, 1.0, 0.0, 0.5, ch=0.0, col=False)
+    m.box(PL, x0, x1, 0.0, 1.0, -0.5, 0.0, ch=0.0, col=False)
+    m.box(L, x0, x1, 0.012, H, 0.0, 0.27, ch=0.0, col=False)
+    n = PRO_M * w
+    K = klinker_atlas(n, zust, "%dx1" % w); MO = moertel(zust)
     r = rng_("stein", w, zust)
-    wy = 0.020                                            # Oberkante des Winkels
-    # Moertelbett hinter den Steinen
-    platte(m, MO, [(x0, wy, 0.495), (x1, wy, 0.495), (x1, H, 0.495), (x0, H, 0.495)], [(0, 1), (2 * w, 1), (2 * w, 0), (0, 0)], (0, 0, 1))
-    platte(m, MO, [(x0, H, 0.495), (x1, H, 0.495), (x1, H, 0.5), (x0, H, 0.5)], [(0, 0.05), (2 * w, 0.05), (2 * w, 0), (0, 0)], (0, -1, 0))
-    for x, h_ in ((x0, -1), (x1, 1)):
-        platte(m, MO, [(x, wy, 0.2), (x, wy, 0.495), (x, H, 0.495), (x, H, 0.2)], [(0, 1), (0.6, 1), (0.6, 0), (0, 0)], (h_, 0, 0))
-    halb = {int(n * 0.66)} if zust == "beschaedigt" else set()
-    rutsch = {int(n * 0.25), int(n * 0.25) + 1} if zust == "beschaedigt" else set()
+    bauch = bauch_fn(zust, x0, x1)
+    kaputt = {int(n * 0.66)} if zust == "beschaedigt" else set()
+    rutsch = {int(n * 0.3): 0.016, int(n * 0.3) + 1: 0.010} if zust == "beschaedigt" else {}
+    bett(m, MO, x0, x1, zust)
     for i in range(n):
-        a, b = x0 + i * teil + fuge / 2, x0 + (i + 1) * teil - fuge / 2
-        y0, y1 = wy + 0.003, H - 0.006
-        z = 0.5 - float(r.uniform(0.0, 0.004))
-        dy = 0.0 if i not in rutsch else -(0.014 if i == min(rutsch) else 0.009)
-        kipp = float(r.uniform(-0.0015, 0.0015))
-        y0, y1 = y0 + dy, y1 + dy
-        ua, ub = (i * 96 + 2) / (96 * n), (i * 96 + 94) / (96 * n)
-        vf = lambda y: (1 - (y - y0) / (y1 - y0)) * 256 / 640
-        unten = y0
-        if i in halb:                                    # unteres Drittel weggebrochen
-            unten = y0 + 0.085
-        c = 0.004
-        sL, sR = unten + float(r.uniform(-0.004, 0.012) if i in halb else 0), unten + float(r.uniform(0.0, 0.03) if i in halb else 0)
-        platte(m, K, [(a + c, sL + c, z), (b - c, sR + c, z), (b - c + kipp, y1 - c, z), (a + c + kipp, y1 - c, z)],
-               [(ua, vf(sL)), (ub, vf(sR)), (ub, vf(y1)), (ua, vf(y1))], (0, 0, 1))
-        hinten = 0.486
-        for p, q, hint in (((a + c, sL + c), (b - c, sR + c), (0, -1, 0)), ((b - c, sR + c), (b - c + kipp, y1 - c), (1, 0, 0)),
-                           ((b - c + kipp, y1 - c), (a + c + kipp, y1 - c), (0, 1, 0)), ((a + c + kipp, y1 - c), (a + c, sL + c), (-1, 0, 0))):
-            ox, oy = hint[0] * c, hint[1] * c
-            platte(m, K, [(p[0], p[1], z), (q[0], q[1], z), (q[0] + ox, q[1] + oy, z - c), (p[0] + ox, p[1] + oy, z - c)],
-                   [(ua, 0.02), (ub, 0.02), (ub, 0.05), (ua, 0.05)], (hint[0], hint[1], 1))
-            platte(m, K, [(p[0] + ox, p[1] + oy, z - c), (q[0] + ox, q[1] + oy, z - c), (q[0] + ox, q[1] + oy, hinten), (p[0] + ox, p[1] + oy, hinten)],
-                   [(ua, 0.02), (ub, 0.02), (ub, 0.08), (ua, 0.08)], hint)
-        # Unterseite (Laibung): sichtbar vom Winkelschenkel bis zur Hintermauerung
-        ys = max(dy + wy + 0.003, 0.004)
-        uz = lambda zz: (256 + (0.5 - zz) / 0.3 * 384) / 640
-        platte(m, K, [(a, ys, 0.385), (b, ys, 0.385), (b, ys, 0.2), (a, ys, 0.2)], [(ua, uz(0.385)), (ub, uz(0.385)), (ub, uz(0.2)), (ua, uz(0.2))], (0, -1, 0))
-    platte(m, MO, [(x0, wy + 0.008, 0.385), (x1, wy + 0.008, 0.385), (x1, wy + 0.008, 0.2), (x0, wy + 0.008, 0.2)], [(0, 0), (2 * w, 0), (2 * w, 0.7), (0, 0.7)], (0, -1, 0))
-    # Stahlwinkel: sichtbarer Steg vorn, Schenkel unten; beschaedigt haengt er durch
-    seg = 8 * w
-    durch = {"heil": 0.0, "verwittert": 0.002, "beschaedigt": 0.007}[zust]
-    bauch = lambda x: (wy - 0.008) - durch * math.sin(math.pi * (x - x0) / w)
-    for k in range(int(seg)):
-        a, b = x0 + k * w / seg, x0 + (k + 1) * w / seg
-        la, lb = bauch(a), bauch(b)                     # Unterkante
-        oa, ob = la + 0.018, lb + 0.018
-        u0, u1 = a * 1.0, b * 1.0
-        platte(m, S, [(a, la, 0.4995), (b, lb, 0.4995), (b, ob, 0.4995), (a, oa, 0.4995)], [(u0, 0.6), (u1, 0.6), (u1, 0.5), (u0, 0.5)], (0, 0, 1))
-        platte(m, S, [(a, oa, 0.4995), (b, ob, 0.4995), (b, ob, 0.495), (a, oa, 0.495)], [(u0, 0.3), (u1, 0.3), (u1, 0.2), (u0, 0.2)], (0, 1, 0))
-        platte(m, S, [(a, la, 0.385), (b, lb, 0.385), (b, lb, 0.4995), (a, la, 0.4995)], [(u0, 1.0), (u1, 1.0), (u1, 0.1), (u0, 0.1)], (0, -1, 0))
-        platte(m, S, [(a, la, 0.385), (b, lb, 0.385), (b, lb + 0.008, 0.385), (a, la + 0.008, 0.385)], [(u0, 0.4), (u1, 0.4), (u1, 0.35), (u0, 0.35)], (0, 0, -1))
+        a, b = x0 + i * TEIL + FUGE_G / 2, x0 + (i + 1) * TEIL - FUGE_G / 2
+        dy = bauch((a + b) / 2) - rutsch.get(i, 0.0) * 0.5
+        y0, y1 = Y0 + dy, H - 0.008 + dy * 0.8 + float(r.uniform(-0.002, 0.002))
+        y0 = max(y0, -0.012)
+        stein(m, K, i, n, a, b, y0, y1, r, versatz=0.008 if i in rutsch else 0.0, bruch=(0.095, 0.055) if i in kaputt else None)
+    reihe_hinten(m, K, n, x0, n, r)
+    winkel(m, x0, x1, bauch)
+    return m
+
+
+def klinker_auflager(zust, seiten):
+    """Nachbarblock neben dem Sturz (1x1): Wandmaterial, unten 2 Grenadiere und der Winkel als Auflager (15,4 cm).
+    seiten: "l" = Block steht links vom Sturz (Auflager an seiner rechten Kante), "r" = rechts davon, "lr" = zwischen zwei Stuerzen."""
+    m = Mesh(); L = B.laibung(False); PL = B.innenputz(False)
+    m.box(PL, -0.5, 0.5, 0.0, 1.0, -0.5, 0.0, ch=0.0, col=False)
+    m.box(L, -0.5, 0.5, H, 1.0, 0.0, 0.5, ch=0.0, col=False)
+    xa = -0.5 + (AUF if "r" in seiten else 0.0); xb = 0.5 - (AUF if "l" in seiten else 0.0)
+    m.box(L, xa, xb, 0.0, H, 0.0, 0.5, ch=0.0, col=False)
+    K = klinker_atlas(4, zust, "auflager"); MO = moertel(zust)
+    r = rng_("auflager", zust, seiten)
+    for s, x0 in (("l", 0.5 - AUF), ("r", -0.5)):
+        if s not in seiten:
+            continue
+        m.box(L, x0, x0 + AUF, 0.012, H, 0.0, 0.27, ch=0.0, col=False)
+        bett(m, MO, x0, x0 + AUF, zust)
+        for i in range(2):
+            stein(m, K, i + (2 if s == "r" else 0), 4, x0 + i * TEIL + FUGE_G / 2, x0 + (i + 1) * TEIL - FUGE_G / 2, Y0, H - 0.008, r)
+        reihe_hinten(m, K, 4, x0, 2, r)
+        winkel(m, x0, x0 + AUF, lambda x: 0.0)
     return m
 
 
@@ -399,6 +528,13 @@ def main():
             info = write_glb(os.path.join(AUS, name + ".glb"), name, m, extras=dict(art="sturz", breite_m=w, hoehe_m=1, raster=[w, 1]))
             tris = sum(len(d["I"]) // 3 for d in m.prims.values())
             print(name, tris, "Dreiecke", len(m.prims), "Materialien")
+    for zust in ZUST:                                        # Auflagerbloecke zum Klinkersturz
+        for seiten, sfx in (("l", "links"), ("r", "rechts"), ("lr", "beide")):
+            m = klinker_auflager(zust, seiten)
+            m.cols = [("box", (-0.5, 0.5, 0.0, 1.0, -0.5, 0.5))]
+            name = "ls_block_sturz_klinker_auflager_%s_1x1%s" % (sfx, "" if zust == "heil" else "_" + zust)
+            write_glb(os.path.join(AUS, name + ".glb"), name, m, extras=dict(art="sturz_auflager", breite_m=1, hoehe_m=1, raster=[1, 1]))
+            print(name, sum(len(d["I"]) // 3 for d in m.prims.values()), "Dreiecke", len(m.prims), "Materialien")
 
 
 if __name__ == "__main__":

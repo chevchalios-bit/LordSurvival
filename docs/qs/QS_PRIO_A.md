@@ -516,3 +516,14 @@ Ein cc_zero-Lueftungsgitter gibt es in der Liste nicht.
 **Vorschlag 2 – Familie `ls_block_lueftungsgitter_wand`:** flacher Einsatz (rund 4 cm) buendig in der Wandflaeche, Gitter 0,5 x 0,5 m, Lage unten oder oben in der Zelle, Laibung im Nachbar-Wandmaterial.
 - Varianten (eigene Geometrie): Guss-Ziergitter, Lamellen, Lochblech, rundes Gitter, Gitter mit fehlender Klappe. 3 Zustaende (Rostfahne darunter, verbogen, herausgebrochen).
 - Kein Ersatz fuer `lueftung_*` (Kanaele) und `luke_gitterrost` (Boden).
+
+## Sturz Klinker, Runde 2: echte Einzelsteine und Auflager (17.12., Master v19 Kap. 04d/13d)
+
+Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/sturz_klinker.jpg` (Blender, Klinkerwand aus den Spielmodellen ohne Welt-Shader, **kein Spielbild**).
+- 13 Grenadiere je Meter als Einzelsteine: Fuge 10 mm breit, 12 mm tief, Fase 5 mm, unebene Front, abgestossene Ecken. Farbe aus `steinpool_cc0.json` (Pool der Wand, ohne die dunklen), 6 bis 24 % dunkler.
+- Ausblühungen nur noch als wenige schmale Läufer unter den Stossfugen (ab verwittert), keine runden Flecken mehr.
+- Stahlwinkel nur als 6 mm Vorderkante mit 25 mm Schenkel; Untersicht zeigt die Unterseiten der Steine und der zweiten Steinreihe.
+- Auflager 15,4 cm (2 Steine): da das Fenster die ganze Zelle füllt, liegt es in **eigenen Nachbarblöcken** `ls_block_sturz_klinker_auflager_links|rechts|beide_1x1` (je 3 Zustände). Sie ersetzen den Wandblock neben dem Sturz; der Rest ist Laibungs-Slot (Nachbar-Wandmaterial). So bleibt alles in der Zelle. Die POI-Bauer bzw. der Generator müssten sie setzen.
+- Beschädigt: ein Stein schräg weggebrochen mit hellem Scherben, zwei verrutscht, Winkel hängt 9 mm durch.
+- Dreiecke: 1x1 1622 (vorher 654), 2x1 3194, Auflager 310 bis 600. `vorab_pruefung.py`: 0 Fehler, 9 Hinweise (Zustände).
+- Offen: Die Ausblühungen sind in der Vorschau sehr zurückhaltend; Dreieckszahl vor dem Ausrollen prüfen (LOD); alte, nicht mehr benutzte Texturen liegen noch in `sturz_muster_glb/tex` (nicht gelöscht). Nichts in Godot geprüft.
