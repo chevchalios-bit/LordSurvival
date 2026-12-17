@@ -225,8 +225,8 @@ public partial class RiderArms : Node3D
         bool fest = !rad && vv != null && vv.Def.Hand7R is Basis && Hand7An;
         if (fest)
         {
-            zr = Hand7Ziel(_r, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv, _korr.Basis * GriffAchse(gripR));
-            zl = Hand7Ziel(_l, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv, _korr.Basis * GriffAchse(gripL));
+            zr = Hand7Ziel(_r, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv, _korr.Basis * GriffAchse(gripR), vv.Def.GriffAchsAnteil);
+            zl = Hand7Ziel(_l, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv, _korr.Basis * GriffAchse(gripL), vv.Def.GriffAchsAnteil);
         }
         float eR = Loese(_r, zr, fest), eL = Loese(_l, zl, fest);
         for (int k = 0; k < 2; k++)
@@ -268,8 +268,10 @@ public partial class RiderArms : Node3D
     /// <summary>Anteil der Ausrichtung auf die Griffachse (1 = ganz). Fahrerbild-Umgebung LS_HAND7ACHSE.</summary>
     public static float AchsAnteil = float.TryParse(System.Environment.GetEnvironmentVariable("LS_HAND7ACHSE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var aa) ? aa : 0.5f;   // halb: Faust liegt sichtbar auf dem Griff, Handgelenk bei Volleinschlag bleibt unter 65° (Fahrerbild 17.12.: ganz 66°, halb 63°)
     private static bool _rechts = true;
+    /// <summary>Zusätzliche Drehung der Faust um den Griff (Grad), Fahrerbild LS_HAND7ROLL.</summary>
+    public static float RollR = float.TryParse(System.Environment.GetEnvironmentVariable("LS_HAND7ROLL"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hr) ? hr : 0f, RollL = RollR;
 
-    private static Transform3D Hand7Ziel(Seite s, Basis handWelt, Vector3 griff, Transform3D inv, Vector3 achseWelt)
+    private static Transform3D Hand7Ziel(Seite s, Basis handWelt, Vector3 griff, Transform3D inv, Vector3 achseWelt, float anteil = -1f)
     {
         var h = new Transform3D((inv.Basis * handWelt).Orthonormalized(), Vector3.Zero);
         var faust = h * s.O;
@@ -281,7 +283,10 @@ public partial class RiderArms : Node3D
         float fehler = Mathf.RadToDeg(MathF.Acos(Math.Clamp(fy.Dot(a), -1f, 1f)));
         if (_rechts) StielFehlerR = fehler; else StielFehlerL = fehler; _rechts = !_rechts;
         var ax = fy.Cross(a);
-        if (ax.LengthSquared() > 1e-10f) { var q = new Basis(ax.Normalized(), AchsAnteil * MathF.Acos(Math.Clamp(fy.Dot(a), -1f, 1f))); h.Basis = (q * h.Basis).Orthonormalized(); faust = h * s.O; }
+        if (ax.LengthSquared() > 1e-10f) { var q = new Basis(ax.Normalized(), (anteil >= 0f ? anteil : AchsAnteil) * MathF.Acos(Math.Clamp(fy.Dot(a), -1f, 1f))); h.Basis = (q * h.Basis).Orthonormalized(); faust = h * s.O; }
+        float roll = _rechts ? RollR : RollL;   // _rechts ist schon umgeschaltet: false = gerade rechte Hand
+        roll = _rechts ? RollL : RollR;
+        if (roll != 0f) { var r = new Basis(a, Mathf.DegToRad(roll) * (_rechts ? -1f : 1f)); h.Basis = (r * h.Basis).Orthonormalized(); faust = h * s.O; }
         var g = inv * griff;
         h.Origin += g - faust.Origin;
         return h * s.O;

@@ -190,6 +190,17 @@ public partial class Vehicle : CharacterBody3D
             for (var n = g.GetParent<Node3D>(); n != null && n != _model; n = n.GetParent() as Node3D) b = n.Basis * b;
             g.Position += b.Inverse() * (gv + new Vector3(g == GripR ? -einw : einw, 0f, 0f));
         }
+        if (Def.GriffRichtung is Vector3 gr) foreach (var g in new[] { GripL, GripR }) if (g != null)
+        {
+            // Marker-X auf die echte Griffrichtung drehen (Lord 17.12. 20:48 „Hand im selben Winkel wie die Griffe“); X zeigt wie bisher nach +X des Modells
+            var b = Basis.Identity;
+            for (var n = g.GetParent<Node3D>(); n != null && n != _model; n = n.GetParent() as Node3D) b = n.Basis * b;
+            var x = (g == GripR ? gr : new Vector3(-gr.X, gr.Y, gr.Z)).Normalized();
+            if (x.X < 0f) x = -x;
+            var lok = (b.Inverse() * x).Normalized();
+            var gb = g.Basis.Orthonormalized();
+            g.Basis = new Basis(RiderArmsDreh(gb.X, lok)) * gb;
+        }
         if (Find("Lenkrad") is Node3D lr && GripL != null && GripR != null && GripL.GetParent() == lr) LenkradHaende(lr);
         if (_wheelF != null) _wheelF0 = _wheelF.Transform; if (_wheelR != null) _wheelR0 = _wheelR.Transform;
         if (_steer != null) _steer0 = _steer.Transform; if (_crank != null) _crank0 = _crank.Transform;
@@ -447,6 +458,12 @@ public partial class Vehicle : CharacterBody3D
     }
 
     /// <summary>Handlage nach 7 Days (VehicleDef.Hand7L/R, Fahrzeugrahmen bei Lenkung 0) in Weltlage: mit Neigung und Lenkeinschlag gedreht.</summary>
+    private static Quaternion RiderArmsDreh(Vector3 von, Vector3 nach)
+    {
+        var ax = von.Cross(nach); float c = Math.Clamp(von.Dot(nach), -1f, 1f);
+        return ax.LengthSquared() < 1e-10f ? Quaternion.Identity : new Quaternion(ax.Normalized(), MathF.Acos(c));
+    }
+
     public Basis Hand7Welt(Basis hand7)
     {
         var b = (_lean ?? (Node3D)this).GlobalTransform.Basis.Orthonormalized() * hand7;
