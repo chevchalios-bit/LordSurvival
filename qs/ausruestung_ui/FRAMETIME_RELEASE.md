@@ -48,3 +48,34 @@ Offen kostet das Fenster im Dauerbetrieb nichts Messbares bei der Bildzeit (rund
 
 ## Nicht gemessen
 Endgrafik (`--grafik-max`), Blutmond/Hordennacht, frischer Release-Export mit aktuellen Assets, zweites Öffnen im selben Lauf, Lords eigene Grafikeinstellungen.
+
+## Nachmessung 17.12. ca. 18:25, Stand `d00550e02` (gepoolt und vorgewärmt)
+
+Frischer Release-Export (`--export-release`, pck 2,29 GB, frischer Checkout in eigenem Mess-Worktree auf E:, Import-Cache aus `game/.godot` kopiert, Import 210 s ohne ERROR-Zeile). Gleicher PC (RTX 4080), 2560x1440 exklusiv, VSync aus, Seed LORD-16, eigenes leeres APPDATA. Lauf 1 ohne Spiel-Shader-Cache, Lauf 2 direkt danach mit Cache (der Treiber-Cache von NVIDIA wurde nicht geleert). 30 s Vorlauf, dann P auf/zu/auf/zu in einem Lauf. Temporäre Messklasse `FensterFpsTemp`, nicht committet. Je ein Lauf.
+
+### Öffnen (längstes der ersten 30 Bilder nach P, ms), Ziel <= 13,99
+| Lauf | 1. Öffnen | 2. Öffnen |
+|---|---|---|
+| 1 ohne Shader-Cache | **14,08** (1 Bild darüber) | 12,20 |
+| 2 mit Shader-Cache | **14,47** (1 Bild darüber) | 7,36 |
+
+Schließen: 4,6 bis 6,5 ms.
+
+### Dauerbetrieb (je 10 s)
+| Lauf | Phase | Mittel | p99 | max | > 13,99 | Draw Calls |
+|---|---|---|---|---|---|---|
+| 1 | ohne | 3,07 | 3,54 | 4,06 | 0 | 1219 |
+| 1 | mit | 3,12 | 3,60 | 5,90 | 0 | 1704 |
+| 2 | ohne | 3,05 | 3,50 | 3,68 | 0 | 1218 |
+| 2 | mit | 3,09 | 3,58 | 5,71 | 0 | 1700 |
+
+Belegung je Bild (Hauptfaden, Messschleife zählt mit): ohne 445 bis 447 B, mit 449 bis 450 B.
+
+### Ergebnis
+Gegenüber `099734c6b` (1180,3 ms ohne Cache, 22,0 ms mit Cache) fast am Ziel. Das **erste Öffnen liegt mit 14,1 bis 14,5 ms noch knapp (0,1 bis 0,5 ms) über 13,99 ms**, das zweite darunter.
+
+### Beifund (nicht untersucht)
+Im Release-Export laden die drei Kistenmodelle `kiste_holz_intakt|abgenutzt|offen.glb` nicht (`No loader found for resource` für ihre jpg-Texturen, Ersatzkasten). Ob das am kopierten Import-Cache liegt oder auch in Lords Build passiert, ist offen (vgl. UEBERGABE, Technikfallen: alter `.godot`-Cache).
+
+### Nicht gemessen
+`--grafik-max`, Hordennacht, Lords eigene Grafikeinstellungen.
