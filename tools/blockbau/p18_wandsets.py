@@ -33,8 +33,30 @@ def hit(b, rects): return any(not (b[2] <= r[0] or b[0] >= r[2] or b[3] <= r[1] 
 from wbmat import _fbm, wb_mat, _WB
 
 
+def putz_ausbruch(rng, n, gross):
+    """Weiche, unregelmaessige Putz-Ausbrueche (Python, ohne Blender): n Flecken mit Rauschrand (Radius je Winkel durch 3 Harmonische verzogen),
+    verschiedene Groesse und Streckung, einzelne Satelliten. Liefert (maske(x, y) -> bool, gross(x, y) -> bool fuer Ausbrueche mit Mauerwerk darunter)."""
+    fl = []
+    for k in range(n):
+        r = 0.05 + 0.17 * rng.random() ** 1.6 if not gross else 0.12 + 0.12 * rng.random()
+        fl.append(dict(cx=-0.34 + 0.68 * rng.random(), cy=0.18 + 0.64 * rng.random(), r=r, st=0.55 + 0.9 * rng.random(), a=rng.random() * math.pi,
+                       h=[(rng.random() * 0.2, rng.random() * 6.283, 2 + int(rng.integers(0, 3))) for _ in range(3)]))
+        if rng.random() < 0.5:        # Satellit: kleiner Fleck neben dem Hauptausbruch
+            a = rng.random() * 6.283; f0 = fl[-1]
+            fl.append(dict(cx=f0["cx"] + math.cos(a) * f0["r"] * 1.3, cy=f0["cy"] + math.sin(a) * f0["r"] * 1.3, r=0.03 + 0.04 * rng.random(), st=0.8 + 0.5 * rng.random(), a=rng.random() * 3.14,
+                           h=[(0.3 * rng.random(), rng.random() * 6.283, 3)]))
+    def wert(f, x, y):
+        dx, dy = x - f["cx"], y - f["cy"]; ca, sa = math.cos(f["a"]), math.sin(f["a"])
+        u, v = (dx * ca + dy * sa), (-dx * sa + dy * ca) * f["st"]; th = math.atan2(v, u)
+        rr = f["r"] * (1 + sum(a_ * math.sin(k_ * th + p_) for a_, p_, k_ in f["h"]))
+        return math.hypot(u, v) / max(rr, 1e-4)
+    def maske(x, y): return any(wert(f, x, y) < 1.0 for f in fl)
+    def mauerwerk(x, y): return any(f["r"] >= 0.10 and wert(f, x, y) < 0.92 for f in fl)      # Ziegel nur in groesseren Ausbruechen, mit Rand aus Grundputz
+    return maske, mauerwerk
+
+
 # ---------------- Oberflaechen (lokale Koordinaten: Flaeche +Z bei z=0.5, x -0.5..0.5, y 0..1) ----------------
-def klinker(m, M, rng, excl, amp, off0=0.0, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, versetzt=0, rot=False):
+def klinker(m, M, rng, excl, amp, off0=0.0, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, versetzt=0, rot=False, nur=None):
     pitch = 1.0 / 11; bl = 0.24; gap = 0.0065; bh = pitch - gap
     for i in range(11):
         by0 = i * pitch + gap / 2; by1 = by0 + bh
@@ -46,18 +68,24 @@ def klinker(m, M, rng, excl, amp, off0=0.0, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, ver
             b = (bx0, by0, bx1, by1)
             if b[2] <= x0 or b[0] >= x1 or b[3] <= y0 or b[1] >= y1: continue
             if hit(b, excl): continue
+            if nur is not None and not nur((b[0] + b[2]) / 2, (b[1] + b[3]) / 2): continue      # nur Steine, deren Mitte im Ausbruch liegt (Putz-Ausbruch, Master 13d)
             dz = amp * rng.random(); mt = M[int(rng.integers(len(M)))]
             ch = 0.003
             m.box(mt, bx0, bx1, by0 + rng.normal(0, 0.0006), by1, ZC - 0.012 + dz * 0.4, 0.5 - 0.002 + dz, ch=ch, col=False)
 
 
-def zellen(m, mt, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, n=8, z0=0.485, z1=0.5, dz=None, rng=None):
+def zellen(m, mt, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, n=8, z0=0.485, z1=0.5, dz=None, rng=None, maske=None, saum=None):
     c = 1.0 / n
     for i in range(n):
         for j in range(n):
             b = (-0.5 + i * c, j * c, -0.5 + (i + 1) * c, (j + 1) * c)
             if b[2] <= x0 + 1e-6 or b[0] >= x1 - 1e-6 or b[3] <= y0 + 1e-6 or b[1] >= y1 - 1e-6: continue
             if hit(b, excl): continue
+            if maske is not None:      # weicher, unregelmaessiger Ausbruch: Zelle faellt weg; Randzellen tragen nur eine duenne, helle Grundputzschicht (Saum)
+                cx_, cy_ = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+                if maske(cx_, cy_): continue
+                if saum is not None and any(maske(cx_ + dx * c, cy_ + dy * c) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                    m.box(saum, b[0], b[2], b[1], b[3], z0, z0 + 0.5 * (z1 - z0) + 0.0015, ch=0.0, col=False); continue
             m.box(mt, b[0], b[2], b[1], b[3], z0, z1 + (dz * rng.random() if dz else 0), ch=0.0, col=False)
 
 
@@ -92,6 +120,9 @@ def defs(art, zust):
         t = (206, 204, 198) if art == "putz_grau" else (214, 182, 128)
         D["P"] = C.mat("Plaster001", 2.0, v, t, name="ls_%s_%s" % (art, v), strength=0.55); D["SOCKEL"] = C.mat("Concrete034", 2.0, v, (140, 138, 134), name="ls_putzsockel_" + v, strength=0.6)
         D["M"] = [C.mat("Concrete034", 0.5, v, t2, name="ls_unterbrick_%d" % k, seed=k) for k, t2 in enumerate([(140, 64, 44), (126, 56, 40), (152, 78, 54)])]
+        D["SAUM"] = C.mat("Plaster001", 2.0, "heil", (236, 230, 216), name="ls_putzsaum")                      # heller Grundputz am Rand der Ausbrueche
+        # Rueckseite -Z (Kernflaeche): warmer, deutlich hellerer Kalkputz statt dunklem Betongrau (Note 3 Spielbild 18.12.)
+        D["KERN"] = C.mat("Plaster001", 2.0, v, (238, 226, 202), name="ls_innenputz_kalk_" + v, strength=0.3)
     elif art == "beton":
         _cid = os.environ.get("LS_BETON", "Concrete042A")      # neuer CC0-Pool 16.12. (Sichtbeton mit senkrechter Schalungsstruktur, Referenz Dingleton)
         D["P"] = C.mat(_cid, 2.0, v, (214, 212, 206) if _cid == "Concrete042A" else (176, 176, 172), name="ls_beton_" + v); D["DUNKEL"] = C.flach((40, 40, 42), "ls_ankerloch", 0.7)
@@ -111,13 +142,13 @@ def defs(art, zust):
     return D
 
 
-def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed=0):
+def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed=0, maske=None):
     """Reliefschicht der Aussenflaeche (ohne Kern); excl = Ausschnitte (Fenster, Durchbruch, Fehlstellen)."""
     amp = {"heil": 0.002, "verwittert": 0.004, "beschaedigt": 0.005, "zerstoert": 0.006}[zust]
     if art == "klinker":
         klinker(m, D["M"], rng, excl, amp, off0=faceseed, x0=x0, x1=x1, y0=y0, y1=y1)
     elif art in ("putz_grau", "putz_ocker"):
-        zellen(m, D["P"], excl, x0, x1, y0, y1, n=8, z0=ZC - 0.002, z1=0.5, dz=0.0006, rng=rng)
+        zellen(m, D["P"], excl, x0, x1, y0, y1, n=16 if maske else 8, z0=ZC - 0.002, z1=0.5, dz=0.0006, rng=rng, maske=maske, saum=D.get("SAUM") if maske else None)
         for k in range(2 if zust == "heil" else 4):
             pass
     elif art == "beton":       # glatte Sichtflaeche ohne Fuge; Schaltafeln und Ankerloecher zeichnet beton_sicht.gdshader in Weltkoordinaten
@@ -206,7 +237,11 @@ def block(art, form, zust):
     if form == "fenster": excl.append(FENSTER)
     # Fehlstellen / Durchbruch
     breach = None
-    if zust == "beschaedigt":
+    putz = art in ("putz_grau", "putz_ocker") and zust in ("beschaedigt", "zerstoert")
+    pmaske = pmauer = None
+    if putz:      # statt rechteckiger Zellfelder: wenige weiche Ausbrueche (beschaedigt 1-2, zerstoert 1 plus Durchbruch)
+        pmaske, pmauer = putz_ausbruch(np.random.default_rng(zlib.crc32((name + "putz").encode()) & 0xFFFFFFF), 1 + int(rng.integers(0, 2)) if zust == "beschaedigt" else 1, zust == "zerstoert")
+    if zust == "beschaedigt" and not putz:
         for _ in range(3):
             cx, cy = -0.35 + 0.7 * rng.random(), 0.15 + 0.7 * rng.random(); w = 0.1 + 0.12 * rng.random()
             r = (cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2)
@@ -215,7 +250,7 @@ def block(art, form, zust):
     elif zust == "zerstoert":
         breach = (0.02, 0.12, 0.46, 0.64) if form != "fenster" else (FENSTER[0] - 0.12, FENSTER[2] - 0.1, FENSTER[1] + 0.12, FENSTER[3] + 0.12)
         breach = tuple(breach); excl.append((breach[0] - 0.03, breach[1] - 0.03, breach[2] + 0.03, breach[3] + 0.03))
-        for _ in range(2):
+        for _ in range(0 if putz else 2):
             cx, cy = -0.4 + 0.5 * rng.random(), 0.1 + 0.8 * rng.random(); excl.append((cx - 0.05, cy - 0.05, cx + 0.05, cy + 0.05))
     holes = [r for r in excl]
     # --- Kern mit Kollision (Luecken fuer Fenster/Durchbruch) ---
@@ -236,7 +271,7 @@ def block(art, form, zust):
     kern_boxes()
     if form == "ecke":    # zweite Reliefflaeche an der +X-Seite
         pass
-    relief(m, art, zust, D, rng, holes, y0=y0, y1=y1)
+    relief(m, art, zust, D, rng, holes, y0=y0, y1=y1, maske=pmaske)
     # --- Sockel ---
     if sock:
         m.box(D["KERN"] if art not in ("putz_grau", "putz_ocker") else D["SOCKEL"], -0.5, 0.5, 0.0, 0.25, ZC - 0.002, 0.502, ch=0.0, col=False)
@@ -266,7 +301,9 @@ def block(art, form, zust):
         if art not in ("klinker",):
             for _ in range(nr): riss(m, D["R"], rng, -0.4 + 0.8 * rng.random(), 0.1 + 0.8 * rng.random(), laenge=0.3 + 0.4 * rng.random(), ang=1.2 + rng.normal(0, 0.5), z=0.5 if art != "putz_grau" else 0.5)
     if zust in ("beschaedigt", "zerstoert") and art in ("putz_grau", "putz_ocker"):
-        for r in (holes[1:] if zust == "zerstoert" else holes):    # unter den Abplatzern liegt Mauerwerk (nicht im Durchbruch)
+        if putz:
+            klinker(m, D["M"], rng, holes, 0.001, nur=pmauer)       # Ziegel nur in den groesseren Ausbruechen
+        for r in ([] if putz else (holes[1:] if zust == "zerstoert" else holes)):    # unter den Abplatzern liegt Mauerwerk (nicht im Durchbruch)
             klinker(m, D["M"], rng, [], 0.001, x0=r[0], x1=r[2], y0=r[1], y1=r[3])
     if zust in ("beschaedigt", "zerstoert") and art == "beton":
         for r in holes[:2]:
