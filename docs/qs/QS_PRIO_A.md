@@ -642,3 +642,11 @@ Eigene Geometrie; die royalty_free-Vorlage aus BlenderKit wurde dafuer weder geo
 Nur Muster aus `p46` (Aufruf `p46_fenster_muster.py <ordner> gross`), **nicht im Spielindex, nicht ausgerollt**, keine Note. PVC zweiflügelig und Holz zweiflügelig mit Sprossen, heil, weiss; 2x1 in vier Lagen, 2x2 in drei Lagen (wie heute ohne bündige Lage). Sohlbank, Laibungs-Slot, Innenfutter und Charakter wie beim 1x1; neu nur eine Deckleiste mit stehender Maserung auf dem Setzholz. Die 1x1-Muster bleiben byte-gleich. Bild `bilder_prio_a/fenster_gross_muster.jpg` (Blender, **kein Spielbild**), GLBs in `bilder_prio_a/fenster_muster_glb/`.
 - 1106 bis 1388 Dreiecke, 8 bis 10 Flächen (Zeichenaufrufe) je Block. `vorab_pruefung.py`: 0 Fehler, 19 Hinweise (schwenkraum_m, nur heil).
 - Offen: nichts in Godot geprüft (auch nicht, wo die Schmutzfahnen-Decals bei 2 m Breite sitzen). 2x2 hat wie der Bestand keinen Kämpfer, die Flügel sind 1,85 m hoch. Spinnwebe und Eckschmutz sind gleich gross wie beim 1x1 und fallen auf der grossen Fläche wenig auf.
+
+## Stahlbeton verwittert / beschädigt mit sichtbarer Bewehrung: MUSTER (17.12., Master v19 Kap. 04d/13d)
+
+Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `tools/blockbau/p56_stahlbeton_bruch_muster.py` (+ `p56_tafel.py`), GLBs `bilder_prio_a/stahlbeton_muster_glb/`, Bild `bilder_prio_a/stahlbeton_bruch.jpg` (Blender, **kein Spielbild**).
+- Ausgang ist der Spielblock `ls_block_wandset_stahlbeton_voll_1x1` (Masse, Kollision, Shader-Materialnamen); Bruchgrund, Stabrost und Risse sind Verweise auf vorhandene Texturen, neu ist nur eine kleine Rostfahne.
+- Verwittert: schmale Abplatzung längs eines rostenden Stabs und eine kleine zweite. Beschädigt: grosser Ausbruch mit Matte aus gerippten Stäben, ein Stab gerissen und herausgebogen, zweiter kleiner Ausbruch, Körner, Haarrisse.
+- 308 -> 1396 / 3655 Dreiecke, 9 Flächen je Block. `vorab_pruefung.py`: 0 Fehler, 4 Hinweise.
+- Offen: nichts in Godot geprüft (insbesondere ob der Stahlbeton-Shader die neuen Flächen mit UV2 wie erwartet zeichnet). Die Flächenalterung fehlt in der Vorschau, die heile Wand sieht darum zu sauber aus. Bruchwände wirken gestreift und facettiert, die Rostfahnen sind blass. Keine Rückseiten- oder Kantenschäden, kein `zerstoert`.
