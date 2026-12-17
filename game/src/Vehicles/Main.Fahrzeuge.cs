@@ -18,6 +18,10 @@ public sealed class VehicleState
     public List<string> Teile;
     /// <summary>Tank-Aufkleber (Gegenstands-Id) oder null.</summary>
     public string Aufkleber;
+    /// <summary>Licht an (Lord 17.12.) und Gepäck (Inhalt, Haltbarkeit je Stück).</summary>
+    public bool Licht;
+    public Dictionary<string, int> Gepaeck;
+    public Dictionary<string, List<float[]>> GepaeckHaltbar;
 }
 
 /// <summary>
@@ -63,6 +67,7 @@ public partial class Main
         v.Message = m => _hud?.Message(m, _now);
         v.Untergrund = Bodenweich;
         v.Regen = () => _env?.RainAmt ?? 0f;
+        v.Laerm = (at, r) => _sim?.Noise(at, r);   // Klingel/Hupe lockt Zombies (Radius je Fahrzeug)
         v.BodenNass = () => _env?.Wetness ?? 0f;
         if (Vehicle.Spuren == null || _spurBild == null || !GodotObject.IsInstanceValid(_spurBild)) SpurenNeu();
         _worldRoot.AddChild(v);
@@ -156,7 +161,7 @@ public partial class Main
         else _riderArms.MitKoerper = false;
         // Blick beim Aufsteigen in Fahrtrichtung, leicht gesenkt (PC-Bild 16.12.: Blick ging zur Seite)
         var vf = -v.GlobalTransform.Basis.Z;
-        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), Mathf.DegToRad(-12f));
+        _player.SetLook(MathF.Atan2(-vf.X, -vf.Z), -Mathf.DegToRad(v.Def.BlickAufsteigen) + (v.Def.Sattel != null ? Player.ZweiradNicken(v) : 0f));
         if (!v.Motor || v.Benzin > 0f) _hud.Message($"{v.Def.Name}: {v.Def.Steuerung}", _now, 6);
     }
 
@@ -175,9 +180,30 @@ public partial class Main
         _riderBody = null;
     }
 
+    /// <summary>Gepäck öffnen (Rucksack-Taste beim Fahren, Lord 17.12. „Stauraum nach Undead Legacy, wegen Gewicht“): Behälterfenster mit
+    /// Plätzen und Traglast; Gewicht über der Traglast bremst das Fahrzeug (Vehicle.TempoFaktor).</summary>
+    private bool OpenVehicleStorage(Vehicle v)
+    {
+        if (v?.Gepaeck == null) return false;
+        var c = new UI.Loot.ContainerData
+        {
+            Box = v.Gepaeck, Title = $"Gepäck {v.Def.Name}", Slots = v.Def.Stauraum, Material = "metall",
+            Facts = new()
+            {
+                ("Traglast", $"{v.Gepaeck.Mass:0.0} / {v.Def.Zuladung:0} kg", v.Gepaeck.Mass > v.Def.Zuladung ? UI.Kit.UiStyle.Bad : null),
+                ("Fahren", v.Gepaeck.Mass > v.Def.Zuladung ? $"überladen: höchstens {Vehicle.TempoFaktor(v.Def, v.Gepaeck.Mass) * 100f:0} % Tempo" : $"Anfahren {Vehicle.Lastfaktor(v.Def, v.Gepaeck.Mass) * 100f:0} %", null),
+            },
+        };
+        if (_boxWin == null) _boxWin = new UI.Loot.ContainerWindow(this, c); else _boxWin.Rebind(c);
+        OpenWindow(_boxWin);
+        return true;
+    }
+
     private void PickupVehicle(Vehicle v)
     {
         if (v.Rider != null) return;
+        // wie im Vorbild: mit Gepäck lässt es sich nicht einpacken (Inhalt ginge verloren)
+        if (v.Gepaeck != null && v.Gepaeck.Items.Count > 0) { _hud.Message($"{v.Def.Name}: erst das Gepäck ausräumen.", _now); return; }
         if (v.Zustand < v.Def.Haltbarkeit * 0.999f || v.FehlendeTeile() != null)
         {
             // Zustand geht beim Aufheben nicht verloren: nur heile, vollständige Räder als Gegenstand (Zustand je Stück folgt mit 11i)
@@ -265,7 +291,9 @@ public partial class Main
         {
             if (!GodotObject.IsInstanceValid(v)) continue;
             var p = v.GlobalPosition;
-            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Benzin = v.Benzin, Teile = new List<string>(v.Teile), Aufkleber = v.Aufkleber });
+            l.Add(new VehicleState { Def = v.Def.Id, X = p.X, Y = p.Y, Z = p.Z, Yaw = v.Sim.Yaw, Zustand = v.Zustand, Schmutz = v.Schmutz, Benzin = v.Benzin, Teile = new List<string>(v.Teile), Aufkleber = v.Aufkleber,
+                Licht = v.Licht, Gepaeck = v.Gepaeck != null && v.Gepaeck.Items.Count > 0 ? new Dictionary<string, int>(v.Gepaeck.Items) : null,
+                GepaeckHaltbar = v.Gepaeck != null && v.Gepaeck.Items.Count > 0 ? v.Gepaeck.ExportDurables() : null });
         }
         return l;
     }
@@ -283,6 +311,12 @@ public partial class Main
             if (s.Benzin >= 0f) v.Benzin = MathF.Min(s.Benzin, def.TankLiter);
             if (s.Teile != null) { v.Teile.Clear(); foreach (var t in s.Teile) v.Teile.Add(t); }
             if (s.Aufkleber != null) v.SetzeAufkleber(s.Aufkleber);
+            if (s.Licht) v.SetzeLicht(true);
+            if (s.Gepaeck != null && v.Gepaeck != null)
+            {
+                foreach (var (id, n) in s.Gepaeck) if (Inventory.Defs.ContainsKey(id) && n > 0) v.Gepaeck.Items[id] = n;
+                if (s.GepaeckHaltbar != null) v.Gepaeck.LoadDurables(s.GepaeckHaltbar);
+            }
         }
     }
 

@@ -19,8 +19,18 @@ public sealed record VehicleDef
     /// <summary>Passform der Teile (11h): ein Teil passt nur in Fahrzeuge seiner Passform.</summary>
     public string Passform = "";
     public string Modell = "";
-    /// <summary>Zusatzteile, die das Modell nicht hat (z. B. Fußrasten am Motorrad), im selben Modellraum; leer = keine.</summary>
-    public string Anbau = "";
+    /// <summary>Zusatzteile, die das Modell nicht hat (Fußrasten, Lampen), im selben Modellraum.</summary>
+    public string[] Anbau = System.Array.Empty<string>();
+    // Zubehör wie das 7-Days-Fahrrad (Lord 17.12. „Ja unbedingt“; vehicles.xml hornSound, hopForce, headlight, storage – ROT nur Zahlen)
+    /// <summary>Klingel/Hupe: Klangschlüssel und Lärmradius für Zombies (m). Lärm geschätzt (sounds.xml nicht gelesen).</summary>
+    public string Signal = ""; public float SignalLaerm;
+    /// <summary>Springen: 7 Days hopForce (Kraft, Pause s). Absprungtempo = Kraft × <see cref="SprungTempoJeKraft"/>.</summary>
+    public float SprungKraft, SprungPause;
+    public const float SprungTempoJeKraft = 1f;   // Annahme: hopForce.x = Tempoänderung nach oben (m/s) – Fahrrad 4 m/s ≈ 0,8 m, ein Block wie im Vorbild
+    /// <summary>Licht: Scheinwerfer/Rücklicht im Modellraum (null = keins), lenkt mit dem Lenker; Reichweite/Kegel aus dem 7-Days-Prefab (Spot 35 m, 52°).</summary>
+    public Godot.Vector3? LichtVorn, LichtHinten; public bool LichtLenkt; public float LichtReichweite = 35f, LichtKegel = 52f;
+    /// <summary>Gepäck: Traglast in kg (Undead-Legacy-Prinzip Masse statt Plätze; Wert GESCHÄTZT bis UL-Config gelesen). Plätze = Stauraum.</summary>
+    public float Zuladung;
     public float MasseKg;
     public float Radstand;
     public float Radradius;
@@ -36,6 +46,10 @@ public sealed record VehicleDef
     public float SitzZ, SitzY, Auge;
     /// <summary>Augen vor dem Sitzpunkt (m, waagerecht in Fahrtrichtung): Oberkörper nach vorn gebeugt, Kopf über dem Tank/Lenker.</summary>
     public float AugeVor;
+    /// <summary>Tiefster Blick nach unten beim Fahren (Grad): Halsansatz der Figur bleibt außer Sicht.</summary>
+    public float BlickUnten = 75f;
+    /// <summary>Blick beim Aufsteigen (Grad nach unten): Lenker und Hände im Bild (PC-Lauf 17.12.: bei 12° war auf dem Zweirad nichts davon zu sehen).</summary>
+    public float BlickAufsteigen = 12f;
     /// <summary>Handknochen-Lage am Lenker aus 7 Days (vehicles.xml IKHand*Rotation am Lenker-Transform, nach Godot umgerechnet:
     /// Fahrzeugrahmen bei Lenkung 0, X/Y/Z-Spalten). null = Hand rollt frei um den Griff (Lenkrad).</summary>
     public Godot.Basis? Hand7L, Hand7R;
@@ -90,13 +104,16 @@ public sealed record VehicleDef
     {
         Id = "fahrrad", Name = "Fahrrad", Klasse = VehicleClass.Fahrrad, Passform = "fahrrad",
         Modell = "res://assets/fahrzeuge/fahrrad/fahrrad.glb",
+        Anbau = new[] { "res://assets/fahrzeuge/fahrrad/fahrrad_lampen.glb" },   // Lampen (lampen_bau.py), das Fab-Fahrrad hat keine
+        Signal = "fahrrad_klingel", SignalLaerm = 15f, SprungKraft = 4f, SprungPause = 0.05f,
+        LichtVorn = new(0f, 0.86f, -0.41f), LichtHinten = new(0f, 0.60f, 0.90f), Zuladung = 25f,
         MasseKg = 17f, Radstand = 1.135f, Radradius = 0.355f, Schwerpunkt = 0.95f,
         Tempo = 6.0f, TempoSprint = 8.5f, TempoRueck = 1.2f,
         Beschleunigung = 3.2f, Bremsen = 6.5f, Rollen = 0.35f,
         LenkMax = 28f, LenkRate = 130f, NeigungMax = 28f,   // Lenkwinkel und -tempo aus 7 Days vehicles.xml (steerAngleMax 28, steerRate 130; ROT nur Zahlen); Neigung bleibt Fahrphysik (7 Days tiltAngleMax 20 ist nur Optik)
         Kurbel = 0.45f,
         // Fahrerkörper (Lord 17.12.): Auge und Schultern aus der sitzenden Spielerfigur gemessen (Fahrerbild, Reichweite 0,58 m → Oberkörper 43° vor)
-        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.76f, AugeVor = 0.20f, Oberkoerper = new(0f, -0.083f, 0.244f), Reichweite = 0.58f,   // Auge 8 cm vor dem Kopf der Figur: Halsansatz bleibt beim Blick nach unten außer Sicht
+        SitzZ = 0.12f, SitzY = 0.0f, Auge = 1.76f, AugeVor = 0.10f, BlickUnten = 50f, BlickAufsteigen = 40f, Oberkoerper = new(0f, -0.083f, 0.244f), Reichweite = 0.58f,   // Auge 10 cm vor dem Kopf der Figur (Lenker 25 cm vor dem Auge sichtbar), Blick höchstens 50° nach unten: Halsansatz bleibt außer Sicht (Fahrerbild 17.12.)
         Sattel = new(0f, 1.06f, 0.36f), Becken = 0.06f,   // Becken 6 cm: unteres Pedal mit leicht gestreckter Fußspitze erreichbar (Fahrerbild 17.12.)   // am Modell gemessen: Sattel-Oberkante 1,05–1,07 m bei z 0,2–0,5
         Hand7L = new(new(-0.034f, 0.075f, 0.997f), new(0.005f, 0.997f, -0.075f), new(-0.999f, 0.003f, -0.034f)),   // 7 Days vehicleBicycle
         Hand7R = new(new(-0.073f, -0.115f, -0.991f), new(0.018f, -0.993f, 0.114f), new(-0.997f, -0.01f, 0.074f)),   // Oberkörper nach vorn geneigt: Augen über dem Tretlager, Hände erreichen den Lenker
@@ -105,7 +122,7 @@ public sealed record VehicleDef
         Stauraum = 10, Haltbarkeit = 700f, Treibstoff = false,
         Pflichtteile = new[] { "rahmen", "kette", "reifen", "bremsen", "lenker" },   // Master v19 Kap. 11i
         StaenderKlapp = -63.8f,   // aus fahrrad_fab_bau.py
-        Steuerung = "W treten, S bremsen, Maus/A/D lenken, Umschalt schneller, Leertaste Handbremse, E absteigen.",
+        Steuerung = "W treten, S bremsen, Maus/A/D lenken, Umschalt schneller, Leertaste springen (im Stand Handbremse), X Klingel, F Licht, Tab Gepäck, E absteigen.",
     };
 
     /// <summary>Enduro-Motorrad (Lord 15.12. „am Motorrad weiter“; Master v19 Kap. 11h „schnell und wendig, wenig Stauraum, verlangt Balance“).
@@ -115,14 +132,16 @@ public sealed record VehicleDef
     {
         Id = "motorrad", Name = "Motorrad", Klasse = VehicleClass.Motorrad, Passform = "motorrad",
         Modell = "res://assets/fahrzeuge/motorrad/motorrad.glb",
-        Anbau = "res://assets/fahrzeuge/motorrad/fussrasten.glb",   // Fab-Modell hat keine Fahrer-Rasten (tools/fahrzeuge/fussrasten_bau.py, an Rast)
+        Anbau = new[] { "res://assets/fahrzeuge/motorrad/fussrasten.glb", "res://assets/fahrzeuge/motorrad/motorrad_ruecklicht.glb" },   // Fab-Modell hat keine Fahrer-Rasten/kein Rücklicht (fussrasten_bau.py, lampen_bau.py)
+        Signal = "motorrad_hupe", SignalLaerm = 50f, SprungKraft = 1f, SprungPause = 0.8f,
+        LichtVorn = new(0f, 1.05f, -0.54f), LichtHinten = new(0f, 0.965f, 0.615f), LichtLenkt = true, Zuladung = 40f,
         MasseKg = 120f, Radstand = 1.48f, Radradius = 0.354f, Schwerpunkt = 0.62f,
         Tempo = 9.0f, TempoSprint = 14.0f, TempoRueck = 1.0f,
         Beschleunigung = 5.5f, Bremsen = 8.0f, Rollen = 0.6f,
         LenkMax = 30f, LenkRate = 130f, NeigungMax = 42f,   // wie 7 Days (handlebars 30°, steerRate 130)
         Kurbel = 0f,
         // Fahrerkörper (Lord 17.12.): Auge/Schultern aus der sitzenden Spielerfigur (Fahrerbild, Reichweite 0,47 m → Oberkörper 12° vor), Auge 8 cm vor dem Kopf
-        SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.824f, AugeVor = 0.16f, Oberkoerper = new(0f, -0.124f, 0.170f), Reichweite = 0.47f,
+        SitzZ = 0.16f, SitzY = 0.0f, Auge = 1.824f, AugeVor = 0.16f, BlickAufsteigen = 30f, Oberkoerper = new(0f, -0.124f, 0.170f), Reichweite = 0.47f,
         Sattel = new(0f, 0.99f, 0.22f), Rast = new(0.21f, 0.40f, 0.08f),
         Hand7L = new(new(0.13f, -0.262f, 0.956f), new(-0.216f, 0.934f, 0.285f), new(-0.968f, -0.244f, 0.064f)),   // 7 Days vehicleMotorcycle
         Hand7R = new(new(0.226f, 0.384f, -0.895f), new(-0.163f, -0.891f, -0.423f), new(-0.96f, 0.241f, -0.139f)),   // Sattel hinter der Mitte, aufrechte Enduro-Haltung
@@ -136,7 +155,7 @@ public sealed record VehicleDef
         Pflichtteile = new[] { "rahmen", "motor", "batterie", "reifen", "bremsen", "lenker", "tank" },
         Aufkleber = new() { ["aufkleber_rabe"] = "res://assets/fahrzeuge/motorrad/aufkleber/tank_rabe.jpg", ["aufkleber_rabenmark"] = "res://assets/fahrzeuge/motorrad/aufkleber/tank_rabenmark.jpg" },
         AufkleberZiel = "motorrad_m01_basecolor",
-        Steuerung = "W Gas, S bremsen, Maus/A/D lenken, Umschalt Vollgas, Leertaste Handbremse, E absteigen.",
+        Steuerung = "W Gas, S bremsen, Maus/A/D lenken, Umschalt Vollgas, Leertaste springen (im Stand Handbremse), X Hupe, F Licht, Tab Gepäck, E absteigen.",
     };
 
     /// <summary>Quad (Lord 15.12., Plan Fahrzeugphysik Schritt 3: erstes Vierrad). Reale Werte eines 300er-Arbeits-ATV: ~280 kg, Radstand 1,45 m,
@@ -152,7 +171,7 @@ public sealed record VehicleDef
         LenkMax = 32f, LenkRate = 110f, NeigungMax = 0f, LenkradFaktor = 1f,   // Lenker direkt auf der Lenksäule
         ReifenBreite = 0.25f, Bodenfreiheit = 0.25f, Federweg = 0.10f, Daempfung = 0.38f, Haftung = 1.05f, LeistungKW = 15f, Zugkraft = 3600f, CwA = 0.9f, Stabi = 0.6f, Allrad = false,
         BoxBreite = 1.0f, BoxHoehe = 0.75f, KastenLaenge = 2.05f, KastenUnten = 0.34f,
-        SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f, AugeVor = 0.08f,
+        SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f, AugeVor = 0.08f, BlickAufsteigen = 26f,
         Hand7L = new(new(0.087f, 0f, 0.996f), new(0f, 1f, 0f), new(-0.996f, 0f, 0.087f)),   // 7 Days vehicleMinibike (flacher Lenker wie am Quad)
         Hand7R = new(new(-0.046f, 0.305f, -0.951f), new(-0.02f, -0.952f, -0.304f), new(-0.999f, 0.005f, 0.05f)),
         SprintAusdauer = 0f, Laerm = 30f, LaermSprint = 45f,
@@ -175,7 +194,7 @@ public sealed record VehicleDef
         LenkMax = 35f, LenkRate = 90f, NeigungMax = 0f, LenkradFaktor = 15f,   // Lenkübersetzung 15:1 wie im Vorbild: Volleinschlag = 1,5 Umdrehungen
         ReifenBreite = 0.185f, Bodenfreiheit = 0.22f, Federweg = 0.12f, Daempfung = 0.4f, Haftung = 1.0f, LeistungKW = 59f, Zugkraft = 9000f, CwA = 1.15f, Stabi = 0.6f, Allrad = true,
         BoxBreite = 1.66f, BoxHoehe = 1.15f, KastenLaenge = 3.55f, KastenUnten = 0.40f,
-        SitzX = -0.386f, SitzZ = 0.12f, SitzY = 0f, Auge = 1.40f,   // Augen ~0,35 m hinter dem Lenkrad (Fahrersitz vorn wie im Niva)
+        SitzX = -0.386f, SitzZ = 0.12f, SitzY = 0f, Auge = 1.40f, BlickAufsteigen = 28f,   // Augen ~0,35 m hinter dem Lenkrad (Fahrersitz vorn wie im Niva)
         Oberkoerper = new(0f, 0f, 0f),   // aufrecht an der Lehne, Ellbogen leicht gebeugt
         SprintAusdauer = 0f, Laerm = 35f, LaermSprint = 55f,
         Stauraum = 40, Haltbarkeit = 4000f, Treibstoff = true, TankLiter = 42f, Verbrauch = 10f,

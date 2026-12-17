@@ -91,8 +91,12 @@ public partial class Main
         cam.LookAtFromPosition(pos, target, Vector3.Up);
         cam.MakeCurrent();
         // Ego-Arme gehören nur zur Ich-Sicht (ohne Körpermodell schweben sie von außen gesehen)
-        bool arme = _riderArms != null && _riderArms.Visible; if (arme) _riderArms.Visible = false;
+        // Mit Fahrerkörper bleiben sie sichtbar (sonst Armstümpfe) und der Kopf wird für die Außenkamera gezeigt (PC-Lauf 17.12.: Figur ohne Kopf/Arme)
+        bool koerper = _riderBody != null && GodotObject.IsInstanceValid(_riderBody) && _riderBody.IsVisibleInTree();
+        bool arme = !koerper && _riderArms != null && _riderArms.Visible; if (arme) _riderArms.Visible = false;
+        if (koerper) { _riderBody.Ego = false; await FpFrames(2); }
         await FpShot(name);
+        if (koerper) _riderBody.Ego = true;
         if (arme) _riderArms.Visible = true;
         cam.QueueFree();
         _player.Cam.MakeCurrent();
@@ -193,6 +197,15 @@ public partial class Main
         if (_riderBody != null && GodotObject.IsInstanceValid(_riderBody)) { _riderBody.FussMax = 0; _riderBody.SchulterMax = 0; _riderBody.MaxBilder = 0; }
         if (v.Motor) FpLine($"Tanken beim Aufsteigen: Tank {v.Benzin:0.0} L, Benzin im Gepäck {_player.Inv.Count("benzin")} {(v.Benzin >= 9.9f && _player.Inv.Count("benzin") == 0 ? "ok" : "FEHLER")}");
         if (_player.Riding != v) return;
+        // PC-Lauf 17.12.: Ego-Bild beim Aufsteigen zeigte auf dem Zweirad weder Lenker noch Hände → beide Griffe müssen im Bild sein
+        await FpFrames(2);
+        // eigene Rechnung im Spielformat 16:9 (Headless-Fenster hat ein anderes Seitenverhältnis)
+        var camInv = _player.Cam.GlobalTransform.AffineInverse();
+        float tv = MathF.Tan(Mathf.DegToRad(_player.Cam.Fov * 0.5f)), th = tv * 16f / 9f;
+        bool ImBild(Vector3 w) { var l = camInv * w; return l.Z < -0.05f && MathF.Abs(l.Y / -l.Z) < tv * 0.97f && MathF.Abs(l.X / -l.Z) < th * 0.97f; }
+        bool gl = ImBild(v.GripL.GlobalPosition), gr = ImBild(v.GripR.GlobalPosition);
+        if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"GRIFFBILD auge-sitz {v.GlobalTransform.Basis.Inverse() * (_player.Cam.GlobalPosition - v.SeatFoot)} augevor {v.Def.AugeVor} griffR-sitz {v.GlobalTransform.Basis.Inverse() * (v.GripR.GlobalPosition - v.SeatFoot)} li {camInv * v.GripL.GlobalPosition} re {camInv * v.GripR.GlobalPosition}");
+        FpLine($"Lenker beim Aufsteigen im Bild: Griff li {(gl ? "ja" : "nein")}, re {(gr ? "ja" : "nein")}, Blick {Mathf.RadToDeg(_player.Pitch):0}° {(gl && gr ? "ok" : "FEHLER")}");
         await FpShot("02_aufgestiegen_ego");
 
         DriveInput inp = new() { BlickYaw = float.NaN, Kraft = true };
@@ -260,6 +273,7 @@ public partial class Main
             else FpLine($"Tank leer: Tempo mit Gas {vLeer * 3.6f:0.0} km/h {(vLeer < 0.3f ? "ok" : "FEHLER")}");
             v.Benzin = rest;
         }
+        if (!v.Vierrad) { var altIn = v.InputOverride; await FpZubehoer(v); v.InputOverride = altIn; inp.Gas = 0f; }
         if (System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1") GD.Print($"GES v={v.Sim.Speed:0.0} z={v.Zustand:0} lin={v.Velocity}");
         if (v.Vierrad && Vehicle.Spuren != null)
         {
@@ -346,5 +360,79 @@ public partial class Main
         await FpE(VehiclePickupHold + 0.4f);
         FpLine(_player.Inv.Count(_fpId) == 1 && !_vehicles.Contains(v) ? $"Aufheben: ok{(v.Motor ? $", Benzin zurück ins Gepäck {_player.Inv.Count("benzin")} L" : "")}" : "FEHLER Aufheben");
         FpLine(_fpFails == 0 ? "ERGEBNIS: alles bestanden" : $"ERGEBNIS: {_fpFails} FEHLER");
+    }
+
+    /// <summary>Zubehör wie beim 7-Days-Fahrrad (Lord 17.12.): echte Tasten über die Eingabe (Klingel X, Licht F, Gepäck Tab), Springen
+    /// über die Fahreingabe (Leertaste in Fahrt), Gepäck mit 150 % Traglast bremst.</summary>
+    /// <summary>Freier Startplatz, Fahrtrichtung entlang der flachsten Linie (15 m voraus): Gepäck-/Sprungmessung ohne Hangabtrieb.</summary>
+    private async Task FpEbenerPlatz(Vehicle v)
+    {
+        var sp = SmokeFreeSpot();
+        float h0 = _w.Height(sp.X, sp.Z), best = float.MaxValue, yaw = v.Sim.Yaw;
+        for (int k = 0; k < 24; k++)
+        {
+            float y = k * MathF.Tau / 24f, d = 0f;
+            for (int m = 1; m <= 5; m++)
+            {
+                float x = sp.X - MathF.Sin(y) * 3f * m, z = sp.Z - MathF.Cos(y) * 3f * m;
+                d = MathF.Max(d, MathF.Abs(_w.Height(x, z) - h0));
+            }
+            if (d < best) { best = d; yaw = y; }
+        }
+        v.Versetzen(new Transform3D(new Basis(Vector3.Up, yaw), new Vector3(sp.X, h0 + 0.6f, sp.Z)));
+        if (_player.Riding == v) { _player.GlobalPosition = v.SeatFoot; _player.ResetPhysicsInterpolation(); }
+        await FpTicks(180);
+    }
+
+    private async System.Threading.Tasks.Task FpZubehoer(Vehicle v)
+    {
+        var inp = new DriveInput { BlickYaw = float.NaN, Kraft = true };
+        v.InputOverride = () => inp;
+        void Taste(string a) { Input.ParseInputEvent(new InputEventAction { Action = a, Pressed = true }); Input.ParseInputEvent(new InputEventAction { Action = a, Pressed = false }); }
+        // Klingel/Hupe: Taste → Klang + Lärm an die Zombies
+        var altL = v.Laerm; float radius = 0f; v.Laerm = (p, r) => { radius = r; altL?.Invoke(p, r); };
+        int sig = v.Signale; Taste("hupe"); await FpFrames(3); v.Laerm = altL;
+        FpLine($"Klingel/Hupe (Taste X): {v.Signale - sig}× „{v.Def.Signal}“, Lärm {radius:0} m an die Zombies {(v.Signale - sig == 1 && radius == v.Def.SignalLaerm && radius > 0f ? "ok" : "FEHLER")}");
+        // Licht: Taste F beim Fahren schaltet das Fahrzeuglicht, nicht die Handlampe
+        bool vorher = v.Licht; float lampe = _player.Lamp.LightEnergy;
+        Taste("lampe"); await FpFrames(3);
+        bool an = v.Licht && v.FindChild("Scheinwerfer", true, false) is SpotLight3D sw && sw.Visible && sw.IsVisibleInTree();
+        await FpShot("06_licht_an_ego");
+        Taste("lampe"); await FpFrames(3);
+        FpLine($"Licht (Taste F): an {an}, wieder aus {!v.Licht}, Handlampe unverändert {_player.Lamp.LightEnergy == lampe}, Reichweite {v.Def.LichtReichweite:0} m, Kegel {v.Def.LichtKegel:0}° {(!vorher && an && !v.Licht && _player.Lamp.LightEnergy == lampe ? "ok" : "FEHLER")}");
+        // Springen: Leertaste in Fahrt (7 Days hopForce) – auf freiem Platz (nach den Bremsproben kann ein Baum vor dem Rad stehen)
+        await FpEbenerPlatz(v);
+        inp.Gas = 1f; await FpTicks(120 * 2);
+        if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"ZUB vor Sprung: v {v.Sim.Speed:0.0} boden {v.IsOnFloor()} benzin {v.Benzin:0.0} fahrbereit {v.Fahrbereit}");
+        int sp = v.Spruenge, fed = v.Federstoesse; float y0 = v.GlobalPosition.Y, hoch = 0f;
+        inp.Springen = true; await FpTicks(1); inp.Springen = false;
+        for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); hoch = MathF.Max(hoch, v.GlobalPosition.Y - y0); }
+        float soll = v.Def.SprungKraft * VehicleDef.SprungTempoJeKraft; float hSoll = soll * soll / (2f * TwoWheelSim.G);
+        FpLine($"Springen (Leertaste in Fahrt): {v.Spruenge - sp}×, Höhe {hoch * 100f:0} cm (Wurf {hSoll * 100f:0} cm), Federung danach {v.Federstoesse - fed}× {(v.Spruenge - sp == 1 && hoch > hSoll * 0.5f && hoch < hSoll * 1.6f + 0.1f && (hSoll < 0.1f || v.Federstoesse > fed) ? "ok" : "FEHLER")}");
+        // Gepäck: Tab öffnet das Behälterfenster; 150 % Traglast → halbes Höchsttempo
+        inp.Gas = 0f; inp.Handbremse = true; await FpTicks(120); inp.Handbremse = false;
+        Taste("rucksack"); await FpFrames(3);
+        bool fenster = _window == _boxWin && _boxWin != null;
+        await FpShot("06b_gepaeck_fenster");
+        CloseDialog(); await FpFrames(2);
+        if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"ZUB nach Fenster: dialog {_dialogOpen} frozen {_player.Frozen} riding {_player.Riding != null}");
+        // leer und beladen von derselben Stelle (am Hang zählt sonst der Hangabtrieb mit, Probe 17.12.: 19 statt 11 km/h)
+        async Task<float> Fahrt5s()
+        {
+            await FpEbenerPlatz(v);
+            inp.Gas = 1f; float m = 0f;
+            for (int i = 0; i < 120 * 5; i++) { await FpTicks(1); m = MathF.Max(m, v.Sim.Speed); }
+            inp.Gas = 0f; return m;
+        }
+        float vLeer = await Fahrt5s();
+        int n = (int)MathF.Ceiling(v.Def.Zuladung * 1.5f / LordSurvival.Actors.Inventory.Defs["benzin"].Mass);
+        v.Gepaeck.Add("benzin", n);
+        float vmax = await Fahrt5s();
+        float tf = v.Sim.TempoFaktor, lf = v.Sim.Lastfaktor;
+        v.Gepaeck.Take("benzin", n);
+        bool gepOk = fenster && MathF.Abs(tf - 0.5f) < 0.01f && lf < 0.95f && vmax < vLeer * 0.8f;
+        FpLine($"Gepäck (Taste Tab): Fenster {fenster}, {v.Def.Stauraum} Plätze, Traglast {v.Def.Zuladung:0} kg (geschätzt), mit {n * LordSurvival.Actors.Inventory.Defs["benzin"].Mass:0} kg Höchsttempo {vmax * 3.6f:0} km/h statt {vLeer * 3.6f:0} leer (gleiche Strecke), Tempofaktor {tf:0.00}, Antrieb {lf:0.00} {(gepOk ? "ok" : "FEHLER")}");
+        inp.Gas = -1f; await FpTicks(120 * 2); inp.Gas = 0f;
+        await FpEbenerPlatz(v);
     }
 }

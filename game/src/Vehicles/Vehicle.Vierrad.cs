@@ -277,7 +277,12 @@ public partial class Vehicle
     /// <summary>Vierrad ruhend an eine neue Lage setzen (Probe, Bergung): ohne Aufprallwertung und ohne Bildsprung.</summary>
     public void Versetzen(Transform3D ziel)
     {
-        if (!Vierrad) { GlobalTransform = ziel; return; }
+        if (!Vierrad)
+        {
+            // Zweirad: Fahrmodell mitsetzen (sonst dreht es auf die alte Richtung zurück und rollt mit altem Tempo weiter)
+            var f = -ziel.Basis.Z; Sim.Yaw = MathF.Atan2(-f.X, -f.Z); Sim.Speed = 0f; Sim.Steer = 0f; Sim.Lean = 0f; Velocity = Vector3.Zero;
+            GlobalTransform = ziel; ResetPhysicsInterpolation(); return;
+        }
         Fahrgestell.GlobalTransform = ziel; Fahrgestell.LinearVelocity = Vector3.Zero; Fahrgestell.AngularVelocity = Vector3.Zero;
         _vAlt = Vector3.Zero; GlobalTransform = ziel;
         Fahrgestell.ResetPhysicsInterpolation(); ResetPhysicsInterpolation();

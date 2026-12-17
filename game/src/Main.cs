@@ -1870,6 +1870,7 @@ public partial class Main : Node3D
         Key("ducken", Godot.Key.C, Godot.Key.Ctrl);
         Key("interagieren", Godot.Key.E);
         Key("lampe", Godot.Key.F);
+        Key("hupe", Godot.Key.X);   // Klingel/Hupe beim Fahren (X baut nur im Baumodus zurück)
         Key("rucksack", Godot.Key.Tab, Godot.Key.I);
         Key("bauen", Godot.Key.B);
         Key("bau_form", Godot.Key.Q);
@@ -2255,7 +2256,13 @@ public partial class Main : Node3D
             return;
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
-        if (e.IsActionPressed(LordSurvival.Core.SN.S("lampe"))) _player.ToggleLamp();
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("lampe")))
+        {
+            // beim Fahren schaltet die Lampen-Taste das Fahrzeuglicht (wie im Vorbild), sonst die Handlampe
+            if (_player.Riding is { } fv && fv.SetzeLicht(!fv.Licht)) { } else _player.ToggleLamp();
+        }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("hupe")) && _player.Riding is { } hv) { hv.Signal(); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen && _player.Riding is { } gv && OpenVehicleStorage(gv)) { GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("bauen")) && !_dialogOpen) { SetBuildMode(!_buildMode); GetViewport().SetInputAsHandled(); return; }
         if (_buildMode && !_dialogOpen)
         {

@@ -174,7 +174,8 @@ public partial class Vehicle : CharacterBody3D
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
         _lean.AddChild(_model);
-        if (!string.IsNullOrEmpty(Def.Anbau) && ResourceLoader.Exists(Def.Anbau) && GD.Load<PackedScene>(Def.Anbau) is PackedScene anbau) { var a = anbau.Instantiate<Node3D>(); a.Name = "Anbau"; _model.AddChild(a); }
+        foreach (var pfad in Def.Anbau)
+            if (ResourceLoader.Exists(pfad) && GD.Load<PackedScene>(pfad) is PackedScene anbau) { var a = anbau.Instantiate<Node3D>(); a.Name = "Anbau_" + System.IO.Path.GetFileNameWithoutExtension(pfad); _model.AddChild(a); }
         _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung") ?? Find("Lenkrad"); _crank = Find("Kurbel");
         _pedL = Find("Pedal_L"); _pedR = Find("Pedal_R"); _stand = Find("Staender");
         GripL = Find("Griff_L"); GripR = Find("Griff_R");
@@ -183,6 +184,7 @@ public partial class Vehicle : CharacterBody3D
         if (_steer != null) _steer0 = _steer.Transform; if (_crank != null) _crank0 = _crank.Transform;
         if (_pedL != null) _pedL0 = _pedL.Transform; if (_pedR != null) _pedR0 = _pedR.Transform;
         if (_stand != null) _stand0 = _stand.Transform;
+        BaueZubehoer();
         // Leistung: ab 120 m ausblenden (Fahrrad ist klein), Godot-LODs der glb übernehmen die Zwischenstufen
         foreach (var n in _model.FindChildren("*", "GeometryInstance3D", true, false))
             if (n is GeometryInstance3D g) { g.VisibilityRangeEnd = 120f; g.VisibilityRangeEndMargin = 8f; g.VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled; }
@@ -316,7 +318,9 @@ public partial class Vehicle : CharacterBody3D
         {
             Gas = gas, Lenken = steer, BlickYaw = Rider.Yaw,
             Sprint = Input.IsActionPressed(Core.SN.S("sprinten")),
-            Handbremse = Input.IsActionPressed(Core.SN.S("springen")),
+            // Leertaste wie im Vorbild: in Fahrt springen (hopForce), im Stand/langsam Handbremse; Vierrad immer Handbremse
+            Springen = Def.SprungKraft > 0f && Input.IsActionJustPressed(Core.SN.S("springen")),
+            Handbremse = Input.IsActionPressed(Core.SN.S("springen")) && (Vierrad || Def.SprungKraft <= 0f || MathF.Abs(Sim.Speed) < SprungMinTempo),
             Kraft = Rider.Surv.Stamina > 1f,
         };
     }
@@ -344,8 +348,13 @@ public partial class Vehicle : CharacterBody3D
             inp.Steigung = along.Y;
         }
         float before = Sim.Speed;
+        ZubehoerTakt(dt);
+        // Gepäck bremst (Undead-Legacy-Prinzip Masse statt Plätze): Antrieb nach Gesamtmasse, über der Traglast weniger Höchsttempo
+        float last = Gepaeck?.Mass ?? 0f;
+        Sim.Lastfaktor = Lastfaktor(Def, last); Sim.TempoFaktor = TempoFaktor(Def, last);
         Sim.Step(inp, dt);
-        if (Rider != null && Sim.Sprinting && Def.SprintAusdauer > 0f) Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * dt);
+        if (Rider != null && Sim.Sprinting && Def.SprintAusdauer > 0f)
+            Rider.Surv.Stamina = MathF.Max(0f, Rider.Surv.Stamina - Def.SprintAusdauer * (1f + (Def.Zuladung > 0f ? 0.5f * last / Def.Zuladung : 0f)) * dt);
         if (Motor && inp.Gas > 0.05f && Benzin > 0f)
         {
             float was = Benzin;
@@ -356,8 +365,11 @@ public partial class Vehicle : CharacterBody3D
         fwd = -GlobalTransform.Basis.Z;
         var v = fwd * Sim.Speed;
         float vy = Velocity.Y;
+        float luftVor = _air;
         if (floor) { vy = MathF.Min(vy, 0f); _air = 0f; }
         else { vy -= TwoWheelSim.G * dt; _air += dt; }
+        float sprung = Sprung(inp, floor);
+        if (sprung > 0f) { vy = sprung; _air = 0.001f; }
         Velocity = new Vector3(v.X, vy, v.Z);
         float fallSpeed = -vy;
         MoveAndSlide();
@@ -379,6 +391,7 @@ public partial class Vehicle : CharacterBody3D
         // tatsächliches Tempo zurückführen (an Wänden entlang, an Hängen gestoppt)
         var real = GetRealVelocity();
         if (MathF.Abs(Sim.Speed) > 0.2f && float.IsFinite(real.X) && float.IsFinite(real.Z)) Sim.Speed = MathF.Sign(Sim.Speed) * MathF.Min(MathF.Abs(Sim.Speed), MathF.Abs(real.Dot(fwd)) + 0.6f);
+        if (IsOnFloor() && luftVor > 0.12f && fallSpeed > 1.2f) Federstoss(fallSpeed / 5f);   // Landung: Federung schlägt durch
         if (IsOnFloor() && _air > 0.25f && fallSpeed > 7f)
         {
             Zustand = MathF.Max(0f, Zustand - (fallSpeed - 7f) * 20f);
@@ -396,6 +409,7 @@ public partial class Vehicle : CharacterBody3D
             hoeheWant = Math.Clamp((hF + hR) * 0.5f - GlobalPosition.Y, -0.45f, 0f);
         }
         else if (IsOnFloor()) { var n = GetFloorNormal(); pitchWant = MathF.Asin(Math.Clamp(-n.Dot(fwd), -0.7f, 0.7f)); }
+        if (MathF.Abs(Sim.Speed) > 2f && MathF.Abs(pitchWant - _pitch) > 0.12f) Federstoss(MathF.Abs(pitchWant - _pitch) * 3f);   // Stufe/Kante im Gelände
         _pitch += (pitchWant - _pitch) * MathF.Min(1f, dt * 10f);
         _hoehe += (hoeheWant - _hoehe) * MathF.Min(1f, dt * 10f);
         _bump = MathF.Max(0f, _bump - dt * 3f);

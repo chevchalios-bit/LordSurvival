@@ -12,6 +12,8 @@ public struct DriveInput
     /// <summary>Gewünschte Fahrtrichtung aus dem Blick (Gierwinkel), NaN = keine; lenkt wie im Vorbild mit der Maus.</summary>
     public float BlickYaw;
     public bool Sprint, Handbremse;
+    /// <summary>Springen (Leertaste in Fahrt, 7 Days hopForce): nur im Takt des Drückens.</summary>
+    public bool Springen;
     /// <summary>Steigung in Fahrtrichtung (Sinus, positiv = bergauf).</summary>
     public float Steigung;
     /// <summary>Darf gesprintet werden (Ausdauer vorhanden).</summary>
@@ -38,6 +40,8 @@ public sealed class TwoWheelSim
     public bool Sprinting { get; private set; }
     /// <summary>Tritt gerade (Kurbel dreht mit).</summary>
     public bool Pedaling { get; private set; }
+    /// <summary>Gepäck: Antrieb × Lastfaktor, Höchsttempo × TempoFaktor (1 = leer), vom Fahrzeug je Takt gesetzt.</summary>
+    public float Lastfaktor = 1f, TempoFaktor = 1f;
 
     public TwoWheelSim(VehicleDef def) { Def = def; }
 
@@ -53,7 +57,7 @@ public sealed class TwoWheelSim
     {
         var d = Def;
         Sprinting = inp.Sprint && inp.Gas > 0.3f && inp.Kraft;
-        float vmax = Sprinting ? d.TempoSprint : d.Tempo;
+        float vmax = (Sprinting ? d.TempoSprint : d.Tempo) * TempoFaktor;
         float a = 0f;
         Pedaling = false;
         if (inp.Handbremse)
@@ -66,7 +70,7 @@ public sealed class TwoWheelSim
                 // Antrieb nimmt zur Höchstgeschwindigkeit hin ab (Trittleistung begrenzt): am Hang stellt sich ein
                 // langsameres Gleichgewicht ein (10 % Steigung ≈ 70 % Reisetempo), Sprint zieht stärker
                 float k = 1f - Speed / vmax;
-                a = inp.Gas * d.Beschleunigung * (Sprinting ? 1.4f : 1f) * k;
+                a = inp.Gas * d.Beschleunigung * (Sprinting ? 1.4f : 1f) * k * Lastfaktor;
                 Pedaling = true;
             }
             else { a = -d.Rollen * 2f; Pedaling = true; }               // über Soll (bergab): weiter treten, leicht bremsen

@@ -43,3 +43,30 @@ Volle Suite 334/337; rot: 2 Asset-Tests (PNG-Chunks cICP/eXIf/oFFs in der neuen 
 | Abweichung 7 Days | Lenkwinkel Fahrrad 32° statt 28°, Lenktempo 140/120 statt 130; Absteigen ohne „oben“ | übernommen (ROT nur Zahlen) |
 Nicht gebaut, nur gemeldet (fehlt gegenüber 7-Days-Fahrrad): Klingel/Hupe, Springen (hopForce), Federungs-Rumpelklang, Licht-Mod, nutzbarer Stauraum (Wert vorhanden, kein Fenster). Schräglage bleibt Fahrphysik (7 Days tiltAngleMax 20 ist nur Optik).
 Proben Cloud: Fahrrad, Motorrad, Quad, Geländewagen „alles bestanden“. Volle Suite 337/337 grün (17.12. abends, frischer Import). Bild: /mnt/project-files/fahrzeuge/bilder/nachpruefung_0431_cloud.jpg Ehrliche Note weiter 7 bis zum PC-Ego-Bild (Schräglage mit geneigtem Kopf noch nie im Fensterbild gesehen).
+
+## Zubehör wie 7-Days-Fahrrad (Lord 17.12. 18:18–18:19 „Ja unbedingt“, „Eine Klingel“, „Und Licht“, „Stauraum nach undeadlegacy, wegen Gewicht“)
+Master v19 Kap. 11 (Z. 783): „Fahrrad, motorisierte Bodenfahrzeuge … mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand, Stauraum …“; Z. 1003: „Fahrrad: leise, ohne Treibstoff, wenig Stauraum. Motorrad: … wenig Stauraum“.
+
+| Funktion | Taste | Umsetzung | Quelle der Zahlen |
+|---|---|---|---|
+| Klingel (Fahrrad) / Hupe (Motorrad) | X (neue Aktion „hupe“, im Menü belegbar) | eigener Klang (8 Varianten), Lärm an die Zombie-Simulation, 0,25 s Sperre | Reichweite Lärm 15 m / 50 m **geschätzt** (sounds.xml nicht gelesen) |
+| Licht | F (beim Fahren Fahrzeuglicht, sonst Handlampe) | Scheinwerferkegel (Schatten an), Rücklicht rot, eigene Lampenmodelle; Motorrad-Licht lenkt mit | 7 Days Prefab-Licht: Reichweite 35 m, Kegel 52°, ROT nur Zahlen |
+| Springen | Leertaste in Fahrt (ab 1,5 m/s), im Stand weiter Handbremse | Sprungtempo = hopForce, Pause ≥ 0,35 s | 7 Days hopForce Fahrrad „4, .05“ → 83 cm, Motorrad „1, .8“ → 6 cm, ROT |
+| Federung | – | Klapperklang bei Landung und Geländestufe | eigener Klang |
+| Gepäck | Tab beim Fahren | Behälterfenster, Plätze = Stauraum (Fahrrad 10, Motorrad 6); Gewicht: Antrieb × (Masse+80)/(Masse+80+Last), über der Traglast Höchsttempo bis −50 %, Sprint-Ausdauer +50 % bei voller Last; Aufheben nur leer; wird gespeichert | Undead-Legacy-Prinzip „Masse statt Plätze“; Traglast 25 kg / 40 kg **geschätzt**, UL-Zahlen folgen, wenn Lord den Mods-Ordner am PC freigibt |
+
+Quellenprüfung: 7 Days vehicles.xml (hopForce, Hupe/Licht/Stauraum vorhanden) + Prefab-Licht aus vehicles.bundle (nur Zahlen, ROT in LIZENZEN). Undead-Legacy-Konfig nicht gelesen (Zugriff von Lord abgelehnt, „erst später“) → geschätzt, markiert. Klänge eigene Synthese (tools/sound/fahrzeuge_zubehoer_synth.py), Lampenmodelle eigen (tools/fahrzeuge/lampen_bau.py).
+
+### PC-Lauf 80026dc (Leistungsprüfer 17.12. 18:26–18:40) – selbst streng geprüft: DURCHGEFALLEN (Note 4)
+- Fahrrad/Motorrad Ich-Sicht beim Aufsteigen und Anfahren: kein Lenker, keine Hände, kein Körper im Bild. Ursache (Messung im Spiel): Griffe lagen 47–82° unter der Blickmitte, Bildrand bei 40°; die Cloud-Fahrerbilder hatten flaches Gelände, im Spiel nickt das Rad am Hang 8° nach vorn.
+- Außenbilder: Figur ohne Kopf und mit Armstümpfen (Probe blendete die Fahrer-Arme aus, Kopf war für die Ich-Sicht eingeklappt).
+- Motorrad 07: Fahrt gegen Baum (Zustand 95 %).
+Korrektur: VehicleDef.BlickAufsteigen je Fahrzeug (Fahrrad 40°, Motorrad 30°, Quad 26°, Geländewagen 28°) relativ zur Nicklage des Rads; Fahrrad-Auge 10 cm zurück (AugeVor 0,10), Blickgrenze Fahrrad 50° (Halsansatz bleibt außer Sicht, Fahrerbild −45° sauber). Neue Pflicht-Zeile „Lenker beim Aufsteigen im Bild“ (beide Griffe im 16:9-Bild) in allen 4 Proben. Außenbilder zeigen jetzt Kopf und Arme. Gepäckmessung auf ebener Strecke, leer gegen beladen.
+
+### Spielnachweis
+Cloud-Proben (echtes Spiel, headless): Fahrrad, Motorrad, Quad, Geländewagen „alles bestanden“, u. a. Klingel 15 m / Hupe 50 m an die Zombies, Licht 35 m/52°, Sprung 83 cm / 6 cm mit Federklang, Gepäck Fahrrad 38 kg → 11 statt 20 km/h, Motorrad 60 kg → 16 statt 31 km/h, Griffe beim Aufsteigen im Bild. Test FahrzeugZubehoer + FahrzeugVerdrahtung grün.
+Suite: 332/338 im vollen Lauf; die 6 roten einzeln nachgeprüft und grün (4× Verdrahtung: während des Laufs umgebaut; Fernkulisse Bauzeit 412 ms unter Parallel-Last; Blutmond-Pulk Zeittest).
+Bild: /mnt/project-files/fahrzeuge/bilder/zubehoer_0431_cloud.jpg (Cloud, ohne Welt). PC-Ego-Bild mit Licht/Gepäck steht aus.
+
+### Ehrliche Note: 7/10
+Offen: PC-Fensterbild mit neuem Blick fehlt; Licht nachts nie im Fensterbild gesehen; UL-Traglast und Lärmradien geschätzt; Hupe/Klingel synthetisch (kein Fremdklang).

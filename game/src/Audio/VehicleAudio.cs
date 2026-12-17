@@ -20,7 +20,7 @@ public partial class VehicleAudio : Node3D
     public VehicleSoundModel Model { get; private set; }
     Vehicle _v;
     AudioStreamPlayer3D[] _motor, _roll;
-    AudioStreamPlayer3D _kette, _freilauf, _bremse, _event;
+    AudioStreamPlayer3D _kette, _freilauf, _bremse, _event, _zubehoer;
     const string KetteKey = "fahrrad_kette_loop", FreilaufKey = "fahrrad_freilauf_loop", BremseKey = "fahrzeug_bremse_loop";
     FahrzeugKlangEingabe _in;
 
@@ -35,6 +35,9 @@ public partial class VehicleAudio : Node3D
         _bremse = Loop(BremseKey, 40f, 2f);
         _event = new AudioStreamPlayer3D { Bus = AudioBuses.Welt, MaxDistance = 90f, UnitSize = 4f, AttenuationFilterCutoffHz = 7000f };
         AddChild(_event);
+        // Zubehör (Klingel/Hupe/Federung): eigene Stimme, damit Motorereignisse sie nicht abschneiden; Hupe trägt weit
+        _zubehoer = new AudioStreamPlayer3D { Bus = AudioBuses.Welt, MaxDistance = v.Def.Treibstoff ? 160f : 70f, UnitSize = v.Def.Treibstoff ? 8f : 4f, AttenuationFilterCutoffHz = 9000f };
+        AddChild(_zubehoer);
     }
 
     AudioStreamPlayer3D Loop(string key, float maxDist, float unit)
@@ -78,6 +81,15 @@ public partial class VehicleAudio : Node3D
         if (_freilauf != null) Setze(_freilauf, FreilaufKey, bank, m.FreilaufGain, m.FahrradPitch, 0f);
         Setze(_bremse, BremseKey, bank, m.BremseGain * (IstMotor ? 0.7f : 1f), m.BremsePitch * (IstMotor ? 0.8f : 1f), 0f);
         if (m.Ereignis != FahrzeugEreignis.Keins) Einmal(bank, m.Ereignis);
+    }
+
+    /// <summary>Einzelklang des Zubehörs (Schlüssel aus dem Klangkatalog), Pegel in dB.</summary>
+    public void Einzel(string key, float db)
+    {
+        if (_zubehoer == null || AudioHub.Instance == null) return;
+        var bank = AudioHub.Instance.Bank;
+        var s = bank.Pick(key); if (s == null) return;
+        _zubehoer.Stream = s; _zubehoer.PitchScale = bank.RandPitch(0.02f); _zubehoer.VolumeDb = db; _zubehoer.Play();
     }
 
     bool IstMotor => _v.Def.Treibstoff;

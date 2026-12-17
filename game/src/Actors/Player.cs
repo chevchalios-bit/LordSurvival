@@ -90,7 +90,7 @@ public partial class Player : CharacterBody3D
     public void SetLook(float yaw, float pitch)
     {
         Rotation = new Vector3(0, yaw, 0);
-        _pitch = Math.Clamp(pitch, Riding is Vehicles.Vehicle { Def.Sattel: not null } ? -1.3f : -1.5f, 1.5f);   // auf dem Zweirad höchstens 75° nach unten (Halsansatz der Figur bleibt außer Sicht)
+        _pitch = Math.Clamp(pitch, Riding is Vehicles.Vehicle { Def.Sattel: not null } rv ? -Mathf.DegToRad(rv.Def.BlickUnten) + ZweiradNicken(rv) : -1.5f, 1.5f);   // auf dem Zweirad begrenzt (VehicleDef.BlickUnten): Halsansatz der Figur bleibt außer Sicht
         UpdateCam();
     }
 
@@ -105,6 +105,14 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Richtung der Augenhöhe: im Auto entlang der Fahrzeug-Hochachse (Kopf bleibt bei Schräglage über dem Sitz), sonst senkrecht.</summary>
+    /// <summary>Nickwinkel des Zweirad-Modells (bergab negativ): Blickgrenze und Blick beim Aufsteigen gelten relativ zum Fahrer, nicht zur Welt
+    /// (Probe 17.12.: am Hang lag der Lenker sonst unter dem Bildrand).</summary>
+    public static float ZweiradNicken(Vehicles.Vehicle v)
+    {
+        var f = -v.ModellBasisBild.Z;
+        return f.LengthSquared() > 1e-6f ? MathF.Asin(Math.Clamp(f.Normalized().Y, -1f, 1f)) : 0f;
+    }
+
     /// <summary>Kopf beim Fahren nach vorn gebeugt (VehicleDef.AugeVor, waagerecht in Fahrtrichtung).</summary>
     private Vector3 AugeVor
     {
