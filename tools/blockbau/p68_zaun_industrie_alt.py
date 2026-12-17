@@ -31,8 +31,9 @@ ALT = {"2m_ende", "2m_ecke", "sd_gerade", "sd_ecke"}
 LAGEN = {"mitte": 0.0, "vorn": 0.44, "hinten": -0.44}
 ZUSTAENDE = ["heil", "verwittert", "beschaedigt", "zerstoert"]
 ST = {"heil": 0, "verwittert": 1, "beschaedigt": 1, "zerstoert": 2}
-ART = {"2m": dict(rp=0.038, hp=1.76, gy=(0.05, 1.73), arm_a=20, arm_l=0.24, rohr=True, strebe=True, fuss=(0.075, 0.045), span=(0.08, 0.92)),
-       "sd": dict(rp=0.03, hp=1.56, gy=(0.1, 1.55), arm_a=45, arm_l=0.52, rohr=False, strebe=False, fuss=(0.11, 0.075), span=(0.82,))}
+ART = {"2m": dict(rp=0.038, hp=1.76, gy=(0.05, 1.73), arm_a=20, arm_l=0.24, rohr=True, strebe=True, fuss=(0.075, 0.045), span=(0.06, 0.92), binde=(0.06, 1.72)),
+       "sd": dict(rp=0.03, hp=1.56, gy=(0.1, 1.55), arm_a=45, arm_l=0.52, rohr=False, strebe=False, fuss=(0.11, 0.075), span=(0.11, 0.82, 1.54), binde=(0.11, 1.54))}
+MASCHE = 1.6                    # Maschenweite wie alt (alt ~13 Maschen je Meter, Scan-Kachel ~8)
 _C = {}
 
 
@@ -40,16 +41,16 @@ def mats(zust):
     st = ST[zust]
     if st in _C: return _C[st]
     k = ["", "_alt", "_kaputt"][st]
-    zink = PH.mat("stahl_verzinkt_rostadern", 0.8, name="ls_zi_zink" + k, n=512, tint=(178, 182, 182), metal=0.75, ruhig=0.0 if st == 0 else 0.0,
-                  dunkel=(1.0, 0.9, 0.85)[st], rough_add=0.1 * st, rost_von="rusty_metal_02" if st else None, rost=(0, 0.12, 0.2)[st], rost_flecken=(0, 0.25, 0.35)[st],
-                  saat=11, rost_farbe=(0.27, 0.2, 0.16) if st else None)
+    zink = PH.mat("stahl_verzinkt_rostadern", 0.8, name="ls_zi_zink" + k, n=512, tint=((178, 182, 182), (164, 166, 164), (150, 151, 149))[st], metal=(0.75, 0.55, 0.45)[st],
+                  ruhig=(0.0, 0.45, 0.4)[st], dunkel=(1.0, 0.92, 0.86)[st], rough_add=(0.0, 0.25, 0.32)[st], flach=(0.0, 0.2, 0.15)[st])   # alt: matt grau, Weissrost fein (kein Rost in der Flaeche)
+    rost = PH.farbe("ls_zi_rost" + k, ((70, 48, 34), (66, 44, 32), (58, 40, 30))[st], 0.85, 0.2)
     beton = PH.mat("concrete", 1.5, name="ls_zi_beton" + k, n=512, metal=0.0, grau=0.7, dunkel=(0.95, 0.85, 0.8)[st])
     stahl = PH.farbe("ls_zi_stahl" + k, ((120, 124, 126), (96, 92, 86), (88, 76, 66))[st], 0.55 + 0.15 * st, 0.8)
     stachel = PH.farbe("ls_zi_stachel" + k, ((132, 134, 134), (98, 88, 78), (86, 70, 58))[st], 0.5 + 0.2 * st, 0.85)
     gras = PH.farbe("ls_zi_gras", (70, 88, 40), 0.9, 0.0); gras.double = True
     moos = PH.farbe("ls_zi_moos", (46, 54, 26), 1.0, 0.0)
     wire = wire_mat(st)
-    _C[st] = dict(st=st, zink=zink, beton=beton, stahl=stahl, stachel=stachel, gras=gras, moos=moos, wire=wire, schild=schild_mat(st))
+    _C[st] = dict(st=st, rost=rost, zink=zink, beton=beton, stahl=stahl, stachel=stachel, gras=gras, moos=moos, wire=wire, schild=schild_mat(st))
     return _C[st]
 
 
@@ -62,7 +63,7 @@ def wire_mat(st):
     wd, wn, wa = lade("modular_chainlink_fence_wire_diff_2k.jpg"), lade("modular_chainlink_fence_wire_nor_gl_2k.jpg"), lade("modular_chainlink_fence_wire_arm_2k.jpg", 512)
     al = np.asarray(Image.open(os.path.join(T, "modular_chainlink_fence_wire_alpha_2k.png")).convert("L").resize((1024, 1024), Image.LANCZOS), np.float32)
     lum = wd.mean(2, keepdims=True); lum = lum / max(1.0, float(np.median(lum[al > 128]) if (al > 128).any() else lum.mean()))
-    ton = np.array(((152, 156, 158), (128, 128, 124), (112, 104, 96))[st], np.float32)
+    ton = np.array(((166, 170, 172), (146, 147, 145), (128, 124, 118))[st], np.float32)
     col = ton * np.clip(lum, 0.4, 1.6) ** 0.8
     if st:
         f = P58._rausch(rng, (14, 14), 1024)[..., None]; mk = np.clip((f - (0.62 - 0.1 * st)) * 4, 0, 1) * (0.5 + 0.2 * st)
@@ -112,7 +113,7 @@ def wire_uv():
 
 def geflecht(M, m, x0, x1, y0, y1, z, zust, rng, R=np.eye(3), t=np.zeros(3), sicht=True):
     """Geflecht als Gitter (Scan-Textur mit Alpha) in der Ebene z; Delle/Loch/Absacken je Zustand."""
-    cu = wire_uv(); nx = max(2, int((x1 - x0) / 0.08)); ny = max(2, int((y1 - y0) / 0.08))
+    cu = wire_uv() * MASCHE; nx = max(2, int((x1 - x0) / 0.08)); ny = max(2, int((y1 - y0) / 0.08))
     X, Y = np.meshgrid(np.linspace(x0, x1, nx + 1), np.linspace(y0, y1, ny + 1)); Z = np.full_like(X, z); loch = np.zeros((ny, nx), bool)
     U = np.c_[X.ravel(), Y.ravel(), np.ones(X.size)] @ cu
     fx = np.clip((X - x0) / (x1 - x0), 0, 1); fy = np.clip((Y - y0) / (y1 - y0), 0, 1)
@@ -129,6 +130,17 @@ def geflecht(M, m, x0, x1, y0, y1, z, zust, rng, R=np.eye(3), t=np.zeros(3), sic
         xc, yc = (X[:-1, :-1] + X[1:, 1:]) / 2, (Y[:-1, :-1] + Y[1:, 1:]) / 2
         hx = rng.uniform(x0 + 0.12, x1 - 0.12) if x1 - x0 > 0.3 else (x0 + x1) / 2; hy = rng.uniform(0.15, 0.45); rad = 0.17 if zust == "beschaedigt" else 0.28
         loch = ((xc - hx) / rad) ** 2 + ((yc - hy) / (rad * 1.3)) ** 2 < 1 + 0.35 * rng.random(loch.shape)
+    if loch.any():                                                       # Drahtenden am Lochrand: kurze, verbogene Drahtstuecke ragen ins Loch
+        for j in range(ny):
+            for i in range(nx):
+                if not loch[j, i]: continue
+                for (dj, di) in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                    jj, ii = j + dj, i + di
+                    if 0 <= jj < ny and 0 <= ii < nx and not loch[jj, ii] and rng.random() < 0.7:
+                        q = np.array([(X[jj, ii] + X[jj + 1, ii + 1]) / 2, (Y[jj, ii] + Y[jj + 1, ii + 1]) / 2, (Z[jj, ii] + Z[jj + 1, ii + 1]) / 2])
+                        c = np.array([(X[j, i] + X[j + 1, i + 1]) / 2, (Y[j, i] + Y[j + 1, i + 1]) / 2, (Z[j, i] + Z[j + 1, i + 1]) / 2])
+                        e0 = q + (c - q) * 0.45; e1 = e0 + (c - q) * rng.uniform(0.25, 0.6) + np.array([rng.normal(0, 0.012), rng.normal(0, 0.012), rng.normal(0, 0.02)])
+                        M.tube(m["stachel"], e0, e1, 0.0012, segs=4, caps=False, col=False)
     Pg = np.c_[X.ravel(), Y.ravel(), Z.ravel()]; Ng = np.tile([0.0, 0.0, 1.0], (len(Pg), 1)); idx = []
     for j in range(ny):
         for i in range(nx):
@@ -156,6 +168,14 @@ def stacheldraht(M, m, p0, p1, rng, durchhang=0.0, n_seg=None):
             M.tube(m["stachel"], c - e * 0.011, c + e * 0.011, 0.0009, segs=4, caps=False, col=False)
 
 
+def laeufer(M, m, x, y, z, rp, rng, n=1):
+    """kurze dunkelbraune Rostlaeufer unter einer Schelle, dicht auf der Rohroberflaeche."""
+    for _ in range(n):
+        aa = rng.uniform(-1.2, 1.2) + (math.pi / 2 if rng.random() < 0.7 else -math.pi / 2); L = rng.uniform(0.03, 0.09)
+        q = np.array([x + math.cos(aa) * (rp + 0.0006), y, z + math.sin(aa) * (rp + 0.0006)])
+        M.tube(m["rost"], q, q - np.array([0, L, 0]), 0.0035, r1=0.0012, segs=5, caps=False, col=False)
+
+
 def pfosten(M, m, a, x, z, zust, rng, arm_dir, haengt=None, sd_len=1.0, sd_dir=None):
     """Rundpfosten mit Betonfuss, Kappe, Schellen; Ausleger nach arm_dir (+1/-1 in z, lokal) mit 3 Stacheldraehten nach sd_dir (Feldrichtungen)."""
     st = m["st"]; rp = a["rp"]; hp = a["hp"]
@@ -168,8 +188,11 @@ def pfosten(M, m, a, x, z, zust, rng, arm_dir, haengt=None, sd_len=1.0, sd_dir=N
             aa = rng.uniform(0, 2 * math.pi); M.tube(m["moos"], (x + math.cos(aa) * fr * 0.8, fh * 0.3, z + math.sin(aa) * fr * 0.8),
                                                     (x + math.cos(aa) * fr * 0.75, fh * 0.9, z + math.sin(aa) * fr * 0.75), 0.012, segs=5, col=False)
     for y in [0.3, 0.9, 1.45] if hp > 1.6 else [0.35, 0.9, 1.4]:                                                       # Drahtschellen
-        M.tube(m["stahl"], (x, y - 0.008, z), (x, y + 0.008, z), rp + 0.004, segs=12, caps=False, col=False)
-        M.tube(m["stahl"], (x, y, z + rp), (x, y, z + rp + 0.02), 0.004, segs=6, col=False)
+        M.tube(m["rost"] if st else m["stahl"], (x, y - 0.008, z), (x, y + 0.008, z), rp + 0.004, segs=12, caps=False, col=False)
+        M.tube(m["rost"] if st else m["stahl"], (x, y, z + rp), (x, y, z + rp + 0.02), 0.004, segs=6, col=False)
+        if st: laeufer(M, m, x, y - 0.009, z, rp, rng, n=1 + st)
+    if st:                                                                                                             # brauner Rand am Fuss (Spritzwasser)
+        M.tube(m["rost"], (x, a["fuss"][1], z), (x, a["fuss"][1] + rng.uniform(0.02, 0.04) * st, z), rp + 0.0008, segs=14, caps=False, col=False)
     for _ in range(2 + st):                                                                                             # Gras am Fuss
         cx = float(np.clip(x + rng.choice([-1, 1]) * rng.uniform(fr, fr + 0.05), -0.46, 0.46)); cz = float(np.clip(z + rng.uniform(-0.06, 0.06), -0.46, 0.46))
         for _k in range(int(rng.integers(4, 8))):
@@ -200,6 +223,9 @@ def feld(M, m, a, xa, xb, zust, rng, plan):
     if a["rohr"]: M.tube(m["zink"], (xa, a["hp"] - 0.015, 0.0), (xb, a["hp"] - 0.015, 0.0), 0.021, segs=10, caps=False, col=False)
     for y in a["span"]:
         M.tube(m["stahl"], (xa, y, zg - 0.006), (xb, y, zg - 0.006), 0.0018, segs=5, caps=False, col=False)
+    for y in a.get("binde", ()):                                                     # Bindedraht: Geflecht alle ~15 cm an den Spanndraht gebunden
+        for xb_ in np.arange(xa + 0.07, xb - 0.03, 0.15):
+            M.tube(m["stahl"], (xb_, y - 0.006, zg - 0.008), (xb_, y + 0.006, zg + 0.003), 0.0012, segs=4, col=False)
     if a["strebe"] and plan.get("strebe") is not None:
         xs = plan["strebe"]; sgn = 1 if xb > xs + 0.1 else -1
         M.tube(m["zink"], (xs, 1.2, 0.0), (xs + sgn * 0.5, 0.06, 0.0), 0.017, segs=10, col=False)
