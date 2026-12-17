@@ -78,7 +78,7 @@ def mats(zust):
                          ruhig=0.3, rost_von="rusty_metal_02", rost=0.04 + r * 0.4, rost_flecken=0.1 * verw, saat=47, rost_farbe=(0.6, 0.45, 0.36), rost_fein=3, rost_ton=0.5)
     m["kante"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_kante", n=256, grau=1.0, dunkel=1.25, metal=0.7, flach=0.5)   # abgegriffene helle Kante
     m["stahl"] = m["dunkel"]
-    m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(22, 24, 27), dunkel=1.0, metal=0.3, flach=0.3, rough_add=0.1)
+    m["niet"] = PH.mat("metal_plate_02", 1.0, name="ls_bt33_niet", n=128, tint=(34, 37, 40), dunkel=1.0, metal=0.55, flach=0.3, rough_add=0.0)
     m["blank"] = PH.mat("metal_plate_02", 1.0, name="ls_ps_blank_%s" % ("alt" if verw else "neu"), n=256, grau=1.0, dunkel=1.5, metal=0.85, rough_add=-0.1, flach=0.5,
                         rost_von="rusty_metal_02" if verw else None, rost=0.2, rost_flecken=0.15, saat=49, rost_farbe=(0.5, 0.38, 0.3))
     return m
@@ -86,8 +86,14 @@ def mats(zust):
 
 def nt(M, m, x, y, z, r=0.02):
     """Grosser dunkler Nietkopf (rund, Kalotte angedeutet) wie alt."""
-    M.tube(m["niet"], (x, y, z - 0.004), (x, y, z + 0.008), r, segs=14, col=False)
-    M.tube(m["niet"], (x, y, z + 0.008), (x, y, z + 0.013), r * 0.72, segs=14, col=False)
+    # BB1 17.12.: flache Zylinder wirkten wie schwarze Scheiben/Loecher -> echte Kalotte (glatte Normalen, Glanzlicht) auf kurzem Schaft
+    M.tube(m["niet"], (x, y, z - 0.004), (x, y, z + 0.003), r, segs=14, col=False)
+    h = r * 0.55; nu = 14; P = []; UV = []
+    for j in range(6):                                   # Zeilen vom Rand zur Kuppe (Normalen nach aussen)
+        t = j / 5.0; ph = t * math.pi / 2; rr = r * math.cos(ph) + 1e-5; zz = z + 0.003 + h * math.sin(ph)
+        P.append([(x + rr * math.cos(2 * math.pi * i / nu), y + rr * math.sin(2 * math.pi * i / nu), zz) for i in range(nu + 1)])
+        UV.append([(i / nu, t) for i in range(nu + 1)])
+    M.gitter(m["niet"], P, UV, hint=None)
 
 
 _ABP = {}
@@ -246,9 +252,22 @@ def baue(lage, zust, out, grund=False):
     if zust == "zerstoert":          # linker Fluegel aus der Schiene gesprungen: unten nach innen gerutscht, oben verkantet; rechter halb offen
         mk = ({}, 0); a = math.radians(rng.uniform(4, 7))
         L.xform(mk, np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]]), (-0.15, -0.02, 0.0))
-        mk = ({}, 0); R.xform(mk, None, (0.3, 0.0, 0.0))
+        mk = ({}, 0); R.xform(mk, None, (0.06, 0.0, 0.0))           # nur einen Spalt aufgedrueckt (BB1 17.12.: "wirkt nur geoeffnet")
+        cx, cy = rng.uniform(-0.25, 0.1), rng.uniform(0.75, 1.05)       # Einschlag: grosse eingedrueckte Mulde ueber beide Fluegel + Nebenbeulen
+        beul = [(cx, cy, 0.42, 0.085)] + [(cx + rng.uniform(-0.5, 0.5), rng.uniform(0.3, 1.5), rng.uniform(0.1, 0.18), rng.uniform(0.02, 0.035)) for _ in range(3)]
         for B, t in ((L, pt["blatt"]), (R, pt["blatt2"])):
             mk = ({}, 0); B.xform(mk, None, t)
+            for d in B.prims.values():                                   # Verformung in Weltlage, Normalen grob zur Mulde gekippt
+                P_ = np.array(d["P"], np.float64)
+                if not len(P_): continue
+                dz = np.zeros(len(P_)); gx = np.zeros(len(P_)); gy = np.zeros(len(P_))
+                for (bx, by, br, bt) in beul:
+                    e = np.exp(-((P_[:, 0] - bx) ** 2 + (P_[:, 1] - by) ** 2) / (2 * br * br)) * bt
+                    dz -= e; gx += e * (P_[:, 0] - bx) / (br * br); gy += e * (P_[:, 1] - by) / (br * br)
+                P_[:, 2] += dz; d["P"] = [tuple(q) for q in P_]
+                N_ = np.array(d["N"], np.float64); fz = np.abs(N_[:, 2]) > 0.7
+                N_[fz, 0] -= gx[fz] * np.sign(N_[fz, 2]); N_[fz, 1] -= gy[fz] * np.sign(N_[fz, 2])
+                N_ /= np.linalg.norm(N_, axis=1, keepdims=True) + 1e-9; d["N"] = [tuple(q) for q in N_]
             for k_, d in B.prims.items():
                 if k_ in M.prims:
                     o = len(M.prims[k_]["P"])
@@ -259,7 +278,7 @@ def baue(lage, zust, out, grund=False):
         M.einpassen((-1.0, 0.0, -0.5), (1.0, 2.0, 0.5))
         os.environ["LS_COLNAME"] = "-colonly"
         return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=dict(extras, funktion="statisch", clips=[],
-                         zustand_info="linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren"))
+                         zustand_info="Einschlag: beide Fluegel tief eingedrueckt, linker aus der Laufschiene gesprungen und verkantet, rechter einen Spalt aufgedrueckt"))
     os.environ["LS_COLNAME"] = "-col"
     T = 2.4; ks = [0.0, 0.25, 0.5, 0.75, 1.0]; weg = WEG
     def kan(n, sg, rev):

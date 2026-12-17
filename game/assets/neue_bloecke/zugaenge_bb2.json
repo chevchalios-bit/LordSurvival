@@ -107159,7 +107159,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -107205,7 +107205,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "hinten",
    "zustand": "heil",
@@ -107251,7 +107251,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "hinten",
    "zustand": "beschaedigt",
@@ -107297,7 +107297,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "hinten",
    "zustand": "verwittert",
@@ -107343,7 +107343,7 @@
    "masse_m": [
     1.98,
     1.98,
-    0.625
+    0.624
    ],
    "lage": "hinten",
    "zustand": "zerstoert",
@@ -107369,7 +107369,7 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren",
+   "zustand_info": "Einschlag: beide Fluegel tief eingedrueckt, linker aus der Laufschiene gesprungen und verkantet, rechter einen Spalt aufgedrueckt",
    "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02",
    "raster": [
     2,
@@ -107383,7 +107383,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "mitte",
    "zustand": "heil",
@@ -107429,7 +107429,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "mitte",
    "zustand": "beschaedigt",
@@ -107475,7 +107475,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "mitte",
    "zustand": "verwittert",
@@ -107521,7 +107521,7 @@
    "masse_m": [
     1.98,
     1.98,
-    0.625
+    0.624
    ],
    "lage": "mitte",
    "zustand": "zerstoert",
@@ -107547,7 +107547,7 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren",
+   "zustand_info": "Einschlag: beide Fluegel tief eingedrueckt, linker aus der Laufschiene gesprungen und verkantet, rechter einen Spalt aufgedrueckt",
    "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02",
    "raster": [
     2,
@@ -107561,7 +107561,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "vorn",
    "zustand": "heil",
@@ -107607,7 +107607,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "vorn",
    "zustand": "beschaedigt",
@@ -107653,7 +107653,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.625
+    0.624
    ],
    "lage": "vorn",
    "zustand": "verwittert",
@@ -107725,7 +107725,7 @@
    ],
    "funktion": "statisch",
    "clips": [],
-   "zustand_info": "linker Fluegel aus der Laufschiene gesprungen und verkantet, rechter halb offen festgefahren",
+   "zustand_info": "Einschlag: beide Fluegel tief eingedrueckt, linker aus der Laufschiene gesprungen und verkantet, rechter einen Spalt aufgedrueckt",
    "textur_quelle": "fab-angeglichen:lack_gruen+blue_metal_plate+metal_plate_02 (Original mat_rahmen_*/mat_fluegel_* nur lokal, Lizenz offen; Ton am alten Spielbild 95/99/101, 58/58/51, 47/48/55), Rost cc0:rusty_metal_02",
    "raster": [
     2,
