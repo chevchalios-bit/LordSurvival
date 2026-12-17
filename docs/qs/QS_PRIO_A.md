@@ -90,3 +90,5 @@ Gegenprobe im Generator (Texel je Meter über die Flächen-Jacobi-Matrix, textur
 - Rost der verwitterten Bleche ist kräftig orange und körnig; die Rostfelder wiederholen sich beim Stapeln (nur `voll` heil hat Varianten).
 - Zerstört: aufgebogene Blechzungen wirken als dunkle Dreiecke, teils wie lose.
 - Zustände nur am Vollstück; Lagen `_mitte`/`_hinten` fehlen. Beim Ausrollen Texturen gemeinsam ablegen (GLBs zusammen 17 MB).
+
+**Nachtrag Blechton:** Wellblech in allen Zuständen und Varianten auf den dunklen Grundton des alten Sets gebracht (heil dunkles Blaugrau, verwittert+ fast schwarzgrau), Rost gedeckter. Bild ersetzt. Neu ist es weiterhin etwas heller als das alte, damit Welle und Rost lesbar bleiben.

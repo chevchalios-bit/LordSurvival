@@ -153,14 +153,14 @@ def _blech_felder(zust, flick, tv):
     X, Y = np.meshgrid(np.arange(n), np.arange(n)); u = X / n; y = 1.0 - (Y + 0.5) / n
     blume = rauschen(rng, n, n, 26, 26) * 0.6 + rauschen(rng, n, n, 9, 9) * 0.4
     walz = rauschen(rng, n, n, 5, 500); gross = rauschen(rng, n, n, 260, 340); korn = rauschen(rng, n, n, 3, 3)
-    a = np.ones((n, n, 3), np.float32) * np.array((78, 96, 72) if flick else (104, 108, 106) if alt else (132, 144, 148), np.float32)
+    a = np.ones((n, n, 3), np.float32) * np.array((78, 96, 72) if flick else (58, 62, 63) if alt else (84, 95, 99), np.float32)
     a *= (1 + 0.30 * (blume - 0.5) + 0.14 * (walz - 0.5) + 0.34 * (gross - 0.5) + 0.08 * (korn - 0.5))[..., None]
     if not flick:
         a *= (1 - 0.07 * (u < 0.5))[..., None]
         naht = np.exp(-((u - 0.5) * 1000 / 5.0) ** 2); a *= (1 - 0.40 * naht)[..., None]
-    rough = 0.40 + 0.22 * blume; metal = np.full((n, n), 0.72 if not flick else 0.2)
+    rough = 0.40 + 0.22 * blume; metal = np.full((n, n), 0.55 if not flick else 0.2)
     weiss = stufe(rauschen(rng, n, n, 90, 130) * 0.7 + korn * 0.3, 0.80 - 0.16 * st, 0.97 - 0.12 * st)       # Weissrost / stumpf
-    a = mix(a, (172, 172, 164), weiss * 0.45); rough = rough + 0.3 * weiss; metal = metal * (1 - 0.6 * weiss)
+    a = mix(a, (128, 132, 128), weiss * 0.35); rough = rough + 0.3 * weiss; metal = metal * (1 - 0.6 * weiss)
     lauf = stufe(rauschen(rng, n, n, 9, 260), 0.66, 0.90) * stufe(rauschen(rng, n, n, 120, 200), 0.40, 0.72)    # Schmutzlaeufer
     a = mix(a, (84, 74, 60), lauf * (0.30 + 0.35 * st))
     rost = np.zeros((n, n)); r1 = rauschen(rng, n, n, 7, 7); r2 = rauschen(rng, n, n, 3, 30)
@@ -186,7 +186,7 @@ def _blech_felder(zust, flick, tv):
     rost = np.maximum(rost, fuss * 0.9 * max(0.0, st - 0.7))
     if flick: rost = np.maximum(rost, stufe(r1 * 0.5 + rauschen(rng, n, n, 40, 40) * 0.5, 0.52, 0.66) * 0.85)
     hell = np.clip(rauschen(rng, n, n, 18, 18) * 1.6 - 0.3, 0, 1)
-    rfarbe = np.array((84, 48, 32), np.float32) + hell[..., None] * np.array((54, 32, 10), np.float32) + ((korn - 0.5) * 60)[..., None]
+    rfarbe = np.array((70, 44, 34), np.float32) + hell[..., None] * np.array((34, 20, 8), np.float32) + ((korn - 0.5) * 60)[..., None]
     a = a * (1 - rost[..., None]) + rfarbe * rost[..., None]
     rough = rough * (1 - rost) + 0.88 * rost; metal = metal * (1 - rost) + 0.08 * rost
     hoehe = blume * 0.25 + rost * (korn * 1.6) + walz * 0.15
@@ -197,7 +197,7 @@ def nagel(): return C.flach((58, 48, 42), "ls_nagel", 0.55, 0.8)
 def bruchholz(): return C.flach((150, 116, 78), "ls_holz_bruch", 0.9)
 def altholz(): return C.flach((104, 80, 56), "ls_holz_staender", 0.92)
 def stahl(): return C.flach((92, 90, 88), "ls_riegel_stahl", 0.55, 0.85)
-def zink(): return C.flach((128, 134, 138), "ls_zink_kante", 0.45, 0.8)
+def zink(): return C.flach((96, 104, 108), "ls_zink_kante", 0.45, 0.8)
 def schraube(): return C.flach((138, 132, 122), "ls_schraube", 0.4, 0.9)
 _BC = {}
 def beton(zust):
