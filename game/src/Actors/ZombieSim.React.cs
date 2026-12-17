@@ -111,7 +111,7 @@ public sealed partial class ZombieSim
         float force = damage * MathF.Max(0f, wucht);   // Wucht je Waffe skaliert nur die Reaktion
         float imp = Impulse(w, force);
         _kickX[i] = d2.X * imp; _kickZ[i] = d2.Y * imp;
-        float hpFrac = Math.Clamp(Hp[i] / 100f, 0f, 1f);
+        float hpFrac = Math.Clamp(Hp[i] / (HpMax[i] > 0f ? HpMax[i] : 100f), 0f, 1f);
         var kind = Decide(zone, w, force, hpFrac, (float)rnd.NextDouble());
         // Bein gerade verloren: fällt immer
         if (!crawlBefore && (Maimed[i] & MaimCrawl) != 0) kind = ReactKind.Down;

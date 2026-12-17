@@ -1,0 +1,65 @@
+{
+ "_info": "Zombie-Arten als Daten (Roadmap R28, Lord 17.12.). Werte sind Faktoren auf den Grundzombie (Schlurfer = 1). Kein Spinnenzombie (Lord 17.12.). Neue Art = neuer Eintrag, kein Code. Lord 17.12.: Rancher und Schneezombie haben keine Wurf- oder Spuck-Attacke; es gibt in dieser Liste keine Fernangriffe (Feld fernangriff bleibt false).",
+ "arten": [
+  {
+   "id": "schlurfer",
+   "name": "Schlurfer",
+   "gewicht_ort": 60,
+   "gewicht_horde": 45,
+   "leben": 100,
+   "tempo": 1.0,
+   "groesse": 1.0,
+   "schaden": 1.0,
+   "angriffspause": 1.0,
+   "wahrnehmung": 1.0,
+   "wild_bonus": 1.0,
+   "blockschaden": 1.0,
+   "fernangriff": false
+  },
+  {
+   "id": "laeufer",
+   "name": "Läufer",
+   "gewicht_ort": 22,
+   "gewicht_horde": 30,
+   "leben": 80,
+   "tempo": 1.35,
+   "groesse": 0.97,
+   "schaden": 0.85,
+   "angriffspause": 0.9,
+   "wahrnehmung": 1.1,
+   "wild_bonus": 1.25,
+   "blockschaden": 0.8,
+   "fernangriff": false
+  },
+  {
+   "id": "dicker",
+   "name": "Dicker",
+   "gewicht_ort": 12,
+   "gewicht_horde": 15,
+   "leben": 220,
+   "tempo": 0.75,
+   "groesse": 1.12,
+   "schaden": 1.6,
+   "angriffspause": 1.3,
+   "wahrnehmung": 0.85,
+   "wild_bonus": 1.0,
+   "blockschaden": 1.6,
+   "fernangriff": false
+  },
+  {
+   "id": "wuetender",
+   "name": "Wütender",
+   "gewicht_ort": 6,
+   "gewicht_horde": 10,
+   "leben": 140,
+   "tempo": 1.2,
+   "groesse": 1.03,
+   "schaden": 1.3,
+   "angriffspause": 0.8,
+   "wahrnehmung": 1.3,
+   "wild_bonus": 1.6,
+   "blockschaden": 1.2,
+   "fernangriff": false
+  }
+ ]
+}

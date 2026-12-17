@@ -36,6 +36,9 @@ public sealed partial class ZombieSim
     public readonly float[] Anim = new float[Capacity], AttackCd = new float[Capacity], Scale = new float[Capacity];
     public readonly float[] Moving = new float[Capacity];
     public readonly int[] HordeId = new int[Capacity];
+    /// <summary>Zombie-Art (Index in ZombieSpecies.All, 0 = Schlurfer/Grundzombie) und volles Leben der Art.</summary>
+    public readonly byte[] Species = new byte[Capacity];
+    public readonly float[] HpMax = new float[Capacity];
     public readonly short[] BunkerId = new short[Capacity];
     public readonly byte[] OnDeck = new byte[Capacity];
     private readonly byte[] _deckLeg = new byte[Capacity];  // Böschung neben der Brücke schon erreicht      // auf einer Brückenplatte (sonst Gelände darunter)
@@ -127,7 +130,7 @@ public sealed partial class ZombieSim
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
     }
 
-    public int Spawn(float x, float z, Random rnd, ZState st = ZState.Idle, int horde = -1, long tile = long.MinValue)
+    public int Spawn(float x, float z, Random rnd, ZState st = ZState.Idle, int horde = -1, long tile = long.MinValue, byte species = 0)
     {
         if (_free.Count == 0) return -1;
         int i = _free.Pop();
@@ -138,6 +141,8 @@ public sealed partial class ZombieSim
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
         HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; _wd[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        Species[i] = species;
+        { var sp = ZombieSpecies.Of(species); Hp[i] = sp.Hp; HpMax[i] = sp.Hp; Speed[i] *= sp.Speed; Scale[i] *= sp.Size; }
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         ResetReact(i);
         Active++;
@@ -235,6 +240,16 @@ public sealed partial class ZombieSim
     public readonly List<(int box, int zombie, float dmg)> BuildHits = new(64);
     /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
     public const float BlockDamage = 8f, BlockHitSec = 1.25f;
+
+    /// <summary>Wahrnehmungsfaktor der Art (Hör- und Sichtweite). „Wilde Wahrnehmung“ (Einstellung zombie_wahrnehmung: 0 aus, 1 nur Tag, 2 nur Nacht, 3 immer)
+    /// gibt dazu den wild_bonus der Art. Nacht = Sichtweite des Spielers unter 25 m (wie beim Jagdtempo). Standard „aus“ = nur der Artfaktor.</summary>
+    private float SenseMul(int i, float sightRadius)
+    {
+        var sp = ZombieSpecies.Of(Species[i]);
+        float m = sp.Sense, ws = GameRules.WildSense;
+        if (ws > 0.5f) { bool night = sightRadius < 25f; if (ws > 2.5f || (ws > 1.5f ? night : !night)) m *= sp.WildBonus; }
+        return m;
+    }
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
     public Func<int, bool> IsBuildBox;
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
@@ -321,8 +336,9 @@ public sealed partial class ZombieSim
                 if (dist < p.NoiseRadius * 0.5f || (same && dist < 3.5f)) { Sleep[i] = 0; Woken++; Timer[i] = 0; }
                 else { Moving[i] = 0; Anim[i] += dt * 0.15f; return; }
             }
-            bool heard = dist < p.NoiseRadius;
-            bool seen = !p.Sheltered && same && dist < (p.House >= 0 ? 14f : p.SightRadius) && Facing(i, p.Pos, 0.2f) && (p.House < 0 || MathF.Abs(p.Pos.Y - Y[i]) < 2.2f);
+            float sm = SenseMul(i, p.SightRadius);
+            bool heard = dist < p.NoiseRadius * sm;
+            bool seen = !p.Sheltered && same && dist < (p.House >= 0 ? 14f : p.SightRadius) * sm && Facing(i, p.Pos, 0.2f) && (p.House < 0 || MathF.Abs(p.Pos.Y - Y[i]) < 2.2f);
             if (heard || seen || (same && dist < 2.2f))
             {
                 if (State[i] != ZState.Chase) Timer[i] = 0;
@@ -368,8 +384,8 @@ public sealed partial class ZombieSim
                     {
                         // einhändig (Arm ab): schwächer und langsamer (10f Folgen für das Verhalten)
                         bool one = (Maimed[i] & MaimOneArm) != 0;
-                        AttackCd[i] = one ? OneArmCooldown : 1.25f;
-                        Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f)));
+                        AttackCd[i] = (one ? OneArmCooldown : 1.25f) * ZombieSpecies.Of(Species[i]).AttackPause;
+                        Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f) * ZombieSpecies.Of(Species[i]).Damage));
                     }
                 }
                 break;
@@ -494,7 +510,7 @@ public sealed partial class ZombieSim
             {
                 // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
                 AttackCd[i] = BlockHitSec;
-                BuildHits.Add((box, i, BlockDamage));
+                BuildHits.Add((box, i, BlockDamage * ZombieSpecies.Of(Species[i]).BlockDamage));
             }
             Y[i] = GroundY(i, Y[i]);
         }
@@ -527,7 +543,7 @@ public sealed partial class ZombieSim
         if (op.Door)
         {
             if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
-            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage)); }
+            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage * ZombieSpecies.Of(Species[i]).BlockDamage)); }
             Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
             return false;
         }
@@ -663,7 +679,7 @@ public sealed partial class ZombieSim
         {
             int pr = b.RoomAt(p.Pos.X, p.Pos.Z, 0.3f);
             if (pr < 0) pr = b.RoomAt(p.Pos.X, p.Pos.Z);
-            bool heard = dist < p.NoiseRadius * 0.9f + 2f;
+            bool heard = dist < p.NoiseRadius * SenseMul(i, 100f) * 0.9f + 2f;
             bool seen = (pr == myRoom || dist < 5f) && dist < 18f && Facing(i, p.Pos, 0.1f);
             if (heard || seen || dist < 2.2f)
             {
@@ -710,7 +726,7 @@ public sealed partial class ZombieSim
                 if (lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = one ? OneArmCooldown : 1.25f; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f))); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = (one ? OneArmCooldown : 1.25f) * ZombieSpecies.Of(Species[i]).AttackPause; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f) * ZombieSpecies.Of(Species[i]).Damage)); }
                 }
                 break;
             }

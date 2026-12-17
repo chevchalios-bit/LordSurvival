@@ -73,7 +73,7 @@ public sealed class Population
             }
         dominant = ZoneType.Wild; int best = -1;
         foreach (var (k, v) in counts) if (v > best) { best = v; dominant = k; }
-        return (int)MathF.Round(sum / 25f * Density);
+        return (int)MathF.Round(sum / 25f * Density * LordSurvival.Core.GameRules.ZombieDensity);
     }
 
     private static float ZoneMean(ZoneType z) { var (a, b) = Targets[z]; return (a + b) * 0.5f; }
@@ -168,7 +168,7 @@ public sealed class Population
                         x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
                         // zweigeschossige Häuser: jeder zweite Schläfer liegt oben (nie im Treppenloch)
                         bool up = hb.Stair != null && r.Next() < 0.5f && !hb.Stair.Rect.Grow(0.7f).HasPoint(new Vector2(x, z));
-                        int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
+                        int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key, ZombieSpecies.Pick(ZombieSpecies.HashU(x, z), false));
                         if (si < 0) break;
                         _sim.House[si] = (short)h; _sim.Sleep[si] = 1; _sim.Storey[si] = (byte)(up ? 1 : 0);
                         _sim.Y[si] = hb.GroundY + (up ? Building.StoreyH : 0f);
@@ -176,7 +176,7 @@ public sealed class Population
                         st.Alive++; made++; Sleepers++;
                         break;
                     }
-                    int i = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
+                    int i = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key, ZombieSpecies.Pick(ZombieSpecies.HashU(x, z), false));
                     if (i >= 0) { st.Alive++; made++; }
                     break;
                 }

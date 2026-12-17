@@ -235,7 +235,8 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD MaxSpawnedZombies",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Population.TargetFor (Zielzahl je Kachel)"
   },
   {
    "schluessel": "wanderhorden",
@@ -243,14 +244,15 @@
    "kategorie": "Zombies",
    "typ": "schalter",
    "standard": true,
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "HordeDirector.Update (Wanderhorden-Ereignisse; Blutmond bleibt)"
   },
   {
    "schluessel": "zombie_wahrnehmung",
    "name": "Wilde Wahrnehmung",
    "kategorie": "Zombies",
    "typ": "auswahl",
-   "standard": "normal",
+   "standard": "aus",
    "optionen": [
     "aus",
     "nur Tag",
@@ -258,7 +260,8 @@
     "immer"
    ],
    "vorbild": "7DtD ZombieFeralSense",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "ZombieSim.SenseMul (wild_bonus der Art, Hör-/Sichtweite)"
   },
   {
    "schluessel": "beute_menge",
