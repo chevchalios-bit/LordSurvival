@@ -124,3 +124,25 @@ Gegen die 1-m-Wiederholung: Varianten `voll` v1 bis v4 (verwittert v1 bis v3), a
 - Im Bild: Ausbruchränder stellenweise treppig; Bruchwände im Durchbruch wirken knittrig; Ankerraster beim Stahlbeton sehr regelmäßig; Regenläufer und Algenflecken ähneln sich von Block zu Block; Sockelrand läuft als gleichmäßiges Band.
 - `ende`, `krone`, Giebel, Halb- und Viertelstücke fehlen; Zustände nicht an allen Formen.
 - `beton_voll_v2..v4` und die `fenster`-Blöcke sind neue IDs; die übrigen Namen gibt es schon.
+
+## Beton / Stahlbeton: Muster-Merkmale im Spiel-Shader (17.12., Master v19 Kap. 04d/13d)
+
+Statt gebackener Bilder stecken die Merkmale in den Welt-Shadern (`beton_sicht.gdshader`, `wandset_stein.gdshader`, gemeinsam `beton_merkmale.gdshaderinc`). Scans, Grundton und Helligkeit unveraendert. **Noch ohne Spielbild, keine Note.**
+
+- Schaltafeln 2,5 x 1,25 m, je Reihe um 0 / 0,625 / 1,25 / 1,875 m versetzt, Fuge 8 mm (ueber die Pixelgroesse gefiltert, ab 20 m zurueckgenommen). Beim Stahlbeton zusaetzlich zur Brettschalung.
+- Anker: Beton 2 bis 4 Spalten je Tafel in zwei Reihen, leicht aus der Flucht, Schmutzfahne (jede dritte leicht rostig). Stahlbeton 2 bis 3 je Tafel, Hoehe und Randabstand je Tafel anders, Rosthof und Rostfahne an etwa 3 von 4.
+- Ungleiche Schmutzfahnen unter den waagrechten Tafelfugen.
+- Spritzwassersockel: Hoehenmaske mit drei Rauschgroessen (Kante etwa 12 bis 45 cm) und Spritzern, Hoehe ueber `sockel_y` (Gelaende am Blockstandort). Behoben: `DekoModelle.PlaceId` setzte `sockel_y` bisher mit der Gelaendehoehe am Ursprung.
+- Kosten: keine zusaetzlichen Texturproben, keine Belegung je Bild; nur Rechnen im Pixel-Shader (grob 10 bis 20 Hash/Rausch-Aufrufe, Sockel nur unter 0,75 m). GPU-Zeit nicht gemessen.
+- Geprueft: `dotnet build` 0 Fehler, beide Shader uebersetzen headless (Dummy-Renderer, kein Forward+-Lauf), Sockelhoehe-Test gruen.
+
+### Pruefpunkte Tagesoptiklauf (Beton und Stahlbeton, 5 m lange und mindestens 3 m hohe Wand mit Fenster auf Gelaende)
+1. 2 m und 5 m: Tafelfugen lesbar, Versatz sichtbar, kein Doppelstrich mit den Brettfugen (Stahlbeton).
+2. Anker nicht regelmaessig; Rostfahnen deutlich, aber nicht orange; keine hart abgeschnittenen Fahnen.
+3. Sockel: kein gerades Band, Spritzer nicht gekoernt; auf erhoehtem Gelaende (y > 0) am Wandfuss und nicht an der ganzen Wand.
+4. 20 m und 50 m, Kamera langsam bewegen: Fugen, Anker, Fahnen flimmern nicht.
+5. Vorher/Nachher gleiche Kamera: Ton wie vorher. Fensterlaibung passt zur Wand.
+6. Leistung: GPU-Zeit mit bildschirmfuellender Betonwand vorher/nachher.
+
+### Offen (Geometrie aus dem Muster)
+Kantenfasen, Abplatzer, Ankertrichter als Geometrie und Bewehrung bei Bruch brauchen neue Netze, also Tausch der alten GLBs bzw. neue IDs im Index. Nicht gemacht. Die von Spielern gebauten Voxel-Waende (`block.gdshader`) sind nicht angefasst.

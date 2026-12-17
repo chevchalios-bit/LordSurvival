@@ -35,6 +35,7 @@ instance uniform float schalung_art = -1.0;   // -1 = Region (Hash ueber 8 x 8 m
 instance uniform float sockel_y = 0.0;
 instance uniform float oben_y = -1000.0;   // Wandoberkante (Lader, WandsetStein.Oberkanten); -1000 = unbekannt
 #include "res://assets/materials/verwitterung.gdshaderinc"
+#include "res://assets/materials/beton_merkmale.gdshaderinc"
 
 float h31(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -437,17 +438,6 @@ void fragment() {
 		float lum = dot(ba, vec3(0.299, 0.587, 0.114));
 		vec3 c = mix(vec3(lum), ba, 0.5);                                      // Altbeton neutral-grau (Referenzfoto), Scan-Kontrast bleibt
 		if (beton_verw < 0.5) c = max(vec3(0.0), (c - vec3(0.22)) * 1.28 + vec3(0.22));      // Brettbahnen kraeftig wie im Foto, auch aus der Ferne
-		if (art < 0.5 && an.y < 0.5) {
-			// Ankerkonen (Brettscan hat keine): Reihe je 1,25 m Schalhoehe, Abstand 1,0 m, Durchmesser 4,5 cm, Grund beschattet, Unterrand hell
-			float au = an.x > 0.5 ? wpos.z : wpos.x;
-			vec2 dv = vec2(mod(au - 0.25, 1.0) - 0.5, mod(wpos.y - 0.28, 1.25) - 0.625);
-			float r = length(dv);
-			float loch = 1.0 - smoothstep(0.020, 0.023, r);
-			float unten = clamp(-dv.y / 0.022, -1.0, 1.0);
-			c *= 1.0 - loch * (0.45 - 0.35 * unten) * (1.0 - 0.55 * fern);
-			c *= 1.0 - 0.18 * smoothstep(0.022, 0.027, r) * (1.0 - smoothstep(0.027, 0.04, r));
-			bn.xy = mix(bn.xy, clamp(vec2(0.5) - vec2(dv.x, -dv.y) / 0.022 * 0.38, 0.0, 1.0), loch);
-		}
 		if (beton_verw < 0.5 && art < 0.5) {      // Brettmaserung: Relief kraeftiger, feine Zweitmaserung (wall_007, 0,5 m) als Detail-Normale
 			vec2 td = wm / 0.5;
 			bn.xy = clamp(vec2(0.5) + (bn.xy - vec2(0.5)) * 1.0 + (textureGrad(b_nrmv, td, dFdx(td), dFdy(td)).xy - vec2(0.5)) * 0.5, 0.0, 1.0);
@@ -481,6 +471,33 @@ void fragment() {
 			ruhig *= 1.0 - fuge * (0.25 + 0.5 * vn(vec3((wpos.x + wpos.z) * 0.8, floor(wpos.y / hoehe + 0.5) * 3.0, 21.0)));      // Fugen ungleich kraeftig
 			c = mix(c, ruhig, weit * 0.7);
 		}
+		if (art < 0.5 && an.y < 0.5) {      // Schaltafeln und Anker (beton_merkmale), nach der Fern-Beruhigung, damit sie sie nicht verwischt
+			float au = an.x > 0.5 ? wpos.z : wpos.x;
+			vec2 pxm = vec2(fwidth(au), fwidth(wpos.y));
+			float px = max(pxm.x, pxm.y), dist = distance(CAMERA_POSITION_WORLD, wpos);
+			vec4 tf = bm_tafel(au, wpos.y);
+			c *= 1.0 - bm_fuge(tf.xy, pxm, dist) * 0.36;
+			// Ankerkonen: je Tafel 2 oder 3 in einer Reihe, Randabstand und Hoehe je Tafel anders, Durchmesser 4,5 cm
+			float spalten = 2.0 + floor(bm_h(tf.zw + 17.0) * 2.0), rand = 0.25 + 0.20 * bm_h(tf.zw + 11.0);
+			float schritt = (BM_TAFEL.x - 2.0 * rand) / (spalten - 1.0);
+			float sp = clamp(floor((tf.x - rand) / schritt + 0.5), 0.0, spalten - 1.0);
+			float saat = bm_h(tf.zw + sp * 3.7);
+			vec2 dv = vec2(tf.x - (rand + sp * schritt), tf.y - (0.68 + 0.22 * bm_h(tf.zw + 13.0)));
+			dv += (vec2(bm_h(tf.zw + saat), bm_h(tf.zw + saat + 5.0)) - 0.5) * 0.03;
+			float r = length(dv);
+			float da = 1.0 - smoothstep(30.0, 55.0, dist);
+			float loch = bm_scheibe(r, 0.023, px) * da;
+			float unten = clamp(-dv.y / 0.022, -1.0, 1.0);
+			c *= 1.0 - loch * (0.52 - 0.36 * unten) * (1.0 - 0.35 * fern);
+			c *= 1.0 - 0.20 * bm_linie(abs(r - 0.029), 0.006, px) * da;
+			bn.xy = mix(bn.xy, clamp(vec2(0.5) - vec2(dv.x, -dv.y) / 0.022 * 0.38, 0.0, 1.0), loch * (1.0 - fern));
+			// Rostfahne (etwa 3 von 4 Ankern), sonst nur Schmutz; dazu ein Rosthof um das Loch
+			float rost = step(0.25, saat);
+			float fahne = bm_anker_fahne(dv, 0.023, 0.18 + 0.45 * bm_h(tf.zw + saat + 9.0), px, saat) * da;
+			c *= mix(vec3(1.0), mix(vec3(0.74, 0.74, 0.70), vec3(0.80, 0.56, 0.36), rost), fahne * (0.55 + 0.40 * bm_h(tf.zw + saat + 2.0)));
+			c *= mix(vec3(1.0), vec3(0.84, 0.66, 0.48), rost * bm_linie(abs(r - 0.028), 0.014, px) * 0.6 * da);
+			c *= 1.0 - bm_kanten_fahne(au, tf, px) * 0.14;
+		}
 		{   // grosse unregelmaessige Fleckung +-8 % aus dem Scan wall_007 (keine prozeduralen Wolken), je Wandebene anderer Ausschnitt
 			float ebene = floor(dot(wpos, abs(wnrm)) + 0.5);
 			float u = an.z > 0.5 ? wpos.x : wpos.z;
@@ -494,14 +511,13 @@ void fragment() {
 		}
 		if (an.y < 0.5) {
 			float u = an.z > 0.5 ? wpos.x : wpos.z;
-			float hy = wpos.y - sockel_y;
-			float kante = 0.22 + 0.10 * vn(vec3(u * 7.0, 2.0, 1.0)) + 0.04 * vn(vec3(u * 29.0, 5.0, 2.0));
-			float nass = 1.0 - smoothstep(kante - 0.015, kante + 0.015, hy);      // Feuchtesockel: schmal, scharf begrenzt
+			float nass = bm_sockel(u, wpos.y - sockel_y, max(fwidth(u), fwidth(wpos.y)));      // Spritzwassersockel: ausgefranst, mit Spritzern
 			c *= 1.0 - nass * (beton_verw > 0.5 ? 0.38 : 0.24);
 			float spur = smoothstep(0.80, 0.86, vn(vec3(u * 17.0, wpos.y * 0.35, 4.0))) * smoothstep(0.45, 0.6, vn(vec3(u * 0.9, wpos.y * 0.6, 9.0)));
 			c *= 1.0 - spur * (beton_verw > 0.5 ? 0.22 : 0.10);                   // Tropfspuren: schmale Streifen
+			float algen = 0.45 + 0.55 * smoothstep(0.35, 0.7, vn(vec3(u * 3.0, wpos.y * 9.0, 3.0)));
+			c *= mix(vec3(1.0), vec3(0.78, 0.86, 0.68), nass * algen * 0.8);      // leicht gruenlich
 		}
-		if (an.y < 0.5) c *= mix(vec3(1.0), vec3(0.78, 0.86, 0.68), (1.0 - smoothstep(0.19, 0.23, wpos.y - sockel_y - 0.06 * vn(vec3(wpos.x * 9.0, 3.0, wpos.z * 9.0)))) * 0.8);      // Spritzwasserzone leicht gruenlich
 		if (wnrm.y < -0.5) c *= 1.22;                                          // Sturzunterseite im Schatten: Struktur lesbar halten
 		ALBEDO = c * 0.74;      // Helligkeit an das Referenzfoto (mittleres Grau) angeglichen
 		NORMAL_MAP = bn;

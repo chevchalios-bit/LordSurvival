@@ -399,6 +399,31 @@ public static class NeueBloeckeTest
             System.Environment.SetEnvironmentVariable("LS_STEIN_ALT", null);
             return (ok && alt == 0, detail + "Gegenprobe " + alt);
         });
+        Try("Beton-Merkmale: beide Welt-Shader übersetzen mit beton_merkmale (Gegenprobe: Shader mit Fehler liefert keine Uniforms)", () =>
+        {
+            int Zahl(Godot.Shader sh) => sh.GetShaderUniformList().Count;
+            var sicht = Godot.GD.Load<Godot.Shader>("res://assets/materials/beton_sicht.gdshader");
+            var stein = Godot.GD.Load<Godot.Shader>("res://assets/materials/wandset_stein.gdshader");
+            var kaputt = new Godot.Shader { Code = "shader_type spatial;\n#include \"res://assets/materials/beton_merkmale.gdshaderinc\"\nuniform float a;\nvoid fragment() { ALBEDO = vec3(bm_gibt_es_nicht(a)); }" };
+            int n1 = Zahl(sicht), n2 = Zahl(stein), n0 = Zahl(kaputt);
+            bool ein = sicht.Code.Contains("beton_merkmale") && stein.Code.Contains("beton_merkmale") && sicht.Code.Contains("bm_sockel") && stein.Code.Contains("bm_sockel");
+            return (n1 > 0 && n2 > 0 && n0 == 0 && ein, $"Uniforms Sichtbeton {n1}, Wandset-Stein {n2}, Gegenprobe {n0}");
+        });
+        Try("Beton-Sockel: platzierter Block bekommt die Geländehöhe an seinem Standort, nicht am Ursprung", () =>
+        {
+            var alt = WandsetStein.BodenHoehe; var host = new Godot.Node3D { Position = new Godot.Vector3(10, 0, 0) };
+            try
+            {
+                WandsetStein.BodenHoehe = (x, z) => x * 0.5f + z;
+                var node = DekoModelle.PlaceId(host, "ls_block_wandset_beton_voll_1x1", new Godot.Vector3(4, 0, 3), 0f);
+                if (node == null) return (false, "Block fehlt");
+                var werte = node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>()
+                    .Where(mi => Enumerable.Range(0, mi.Mesh?.GetSurfaceCount() ?? 0).Any(i => mi.GetSurfaceOverrideMaterial(i) is Godot.ShaderMaterial))
+                    .Select(mi => mi.GetInstanceShaderParameter("sockel_y").AsSingle()).ToList();
+                return (werte.Count > 0 && werte.All(w => Math.Abs(w - 10f) < 0.01f), $"{werte.Count} Netze, sockel_y {string.Join("/", werte.Distinct())} (erwartet 10)");
+            }
+            finally { WandsetStein.BodenHoehe = alt; host.Free(); }
+        });
         return res;
     }
     sealed class SMBox { public Godot.ShaderMaterial M; }

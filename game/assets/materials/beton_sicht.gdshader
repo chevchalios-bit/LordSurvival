@@ -1,5 +1,5 @@
 // Sichtbeton (Beton-Wandset, Lords Wahl 16.12.: Poly Haven concrete_wall_006, CC0), komplett in WELTkoordinaten:
-// Schaltafeln 2,50 x 1,25 m, Haarfuge nur an Tafelgrenzen, je Tafel anderer Scan-Ausschnitt und +-4 % Helligkeit, 4 Ankerloecher je Tafel (0,30 m vom Rand).
+// Schaltafeln 2,50 x 1,25 m mit Reihenversatz (beton_merkmale), Fuge nur an Tafelgrenzen, je Tafel anderer Scan-Ausschnitt und +-4 % Helligkeit, 4 Ankerloecher je Tafel (0,30 m vom Rand).
 shader_type spatial;
 uniform sampler2D alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -8,6 +8,7 @@ uniform float mass = 2.0;
 instance uniform float sockel_y = 0.0;
 instance uniform float oben_y = -1000.0;
 #include "res://assets/materials/verwitterung.gdshaderinc"
+#include "res://assets/materials/beton_merkmale.gdshaderinc"
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -32,42 +33,54 @@ void vertex() {
 void fragment() {
 	vec3 an = abs(wnrm);
 	vec2 wm = an.z > 0.5 ? vec2(wpos.x, wpos.y) : (an.x > 0.5 ? vec2(wpos.z, wpos.y) : vec2(wpos.x, wpos.z));
-	vec2 tafel = vec2(2.5, 1.25);
-	vec2 q = (wm + vec2(0.35, 0.0)) / tafel;
-	vec2 id = floor(q), f = fract(q) * tafel;                       // f in Metern innerhalb der Tafel
+	vec2 tafel = BM_TAFEL;
+	vec4 tf = bm_tafel(wm.x, wm.y);
+	vec2 id = tf.zw, f = tf.xy;                                     // f in Metern innerhalb der Tafel
+	vec2 pxm = vec2(fwidth(wm.x), fwidth(wm.y));
+	float dist = distance(CAMERA_POSITION_WORLD, wpos);
 	vec2 t = vec2(wm.x, -wm.y) / mass;
 	vec2 tx = dFdx(t), ty = dFdy(t);
 	if (an.y < 0.5) t += vec2(h(id), h(id + 7.0));                  // Laibungsflaechen (Decke) ebenfalls weltfest
-	float fern = smoothstep(4.0, 9.0, distance(CAMERA_POSITION_WORLD, wpos));      // aus der Ferne ruhig: Poren und Feinrelief aus
+	float fern = smoothstep(4.0, 9.0, dist);      // aus der Ferne ruhig: Poren und Feinrelief aus
 	tx *= 1.0 + fern; ty *= 1.0 + fern;
 	vec3 c = textureGrad(alb, t, tx, ty).rgb;
 	c = mix(c, max(c, textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb * 0.92), 0.6 + 0.25 * fern);      // dunkle Poren daempfen
 	c *= mix(1.0, dot(textureLod(alb, t, 20.0).rgb, vec3(0.333)) / max(dot(textureGrad(alb, t, tx * 24.0, ty * 24.0).rgb, vec3(0.333)), 0.02), 0.75);      // Wolkenflecken des Scans begrenzen
 	vec3 bn = textureGrad(nrm, t, tx, ty).rgb;
 	vec3 o = textureGrad(arm, t, tx, ty).rgb;
-	float px = max(fwidth(wm.x), fwidth(wm.y));
+	float px = max(pxm.x, pxm.y);
 	if (an.y < 0.5) {
 		c *= 0.97 + 0.06 * h(id + 3.0);                              // Tafeln unterschiedlich hell
 		vec2 d = min(f, tafel - f);
-		float fuge = 1.0 - smoothstep(0.002, 0.002 + max(px, 0.0015), min(d.x, d.y));
-		float nah = clamp(0.005 / max(px, 0.0001), 0.25, 1.0);                 // aus der Ferne blasst die Fuge aus (kein gezeichneter Strich)
-		c *= 1.0 - fuge * 0.24 * nah;
+		c *= 1.0 - bm_fuge(f, pxm, dist) * 0.34;                                  // Box-gefiltert: aus der Ferne blasst sie aus
 		float fase = 1.0 - clamp(px / 0.012, 0.0, 1.0);                        // 5-mm-Fase als Normale: eine Kante im Licht, die andere im Schatten
 		if (f.x < 0.006) bn.x = mix(bn.x, 0.18, fase); else if (tafel.x - f.x < 0.006) bn.x = mix(bn.x, 0.82, fase);
 		if (f.y < 0.006) bn.y = mix(bn.y, 0.18, fase); else if (tafel.y - f.y < 0.006) bn.y = mix(bn.y, 0.82, fase);
 		float spalten = 2.0 + floor(h(id + 17.0) * 2.999), rand = 0.22 + 0.22 * h(id + 11.0);      // 4, 6 oder 8 Ankerloecher je Tafel
 		float schritt = (tafel.x - 2.0 * rand) / (spalten - 1.0);
 		float sp = clamp(floor((f.x - rand) / schritt + 0.5), 0.0, spalten - 1.0);
-		vec2 dv = vec2(f.x - (rand + sp * schritt), d.y - (0.22 + 0.20 * h(id + 13.0)));
+		float reihe = step(0.625, f.y), saat = h(id + vec2(sp, reihe) * 3.7);
+		float hoehe = 0.22 + 0.20 * h(id + 13.0);
+		vec2 dv = vec2(f.x - (rand + sp * schritt), f.y - (reihe < 0.5 ? hoehe : tafel.y - hoehe));
+		dv += (vec2(h(id + saat), h(id + saat + 5.0)) - 0.5) * 0.03;                 // Loecher leicht aus der Flucht
 		float r = length(dv);
-		float loch = (1.0 - smoothstep(0.026, 0.026 + max(px, 0.002), r)) * (0.45 + 0.55 * h(id + vec2(sp, step(0.625, f.y)) * 3.7)) * (1.0 - 0.6 * fern);
-		float oben = clamp((fract(q.y) < 0.5 ? dv.y : -dv.y) / 0.026, -1.0, 1.0);
+		float da = 1.0 - smoothstep(25.0, 50.0, dist);
+		float loch = bm_scheibe(r, 0.026, px) * (0.45 + 0.55 * saat) * (1.0 - 0.4 * fern) * da;
+		float oben = clamp(dv.y / 0.026, -1.0, 1.0);
 		c *= 1.0 - loch * (0.42 + 0.28 * oben);                       // Grund oben verschattet, unten heller
-		c *= 1.0 - 0.16 * smoothstep(0.026, 0.031, r) * (1.0 - smoothstep(0.031, 0.045, r));
-		// Spritzwasserzone: 20-30 cm, scharf begrenzt mit Tropfnasen, leicht gruenlich
+		c *= 1.0 - 0.16 * bm_linie(abs(r - 0.033), 0.006, px) * da;
+		// Schmutzfahne unter jedem Anker (beide Reihen getrennt gerechnet, sonst wird die obere in Tafelmitte abgeschnitten), bei jedem dritten mit etwas Rost
+		for (int z = 0; z < 2; z++) {
+			float zs = h(id + vec2(sp, float(z)) * 3.7);
+			vec2 zv = vec2(f.x - (rand + sp * schritt), f.y - (z == 0 ? hoehe : tafel.y - hoehe));
+			zv += (vec2(h(id + zs), h(id + zs + 5.0)) - 0.5) * 0.03;
+			float fahne = bm_anker_fahne(zv, 0.026, 0.10 + 0.30 * h(id + zs + 9.0), px, zs) * da;
+			c *= mix(vec3(1.0), zs > 0.66 ? vec3(0.78, 0.66, 0.52) : vec3(0.76, 0.76, 0.72), fahne * (0.35 + 0.45 * h(id + zs + 2.0)));
+		}
+		c *= 1.0 - bm_kanten_fahne(wm.x, tf, px) * 0.15;
+		// Spritzwasserzone: ausgefranste Hoehenmaske mit Spritzern, leicht gruenlich
 		float u = an.z > 0.5 ? wpos.x : wpos.z, hy = wpos.y - sockel_y;
-		float kante = 0.20 + 0.10 * vn(vec2(u * 6.0, 1.0)) + 0.04 * vn(vec2(u * 31.0, 4.0)) + 0.05 * smoothstep(0.72, 0.9, vn(vec2(u * 23.0, 8.0)));
-		float nass = 1.0 - smoothstep(kante - 0.012, kante + 0.012, hy);
+		float nass = bm_sockel(u, hy, px);
 		float algen = 0.55 + 0.45 * smoothstep(0.35, 0.7, vn(vec2(u * 3.0, hy * 9.0)));
 		c *= mix(vec3(1.0), vec3(0.60, 0.66, 0.52), nass * algen);
 		float spur = smoothstep(0.80, 0.87, vn(vec2(u * 17.0, wpos.y * 0.35))) * smoothstep(0.45, 0.6, vn(vec2(u * 0.9, wpos.y * 0.6)));

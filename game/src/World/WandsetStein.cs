@@ -47,6 +47,20 @@ public static class WandsetStein
     /// <summary>Bodenhoehe (x, z) fuer den Feuchtesockel; die Welt setzt sie (LandWater). Ohne Welt (Vorschau) bleibt sockel_y = 0.</summary>
     public static System.Func<float, float, float> BodenHoehe;
 
+    /// <summary>Fuss des Spritzwassersockels = Gelaendehoehe am Standort des platzierten Blocks (nur Meshes mit Welt-Shader). Ohne Welt nichts tun.</summary>
+    public static void SockelSetzen(Node3D block)
+    {
+        if (Aus || BodenHoehe == null || block == null) return;
+        var p = block.IsInsideTree() ? block.GlobalPosition : (block.GetParent() is Node3D e ? e.Transform * block.Position : block.Position);
+        float y = BodenHoehe(p.X, p.Z);
+        foreach (var c in block.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c;
+            for (int s = 0; s < (mi.Mesh?.GetSurfaceCount() ?? 0); s++)
+                if (mi.GetSurfaceOverrideMaterial(s) is ShaderMaterial) { mi.SetInstanceShaderParameter("sockel_y", y); break; }
+        }
+    }
+
     /// <summary>
     /// Laibungs-Slot eines Fensterblocks (Material "ls_laibung*", UV2.y = -4): bekommt das Wandmaterial des Nachbarblocks,
     /// damit das Fenster unabhaengig von der Wandart nahtlos in Klinker (Ziegelverband nach Weltposition) oder Stahlbeton (Schalung) sitzt.

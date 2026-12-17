@@ -96,6 +96,7 @@ public static class DekoModelle
         n.Name = $"Deko_{id}"; n.Position = foot + new Basis(Vector3.Up, yaw) * n.Position; n.Rotation = new Vector3(0, yaw, 0);   // Lage _vorn/_hinten steckt als Verschiebung in der GLB-Wurzel
         foreach (var g in n.FindChildren("*", "GeometryInstance3D", true, false)) { var gi = (GeometryInstance3D)g; gi.VisibilityRangeEnd = 40f; if (part.size.Y < 0.5f) gi.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; }   // Innenleben ab 40 m aus, Kleinkram < 0,5 m ohne Schatten (Liste P)
         parent.AddChild(n);
+        WandsetStein.SockelSetzen(n);      // erst jetzt steht der Block an seinem Platz (Anwenden lief noch am Ursprung)
         return n;
     }
 
