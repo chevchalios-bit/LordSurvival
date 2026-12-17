@@ -1,0 +1,8 @@
+ROTE LIZENZ – nur privat (Lord 17.12.2026, Test)
+
+olds442.glb ist aus dem Steam-Workshop-Mod "70 Oldsmobile Cutlass / 442" (Workshop-ID 3850723710, Mod-ID 70oldsCutlass, Autor KI5) umgewandelt:
+Karosserie- und Teilenetze (FBX) und die Lack- und Innenraumtextur stammen von dort. Eine Lizenz ist weder im Mod noch ersichtlich angegeben,
+die Rechte liegen beim Mod-Autor. Räder (Rad_VL/VR/HL/HR) sind eigener Bau.
+
+Erlaubt nur im privaten Projekt LordSurvival (Lords PC). Vor jeder Weitergabe, jeder Beta für Tester und jeder Veröffentlichung
+Modell UND Texturen ersetzen (eigene Modelle nach Maßvorbild). Umwandlung: tools/fahrzeuge/olds442_bau.py (liest nur Lords Workshop-Ordner).
