@@ -278,7 +278,7 @@ public sealed class WandBruch
         {
             var c = Cutters[ci];
             // winzige Bruchkörper (Einschuss): der Stein, der den Mittelpunkt trifft, bricht heraus (Auflösung = Stein)
-            Vector3 p = MathF.Min(c.R.X, c.R.Y) < 0.2f ? new Vector3(Math.Clamp(c.C.X, bmin.X, bmax.X), Math.Clamp(c.C.Y, bmin.Y, bmax.Y), p0.Z) : p0;
+            Vector3 p = MathF.Min(c.R.X, c.R.Y) < 0.2f ? new Vector3(Math.Clamp(c.C.X, MathF.Min(bmin.X, bmax.X), bmax.X), Math.Clamp(c.C.Y, MathF.Min(bmin.Y, bmax.Y), bmax.Y), p0.Z) : p0;
             float k = side == 0 ? 1f : c.Rueck;
             if (k <= 0f) continue;
             var rr = new Vector3(c.R.X * k, c.R.Y * k, c.R.Z);
