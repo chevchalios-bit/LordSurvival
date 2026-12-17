@@ -7,7 +7,7 @@ Stand 11.12.2026. Gilt für jede Arbeit in diesem Ordner. Was Lord im Gespräch 
 
 ## Zuerst lesen (in dieser Reihenfolge)
 1. `docs/STAND_11-12.md` – was seit 10.12. dazukam, **nächste Schritte nach Priorität**; danach `docs/STAND_10-12.md` für Orte, Befehle, Regeln
-2. `docs/LordSurvival_Master_v19.txt` – verbindliches Masterdokument; vor jedem Feature das Kapitel lesen
+2. `docs/LordSurvival_Master_v20.txt` – verbindliches Masterdokument (Lord 17.12.; v19 bleibt als Vorgänger erhalten); vor jedem Feature das Kapitel lesen
 3. `docs/ROADMAP.md`
 4. `docs/BAUANLEITUNG.md` – für alles an Gebäuden und POIs (Musterhaus ist das Muster)
 
@@ -30,7 +30,7 @@ Danach **selbstständig** mit dem obersten offenen Punkt aus `STAND_11-12.md` Ab
 
 ## Technik in einem Satz je Punkt
 - **Leistung:**
-  - Ziel 144 echte FPS mit Endgrafik in der Hordennacht mit ≥ 100 Zombies.
+  - Ziel 143 echte FPS (Lord 17.12.) mit Endgrafik in der Hordennacht mit ≥ 100 Zombies.
   - Kein Bild über 13,99 ms (Prüfregel R).
   - 0 B Speicherbelegung je Bild.
   - Budgets in `docs/LEISTUNG.md`; Messungen nur im Release-Build.

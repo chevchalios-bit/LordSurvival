@@ -1,4 +1,4 @@
-ENTWICKLUNGSSPEZIFIKATION / PC · WINDOWS / 20 (ENTWURF, bis Lords Bestätigung gilt v19)
+ENTWICKLUNGSSPEZIFIKATION / PC · WINDOWS / 20
 
 7 Days to Die
 
@@ -18,9 +18,9 @@ Zielstand 2.6 b14 mit UL 2.7.24 laut früherer HUD-Anzeige. Die lokale ModInfo m
 
 Die Kapitel beginnen mit der Spielregel und enden mit einer Abnahmeprobe. Der Anhang erschließt lokale Datenquellen. Eigene Karten, Texte, Modelle und Audiodateien verwenden.
 
-Änderungen in Version 20 (Entwurf, 17.12.2026)
+Änderungen in Version 20 (17.12.2026, von Lord bestätigt)
 
-v20 = v19 + Nachträge S24–S38 am Ende dieser Datei (Lord-Vorgaben und Beschlüsse 10.–17.12.2026). Der Haupttext ist unverändert; bei Widerspruch gilt der jüngere Nachtrag. Jeder Eintrag ist als beschlossen, umgesetzt, Plan, vorgemerkt oder offen gekennzeichnet. Datei v19 bleibt erhalten.
+v20 = v19 + Nachträge S24–S38 am Ende dieser Datei (Lord-Vorgaben und Beschlüsse 10.–17.12.2026). Lord hat v20 am 17.12.2026 21:44 als verbindlich bestätigt und 143 FPS als Leistungsziel festgelegt. Der Haupttext ist unverändert; bei Widerspruch gilt der jüngere Nachtrag. Jeder Eintrag ist als beschlossen, umgesetzt, Plan, vorgemerkt oder offen gekennzeichnet. Datei v19 bleibt erhalten.
 
 Änderungen in Version 18
 
@@ -1846,12 +1846,12 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 
 ==============================
 NACHTRÄGE SEIT v19 (10.12.–17.12.2026) – gelten vor dem Haupttext und vor älteren Nachträgen
-v20 = v19 + diese Nachträge, Stand 17.12.2026 (Entwurf). Strom-Nachtrag (S24) steht vollständig unten.
+v20 = v19 + diese Nachträge, Stand 17.12.2026. Strom-Nachtrag (S24) steht vollständig unten.
 ==============================
 
 # Nachtrag Master v20 (Stand 17.12.2026, 21:40 Berlin)
 
-v20 = v19 + alle Lord-Vorgaben und Beschlüsse vom 10.12. bis 17.12.2026 aus Projekt-Memory, Repo und Thread-Berichten. **Entwurf für Ober-QS und Lord.** Bis Lord v20 bestätigt, gilt v19 weiter (Datei bleibt unverändert). Bei Widerspruch gilt der jüngere Nachtrag; über allem steht Lords aktuelle Aussage.
+v20 = v19 + alle Lord-Vorgaben und Beschlüsse vom 10.12. bis 17.12.2026 aus Projekt-Memory, Repo und Thread-Berichten. **Von Lord am 17.12.2026 21:44 als verbindlich bestätigt** (v19-Datei bleibt unverändert erhalten). Bei Widerspruch gilt der jüngere Nachtrag; über allem steht Lords aktuelle Aussage.
 
 **Kennzeichnung je Eintrag:**
 - **[beschlossen]** = Lord hat es gesagt oder ausdrücklich bestätigt (Datum und Uhrzeit Berlin).
@@ -1979,7 +1979,7 @@ Kapitel 10d, 10e, 13. Quellen: mehrkern-regel.md, MEMORY.md.
 - **Lord 17.12. 20:24 „Ja, für alle sinnvollen und nötigen Systeme, nicht nur für neue“.** Fünf Regeln: (1) reine Rechnung auf Feldern statt Godot-Objekte in Schleifen, (2) Ergebnisse sammeln und im Hauptfaden anwenden, (3) eigener Zufallsgenerator je Gruppe (Seeds bleiben bit-gleich), (4) kein gemeinsamer Zustand ohne Plan, (5) QS_CHECK-Feld „Mehrkern-tauglich“.
 - **Messen zuerst** (Lord 17.12. 19:42 „Ja unbedingt messen“): Der Leistungsprüfer misst im Release bei Hordennacht mit mindestens 100 Zombies getrennt: Zombie-Schleife, Physik, Hauptfaden-Render, GPU, Kernauslastung, dazu 20–30 echte Ragdolls (nach dem Block-Bauer-Lauf, sonst im 3-Uhr-Nachtlauf).
 - **Ist-Stand:** parallel sind TerrainManager, WorldGen, Structures-Netze, Speichern. Einkernig sind ZombieSim.Update (größter Hebel, Schätzung 2–4 Tage), Flow-Field, Spielschleife. Physik-Faden und Render-Faden sind ungetestet. **[Plan]** Umbau je System erst auf Lords Wort; Kandidaten: ZombieSim, Flow-Field/Raumhash, Wandbruch, Gras, Wasser, Feuer, Leichen.
-- **Leistungsziel:** Master v19 nennt 143 echte FPS (6,99 ms). Projektnotizen und CLAUDE.md nennen 144. **[offen]** Welche Zahl gilt; bis Lord entscheidet gilt der Master (143). Die Prüfregel R (kein Bild über 13,99 ms beim Öffnen von Fenstern) und 0 B Belegung je Bild bleiben.
+- **Leistungsziel:** Master v19 nennt 143 echte FPS (6,99 ms). Projektnotizen und CLAUDE.md nennen 144. **[beschlossen]** Lord 17.12. 21:44: **143 FPS** gilt; CLAUDE.md ist angepasst. Die Prüfregel R (kein Bild über 13,99 ms beim Öffnen von Fenstern) und 0 B Belegung je Bild bleiben.
 - Lords PC: PC-Läufe 1× täglich gebündelt plus 3-Uhr-Nachtlauf, PC-Jobs beim Leistungsprüfer anmelden. Messungen nur im Release-Build. Vorgemerkt, Vorbild ZombiesEvolve_Sparen: kein ganzes Rudel sucht im selben Bild.
 
 ## S33 Fahrzeuge [teils umgesetzt, Eigenbau pausiert]
@@ -2039,11 +2039,11 @@ Quellen: MEMORY.md, tempo-und-modelle.md, regeln-lord-bau-details.md.
 
 ## S38 Offene Entscheidungen für Lord (Sammelliste)
 
-1. Gilt 143 oder 144 FPS als Ziel? (S32)
+1. ~~143 oder 144 FPS~~ erledigt: 143 (Lord 17.12. 21:44).
 2. Zombie-Aussehen und Ragdoll: erst mit End-Modellen? Ragdoll Stufe A jetzt (nur Messfall beschlossen). (S31)
 3. Tacho: Gang nur Anzeige? Ja zum Entwurf. (S33)
 4. Startwort für Teilesystem/modulares Auto, Gras-Wuchs, Mehrkern-Umbau, Leichen, Feuer, Gegenstände platzieren.
 5. Fab-Fahrzeuge: was wird daraus? (S33)
 6. UL-Ordner für Fahrzeugwerte und Perk-Config: Zugriff nur am PC. (S33, S34)
 7. Werden S19–S23 aus der PC-Fassung ins Repo übernommen, damit v20 vollständig ist?
-8. Bestätigt Lord v20 als verbindlich (CLAUDE.md und Projektnotizen verweisen bis dahin auf v19)?
+8. ~~v20 verbindlich~~ erledigt (Lord 17.12. 21:44), CLAUDE.md zeigt auf v20.

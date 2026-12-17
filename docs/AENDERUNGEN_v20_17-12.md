@@ -1,6 +1,6 @@
 # Änderungsliste Master v20 und Roadmap (17.12.2026)
 
-Entwurf, bis Lord bestätigt. v19 bleibt unverändert; v20 = v19 + Nachträge S24–S38 (`docs/LordSurvival_Master_v20.txt`, Quelle `docs/nachtraege/MASTER_v20_NACHTRAG_17-12.md`). Roadmap neu gebaut (`docs/ROADMAP.md`, R1–R38, mit Ampel).
+Von Lord am 17.12. 21:44 bestätigt (v20 verbindlich, 143 FPS). v19 bleibt unverändert; v20 = v19 + Nachträge S24–S38 (`docs/LordSurvival_Master_v20.txt`, Quelle `docs/nachtraege/MASTER_v20_NACHTRAG_17-12.md`). Roadmap neu gebaut (`docs/ROADMAP.md`, R1–R38, mit Ampel).
 
 ## Neu im Master (Kennzeichnung je Eintrag: beschlossen / umgesetzt / Plan / vorgemerkt / offen)
 - S24 Strom, Stromtüren, Fallen, Geschütze (Entwurf 15.12. übernommen, Schritt 1 auf main).
