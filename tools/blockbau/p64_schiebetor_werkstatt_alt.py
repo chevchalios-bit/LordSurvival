@@ -140,13 +140,21 @@ def blatt(m, zust, rng):
     if zust in ("beschaedigt", "zerstoert"):
         ks = list(rng.permutation(np.arange(1, nb - 1)))
         for a_, k in zip(["bruch", "unten_ab"] if zust == "beschaedigt" else ["bruch", "haengt", "unten_ab", "bruch", "haengt"], ks): schad[int(k)] = a_
+        if zust == "beschaedigt":                                       # Loch ueber zwei Nachbarbretter (breiter, ausgefranst statt Schlitz)
+            k0 = next(int(k) for k in ks if schad.get(int(k)) == "bruch")
+            k1 = k0 + 1 if k0 + 1 < nb - 1 and (k0 + 1) not in schad else k0 - 1
+            if 0 < k1 < nb - 1 and k1 not in schad: schad[k1] = "bruch"
     ya, yb = y0 + RT, YM - RT / 2; zb0, zb1 = -0.012 - BD + 0.006, -0.012 + 0.006
     unten = []                                                          # vorhandene Brettflaeche im Fussbereich (Feucht-/Moosrand)
     for k in range(nb):
         xa, xb = B0 + RT + k * w_ - 0.0005, B0 + RT + (k + 1) * w_ + 0.0005; slot = int(rng.integers(0, 9)); a_ = schad.get(k)
         if a_ is None: P.brett(M, m, xa, xb, ya, yb, zb0, zb1, slot, rng); unten.append((xa, xb, ya, ya + 0.45))
         elif a_ == "bruch":
-            lo = rng.uniform(0.25, 0.45); hi = lo + rng.uniform(0.25, 0.45)
+            if zust == "beschaedigt":
+                if "loch" not in schad: schad["loch"] = (rng.uniform(0.3, 0.42), rng.uniform(0.3, 0.42))
+                lo = schad["loch"][0] + rng.uniform(-0.07, 0.07); hi = lo + schad["loch"][1] + rng.uniform(-0.08, 0.08)
+            else:
+                lo = rng.uniform(0.25, 0.45); hi = lo + rng.uniform(0.25, 0.45)
             P63.brett_bruch(M, m, xa, xb, ya, yb, zb0, zb1, slot, rng, [(ya, lo, False, True), (hi, yb, True, False)])
             unten.append((xa, xb, ya, min(lo - 0.03, ya + 0.45)))
         elif a_ == "unten_ab":
@@ -161,7 +169,7 @@ def blatt(m, zust, rng):
             M.tri(fuss, (xa, a0, z_), (xb, a0, z_), (xb, a1, z_), hint=np.array([0, 0, 1.0]), uvs=[(u(xa), v(a0)), (u(xb), v(a0)), (u(xb), v(a1))])
             M.tri(fuss, (xa, a0, z_), (xb, a1, z_), (xa, a1, z_), hint=np.array([0, 0, 1.0]), uvs=[(u(xa), v(a0)), (u(xb), v(a1)), (u(xa), v(a1))])
         for x in np.linspace(B0 + 0.25, B1 - 0.25, 7) + rng.uniform(-0.08, 0.08, 7):   # Laeufer vom Mittelriegel ueber die Bretter
-            if any(xa <= x <= xb for (xa, xb, _, _) in [(B0 + RT + k * w_, B0 + RT + (k + 1) * w_, 0, 0) for k in schad]): continue
+            if any(xa <= x <= xb for (xa, xb, _, _) in [(B0 + RT + k * w_, B0 + RT + (k + 1) * w_, 0, 0) for k in schad if k != "loch"]): continue
             L = rng.uniform(0.18, 0.45) * (1.3 if st > 1 else 1.0); P63.P60.aufleger(M, lauf, x - 0.03, x + 0.03, YM - RT / 2 - L, YM - RT / 2 + 0.002, zb1 + 0.0012)
         for y in np.arange(YM + 0.25, y1 - 0.1, 0.35):                   # Laeufer unter den Schrauben (Rahmenfront, z 0)
             for x in (B0 + RT / 2, B1 - RT / 2):
