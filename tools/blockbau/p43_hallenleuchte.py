@@ -37,19 +37,31 @@ def kette(B, mat, x, z0, z1):
         else: B.box(mat, x - 0.0025, x + 0.0025, -0.009, 0.009, z, z + 0.03, fase=0.002)
 
 
-def streuscheibe_mat():
-    m = bpy.data.materials.get("glas_streuscheibe_leucht")
+def streuscheibe_mat(alt=False):
+    nm = "glas_streuscheibe_leucht" + ("_vergilbt" if alt else "")
+    m = bpy.data.materials.get(nm)
     if m: return m
     from PIL import Image, ImageDraw, ImageFilter
     import random
-    p = os.path.join(W.AUS, "streuscheibe_opal.png"); r = random.Random(43)
-    im = Image.new("RGBA", (1024, 256), (214, 206, 178, 205)); d = ImageDraw.Draw(im)
-    for _ in range(90):   # tote Fliegen / Kaefer innen (dunkle Punkte), Staub zur Mitte
-        x, y = r.randrange(1024), r.randint(40, 216); s_ = r.randint(3, 8); d.ellipse((x, y, x + s_, y + s_ * 0.7), fill=(40, 34, 26, 235))
-    for _ in range(12):
-        x, y = r.randrange(1024), r.randint(60, 196); rr = r.randint(40, 110); d.ellipse((x - rr, y - rr * 0.4, x + rr, y + rr * 0.4), fill=(150, 132, 96, 60))
-    im = im.filter(ImageFilter.GaussianBlur(1.2)); im.save(p)
-    m = bpy.data.materials.new("glas_streuscheibe_leucht"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    p = os.path.join(W.AUS, nm + ".png"); r = random.Random(43 + alt)
+    grund = (200, 182, 128, 215) if alt else (214, 208, 186, 205)
+    im = Image.new("RGBA", (1024, 256), grund); d = ImageDraw.Draw(im)
+    for v in (69, 187):   # zwei hellere Roehrenbaender (Roehren bei y = +-0,03 scheinen durch)
+        for k in range(22):
+            a_ = int(60 * (1 - k / 22)); d.rectangle((0, v - k, 1023, v + k), fill=(255, 250, 236, 0) if False else None)
+            d.line((0, v - k, 1023, v - k), fill=(min(255, grund[0] + a_), min(255, grund[1] + a_), min(255, grund[2] + a_), grund[3]))
+            d.line((0, v + k, 1023, v + k), fill=(min(255, grund[0] + a_), min(255, grund[1] + a_), min(255, grund[2] + a_), grund[3]))
+    for _ in range(12):   # Staubrand / Wolken
+        x, y = r.randrange(1024), r.choice((r.randint(0, 40), r.randint(216, 255), r.randint(60, 196))); rr = r.randint(50, 130)
+        d.ellipse((x - rr, y - rr * 0.35, x + rr, y + rr * 0.35), fill=(130, 112, 80, 70 if alt else 45))
+    for _ in range(200 if alt else 90):   # tote Fliegen/Kaefer innen, mit Schatten
+        x, y = r.randrange(1024), r.randint(20, 236); s_ = r.randint(4, 9)
+        d.ellipse((x + 2, y + 2, x + 2 + s_ * 1.4, y + 2 + s_), fill=(80, 70, 50, 120))
+        d.ellipse((x, y, x + s_, y + s_ * 0.7), fill=(28, 24, 18, 245))
+    for x in range(0, 1024, 4):   # Staubrand an den Laengsraendern
+        d.line((x, 0, x, 14), fill=(110, 95, 70, 160)); d.line((x, 242, x, 255), fill=(110, 95, 70, 160))
+    im = im.filter(ImageFilter.GaussianBlur(1.0)); im.save(p)
+    m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p)
     nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = 0.45
     m.surface_render_method = "BLENDED"; m.use_backface_culling = False
@@ -90,8 +102,8 @@ def leuchte(name, art):
         else:
             zyl(B, Gl, (-L2 + 0.05, y, 0.055), (-L2 + 0.20, y, 0.055), 0.013)                 # Stummel
     # Streuscheibe (Original-Merkmal, Pruefstelle 17.12.): milchig, vergilbt, Fliegen-/Staubschatten innen; Roehren scheinen durch
-    S = streuscheibe_mat()
-    if art == "heil" or art == "abgehaengt":
+    S = streuscheibe_mat(art == "verwittert")
+    if art in ("heil", "abgehaengt", "verwittert"):
         B.box(S, -L2 + 0.008, L2 - 0.008, -T2 + 0.012, T2 - 0.012, 0.004, 0.008, fase=0.0)
     elif art == "beschaedigt":   # gesprungen: linke Haelfte im Rahmen, rechte Haelfte halb herausgeklappt (haengt an der Vorderkante)
         B.box(S, -L2 + 0.008, 0.06, -T2 + 0.012, T2 - 0.012, 0.004, 0.008, fase=0.0)
@@ -108,14 +120,14 @@ def leuchte(name, art):
     # Typschild-Klebeetikett auf der Stirn (hell)
     B.box(W.mat_einfach("etikett_hell", (0.70, 0.68, 0.60), 0.5, 0.0), L2, L2 + 0.001, -0.03, 0.03, 0.03, 0.07, fase=0.0)
     wanne = B.obs[a0:]
-    lift = 0.10 if art == "abgehaengt" else 0.0                                              # abgehaengt: Kette links kuerzer, damit die steile Leuchte in der Zelle bleibt
+    lift = 0.19 if art == "abgehaengt" else 0.0; sh = 0.0                                              # abgehaengt: Kette links kuerzer, damit die steile Leuchte in der Zelle bleibt
     for o in wanne: o.data.transform(Matrix.Translation((0, 0, lift)))
     # Pendel, Baldachine, Zuleitung
     pend = []
     for s in (-1, 1):
         x = s * (L2 - 0.15)
         p0 = len(B.obs)
-        zyl(B, A, (x, 0, 0.10 + lift), (x, 0, 0.11 + lift), 0.018)                                          # Gewindestutzen
+        if not (art == "abgehaengt" and s > 0): zyl(B, A, (x, 0, 0.10 + lift), (x, 0, 0.11 + lift), 0.018)                                          # Gewindestutzen
         if not (art == "abgehaengt" and s > 0):
             kette(B, Kd, x, 0.11 + lift, 0.395)                                                       # Kette (alter Look)
         else:
@@ -125,24 +137,23 @@ def leuchte(name, art):
     if art == "zerbrochen":   # Delle: Gehaeuse in der Mitte eingeknickt (von unten sichtbar)
         for o in wanne:
             for v in o.data.vertices:
-                v.co.z -= 0.035 * math.exp(-((v.co.x - 0.12) / 0.14) ** 2) * (1.0 if v.co.y > -0.02 else 0.6)
+                v.co.z -= 0.065 * math.exp(-((v.co.x - 0.12) / 0.16) ** 2) * (1.0 if v.co.y > -0.02 else 0.6)
     if art in ("beschaedigt", "zerbrochen"):   # Wanne leicht verdreht (Pendel verbogen)
         for o in wanne: o.data.transform(Matrix.Rotation(math.radians(4 if art == "zerbrochen" else 2.5), 4, "X"))
     if art == "abgehaengt":   # rechtes Ende sackt ab: Drehung um das linke Pendel, bleibt in der Zelle (z >= 0)
         um = Vector((-(L2 - 0.15), 0, 0.105 + lift))
-        m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(50), 4, "Y") @ Matrix.Translation(-um)
+        m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(80), 4, "Y") @ Matrix.Translation(-um)
         for o in wanne + pend[1]: o.data.transform(m)
         st = m @ Vector(((L2 - 0.15), 0, 0.11 + lift))                                                # Stutzen rechts nach dem Absacken
-        for k in range(4):                                                                     # abgerissenes Kettenende haengt senkrecht vom Stutzen
-            z = st.z - 0.03 * (k + 1)
-            if k % 2 == 0: B.box(Kd, st.x - 0.009, st.x + 0.009, -0.0025, 0.0025, z, z + 0.03, fase=0.002)
-            else: B.box(Kd, st.x - 0.0025, st.x + 0.0025, -0.009, 0.009, z, z + 0.03, fase=0.002)
+        pass   # Stutzen rechts abgerissen, kein freies Kettenstueck (Pruefstelle 17.12.)
         zmin = min((o.matrix_world @ v.co).z for o in wanne + pend[1] for v in o.data.vertices)
         if zmin < 0:
             for o in B.obs: o.data.transform(Matrix.Translation((0, 0, -zmin)))
+            sh = -zmin
     ende = Vector((-L2 + 0.39, 0.02, 0.10 + lift))                                                   # Zuleitung: Decke -> Geraetetraeger, weich durchhaengend
-    if art == "abgehaengt": ende = m @ ende
-    anf = Vector((-L2 + 0.30, 0.02, 0.405))
+    if art == "abgehaengt": ende = m @ ende + Vector((0, 0, sh))
+    anf = Vector((-L2 + 0.30, 0.02, 0.398 + sh))
+    B.box(G, anf.x - 0.04, anf.x + 0.04, -0.02, 0.06, 0.398 + sh, 0.42 + sh, fase=0.004)                    # Abzweigdose an der Decke
     kp = [anf.lerp(ende, t) + Vector((0.05 * math.sin(math.pi * t), 0, -0.03 * math.sin(math.pi * t))) for t in [i / 8 for i in range(9)]]
     for qa, qb in zip(kp, kp[1:]): zyl(B, K, qa, qb, 0.004, n=6)
     # wie alt: haengt an der Zellendecke (z 0,58 .. 1,00)
@@ -168,6 +179,7 @@ LICHT = {"art": "roehre", "farbe": [0.95, 0.97, 1.0], "energie": 2.0, "reichweit
 
 if __name__ == "__main__":
     erg = {}
+    leuchte(ID + "_alterquelle", "verwittert")   # Quelle fuer _verwittert: vergilbte Scheibe, mehr Fliegen
     p, m = leuchte(ID + "_bauschaden", "beschaedigt")   # Quelle fuer den Zustand _beschaedigt (p30), nicht selbst registriert
     for suff, art, lz in (("", "heil", "an"), ("_abgehaengt", "abgehaengt", "flackert"), ("_zerbrochen", "zerbrochen", "aus")):
         p, m = leuchte(ID + suff, art)
