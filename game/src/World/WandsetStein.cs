@@ -34,6 +34,18 @@ public static class WandsetStein
         return Fr((x + y) * z);
     }
 
+    /// <summary>
+    /// Variantenwahl (Variantenmuster, Master v19 Kap. 13d): Index 0..n-1 aus dem Welt-Hash der Zellposition, gleiche Hash-Methode wie die
+    /// Klinker-Steinwahl (H31 auf die auf 5 cm gerundete Position). Rein, ohne Zustand; nur beim Platzieren aufrufen.
+    /// </summary>
+    public static int VariantenIndex(Vector3 zelle, int n)
+    {
+        if (n <= 1) return 0;
+        static float Rd(float v) => Mathf.Round(v * 20f) % 1024f;
+        float h = H31(Rd(zelle.X) + 31f, Rd(zelle.Y) + 5f, Rd(zelle.Z) + 17f);
+        return Mathf.Clamp((int)(h * n), 0, n - 1);
+    }
+
     /// <summary>Atlaszelle, die der Shader für den Steinpunkt wählt (nur zum Prüfen).</summary>
     public static int Zelle(Vector3 punkt, int nNorm, int nDunkel, float dunkelAnteil = 0.07f)
     {

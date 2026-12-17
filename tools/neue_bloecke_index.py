@@ -19,15 +19,25 @@ from p30_anmelden import ERSETZEN
 
 TYPEN = ("baublock", "zaun", "schiene", "bunker")
 
+def ohne_varianten(e): return {a: b for a, b in e.items() if a != "varianten"}
+
 def einmischen(teile, ziel, ersetzen=False):
+    """Zugangslisten einmischen. Optionales Feld "varianten": [Pfade] (Variantenmuster, tools/blockbau/varianten.py) wird mitgefuehrt:
+    ein Eintrag NUR mit "varianten" ergaenzt den vorhandenen Eintrag (fehlt die ID, wird er uebersprungen), andere Zugaenge
+    ueberschreiben ein vorhandenes Feld "varianten" nicht. Eintraege ohne das Feld bleiben unveraendert."""
     neu, geaendert, ohne, gehalten = 0, 0, [], []
     for liste in sorted(glob.glob(os.path.join(ziel, "zugaenge_*.json"))):
         for k, v in json.load(open(liste, encoding="utf-8"))["teile"].items():
+            if set(v) == {"varianten"}:
+                if k in teile and teile[k].get("varianten") != v["varianten"]: teile[k] = dict(teile[k], varianten=list(v["varianten"])); geaendert += 1
+                elif k not in teile: ohne.append(k)
+                continue
+            if k in teile and "varianten" in teile[k] and "varianten" not in v: v = dict(v, varianten=teile[k]["varianten"])
             pfad = str(v.get("pfad", ""))
             if len(v.get("masse_m", [])) != 3 or not pfad.startswith("res://assets/neue_bloecke/") or not os.path.isfile(os.path.join(ziel, pfad[len("res://assets/neue_bloecke/"):])):
                 ohne.append(k); continue
             if k not in teile: neu += 1
-            elif teile[k] != v:
+            elif teile[k] != v:      # (Feld "varianten" bleibt erhalten, s.o.)
                 if v.get("ersetzt_bestand") or v.get("remaster_von_alt") or k in ERSETZEN:
                     vorher = teile[k].get("pfad_alt") or (teile[k].get("pfad") if teile[k].get("pfad") != pfad else None)
                     if vorher: v = dict(v, pfad_alt=vorher)

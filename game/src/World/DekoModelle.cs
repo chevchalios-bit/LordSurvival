@@ -20,6 +20,10 @@ public static class DekoModelle
     static Dictionary<string, List<(string id, int w)>> _names;
     static Dictionary<string, (string path, Vector3 size)> _parts;
     static readonly Dictionary<string, PackedScene> _scenes = new();
+    /// <summary>Optionales Index-Feld "varianten": [Pfad, ...] (Variantenmuster, Master v19 Kap. 13d). Gleiche ID, mehrere GLB mit anderem Ausbruchmuster;
+    /// der Pfad der Hauptdatei bleibt Pflichtfeld. Gewaehlt wird nur beim Platzieren (VariantenWahl), nie je Bild.</summary>
+    static Dictionary<string, string[]> _varianten = new();
+    static readonly Dictionary<string, string[]> _variantenDa = new();
 
     /// <summary>Wandteile: Vorderseite +Z zeigt vom Haus weg.</summary>
     public static readonly HashSet<string> WallParts = new() { "Brett vernagelt", "Bretter", "Palette", "Bilderrahmen" };
@@ -27,7 +31,7 @@ public static class DekoModelle
     static bool Load()
     {
         if (_names != null) return _names.Count > 0;
-        _names = new(); _parts = new(); _neue.Clear();
+        _names = new(); _parts = new(); _neue.Clear(); _varianten = new(); _variantenDa.Clear();
         if (!Godot.FileAccess.FileExists(Index)) return false;
         using var f = Godot.FileAccess.Open(Index, Godot.FileAccess.ModeFlags.Read);
         using var doc = JsonDocument.Parse(f.GetAsText());
@@ -37,6 +41,7 @@ public static class DekoModelle
         {
             var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
             _parts[kv.Name] = (kv.Value.GetProperty("pfad").GetString(), new Vector3(m[0], m[1], m[2]));
+            VariantenLesen(kv.Name, kv.Value);
         }
         if (Godot.FileAccess.FileExists(NeueBloeckeIndex))
         {
@@ -51,11 +56,35 @@ public static class DekoModelle
                     if (m.Length < 3) continue;
                     _parts[kv.Name] = (kv.Value.GetProperty("pfad").GetString(), new Vector3(m[0], m[1], m[2]));
                     _neue.Add(kv.Name);
+                    VariantenLesen(kv.Name, kv.Value);
                 }
             }
             catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException) { GD.PushWarning("DekoModelle: neue_bloecke.json nicht lesbar: " + e.Message); }
         }
         return _names.Count > 0;
+    }
+
+    static void VariantenLesen(string id, JsonElement e)
+    {
+        if (!e.TryGetProperty("varianten", out var v) || v.ValueKind != JsonValueKind.Array) return;
+        var l = v.EnumerateArray().Select(x => x.GetString()).Where(x => !string.IsNullOrEmpty(x)).ToArray();
+        if (l.Length > 0) _varianten[id] = l;
+    }
+
+    /// <summary>Variantenpfade einer ID laut Index (leer ohne Feld "varianten"). Nur zum Pruefen.</summary>
+    public static IReadOnlyList<string> VariantenPfade(string id) => Load() && _varianten.TryGetValue(id, out var l) ? l : Array.Empty<string>();
+
+    /// <summary>
+    /// Modellpfad einer ID an einer Zelle: ohne "varianten" der Hauptpfad (wie bisher); sonst Variante nach Welt-Hash der Zellposition
+    /// (gleiche Hash-Methode wie die Klinker-Steinwahl, WandsetStein.VariantenIndex). Es zaehlen nur Varianten, deren GLB im Projekt liegt
+    /// (Liste wird je ID einmal bestimmt); fehlt jede, bleibt der Hauptpfad. Kein Zufall, kein Zustand: gleiche Zelle = gleiche Variante.
+    /// </summary>
+    internal static string PfadFuer(string id, string hauptPfad, Vector3 zelle)
+    {
+        if (!_varianten.TryGetValue(id, out var alle)) return hauptPfad;
+        if (!_variantenDa.TryGetValue(id, out var da)) { da = alle.Where(p => ResourceLoader.Exists(p)).ToArray(); _variantenDa[id] = da; }
+        if (da.Length == 0) return hauptPfad;
+        return da[WandsetStein.VariantenIndex(zelle, da.Length)];
     }
 
     /// <summary>IDs aus dem zweiten Index (neue_bloecke.json), auch wenn die GLB (noch) nicht im Spielprojekt liegt.</summary>
@@ -74,6 +103,7 @@ public static class DekoModelle
         string id = list[0].id;
         foreach (var (lid, lw) in list) { if (pick < lw) { id = lid; break; } pick -= lw; }
         if (!_parts.TryGetValue(id, out var part)) return null;
+        part.path = PfadFuer(id, part.path, foot);
         if (!_scenes.TryGetValue(part.path, out var sc)) { sc = ResourceLoader.Exists(part.path) ? GD.Load<PackedScene>(part.path) : null; _scenes[part.path] = sc; }
         if (sc == null) return null;
         var n = sc.Instantiate<Node3D>();
@@ -89,6 +119,7 @@ public static class DekoModelle
     public static Node3D PlaceId(Node3D parent, string id, Vector3 foot, float yaw)
     {
         if (!Load() || !_parts.TryGetValue(id, out var part)) return null;
+        part.path = PfadFuer(id, part.path, foot);
         if (!_scenes.TryGetValue(part.path, out var sc)) { sc = ResourceLoader.Exists(part.path) ? GD.Load<PackedScene>(part.path) : null; _scenes[part.path] = sc; }
         if (sc == null) return null;
         var n = sc.Instantiate<Node3D>();

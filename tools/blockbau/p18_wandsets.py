@@ -228,9 +228,16 @@ def relief(m, art, zust, D, rng, excl, x0=-0.5, x1=0.5, y0=0.0, y1=1.0, faceseed
 
 
 # ---------------- Bloecke ----------------
-def block(art, form, zust):
-    name = f"ls_block_wandset_{art}_{form}_1x1" + ("" if zust == "heil" else "_" + zust)
-    rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
+# Variantenmuster (Master v19 Kap. 13d), Daten/Namen in varianten.py: je beschaedigter Putz-Form 4 GLB (_a bis _d), eine ID.
+# Hauptdatei <id>.glb bleibt Pflichtfeld "pfad" und ist inhaltlich Variante a (gleicher Seed wie bisher, Bestand aendert sich nicht).
+from varianten import VAR_SUFFIXE, hat_varianten, block_id, schreibe_varianten_zugang
+
+
+def block(art, form, zust, var=None):
+    """var None = Hauptdatei; 'a'-'d' = Variante (Seed 'a' = Hauptdatei, b-d eigener Seed). Variante a schreibt Haupt- und _a-Datei."""
+    name = block_id(art, form, zust)
+    stamm = name + ("_" + var if var in ("b", "c", "d") else "")      # Seed-Basis; a == Hauptdatei
+    rng = np.random.default_rng(zlib.crc32(stamm.encode()) & 0xFFFFFFF)
     D = defs(art, zust); m = Mesh()
     excl = []; core_rects = None
     sock = form == "sockel"; y0 = 0.25 if sock else 0.0; y1 = 0.94 if form == "ende" else 1.0
@@ -240,7 +247,7 @@ def block(art, form, zust):
     putz = art in ("putz_grau", "putz_ocker") and zust in ("beschaedigt", "zerstoert")
     pmaske = pmauer = None
     if putz:      # statt rechteckiger Zellfelder: wenige weiche Ausbrueche (beschaedigt 1-2, zerstoert 1 plus Durchbruch)
-        pmaske, pmauer = putz_ausbruch(np.random.default_rng(zlib.crc32((name + "putz").encode()) & 0xFFFFFFF), 1 + int(rng.integers(0, 2)) if zust == "beschaedigt" else 1, zust == "zerstoert")
+        pmaske, pmauer = putz_ausbruch(np.random.default_rng(zlib.crc32((stamm + "putz").encode()) & 0xFFFFFFF), 1 + int(rng.integers(0, 2)) if zust == "beschaedigt" else 1, zust == "zerstoert")
     if zust == "beschaedigt" and not putz:
         for _ in range(3):
             cx, cy = -0.35 + 0.7 * rng.random(), 0.15 + 0.7 * rng.random(); w = 0.1 + 0.12 * rng.random()
@@ -319,10 +326,11 @@ def block(art, form, zust):
             m.box(mat, bx, bx + bw, by, by + bh, 0.2 + 0.25 * rng.random(), 0.48, ch=0.004, col=False)
     if form == "ecke":
         # Eckbereich: Reliefflaeche der +X-Seite (um 90 Grad gedreht angesetzt), Kern deckt die ganze Tiefe
-        mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((name + "x").encode()) & 0xFFFFFFF)
+        mk = m.mark(); rng2 = np.random.default_rng(zlib.crc32((stamm + "x").encode()) & 0xFFFFFFF)
         relief(m, art, zust, D, rng2, [], faceseed=1)
         m.xform(mk, p2.rot_y(math.pi / 2), (0.0, 0.0, 0.0))
-    fertig(name, m)
+    if var is None or var == "a": fertig(name, m)
+    if var is not None: fertig(name + "_" + var, m)
 
 
 def main():
@@ -331,6 +339,8 @@ def main():
         for form in FORMEN:
             for z in ZUST:
                 block(art, form, z)
+                if hat_varianten(art, form, z):
+                    for v in VAR_SUFFIXE: block(art, form, z, v)
     print(len(LOG), "Bloecke")
 
 

@@ -131,9 +131,33 @@ def lade_zugaenge(ordner, pfad=None):
     pfade = [pfad] if pfad else [f for d in (ordner, os.path.dirname(os.path.abspath(ordner).rstrip(os.sep))) for f in glob.glob(os.path.join(d, "zugaenge_*.json"))]
     t = {}
     for p_ in pfade:
-        try: t.update(json.load(open(p_)).get("teile", {}))
+        try:
+            for k, v in json.load(open(p_)).get("teile", {}).items():
+                if set(v) == {"varianten"}: t[k] = dict(t.get(k, {}), **v)      # Ergaenzung nur mit Feld "varianten"
+                else: t[k] = dict(v, varianten=t[k]["varianten"]) if k in t and "varianten" in t[k] and "varianten" not in v else v
         except Exception: pass
     return t
+
+
+VARIANTE = re.compile(r"^(.*_(?:%s))_([a-d])$" % "|".join(ZU))
+
+
+def pruefe_varianten(index, ordner, fehler, hinweise):
+    """Optionales Index-Feld "varianten" (Variantenmuster, Master v19 13d): Liste von Pfaden, mindestens 2, ohne Doppelte, Namensschema <id>_a..d.glb.
+    Existiert die Datei im geprueften Ordner nicht, ist das nur ein Hinweis (die GLB entstehen erst mit dem Generatorlauf); eine
+    vorhandene aber unlesbare Datei ist ein Fehler. Gemeldet wird je ID, nicht je Datei."""
+    ids = {}
+    for bid, e in index.items():
+        v = e.get("varianten")
+        if v is None: continue
+        if not isinstance(v, list) or len(v) < 2 or len(set(v)) != len(v) or not all(isinstance(x, str) and x.endswith(".glb") for x in v):
+            fehler["varianten: Liste mit >= 2 verschiedenen .glb-Pfaden erwartet"].append(bid); continue
+        falsch = [x for x in v if not re.fullmatch(re.escape(bid) + r"_[a-d]\.glb", os.path.basename(x))]
+        if falsch: fehler["varianten: Dateiname nicht <id>_a..d.glb"].append("%s: %s" % (bid, os.path.basename(falsch[0])))
+        fehlt = [os.path.basename(x) for x in v if not glob.glob(os.path.join(ordner, "**", os.path.basename(x)), recursive=True)]
+        if fehlt: hinweise["varianten: GLB (noch) nicht im Ordner"].append("%s: %d von %d fehlen" % (bid, len(fehlt), len(v)))
+        ids[bid] = v
+    return ids
 
 
 def pruefe_funktion(nm, e, z, fehler, hinweise, g=None, alt=False):
@@ -162,8 +186,11 @@ def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
     ausnahmen = lade_ausnahmen() if ausnahmen is None else ausnahmen
     fehler = collections.defaultdict(list); hinweise = collections.defaultdict(list); fam = collections.defaultdict(set); n = 0; validiert = set()
     index = lade_zugaenge(ordner, zugaenge); quellen = collections.Counter()
+    pruefe_varianten(index, ordner, fehler, hinweise)
     for f in sorted(glob.glob(os.path.join(ordner, "**", "*.glb"), recursive=True)):
         nm = os.path.basename(f)[:-4]; n += 1
+        vm = VARIANTE.match(nm)
+        if vm: nm = vm.group(1)      # Variantendatei <id>_a..d zaehlt als dieselbe ID (Variantenmuster)
         try: g, bn = lade(f)
         except Exception: fehler["GLB nicht lesbar"].append(nm); continue
         z = next((s for s in ZU if nm.endswith("_" + s)), "heil"); basis = nm[:-len(z) - 1] if z != "heil" else nm

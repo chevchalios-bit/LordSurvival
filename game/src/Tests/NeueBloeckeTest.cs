@@ -294,6 +294,36 @@ public static class NeueBloeckeTest
             root.Free();
             return (ok, ok ? "Draht per Name und per extras auf AlphaHash, Laub unverändert" : $"a {a.Transparency}, b {b.Transparency}, c {c.Transparency}");
         });
+        Try("Variantenmuster: Wahl deterministisch, bei 4 Varianten über 32×32 Zellen jede ≥ 15 %, ohne „varianten“ bleibt der Hauptpfad (UNGETESTET, Master v19 Kap. 13d)", () =>
+        {
+            var zaehl = new int[4]; bool stabil = true;
+            foreach (var (ox, oz) in new[] { (0, 0), (100, -50), (-320, 777) })
+            {
+                var z4 = new int[4];
+                for (int i = 0; i < 32; i++) for (int k = 0; k < 32; k++)
+                {
+                    var zelle = new Godot.Vector3(ox + i + 0.5f, 0f, oz + k + 0.5f);
+                    int w = WandsetStein.VariantenIndex(zelle, 4);
+                    if (w < 0 || w > 3 || w != WandsetStein.VariantenIndex(zelle, 4)) stabil = false; else z4[w]++;
+                }
+                for (int v = 0; v < 4; v++) zaehl[v] += z4[v];
+                for (int v = 0; v < 4; v++) if (z4[v] < 0.15 * 1024) return (false, $"Variante {v} nur {z4[v]} von 1024 bei Gitter ({ox},{oz})");
+            }
+            bool eins = WandsetStein.VariantenIndex(new Godot.Vector3(3f, 0f, 4f), 1) == 0;
+            bool hauptpfad = DekoModelle.PfadFuer("__ohne_varianten__", "res://x.glb", Godot.Vector3.Zero) == "res://x.glb";
+            return (stabil && eins && hauptpfad, stabil && eins && hauptpfad ? $"alle 4 Varianten je ≥ 15 % ({string.Join("/", zaehl)} von 3072), Wahl stabil, Eintrag ohne Feld = Hauptpfad" : $"stabil {stabil}, n=1 {eins}, Hauptpfad {hauptpfad}");
+        });
+        Try("Variantenmuster: alle Pfade im Index „varianten“ existieren (nur geprüft, wenn die GLB schon im Projekt liegen; vor dem Generatorlauf kein Fehler)", () =>
+        {
+            var fehlt = new List<string>(); int ids = 0, da = 0, summe = 0;
+            foreach (var id in DekoModelle.NeueBloeckeIds())
+            {
+                var v = DekoModelle.VariantenPfade(id); if (v.Count == 0) continue;
+                ids++; var vorhanden = v.Count(p => Godot.ResourceLoader.Exists(p)); summe += v.Count; da += vorhanden;
+                if (vorhanden != 0 && vorhanden != v.Count) fehlt.Add($"{id}: {v.Count - vorhanden} von {v.Count} fehlen");   // teilweise = Fehler; keine = noch nicht erzeugt
+            }
+            return (fehlt.Count == 0, fehlt.Count == 0 ? $"{ids} IDs mit Varianten, {da} von {summe} GLB im Projekt (0 = noch nicht erzeugt)" : string.Join(" | ", fehlt.Take(6)));
+        });
         Try("Neue Blöcke: Rolltore haben die Clips „open“ und „close“ (AnimationPlayer), Blatt bewegt sich zwischen Anfang und Ende", () =>
         {
             var errs = new List<string>(); int n = 0;

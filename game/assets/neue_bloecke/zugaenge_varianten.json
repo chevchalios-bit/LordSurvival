@@ -1,0 +1,68 @@
+{
+ "teile": {
+  "ls_block_wandset_putz_grau_voll_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_voll_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_voll_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_voll_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_voll_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_grau_sockel_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_sockel_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_sockel_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_sockel_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_sockel_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_grau_ende_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ende_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ende_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ende_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ende_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_grau_ecke_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ecke_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ecke_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ecke_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_grau_ecke_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_ocker_voll_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_voll_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_voll_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_voll_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_voll_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_sockel_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_ocker_ende_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ende_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ende_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ende_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ende_1x1_beschaedigt_d.glb"
+   ]
+  },
+  "ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt": {
+   "varianten": [
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt_a.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt_b.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt_c.glb",
+    "res://assets/neue_bloecke/ls_block_wandset_putz_ocker_ecke_1x1_beschaedigt_d.glb"
+   ]
+  }
+ }
+}
