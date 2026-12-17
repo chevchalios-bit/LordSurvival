@@ -12790,9 +12790,9 @@
   "ls_block_werkbank_rostig_1x1_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_beschaedigt.glb",
    "masse_m": [
-    0.986,
-    0.835,
-    0.749
+    1.0,
+    0.838,
+    0.758
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
@@ -12806,9 +12806,9 @@
   "ls_block_werkbank_rostig_1x1": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1.glb",
    "masse_m": [
-    0.98,
+    0.99,
     0.831,
-    0.74
+    0.72
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -12823,9 +12823,9 @@
   "ls_block_werkbank_rostig_1x1_verwittert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_verwittert.glb",
    "masse_m": [
-    0.98,
+    0.99,
     0.831,
-    0.74
+    0.72
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -12840,8 +12840,8 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkbank/ls_block_werkbank_rostig_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    0.83,
-    0.896
+    0.878,
+    0.861
    ],
    "zustand": "zerstoert",
    "funktion": "station",
