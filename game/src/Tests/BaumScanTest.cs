@@ -30,6 +30,8 @@ public static class BaumScanTest
         Try("Stufe 5 R3: Abschnitt-Laubbäume = Birken, mit LS_AUS=birken alte Laubbäume (MakeLaub-Verdrahtung)", Verdrahtung);
         Try("Stufe 5 R3: Überblendung voll ↔ Impostor um BirkeNahM (Fade Self, Rand > 0)", Ueberblendung);
         Try("Stufe 5b: Fichten laden (Rinde ohne Alpha-Pfad + Laub, ≤ 26.000 Dreiecke, Höhe 20–27 m), Impostor-Zeile je Fichte hinter den Birken", Fichten);
+        Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
+        Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
         Try("Stufe 5b: Abschnitt-Nadelbäume = Scan-Fichten ohne Jungbirken, mit LS_AUS=nadel alte Fichten (MakeNadel-Verdrahtung)", NadelVerdrahtung);
         _tm?.Free(); _tm = null;
         return res;
@@ -159,6 +161,40 @@ public static class BaumScanTest
             if (TreeModels.BirkenNamen.Contains(n) && (h < 12f || h > 32f)) fehler.Add($"{n}: Höhe {h:0.0}");
         }
         return (fehler.Count == 0, fehler.Count == 0 ? $"größte Form {maxT} Dreiecke" : string.Join("; ", fehler));
+    }
+
+    private static (bool, string) ProbeWieSpiel()
+    {
+        var probe = TreeModels.PipelineProbe(Vector3.Zero);
+        var fehler = new List<string>();
+        var mms = probe.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+        foreach (var name in TreeModels.BirkenNamen.Concat(TreeModels.JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? TreeModels.NadelNamen : Array.Empty<string>()))
+        {
+            var mesh = TreeModels.Birke(name);
+            var je = mms.Where(m => m.Multimesh.Mesh == mesh).ToList();
+            bool ohne = je.Any(m => m.VisibilityRangeFadeMode == GeometryInstance3D.VisibilityRangeFadeModeEnum.Disabled && m.CastShadow == GeometryInstance3D.ShadowCastingSetting.On && m.Multimesh.UseColors);
+            int blend = je.Count(m => m.VisibilityRangeFadeMode == GeometryInstance3D.VisibilityRangeFadeModeEnum.Self && m.VisibilityRangeEndMargin > 0 && m.Multimesh.UseColors);
+            if (!ohne || blend < 2) fehler.Add($"{name}: ohne Blende {ohne}, mit Blende {blend}");
+        }
+        var imp = mms.Where(m => m.Multimesh.Mesh == TreeModels.ImpostorMesh()).ToList();
+        if (imp.Count(m => m.VisibilityRangeFadeMode == GeometryInstance3D.VisibilityRangeFadeModeEnum.Self && m.VisibilityRangeBeginMargin > 0) < 2) fehler.Add("Impostor ohne Blendprobe");
+        bool fichteDrin = mms.Any(m => TreeModels.NadelNamen.Any(n => TreeModels.Birke(n) == m.Multimesh.Mesh));
+        probe.Free();
+        return (fehler.Count == 0, fehler.Count == 0 ? $"{mms.Count} Probe-MultiMeshes, Fichten {(fichteDrin ? "dabei" : "aus")}" : string.Join("; ", fehler));
+    }
+
+    private static (bool, string) FichtenTexturen()
+    {
+        var fehler = new List<string>(); var info = new List<string>();
+        foreach (var f in new[] { "laub_albedo", "laub_normal", "laub_smra", "rinde_albedo", "rinde_normal", "rinde_smra" })
+        {
+            var t = GD.Load<Texture2D>("res://assets/baeume/nadel/fichte_" + f + ".webp");
+            if (t == null) { fehler.Add(f + " fehlt"); continue; }
+            int max = f.EndsWith("albedo") ? 2048 : 1024;
+            info.Add($"{f} {t.GetWidth()}");
+            if (t.GetWidth() > max || t.GetHeight() > max) fehler.Add($"{f} {t.GetWidth()}×{t.GetHeight()} > {max}");
+        }
+        return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
     }
 
     private static (bool, string) Impostor()

@@ -53,3 +53,19 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Neu: Seitentriebe als eigene Scan-Zweigkarten (3–5 je Ast, gekippt) gegen die flache Fächerscheibe; Zweige heller (laub_ton 1,02/1,1/1,04);
   Laub-Normale und smra 2k statt 4k (≈ −30 MB VRAM). Gesamt 14,5–25,9 Tsd. Dreiecke (Test ≤ 26.000 grün; R2-Kopf 852108e war mit 28,7 Tsd. kurz rot, hier behoben). Impostor neu gebacken.
 - Selbstnote streng: mittel/fern 8, nah 7. Noch nicht 9 → keine Endfreigabe beantragt.
+
+## Runde 3 (Ober-QS 17.12. 10:35: P1 Regel R Ruckler beim ersten Sehen, VRAM +178 MB)
+- **Ruckler (Shader):** Die Pipeline-Probe im Ladebild war nur je Form eine MeshInstance3D ohne Überblendung. Im Spiel stehen die Bäume als
+  MultiMesh mit Farbe, Schatten und Überblendung (Self) – andere Pipeline-Varianten, die erst beim ersten Sehen gebaut wurden.
+  Neu: `TreeModels.PipelineProbe` je Form (Birken, Jungbirken, Fichten) MultiMesh ohne Blende + zwei im Blendband (Ende 2/4 m, Rand 2 m, Probe 3 m vor der Kamera),
+  Impostor genauso. Deckt auch `baum_rinde` ab (Rinde jeder Form).
+- **Beleg Cloud (Vulkan, `--pipeprobe` in SpielVorschau):** Probe +40 Pipelines, danach Wald (Birken + Fichten, voll, Blendband, Impostor) **+0**.
+  Gegenprobe `LS_AUS=baumprobe` (keine Probe): Wald danach **+29**. Zähler = Mesh + Surface + Draw + Specialization.
+- **VRAM:** Fichten-Laub-Albedo 4k → 2k (1024 px/m), Laub-Normale/smra und Rinden-Normale/smra 2k → 1k (wie Birken). Bei LS_AUS=nadel werden die
+  Fichten jetzt gar nicht vorgeladen (vorher immer → Gegenprobe am PC war nicht fair). Cloud-Messung Godot-Monitor: Fichten an 276 MB Texturen / 34 MB Puffer,
+  aus 260 / 31 → **Fichten kosten +16 MB Texturen, +3 MB Puffer** (rechnerisch vorher ~84 MB nur Fichtentexturen). Die übrigen ~90 MB der PC-Zahl sind damit nicht erklärt → am PC neu messen.
+- **gc0 18,7 ms (Lauf 2):** nicht in der Cloud nachstellbar; Verdacht Bau der Abschnitts-Halter. Im PC-Lauf mit Logzeile prüfen.
+- Tests: BaumScanTest 41/41 neu „Pipeline-Probe wie im Spiel …“ und „Fichten-VRAM …“. fichte_scan.py schreibt die neuen Größen.
+- Tafel Fichtenrinde: `bilder/TA-endgrafik/stufe5c_fichte/fichte_rinde_tafel.jpg`.
+- Spielnachweis/Liste P offen: PC-Lauf neuer Kopf (erster Lauf nach Import, Wald, Bilder >13,99 ms mit Ursache, VRAM an/aus).
+- Selbstnote unverändert: mittel 8, nah 7 → noch nicht zur Endfreigabe, Optik-Runde folgt.

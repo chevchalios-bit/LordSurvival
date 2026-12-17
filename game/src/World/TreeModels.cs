@@ -432,7 +432,7 @@ public static class TreeModels
         var sw = System.Diagnostics.Stopwatch.StartNew();
         foreach (var n in BirkenNamen) Birke(n);
         foreach (var n in JungbirkenNamen) Birke(n);
-        foreach (var n in NadelNamen) Birke(n);
+        if (TerrainManager.NadelAktiv) foreach (var n in NadelNamen) Birke(n);   // LS_AUS=nadel: Fichtentexturen gar nicht laden (VRAM-Gegenprobe)
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -445,19 +445,40 @@ public static class TreeModels
     }
 
     /// <summary>
-    /// Je Baumform ein Exemplar (voll + Impostor) vor der Kamera, damit Godot die Pipelines im Ladebild anlegt
-    /// (Main.PreloadAround, gleiche 3 Bilder wie das Effekt-Vorwärmen). Rückgabe: Knoten zum Entfernen.
+    /// Je Baumform Exemplare vor der Kamera, damit Godot die Pipelines im Ladebild anlegt (Main.PreloadAround, gleiche 3 Bilder wie
+    /// das Effekt-Vorwärmen). Wie im Spiel als MultiMesh mit Farbe, Schatten und Überblendung: je Form ein Exemplar ohne Blende und
+    /// zwei mitten im Blendband (Ende 2 m und 4 m, Rand 2 m, die Probe steht 3 m vor der Kamera), Impostor genauso (Leistungsprüfer
+    /// 17.12.: 18–21 ms Shader-Ruckler beim ersten Sehen der Fichten, weil die Probe vorher nur MeshInstance3D ohne Blende war).
+    /// Rückgabe: Knoten zum Entfernen.
     /// </summary>
     public static Node3D PipelineProbe(Vector3 at)
     {
         var n = new Node3D { Name = "BaumProbe", Position = at };
         if (Birke(BirkenNamen[0]) == null) return n;
-        var liste = new List<Transform3D> { new(Basis.Identity.Scaled(new Vector3(0.02f, 0.02f, 0.02f)), Vector3.Zero) };
-        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(NadelNamen))
-            n.AddChild(new MeshInstance3D { Mesh = Birke(name), Scale = new Vector3(0.02f, 0.02f, 0.02f), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
-        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = true, Mesh = ImpostorMesh(), InstanceCount = 1 };
-        mm.SetInstanceTransform(0, liste[0]); mm.SetInstanceColor(0, Colors.White); mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
-        n.AddChild(new MultiMeshInstance3D { Multimesh = mm });
+        var klein = new Transform3D(Basis.Identity.Scaled(new Vector3(0.02f, 0.02f, 0.02f)), Vector3.Zero);
+        MultiMesh Mm(Mesh mesh, bool custom)
+        {
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = custom, Mesh = mesh, InstanceCount = 1 };
+            mm.SetInstanceTransform(0, klein); mm.SetInstanceColor(0, Colors.White);
+            if (custom) mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));
+            return mm;
+        }
+        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(TerrainManager.NadelAktiv ? NadelNamen : Array.Empty<string>()))
+        {
+            var mesh = Birke(name);
+            if (mesh == null) continue;
+            n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
+            foreach (float ende in ProbeBlendEnden)
+                n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(mesh, false), CastShadow = GeometryInstance3D.ShadowCastingSetting.On, VisibilityRangeEnd = ende,
+                    VisibilityRangeEndMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
+        }
+        n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        foreach (float ende in ProbeBlendEnden)
+            n.AddChild(new MultiMeshInstance3D { Multimesh = Mm(ImpostorMesh(), true), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeBegin = ende,
+                VisibilityRangeBeginMargin = 2f, VisibilityRangeFadeMode = GeometryInstance3D.VisibilityRangeFadeModeEnum.Self });
         return n;
     }
+
+    /// <summary>Blendgrenzen der Probe (3 m vor der Kamera liegt bei Rand 2 m in beiden Fällen im Blendband).</summary>
+    public static readonly float[] ProbeBlendEnden = { 2f, 4f };
 }

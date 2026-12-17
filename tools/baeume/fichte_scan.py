@@ -206,9 +206,9 @@ def atlas(quelle, aus):
     nmap = np.concatenate([n, nz[..., None]], -1)
     nmap = ausdehnen(nmap, maske)
     Image.fromarray(np.concatenate([np.clip(rgb * 255, 0, 255), np.clip(a * 255, 0, 255)[..., None]], -1).astype(np.uint8), "RGBA") \
-        .save(os.path.join(aus, "fichte_laub_albedo.webp"), "WEBP", quality=94, alpha_quality=100)
-    # Normale und smra in halber Auflösung (2k): spart ~30 MB VRAM, Nadelform trägt die Albedo-Alpha in 4k
-    halb = lambda im: im.resize((G // 2, G // 2), Image.LANCZOS)
+        .resize((G // 2, G // 2), Image.LANCZOS).save(os.path.join(aus, "fichte_laub_albedo.webp"), "WEBP", quality=94, alpha_quality=100)
+    # VRAM (Leistungsprüfer 17.12., +178 MB): Albedo 2k (1024 px/m), Normale und smra 1k wie bei den Birken
+    halb = lambda im: im.resize((G // 4, G // 4), Image.LANCZOS)
     halb(Image.fromarray(np.clip((nmap * 0.5 + 0.5) * 255, 0, 255).astype(np.uint8), "RGB")).save(os.path.join(aus, "fichte_laub_normal.webp"), "WEBP", quality=94)
     smra = np.stack([np.full(r.shape, 128.0), np.zeros(r.shape), ausdehnen(r, maske) * 255, ausdehnen(ao ** 0.5, maske) * 255], -1)
     halb(Image.fromarray(np.clip(smra, 0, 255).astype(np.uint8), "RGBA")).save(os.path.join(aus, "fichte_laub_smra.webp"), "WEBP", lossless=True)
@@ -524,10 +524,10 @@ def rinde(quelle, aus):
     d = np.asarray(Image.open(os.path.join(quelle, "kpb_Diffuse.jpg")).convert("RGB"), np.float32)
     d = np.clip(d * np.array([1.08, 0.97, 0.9]), 0, 255).astype(np.uint8)
     Image.fromarray(d).save(os.path.join(aus, "fichte_rinde_albedo.webp"), "WEBP", quality=92)
-    Image.open(os.path.join(quelle, "kpb_nor_gl.jpg")).convert("RGB").save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
+    Image.open(os.path.join(quelle, "kpb_nor_gl.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_normal.webp"), "WEBP", quality=92)
     a = np.asarray(Image.open(os.path.join(quelle, "kpb_arm.jpg")).convert("RGB"))
     smra = np.stack([np.full(a.shape[:2], 128, np.uint8), a[..., 2], a[..., 1], a[..., 0]], -1)
-    Image.fromarray(smra, "RGBA").save(os.path.join(aus, "fichte_rinde_smra.webp"), "WEBP", lossless=True)
+    Image.fromarray(smra, "RGBA").resize((1024, 1024), Image.LANCZOS).save(os.path.join(aus, "fichte_rinde_smra.webp"), "WEBP", lossless=True)
 
 
 if __name__ == "__main__":
