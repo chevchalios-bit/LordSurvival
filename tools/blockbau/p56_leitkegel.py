@@ -147,8 +147,8 @@ def zerstoeren(B, art, H, fb, Ht, W, D):
 
 def leitkegel(name, H, fb, nman, art, seed, schaden=False):
     WB.reset(); B = WB.Bau(name); rnd = random.Random(seed)
-    bleich = 0.80 if art == "geflickt" else 1.0
-    r = {"pvc": WB.mat_einfach("pvc_leitkegel_orange" + ("_bleich" if bleich < 1 else ""), (0.86 * bleich + 0.05 * (1 - bleich), 0.20 * bleich + 0.10 * (1 - bleich), 0.018 + 0.03 * (1 - bleich)), 0.55, 0.0),
+    bleich = 0.80 if art == "geflickt" else 1.0   # PVC-Ton nach Foto 17.12. gemessen sRGB ~(207-215, 50-70, 30)
+    r = {"pvc": WB.mat_einfach("pvc_leitkegel_orange" + ("_bleich" if bleich < 1 else ""), (0.72 * bleich + 0.10 * (1 - bleich), 0.068 * bleich + 0.06 * (1 - bleich), 0.013 + 0.03 * (1 - bleich)), 0.55, 0.0),
          "weiss": WB.mat_einfach("folie_reflex_weiss", (0.62, 0.62, 0.60), 0.35, 0.0),
          "gummi": WB.mat_einfach("gummi_recycling_schwarz", (0.011, 0.011, 0.010), 0.85, 0.0),
          "tape": WB.mat_einfach("gewebeband_grau", (0.22, 0.22, 0.21), 0.7, 0.0)}

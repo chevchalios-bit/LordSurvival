@@ -12319,8 +12319,8 @@
   "ls_block_hallenleuchte_haengend_1x1_abgehaengt": {
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_abgehaengt.glb",
    "masse_m": [
-    0.969,
-    0.606,
+    0.931,
+    0.918,
     0.166
    ],
    "zustand": "abgehaengt",
@@ -12349,7 +12349,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_zerbrochen.glb",
    "masse_m": [
     0.981,
-    0.454,
+    0.44,
     0.169
    ],
    "zustand": "zerbrochen",
@@ -12406,7 +12406,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/leuchten/ls_block_hallenleuchte_haengend_1x1_beschaedigt.glb",
    "masse_m": [
     0.981,
-    0.471,
+    0.423,
     0.167
    ],
    "zustand": "beschaedigt",

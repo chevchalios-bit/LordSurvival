@@ -29,7 +29,7 @@ def pappe_bild(name, seed):
     p = os.path.join(WB.AUS, f"pappe_{name}.png")
     rnd = np.random.default_rng(seed); gr = 1024
     y, x = np.mgrid[0:gr, 0:gr].astype(np.float32)
-    basis = np.array([152, 114, 74], np.float32)
+    basis = np.array([172, 152, 124], np.float32)   # Foto 17.12.: Wellpappe graubeige, wenig gesaettigt
     fein = rnd.normal(0, 1, (gr, gr)).astype(np.float32)
     fein = np.asarray(Image.fromarray(((fein * 30) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 128 - 1
     grob = np.asarray(Image.fromarray(rnd.integers(0, 255, (32, 32), dtype=np.uint8)).resize((gr, gr), Image.BICUBIC), np.float32) / 128 - 1
@@ -61,12 +61,12 @@ def mat_pappe(name, seed):
 def filz_mat(name, text):
     """Filzstift auf Pappe: Pappgrund, schwarze schraege Schrift, leicht verwischt."""
     p = os.path.join(WB.AUS, f"filz_{name}.png")
-    im = Image.new("RGB", (512, 256), (152, 114, 74)); d = ImageDraw.Draw(im)
+    im = Image.new("RGB", (512, 256), (172, 152, 124)); d = ImageDraw.Draw(im)
     f = ImageFont.truetype(FONT, 70)
     zeilen = text.split("\n")
     for i, z in enumerate(zeilen):
         d.text((256, 128 + (i - (len(zeilen) - 1) / 2) * 82), z, fill=(28, 24, 22), font=f, anchor="mm")
-    im = im.rotate(random.Random(name).uniform(-6, 6), fillcolor=(152, 114, 74)).filter(ImageFilter.GaussianBlur(0.9))
+    im = im.rotate(random.Random(name).uniform(-6, 6), fillcolor=(172, 152, 124)).filter(ImageFilter.GaussianBlur(0.9))
     im.save(p)
     m = bpy.data.materials.new("schild_filz_" + name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p)
