@@ -212,7 +212,7 @@ public sealed class WorldConfig
     public const string GeneratorVersion = "ls-gen-3.0";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2", "ls-gen-3.3" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.3: ebene Grundstücke und Straßenböschungen (Lord 10.12., Master S18); 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
 }
@@ -813,6 +813,12 @@ public sealed partial class WorldGen
             bool blocky = PoiBlocks.Handles(this, b.Kind);
             // Tankstelle: ganzer Vorplatz bündig mit dem Beton (Bau/Welt-QS R4: Vorplatzkante stand als Platte über dem Gras)
             bool yard = blocky && b.Kind == BuildingKind.GasStation && b.Lot.Size != Vector2.Zero;
+            if (blocky && Cfg.AtLeast("ls-gen-3.3"))
+            {
+                // ls-gen-3.3 (Lord 10.12., Master S18): Grundstück samt Zaunfläche eben, Gelände läuft weich und unregelmäßig aus
+                PadPlot(b, yard);
+                continue;
+            }
             if (yard) fp = b.Lot.Merge(fp);
             float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
@@ -845,6 +851,7 @@ public sealed partial class WorldGen
             // Zufahrt vor dem Garagentor bündig mit dem Garagenboden (Ober-QS R4c: Betonkante höchstens Bordsteinhöhe 0,20 m)
             if (blocky && b.GarageSide >= 0 && b.GarageRect.Size != Vector2.Zero) PadApron(b);
         }
+        if (Cfg.AtLeast("ls-gen-3.3")) { SmoothBankCells(_bankCells, 2); _bankCells.Clear(); }
         // Nachtrag R (Lord 8.12. 20:26): vor jeder Tür Gelände anschütten, damit die Treppe auf dem Boden ankommt.
         // Eigener Durchgang NACH allen Abträgen: sonst senkt der Abtrag eines später geebneten Nachbarhauses die Anschüttung wieder ab
         // (4 Häuser an Steilkanten mit Treppen über dem Boden). Fremde Grundrisse bleiben unberührt.
@@ -852,6 +859,68 @@ public sealed partial class WorldGen
             foreach (var b in Houses)
                 if (PoiBlocks.Handles(this, b.Kind))
                     foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
+    }
+
+    /// <summary>ls-gen-3.3: ebene Fläche eines Gebäudes samt Grundstück (Lot/Hof/Zaunfläche, sonst Bauplatz + 5 m).</summary>
+    public Rect2 LevelRect(Building b)
+    {
+        var r = b.Plot;
+        if (b.Lot.Size != Vector2.Zero) r = r.Merge(b.Lot);
+        if (b.Yard.Size != Vector2.Zero) r = r.Merge(b.Yard);
+        if (b.Lot.Size == Vector2.Zero && b.Yard.Size == Vector2.Zero) r = r.Grow(5f);
+        return r;
+    }
+
+    public float LevelHeight(Building b) => b.Kind == BuildingKind.GasStation && b.Lot.Size != Vector2.Zero ? b.BaseY : b.BaseY - 0.2f;   // Garagenzufahrt höchstens Bordsteinhöhe 0,2 m (Ober-QS R4c), kein eigener Aufsatz mehr
+
+    private readonly HashSet<int> _bankCells = new();
+
+    private void PadPlot(Building b, bool yard)
+    {
+        var rect = LevelRect(b); float pad = LevelHeight(b);
+        const float flatMargin = 2f, reach = 48f;
+        var near = rect.Grow(reach + 4f);
+        var others = Houses.Where(h => h != b && PoiBlocks.Handles(this, h.Kind) && LevelRect(h).Grow(Cell).Intersects(near)).Select(h => LevelRect(h).Grow(Cell)).ToList();
+        int i0 = Math.Max(0, (int)MathF.Floor((rect.Position.X - reach - flatMargin + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((rect.End.X + reach + flatMargin + Half) / Cell));
+        int j0 = Math.Max(0, (int)MathF.Floor((rect.Position.Y - reach - flatMargin + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((rect.End.Y + reach + flatMargin + Half) / Cell));
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                int k = j * N + i;
+                if (_road[k] > 0 || _roadKind[k] > 0) continue;                                  // Fahrbahnen bleiben
+                if (others.Any(r => r.HasPoint(new Vector2(x, z)))) continue;                       // nie in fremde ebene Flächen
+                float dx = MathF.Max(0, MathF.Max(rect.Position.X - x, x - rect.End.X)), dz = MathF.Max(0, MathF.Max(rect.Position.Y - z, z - rect.End.Y));
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                float h0 = _padOrig.TryGetValue(k, out var po) ? po : _h[k], nh;
+                if (d <= flatMargin) { nh = pad; _bankCells.Remove(k); }
+                else
+                {
+                    float e = d - flatMargin, n = 1f + 0.25f * _n2.Fbm(x * 0.02f, z * 0.02f, 2);
+                    nh = Math.Clamp(h0, pad - e * 0.5f * n, pad + e * 0.4f * n);                 // Anschüttung 1:2, Abtrag 1:2,5, je mit Rauschen
+                    if (nh != h0) _bankCells.Add(k);
+                }
+                if (nh == _h[k]) continue;
+                if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                _h[k] = nh;
+            }
+    }
+
+    /// <summary>Böschungszellen leicht glätten (Fuß und Kante ohne Knick), Ebenen und Fahrbahnen bleiben unberührt.</summary>
+    private void SmoothBankCells(HashSet<int> cells, int passes)
+    {
+        var list = cells.ToList();
+        for (int pass = 0; pass < passes; pass++)
+        {
+            var nv = new float[list.Count];
+            for (int q = 0; q < list.Count; q++)
+            {
+                int k = list[q], i = k % N, j = k / N;
+                if (i < 1 || j < 1 || i >= N - 1 || j >= N - 1) { nv[q] = _h[k]; continue; }
+                nv[q] = _h[k] * 0.5f + (_h[k - 1] + _h[k + 1] + _h[k - N] + _h[k + N]) * 0.125f;
+            }
+            for (int q = 0; q < list.Count; q++) _h[list[q]] = nv[q];
+        }
     }
 
     private void PadDoor(Building b, Opening o)

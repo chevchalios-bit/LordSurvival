@@ -148,6 +148,7 @@ public static partial class TestRunner
         Run(SkirtTest);
         Run(RimSteepTest);
         Run(RimInnerTest);
+        Run(FlatPlotTest);
         Run(FarRingTest);
         Run(RoadKindTest);
         Run(LodNormalTest);
@@ -1379,6 +1380,72 @@ public static partial class TestRunner
         mi.Free();
         Check("Fernkulisse ab 3.2: Hülle innen unter dem Gelände (99,9 % ≥ 0,5 m darunter, nie > 0,5 m darüber), Bauzeit", p999 < -0.5f && worst < 0.5f && ms < 400,
             $"{v.Length} Punkte, {tris} Dreiecke, 1 Zeichenaufruf; Hülle zum Gelände 99,9 % {p999:0.00} m, höchstens {worst:0.00} m, über dem Gelände {above}/40 000; Bauzeit {ms:0} ms");
+    }
+
+    /// <summary>ls-gen-3.3 (Master S18): Grundstücke eben (≤ 2 cm), Böschungen ohne Stufen (≤ 1:1,4), Fahrbahnen quer eben, Einschnitte ohne Felswand; 3.2 bleibt unverändert.</summary>
+    static bool OnRoad(WorldGen w, float x, float z)
+    {
+        if (w.RoadMask(x, z) > 0f) return true;
+        int i = (int)MathF.Floor((x + w.Half) / 2f), j = (int)MathF.Floor((z + w.Half) / 2f);
+        for (int dj = 0; dj <= 1; dj++) for (int di = 0; di <= 1; di++) if (w.RoadKindAtIndex(i + di, j + dj) > 0) return true;
+        return false;
+    }
+
+    private static void FlatPlotTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "C3", "H8", "V18", "K9" };
+        var bins = new int[5]; int houses = 0, flatBad = 0, cellsN = 0, cellsBad = 0; float worstFlat = 0, worstSlope = 0; int ringN = 0, ringSteep = 0;
+        int roadN = 0, roadSteep = 0; float roadWorst = 0; var rows = new List<string>();
+        foreach (var seed in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.3" });
+            var hs = w.Houses.Where(b => PoiBlocks.Handles(w, b.Kind)).ToList();
+            foreach (var b in hs)
+            {
+                houses++;
+                var r = w.LevelRect(b); float pad = w.LevelHeight(b);
+                var others = hs.Where(o => o != b && w.LevelRect(o).Grow(7f).Intersects(r.Grow(6f))).Select(o => w.LevelRect(o).Grow(7f)).ToList();
+                bool bad = false;
+                for (float x = r.Position.X; x <= r.End.X; x += 2f)
+                    for (float z = r.Position.Y; z <= r.End.Y; z += 2f)
+                    {
+                        var p = new Vector2(x, z);
+                        if (OnRoad(w, x, z) || others.Any(q => q.HasPoint(p))) continue;
+                        cellsN++; float dh = MathF.Abs(w.Height(x, z) - pad); { int bi = dh <= 0.02f ? 0 : dh <= 0.1f ? 1 : dh <= 0.5f ? 2 : dh <= 1f ? 3 : 4; bins[bi]++; } worstFlat = MathF.Max(worstFlat, dh);
+                        if (dh > 0.02f) { cellsBad++; bad = true; }
+                    }
+                if (bad) flatBad++;
+                // Böschung: Steigung auf 4 m im Ring 2–30 m um die Fläche
+                for (float a = 0; a < MathF.Tau; a += 0.15f)
+                    for (float d = 4f; d <= 30f; d += 4f)
+                    {
+                        var c = r.GetCenter() + new Vector2(MathF.Cos(a) * (r.Size.X / 2 + d), MathF.Sin(a) * (r.Size.Y / 2 + d));
+                        var o2 = r.GetCenter() + new Vector2(MathF.Cos(a) * (r.Size.X / 2 + d + 4f), MathF.Sin(a) * (r.Size.Y / 2 + d + 4f));
+                        if (OnRoad(w, c.X, c.Y) || OnRoad(w, o2.X, o2.Y) || others.Any(q => q.HasPoint(c) || q.HasPoint(o2))) continue;
+                        ringN++; float sl = MathF.Abs(w.Height(c.X, c.Y) - w.Height(o2.X, o2.Y)) / c.DistanceTo(o2); worstSlope = MathF.Max(worstSlope, sl); if (sl > 0.7f) ringSteep++;
+                    }
+            }
+            // Einschnitte: Steigung neben Fahrbahnen (nur Straßen ohne Brücke), 3–40 m neben dem Rand
+            foreach (var road in w.Roads.Where(q => q.Spans.Count == 0 && q.Class != RoadClass.Pfad && q.Class != RoadClass.Ortsstrasse))
+                for (int i = 0; i < road.Points.Count - 1; i += 2)
+                {
+                    var pa = road.Points[i]; var dir = (road.Points[i + 1] - pa).Normalized(); var nrm = new Vector2(-dir.Y, dir.X);
+                    foreach (float side in new[] { -1f, 1f })
+                        for (float off = road.Width / 2 + 3f; off <= road.Width / 2 + 40f; off += 6f)
+                        {
+                            var c = pa + nrm * side * off; var o2 = pa + nrm * side * (off + 4f);
+                            if (MathF.Max(MathF.Abs(o2.X), MathF.Abs(o2.Y)) > w.Half - 400f || w.DistanceToRoad(o2, out _) < road.Width / 2 + 3f) continue;
+                            roadN++; float sl = MathF.Abs(w.Height(c.X, c.Y) - w.Height(o2.X, o2.Y)) / 4f; roadWorst = MathF.Max(roadWorst, sl); if (sl > 0.8f) roadSteep++;
+                        }
+                }
+        }
+        // 3.2 bleibt: Gelände einer Welt mit 3.2 gleich dem Stand vor 3.3 (Hash der Höhen)
+        static ulong HeightHash(WorldGen w) { ulong h = 1469598103934665603UL; for (float z = -w.Half; z <= w.Half; z += 16f) for (float x = -w.Half; x <= w.Half; x += 16f) h = (h ^ (ulong)BitConverter.SingleToInt32Bits(w.Height(x, z))) * 1099511628211UL; return h; }
+        var w32 = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
+        GD.Print($"FlatPlot Verteilung ≤2cm/≤10cm/≤50cm/≤1m/>1m: {string.Join("/", bins)}"); GD.Print($"FlatPlot: Höhenhash 3.2 LORD-16 {HeightHash(w32):X16}; {houses} Häuser, Fläche {cellsN} Punkte, davon > 2 cm {cellsBad}, schlimmster {worstFlat:0.000} m; Böschung {ringN} Proben max {worstSlope:0.00}; Straßen {roadN} Proben max {roadWorst:0.00}, > 0,8: {roadSteep}");
+        Check("ls-gen-3.3: Grundstücke eben (≤ 2 cm), Böschung ≤ 1:1,4 ohne Stufen, Straßeneinschnitte ohne Felswand (6 Seeds)",
+            houses > 50 && flatBad <= houses / 25 && cellsBad <= cellsN / 500 && ringSteep <= ringN / 50 && roadSteep <= roadN / 30,
+            $"{houses} Häuser, {cellsN} Punkte auf ihren Flächen, > 2 cm {cellsBad}, schlimmster {worstFlat:0.000} m; Böschungsring {ringSteep}/{ringN} über 0,7 (max {worstSlope:0.00}); Straßenrand max {roadWorst:0.00}, {roadSteep}/{roadN} über 0,8; Höhenhash 3.2 {HeightHash(w32):X16}");
     }
 
     private static void SkirtTest()

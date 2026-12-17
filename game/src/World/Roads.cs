@@ -989,10 +989,12 @@ public sealed partial class WorldGen
         _approachSet = null;
         // Plattenenden zuletzt exakt auf Fahrbahnhöhe setzen: keine Stufe, egal welche Straße hier zuletzt geprägt hat
         foreach (var r in Roads.Where(x => x.Spans.Count > 0)) FlushDeckEnds(r);
+        if (Cfg.AtLeast("ls-gen-3.3")) { SmoothBankCells(_roadBank, 2); _roadBank.Clear(); }
         // unterquerende Straßen zuletzt: Fahrbahn unter und neben der Brücke exakt auf ihrer Höhe (Dammfuß darf sie nicht überschütten)
         foreach (var br in Bridges) FlushUnder(br);
     }
 
+    private readonly HashSet<int> _roadBank = new();
     private HashSet<int> _approachSet;   // im Rampen-Durchgang bereits gesetzte Punkte (höchster Damm gewinnt)
 
     private void FlushUnder(Bridge br)
@@ -1077,6 +1079,10 @@ public sealed partial class WorldGen
     {
         float hw = road.Width * 0.5f;
         float blend = road.Class switch { RoadClass.Autobahn => 28f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 16f, RoadClass.Pfad => 4f, RoadClass.Feldweg => 6f, RoadClass.Ortsstrasse => 5f, _ => 13f };
+        // ls-gen-3.3 (Lord 10.12., Master S18): Fahrbahn quer eben, Gelände daneben in einer Böschung 1:2 (Anschüttung) bzw. 1:2,5 (Einschnitt) mit Rauschen,
+        // bis es das Gelände trifft; keine Felswand an tiefen Einschnitten. Brückenabschnitte (Widerlager, Rampen) und Pfade bleiben wie zuvor.
+        bool bank = Cfg.AtLeast("ls-gen-3.3") && !approachesOnly && road.Class != RoadClass.Pfad;
+        if (bank) blend = road.Class switch { RoadClass.Autobahn => 64f, RoadClass.Bundesstrasse or RoadClass.Umgehung or RoadClass.Rampe => 48f, RoadClass.Ortsstrasse => 10f, RoadClass.Feldweg => 16f, _ => 36f };
         float outer = hw + blend;
         // je Geländepunkt nur der nächste Abschnitt zählt (sonst heben Nachbarabschnitte in Kurven und Rampen das Gelände falsch an)
         var near = new Dictionary<int, (float d, float target, float sa)>();
@@ -1116,7 +1122,19 @@ public sealed partial class WorldGen
                 if (under) continue;
             }
             float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (blend - 1));
-            if (road.Class == RoadClass.Pfad) _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
+            if (bank)
+            {
+                float baseH = target - 0.05f;
+                if (d < hw + 1f) _h[k] = baseH;
+                else
+                {
+                    var bp = new Vector2(-Half + (k % N) * Cell, -Half + (k / N) * Cell);
+                    float e = d - hw - 1f, n = 1f + 0.25f * _n2.Fbm(bp.X * 0.02f, bp.Y * 0.02f, 2);
+                    float nh = Math.Clamp(_h[k], baseH - e * 0.5f * n, baseH + e * 0.4f * n);
+                    if (nh != _h[k]) { _h[k] = nh; _roadBank.Add(k); }
+                }
+            }
+            else if (road.Class == RoadClass.Pfad) _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
             else if (approachesOnly && w >= 1f)
             {
                 // gemeinsame Trassen: der höchste Damm bestimmt die Höhe, damit keine Stufe vor der Platte entsteht
