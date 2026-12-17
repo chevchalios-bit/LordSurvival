@@ -123566,11 +123566,11 @@
     1
    ],
    "masse_m": [
-    0.937,
+    0.933,
     0.93,
-    0.937
+    0.936
    ],
-   "unterkante_y": -0.0,
+   "unterkante_y": 0.0,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "heil",
@@ -123593,11 +123593,11 @@
     1
    ],
    "masse_m": [
-    0.937,
+    0.933,
     0.93,
-    0.937
+    0.936
    ],
-   "unterkante_y": -0.0,
+   "unterkante_y": 0.0,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "beschaedigt",
@@ -123620,11 +123620,11 @@
     1
    ],
    "masse_m": [
-    0.937,
+    0.933,
     0.93,
-    0.937
+    0.936
    ],
-   "unterkante_y": -0.0,
+   "unterkante_y": 0.0,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "verwittert",
@@ -123647,11 +123647,11 @@
     1
    ],
    "masse_m": [
-    0.937,
-    0.706,
-    0.937
+    0.933,
+    0.72,
+    0.936
    ],
-   "unterkante_y": -0.0,
+   "unterkante_y": 0.0,
    "funktion": "statisch",
    "lage": "mitte",
    "zustand": "zerstoert",
@@ -123674,9 +123674,9 @@
     1
    ],
    "masse_m": [
-    0.951,
+    0.946,
     0.984,
-    0.953
+    0.948
    ],
    "unterkante_y": -0.0,
    "funktion": "statisch",
@@ -123701,9 +123701,9 @@
     1
    ],
    "masse_m": [
-    0.951,
-    0.997,
-    0.953
+    0.946,
+    0.983,
+    0.948
    ],
    "unterkante_y": -0.0,
    "funktion": "statisch",
@@ -123728,9 +123728,9 @@
     1
    ],
    "masse_m": [
-    0.951,
+    0.946,
     0.984,
-    0.953
+    0.948
    ],
    "unterkante_y": -0.0,
    "funktion": "statisch",
@@ -123755,9 +123755,9 @@
     1
    ],
    "masse_m": [
-    0.951,
+    0.946,
     0.752,
-    0.953
+    0.948
    ],
    "unterkante_y": -0.0,
    "funktion": "statisch",
@@ -123782,9 +123782,9 @@
     1
    ],
    "masse_m": [
-    0.938,
+    0.937,
     0.91,
-    0.935
+    0.933
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -123809,9 +123809,9 @@
     1
    ],
    "masse_m": [
-    0.938,
+    0.937,
     0.91,
-    0.935
+    0.933
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -123836,9 +123836,9 @@
     1
    ],
    "masse_m": [
-    0.938,
+    0.937,
     0.91,
-    0.935
+    0.933
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",
@@ -123863,9 +123863,9 @@
     1
    ],
    "masse_m": [
-    0.938,
-    0.721,
-    0.935
+    0.937,
+    0.725,
+    0.933
    ],
    "unterkante_y": 0.0,
    "funktion": "statisch",

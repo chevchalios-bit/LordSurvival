@@ -27,23 +27,39 @@ def oberflaeche(u, t, seite):
     return p
 
 
+import random as _rnd
+_R = _rnd.Random(SEED); BRETTER = []; _z = 0.0
+while _z < 1.2:                                                                   # Schalbretter unregelmaessig: 0,11-0,19 m, je Brett eigene Tiefe
+    hb = _R.uniform(0.11, 0.19); BRETTER.append((_z, _z + hb, _R.uniform(-0.0035, 0.0035))); _z += hb
+
+
 def verformen(p, oben=False):
-    """Deterministisch aus der Position (keine Risse an Kanten): Schalungsfugen, Wellen, Kiesnester, Kantenabbrueche."""
+    """Deterministisch aus der Position (keine Risse an Kanten): Schalbretter mit Versatz, Wellen, Kiesnester, starke Kantenabbrueche.
+    Nahe der Krone gilt fuer Seiten und Krone dieselbe Richtung und derselbe Wert (keine angesetzte Kappe)."""
     r = Vector((p.x, p.y, 0.0)); rl = r.length
-    d = r.normalized() if rl > 1e-6 else Vector((0, 0, 1))
-    if oben: d = Vector((0, 0, 1))
+    rand = max(0.0, 1 - (H - p.z) / 0.06)                                         # 1 an der Krone, 0 ab 6 cm darunter
+    if oben or rand > 0:
+        d_seite = r.normalized() if rl > 1e-6 else Vector((0, 0, 1))
+        d = (d_seite * (1 - rand) + (p - Vector((0, 0, H * 0.4))).normalized() * rand).normalized() if not oben else (p - Vector((0, 0, H * 0.4))).normalized()
+    else:
+        d = r.normalized() if rl > 1e-6 else Vector((0, 0, 1))
     s = Vector((p.x + SEED, p.y - SEED, p.z))
     v = 0.006 * noise.fractal(s * 3.0, 0.5, 2.0, 4) + 0.0025 * noise.noise(s * 18.0)
-    if not oben:
-        fuge = (p.z / 0.15) % 1.0; v -= 0.003 * math.exp(-((fuge - 0.5) ** 2) / 0.004)               # Brettstoss
-        v -= 0.004 * max(0.0, noise.noise(s * 7.0 + Vector((5, 1, 2))) - 0.35) * 4                    # Kiesnester (Mulden)
-    # Kantenabbrueche: an senkrechten Kanten/Krone Material weg (Noise-Schwelle)
+    w = 0.0 if oben else (1 - rand)
+    if w > 0:
+        for (z0, z1, tiefe) in BRETTER:
+            if z0 <= p.z < z1:
+                v += tiefe * w
+                f = min(p.z - z0, z1 - p.z); v -= 0.003 * math.exp(-(f * f) / 0.00004) * w * (0.6 + 0.8 * abs(noise.noise(s * 4)))   # Stoss unregelmaessig
+                break
+        v -= 0.005 * max(0.0, noise.noise(s * 7.0 + Vector((5, 1, 2))) - 0.3) * 4 * w                    # Kiesnester (Mulden)
+    # Kantenabbrueche: senkrechte Kanten, Krone, Fuss - deutlich, gezackt
     hx, hy = prof(min(max(p.z / H, 0), 1))
     kx = 1 - abs(abs(p.x) - hx) / 0.05; ky = 1 - abs(abs(p.y) - hy) / 0.05; kz = 1 - abs(p.z - H) / 0.05
-    kante = max(0.0, min(kx, ky)) + max(0.0, kz) * max(0.0, max(kx, ky))
+    kante = max(0.0, min(kx, ky)) + max(0.0, kz) * max(0.0, max(kx, ky)) * 1.3
     if kante > 0:
-        ab = noise.fractal(s * 9.0 + Vector((0, 3, 0)), 0.6, 2.0, 3)
-        v -= 0.02 * kante * max(0.0, ab + 0.2)
+        ab = noise.fractal(s * 11.0 + Vector((0, 3, 0)), 0.6, 2.1, 4)
+        v -= 0.022 * kante * max(0.0, ab + 0.1)
     if p.z < 0.12: v += 0.004 * noise.noise(s * 25)
     return p + d * v
 

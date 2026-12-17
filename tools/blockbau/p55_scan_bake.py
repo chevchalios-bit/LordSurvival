@@ -113,8 +113,9 @@ def zustand_mat(alb):
     st = {"heil": 0.0, "verwittert": 1.0, "beschaedigt": 1.25, "zerstoert": 1.5}[alb["zustand"]]
     lum = N.new("ShaderNodeRGBToBW"); L.new(farbe, lum.inputs[0])
     # Warnanstrich (Schraegstreifen 45 Grad, 0,33 m), Abrieb an Kanten/unten + Abplatzer bis auf den Beton
-    if alb.get("farbe") in ("rotweiss", "gelbschwarz"):
-        fa, fb = ((0.50, 0.035, 0.03), (0.78, 0.77, 0.73)) if alb["farbe"] == "rotweiss" else ((0.62, 0.42, 0.02), (0.035, 0.033, 0.03))
+    if alb.get("farbe") in ("rotweiss", "gelbschwarz", "schwarzweiss"):
+        fa, fb = {"rotweiss": ((0.50, 0.035, 0.03), (0.78, 0.77, 0.73)), "gelbschwarz": ((0.62, 0.42, 0.02), (0.035, 0.033, 0.03)),
+                  "schwarzweiss": ((0.03, 0.03, 0.028), (0.74, 0.73, 0.70))}[alb["farbe"]]
         diag = mathe("ADD", sep.outputs["X"], z); fr = mathe("FRACT", mathe("DIVIDE", diag, 0.66)); streif = mathe("GREATER_THAN", fr, 0.5)
         anstrich = mische(fa, fb, streif)
         tint = mathe("ADD", mathe("MULTIPLY", lum.outputs[0], 0.9), 0.62)                 # Scan-Struktur durch den Lack
@@ -130,7 +131,7 @@ def zustand_mat(alb):
     # Schmutzsaum unten (Spritzwasser), wolkig
     w = rausch(4.0, 5.0)
     saum = mathe("POWER", mathe("DIVIDE", mathe("SUBTRACT", mathe("ADD", 0.2, mathe("MULTIPLY", w, 0.12)), zr), 0.22, clamp=True), 1.4)
-    farbe = mische(farbe, (0.085, 0.07, 0.05), mathe("MULTIPLY", saum, 0.45 + 0.3 * st))
+    farbe = mische(farbe, (0.075, 0.062, 0.045), mathe("MULTIPLY", saum, 0.6 + 0.25 * st))
     if st > 0:
         # Regenlaeufer von oben: Rauschen stark in z gestreckt
         lf = rausch(30.0, 3.0, streck=(1.0, 1.0, 0.06), off=11.0)
@@ -285,9 +286,9 @@ for g in JOB["geometrie"]:
     elif g["art"] == "kopf":                                                            # Kopf abgeschlagen: schraeger Bruch, obere Teil fehlt
         yb = rng.uniform(0.6, 0.72) * HI.z
         nrm = Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), 1.0)).normalized()
-        sa = zacken_schneider("sk", (0, 0, yb), nrm, rng, gross=2.0, amp=0.03)
+        sa = zacken_schneider("sk", (0, 0, yb), nrm, rng, gross=2.0, amp=0.04)
         boolesch(o, sa, "DIFFERENCE"); bpy.data.objects.remove(sa)
-        for k in range(g.get("n", 3)):
+        for k in range(g.get("n", 6)):
             ang = rng.uniform(0, 6.283); c = (math.cos(ang) * 0.13, math.sin(ang) * 0.13, yb + rng.uniform(-0.02, 0.03))
             sch = brocken_schneider("k%d" % k, c, rng.uniform(0.05, 0.09), rng); boolesch(o, sch, "DIFFERENCE"); bpy.data.objects.remove(sch)
         meta.update(kopf_y=yb, kopf_n=list(nrm))
