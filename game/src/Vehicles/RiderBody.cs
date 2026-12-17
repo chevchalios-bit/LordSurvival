@@ -101,7 +101,8 @@ public partial class RiderBody : Node3D
         DreheGlobal(_neck, quer, -w0 * 0.45f); if (_head >= 0) DreheGlobal(_head, quer, -w0 * 0.25f);
         AugeWelt = skwGez * (_auge >= 0 ? G(_auge).Origin : G(_head).Origin + new Vector3(0, 0.1f, 0));
         SchulterWeltL = skwGez * G(_uaL).Origin; SchulterWeltR = skwGez * G(_uaR).Origin;
-        if (Ego && _head >= 0) _sk.SetBonePoseScale(_head, new Vector3(0.001f, 0.001f, 0.001f));
+        // Ich-Sicht: Hals samt Kopf einklappen (nur Kopf ließ Halsstumpf/Haaransatz beim Blick nach unten sichtbar – PC 0431d Fahrrad 05)
+        if (Ego && _neck >= 0) _sk.SetBonePoseScale(_neck, new Vector3(0.001f, 0.001f, 0.001f)); else if (Ego && _head >= 0) _sk.SetBonePoseScale(_head, new Vector3(0.001f, 0.001f, 0.001f));
         FussFehlerL = Bein(_thL, _caL, _ftL, _baL, inv * fussL, inv * ballenL, quer);
         FussFehlerR = Bein(_thR, _caR, _ftR, _baR, inv * fussR, inv * ballenR, -quer);
         FussMax = MathF.Max(FussMax, MathF.Max(FussFehlerL, FussFehlerR)); MaxBilder++;
