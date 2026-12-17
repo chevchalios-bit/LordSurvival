@@ -39,9 +39,9 @@ def kette(B, mat, x, z0, z1):
 def leuchte(name, art):
     """art: heil | abgehaengt (rechtes Pendel gerissen, Wanne haengt schraeg in der Zelle) | zerbrochen (Roehren gebrochen, Gitter verbogen)."""
     W.reset(); B = W.Bau(name)
-    G = W.mat_lack("anthrazit"); Ref = W.mat_einfach("emaille_weiss", (0.78, 0.78, 0.74), 0.30, 0.0)
+    G = W.mat_lack("anthrazit"); Ref = W.mat_einfach("emaille_weiss", (0.62, 0.62, 0.58), 0.35, 0.0)   # Pruefstelle 17.12.: Grundton Anthrazit, Rost nur per p30-Kanten/Laeufer
     Gl = W.mat_einfach("roehre_opal", (0.86, 0.86, 0.84), 0.25, 0.0); Fa = W.mat_einfach("fassung_grau", (0.35, 0.35, 0.34), 0.5, 0.0)
-    A = W.mat_einfach("stahl_verzinkt", (0.60, 0.61, 0.62), 0.35, 1.0); K = W.mat_einfach("kabel_schwarz", (0.02, 0.02, 0.02), 0.55, 0.0)
+    A = W.mat_einfach("stahl_verzinkt", (0.60, 0.61, 0.62), 0.35, 1.0); Kd = W.mat_einfach("stahl_kette_dunkel", (0.17, 0.17, 0.165), 0.55, 1.0); K = W.mat_einfach("kabel_schwarz", (0.02, 0.02, 0.02), 0.55, 0.0)
     a0 = len(B.obs)
     # Wanne: Boden oben (Geraetetraeger), Seitenwangen schraeg nach aussen, Stirnkappen
     B.box(G, -L2, L2, -0.05, 0.05, 0.085, 0.10, fase=0.003)                                   # Geraetetraeger
@@ -88,10 +88,10 @@ def leuchte(name, art):
         p0 = len(B.obs)
         zyl(B, A, (x, 0, 0.10), (x, 0, 0.11), 0.018)                                          # Gewindestutzen
         if not (art == "abgehaengt" and s > 0):
-            kette(B, A, x, 0.11, 0.395)                                                       # Kette (alter Look)
+            kette(B, Kd, x, 0.11, 0.395)                                                       # Kette (alter Look)
         else:
-            kette(B, A, x, 0.11, 0.17)                                                        # abgerissener Rest
-            kette(B, A, x, 0.33, 0.395)                                                       # Rest oben am Baldachin
+            kette(B, Kd, x, 0.11, 0.17)                                                        # abgerissener Rest
+            kette(B, Kd, x, 0.33, 0.395)                                                       # Rest oben am Baldachin
         pend.append(B.obs[p0:])
         zyl(B, G, (x, 0, 0.395), (x, 0, 0.42), 0.045, n=24)                                   # Baldachin (Decke)
     zyl(B, K, (-L2 + 0.25, 0.02, 0.10), (-L2 + 0.25, 0.02, 0.405), 0.004, n=6)               # Zuleitung
