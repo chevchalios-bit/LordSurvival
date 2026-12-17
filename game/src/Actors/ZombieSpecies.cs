@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -6,79 +7,104 @@ using System.Text.Json.Serialization;
 namespace LordSurvival.Actors;
 
 /// <summary>
-/// Zombie-Arten als Daten (Roadmap R28, Master v19 Kap. 10; Lord 17.12.): game/data/zombie_arten.json (eingebettet).
-/// Arten und Varianten wie im Vorbild (7 Days to Die / Undead Legacy): Körpertypen, Sonderzombies, dazu Feral, Radiated, Charged, Infernal.
-/// Alle Werte sind Faktoren auf den Grundzombie. Der Index der Art steht im Spielstand (ZombieRec.Sa), die Variante in ZombieRec.Sv.
+/// Zombie-Arten als Daten (Roadmap R28, Master v19 Kap. 10; Lord 17.12.): game/data/zombie_arten.json (eingebettet),
+/// erzeugt von tools/zombie_arten_aus_vorbild.py aus den Werten von 7 Days to Die und Undead Legacy (nur Zahlen, nichts kopiert).
+/// Jede Art hat bis zu fünf Varianten (keine, Feral, Radiated, Charged, Infernal) mit eigenen Werten.
+/// Index 0 ist der Normal-Zombie (Boe); der Art-Index steht im Spielstand (ZombieRec.Sa), die Variante in ZombieRec.Sv.
 /// </summary>
 public static class ZombieSpecies
 {
+    public sealed class Val
+    {
+        [JsonPropertyName("leben")] public float Hp { get; set; }
+        [JsonPropertyName("tempo")] public float Speed { get; set; }
+        [JsonPropertyName("schaden")] public float Damage { get; set; }
+        [JsonPropertyName("block")] public float Block { get; set; }
+        [JsonPropertyName("regen_hp_s")] public float Regen { get; set; }
+    }
     public sealed class Art
     {
         [JsonPropertyName("id")] public string Id { get; set; }
         [JsonPropertyName("name")] public string Name { get; set; }
-        [JsonPropertyName("koerper")] public string Body { get; set; } = "normal";
-        /// <summary>Anteil an Orts- und Einzelzombies (Gewicht, kein Prozentwert); 0 = Sonderverhalten noch nicht gebaut oder biomgebunden.</summary>
-        [JsonPropertyName("gewicht_ort")] public float WeightPlace { get; set; }
-        /// <summary>Anteil in Horden und Blutmond.</summary>
-        [JsonPropertyName("gewicht_horde")] public float WeightHorde { get; set; }
-        [JsonPropertyName("leben")] public float Hp { get; set; } = 100f;
-        [JsonPropertyName("tempo")] public float Speed { get; set; } = 1f;
         [JsonPropertyName("groesse")] public float Size { get; set; } = 1f;
-        [JsonPropertyName("schaden")] public float Damage { get; set; } = 1f;
-        [JsonPropertyName("angriffspause")] public float AttackPause { get; set; } = 1f;
-        [JsonPropertyName("blockschaden")] public float BlockDamage { get; set; } = 1f;
-        /// <summary>Anteil des Waffenschadens, der abgezogen wird (0,5 = Soldat).</summary>
         [JsonPropertyName("ruestung")] public float Armor { get; set; }
-        [JsonPropertyName("besonderheit")] public string Note { get; set; }
+        /// <summary>ok = darf erscheinen; offen = Sonderangriff des Vorbilds noch nicht gebaut, Art erscheint nicht.</summary>
+        [JsonPropertyName("sonder")] public string Special { get; set; } = "ok";
+        [JsonPropertyName("hinweis")] public string Note { get; set; }
+        [JsonPropertyName("werte")] public Dictionary<string, Val> Values { get; set; } = new();
+        [JsonPropertyName("gewicht_ort")] public Dictionary<string, float> WeightPlace { get; set; } = new();
+        [JsonPropertyName("gewicht_horde")] public Dictionary<string, float> WeightHorde { get; set; } = new();
+        [JsonPropertyName("biom")] public Dictionary<string, Dictionary<string, float>> Biome { get; set; } = new();
+        public bool Active => Special == "ok";
     }
     public sealed class Variant
     {
         [JsonPropertyName("id")] public string Id { get; set; }
         [JsonPropertyName("name")] public string Name { get; set; }
-        [JsonPropertyName("gewicht_ort")] public float WeightPlace { get; set; }
-        [JsonPropertyName("gewicht_horde")] public float WeightHorde { get; set; }
-        [JsonPropertyName("nur_koerper")] public string[] OnlyBodies { get; set; }
-        [JsonPropertyName("leben")] public float Hp { get; set; } = 1f;
-        [JsonPropertyName("tempo")] public float Speed { get; set; } = 1f;
-        [JsonPropertyName("schaden")] public float Damage { get; set; } = 1f;
-        [JsonPropertyName("blockschaden")] public float BlockDamage { get; set; } = 1f;
-        [JsonPropertyName("wild_bonus")] public float WildBonus { get; set; } = 1f;
-        /// <summary>Feral-Linie: läuft auch am Tag im Nachttempo.</summary>
+        [JsonPropertyName("wahrnehmung")] public float Sense { get; set; } = 1f;
         [JsonPropertyName("tag_wie_nacht")] public bool DayLikeNight { get; set; }
-        /// <summary>Lebenspunkte je Sekunde (Grundzombie-Skala), bis regen_bis × Höchstleben.</summary>
-        [JsonPropertyName("regen")] public float Regen { get; set; }
-        [JsonPropertyName("regen_bis")] public float RegenTo { get; set; } = 1f;
     }
-    /// <summary>Fertig gerechnete Werte für Art × Variante (heißer Pfad, keine Allokation).</summary>
+    /// <summary>Fertig gerechnete Werte für Art × Variante (heißer Pfad, keine Allokation). Spiel-Leben = Vorbild-Leben × massstab_leben.</summary>
     public readonly struct Stat
     {
         public readonly float Hp, Speed, Size, Damage, AttackPause, Block, Armor, Sense, Regen, RegenTo;
         public readonly bool DayLikeNight;
-        public Stat(Art a, Variant v)
+        public Stat(Art a, Val v, Variant va, Doc d)
         {
-            Hp = a.Hp * v.Hp; Speed = a.Speed * v.Speed; Size = a.Size; Damage = a.Damage * v.Damage; AttackPause = a.AttackPause;
-            Block = a.BlockDamage * v.BlockDamage; Armor = a.Armor; Sense = v.WildBonus; Regen = v.Regen; RegenTo = v.RegenTo; DayLikeNight = v.DayLikeNight;
+            Hp = v.Hp * d.LifeScale; Speed = v.Speed / d.Ref.Speed; Size = a.Size / d.Arten[0].Size; /* Boe (Index 0) = Maßstab 1 */ Damage = v.Damage / d.Ref.Damage; AttackPause = 1f;
+            Block = v.Block / d.Ref.Block; Armor = a.Armor; Sense = va.Sense; Regen = v.Regen * d.LifeScale; RegenTo = 0.8f; DayLikeNight = va.DayLikeNight;
         }
     }
-    private sealed class Doc
+    public sealed class Ref { [JsonPropertyName("leben")] public float Hp { get; set; } = 200f; [JsonPropertyName("tempo")] public float Speed { get; set; } = 1.25f; [JsonPropertyName("schaden")] public float Damage { get; set; } = 10f; [JsonPropertyName("block")] public float Block { get; set; } = 8f; }
+    public sealed class Doc
     {
+        [JsonPropertyName("massstab_leben")] public float LifeScale { get; set; } = 0.5f;
+        [JsonPropertyName("referenz")] public Ref Ref { get; set; } = new();
         [JsonPropertyName("arten")] public Art[] Arten { get; set; } = Array.Empty<Art>();
         [JsonPropertyName("varianten")] public Variant[] Varianten { get; set; } = Array.Empty<Variant>();
     }
 
-    private static Doc _doc; private static Stat[] _stats;
+    private static Doc _doc; private static Stat[] _stats; private static bool[] _has;
+    private static float[] _cumPlace, _cumHorde;
+    public static Doc D => _doc ??= Load();
     public static Art[] All => D.Arten;
     public static Variant[] Variants => D.Varianten;
-    private static Doc D => _doc ??= Load();
     public static Art Of(int i) => All[(uint)i < (uint)All.Length ? i : 0];
     public static Variant VariantOf(int i) => Variants[(uint)i < (uint)Variants.Length ? i : 0];
+    public static bool Exists(int art, int variant) { Build(); return (uint)art < (uint)All.Length && (uint)variant < (uint)Variants.Length && _has[art * Variants.Length + variant]; }
 
-    /// <summary>Werte der Art mit Variante; Sinn-Prüfung: Variante nur bei erlaubtem Körper, sonst ohne.</summary>
+    /// <summary>Werte der Art mit Variante; fehlt die Variante bei dieser Art, gelten die Werte ohne Variante.</summary>
     public static ref readonly Stat StatOf(byte species, byte variant)
     {
-        if (_stats == null) { var d = D; _stats = new Stat[d.Arten.Length * d.Varianten.Length]; for (int a = 0; a < d.Arten.Length; a++) for (int v = 0; v < d.Varianten.Length; v++) _stats[a * d.Varianten.Length + v] = new Stat(d.Arten[a], d.Varianten[v]); }
-        int vi = variant < D.Varianten.Length ? variant : 0, ai = species < D.Arten.Length ? species : 0;
-        return ref _stats[ai * D.Varianten.Length + vi];
+        Build();
+        int nv = Variants.Length, ai = species < All.Length ? species : 0, vi = variant < nv && _has[ai * nv + variant] ? variant : 0;
+        return ref _stats[ai * nv + vi];
+    }
+
+    private static void Build()
+    {
+        if (_stats != null) return;
+        var d = D; int nv = d.Varianten.Length;
+        var st = new Stat[d.Arten.Length * nv]; var has = new bool[st.Length];
+        for (int a = 0; a < d.Arten.Length; a++)
+            for (int v = 0; v < nv; v++)
+            {
+                var art = d.Arten[a];
+                if (art.Values.TryGetValue(d.Varianten[v].Id, out var val)) { st[a * nv + v] = new Stat(art, val, d.Varianten[v], d); has[a * nv + v] = true; }
+            }
+        var cp = new float[st.Length]; var ch = new float[st.Length]; float sp = 0, sh = 0;
+        for (int a = 0; a < d.Arten.Length; a++)
+            for (int v = 0; v < nv; v++)
+            {
+                int k = a * nv + v;
+                if (has[k] && d.Arten[a].Active)
+                {
+                    d.Arten[a].WeightPlace.TryGetValue(d.Varianten[v].Id, out var wp); d.Arten[a].WeightHorde.TryGetValue(d.Varianten[v].Id, out var wh);
+                    sp += wp; sh += wh;
+                }
+                cp[k] = sp; ch[k] = sh;
+            }
+        _has = has; _cumPlace = cp; _cumHorde = ch; _stats = st;
     }
 
     private static Doc Load()
@@ -89,30 +115,17 @@ public static class ZombieSpecies
         return JsonSerializer.Deserialize<Doc>(s, new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
     }
 
-    /// <summary>Wählt Art und Variante gewichtet; u, uv = Zufallszahlen 0..1 (aus Ortshash, verbraucht keinen Rng).</summary>
-    public static byte Pick(float u, float uv, bool horde, out byte variant)
+    /// <summary>Wählt Art und Variante gewichtet nach den Gruppen des Vorbilds (Ort oder Horde); u = Zufallszahl 0..1 (aus Ortshash, verbraucht keinen Rng).</summary>
+    public static byte Pick(float u, bool horde, out byte variant)
     {
-        var a = All; float sum = 0;
-        for (int i = 0; i < a.Length; i++) sum += horde ? a[i].WeightHorde : a[i].WeightPlace;
-        byte sp = 0;
-        if (sum > 0)
-        {
-            float t = Math.Clamp(u, 0f, 0.99999f) * sum;
-            for (int i = 0; i < a.Length; i++) { t -= horde ? a[i].WeightHorde : a[i].WeightPlace; if (t < 0) { sp = (byte)i; break; } }
-        }
-        var vs = Variants; float vsum = 0; string body = a[sp].Body;
-        for (int i = 0; i < vs.Length; i++) if (vs[i].OnlyBodies == null || vs[i].OnlyBodies.Contains(body)) vsum += horde ? vs[i].WeightHorde : vs[i].WeightPlace;
-        variant = 0;
-        if (vsum > 0)
-        {
-            float t = Math.Clamp(uv, 0f, 0.99999f) * vsum;
-            for (int i = 0; i < vs.Length; i++)
-            {
-                if (vs[i].OnlyBodies != null && !vs[i].OnlyBodies.Contains(body)) continue;
-                t -= horde ? vs[i].WeightHorde : vs[i].WeightPlace; if (t < 0) { variant = (byte)i; break; }
-            }
-        }
-        return sp;
+        Build(); var cum = horde ? _cumHorde : _cumPlace; variant = 0;
+        float total = cum[^1];
+        if (total <= 0f) return 0;
+        float t = Math.Clamp(u, 0f, 0.99999f) * total;
+        int lo = 0, hi = cum.Length - 1;
+        while (lo < hi) { int mid = (lo + hi) >> 1; if (cum[mid] > t) hi = mid; else lo = mid + 1; }
+        int nv = Variants.Length; variant = (byte)(lo % nv);
+        return (byte)(lo / nv);
     }
 
     /// <summary>Gleichverteilte Zahl 0..1 aus Ort und Salz, ohne Zufallsgenerator zu verbrauchen.</summary>

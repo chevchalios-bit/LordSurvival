@@ -1,268 +1,1808 @@
 {
- "_info": "Zombie-Arten als Daten (R28 vorgezogen, Lord 17.12.): dieselben Arten wie im Vorbild 7 Days to Die / Undead Legacy (7D-Wiki Zombie/Feral, Stand v2.0), ohne Spinnenzombie (Lord) und ohne die Wurf-/Spuckattacken von Rancher und Schneezombie (Lord; sie bleiben als Art). Werte sind Faktoren auf den Grundzombie (Normal = 1, Leben 100 entspricht ~200 im Vorbild). Aus dem Vorbild belegt: Leben-Verhältnisse der Körpertypen (Slim 125, Normal ~200, Strong ~450, Fit etwas mehr als Normal, Wight sehr hoch), Rüstung (Utility 20 %, Biker 20 %, Soldat 50 %), Radiated über 1000 Leben und 2,5 LP/s bis 80 %, Charged/Infernal-Körperbeschränkung, Feral-Tempo nach Einstellung. Nicht belegt, daher Schätzwerte (QS_CHECK): alle Tempo-, Schaden-, Gewichts- und Feral/Charged/Infernal-Lebenfaktoren. gewicht 0 = Art ist da, ihr Sonderverhalten (Spucken, Explosion, Schrei, Säure, Infektion x10, Biom) ist noch nicht gebaut. Neue Art = neuer Eintrag.",
- "arten": [
-  {
-   "id": "normal",
-   "name": "Normal (Boe, Moe, Yo, Janitor, Darlene, Lab Worker …)",
-   "koerper": "normal",
-   "gewicht_ort": 40,
-   "gewicht_horde": 32,
-   "leben": 100
-  },
-  {
-   "id": "slim",
-   "name": "Slim (Arlene, Marlene, Nurse, Businessman, Joe, Steve …)",
-   "koerper": "slim",
-   "gewicht_ort": 22,
-   "gewicht_horde": 22,
-   "leben": 62,
-   "tempo": 1.1,
-   "schaden": 0.8,
-   "blockschaden": 0.8
-  },
-  {
-   "id": "fit",
-   "name": "Fit (Thug)",
-   "koerper": "fit",
-   "gewicht_ort": 8,
-   "gewicht_horde": 10,
-   "leben": 115,
-   "tempo": 1.05,
-   "schaden": 1.1
-  },
-  {
-   "id": "strong",
-   "name": "Strong (Big Mama, Tourist, Lumberjack)",
-   "koerper": "strong",
-   "gewicht_ort": 8,
-   "gewicht_horde": 10,
-   "leben": 225,
-   "tempo": 0.9,
-   "groesse": 1.08,
-   "schaden": 1.4,
-   "angriffspause": 1.15,
-   "blockschaden": 1.4
-  },
-  {
-   "id": "utility",
-   "name": "Utility Worker",
-   "koerper": "normal",
-   "gewicht_ort": 4,
-   "gewicht_horde": 3,
-   "leben": 100,
-   "schaden": 1.0,
-   "blockschaden": 1.5,
-   "ruestung": 0.2,
-   "besonderheit": "20 % Schadensresistenz, mehr Blockschaden, häufiger in Versorgungs-/Baustellen-POIs (Zuordnung R28 Rest)"
-  },
-  {
-   "id": "biker",
-   "name": "Biker",
-   "koerper": "strong",
-   "gewicht_ort": 3,
-   "gewicht_horde": 4,
-   "leben": 225,
-   "tempo": 0.9,
-   "groesse": 1.08,
-   "schaden": 1.4,
-   "angriffspause": 1.15,
-   "blockschaden": 1.4,
-   "ruestung": 0.2,
-   "besonderheit": "20 % Schadensresistenz"
-  },
-  {
-   "id": "soldat",
-   "name": "Soldier",
-   "koerper": "fit",
-   "gewicht_ort": 2,
-   "gewicht_horde": 4,
-   "leben": 115,
-   "tempo": 1.05,
-   "schaden": 1.1,
-   "ruestung": 0.5,
-   "besonderheit": "50 % Schadensresistenz, häufiger am Militär (Zuordnung R28 Rest)"
-  },
-  {
-   "id": "wight",
-   "name": "Wight",
-   "koerper": "fit",
-   "gewicht_ort": 0,
-   "gewicht_horde": 2,
-   "leben": 400,
-   "tempo": 1.05,
-   "schaden": 1.1,
-   "besonderheit": "sehr hohes Leben, nur Fit-Tempo; Lebenfaktor geschätzt, Vorbild nennt nur 'unusually high'"
-  },
-  {
-   "id": "rancher",
-   "name": "Rancher",
-   "koerper": "normal",
-   "gewicht_ort": 0,
-   "gewicht_horde": 3,
-   "leben": 100,
-   "besonderheit": "Vorbild: spuckt Insektenschwärme (nur Wüste/Blutmond). Lord: KEINE Spuck-/Wurfattacke. Körperwerte wie Normal angenommen; Wüstenbindung folgt mit Biom-Zuordnung"
-  },
-  {
-   "id": "schneezombie",
-   "name": "Schneezombie (Vorbild: Chuck)",
-   "koerper": "strong",
-   "gewicht_ort": 0,
-   "gewicht_horde": 3,
-   "leben": 225,
-   "tempo": 0.9,
-   "groesse": 1.08,
-   "schaden": 1.4,
-   "angriffspause": 1.15,
-   "blockschaden": 1.4,
-   "besonderheit": "Vorbild: wirft Felsbrocken (nur Schnee/Blutmond). Lord: KEINE Wurfattacke. Körperwerte wie Strong angenommen; Schneebindung folgt mit Biom-Zuordnung"
-  },
-  {
-   "id": "crawler",
-   "name": "Crawler",
-   "koerper": "normal",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 100,
-   "besonderheit": "Kriechen kommt über Gliedverlust (10f); eigene Art folgt mit Modell"
-  },
-  {
-   "id": "hazmat",
-   "name": "Hazmat",
-   "koerper": "normal",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 100,
-   "besonderheit": "Vorbild: Infektion x10 pro Treffer; noch nicht gebaut (Spielregel Infektion)"
-  },
-  {
-   "id": "burnt",
-   "name": "Burnt Zombie",
-   "koerper": "slim",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 62,
-   "tempo": 1.1,
-   "schaden": 0.8,
-   "blockschaden": 0.8,
-   "besonderheit": "Vorbild: Verbrannter Wald und ausgebrannte POIs; folgt mit Biom-/POI-Zuordnung"
-  },
-  {
-   "id": "cop",
-   "name": "Cop",
-   "koerper": "strong",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 225,
-   "tempo": 0.9,
-   "groesse": 1.08,
-   "schaden": 1.4,
-   "angriffspause": 1.15,
-   "blockschaden": 1.4,
-   "besonderheit": "Vorbild: spuckt Säure, explodiert bei wenig Leben; Sonderangriff noch nicht gebaut"
-  },
-  {
-   "id": "screamer",
-   "name": "Screamer",
-   "koerper": "normal",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 80,
-   "besonderheit": "Vorbild: ruft bei Sicht eine Horde, erscheint bei hoher Hitze (Heat); noch nicht gebaut"
-  },
-  {
-   "id": "demolition",
-   "name": "Demolition Zombie",
-   "koerper": "strong",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 225,
-   "tempo": 0.9,
-   "groesse": 1.08,
-   "schaden": 1.4,
-   "angriffspause": 1.15,
-   "blockschaden": 3.0,
-   "besonderheit": "Vorbild: sehr hoher Blockschaden, explodiert bei Auslösung des C4; hohe Gruppenstufen im Blutmond; noch nicht gebaut"
-  },
-  {
-   "id": "mutated",
-   "name": "Mutated Zombie",
-   "koerper": "normal",
-   "gewicht_ort": 0,
-   "gewicht_horde": 0,
-   "leben": 100,
-   "besonderheit": "Vorbild: versprüht radioaktive Säure, häufiger im Ödland; noch nicht gebaut"
-  }
- ],
+ "_info": "Zombie-Arten aus den Vorbild-Dateien gelesen (7 Days to Die Data/Config entityclasses, items, entitygroups; Undead Legacy Config), erzeugt von tools/zombie_arten_aus_vorbild.py. Zahlen in Vorbild-Einheiten: leben (Normal 200), tempo (MoveSpeedAggro, Normal 1,25), schaden/block (Handwaffe des Zombies, Normal 10/8), ruestung 0..1, regen_hp_s. Gewichte in Prozent der Gruppen (Ort = Tag+Nacht-Gruppe, Horde = Mittel aller Blutmond-Stufengruppen), biom = Gruppen je Biom (noch ohne Anbindung). sonder offen = Sonderangriff noch nicht gebaut, Art spawnt dann nicht. Kein Spinnenzombie (Lord). Rancher/Spitter/Chuck/Frostclaw ohne Wurf-/Spuckattacke (Lord).",
+ "massstab_leben": 0.5,
+ "massstab_hinweis": "Spiel-Lebenspunkte = Vorbild-Leben x massstab_leben, damit der Normal-Zombie wie bisher 100 hat (Spieler 100, Waffen-Schaden im 7D-Maßstab). Entscheidung Lord/Spiel-Thread: 1,0 = echte Werte, Trefferzahl pro Zombie verdoppelt sich.",
+ "referenz": {
+  "leben": 200.0,
+  "tempo": 1.25,
+  "schaden": 10.0,
+  "block": 8.0
+ },
  "varianten": [
   {
    "id": "keine",
    "name": "ohne Variante",
-   "gewicht_ort": 90,
-   "gewicht_horde": 55
+   "wahrnehmung": 1.0,
+   "tag_wie_nacht": false
   },
   {
    "id": "feral",
    "name": "Feral",
-   "gewicht_ort": 7,
-   "gewicht_horde": 25,
-   "leben": 1.3,
-   "schaden": 1.25,
-   "blockschaden": 1.25,
-   "wild_bonus": 1.6,
-   "tag_wie_nacht": true,
-   "besonderheit": "Vorbild: mehr Leben und Schaden, schnellere Animation, Tempo nach Feral-Einstellung; hier läuft sie auch am Tag im Nachttempo"
+   "wahrnehmung": 1.5,
+   "tag_wie_nacht": true
   },
   {
    "id": "radiated",
    "name": "Radiated",
-   "gewicht_ort": 2.5,
-   "gewicht_horde": 12,
-   "leben": 5.0,
-   "schaden": 1.3,
-   "blockschaden": 1.25,
-   "wild_bonus": 1.6,
-   "tag_wie_nacht": true,
-   "regen": 1.25,
-   "regen_bis": 0.8,
-   "besonderheit": "Vorbild: über 1000 Leben, 2,5 LP/s bis 80 %"
+   "wahrnehmung": 1.5,
+   "tag_wie_nacht": true
   },
   {
    "id": "charged",
    "name": "Charged",
-   "gewicht_ort": 0.3,
-   "gewicht_horde": 4,
-   "nur_koerper": [
-    "slim",
-    "normal"
-   ],
-   "leben": 5.5,
-   "tempo": 1.25,
-   "schaden": 1.8,
-   "blockschaden": 0.6,
-   "wild_bonus": 1.6,
-   "tag_wie_nacht": true,
-   "regen": 1.25,
-   "regen_bis": 0.8,
-   "besonderheit": "Vorbild: schneller als Radiated, höchster Schaden, wenig Blockschaden; nur Slim/Normal"
+   "wahrnehmung": 1.5,
+   "tag_wie_nacht": true
   },
   {
    "id": "infernal",
    "name": "Infernal",
-   "gewicht_ort": 0.2,
-   "gewicht_horde": 4,
-   "nur_koerper": [
-    "fit",
-    "strong"
-   ],
-   "leben": 8.0,
-   "tempo": 0.85,
-   "schaden": 1.2,
-   "blockschaden": 1.8,
-   "wild_bonus": 1.6,
-   "tag_wie_nacht": true,
-   "regen": 1.25,
-   "regen_bis": 0.8,
-   "besonderheit": "Vorbild: langsamer und zäher als Radiated, hoher Blockschaden; nur Fit/Strong"
+   "wahrnehmung": 1.5,
+   "tag_wie_nacht": true
+  }
+ ],
+ "arten": [
+  {
+   "id": "zombieBoe",
+   "name": "Boe",
+   "groesse": 1.08,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.8
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.8
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.35,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.8
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.541,
+    "feral": 0.979,
+    "radiated": 0.801,
+    "charged": 0.599,
+    "infernal": 0.599
+   },
+   "biom": {}
+  },
+  {
+   "id": "ulmZombieFirefighter",
+   "name": "Firefighter",
+   "groesse": 1.0,
+   "ruestung": 0.5,
+   "werte": {
+    "keine": {
+     "leben": 300.0,
+     "tempo": 1.35,
+     "schaden": 10.0,
+     "block": 40.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 600.0,
+     "tempo": 1.35,
+     "schaden": 10.0,
+     "block": 40.0,
+     "regen_hp_s": 1.6
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 10.0,
+     "block": 40.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Undead Legacy: explodiert; noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {},
+   "biom": {}
+  },
+  {
+   "id": "zombieArlene",
+   "name": "Arlene",
+   "groesse": 0.9,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.678,
+    "feral": 0.957,
+    "radiated": 1.104,
+    "charged": 0.695
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieBiker",
+   "name": "Biker",
+   "groesse": 1.08,
+   "ruestung": 0.2,
+   "werte": {
+    "keine": {
+     "leben": 600.0,
+     "tempo": 1.2,
+     "schaden": 20.0,
+     "block": 20.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 900.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 60.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1600.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 60.0,
+     "regen_hp_s": 3.6
+    },
+    "infernal": {
+     "leben": 2400.0,
+     "tempo": 1.3,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 3.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 1.056
+   },
+   "gewicht_horde": {
+    "keine": 1.141,
+    "feral": 0.906,
+    "radiated": 0.819,
+    "infernal": 0.598
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieBowler",
+   "name": "Bowler",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.2,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 3.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.3,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 3.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 1.343,
+    "feral": 0.287
+   },
+   "gewicht_horde": {
+    "keine": 0.17,
+    "feral": 0.113,
+    "radiated": 0.09,
+    "infernal": 0.689
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieBurnt",
+   "name": "Burnt",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 12.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 24.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 24.0,
+     "block": 24.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    },
+    "infernal": {
+     "leben": 1600.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Vorbild: brennt, Verbrannter Wald; noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.288,
+    "feral": 0.313,
+    "radiated": 0.854,
+    "charged": 0.694,
+    "infernal": 0.694
+   },
+   "biom": {
+    "ZombiesBurntForest": {
+     "keine": 86.957,
+     "feral": 8.696
+    }
+   }
+  },
+  {
+   "id": "zombieBusinessMan",
+   "name": "BusinessMan",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 0.0
+    },
+    "infernal": {
+     "leben": 1600.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 0.0
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.332,
+    "feral": 1.003,
+    "radiated": 0.435,
+    "charged": 0.305,
+    "infernal": 0.305
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieChuck",
+   "name": "Chuck",
+   "groesse": 1.2,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 1200.0,
+     "tempo": 1.4,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 2000.0,
+     "tempo": 1.4,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 2400.0,
+     "tempo": 1.4,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    },
+    "infernal": {
+     "leben": 3000.0,
+     "tempo": 1.4,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": "Vorbild: wirft Felsbrocken. Lord (Schneezombie): KEINE Wurfattacke, Art bleibt (Schnee/Horde).",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.005,
+    "feral": 0.006,
+    "radiated": 0.261,
+    "charged": 0.311,
+    "infernal": 0.311
+   },
+   "biom": {
+    "ZombiesSnow": {
+     "keine": 66.667
+    }
+   }
+  },
+  {
+   "id": "zombieDarlene",
+   "name": "Darlene",
+   "groesse": 0.98,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.35,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.323,
+    "feral": 1.191,
+    "radiated": 0.939,
+    "charged": 0.694,
+    "infernal": 0.694
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieDemolition",
+   "name": "Demolition",
+   "groesse": 1.0,
+   "ruestung": 0.6,
+   "werte": {
+    "keine": {
+     "leben": 2000.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 500.0,
+     "regen_hp_s": 0.0
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Vorbild: sehr hoher Blockschaden, Explosion; noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.89
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieFatCop",
+   "name": "FatCop",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.2,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 3.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 3.6
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Vorbild: spuckt Säure, explodiert; Sonderangriff noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 1.134,
+    "feral": 1.149,
+    "radiated": 0.762,
+    "infernal": 0.569
+   },
+   "biom": {
+    "ZombiesWasteland": {
+     "keine": 19.512
+    }
+   }
+  },
+  {
+   "id": "zombieFatHawaiian",
+   "name": "FatHawaiian",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.2,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 3.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.3,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 3.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 3.922,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.139,
+    "feral": 1.129,
+    "radiated": 0.901,
+    "infernal": 0.689
+   },
+   "biom": {
+    "ZombiesDesert": {
+     "keine": 13.333
+    }
+   }
+  },
+  {
+   "id": "zombieFemaleFat",
+   "name": "FemaleFat",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.2,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 3.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.3,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 3.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 1.106,
+    "feral": 0.888,
+    "radiated": 0.934,
+    "infernal": 0.72
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieFrostclaw",
+   "name": "Frostclaw",
+   "groesse": 1.2,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 1200.0,
+     "tempo": 1.4,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 2000.0,
+     "tempo": 1.4,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 2400.0,
+     "tempo": 1.4,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    },
+    "infernal": {
+     "leben": 3000.0,
+     "tempo": 1.4,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": "Schneezombie (Vorbild Frostclaw): KEINE Wurf-/Spuckattacke (Lord), Art bleibt.",
+   "gewicht_ort": {},
+   "gewicht_horde": {},
+   "biom": {}
+  },
+  {
+   "id": "zombieInmate",
+   "name": "Inmate",
+   "groesse": 1.08,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.45,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.8
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.8
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.8
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.322,
+    "feral": 0.174,
+    "radiated": 0.49,
+    "charged": 0.373,
+    "infernal": 0.373
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieJanitor",
+   "name": "Janitor",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.45,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.8
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.8
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.8
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 0.704
+   },
+   "gewicht_horde": {
+    "keine": 1.228,
+    "feral": 0.776,
+    "radiated": 0.467,
+    "charged": 0.34,
+    "infernal": 0.34
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieJoe",
+   "name": "Joe",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.348,
+    "feral": 1.022,
+    "radiated": 1.037,
+    "charged": 0.775
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieLab",
+   "name": "Lab",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.539,
+    "feral": 0.57,
+    "radiated": 0.025,
+    "charged": 0.337
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieLumberjack",
+   "name": "Lumberjack",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.2,
+     "schaden": 20.0,
+     "block": 20.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 60.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.3,
+     "schaden": 40.0,
+     "block": 60.0,
+     "regen_hp_s": 3.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.3,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 3.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 3.57,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.323,
+    "feral": 0.889,
+    "radiated": 1.026,
+    "infernal": 0.7
+   },
+   "biom": {
+    "ZombiesSnow": {
+     "keine": 16.667
+    }
+   }
+  },
+  {
+   "id": "zombieMaleHazmat",
+   "name": "MaleHazmat",
+   "groesse": 1.08,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.2,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.3,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.3,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.8
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.3,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.8
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.3,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.8
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Vorbild: Infektion x10; noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 1.02,
+    "feral": 0.766,
+    "radiated": 0.913,
+    "charged": 0.722,
+    "infernal": 0.722
+   },
+   "biom": {
+    "ZombiesWasteland": {
+     "keine": 19.512
+    }
+   }
+  },
+  {
+   "id": "zombieMarlene",
+   "name": "Marlene",
+   "groesse": 0.97,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.4,
+    "feral": 1.271,
+    "radiated": 1.029,
+    "charged": 0.73
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieMoe",
+   "name": "Moe",
+   "groesse": 1.08,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 3.2
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.35,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 3.2
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.398,
+    "feral": 1.23,
+    "radiated": 0.847,
+    "infernal": 0.636
+   },
+   "biom": {
+    "ZombiesSnow": {
+     "keine": 16.667
+    },
+    "ZombiesDesert": {
+     "keine": 16.667
+    }
+   }
+  },
+  {
+   "id": "zombieMutated",
+   "name": "Mutated",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 950.0,
+     "tempo": 1.3,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 1200.0,
+     "tempo": 1.35,
+     "schaden": 25.0,
+     "block": 140.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 2100.0,
+     "tempo": 1.35,
+     "schaden": 30.0,
+     "block": 180.0,
+     "regen_hp_s": 1.0
+    },
+    "charged": {
+     "leben": 2500.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 200.0,
+     "regen_hp_s": 1.0
+    },
+    "infernal": {
+     "leben": 3100.0,
+     "tempo": 1.35,
+     "schaden": 50.0,
+     "block": 250.0,
+     "regen_hp_s": 1.0
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Vorbild: versprüht Säure; noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.078,
+    "feral": 0.05,
+    "radiated": 0.462,
+    "charged": 0.365,
+    "infernal": 0.365
+   },
+   "biom": {
+    "ZombiesWasteland": {
+     "keine": 48.78,
+     "feral": 2.439,
+     "radiated": 2.439,
+     "infernal": 2.439,
+     "charged": 2.439
+    }
+   }
+  },
+  {
+   "id": "zombieNurse",
+   "name": "Nurse",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 3.922,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 0.898,
+    "feral": 0.485,
+    "radiated": 0.339,
+    "charged": 0.211
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombiePartyGirl",
+   "name": "PartyGirl",
+   "groesse": 0.99,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 1.056
+   },
+   "gewicht_horde": {
+    "keine": 1.429,
+    "feral": 0.902,
+    "radiated": 0.89,
+    "charged": 0.63
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombiePlagueSpitter",
+   "name": "PlagueSpitter",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.45,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.45,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1900.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": "Vorbild: Spucker. Lord (Rancher-Linie): KEINE Spuckattacke, Art bleibt.",
+   "gewicht_ort": {},
+   "gewicht_horde": {},
+   "biom": {}
+  },
+  {
+   "id": "zombieRancher",
+   "name": "Rancher",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 450.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 100.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 950.0,
+     "tempo": 1.45,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1700.0,
+     "tempo": 1.45,
+     "schaden": 40.0,
+     "block": 200.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1900.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    },
+    "infernal": {
+     "leben": 2500.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": "Vorbild: spuckt Insektenschwärme. Lord: KEINE Spuck-/Wurfattacke, Art bleibt (Wüste/Horde).",
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 0.007,
+    "feral": 0.007,
+    "radiated": 0.257,
+    "charged": 0.327,
+    "infernal": 0.327
+   },
+   "biom": {
+    "ZombiesDesert": {
+     "keine": 66.667
+    }
+   }
+  },
+  {
+   "id": "zombieScreamer",
+   "name": "Screamer",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 1.0
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.0
+    }
+   },
+   "sonder": "offen",
+   "hinweis": "Vorbild: ruft eine Horde; noch nicht gebaut.",
+   "gewicht_ort": {},
+   "gewicht_horde": {},
+   "biom": {}
+  },
+  {
+   "id": "zombieSkateboarder",
+   "name": "Skateboarder",
+   "groesse": 1.08,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.35,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.45,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.45,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 2.4
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 2.4
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 2.4
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 3.521
+   },
+   "gewicht_horde": {
+    "keine": 1.273,
+    "radiated": 0.894,
+    "charged": 0.669,
+    "infernal": 0.669,
+    "feral": 0.892
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieSoldier",
+   "name": "Soldier",
+   "groesse": 1.0,
+   "ruestung": 0.5,
+   "werte": {
+    "keine": {
+     "leben": 250.0,
+     "tempo": 1.35,
+     "schaden": 10.0,
+     "block": 40.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1400.0,
+     "tempo": 1.45,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 2.4
+    },
+    "infernal": {
+     "leben": 2200.0,
+     "tempo": 1.45,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 2.4
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {},
+   "gewicht_horde": {
+    "keine": 1.259,
+    "feral": 0.833,
+    "radiated": 0.878,
+    "infernal": 0.699
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieSteve",
+   "name": "Steve",
+   "groesse": 0.95,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.479,
+    "feral": 1.16,
+    "radiated": 0.91,
+    "charged": 0.657
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieSteveCrawler",
+   "name": "SteveCrawler",
+   "groesse": 1.0,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.0,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 300.0,
+     "tempo": 1.4,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386
+   },
+   "gewicht_horde": {},
+   "biom": {
+    "ZombiesDesert": {
+     "keine": 3.333
+    },
+    "ZombiesBurntForest": {
+     "keine": 4.348
+    }
+   }
+  },
+  {
+   "id": "zombieTomClark",
+   "name": "TomClark",
+   "groesse": 0.95,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 125.0,
+     "tempo": 1.35,
+     "schaden": 8.0,
+     "block": 7.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 500.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 800.0,
+     "tempo": 1.45,
+     "schaden": 16.0,
+     "block": 22.0,
+     "regen_hp_s": 1.6
+    },
+    "charged": {
+     "leben": 1000.0,
+     "tempo": 1.45,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 1.6
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.48,
+    "feral": 1.244,
+    "radiated": 0.876,
+    "charged": 0.648
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieUtilityWorker",
+   "name": "UtilityWorker",
+   "groesse": 1.0,
+   "ruestung": 0.2,
+   "werte": {
+    "keine": {
+     "leben": 225.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 40.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 700.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 120.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 1100.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 120.0,
+     "regen_hp_s": 0.0
+    },
+    "charged": {
+     "leben": 1300.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 0.0
+    },
+    "infernal": {
+     "leben": 1900.0,
+     "tempo": 1.35,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 0.0
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 1.056
+   },
+   "gewicht_horde": {
+    "keine": 1.543,
+    "feral": 0.852,
+    "radiated": 0.336,
+    "charged": 0.236,
+    "infernal": 0.236
+   },
+   "biom": {}
+  },
+  {
+   "id": "zombieYo",
+   "name": "Yo",
+   "groesse": 1.02,
+   "ruestung": 0.0,
+   "werte": {
+    "keine": {
+     "leben": 200.0,
+     "tempo": 1.25,
+     "schaden": 10.0,
+     "block": 8.0,
+     "regen_hp_s": 0.0
+    },
+    "feral": {
+     "leben": 550.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 0.0
+    },
+    "radiated": {
+     "leben": 900.0,
+     "tempo": 1.35,
+     "schaden": 20.0,
+     "block": 24.0,
+     "regen_hp_s": 2.0
+    },
+    "charged": {
+     "leben": 1100.0,
+     "tempo": 1.35,
+     "schaden": 60.0,
+     "block": 150.0,
+     "regen_hp_s": 2.0
+    },
+    "infernal": {
+     "leben": 1700.0,
+     "tempo": 1.35,
+     "schaden": 45.0,
+     "block": 250.0,
+     "regen_hp_s": 2.0
+    }
+   },
+   "sonder": "ok",
+   "hinweis": null,
+   "gewicht_ort": {
+    "keine": 6.386,
+    "feral": 0.716
+   },
+   "gewicht_horde": {
+    "keine": 1.207,
+    "radiated": 0.853,
+    "charged": 0.583,
+    "infernal": 0.583,
+    "feral": 0.892
+   },
+   "biom": {}
   }
  ]
 }

@@ -168,7 +168,7 @@ public sealed class Population
                         x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
                         // zweigeschossige Häuser: jeder zweite Schläfer liegt oben (nie im Treppenloch)
                         bool up = hb.Stair != null && r.Next() < 0.5f && !hb.Stair.Rect.Grow(0.7f).HasPoint(new Vector2(x, z));
-                        byte sp1 = ZombieSpecies.Pick(ZombieSpecies.HashU(x, z), ZombieSpecies.HashU(z, x, 5), false, out byte va1);
+                        byte sp1 = ZombieSpecies.Pick(ZombieSpecies.HashU(x, z), false, out byte va1);
                         int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key, sp1, va1);
                         if (si < 0) break;
                         _sim.House[si] = (short)h; _sim.Sleep[si] = 1; _sim.Storey[si] = (byte)(up ? 1 : 0);
@@ -177,7 +177,7 @@ public sealed class Population
                         st.Alive++; made++; Sleepers++;
                         break;
                     }
-                    byte sp2 = ZombieSpecies.Pick(ZombieSpecies.HashU(x, z), ZombieSpecies.HashU(z, x, 5), false, out byte va2);
+                    byte sp2 = ZombieSpecies.Pick(ZombieSpecies.HashU(x, z), false, out byte va2);
                     int i = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key, sp2, va2);
                     if (i >= 0) { st.Alive++; made++; }
                     break;

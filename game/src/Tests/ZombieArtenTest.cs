@@ -20,52 +20,53 @@ public static class ZombieArtenTest
         finally { GameRules.ResetAll(); }
     }
 
+    private static int Idx(string id) => Array.FindIndex(ZombieSpecies.All, x => x.Id == id);
+
     private static (bool, string) Data()
     {
         var a = ZombieSpecies.All; var v = ZombieSpecies.Variants; var bad = new System.Collections.Generic.List<string>();
-        string[] must = { "slim", "normal", "fit", "strong", "utility", "biker", "soldat", "wight", "rancher", "schneezombie", "crawler", "hazmat", "burnt", "cop", "screamer", "demolition", "mutated" };
-        foreach (var m in must) if (!a.Any(x => x.Id == m)) bad.Add("Vorbild-Art fehlt: " + m);
-        string[] vm = { "keine", "feral", "radiated", "charged", "infernal" };
-        if (!v.Select(x => x.Id).SequenceEqual(vm)) bad.Add("Varianten");
-        var n = a.First(x => x.Id == "normal");
-        if (n.Hp != 100f || n.Speed != 1f || n.Size != 1f || n.Damage != 1f) bad.Add("Normal nicht neutral");
-        if (a[0].Id != "normal" || ZombieSpecies.VariantOf(0).Id != "keine") bad.Add("Index 0 muss Normal ohne Variante sein (Spielstände, alte Aufrufe)");
+        string[] must = { "zombieBoe", "zombieArlene", "zombieSoldier", "zombieBiker", "zombieUtilityWorker", "zombieRancher", "zombiePlagueSpitter", "zombieChuck", "zombieFrostclaw", "zombieFatCop", "zombieScreamer", "zombieDemolition", "zombieMutated", "zombieMaleHazmat", "zombieBurnt", "zombieSteveCrawler", "ulmZombieFirefighter" };
+        foreach (var m in must) if (Idx(m) < 0) bad.Add("Vorbild-Art fehlt: " + m);
+        if (!v.Select(x => x.Id).SequenceEqual(new[] { "keine", "feral", "radiated", "charged", "infernal" })) bad.Add("Varianten");
+        if (a[0].Id != "zombieBoe" || ZombieSpecies.VariantOf(0).Id != "keine") bad.Add("Index 0 muss Boe ohne Variante sein (Spielstände, alte Aufrufe)");
+        ref readonly var n = ref ZombieSpecies.StatOf(0, 0);
+        if (MathF.Abs(n.Hp - 100f) > 0.01f || MathF.Abs(n.Speed - 1f) > 1e-4f || MathF.Abs(n.Damage - 1f) > 1e-4f || MathF.Abs(n.Size - 1f) > 1e-4f || MathF.Abs(n.Block - 1f) > 1e-4f) bad.Add($"Boe nicht neutral (Leben {n.Hp})");
         if (a.Select(x => x.Id).Distinct().Count() != a.Length) bad.Add("doppelte Kennung");
-        if (a.Any(x => x.Hp <= 0 || x.Speed <= 0.2f || x.Size < 0.8f || x.Size > 1.3f || x.AttackPause <= 0 || x.Armor < 0 || x.Armor > 0.9f)) bad.Add("Wert außerhalb");
-        // Vorbild-Verhältnisse: Slim 125 : Normal 200 : Strong 450; Soldat 50 %, Utility/Biker 20 %; Radiated > 1000 (5× Normal)
-        var sl = a.First(x => x.Id == "slim"); var st = a.First(x => x.Id == "strong");
-        if (MathF.Abs(sl.Hp / n.Hp - 125f / 200f) > 0.02f || MathF.Abs(st.Hp / n.Hp - 450f / 200f) > 0.02f) bad.Add("Lebenverhältnis Slim/Strong");
-        if (a.First(x => x.Id == "soldat").Armor != 0.5f || a.First(x => x.Id == "utility").Armor != 0.2f || a.First(x => x.Id == "biker").Armor != 0.2f) bad.Add("Rüstung");
-        var rad = v.First(x => x.Id == "radiated");
-        if (rad.Hp < 5f || rad.Regen <= 0 || MathF.Abs(rad.RegenTo - 0.8f) > 1e-4f) bad.Add("Radiated");
-        if (v.First(x => x.Id == "charged").OnlyBodies is not { } cb || cb.Contains("strong") || v.First(x => x.Id == "infernal").OnlyBodies is not { } ib || ib.Contains("slim")) bad.Add("Charged/Infernal-Körper");
-        // Lord 17.12.: kein Spinnenzombie; Rancher/Schneezombie ohne Wurf-/Spuckattacke (Datenfeld gibt es nicht, Hinweis im Text)
-        if (a.Any(x => x.Id.Contains("spinne") || x.Id.Contains("spider"))) bad.Add("Spinnenzombie (Lord 17.12.: nicht gewünscht)");
-        foreach (var id in new[] { "rancher", "schneezombie" }) { var r = a.First(x => x.Id == id); if (r.Note == null || !r.Note.Contains("KEINE")) bad.Add(id + " ohne Hinweis keine Fernattacke"); }
-        if (a.Any(x => x.Id == "laeufer" || x.Id == "schlurfer" || x.Id == "dicker" || x.Id == "wuetender")) bad.Add("erfundene Art");
-        return (bad.Count == 0, bad.Count == 0 ? $"{a.Length} Arten, {v.Length} Varianten (Vorbild), aktiv: {string.Join(", ", a.Where(x => x.WeightPlace + x.WeightHorde > 0).Select(x => x.Id))}" : string.Join("; ", bad));
+        // echte Vorbildwerte (entityclasses.xml): Arlene 125, Boe 200, Biker 600; Radiated Boe 900; Rüstung Soldat 50 %, Utility/Biker 20 %, Feuerwehr 50 %
+        float L(string id, int var) => ZombieSpecies.StatOf((byte)Idx(id), (byte)var).Hp / ZombieSpecies.D.LifeScale;
+        if (L("zombieArlene", 0) != 125f || L("zombieBoe", 0) != 200f || L("zombieBiker", 0) != 600f || L("zombieBoe", 2) != 900f || L("zombieArlene", 1) != 500f) bad.Add("Lebenswerte des Vorbilds");
+        if (a[Idx("zombieSoldier")].Armor != 0.5f || a[Idx("zombieUtilityWorker")].Armor != 0.2f || a[Idx("zombieBiker")].Armor != 0.2f || a[Idx("ulmZombieFirefighter")].Armor != 0.5f) bad.Add("Rüstung");
+        if (ZombieSpecies.StatOf((byte)Idx("zombieBoe"), 2).Regen <= 0f || ZombieSpecies.StatOf((byte)Idx("zombieBoe"), 0).Regen != 0f) bad.Add("Radiated-Regeneration");
+        if (L("zombieDemolition", 0) != 2000f) bad.Add("Demolition 2000 (UL)");
+        if (a.Any(x => x.Id.ToLowerInvariant().Contains("spider"))) bad.Add("Spinnenzombie (Lord 17.12.: nicht gewünscht)");
+        foreach (var id in new[] { "zombieRancher", "zombiePlagueSpitter", "zombieChuck", "zombieFrostclaw" }) { var r = a[Idx(id)]; if (!r.Active || r.Note == null || !r.Note.Contains("KEINE")) bad.Add(id + ": Art bleibt, aber ohne Wurf-/Spuckattacke (Lord)"); }
+        if (a.Where(x => !x.Active).Any(x => x.Note == null)) bad.Add("offene Art ohne Hinweis");
+        return (bad.Count == 0, bad.Count == 0 ? $"{a.Length} Arten aus dem Vorbild, {a.Count(x => x.Active)} aktiv, {a.Count(x => !x.Active)} offen ({string.Join(", ", a.Where(x => !x.Active).Select(x => x.Name))})" : string.Join("; ", bad));
     }
 
     private static (bool, string) Pick()
     {
-        int n = 20000; var a = ZombieSpecies.All; var cp = new int[a.Length]; var ch = new int[a.Length]; int feralP = 0, feralH = 0; bool bodyOk = true;
+        var a = ZombieSpecies.All; int nv = ZombieSpecies.Variants.Length; int n = 40000;
+        var cp = new int[a.Length * nv]; var ch = new int[a.Length * nv]; bool exists = true;
         for (int k = 0; k < n; k++)
         {
-            byte s1 = ZombieSpecies.Pick(ZombieSpecies.HashU(k * 1.37f, k * 0.71f), ZombieSpecies.HashU(k * 0.71f, k * 1.37f, 5), false, out byte v1); cp[s1]++; if (v1 == 1) feralP++;
-            byte s2 = ZombieSpecies.Pick(ZombieSpecies.HashU(k * 0.5f, k * 2.9f, 7), ZombieSpecies.HashU(k * 2.9f, k * 0.5f, 5), true, out byte v2); ch[s2]++; if (v2 == 1) feralH++;
-            foreach (var (s, v) in new[] { (s1, v1), (s2, v2) }) { var vv = ZombieSpecies.VariantOf(v); bodyOk &= vv.OnlyBodies == null || vv.OnlyBodies.Contains(a[s].Body); }
+            byte s1 = ZombieSpecies.Pick(ZombieSpecies.HashU(k * 1.37f, k * 0.71f), false, out byte v1); cp[s1 * nv + v1]++;
+            byte s2 = ZombieSpecies.Pick(ZombieSpecies.HashU(k * 0.5f, k * 2.9f, 7), true, out byte v2); ch[s2 * nv + v2]++;
+            exists &= ZombieSpecies.Exists(s1, v1) && ZombieSpecies.Exists(s2, v2) && a[s1].Active && a[s2].Active;
         }
-        float sumP = a.Sum(x => x.WeightPlace), sumH = a.Sum(x => x.WeightHorde);
-        bool ok = bodyOk; string d = "";
+        float WP(int i, int v) => a[i].Active && a[i].WeightPlace.TryGetValue(ZombieSpecies.Variants[v].Id, out var w) ? w : 0f;
+        float WH(int i, int v) => a[i].Active && a[i].WeightHorde.TryGetValue(ZombieSpecies.Variants[v].Id, out var w) ? w : 0f;
+        float sP = 0, sH = 0; for (int i = 0; i < a.Length; i++) for (int v = 0; v < nv; v++) { sP += WP(i, v); sH += WH(i, v); }
+        bool ok = exists; float maxDev = 0; int feralP = 0, radP = 0, radH = 0;
         for (int i = 0; i < a.Length; i++)
-        {
-            float eP = a[i].WeightPlace / sumP, eH = a[i].WeightHorde / sumH;
-            ok &= MathF.Abs(cp[i] / (float)n - eP) < 0.03f && MathF.Abs(ch[i] / (float)n - eH) < 0.03f;
-            ok &= (a[i].WeightPlace > 0 || cp[i] == 0) && (a[i].WeightHorde > 0 || ch[i] == 0);
-            if (cp[i] + ch[i] > 0) d += $"{a[i].Id} {cp[i] * 100f / n:0}%/{ch[i] * 100f / n:0}% ";
-        }
-        ok &= feralH > feralP;   // Feral in Horden häufiger als an Orten
-        return (ok, $"Ort/Horde: {d}· Feral Ort {feralP * 100f / n:0.0}% Horde {feralH * 100f / n:0.0}% · Variante passt zum Körper {bodyOk}");
+            for (int v = 0; v < nv; v++)
+            {
+                maxDev = MathF.Max(maxDev, MathF.Max(MathF.Abs(cp[i * nv + v] / (float)n - WP(i, v) / sP), MathF.Abs(ch[i * nv + v] / (float)n - WH(i, v) / sH)));
+                if (WP(i, v) == 0 && cp[i * nv + v] > 0) ok = false; if (WH(i, v) == 0 && ch[i * nv + v] > 0) ok = false;
+                if (v == 1) feralP += cp[i * nv + v]; if (v == 2) { radP += cp[i * nv + v]; radH += ch[i * nv + v]; }
+            }
+        ok &= maxDev < 0.01f && radH > radP;   // Radiated nur in Horden (Vorbild: Orts-/Nachtgruppen haben keine)
+        return (ok, $"größte Abweichung Soll/Ist {maxDev * 100:0.00} %-Punkte, Feral an Orten {feralP * 100f / n:0.0} %, Radiated Ort {radP * 100f / n:0.0} % / Horde {radH * 100f / n:0.0} %, nur aktive Arten und vorhandene Varianten {exists}");
     }
 
     private static (bool, string) Switches()
@@ -74,13 +75,13 @@ public static class ZombieArtenTest
         var w = new LordSurvival.World.WorldGen(new LordSurvival.World.WorldConfig { Seed = "LORD-16" });
         var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
         var rnd = new Random(1);
-        int iw = sim.Spawn(10, 10, rnd, ZState.Idle, -1, long.MinValue, (byte)Array.FindIndex(ZombieSpecies.All, x => x.Id == "normal"), 2);   // Normal + Radiated
+        int iw = sim.Spawn(10, 10, rnd, ZState.Idle, -1, long.MinValue, (byte)Idx("zombieBoe"), 2);   // Boe + Radiated
         int isl = sim.Spawn(20, 20, rnd, ZState.Idle, -1, long.MinValue, 0);
-        int sol = Array.FindIndex(ZombieSpecies.All, x => x.Id == "soldat");
+        int sol = Idx("zombieSoldier");
         int isd = sim.Spawn(30, 30, rnd, ZState.Idle, -1, long.MinValue, (byte)sol, 0);
-        bool stats = iw >= 0 && MathF.Abs(sim.Hp[iw] - 500f) < 1f && sim.HpMax[iw] == sim.Hp[iw] && sim.Variant[iw] == 2 && sim.Hp[isl] == 100f && sim.Variant[isl] == 0;
+        bool stats = iw >= 0 && MathF.Abs(sim.Hp[iw] - 450f) < 1f && sim.HpMax[iw] == sim.Hp[iw] && sim.Variant[iw] == 2 && sim.Hp[isl] == 100f && sim.Variant[isl] == 0;
         float hs0 = sim.Hp[isd]; sim.Damage(isd, 40f, new Godot.Vector3(30, 0, 30)); bool armor = MathF.Abs((hs0 - sim.Hp[isd]) - 20f) < 0.01f;   // Soldat 50 %
-        sim.Hp[iw] = 100f; for (int k = 0; k < 40; k++) sim.Update(0.5f, new ZombieSim.PlayerSense { Pos = new Godot.Vector3(5000, 0, 5000), Valid = false }, rnd); bool regen = sim.Hp[iw] > 100f && sim.Hp[iw] <= 500f * 0.8f;   // Radiated regeneriert
+        sim.Hp[iw] = 100f; for (int k = 0; k < 40; k++) sim.Update(0.5f, new ZombieSim.PlayerSense { Pos = new Godot.Vector3(5000, 0, 5000), Valid = false }, rnd); bool regen = sim.Hp[iw] > 100f && sim.Hp[iw] <= 450f * 0.8f;   // Radiated regeneriert
         GameRules.Set("zombie_wahrnehmung", 2);
         bool ws = GameRules.WildSense == 2f;
         GameRules.Set("wanderhorden", 0);
