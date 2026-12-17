@@ -81,6 +81,12 @@ public partial class Vehicle : CharacterBody3D
         _handDreh.Transform = _handDreh0 * new Transform3D(new Basis(Vector3.Up, Math.Clamp(radWinkel, -max, max)), Vector3.Zero);
     }
     private float _pitch, _standT = 1f, _air, _bump;
+    /// <summary>Zweirad: Geländehöhe unter beiden Rädern (Strahl je Rad, ohne Speicherbelegung). Das Modell wird so geneigt und gesenkt,
+    /// dass beide Räder aufliegen (Lord 17.12. „steckt in der Erde“ / am Hang schwebte ein Rad).</summary>
+    private RayCast3D _bodenF, _bodenR;
+    private float _hoehe;
+    /// <summary>Senkung des Modells gegenüber dem Körperursprung (m, ≤ 0), damit beide Räder am Hang aufliegen.</summary>
+    public float ModellSenkung => _hoehe;
     private float _parkLean;
 
     public const string Meta = "fahrzeug";
@@ -123,7 +129,18 @@ public partial class Vehicle : CharacterBody3D
         SafeMargin = 0.02f;
         // Kollision nach Form (Lord-Regel): schmaler Quader um Rahmen und Räder, Unterkante über dem Boden (Stufen bis ~0,3 m)
         float len = Def.Radstand + Def.Radradius * 2f;
-        if (Def.Raeder == 2) AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(Def.BoxBreite, Def.BoxHoehe, len - 0.06f) }, Position = new Vector3(0, 0.30f + Def.BoxHoehe * 0.5f, 0) });
+        if (Def.Raeder == 2)
+        {
+            AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(Def.BoxBreite, Def.BoxHoehe, len - 0.06f) }, Position = new Vector3(0, 0.30f + Def.BoxHoehe * 0.5f, 0) });
+            // Radaufstand (Lord 17.12. „Fahrrad steckt in der Erde“): ohne sie lag der Quader-Boden (0,30 m) auf dem Gelände und die Räder
+            // 13–29 cm darin. Je Rad ein Trennstrahl von der Nabe bis zum Aufstandspunkt hält das Fahrzeug auf den Rädern; Stufen bleiben fahrbar.
+            float half = Def.Radstand * 0.5f;
+            foreach (float z in new[] { -half, half })
+                AddChild(new CollisionShape3D { Shape = new SeparationRayShape3D { Length = Def.Radradius + 0.02f, SlideOnSlope = true }, Position = new Vector3(0, Def.Radradius + 0.02f, z), RotationDegrees = new Vector3(90f, 0, 0) });   // Strahl zeigt entlang +Z, gedreht nach unten
+            _bodenF = new RayCast3D { Name = "BodenV", Position = new Vector3(0, 0.6f, -half), TargetPosition = new Vector3(0, -1.4f, 0), CollisionMask = 1, ExcludeParent = true };
+            _bodenR = new RayCast3D { Name = "BodenH", Position = new Vector3(0, 0.6f, half), TargetPosition = new Vector3(0, -1.4f, 0), CollisionMask = 1, ExcludeParent = true };
+            AddChild(_bodenF); AddChild(_bodenR);
+        }
         _lean = new Node3D { Name = "Neigung" };
         AddChild(_lean);
         _model = LoadModel(Def.Modell);
@@ -226,6 +243,7 @@ public partial class Vehicle : CharacterBody3D
         Rider = p;
         p.AddCollisionExceptionWith(this);
         AddCollisionExceptionWith(p);
+        _bodenF?.AddException(p); _bodenR?.AddException(p);
         Sim.Yaw = Rotation.Y;
         VierradFahrer(p, true);
     }
@@ -253,7 +271,7 @@ public partial class Vehicle : CharacterBody3D
     }
 
     /// <summary>Fußpunkt der Figur auf dem Sattel (Welt).</summary>
-    public Vector3 SeatFoot => GlobalTransform * new Vector3(Def.SitzX, Def.SitzY, Def.SitzZ);
+    public Vector3 SeatFoot => GlobalTransform * new Vector3(Def.SitzX, Def.SitzY + _hoehe, Def.SitzZ);
 
     // ------------------------------------------------------------------ Takt
 
@@ -338,9 +356,17 @@ public partial class Vehicle : CharacterBody3D
         }
         if (Zustand <= 0f && Rider != null && before > 0.5f) Message?.Invoke($"{Def.Name} ist kaputt.");
         // Nickwinkel zum Boden (Modell folgt dem Gelände, Körper bleibt aufrecht)
-        float pitchWant = 0f;
-        if (IsOnFloor()) { var n = GetFloorNormal(); pitchWant = MathF.Asin(Math.Clamp(-n.Dot(fwd), -0.7f, 0.7f)); }
+        float pitchWant = 0f, hoeheWant = 0f;
+        if (_bodenF != null && _bodenF.IsColliding() && _bodenR.IsColliding())
+        {
+            // beide Räder aufs Gelände: Neigung aus der Höhendifferenz, Modell auf die mittlere Höhe gesenkt
+            float hF = _bodenF.GetCollisionPoint().Y, hR = _bodenR.GetCollisionPoint().Y;
+            pitchWant = MathF.Atan(Math.Clamp((hF - hR) / Def.Radstand, -0.84f, 0.84f));
+            hoeheWant = Math.Clamp((hF + hR) * 0.5f - GlobalPosition.Y, -0.45f, 0f);
+        }
+        else if (IsOnFloor()) { var n = GetFloorNormal(); pitchWant = MathF.Asin(Math.Clamp(-n.Dot(fwd), -0.7f, 0.7f)); }
         _pitch += (pitchWant - _pitch) * MathF.Min(1f, dt * 10f);
+        _hoehe += (hoeheWant - _hoehe) * MathF.Min(1f, dt * 10f);
         _bump = MathF.Max(0f, _bump - dt * 3f);
         UpdateSchmutz(dt);
         Pose(dt);
@@ -394,7 +420,7 @@ public partial class Vehicle : CharacterBody3D
         _standT = Math.Clamp(_standT + (parked ? dt : -dt) * 4f, 0f, 1f);
         if (dt == 0f) _standT = parked ? 1f : 0f;
         float lean = parked ? Mathf.Lerp(Sim.Lean, _parkLean, _standT) : Sim.Lean;
-        _lean.Transform = new Transform3D(new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, -lean), Vector3.Zero);
+        _lean.Transform = new Transform3D(new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, -lean), new Vector3(0f, _hoehe, 0f));
         if (_wheelF != null) _wheelF.Transform = _wheelF0 * new Transform3D(new Basis(Vector3.Right, -Sim.WheelAngle), Vector3.Zero);
         if (_wheelR != null) _wheelR.Transform = _wheelR0 * new Transform3D(new Basis(Vector3.Right, -Sim.WheelAngle), Vector3.Zero);
         if (_steer != null) _steer.Transform = _steer0 * new Transform3D(new Basis(Vector3.Up, Sim.Steer), Vector3.Zero);

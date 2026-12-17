@@ -21,6 +21,29 @@ public partial class Main
     private string _fpDir;
     private string _fpId = "fahrrad";
 
+    /// <summary>Räder gegen Gelände (Lord 17.12.: „Fahrrad steckt in der Erde“): Radnabe − Radius je Rad minus Geländehöhe darunter, in cm (negativ = im Boden).</summary>
+    private string FpBodenkontakt(Vehicle v, out float schlimmst)
+    {
+        schlimmst = float.PositiveInfinity;
+        var sb = new System.Text.StringBuilder();
+        var space = v.GetWorld3D().DirectSpaceState;
+        foreach (var name in new[] { "Vorderrad", "Hinterrad", "Rad_VL", "Rad_VR", "Rad_HL", "Rad_HR" })
+        {
+            if (v.FindChild(name, true, false) is not Node3D rad) continue;
+            // Radnabe minus Radius (Netz-Hüllquader dreht mit und taugt nicht als Unterkante)
+            Vector3 punkt = rad.GlobalPosition; float unten = punkt.Y - v.Def.Radradius;
+            if (!float.IsFinite(unten)) continue;
+            var q = PhysicsRayQueryParameters3D.Create(punkt + Vector3.Up * 2f, punkt + Vector3.Down * 3f);
+            q.Exclude = new Godot.Collections.Array<Rid> { v.GetRid(), v.Koerper.GetRid(), _player.GetRid() };
+            var hit = space.IntersectRay(q);
+            if (hit.Count == 0) continue;
+            float d = (unten - ((Vector3)hit["position"]).Y) * 100f;
+            schlimmst = MathF.Min(schlimmst, d);
+            sb.Append($"{name} {d:0.0} cm "); if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") GD.Print($"DBG {name} trifft {hit["collider"]} bei {(Vector3)hit["position"]}");
+        }
+        return sb.ToString();
+    }
+
     private void FpLine(string s)
     {
         GD.Print("FAHRRADPROBE " + s);
@@ -115,6 +138,8 @@ public partial class Main
         Vehicle v = _vehicles.Count > 0 ? _vehicles[^1] : null;
         FpLine(v != null && _player.Inv.Count(_fpId) == 0 ? $"Aufstellen: ok, steht bei {v.GlobalPosition}, am Boden {v.AmBoden}" : "FEHLER Aufstellen: kein Fahrzeug in der Welt");
         if (v == null) return;
+        if (System.Environment.GetEnvironmentVariable("LS_FP_DBG") == "1") { var hh = Ray(v.GlobalPosition + Vector3.Up * 2f, v.GlobalPosition + Vector3.Down * 3f); GD.Print($"DBG ursprung {v.GlobalPosition.Y:0.000} boden {(hh.Count > 0 ? ((Vector3)hh["position"]).Y : float.NaN):0.000} floor {v.IsOnFloor()} vel {v.Velocity} hit {(hh.Count > 0 ? hh["collider"] : "")}"); }
+        { var bk = FpBodenkontakt(v, out float bmin); FpLine($"Bodenkontakt (abgestellt): {bk}{(bmin > -4f && bmin < 6f ? "ok" : "FEHLER")}"); }
         FpLine($"Modell: {v.Def.Modell}, Griffe {(v.GripL != null && v.GripR != null ? "vorhanden" : "FEHLER Griffe fehlen")}");
         if (v.Motor) { _player.Inv.Add("benzin", 4); FpLine($"Tank beim Aufstellen {v.Benzin:0.0} L, 4 L Benzin im Gepäck"); }
         await FpOutside(v, "01_abgestellt_aussen", 3.0f, 1f, 1.2f);
@@ -163,6 +188,7 @@ public partial class Main
             if (i == 120 * 2) await FpShot("03_anfahren_ego");
         }
         float cruise = v.Sim.Speed;
+        { var bk = FpBodenkontakt(v, out float bmin); FpLine($"Bodenkontakt (Fahrt): {bk}{(bmin > -4f && bmin < 6f ? "ok" : "FEHLER")}"); }
         FpLine($"Anfahren: 90 % von {v.Def.Tempo * 3.6f:0} km/h nach {t90:0.0} s, Reisetempo {cruise * 3.6f:0.0} km/h {(t90 > 0 && t90 < 6f ? "ok" : "FEHLER")}");
         await FpOutside(v, "04_fahrt_aussen_seite", 3.4f, 1f, 1.1f);
         // 4) Sprint
