@@ -127,7 +127,8 @@ def bank(schaden=0):
     naht = WB.mat_einfach("stahl_schweissnaht", (0.20, 0.19, 0.18), 0.7, 1.0)
     ue = 0.035                                                                                  # Plattenueberstand
     pd = 0.03                                                                                   # Platte 30 mm, liegt direkt auf den Beinen (keine Zarge)
-    B.box(st, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - pd, H_ - 0.002, fase=0.005)
+    kt = mat_scan("stahl_kante_abgegriffen", "wb_kante_hell", 0.7)   # Pruefstelle v6: Plattenkante hell abgegriffen
+    B.box(kt, -B_ / 2, B_ / 2, -T_ / 2, T_ / 2, H_ - pd, H_ - 0.002, fase=0.005)
     o = B.box(pl, -B_ / 2 + 0.004, B_ / 2 - 0.004, -T_ / 2 + 0.004, T_ / 2 - 0.004, H_ - 0.004, H_, fase=0.002)   # Lackflaeche oben
     plattenuv(o)
     bx, by = B_ / 2 - ue, T_ / 2 - ue
