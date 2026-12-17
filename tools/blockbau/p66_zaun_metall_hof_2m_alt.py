@@ -66,7 +66,7 @@ def feld(M, m, x0, x1, f, zust, rng, d, riss=None, fehlt=()):
         q = d((x, f["ys"], 0)); spitze(M, m["draht"], q[0], q[1], q[2], 0.008, f["tip"])
         if st:
             for y in holme:                                              # Lack an Knoten abgeplatzt: dunkler Rostfleck + kurzer Laeufer
-                if rng.random() < 0.18 * st: knotenrost(M, m, x, y, rng, d)
+                if rng.random() < (0.0, 0.34, 0.45)[st]: knotenrost(M, m, x, y, rng, d)
             if rng.random() < 0.3 * st: spitze(M, m["rost"], q[0], q[1] + 0.001, q[2], 0.0083, f["tip"] * 0.6)
     for y in holme:                                                       # Flachholme 40x8
         if riss is not None and abs(y - riss[1]) < riss[3] * 0.85:
@@ -80,6 +80,7 @@ def feld(M, m, x0, x1, f, zust, rng, d, riss=None, fehlt=()):
         for k in range(nseg):
             p, q = np.array(pts[k]), np.array(pts[k + 1]); c = (p + q) / 2; L = np.linalg.norm(q - p)
             mk = M.mark(); M.box(m["lack"], -L / 2 - 0.001, L / 2 + 0.001, -0.02, 0.02, -0.0045, 0.0045, ch=0.0015, col=False)
+            if st: M.box(m["staub"], -L / 2, L / 2, 0.0203, 0.0213, -0.0047, 0.0047, ch=0.0004, col=False)   # Oberseite ausgekreidet/matt
             ang = math.atan2(q[2] - p[2], q[0] - p[0]); R = np.array([[math.cos(ang), 0, -math.sin(ang)], [0, 1, 0], [math.sin(ang), 0, math.cos(ang)]])
             M.xform(mk, R, tuple(c))
 
