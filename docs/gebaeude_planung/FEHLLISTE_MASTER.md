@@ -181,3 +181,5 @@ Eigene, fertige Elektro-Assets, vorhandene Fab-/BlenderKit-/CC0-Modelle statt Ei
 | Außen/Feuchtraum | Aufputz mit Klappdeckel | 0,5–1,1 m |
 
 Zustände wie bei allen Blöcken (heil/verwittert/beschädigt/zerstört). Raster: Zierteile ohne eigene Zelle (Wandanbau), dürfen keine Fenster/Türen verdecken.
+
+Quelle (Block-Bauer 17.12. 16:53): fertige Fab-Modelle aus Lords Ladung vom 9.12., nur lokal, noch nicht registriert: Steckdose 1-fach, 3-fach, 4-fach (mit Netzwerkbuchse), Lichtschalter. Schalter auf der Griffseite der Tür. IDs/Maße/Höhen folgen in docs/qs/PLANER_STECKDOSEN.md (Branch claude/bloecke-katalog-anmeldung).
