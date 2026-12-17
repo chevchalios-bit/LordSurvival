@@ -335,3 +335,15 @@ Weiter nur Muster (Index unveraendert). **Kein Spielbild, keine Note**, Shader n
 5. GPU-Zeit mit bildschirmfuellender Wand (discard und Rauschen im Pixel-Shader) vorher/nachher.
 
 **Offen:** Loecher sind nur Shader (Treffer/Kollision unveraendert); gesplitterte Holzenden und aufgebogene Blechzungen gibt es nicht mehr; Flickblech-Variante weiter fest gebacken.
+
+## QS-Lauf 17.12. Nacharbeit 5: Fenster-Muster (Master v19 Kap. 04d/13d)
+
+`p46_fenster_muster.py`, 16 Muster-GLBs neu. Nur Blender-Vorschau, **kein Spielbild, keine Note**.
+- Spinnweben dunkelgrau, duennere Faeden mit Alpha-Koernung, 20 statt 26 cm.
+- Sohlbank: weniger und schwaechere Wasserflecken, Laufspuren und Spritzer; Schmutzsaum schmaler.
+- Je Fenster zwei Atlanten (deckend, Maske) statt vieler Einzelmaterialien: Flaechen 14-17 -> 5-7 (PVC 6, Holz 7, je inkl. Glas und Laibungs-Slots). Die 0,74-Daempfung der Profile steckt jetzt im Bild. Beidseitige Teile als doppelte Dreiecke (Gardinenvariante 1194 -> 1676).
+- Preis: Texturflaeche je Fenster hoeher als vorher (ausgerollte Kacheln; vorher 2,3-3,6 Mio. Texel, jetzt 2,7-4,6 Mio. Texel; Atlas auf 72 % Dichte).
+- Schmutzfahnen-Decals unveraendert: sie teilen schon eine Textur.
+- **5 B Speicher je Bild: Ursache nicht belegt, nichts geaendert.** Im Fensterpfad (`DekoModelle`, `WandsetStein`) gibt es keinen Code je Bild.
+
+**Pruefpunkte Tageslauf:** Zeichenaufrufe derselben Szene gegen 190 (alt) und 435 (vorher); Profile/Holz gleich hell wie vorher (nicht doppelt gedaempft); keine Farbsaeume an Atlasraendern aus 5/20/50 m; Spinnweben noch erkennbar, nicht weiss; Speicher je Bild erneut messen, einmal mit und einmal ohne Fenster in derselben Szene.

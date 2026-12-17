@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 import p22_fenster as F
 import p25_fenster_block as B
 import cc0mat as C
+import glbbau
 from glbbau import Mat, Mesh, write_glb
 
 MUSTER = (("pvc", "einfluegel", 1), ("pvc", "einfluegel", 2), ("holz", "sprossen", 1))
@@ -320,13 +321,13 @@ def baenke(m, w, zoff, stein):
     else:
         if "bank" not in _cache:
             n = 512; rng = np.random.default_rng(23)
-            a = np.ones((n, n, 3), np.float32) * np.array((92, 93, 88), np.float32) * (0.86 + 0.20 * F._noise(rng, n, 30) + 0.12 * F._noise(rng, n, 5))[..., None]
+            a = np.ones((n, n, 3), np.float32) * np.array((92, 93, 88), np.float32) * (0.90 + 0.12 * F._noise(rng, n, 30) + 0.08 * F._noise(rng, n, 5))[..., None]
             yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / (n - 1)
-            s = np.clip((F._noise(rng, n, 6) * 0.65 + F._noise(rng, n, 26) * 0.35 - 0.52) * 2.6, 0, 1) * 0.55               # Wasserflecken mit Rand
-            for _ in range(9):                                                                                                    # einzelne Laufspuren vom Rahmen zur Kante
+            s = np.clip((F._noise(rng, n, 6) * 0.65 + F._noise(rng, n, 26) * 0.35 - 0.58) * 2.0, 0, 1) * 0.30               # Wasserflecken mit Rand
+            for _ in range(5):                                                                                                    # einzelne Laufspuren vom Rahmen zur Kante
                 x = rng.uniform(0.03, 0.97); br = rng.uniform(0.005, 0.022); lang = rng.uniform(0.35, 1.0)
-                s += np.clip(1 - np.abs(xx - x - 0.012 * np.sin(yy * rng.uniform(5, 14))) / br, 0, 1) * np.clip((lang - (1 - yy)) / 0.3, 0, 1) * rng.uniform(0.3, 0.65)
-            s += np.clip(F._noise(rng, n, 120) - 0.72, 0, 1) * 1.8
+                s += np.clip(1 - np.abs(xx - x - 0.012 * np.sin(yy * rng.uniform(5, 14))) / br, 0, 1) * np.clip((lang - (1 - yy)) / 0.3, 0, 1) * rng.uniform(0.18, 0.40)
+            s += np.clip(F._noise(rng, n, 120) - 0.76, 0, 1) * 0.9
             s = np.clip(s, 0, 0.82)[..., None]
             a = a * (1 - s) + np.array((64, 56, 40), np.float32) * s
             A = tmat("ls_sohlbank_geb", a, 0.55); A.fit = False; A.uv = 1.0; _cache["bank"] = A
@@ -334,7 +335,7 @@ def baenke(m, w, zoff, stein):
         m.box(A, x0, x1, YB - 0.012, YB, zf1 - 0.01, 0.5495, ch=0.002, col=False)
         m.box(A, x0, x1, 0.0, YB, 0.537, 0.5492, ch=0.002, col=False)
     y = YB + 0.0012; D = merke("dreck", dreck_tex); saum = (0.504, 0.996)
-    za, zb = min(zf1 + 0.17, 0.5495), min(zf1 + 0.11, 0.5495)
+    za, zb = min(zf1 + 0.09, 0.5495), min(zf1 + 0.06, 0.5495)
     viereck(m, D, (x0, y, za), (x0 + 0.62, y, za), (x0 + 0.62, y, zf1), (x0, y, zf1), hint=(0, 1, 0), u=saum)       # Saum am Blendrahmen
     viereck(m, D, (x1 - 0.30, y, zb), (x1, y, zb), (x1, y, zf1), (x1 - 0.30, y, zf1), hint=(0, 1, 0), u=saum)
     if not stein: viereck(m, D, (x0, 0.0, 0.5498), (x0 + 0.34, 0.0, 0.5498), (x0 + 0.34, YB, 0.5498), (x0, YB, 0.5498), u=saum)
@@ -342,26 +343,29 @@ def baenke(m, w, zoff, stein):
 
 def netz_tex(seed):
     n = 512; rng = np.random.default_rng(seed)
-    im = Image.new("RGBA", (n, n), (214, 212, 204, 0)); d = ImageDraw.Draw(im)
+    im = Image.new("RGBA", (n, n), (112, 108, 98, 0)); d = ImageDraw.Draw(im)
     winkel = [0.03, 0.20, 0.42, 0.66, 0.91, 1.14, 1.36, 1.54]
     for a in winkel:        # Speichen aus der Ecke (Bild oben links)
-        L = n * rng.uniform(0.74, 1.0); d.line([(0, 0), (L * math.cos(a), L * math.sin(a))], fill=(222, 220, 212, 255), width=3)
+        L = n * rng.uniform(0.74, 1.0); d.line([(0, 0), (L * math.cos(a), L * math.sin(a))], fill=(124, 120, 110, 255), width=2)
     for r in (0.13, 0.20, 0.27, 0.35, 0.43, 0.52, 0.62, 0.72):
         for i in range(len(winkel) - 1):
             if rng.random() < 0.16: continue
             p = [(n * r * rng.uniform(0.93, 1.07) * math.cos(a), n * r * rng.uniform(0.93, 1.07) * math.sin(a)) for a in (winkel[i], winkel[i + 1])]
             mitte = ((p[0][0] + p[1][0]) * 0.46, (p[0][1] + p[1][1]) * 0.46)                                            # Durchhang zur Ecke
-            d.line([p[0], mitte, p[1]], fill=(208, 206, 198, 255), width=2)
-    for _ in range(900):    # verstaubte, dichte Ecke
+            d.line([p[0], mitte, p[1]], fill=(114, 110, 100, 255), width=1)
+    for _ in range(500):    # verstaubte, dichte Ecke
         r = abs(rng.normal(0, 0.11)) * n; a = rng.uniform(0, 1.57); x, y = r * math.cos(a), r * math.sin(a); s = rng.uniform(0.8, 3.2)
-        d.ellipse((x - s, y - s, x + s, y + s), fill=(186, 180, 166, 255))
-    return tmat("ls_spinnwebe", np.asarray(im, np.float32), 0.9, maske=True, double=True)
+        d.ellipse((x - s, y - s, x + s, y + s), fill=(96, 90, 78, 255))
+    a = np.asarray(im, np.float32).copy()
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / (n - 1)
+    a[..., 3] *= rng.random((n, n)) > 0.15 + 0.55 * np.clip(np.hypot(xx, yy), 0, 1)                    # weich: Faeden loesen sich nach aussen in Koernchen auf
+    return tmat("ls_spinnwebe", a, 0.95, maske=True, double=True)
 
 
 def spinnwebe(m, zoff, links):
     """Ecke aus Blendrahmen, Laibung (Zellenkante) und Sturz; Tiefe auf die Zelle begrenzt (Lage vorn: fast flach auf der Rahmenecke)."""
     s = -1 if links else 1
-    zr = zoff + 0.068; xe = 0.497 * s; L = 0.26; zt = lambda dz: min(zr + dz, 0.499)
+    zr = zoff + 0.068; xe = 0.497 * s; L = 0.20; zt = lambda dz: min(zr + dz, 0.499)
     viereck(m, netz_tex(5 if links else 6), (xe, 0.997 - L, zt(0.05)) if links else (xe - s * L, 0.997 - L, zr), (xe - s * L, 0.997 - L, zr) if links else (xe, 0.997 - L, zt(0.05)),
             (xe - s * L, 0.997, zt(0.12)) if links else (xe, 0.997, zt(0.16)), (xe, 0.997, zt(0.16)) if links else (xe - s * L, 0.997, zt(0.12)))
 
@@ -383,8 +387,76 @@ def bauen(material, stil, variante=1, lage="mitte", farbe="weiss"):
     return name, m, blatts, part_t, anims, extras
 
 
+def atlasen(meshes):
+    """Alle Fenstermaterialien ausser Glas und Laibungs-Slots in zwei Bilder packen (deckend JPEG, Maske PNG): je Knoten hoechstens
+    zwei eigene Flaechen statt bis zu neun. Kachelnde UVs werden dabei ausgerollt, beidseitige Teile bekommen Rueckseiten-Dreiecke.
+    Die 0,74-Daempfung, die das Spiel sonst auf ls_pvcprofil_*/ls_fensterlack_* legt, steckt hier im Bild."""
+    fest = lambda mt: mt.name.startswith(("ls_fensterglas", "ls_laibung")) or getattr(mt, "laibung", False) or getattr(mt, "uv2y", None) is not None
+    for maske in (False, True):
+        teile = {}                                              # Mat -> [(mesh, P, N, T je Dreiecksecke)]
+        for m in meshes:
+            for mt in [x for x in m.prims if not fest(x) and (x.alpha == "mask") == maske]:
+                d = m.prims.pop(mt); I = np.array(d["I"]).reshape(-1, 3)
+                P, N, T = (np.array(d[k], float)[I] for k in ("P", "N", "T"))
+                T = T - np.floor(T.min(1, keepdims=True) + 1e-6)          # je Dreieck um ganze Kacheln an den Ursprung
+                if mt.double: P, N, T = np.concatenate([P, P[:, ::-1]]), np.concatenate([N, -N[:, ::-1]]), np.concatenate([T, T[:, ::-1]])
+                teile.setdefault(mt, []).append((m, P, N, T))
+        if not teile: continue
+        stuecke = []
+        for mt, liste in teile.items():
+            blobs = mt.custom if mt.custom else glbbau.material_set(mt.setname, mt.tint, tag=mt.tag)
+            bilder = [np.asarray(Image.open(io.BytesIO(b)).convert("RGBA" if maske and k == 0 else "RGB")) for k, b in enumerate(blobs)]
+            alle = np.concatenate([t.reshape(-1, 2) for _, _, _, t in liste]); lo, hi = alle.min(0), alle.max(0)
+            H, W = bilder[0].shape[:2]
+            if all(b.reshape(-1, b.shape[2]).std(0).max() < 1.5 for b in bilder): groesse, fest_uv = (8, 8), True      # einfarbig
+            else: groesse, fest_uv = tuple(int(min(max(math.ceil((hi[i] - lo[i]) * n), 8), 1024)) for i, n in ((0, W), (1, H))), False
+            stuecke.append(dict(mt=mt, liste=liste, bilder=bilder, lo=lo, span=np.maximum(hi - lo, 1e-6), groesse=groesse, fest=fest_uv))
+        BREITE, R, mass = 2048, 6, 0.72
+        stuecke.sort(key=lambda e: (-e["groesse"][1], e["mt"].name))
+        while True:                                             # Regal-Packung; passt es nicht in 2048, alles etwas kleiner
+            x = y = hoch = 0
+            for e in stuecke:
+                w, h = (max(8, int(v * mass)) for v in e["groesse"])
+                if x + w + 2 * R > BREITE: x, y, hoch = 0, y + hoch, 0
+                e["ort"] = (x + R, y + R, w, h); x += w + 2 * R; hoch = max(hoch, h + 2 * R)
+            if y + hoch <= 2048: break
+            mass *= 0.9
+        hoehe = (y + hoch + 3) // 4 * 4
+        breite = (max(e["ort"][0] + e["ort"][2] + R for e in stuecke) + 3) // 4 * 4
+        atlas = [np.zeros((hoehe, breite, 4 if maske else 3), np.uint8), np.full((hoehe, breite, 3), (128, 128, 255), np.uint8), np.full((hoehe, breite, 3), (255, 200, 0), np.uint8)]
+        for e in stuecke:
+            x, y, w, h = e["ort"]; mt = e["mt"]
+            for k, b in enumerate(e["bilder"]):
+                H, W = b.shape[:2]
+                nx, ny = (8, 8) if e["fest"] else (max(int(math.ceil(e["span"][0] * W)), 1), max(int(math.ceil(e["span"][1] * H)), 1))
+                iu = (np.floor((e["lo"][0] + (np.arange(nx) + 0.5) / nx * (0 if e["fest"] else e["span"][0])) * W).astype(int)) % W
+                iv = (np.floor((e["lo"][1] + (np.arange(ny) + 0.5) / ny * (0 if e["fest"] else e["span"][1])) * H).astype(int)) % H
+                c = b[iv][:, iu]
+                c = np.asarray(Image.fromarray(c, "RGBA" if c.shape[2] == 4 else "RGB").resize((w, h), Image.LANCZOS if c.shape[2] == 3 else Image.BILINEAR), np.float32)
+                if k == 0 and mt.name.startswith(("ls_pvcprofil", "ls_fensterlack")): c[..., :3] *= 0.74
+                if k == 2: c[..., 1] *= mt.rough; c[..., 2] *= mt.metal
+                atlas[k][y - R:y + h + R, x - R:x + w + R] = np.pad(np.clip(c + 0.5, 0, 255).astype(np.uint8), ((R, R), (R, R), (0, 0)), mode="edge")
+        def bild(a, art):
+            b = io.BytesIO(); Image.fromarray(a).save(b, art, **(dict(optimize=True) if art == "PNG" else dict(quality=90))); return b.getvalue()
+        name = "ls_fensteratlas_maske" if maske else "ls_fensteratlas"
+        ziel = Mat(name, name, custom=(bild(atlas[0], "PNG" if maske else "JPEG"), bild(atlas[1], "JPEG"), bild(atlas[2], "JPEG")), metal=1.0, rough=1.0)
+        ziel.noatlas = True
+        if maske: ziel.alpha = "mask"
+        for e in stuecke:
+            x, y, w, h = e["ort"]
+            for m, P, N, T in e["liste"]:
+                uv = np.full(T.shape, 0.5) if e["fest"] else (T - e["lo"]) / e["span"]
+                uv = (np.array((x, y)) + uv * (w, h)) / (breite, hoehe)
+                d = m.prims.setdefault(ziel, dict(P=[], N=[], T=[], I=[], C=[], S=[]))
+                ecken, um = np.unique(np.concatenate([P, N, uv], 2).reshape(-1, 8).round(6), axis=0, return_inverse=True)
+                n0 = len(d["P"])
+                d["P"] += ecken[:, :3].tolist(); d["N"] += ecken[:, 3:6].tolist(); d["T"] += ecken[:, 6:].tolist()
+                d["C"] += [0] * len(ecken); d["S"] += [None] * len(ecken); d["I"] += (um.ravel() + n0).tolist()
+
+
 def schreiben(out, material, stil, variante, lage="mitte", farbe="weiss"):
     name, m, blatts, part_t, anims, extras = bauen(material, stil, variante, lage, farbe)
+    atlasen([m] + list(blatts.values()))
     os.environ["LS_COLNAME"] = "-col" if blatts else "-colonly"
     write_glb(os.path.join(out, name + ".glb"), name, m, parts=blatts or None, part_t=part_t or None, anims=anims or None, extras=extras,
               empties=[dict(name="ls_fahnen", parent=name, t=(0, 0, 0))])
