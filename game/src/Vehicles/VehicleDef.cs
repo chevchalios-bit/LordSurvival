@@ -191,7 +191,7 @@ public sealed record VehicleDef
         BoxBreite = 1.0f, BoxHoehe = 0.75f, KastenLaenge = 2.05f, KastenUnten = 0.34f,
         SitzZ = 0.22f, SitzY = 0f, Auge = 1.50f, AugeVor = 0.08f, BlickAufsteigen = 26f,
         Hand7L = new(new(0.087f, 0f, 0.996f), new(0f, 1f, 0f), new(-0.996f, 0f, 0.087f)),   // 7 Days vehicleMinibike (flacher Lenker wie am Quad)
-        GriffVersatz = new(0f, 0.02f, 0.01f),   // Faust 2 cm höher, 1 cm zurück: Finger über dem Bremshebel statt hindurch (Lord 17.12. 21:12)
+        GriffVersatz = new(0f, 0.02f, 0.01f), GriffEinwaerts = 0.035f,   // 3,5 cm nach innen: Hand mitten auf dem Gummi (Lord 17.12. 21:26 „zu weit außen“); Faust 2 cm höher, 1 cm zurück: Finger über dem Bremshebel statt hindurch (Lord 17.12. 21:12)
         Hand7R = new(new(-0.046f, 0.305f, -0.951f), new(-0.02f, -0.952f, -0.304f), new(-0.999f, 0.005f, 0.05f)),
         SprintAusdauer = 0f, Laerm = 30f, LaermSprint = 45f,
         Stauraum = 12, Haltbarkeit = 2000f, Treibstoff = true, TankLiter = 15f, Verbrauch = 6f,
