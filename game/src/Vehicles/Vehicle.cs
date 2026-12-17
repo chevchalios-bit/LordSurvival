@@ -180,6 +180,16 @@ public partial class Vehicle : CharacterBody3D
         _wheelF = Find("Vorderrad"); _wheelR = Find("Hinterrad"); _steer = Find("Lenkung") ?? Find("Lenkrad"); _crank = Find("Kurbel");
         _pedL = Find("Pedal_L"); _pedR = Find("Pedal_R"); _stand = Find("Staender");
         GripL = Find("Griff_L"); GripR = Find("Griff_R");
+        // Griffmarker auf die Rohrmitte des Griffs (Lord 17.12. 20:00 „Hände noch nicht 100 % am Lenker“; Messung am Modell)
+        var gv = Def.GriffVersatz + (float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_GRIFFY"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gy) ? new Vector3(0, gy, 0) : Vector3.Zero)
+            + (float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_GRIFFZ"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gz) ? new Vector3(0, 0, gz) : Vector3.Zero);
+        float einw = Def.GriffEinwaerts + (float.TryParse(System.Environment.GetEnvironmentVariable("LS_FB_GRIFFX"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gx) ? gx : 0f);
+        if (gv != Vector3.Zero || einw != 0f) foreach (var g in new[] { GripL, GripR }) if (g != null)
+        {
+            var b = Basis.Identity;   // Drehung des Elternknotens relativ zum Modell (Lenkung ist geneigt)
+            for (var n = g.GetParent<Node3D>(); n != null && n != _model; n = n.GetParent() as Node3D) b = n.Basis * b;
+            g.Position += b.Inverse() * (gv + new Vector3(g == GripR ? -einw : einw, 0f, 0f));
+        }
         if (Find("Lenkrad") is Node3D lr && GripL != null && GripR != null && GripL.GetParent() == lr) LenkradHaende(lr);
         if (_wheelF != null) _wheelF0 = _wheelF.Transform; if (_wheelR != null) _wheelR0 = _wheelR.Transform;
         if (_steer != null) _steer0 = _steer.Transform; if (_crank != null) _crank0 = _crank.Transform;

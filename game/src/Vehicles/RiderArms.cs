@@ -35,7 +35,7 @@ public partial class RiderArms : Node3D
     /// <summary>Prüfwerte der letzten Lösung (Fahrradprobe).</summary>
     public string Info => _r == null ? "" :
         $"Schulter–Griff {_infoAbst:0.00} m, Armlänge {_infoArm:0.00} m, Handgelenk re {_r.Handgelenk:0}° li {_l.Handgelenk:0}°, Faust li {_infoL * 100f:0.0} cm, Schulter zum Auge {GlobalTransform.Basis.Inverse() * (SchulterR - GlobalPosition)}, Griff zum Auge {GlobalTransform.Basis.Inverse() * (GriffR - GlobalPosition)}"
-        + $" [re Roll {_r.Roll:0}{(_r.Gedreht ? " gedreht" : "")} Schwenk {_r.Schwenk:0} Pron {_r.Pron:0} | li Roll {_l.Roll:0}{(_l.Gedreht ? " gedreht" : "")} Schwenk {_l.Schwenk:0} Pron {_l.Pron:0} Schulter vor {_l.Vor * 100f:0} cm]";
+        + $" [re Roll {_r.Roll:0}{(_r.Gedreht ? " gedreht" : "")} Schwenk {_r.Schwenk:0} Pron {_r.Pron:0} | li Roll {_l.Roll:0}{(_l.Gedreht ? " gedreht" : "")} Schwenk {_l.Schwenk:0} Pron {_l.Pron:0} Schulter vor {_l.Vor * 100f:0} cm] Stiel vorher re {StielFehlerR:0}° li {StielFehlerL:0}°";
     private float _infoAbst, _infoArm, _infoL;
     /// <summary>Handgelenkwinkel der letzten Lösung (Grad, größerer der beiden Hände).</summary>
     public float LetztesHandgelenk;
@@ -225,8 +225,8 @@ public partial class RiderArms : Node3D
         bool fest = !rad && vv != null && vv.Def.Hand7R is Basis && Hand7An;
         if (fest)
         {
-            zr = Hand7Ziel(_r, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv);
-            zl = Hand7Ziel(_l, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv);
+            zr = Hand7Ziel(_r, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7R.Value * Hand7C), _korr * gripR.GlobalPosition, inv, _korr.Basis * GriffAchse(gripR));
+            zl = Hand7Ziel(_l, _korr.Basis * vv.Hand7Welt(Hand7W * vv.Def.Hand7L.Value * Hand7C), _korr * gripL.GlobalPosition, inv, _korr.Basis * GriffAchse(gripL));
         }
         float eR = Loese(_r, zr, fest), eL = Loese(_l, zl, fest);
         for (int k = 0; k < 2; k++)
@@ -261,10 +261,27 @@ public partial class RiderArms : Node3D
     public static bool Hand7An = System.Environment.GetEnvironmentVariable("LS_HAND7") != "0";
 
     /// <summary>Faustrahmen-Ziel im Skelettraum aus fester Handknochen-Lage (Welt) so, dass die Faustmitte auf dem Griff liegt.</summary>
-    private static Transform3D Hand7Ziel(Seite s, Basis handWelt, Vector3 griff, Transform3D inv)
+    /// <summary>Griffachse des Modells (Lenkerrohr am Marker, Welt). Die 7-Days-Handlage gehört zu dessen Lenker; unsere Lenker sind anders gebogen.</summary>
+    public static Vector3 GriffAchse(Node3D g) => g.GlobalTransform.Basis.X.Normalized();
+    /// <summary>Abweichung Faust-Stielachse ↔ Griffachse vor der Ausrichtung (Grad), für Probe/Fahrerbild.</summary>
+    public static float StielFehlerR, StielFehlerL;
+    /// <summary>Anteil der Ausrichtung auf die Griffachse (1 = ganz). Fahrerbild-Umgebung LS_HAND7ACHSE.</summary>
+    public static float AchsAnteil = float.TryParse(System.Environment.GetEnvironmentVariable("LS_HAND7ACHSE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var aa) ? aa : 0.5f;   // halb: Faust liegt sichtbar auf dem Griff, Handgelenk bei Volleinschlag bleibt unter 65° (Fahrerbild 17.12.: ganz 66°, halb 63°)
+    private static bool _rechts = true;
+
+    private static Transform3D Hand7Ziel(Seite s, Basis handWelt, Vector3 griff, Transform3D inv, Vector3 achseWelt)
     {
         var h = new Transform3D((inv.Basis * handWelt).Orthonormalized(), Vector3.Zero);
         var faust = h * s.O;
+        // Lord 17.12. 20:00 „Hände noch nicht 100 % am Lenker“: Nahbild zeigte den Griff schräg durch die Faust (7-Days-Lage passt zu deren Lenker).
+        // Kleinste Drehung, die die Stielachse der Faust (Y) auf die Griffachse unseres Modells legt; Richtung wie sie schon liegt.
+        var a = (inv.Basis * achseWelt).Normalized();
+        var fy = faust.Basis.Y.Normalized();
+        if (fy.Dot(a) < 0f) a = -a;
+        float fehler = Mathf.RadToDeg(MathF.Acos(Math.Clamp(fy.Dot(a), -1f, 1f)));
+        if (_rechts) StielFehlerR = fehler; else StielFehlerL = fehler; _rechts = !_rechts;
+        var ax = fy.Cross(a);
+        if (ax.LengthSquared() > 1e-10f) { var q = new Basis(ax.Normalized(), AchsAnteil * MathF.Acos(Math.Clamp(fy.Dot(a), -1f, 1f))); h.Basis = (q * h.Basis).Orthonormalized(); faust = h * s.O; }
         var g = inv * griff;
         h.Origin += g - faust.Origin;
         return h * s.O;
@@ -277,7 +294,7 @@ public partial class RiderArms : Node3D
         float bestW = float.MaxValue; Transform3D bestH = default, bestU = default, bestO = default;
         var y = ziel.Basis.Y.Normalized();
         var ruheOber = (gUnt0.Origin - S0).Normalized();
-        for (int k = 0; k < (fest ? 1 : RollWinkel.Length * 2); k++)
+        for (int k = 0; k < (fest ? 5 : RollWinkel.Length * 2); k++)   // fest (7-Days-Lage): Faust darf um den Griff bis ±40° rollen, Stiel liegt auf der Griffachse
         {
             float rw = RollWinkel[k % RollWinkel.Length]; bool flip = k >= RollWinkel.Length;
             var zb = flip ? new Basis(ziel.Basis.Z.Normalized(), MathF.PI) * ziel.Basis : ziel.Basis;

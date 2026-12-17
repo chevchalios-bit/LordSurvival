@@ -105,7 +105,8 @@ public partial class FahrerBild : Node3D
             {
                 var gp = g.GlobalPosition;
                 await Bild(Schau(gp + new Vector3(sx * 0.22f, 0.12f, -0.30f), gp), $"{n}_hand_{nm}_vorn.png", 35f);
-                await Bild(Schau(gp + new Vector3(sx * 0.05f, 0.40f, 0.02f), gp), $"{n}_hand_{nm}_oben.png", 35f);
+                await Bild(Schau(gp + new Vector3(sx * 0.04f, 0.30f, 0.20f), gp), $"{n}_hand_{nm}_oben.png", 35f);
+                await Bild(Schau(gp + new Vector3(0f, 0.02f, -0.35f), gp), $"{n}_hand_{nm}_front.png", 35f);
             }
         }
         GetTree().Quit();
