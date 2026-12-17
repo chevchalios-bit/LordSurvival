@@ -61,6 +61,14 @@ def pfosten(M, m, x, z, rng):
     M.tube(m["zink"], (x, 0.0, z), (x, hp, z), rp, segs=12, caps=False, col=False)
     M.tube(kappe_mat(st), (x, hp, z), (x, hp + 0.022, z), rp + 0.004, r1=rp * 0.7, segs=12, caps=True, col=False)        # Kunststoffkappe
     fr, fh = A["fuss"]; M.box(m["beton_hell"], x - fr, x + fr, -0.01, fh, z - fr, z + fr, ch=0.012, col=False)              # heller Betonklotz wie alt (~17 x 8 cm)
+    if st:                                                                                                               # Rost am Kappenrand, Gruenbelag am Klotz
+        M.tube(m["rost"], (x, hp - 0.012, z), (x, hp, z), rp + 0.0008, segs=12, caps=False, col=False)
+        for (nx_, nz_) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if rng.random() < 0.75:
+                hh = rng.uniform(0.025, 0.06) * (1 + 0.3 * st); w_ = rng.uniform(0.06, 0.15)
+                cx_ = x + nx_ * (fr + 0.0008); cz_ = z + nz_ * (fr + 0.0008); ox = rng.uniform(-fr + w_ / 2, fr - w_ / 2)
+                if nx_: M.box(m["moos"], cx_ - 0.0005, cx_ + 0.0005, 0.0, hh, z + ox - w_ / 2, z + ox + w_ / 2, ch=0.0, col=False)
+                else: M.box(m["moos"], x + ox - w_ / 2, x + ox + w_ / 2, 0.0, hh, cz_ - 0.0005, cz_ + 0.0005, ch=0.0, col=False)
     for y in A["span"]:                                                                                                  # Spanndrahthalter
         M.tube(m["stahl"], (x, y - 0.006, z), (x, y + 0.006, z), rp + 0.003, segs=10, caps=False, col=False)
     if st:

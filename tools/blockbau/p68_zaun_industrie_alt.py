@@ -225,7 +225,7 @@ def feld(M, m, a, xa, xb, zust, rng, plan):
         M.tube(m["stahl"], (xa, y, zg - 0.006), (xb, y, zg - 0.006), 0.0018, segs=5, caps=False, col=False)
     for y in a.get("binde", ()):                                                     # Bindedraht: Geflecht alle ~15 cm an den Spanndraht gebunden
         for xb_ in np.arange(xa + 0.07, xb - 0.03, 0.15):
-            M.tube(m["stahl"], (xb_, y - 0.006, zg - 0.008), (xb_, y + 0.006, zg + 0.003), 0.0012, segs=4, col=False)
+            M.tube(m["rost"] if m["st"] else m["stahl"], (xb_, y - 0.006, zg - 0.008), (xb_, y + 0.006, zg + 0.003), 0.0012, segs=4, col=False)
     if a["strebe"] and plan.get("strebe") is not None:
         xs = plan["strebe"]; sgn = 1 if xb > xs + 0.1 else -1
         M.tube(m["zink"], (xs, 1.2, 0.0), (xs + sgn * 0.5, 0.06, 0.0), 0.017, segs=10, col=False)
