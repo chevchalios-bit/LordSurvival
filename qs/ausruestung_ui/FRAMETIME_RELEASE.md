@@ -100,7 +100,7 @@ Alle acht Öffnungen unter 13,99 ms (0 Bilder darüber). Das zweite Bild nach P 
 | ohne Fenster | 3,03 bis 3,12 | 3,47 bis 3,61 | 3,63 bis 13,22 | 0 | 1211 bis 1228 |
 | mit Fenster | 3,07 bis 3,16 | 3,52 bis 3,64 | 3,70 bis 10,81 | 0 | 1698 bis 1711 |
 
-Belegung je Bild (Hauptfaden, Messschleife zählt mit): 446 bis 453 B; die Phase "ohne" nach dem ersten Schließen hatte in drei Läufen 1385 B im Mittel (Ursache nicht untersucht), in A2 446 B.
+Belegung je Bild (Hauptfaden, Messschleife zählt mit): 446 bis 453 B; die Phase "ohne" nach dem ersten Schließen hatte in A1 und B2 1385 B im Mittel (Ursache nicht untersucht), in A2 und B1 446 B.
 
 ### Ergebnis
 Prüfregel R ist für das Öffnen in dieser Messung erfüllt: vorher (`d00550e02`, erstes Öffnen) 14,08 / 14,47 ms, jetzt 12,10 bis 12,54 ms. Der frühere Ladefehler der Holzkisten trat nicht mehr auf (keine "No loader"-Zeile); er kam vom kopierten Import-Cache im Mess-Worktree.
