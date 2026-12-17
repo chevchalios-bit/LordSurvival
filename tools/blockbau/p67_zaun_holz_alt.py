@@ -42,9 +42,9 @@ def holzbild(st):
     rng = np.random.default_rng(zlib.crc32(("p67holz%d" % st).encode()))
     def rausch(c):
         return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
-    ton = np.array((108, 102, 89), np.float32) * (1.0, 0.9, 0.82)[st] + np.array((0, 3, 4), np.float32) * st
+    ton = np.array(((108, 102, 89), (128, 128, 124), (116, 117, 114))[st], np.float32)      # verwittert: silbergrau ausgebleicht
     col = ton * lum[..., None] * (1 + (rausch((4, 12)) - 0.5) * 0.16)[..., None]
-    warm = rausch((6, 18)) ** 3 * (0.5 - 0.15 * st)                       # Reste des braunen Holzes
+    warm = rausch((6, 18)) ** 3 * (0.3, 0.15, 0.1)[st]                       # Reste des braunen Holzes
     col = col * (1 - warm[..., None]) + np.array((120, 96, 72), np.float32) * lum[..., None] * warm[..., None]
     lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for _ in range(int(120 + 80 * st)):                                    # Trockenrisse laengs (v), dunkel, duenn, zum Ende spitz
@@ -71,9 +71,10 @@ def feuchte(st):
     def rausch(c):
         return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((Wd, Hd), Image.BICUBIC), np.float32) / 255
     yy = np.linspace(0, 1, Hd)[:, None] * np.ones((1, Wd)); n1, n2 = rausch((5, 6)), rausch((20, 24))
-    feucht = np.clip(yy ** 1.8 * (0.7 + 0.6 * n1) - 0.08, 0, 1) * (0.75 if st == 1 else 0.9)
-    moos = np.clip((yy ** 2.5 * (0.5 + 0.8 * n1) * (0.5 + n2)) - 0.35, 0, 1) * 1.8
-    col = np.zeros((Hd, Wd, 3), np.float32) + np.array((30, 30, 24)); mc = np.array((52, 60, 30)) * (0.75 + 0.5 * n2[..., None])
+    feucht = np.clip(yy ** 1.5 * (0.8 + 0.6 * n1) - 0.05, 0, 1) * (0.85 if st == 1 else 0.95)
+    moos = np.clip((yy ** 2.0 * (0.6 + 0.8 * n1) * (0.5 + n2)) - 0.25, 0, 1) * 2.0
+    moos = np.asarray(Image.fromarray((np.clip(moos, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0)), np.float32) / 255
+    col = np.zeros((Hd, Wd, 3), np.float32) + np.array((22, 25, 17)); mc = np.array((48, 56, 26)) * (0.75 + 0.5 * n2[..., None])
     mo = np.clip(moos, 0, 1)[..., None]; col = col * (1 - mo) + mc * mo
     al = np.clip(np.maximum(feucht * 0.75, moos * 0.9), 0, 1)
     bio = io.BytesIO(); Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA").save(bio, "PNG")
@@ -122,14 +123,13 @@ def latte_bauen(M, m, xc, y0, y1, bw, rng, py=0.0, ang=0.0, bruch=None, slot=Non
         for (p, q) in (((x0, yb), (xm, yb + sp)), ((xm, yb + sp), (x1, yb))):
             n = np.array([q[1] - p[1], -(q[0] - p[0]), 0.0]); n = -n if n[1] < 0 else n
             M.quad(m["holz"], (p[0], p[1], z), (q[0], q[1], z), (q[0], q[1], z + LT), (p[0], p[1], z + LT), hint=n)
-    else:                                                               # gezackter Bruch, frisches Holz
-        n = 4; w_ = bw / n
-        for k in range(n):
-            hh = rng.uniform(0.008, 0.07) * (1.6 if k in (1, 2) and rng.random() < 0.5 else 1)
-            xa_, xb_ = x0 + k * w_, x0 + (k + 1) * w_; xt = rng.uniform(xa_, xb_)              # Splitter spitz zulaufend
-            for zz, sg in ((z + LT - 0.002, 1), (z + 0.002, -1)):
-                M.tri(m["frisch"], (xa_, yb, zz), (xb_, yb, zz), (xt, yb + hh, zz), hint=np.array([0, 0, sg]))
-            if False: M.box(m["frisch"] if rng.random() < 0.6 else m["holz"], x0 + k * w_, x0 + (k + 1) * w_, yb, yb + hh, z + 0.002, z + LT - 0.002, ch=0.0, col=False)
+    else:                                                               # Bruch quer zur Faser: Keilsplitter + Fasern, helle Bruchfarbe
+        splitter(M, m, x0, x1, yb, 1, z, z + LT, rng)
+    if bruch is None and m["st"]:                                       # aufstehende Faserenden an den Spitzen
+        for _ in range(int(rng.integers(1, 3 + m["st"]))):
+            xf = rng.uniform(x0 + 0.01, x1 - 0.01); zf_ = rng.uniform(z + 0.003, z + LT - 0.003)
+            yf = yb + sp * (1 - abs(xf - xm) / max(1e-3, (x1 - x0) / 2)) - 0.004
+            keil(M, m["holz"], xf - 0.0025, xf + 0.0025, zf_ - 0.0015, zf_ + 0.0015, yf, 1, rng.uniform(0.008, 0.025), xf + rng.normal(0, 0.006), zf_ + rng.normal(0, 0.004))
     for yr in RY:                                                       # Naegel (2 je Riegel) + Rostlaeufer ab verwittert
         if not (ya + py < yr < yb + py): continue
         for dx in (-bw * 0.22, bw * 0.22):
@@ -139,10 +139,47 @@ def latte_bauen(M, m, xc, y0, y1, bw, rng, py=0.0, ang=0.0, bruch=None, slot=Non
                 L = rng.uniform(0.03, 0.09) * (1 + 0.5 * m["st"]); bb = rng.uniform(0.007, 0.012)
                 aufleger(M, m["laeufer"], xn - bb, xn + bb, yn - L, yn + 0.004, z + LT + 0.0006)
     if m["feucht"] is not None and ya + py < 0.06:
-        aufleger(M, m["feucht"], x0 + 0.0005, x1 - 0.0005, ya, ya + rng.uniform(0.16, 0.28), z + LT + 0.0004)
+        aufleger(M, m["feucht"], x0 + 0.0005, x1 - 0.0005, ya, ya + rng.uniform(0.22, 0.36), z + LT + 0.0004)
+        aufleger(M, m["feucht"], x1 - 0.0005, x0 + 0.0005, ya, ya + rng.uniform(0.22, 0.36), z - 0.0004)   # Rueckseite
     M.xform(mk, None, (-(x0 + x1) / 2, 0.0, -(u0 + bw * 0.3)))
     if ang: M.xform(mk, np.array([[math.cos(ang), -math.sin(ang), 0], [math.sin(ang), math.cos(ang), 0], [0, 0, 1]]), (0, 0, 0))
     M.xform(mk, None, (xc, py, 0.0))
+
+
+def keil(M, mat, x0, x1, z0, z1, yb, s, L, xt, zt):
+    """Spitzer Keil von der Grundflaeche (x0..x1, z0..z1) auf Hoehe yb nach s*L."""
+    a = (x0, yb, z0); b = (x1, yb, z0); c = (x1, yb, z1); d = (x0, yb, z1); t = (xt, yb + s * L, zt)
+    for (p, q) in ((a, b), (b, c), (c, d), (d, a)):
+        mid = (np.array(p) + np.array(q)) / 2; out = mid - np.array([(x0 + x1) / 2, yb, (z0 + z1) / 2])
+        M.tri(mat, p, q, t, hint=out + np.array([0, s * 0.3, 0.0]))
+
+
+def splitter(M, m, xa, xb, yb, s, zb0, zb1, rng):
+    """Laengs zur Faser gebrochene Kante (wie Scheunentor p63): Keile verschiedener Breite/Laenge, duenne Fasern, Hirnholz frisch."""
+    w = xb - xa; cuts = np.sort(rng.uniform(0, 1, int(rng.integers(2, 4)))); gr = [0.0] + list(cuts) + [1.0]
+    for g0, g1 in zip(gr, gr[1:]):
+        if g1 - g0 < 0.12: continue
+        x0, x1 = xa + w * g0, xa + w * g1; L = 0.012 + 0.08 * rng.random() ** 2.0 + (0.07 if rng.random() < 0.2 else 0.0)
+        keil(M, m["holz"] if rng.random() < 0.4 else m["frisch"], x0, x1, zb0 + 0.001, zb1 - 0.001, yb, s, L, rng.uniform(x0, x1), rng.uniform(zb0, zb1) + rng.uniform(-0.008, 0.003))
+    for _ in range(int(rng.integers(2, 4))):
+        xf = rng.uniform(xa + 0.004, xb - 0.004); zf = rng.uniform(zb0 + 0.004, zb1 - 0.004)
+        keil(M, m["frisch"], xf - 0.0025, xf + 0.0025, zf - 0.0015, zf + 0.0015, yb, s, rng.uniform(0.04, 0.14), xf + rng.normal(0, 0.005), zf + rng.uniform(-0.012, 0.004))
+    M.box(m["frisch"], xa + 0.001, xb - 0.001, yb if s > 0 else yb - 0.003, yb + 0.003 if s > 0 else yb, zb0 + 0.0015, zb1 - 0.0015, ch=0.0, col=False)
+
+
+def bruchstuecke(M, m, n, rng, zc):
+    """abgebrochene Lattenstuecke flach am Boden IN der Zelle (beide Enden gesplittert)."""
+    for _ in range(n):
+        B = Mesh(); L = rng.uniform(0.18, 0.42); bw = rng.uniform(0.078, 0.09)
+        latte_bauen(B, m, 0.0, 0.0, L, bw, rng, bruch=L - 0.001)
+        splitter(B, m, -bw / 2, bw / 2, 0.0, -1, 0.0, LT, rng)
+        a = rng.uniform(0, 2 * math.pi); Rx = np.array([[1, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])                # flach hinlegen
+        Ry = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+        B.xform(({}, 0), Ry @ Rx, (0, 0, 0))
+        lo, hi = bounds(B); cx = rng.uniform(-0.45 - lo[0], 0.45 - hi[0]) if hi[0] - lo[0] < 0.9 else -(lo[0] + hi[0]) / 2
+        cz = float(np.clip(zc + rng.uniform(-0.25, 0.25), -0.45 - lo[2], 0.45 - hi[2])); B.xform(({}, 0), None, (cx, -lo[1] + 0.001, cz))
+        from p46_stahltuer_alt import merge
+        merge(M, B)
 
 
 def feld(M, m, xa, xb, zust, rng, plan):
@@ -152,7 +189,7 @@ def feld(M, m, xa, xb, zust, rng, plan):
     n = max(1, int(round((xb - xa) / 0.125))); pitch = (xb - xa) / n
     for k in range(n):
         xc = xa + pitch * (k + 0.5) + rng.normal(0, 0.006); bw = rng.uniform(0.078, 0.092)
-        top = rng.uniform(0.9, 0.935); y0 = rng.uniform(0.03, 0.06); ang = math.radians(float(np.clip(rng.normal(0, 0.8), -1.4, 1.4)))
+        top = rng.uniform(0.9, 0.935); y0 = rng.uniform(0.03, 0.06); ang = math.radians(float(np.clip(rng.normal(0, 0.4), -0.6, 0.6)))
         p = plan.get(k)
         if p == "fehlt":                                                 # Latte weg: nur Nagellöcher/Stummel am unteren Riegel
             if rng.random() < 0.6: latte_bauen(M, m, xc, y0, RY[0] + 0.06, bw, rng, bruch=RY[0] + 0.06)
@@ -161,7 +198,8 @@ def feld(M, m, xa, xb, zust, rng, plan):
         if p == "haengt":                                                # oberer Nagel raus: Latte dreht um den unteren Nagel
             a = math.radians(rng.uniform(9, 14)) * (1 if rng.random() < 0.5 else -1)
             latte_bauen(M, m, xc, y0 + 0.04, top, bw, rng, py=RY[0], ang=a, z=LT + 0.003); continue   # vor den Nachbarn (haengt vorn am Nagel)
-        if p == "schief": ang = math.radians(rng.uniform(1.6, 2.2)) * (1 if rng.random() < 0.5 else -1)
+        if p == "schief":                                                # schiefe Latte vor den Nachbarn, nie in sie hinein
+            latte_bauen(M, m, xc, y0, top, bw, rng, ang=math.radians(rng.uniform(1.2, 1.6)) * (1 if rng.random() < 0.5 else -1), z=0.003); continue
         latte_bauen(M, m, xc, y0, top, bw, rng, ang=ang)
 
 
@@ -234,6 +272,8 @@ def baue(form, lage, zust, out, grund=False):
         lo, hi = bounds(M); M.xform(mk, None, (0, max(0.0, -lo[1]), 0))
         if form != "ecke": M.cols[:] = [("box", (-0.5, 0.5, 0.0, 0.85, -0.5, 0.5))]
         extras["zustand_info"] = "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+    if zust == "zerstoert": bruchstuecke(M, m, int(rng.integers(2, 4)), rng, (-s * 0.27) if abs(zf) < 0.01 else float(np.clip(zf + s * 0.72, -0.3, 0.3)))
+    elif zust == "beschaedigt": bruchstuecke(M, m, 1, rng, 0.2 if zf <= 0 else -0.2)
     if zust in ("beschaedigt", "zerstoert"): M.einpassen((-0.5, 0.0, -0.5), (0.5, 1.0, 0.5), rand=-0.01)
     return write_glb(os.path.join(out, nm + ".glb"), nm, M, extras=extras)
 
