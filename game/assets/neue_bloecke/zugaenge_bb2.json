@@ -134726,6 +134726,1247 @@
    "funktion": "statisch",
    "clips": [],
    "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, Glas zerbrochen, Scherben am Boden"
+  },
+  "ls_block_garagentor_schwingtor_3x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_hinten.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_hinten_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    0.966
+   ],
+   "unterkante_y": 0.005,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Hebel gebrochen, Torblatt verkantet und einen Spalt aufgeschwungen, unten verbeult"
+  },
+  "ls_block_garagentor_schwingtor_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_mitte.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_mitte_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    0.966
+   ],
+   "unterkante_y": 0.005,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Hebel gebrochen, Torblatt verkantet und einen Spalt aufgeschwungen, unten verbeult"
+  },
+  "ls_block_garagentor_schwingtor_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_vorn.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_vorn_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    3.0,
+    2.0,
+    0.925
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.0,
+   "oeffnet": "schwingen_nach_aussen",
+   "schwenkraum_m": 1.141,
+   "schwenkraum_aussen_m": 0.641,
+   "knoten_bewegt": [
+    "blatt",
+    "hebel_l",
+    "hebel_r"
+   ]
+  },
+  "ls_block_garagentor_schwingtor_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_schwingtor_3x2_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    1
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    0.925
+   ],
+   "unterkante_y": 0.005,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "schwingtor",
+   "bauart": "garagentor_schwingtor",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.008,
+    1.78
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.882
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "linker Hebel gebrochen, Torblatt verkantet und einen Spalt aufgeschwungen, unten verbeult"
+  },
+  "ls_block_garagentor_sektional_3x2": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_hinten.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_hinten_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_hinten_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_hinten_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_3x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_mitte.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_mitte_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_mitte_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_mitte_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"
+  },
+  "ls_block_garagentor_sektional_3x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_vorn.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_vorn_beschaedigt.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_vorn_verwittert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    3.0,
+    2.009,
+    2.156
+   ],
+   "unterkante_y": -0.008,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 3.2,
+   "oeffnet": "sektional_schiene",
+   "schwenkraum_m": 0.0,
+   "knoten_bewegt": [
+    "blatt",
+    "sektion_2",
+    "sektion_3",
+    "sektion_4"
+   ]
+  },
+  "ls_block_garagentor_sektional_3x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/garagentor_alt/ls_block_garagentor_sektional_3x2_vorn_zerstoert.glb",
+   "raster": [
+    3,
+    2,
+    3
+   ],
+   "masse_m": [
+    2.99,
+    1.99,
+    2.156
+   ],
+   "unterkante_y": 0.005,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "sektional",
+   "bauart": "garagentor_sektional",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    3.0,
+    2.004,
+    2.2
+   ],
+   "oeffnung_licht": [
+    2.8,
+    1.9
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "quellen": [
+    "Poly Haven CC0: metal_plate_02, rust_coarse_01; Sprenkel/Laeufer eigen gezeichnet"
+   ],
+   "textur_quelle": "fab-angeglichen:metal_plate_02 (Grundlack, Original mat_torblatt_* ohne CC0-Beleg) + eigenes Torbild (Rostsprenkel/Laeufer wie alt) + cc0:rust_coarse_01 (Rostflaechen zerstoert); Zarge/Beschlaege fab-angeglichen:metal_plate_02",
+   "hinweis_tiefe": "Laufschienen innen unter der Decke (wie alt T 2,20), Torblatt liegt offen waagerecht",
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "verklemmt 45 cm offen, untere Sektion links aus der Schiene gerissen und schief, verbeult, Fenster zerbrochen"
   }
  }
 }
