@@ -123881,6 +123881,3396 @@
    "braucht_strom": false,
    "strom_fallback": "keiner",
    "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.144,
+    1.993,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.179,
+    1.993,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.144,
+    1.993,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.198,
+    1.993,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.572,
+    1.993,
+    0.572
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.608,
+    1.993,
+    0.572
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.572,
+    1.993,
+    0.572
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.572,
+    1.999,
+    0.696
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.994
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.994
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.994
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.002,
+    0.994
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.144,
+    2.523,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.179,
+    2.523,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.144,
+    2.523,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.189,
+    2.523,
+    0.181
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.572,
+    2.523,
+    0.572
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.607,
+    2.523,
+    0.608
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.572,
+    2.523,
+    0.572
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.572,
+    2.529,
+    0.738
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.994
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.994
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.994
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ecke_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ecke_1x3_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.532,
+    0.994
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.0,
+    0.34
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.997,
+    0.274
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    1.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.0,
+    0.34
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.529,
+    0.401
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.526,
+    0.316
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.523,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_ende_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_ende_1x3_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.148,
+    2.529,
+    0.401
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_hinten.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_hinten_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.0,
+    0.36
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_mitte.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.186
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_mitte_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.997,
+    0.347
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_vorn.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_vorn_verwittert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x2_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    2,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.0,
+    0.34
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_hinten.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.18
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_hinten_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.529,
+    0.415
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_mitte.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_mitte_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.526,
+    0.39
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_vorn.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_vorn_verwittert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_1x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_1x3_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    3,
+    1
+   ],
+   "masse_m": [
+    0.994,
+    2.529,
+    0.401
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_hinten.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.179
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_hinten_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.0,
+    0.36
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_mitte.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.186
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_mitte_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.997,
+    0.371
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_vorn.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.167
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_vorn_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x2_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.0,
+    0.34
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_hinten.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.18
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.529,
+    0.415
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_mitte.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.186
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.526,
+    0.407
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_vorn.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.167
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_gerade_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_gerade_2x3_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.529,
+    0.401
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_hinten.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_hinten_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.002,
+    0.399
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": []
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_mitte.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_mitte_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.999,
+    0.666
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": []
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_vorn.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "aussen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "aussen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_vorn_verwittert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    1.993,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "aussen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x2_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x2_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    2,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.002,
+    0.412
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": []
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_hinten.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_hinten_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.532,
+    0.437
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "tor",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": []
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_mitte.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_mitte_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.15
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "innen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.529,
+    0.658
+   ],
+   "unterkante_y": -0.006,
+   "funktion": "statisch",
+   "form": "tor",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": []
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_vorn.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "heil",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "aussen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "aussen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_vorn_verwittert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.523,
+    0.144
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "animiert",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.2,
+   "aufschlag": "aussen",
+   "schwenkraum_m": 0.927
+  },
+  "ls_block_zaun_draht_kette_tor_2x3_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_draht_kette/ls_block_zaun_draht_kette_tor_2x3_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    3,
+    1
+   ],
+   "masse_m": [
+    1.994,
+    2.532,
+    0.437
+   ],
+   "unterkante_y": -0.009,
+   "funktion": "statisch",
+   "form": "tor",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "variante": "kette_verzinkt",
+   "familie": "zaun_draht_kette",
+   "textur_quelle": "cc0:modular_chainlink_fence (Poly Haven Scan-Bausatz)",
+   "quellen": [
+    "Poly Haven CC0: modular_chainlink_fence, rusty_metal_02"
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "clips": []
   }
  }
 }
