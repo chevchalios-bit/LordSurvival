@@ -236,6 +236,80 @@ def spritzer(rng, a, staerke):
     return a, np.clip(erde + kruste * 0.6, 0, 1)
 
 
+def spritzzone(rng, a, tiefe):
+    """Spritzwasserzone (Sockel und Schwelle, bis 29 cm): deutlich dunkler nach unten, nasse Flecken, heller Trockenrand."""
+    h, w = a.shape[:2]
+    Y = np.mgrid[0:h, 0:w][0].astype(np.float32) / h
+    a = a * (1 - tiefe * (0.14 + 0.26 * stufe(Y + 0.25 * (rauschen(rng, h, w, 120, 50) - 0.5), 0.15, 0.85)))[..., None]
+    fleck = stufe(rauschen(rng, h, w, 34, 26) * 0.7 + rauschen(rng, h, w, 9, 9) * 0.3, 0.56, 0.68)
+    a = mix(a, (26, 22, 15), fleck * 0.55 * tiefe)
+    salz = np.clip(1 - np.abs(Y - 0.14 - 0.30 * (rauschen(rng, h, w, 80, 40) - 0.5)) / 0.05, 0, 1) * stufe(rauschen(rng, h, w, 40, 20), 0.45, 0.75)
+    return mix(a, (156, 148, 130), salz * 0.45 * tiefe)
+
+
+FUSS_OBEN = 0.40                          # Fussrand-Bild reicht von y 0,29 bis 0,40
+
+
+def fussrand(art, zust):
+    """Unterkante der Haut ueber der Schwelle (1024 x 144 px = 1 x 0,11 m): Holz vergraut und aufgequollen, Blech Rostfuss."""
+    key = ("fussrand", art, zust)
+    if key in _BC: return _BC[key]
+    w, h = 1024, 144; rng = np.random.default_rng(zlib.crc32(("fussrand%s%s" % (art, zust)).encode()))
+    Y = np.mgrid[0:h, 0:w][0].astype(np.float32) / h                  # 0 oben, 1 unten
+    if art == "holz":
+        faser = rauschen(rng, h, w, 90, 2.4); stirn = rauschen(rng, h, w, 2.2, 22)
+        a = np.ones((h, w, 3), np.float32) * np.array((96, 90, 78), np.float32)
+        a *= (1 + 0.6 * (faser - 0.5) + 0.3 * (rauschen(rng, h, w, 60, 40) - 0.5))[..., None]
+        a = mix(a, (78, 62, 46), (1 - stufe(Y + 0.6 * (rauschen(rng, h, w, 60, 24) - 0.5), 0.15, 0.75)) * 0.92)     # laeuft ins braune Brett aus
+        riss = stufe(stirn, 0.74, 0.86) * stufe(Y + 0.4 * (rauschen(rng, h, w, 20, 20) - 0.5), 0.35, 0.80)         # aufgesprungenes Hirnholz unten
+        a = mix(a, (30, 24, 16), riss * 0.85)
+        nass = stufe(Y + 0.30 * (rauschen(rng, h, w, 50, 24) - 0.5), 0.66, 0.84)
+        a = mix(a, (38, 32, 22), nass * 0.7)
+        a = mix(a, (64, 72, 40), stufe(rauschen(rng, h, w, 40, 18), 0.64, 0.78) * stufe(Y, 0.45, 0.85) * 0.6)
+        hoehe = faser * 1.6 - riss * 2.5; rough = 0.86 - 0.2 * nass; metal = np.zeros((h, w))
+    else:
+        r1 = rauschen(rng, h, w, 6, 6); r2 = rauschen(rng, h, w, 34, 24)
+        a = np.ones((h, w, 3), np.float32) * np.array((86, 48, 28), np.float32)
+        a = mix(a, (52, 30, 20), stufe(r2, 0.42, 0.66)); a = mix(a, (124, 74, 38), stufe(r1, 0.62, 0.82) * 0.6)
+        a *= (0.8 + 0.4 * rauschen(rng, h, w, 2.5, 2.5))[..., None]
+        blank = (1 - stufe(Y + 0.7 * (r2 - 0.5) + 0.35 * (r1 - 0.5), 0.15, 0.68))                                  # oben noch Zink mit Rostpunkten
+        a = mix(a, (84, 95, 99), blank * 0.9)
+        loch = stufe(rauschen(rng, h, w, 11, 6), 0.74, 0.80) * stufe(Y, 0.62, 0.85)                                  # durchgerostet
+        a = mix(a, (18, 12, 8), loch * 0.95)
+        a = mix(a, (58, 44, 28), stufe(Y + 0.2 * (r2 - 0.5), 0.84, 0.92) * 0.8)
+        hoehe = r1 * 0.6 + r2 * 0.4 - loch * 2; rough = 0.55 + 0.35 * (1 - blank); metal = 0.5 * blank
+    m = mat_aus("ls_fussrand_%s_%s" % (art, zust), a, hoehe, np.clip(rough, 0, 1), metal, 0.8, np.full((h, w), AO_SOCKEL))
+    _BC[key] = m; return m
+
+
+def fuss_haut(m, art, zust, rng):
+    """Geometrie zum Fussrand: Holz = aufgequollene, ausgefranste Brettkante; Blech = Rostfuss auf der Welle. Oberkante unregelmaessig."""
+    mat = fussrand(art, zust)
+    n = 66 if art == "holz" else NW * 6
+    xs = np.linspace(-0.5, 0.5, n + 1)
+    welligkeit = lambda x, f, p: math.sin(x * f + p)
+    oben = [0.335 + 0.012 * welligkeit(x, 17, 1.0) + 0.008 * welligkeit(x, 41, 2.3) + float(rng.uniform(-0.003, 0.004 if art == "holz" else 0.007)) for x in xs]
+    if art == "holz":
+        unten = [0.2922 + float(rng.uniform(-0.0015, 0.004)) for x in xs]
+        dick = [float(rng.uniform(0.0008, 0.0022)) + 0.0012 * max(0.0, welligkeit(x, 23, 0.4)) for x in xs]
+        brettz = lambda y: 0.4995 - 0.0085 * (y - 2 * BH) / (BH + 0.014)          # Front des untersten Bretts
+        z = lambda i, y, d: min(brettz(y) + d, ZF - 0.0001)
+        for i in range(n):
+            a, b = xs[i], xs[i + 1]
+            ya, yb, oa, ob = unten[i], unten[i + 1], oben[i], oben[i + 1]
+            ma, mb = ya + (oa - ya) * 0.4, yb + (ob - yb) * 0.4
+            for p, q in (((ya, yb, 0.3, 0.3), (ma, mb, 1.0, 1.0)), ((ma, mb, 1.0, 1.0), (oa, ob, 0.15, 0.15))):      # unten gequollen, oben duenn auslaufend
+                m.quad(mat, (a, p[0], z(i, p[0], dick[i] * p[2])), (b, p[1], z(i + 1, p[1], dick[i + 1] * p[3])),
+                       (b, q[1], z(i + 1, q[1], dick[i + 1] * q[3])), (a, q[0], z(i, q[0], dick[i] * q[2])), hint=np.array((0, 0, 1.0)))
+            m.quad(mat, (a, ya, Z0 + 0.02), (b, yb, Z0 + 0.02), (b, yb, z(i + 1, yb, dick[i + 1] * 0.3)), (a, ya, z(i, ya, dick[i] * 0.3)), hint=np.array((0, -1.0, 0)))
+    else:
+        z = lambda x: min(welle(x) + 0.0008, ZF - 0.0003)
+        for i in range(n):
+            a, b = float(xs[i]), float(xs[i + 1])
+            q = [(a, 0.296), (b, 0.296), (b, oben[i + 1]), (a, oben[i])]
+            m._add(mat, [np.array((x, y, z(x))) for x, y in q], [welle_n(x) for x, y in q], [(x, -y) for x, y in q])
+
+
 def schwelle(art, zust):
     """Fussabschluss 1 x 0,07 m (1024 x 96 px): Holz = Schwellbalken, Blech = verzinktes Fussprofil; beides nass, mit Spritzern."""
     key = ("schwelle", art, zust)
@@ -255,6 +329,7 @@ def schwelle(art, zust):
         a = mix(a, (92, 52, 32), rost * 0.9)
         hoehe = blume * 0.3 + rost; rough = 0.45 + 0.4 * rost; metal = 0.6 * (1 - rost)
     a, erde = spritzer(rng, a, 1.0 if alt else 0.7)
+    a = spritzzone(rng, a, 0.75)
     m = mat_aus("ls_schwelle_%s_%s" % (art, zust), a, hoehe + erde * 1.5, np.clip(rough + 0.15 * erde, 0, 1), metal * (1 - erde), 0.8, np.full((h, w), AO_SOCKEL))
     _BC[key] = m; return m
 
@@ -274,6 +349,12 @@ def beton(zust):
     hoehe = rauschen(rng, h, w, 6, 6) * 0.8 - poren * 1.6
     a, erde = spritzer(rng, a, 0.62 if zust == "heil" else 1.0)
     hoehe = hoehe + erde * 1.4; nass = np.maximum(nass, erde * 0.6)
+    a = spritzzone(rng, a, 1.0)
+    # Schmutzkante ganz unten: angetrocknete Erde mit unruhiger Oberkante und hellen Kruemeln
+    kante = stufe(Y / h + 0.20 * (rauschen(rng, h, w, 45, 30) - 0.5) + 0.07 * (rauschen(rng, h, w, 8, 8) - 0.5), 0.78, 0.82)
+    krume = stufe(rauschen(rng, h, w, 4, 4), 0.68, 0.80)
+    a = mix(a, (46, 34, 21), kante * 0.95); a = mix(a, (122, 104, 76), kante * krume * 0.7)
+    hoehe = hoehe + kante * (1.6 + 2.0 * krume); nass = np.maximum(nass, kante)
     m = mat_aus("ls_sockelbeton_" + zust, a, hoehe, np.clip(0.86 + 0.1 * nass, 0, 1), np.zeros((h, w)), 0.9, np.full((h, w), AO_SOCKEL))
     _BC[zust] = m; return m
 
@@ -555,12 +636,14 @@ def abschluss(m, art, form, zust, rng):
             else:
                 kasten(m, schwelle(art, zust), -0.5, 0.5, 0.228, 0.284, Z0, ZF, ch=0.007)
                 kasten(m, zink(), -0.5, 0.5, 0.284, 0.292, Z0, ZF, ch=0.002)
+                fuss_haut(m, art, zust, rng)
             kasten(m, stahl(), -0.5, 0.5, 0.222, 0.228, Z0, 0.492, ch=0.0)
         else:                                                         # Fussblech: Schenkel mit Tropfkante ueber dem Sockel
             x1_ = 0.14 if zust == "zerstoert" else 0.5
             kasten(m, schwelle(art, zust), -0.5, x1_, 0.214, 0.29, 0.4945, 0.498, ch=0.0)
             kasten(m, schwelle(art, zust), -0.5, x1_, 0.214, 0.224, 0.498, ZF, ch=0.001)
             kasten(m, schwelle(art, zust), -0.5, x1_, 0.29, 0.296, Z0, 0.498, ch=0.0)
+            if zust != "zerstoert": fuss_haut(m, art, zust, rng)
     if form == "ende":                                                # oberer Abschluss: Abdeckblech mit Tropfkante
         if zust != "zerstoert": kasten(m, zink(), -0.5, 0.5, 0.945, 1.0, Z0, 0.478, ch=0.0)
         kasten(m, zink(), -0.5, 0.5, 0.988, 1.0, 0.478, ZF, ch=0.003); kasten(m, zink(), -0.5, 0.5, 0.945, 0.99, 0.4975, ZF, ch=0.0)
@@ -716,8 +799,8 @@ def atlas(name, meshes):
     for m in meshes:
         for mt in m.prims: mats[mt.name] = mt
     art_von = lambda n: ("brett" if n.startswith("ls_brett_") else "flick" if n.startswith("ls_wellblech_flick") else "blech" if n.startswith("ls_wellblech_")
-                         else "beton" if n.startswith("ls_sockelbeton") else "schwelle" if n.startswith("ls_schwelle") else "flach")
-    hoehe = {"brett": 144, "blech": 1024, "flick": 460, "beton": 256, "schwelle": 96}
+                         else "beton" if n.startswith("ls_sockelbeton") else "schwelle" if n.startswith("ls_schwelle") else "fussrand" if n.startswith("ls_fussrand") else "flach")
+    hoehe = {"brett": 144, "blech": 1024, "flick": 460, "beton": 256, "schwelle": 96, "fussrand": 144}
     lage = {}; y = 0; flach_n = 0; reihen = []
     for n in sorted(mats):
         a = art_von(n)
@@ -749,7 +832,8 @@ def atlas(name, meshes):
             for (u, v), P in zip(d["T"], d["P"]):
                 if a == "flach":          # einfarbiger Streifen ueber die ganze Breite: u laeuft mit (keine Nullflaechen in der UV)
                     T.append((P[0] + P[1] + P[2], (e[1] + 32 + 24 * math.sin(7.0 * (P[1] - P[2] + P[0]))) / H)); continue
-                if a == "schwelle": u, v = P[0] + P[2], (0.296 - P[1]) / 0.082
+                if a == "fussrand": u, v = P[0] + P[2], (FUSS_OBEN - P[1]) / (FUSS_OBEN - 0.29)
+                elif a == "schwelle": u, v = P[0] + P[2], (0.296 - P[1]) / 0.082
                 elif a == "beton": u, v = P[0] + P[2], 1.0 - P[1] / 0.236          # 1 Bild je Meter, ganze Sockelhoehe
                 else:
                     if v < 0 or (a != "brett" and v <= 0): v += 1.0

@@ -585,3 +585,13 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. `p53_treppe_muster.py`; 
 - Stufenraster unverändert: 1 Block hoch auf 1 Block Länge, 5 Stufen 20/20 (MASSSTAB: 3 bis 6).
 - `vorab_pruefung.py`: 0 Fehler, 4 Hinweise (Zustände). Nichts in Godot geprüft.
 - Offen: die grossen Ausbrüche lesen sich in der Vorschau noch flach; das Schalungsbild wirkt unten körnig; `massiv` und `sockel` unterscheiden sich nur in Seiten und Rücken (ob beide gebraucht werden, ist offen). Alte, nicht mehr benutzte Texturen liegen noch in `treppe_muster_glb/tex`.
+
+## Dünne Wandsets, Sockelblock: Spritzzone und Fuss deutlicher (17.12., Master v19 Kap. 04d/13d)
+
+Weiter nur Muster, **nicht im Spielindex**, keine Note. `p47_wandset_duenn_muster.py`; Bild `bilder_prio_a/wandset_sockel.jpg` ALT/NEU (Blender ohne Spiel-Shader, **kein Spielbild**).
+- Sockelbeton und Schwelle (0 bis 29 cm): nach unten deutlich dunkler, nasse Flecken, heller Trockenrand; am Boden eine dunkle Schmutzkante mit Krümeln (nur Textur).
+- Holz: eigene Geometrie als vergraute, unten aufgequollene Brettkante (bis etwa 34 cm) mit Hirnholzrissen und Grün.
+- Wellblech: Rostfuss auf der Welle (bis etwa 34 cm), oben in Zink auslaufend, kleine Durchrostungen.
+- Beide Teile tragen die Sockel-Klasse (AO 0,7), damit `wandduenn.gdshader` ihr Bild nimmt und nicht durch das Weltmuster ersetzt. In Godot nicht geprüft.
+- Ende und Giebel rechts teilen den Atlas und wurden mitgeschrieben (Geometrie gleich). `vorab_pruefung.py`: 0 Fehler, 31 Hinweise (vorher 30, die zusätzliche nicht einzeln geprüft).
+- Offen: die Brettkante liest sich noch als aufgesetzter Streifen; `voll` direkt auf dem Boden hat weiter keinen Fussabschluss. Alte, nicht mehr benutzte Texturen liegen noch in `wandset_muster_glb/tex`.
