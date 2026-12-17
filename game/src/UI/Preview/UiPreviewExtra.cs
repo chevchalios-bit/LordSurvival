@@ -34,6 +34,7 @@ public partial class UiPreview
         ("tod", () => FakeDeath()),
         ("formen", () => new ShapeMenu(new FakeShapes { Owner = this })),
         ("charakter", () => new CharacterWindow(_host, new FakeChar())),
+        ("charakter_voll", () => new CharacterWindow(_host, new FakeChar { Full = true })),   // Platzhalter-Gegenstände auf allen Plätzen (Kleidung gibt es erst mit Kapitel 06)
         ("fertigkeiten", () => new SkillsWindow(FakeSkills(true))),
         ("fertigkeiten_heute", () => new SkillsWindow(FakeSkills(false))),
     };
@@ -60,23 +61,52 @@ public partial class UiPreview
 
     private sealed class FakeChar : ICharacterHost
     {
+        public bool Full;
         public string Name => "Lord";
         public int Level => 0;
         public float XpFrac => 0;
         public string XpText => "";
-        public IReadOnlyList<EquipSlotView> Slots { get; } = new EquipSlotView[]
+        public IReadOnlyList<EquipSlotView> Clothes => Full ? FullClothes : EmptyClothes;
+        private static readonly EquipSlotView[] FullClothes =
         {
-            new("Kopf", "hut", Hint: "Kleidung kommt mit Kapitel 06"), new("Augen", "brille"), new("Oberkörper", "jacke"), new("Hände", "handschuh"), new("Rucksack", "rucksack", "rucksack", 2, 0.9f),
-            new("Unterhemd", "hemd"), new("Weste", "weste"), new("Beine", "hose"), new("Füße", "schuh"), new("Uhr", "uhr"),
+            new("Kopf", "hut", "blech", 3, 0.9f), new("Maske", "brille", "stoff", 2, 0.8f), new("Brust", "weste", "stoff", 4, 0.88f), new("Gürtel", "sack", "seil", 2, 0.7f), new("Hose", "hose", "stoff", 3, 0.95f), new("Schuhe", "schuh", "brett", 2, 0.5f),
         };
-        public IReadOnlyList<(string icon, string name, string value)> Protection { get; } = new[] { ("schild", "Rüstung", "0"), ("feuer", "Hitze", "±0 °C"), ("tropfen", "Kälte", "±0 °C"), ("zahn", "Biss", "0 %") };
-        public IReadOnlyList<(string name, string value, Color? color)> Stats { get; } = new (string, string, Color?)[]
+        private static readonly EquipSlotView[] EmptyClothes = 
         {
-            ("Gesundheit", "58 / 85", new Color("d06a5a")), ("Ausdauer", "72 / 100", null), ("Nahrung", "46 %", UiStyle.Good), ("Wasser", "18 %", new Color("6aa0d0")),
-            ("Infektion", "23 %", UiStyle.Bad), ("Traglast", "30,8 / 32 kg", UiStyle.Gold), ("Lauftempo", "100 %", null),
-            ("Besiegt", "64 Befallene", null), ("Überlebt", "13 Tage 22 h", null), ("Tode", "2", null),
+            new("Kopf", "hut", Hint: "Kleidung kommt mit Kapitel 06"), new("Maske", "brille"), new("Brust", "weste"), new("Gürtel", "sack"), new("Hose", "hose"), new("Schuhe", "schuh"),
         };
-        public IReadOnlyList<(string text, Color color)> Effects { get; } = new[] { ("Blutung · bis Verband", new Color("d06a5a")), ("Verstauchung · 3 min", new Color("e07a6a")), ("Infektion 23 %", new Color("c9d06a")) };
+        public IReadOnlyList<EquipSlotView> Weapons => Full ? FullWeapons : EmptyWeapons;
+        private static readonly EquipSlotView[] FullWeapons =
+        {
+            new("Hauptwaffe", "sturmgewehr", "vorschlaghammer", 4, 0.7f), new("Zweitwaffe", "flinte", "rohr", 3, 0.8f), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
+        };
+        private static readonly EquipSlotView[] EmptyWeapons = 
+        {
+            new("Hauptwaffe", "sturmgewehr"), new("Zweitwaffe", "flinte"), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
+        };
+        public IReadOnlyList<EquipSlotView> Quick { get; } = new EquipSlotView[]
+        {
+            new("Platz 6", "stern"), new("Platz 7", "tropfen", "wasser", 0, -1), new("Platz 8", "dose", "konserve"), new("Platz 9", "verband", "verband"), new("Platz 0", "stern"),
+        };
+        public IReadOnlyList<MagView> Mags { get; } = new MagView[] { new("munition_9x18", 8, 8), new("munition_9x18", 5, 8), new("munition_9x18", 0, 8), new(null, 0, 8) };
+        public IReadOnlyList<EquipSlotView> Bags => Full ? FullBags : EmptyBags;
+        private static readonly EquipSlotView[] FullBags =
+        {
+            new("Rucksack", "rucksack", "schlafsack", 2, 0.9f), new("Weste", "weste", "stoff", 3, 0.88f), new("Gürteltasche", "sack", "seil", 3, 0.9f), new("Schulter", "sack"), new("Medizin", "verband", "verband", 2, 1f),
+        };
+        private static readonly EquipSlotView[] EmptyBags = 
+        {
+            new("Rucksack", "rucksack"), new("Weste", "weste"), new("Gürteltasche", "sack"), new("Schulter", "sack"), new("Medizin", "verband"),
+        };
+        public IReadOnlyList<BarView> Protection { get; } = new BarView[]
+        {
+            new("Rüstungsschutz", "61 %", 0.61f, UiStyle.Gold), new("Kälteschutz", "–", 0, UiStyle.Accent), new("Hitzeschutz", "–", 0, UiStyle.Warn), new("Körpertemperatur", "–", 0.5f, UiStyle.Good), new("Außentemperatur", "–", 0.35f, UiStyle.Faint),
+        };
+        public IReadOnlyList<BarView> Vitals { get; } = new BarView[]
+        {
+            new("Gesundheit", "58 / 85", 0.68f, new Color("d06a5a")), new("Ausdauer", "72 / 100", 0.72f, new Color("6aa0d0")), new("Sättigung", "46 %", 0.46f, UiStyle.Gold), new("Wasser", "18 %", 0.18f, new Color("6aa0d0")), new("Traglast", "30,8 / 32 kg", 0.96f, UiStyle.Gold),
+        };
+        public IReadOnlyList<(string text, Color color)> Effects { get; } = new[] { ("Blutung · bis Verband", new Color("d06a5a")), ("Infektion 23 %", new Color("c9d06a")) };
         public string Wear(InvEntry e, int slot) => "Kleidung kommt später.";
         public string Unequip(int slot) => "Der Rucksack bleibt.";
     }

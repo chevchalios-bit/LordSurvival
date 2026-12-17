@@ -19,7 +19,7 @@ public static class UiStyle
     public static readonly Color PanelHead = new(0.16f, 0.21f, 0.24f, 0.97f);
     public static readonly Color PanelBorder = new("435866");
     public static readonly Color SlotBg = new("27333b");
-    public static readonly Color SlotBorder = new(0.36f, 0.44f, 0.49f, 0.45f);
+    public static readonly Color SlotBorder = new("78909d");   // Bild-QS 17.12.: Slotrand mind. 3:1 zur Fläche
     public static readonly Color Well = new("1b252c");
     public static readonly Color Button = new("2e3c45");
     public static readonly Color ButtonBorder = new("51666f");
@@ -122,6 +122,22 @@ public static class UiStyle
                 img.SetPixel(x, y, (x + y) % 8 < 2 ? new Color(1, 1, 1, 0.035f) : new Color(0, 0, 0, 0));
             return _hatch = ImageTexture.CreateFromImage(img);
         }
+    }
+
+    private static GradientTexture2D _glow;
+    /// <summary>Weicher Lichtfleck (Mitte hell, Rand transparent) für Fächer mit Qualitätsfarbe; wird nur getönt, nie neu gebaut.</summary>
+    public static Texture2D Glow => _glow ??= new GradientTexture2D
+    {
+        Fill = GradientTexture2D.FillEnum.Radial, FillFrom = new Vector2(0.5f, 0.55f), FillTo = new Vector2(1f, 0.55f), Width = 64, Height = 64,
+        Gradient = new Gradient { Colors = new[] { new Color(1, 1, 1, 0.55f), new Color(1, 1, 1, 0f) }, Offsets = new[] { 0f, 1f } },
+    };
+
+    /// <summary>Kopfleiste der Fenster: dunkle Schiefertafel mit türkisem Strich unten.</summary>
+    public static StyleBoxFlat HeadBox()
+    {
+        var sb = Box(PanelHead, PanelBorder, 1, 2, 8);
+        sb.BorderWidthBottom = 3; sb.BorderColor = Accent;
+        return sb;
     }
 
     public static StyleBoxFlat Box(Color bg, Color border, int borderWidth = 1, int radius = 3, int pad = 0)
