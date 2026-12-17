@@ -51,6 +51,9 @@ def holzbild(st, pf=False):
     ziel = np.array([(96, 70, 55), (120, 116, 108), (110, 106, 99)][st], np.float32) * (0.82 if pf else 1.0)
     gain = ziel / a.reshape(-1, 3).mean(0)
     col = 0.55 * a * gain + 0.45 * ziel * lum[..., None]                 # Scan-Chroma halb behalten, Ton/Helligkeit wie alt
+    sat = (a.max(2) - a.min(2)) / np.maximum(a.max(2), 1)               # Scan-Naegel (hell, ungesaettigt) dunkel matt rostbraun statt blau glaenzend
+    nagel = np.clip((a.mean(2) - 55) / 25, 0, 1) * np.clip((0.3 - sat) / 0.12, 0, 1)
+    nagel = np.asarray(Image.fromarray((nagel * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.5)), np.float32)[..., None] / 255
     rng = np.random.default_rng(zlib.crc32(("p70holz%d%d" % (st, pf)).encode()))
     def rausch(c):
         return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
@@ -66,10 +69,13 @@ def holzbild(st, pf=False):
     for _ in range(int((10 + 25 * st) * (N / 1024) ** 2)):              # ausgewaschene Stellen
         x, y, r = rng.uniform(0, N), rng.uniform(0, N), rng.uniform(6, 18) * s
         d.ellipse((x - r * 0.5, y - r * 2, x + r * 0.5, y + r * 2), fill=(140, 128, 112, int(rng.uniform(20, 50 + 20 * st))))
+    nk = np.array([(58, 50, 44), (66, 46, 34), (70, 46, 32)][st], np.float32) * (0.85 + 0.3 * lum[..., None])
+    col = col * (1 - nagel) + nk * nagel
     c = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).convert("RGBA")
     c = Image.alpha_composite(c, lay.filter(ImageFilter.GaussianBlur(0.7 * s))).convert("RGB")
     rough = np.asarray(arm.resize((N, N)), np.uint8).copy(); rough[..., 2] = 0
     rough[..., 1] = np.clip(rough[..., 1].astype(int) + 15 + 20 * st, 0, 255)
+    rough[..., 1] = np.maximum(rough[..., 1], (nagel[..., 0] * 215).astype(np.uint8))
     m = Mat("ls_zauntor_holz_%s%d" % ("pf" if pf else "", st), "x",
             custom=(PH._jpg(c, N, 90), PH._jpg(nm.resize((N, N)), N, 90), PH._jpg(Image.fromarray(rough), N, 88)),
             metal=1.0, rough=1.0, uv=1.0 / (KP if pf else K))
