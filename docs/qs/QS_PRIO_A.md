@@ -217,3 +217,7 @@ Deutlich mehr als vorher (Sockelreihe heil: Faktor 4 bis 30), Grenze 8000 eingeh
 - `spalt_pruefung.py` / `uv_pruefung.py` nicht gelaufen: sie brechen bei GLBs mit ausgelagerten Bildern ab (auch auf dem alten Stand).
 - Nichts in Godot geprueft (Import, Aussehen des Bruchmaterials unter Spiellicht, Tests). Kein Echtfoto, kein 7-Days-Vergleich.
 - Ausbruchraender im Raster 1/64 m stellenweise treppig.
+
+## Nachbesserung 1: Lack-Abplatzer Holzfenster kantig (17.12., Master v19 Kap. 04d/13d)
+
+`p46_fenster_muster.py`, `abplatzer()`: statt gezackter Ellipsen kantige Schollen laengs der Faser (gerade Laengsseiten, schraeg gebrochene oder gesplitterte Enden, teils versetzt aneinander). Geometrie und Dreiecke unveraendert, nur das Lackbild der 6 Holzfenster-Muster. Bild `bilder_prio_a/fenster_muster.jpg` oben "vorher / jetzt" (Blender, **kein Spielbild**). `vorab_pruefung.py`: 0 Fehler, 32 Hinweise wie vorher. Auf 5 m ist der Unterschied kaum zu sehen; Abdeckung am sichtbaren senkrechten Rahmenholz jetzt geringer als vorher (zufaellige Lage). Nicht in Godot geprueft.

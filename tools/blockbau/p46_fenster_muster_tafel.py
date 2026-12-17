@@ -106,11 +106,10 @@ def main():
     vor = []
     if len(RUNDE2) > 0:                  # Vorher/Nachher gegen den Stand der letzten Runde (Pfad zur alten p46-Datei)
         import importlib.util
+        F.mats, F.fluegel = N._mats0, N._fluegel0             # die alte Datei setzt auf den unveraenderten p22-Funktionen auf
         sp = importlib.util.spec_from_file_location("p46_vorher", RUNDE2); R2 = importlib.util.module_from_spec(sp); sp.loader.exec_module(R2)
-        g2 = szene("r2_gard", [R2.bauen("pvc", "einfluegel", 2)], True, (0,)); h2 = szene("r2_holz", [R2.bauen("holz", "sprossen", 1)], True, (0,))
-        g3 = szene("r3_gard", [N.bauen("pvc", "einfluegel", 2)], True, (0,)); h3 = szene("r3_holz", [N.bauen("holz", "sprossen", 1)], True, (0,))
-        vor = [("Gardine nah: Runde 2 / Runde 3", g2, g3, ("RUNDE 2", "RUNDE 3"), "-0.02,1.50,0.0,-6,4,1.05,42"),
-               ("Holzlack nah: Runde 2 / Runde 3", h2, h3, ("RUNDE 2", "RUNDE 3"), "-0.24,1.22,0.05,18,14,0.65,40")]
+        h2 = szene("r2_holz", [R2.bauen("holz", "sprossen", 1)], True, (0,)); h3 = szene("r3_holz", [N.bauen("holz", "sprossen", 1)], True, (0,))
+        vor = [("Holzlack nah: rundliche / kantige Abplatzer", h2, h3, ("VORHER", "JETZT"), "-0.24,1.22,0.05,18,14,0.65,40")]
     reihen = tuple(vor) + (("nah: PVC einflügelig (A)", a, n, AN, "-2,1.38,0.2,22,14,2.0,42"),
               ("nah: PVC _v2, Gardinenrest + Aufkleber (ALT = gleiches Fenster wie A)", a, n, AN, "0,1.42,0.1,-12,9,1.7,42"),
               ("nah: Holz Sprossen", a, n, AN, "2,1.38,0.2,20,14,2.0,42"),
@@ -136,7 +135,7 @@ def main():
         print("20 m %s: Fensterzelle Mittel %.0f, P90 %.0f; Klinker Mittel %.0f, P90 %.0f" % (seite, np.mean(zellen), np.mean(rahmen), np.mean([w[0] for w in wand]), np.mean([w[1] for w in wand])))
     fett = ImageFont.truetype("arialbd.ttf", 22); normal = ImageFont.truetype("arial.ttf", 19)
     C_ = Image.new("RGB", (800, 76 + len(teile) * 640 + 34 * len(reihen)), (20, 20, 20)); d = ImageDraw.Draw(C_)
-    d.text((12, 8), "Fenster-MUSTER heil, 1x1 Block, Lage _mitte, Runde 3, 17.12. (p46)", font=fett, fill=(255, 255, 255))
+    d.text((12, 8), "Fenster-MUSTER heil, 1x1 Block, Lage _mitte, Runde 4, 17.12. (p46)", font=fett, fill=(255, 255, 255))
     d.text((12, 40), "Vorschau Blender Cycles mit nachgestellten Spiel-Materialien, KEIN Spielbild", font=normal, fill=(255, 220, 80))
     y = 76
     for i, t in enumerate(teile):

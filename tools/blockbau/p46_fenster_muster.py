@@ -74,19 +74,31 @@ def pvc(farbe, richtung):
 
 
 def abplatzer(rng, n):
-    """Lack-Abplatzer (1 px = 1 mm): laengliche, gezackte Stuecke laengs der Faser, teils in Gruppen; harte Kante."""
-    d = np.full((n, n), 9.0, np.float32)
-    for _ in range(140):
+    """Lack-Abplatzer (1 px = 1 mm): kantige Schollen laengs der Faser (u), teils versetzt aneinander; Laengsseiten gerade, Enden
+    schraeg gebrochen oder gesplittert; harte Kante, kachelbar."""
+    im = Image.new("L", (n, n), 0); d = ImageDraw.Draw(im)
+    for _ in range(165):
         cx, cy = rng.uniform(0, n), rng.uniform(0, n)
         for j in range(int(rng.integers(1, 4))):
-            a = rng.uniform(5, 26) / (1 + j * 0.6); b = a * rng.uniform(0.22, 0.5) + 1.5
-            x = cx + rng.normal(0, 16) * (j > 0); y = cy + rng.normal(0, 6) * (j > 0)
-            r = int(a * 2) + 4
-            ix = (np.arange(-r, r) + int(x)) % n; iy = (np.arange(-r, r) + int(y)) % n
-            q = np.hypot((np.arange(-r, r) / a)[None, :], (np.arange(-r, r) / b)[:, None]).astype(np.float32)
-            d[np.ix_(iy, ix)] = np.minimum(d[np.ix_(iy, ix)], q)
-    zacken = (F._noise(rng, n, 190) - 0.5) * 1.3 + (F._noise(rng, n, 75) - 0.5) * 0.9
-    return (d + zacken < 1.0).astype(np.float32)
+            L = rng.uniform(11, 54) / (1 + j * 0.45); h = L * rng.uniform(0.16, 0.34) + 3.0
+            x = cx + rng.uniform(-0.45, 0.45) * L * (j > 0); y = cy + (h * 0.75 * (1 if j == 1 else -1) if j else 0.0)
+            neig = rng.uniform(-0.04, 0.04)                                          # Faser fast waagerecht
+            def ende(sx):                                                            # ein Ende: schraeger Bruch oder spitzer Splitter
+                oben = (sx * L / 2 + rng.uniform(-0.22, 0.22) * L, -h / 2 * rng.uniform(0.7, 1.0))
+                unten = (sx * L / 2 + rng.uniform(-0.22, 0.22) * L, h / 2 * rng.uniform(0.7, 1.0))
+                if rng.random() < 0.45:                                              # Splitter: Zacke laeuft laengs der Faser aus / Kerbe
+                    mitte = (sx * L / 2 + sx * rng.uniform(-0.28, 0.22) * L, rng.uniform(-0.2, 0.2) * h)
+                    return [oben, mitte, unten]
+                return [oben, unten]
+            pts = ende(1) + ende(-1)[::-1]
+            poly = [(x + px, y + py + neig * px) for px, py in pts]
+            for ox in (-n, 0, n):
+                for oy in (-n, 0, n): d.polygon([(px + ox, py + oy) for px, py in poly], fill=255)
+    m = np.asarray(im, np.float32) / 255.0
+    # nur feines Ausbrechen der Kante (1..2 px), die geraden Seiten bleiben
+    iy, ix = np.mgrid[0:n, 0:n]
+    dx = np.rint((F._noise(rng, n, 170) - 0.5) * 3.0).astype(int); dy = np.rint((F._noise(rng, n, 150) - 0.5) * 2.4).astype(int)
+    return (m[(iy + dy) % n, (ix + dx) % n] > 0.5).astype(np.float32)
 
 
 def holz(farbe, richtung):
