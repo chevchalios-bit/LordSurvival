@@ -496,3 +496,23 @@ Nur Muster, **nicht im Spielindex, nicht ausgerollt**, keine Note. Generator `to
 - Texturen: ambientCG Bricks097, Poly Haven concrete_wall_006 / concrete_layers_02 (alle CC0, schon im Projekt), Alterung selbst gerechnet.
 - Dreiecke 170 bis 654; Materialien 3 bis 5 je Block. `vorab_pruefung.py`: 0 Fehler, 6 Hinweise (Zustaende).
 - Offen: Rostfahnen bleiben auf dem Sturz selbst, nichts laeuft in die Fensterzelle darunter (dafuer waere ein Decal wie `ls_fahnen` noetig). Klinkersteine wirken noch plattenartig. Auflager ueber die Oeffnung hinaus gibt es nicht. Nichts in Godot geprueft.
+
+## Formvorlagen Treppe und Lueftungsgitter: Vorschlag (17.12., Master v19 Kap. 04d/13d) – nichts gebaut
+
+Aus `F:\blenderkit\top100` (nur gelesen, `--factory-startup --disable-autoexec`, Lizenz laut `_liste_lizenz.csv`). Bild `bilder_prio_a/treppe_vorlage.jpg` (Blender-Vorschau, **kein Spielbild**).
+
+| Vorlage | Lizenz | Masse | Nutzung |
+|---|---|---|---|
+| Stairs (Photoscanned), Nik Kottmann | cc_zero | 1,29 x 4,24 x 2,53 m, Steigung etwa 17/28 | Formvorlage; 62.735 Flaechen, als Block viel zu schwer, Graffiti nicht uebernehmen |
+| Air vent from old house 3D Scanned | **royalty_free** | 0,90 x 0,87 x 0,06 m | **nicht ins Repo** (weder Netz noch Textur noch Bild), nur die Idee "Ziergitter" |
+
+Ein cc_zero-Lueftungsgitter gibt es in der Liste nicht.
+
+**Vorschlag 1 – Familie `ls_block_treppe_massiv_<beton|stahlbeton|stein>`:** Massivtreppe mit seitlicher Wange und schraeger Unterseite (das Merkmal der Vorlage), 1 m breit, im Block-Raster.
+- Formen: Lauf 1:1 (4 Stufen 25/25, Haus innen, Regel "gerader Lauf 1:1"), Lauf 1:2 (2 Stufen 25/50 wie `trf_2`, aussen), Antritt, Austritt, Podest, Wange links/rechts.
+- 4 bis 5 Varianten (Kantenbruch, Laub und Schmutz in den Ecken, Feuchte mit Moos, Handlaufrest, abgetretene Kanten), 3 Zustaende. Richtwert hoechstens 500 Dreiecke je Block.
+- Vorher klaeren: Kollision als Rampe oder Stufen, und Abgrenzung zu `trf_2_*` und `ls_block_stahltreppe_industrie`.
+
+**Vorschlag 2 – Familie `ls_block_lueftungsgitter_wand`:** flacher Einsatz (rund 4 cm) buendig in der Wandflaeche, Gitter 0,5 x 0,5 m, Lage unten oder oben in der Zelle, Laibung im Nachbar-Wandmaterial.
+- Varianten (eigene Geometrie): Guss-Ziergitter, Lamellen, Lochblech, rundes Gitter, Gitter mit fehlender Klappe. 3 Zustaende (Rostfahne darunter, verbogen, herausgebrochen).
+- Kein Ersatz fuer `lueftung_*` (Kanaele) und `luke_gitterrost` (Boden).
