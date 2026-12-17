@@ -95,9 +95,13 @@ public partial class CharacterWindow : UiWindow
     }
 
     public override void _Ready() { base._Ready(); Refresh(); }
-    protected override void OnReopenStep(int step) => Refresh();   // wiederverwendet: Inhalt neu lesen
+    // wiederverwendet: Inhalt neu lesen, auf 2 Bilder verteilt (Release-Messung 17.12.: erstes Öffnen 14,1 ms, Grenze 13,99)
+    protected override int ReopenSteps => 2;
+    protected override void OnReopenStep(int step) { if (step == 0) RefreshSlots(); else _inv.Refresh(); }
 
-    private void Refresh()
+    private void Refresh() { RefreshSlots(); _inv.Refresh(); }
+
+    private void RefreshSlots()
     {
         ClearChildren(_bags);
         _bags.AddChild(Section("Rucksack"));
@@ -164,7 +168,6 @@ public partial class CharacterWindow : UiWindow
             }
             _mid.AddChild(flow);
         }
-        _inv.Refresh();
     }
 
     private static Control Section(string text, Color? c = null)
