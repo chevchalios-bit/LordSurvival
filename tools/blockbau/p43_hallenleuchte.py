@@ -10,6 +10,7 @@ import bpy, bmesh, sys, os, json, math
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p32_werkbank as W
+import p44_kfz_werkbank as KW
 
 ID = "ls_block_hallenleuchte_haengend_1x1"
 L2, T2 = 0.49, 0.08          # halbe Laenge/Tiefe Gehaeuse 0,98 x 0,16 (Vorabpruefung 16.12.: alt 1,22 m ragte aus der 1x1-Zelle; 2x T8 0,9 m)
@@ -34,6 +35,25 @@ def kette(B, mat, x, z0, z1):
         z = z0 + k * (z1 - z0) / n
         if k % 2 == 0: B.box(mat, x - 0.009, x + 0.009, -0.0025, 0.0025, z, z + 0.03, fase=0.002)
         else: B.box(mat, x - 0.0025, x + 0.0025, -0.009, 0.009, z, z + 0.03, fase=0.002)
+
+
+def streuscheibe_mat():
+    m = bpy.data.materials.get("glas_streuscheibe_leucht")
+    if m: return m
+    from PIL import Image, ImageDraw, ImageFilter
+    import random
+    p = os.path.join(W.AUS, "streuscheibe_opal.png"); r = random.Random(43)
+    im = Image.new("RGBA", (1024, 256), (214, 206, 178, 205)); d = ImageDraw.Draw(im)
+    for _ in range(90):   # tote Fliegen / Kaefer innen (dunkle Punkte), Staub zur Mitte
+        x, y = r.randrange(1024), r.randint(40, 216); s_ = r.randint(3, 8); d.ellipse((x, y, x + s_, y + s_ * 0.7), fill=(40, 34, 26, 235))
+    for _ in range(12):
+        x, y = r.randrange(1024), r.randint(60, 196); rr = r.randint(40, 110); d.ellipse((x - rr, y - rr * 0.4, x + rr, y + rr * 0.4), fill=(150, 132, 96, 60))
+    im = im.filter(ImageFilter.GaussianBlur(1.2)); im.save(p)
+    m = bpy.data.materials.new("glas_streuscheibe_leucht"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p)
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = 0.45
+    m.surface_render_method = "BLENDED"; m.use_backface_culling = False
+    return m
 
 
 def leuchte(name, art):
@@ -69,41 +89,62 @@ def leuchte(name, art):
             zyl(B, Gl, (-L2 + 0.05, y, 0.055), (L2 - 0.05, y, 0.055), 0.013)
         else:
             zyl(B, Gl, (-L2 + 0.05, y, 0.055), (-L2 + 0.20, y, 0.055), 0.013)                 # Stummel
-    # Schutzgitter (Draht quer) unter den Roehren
-    for k in range(9):
-        x = -L2 + 0.07 + k * (2 * L2 - 0.14) / 8
-        o = zyl(B, A, (x, -0.06, 0.018), (x, 0.06, 0.018), 0.0025, n=6)
-        if art == "zerbrochen" and 2 <= k <= 6: o.data.transform(Matrix.Translation((0, 0, -0.035 - 0.01 * (k % 2))))   # Gitter durchgebogen
-        if art == "beschaedigt" and k >= 5:   # Gitter rechts aus der Halterung: Draehte haengen schraeg herab
-            o.data.transform(Matrix.Translation((x, -0.06, 0.018)) @ Matrix.Rotation(math.radians(-35), 4, "X") @ Matrix.Translation((-x, 0.06, -0.018)))
-    for y in (-0.06, 0.06):
-        zyl(B, A, (-L2 + 0.06, y, 0.018), (L2 - 0.06, y, 0.018), 0.003, n=6)
+    # Streuscheibe (Original-Merkmal, Pruefstelle 17.12.): milchig, vergilbt, Fliegen-/Staubschatten innen; Roehren scheinen durch
+    S = streuscheibe_mat()
+    if art == "heil" or art == "abgehaengt":
+        B.box(S, -L2 + 0.008, L2 - 0.008, -T2 + 0.012, T2 - 0.012, 0.004, 0.008, fase=0.0)
+    elif art == "beschaedigt":   # gesprungen: linke Haelfte im Rahmen, rechte Haelfte halb herausgeklappt (haengt an der Vorderkante)
+        B.box(S, -L2 + 0.008, 0.06, -T2 + 0.012, T2 - 0.012, 0.004, 0.008, fase=0.0)
+        o = B.box(S, 0.07, L2 - 0.008, -T2 + 0.012, T2 - 0.012, 0.004, 0.008, fase=0.0)
+        o.data.transform(Matrix.Translation((0, -T2 + 0.012, 0.006)) @ Matrix.Rotation(math.radians(38), 4, "X") @ Matrix.Translation((0, T2 - 0.012, -0.006)))
+    else:                        # zerbrochen: Scheibe fehlt, Scherben-Reste im Rahmen
+        for (xa, xb, ya, yb) in ((-L2 + 0.008, -L2 + 0.16, -T2 + 0.012, -T2 + 0.035), (-0.12, 0.05, T2 - 0.03, T2 - 0.012),
+                                 (0.25, L2 - 0.01, -T2 + 0.012, -T2 + 0.028), (-L2 + 0.008, -L2 + 0.05, -T2 + 0.012, T2 - 0.012)):
+            B.box(S, xa, xb, ya, yb, 0.004, 0.008, fase=0.0)
+    for o in B.obs:
+        if o.data.materials and o.data.materials[0] == S: KW.flaeche_uv(o, 0, 1)
+    for y in (-T2 + 0.010, T2 - 0.014):   # Rahmenleisten der Scheibe
+        B.box(G, -L2 + 0.006, L2 - 0.006, y, y + 0.004, 0.0, 0.010, fase=0.001)
     # Typschild-Klebeetikett auf der Stirn (hell)
     B.box(W.mat_einfach("etikett_hell", (0.70, 0.68, 0.60), 0.5, 0.0), L2, L2 + 0.001, -0.03, 0.03, 0.03, 0.07, fase=0.0)
     wanne = B.obs[a0:]
+    lift = 0.10 if art == "abgehaengt" else 0.0                                              # abgehaengt: Kette links kuerzer, damit die steile Leuchte in der Zelle bleibt
+    for o in wanne: o.data.transform(Matrix.Translation((0, 0, lift)))
     # Pendel, Baldachine, Zuleitung
     pend = []
     for s in (-1, 1):
         x = s * (L2 - 0.15)
         p0 = len(B.obs)
-        zyl(B, A, (x, 0, 0.10), (x, 0, 0.11), 0.018)                                          # Gewindestutzen
+        zyl(B, A, (x, 0, 0.10 + lift), (x, 0, 0.11 + lift), 0.018)                                          # Gewindestutzen
         if not (art == "abgehaengt" and s > 0):
-            kette(B, Kd, x, 0.11, 0.395)                                                       # Kette (alter Look)
+            kette(B, Kd, x, 0.11 + lift, 0.395)                                                       # Kette (alter Look)
         else:
-            kette(B, Kd, x, 0.11, 0.17)                                                        # abgerissener Rest
             kette(B, Kd, x, 0.33, 0.395)                                                       # Rest oben am Baldachin
         pend.append(B.obs[p0:])
-        zyl(B, G, (x, 0, 0.395), (x, 0, 0.42), 0.045, n=24)                                   # Baldachin (Decke)
-    zyl(B, K, (-L2 + 0.25, 0.02, 0.10), (-L2 + 0.25, 0.02, 0.405), 0.004, n=6)               # Zuleitung
+        B.box(G, x - 0.075, x + 0.075, -0.032, 0.032, 0.395, 0.42, fase=0.003)               # Deckenplatte rechteckig (Original)
+    if art == "zerbrochen":   # Delle: Gehaeuse in der Mitte eingeknickt (von unten sichtbar)
+        for o in wanne:
+            for v in o.data.vertices:
+                v.co.z -= 0.035 * math.exp(-((v.co.x - 0.12) / 0.14) ** 2) * (1.0 if v.co.y > -0.02 else 0.6)
     if art in ("beschaedigt", "zerbrochen"):   # Wanne leicht verdreht (Pendel verbogen)
         for o in wanne: o.data.transform(Matrix.Rotation(math.radians(4 if art == "zerbrochen" else 2.5), 4, "X"))
     if art == "abgehaengt":   # rechtes Ende sackt ab: Drehung um das linke Pendel, bleibt in der Zelle (z >= 0)
-        um = Vector((-(L2 - 0.15), 0, 0.105))
-        m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(-16), 4, "Y") @ Matrix.Translation(-um)
+        um = Vector((-(L2 - 0.15), 0, 0.105 + lift))
+        m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(50), 4, "Y") @ Matrix.Translation(-um)
         for o in wanne + pend[1]: o.data.transform(m)
+        st = m @ Vector(((L2 - 0.15), 0, 0.11 + lift))                                                # Stutzen rechts nach dem Absacken
+        for k in range(4):                                                                     # abgerissenes Kettenende haengt senkrecht vom Stutzen
+            z = st.z - 0.03 * (k + 1)
+            if k % 2 == 0: B.box(Kd, st.x - 0.009, st.x + 0.009, -0.0025, 0.0025, z, z + 0.03, fase=0.002)
+            else: B.box(Kd, st.x - 0.0025, st.x + 0.0025, -0.009, 0.009, z, z + 0.03, fase=0.002)
         zmin = min((o.matrix_world @ v.co).z for o in wanne + pend[1] for v in o.data.vertices)
         if zmin < 0:
             for o in B.obs: o.data.transform(Matrix.Translation((0, 0, -zmin)))
+    ende = Vector((-L2 + 0.39, 0.02, 0.10 + lift))                                                   # Zuleitung: Decke -> Geraetetraeger, weich durchhaengend
+    if art == "abgehaengt": ende = m @ ende
+    anf = Vector((-L2 + 0.30, 0.02, 0.405))
+    kp = [anf.lerp(ende, t) + Vector((0.05 * math.sin(math.pi * t), 0, -0.03 * math.sin(math.pi * t))) for t in [i / 8 for i in range(9)]]
+    for qa, qb in zip(kp, kp[1:]): zyl(B, K, qa, qb, 0.004, n=6)
     # wie alt: haengt an der Zellendecke (z 0,58 .. 1,00)
     hoch = 1.0 - max((o.matrix_world @ v.co).z for o in B.obs for v in o.data.vertices)
     for o in B.obs: o.data.transform(Matrix.Translation((0, 0, hoch)))
