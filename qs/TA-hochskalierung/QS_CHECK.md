@@ -13,6 +13,10 @@ Branch claude/hochskalierung von main 4fa9f61. Auftrag: Lord 15.12. 08:52 „Ja,
 ## G – Tests
 - EndgrafikTest „Hochskalierung FSR 2 …“: Stufe 2 → Fsr2/0,59/FXAA aus, Klemmen, aus → bilinear/Basisskala/FXAA, Standard aus, Speichern/alte Datei. EndgrafikTest 29/29 (gefiltert). Volle Suite: Code-QS.
 
+## Spielnachweis (Prüfliste W, Lord 15.12. 19:24)
+- Weg im Spiel: Einstellungen → Grafik → „Hochskalierung“ → MainUi ruft ApplyQuality → Main liest GameSettings.Hochskalierung → Hochskalierung.Anwenden setzt Viewport.Scaling3DMode/Scale.
+- Bisher belegt nur Cloud-Test + Quellwächter (mit roter Gegenprobe). NOCH OFFEN: Release-Spielbild am PC je Stufe Aus/Qualität/Leistung (gleiche Kamera, =stadt) und Logzeile der tatsächlichen Viewport-Werte; Gegenprobe Aus = 1,0/Bilinear. Ohne dieses Bild keine Endfreigabe.
+
 ## P – Leistung
 Standard aus = unverändert gegenüber main. Mit FSR 2: weniger Pixel, dafür FSR-2-Pass (~0,5–1 ms bei 1440p laut AMD). Liste P am PC (Stadt 120 s, aus/Qualität/Leistung, GPU-ms + VRAM) im nächsten Tageslauf.
 
