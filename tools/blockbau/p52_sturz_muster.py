@@ -187,7 +187,7 @@ def beton_bild(art, w, zust):
     return alb, hoehe
 
 
-def beton_bruch():
+def beton_bruch(ton=1.0, kraft=1.2, name="ls_sturz_bruch"):
     """Frischer Bruch: heller Zementstein mit Kieskoernern (rund bis kantig) und Poren."""
     N = 512
     a = np.ones((N, N, 3), np.float32) * np.array((188, 178, 160), np.float32)
@@ -209,7 +209,7 @@ def beton_bruch():
         h[ix] += m * min(g, 8) * 0.35
     poren = np.clip((rauschen(N, N, 4, "br4") - 0.76) * 6, 0, 1)
     a = mix(a, (110, 100, 86), poren * 0.8); h -= poren * 2.0
-    return material("ls_sturz_bruch", a, h, 0.95, kraft=1.2)
+    return material(name, a * ton, h, 0.95, kraft=kraft)
 
 
 def kieskorn(m, mat, mitte, g, r):

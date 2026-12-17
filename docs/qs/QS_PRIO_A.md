@@ -575,3 +575,13 @@ Entscheidung des Koordinators: keine Zusatz- oder Nachbarblöcke fürs Auflager.
 ## Beton-/Stahlbetonsturz: Untersicht ohne Fleckenbild (17.12., Master v19 Kap. 04d/13d)
 
 `p52_sturz_muster.py`: die Untersicht nimmt denselben Scan wie die Front, Scanflecken um ein Viertel beruhigt, Helligkeit an die Front angeglichen, nur noch leichter Staub und ein schmaler, schwacher Tropfrand; Rost/Salz und Relief zurückgenommen. Die ORM-AO war und bleibt 1 (die frühere Abdunkelung steckte im Albedo). Bild `bilder_prio_a/sturz_beton.jpg` ALT/NEU (Blender, **kein Spielbild**, Untersichten im Bild gleich stark aufgehellt), keine Note. Die Untersicht bleibt durch die Beleuchtung dunkler als die Front. 8 GLBs, 16 neue Texturen; die alten, nicht mehr benutzten Texturen liegen noch in `sturz_muster_glb/tex` (nicht gelöscht). `vorab_pruefung.py`: 0 Fehler, 6 Hinweise.
+
+## Massivtreppe: höchstens 1200 Dreiecke, Variante massiv (17.12., Master v19 Kap. 04d/13d)
+
+Weiter nur Muster, **nicht im Spielindex**, keine Note. `p53_treppe_muster.py`; Bild `bilder_prio_a/treppe_muster.jpg` ALT/NEU (Blender, **kein Spielbild**).
+- Dreiecke je Block: heil 771/1191 (Rutschkante) und beschädigt 2295 bis 2715 -> 272 bis 480. Der Generator bricht über 1200 ab.
+- Weg: Spalten nur noch in der Stufe mit Ausbruch; Splitt, Bruchkorn, kleine Abplatzer (unter 3 cm Tiefe), Riffel und Schrauben der Rutschkante in Albedo/Normalmap gebacken (selbst gerechnet, Scan concrete_wall_006 CC0); ein Bewehrungsstab statt Netz; keine Bodenfläche bei sockel/massiv. Grosse Ausbrüche bleiben flache Geometrie, damit die Kante im Umriss bricht.
+- Neu `ls_block_treppe_massiv_beton_massiv_1x1` (3 Zustände): Vollkörper bis Boden, Wangenseiten und Rücken mit Schalungsbild (Bretter im Stufenmass, Grate, Tafelstoss, Ankerlöcher mit Rostfahnen).
+- Stufenraster unverändert: 1 Block hoch auf 1 Block Länge, 5 Stufen 20/20 (MASSSTAB: 3 bis 6).
+- `vorab_pruefung.py`: 0 Fehler, 4 Hinweise (Zustände). Nichts in Godot geprüft.
+- Offen: die grossen Ausbrüche lesen sich in der Vorschau noch flach; das Schalungsbild wirkt unten körnig; `massiv` und `sockel` unterscheiden sich nur in Seiten und Rücken (ob beide gebraucht werden, ist offen). Alte, nicht mehr benutzte Texturen liegen noch in `treppe_muster_glb/tex`.

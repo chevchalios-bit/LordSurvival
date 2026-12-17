@@ -1,5 +1,5 @@
 """Vorschau Massivtreppe p53: je Zustand ein Lauf aus 3 Bloecken (unten Sockelform), dazu Rutschkante. Blender, KEIN Spielbild.
-Aufruf: python p53_treppe_tafel.py <ziel.jpg> <glb-ordner> <arbeitsordner>"""
+Aufruf: python p53_treppe_tafel.py <ziel.jpg> <glb-ordner> <arbeitsordner> <glb-ordner-alt>  (einspaltig, ALT/NEU, dazu Form massiv)"""
 import os, subprocess, sys
 
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
@@ -7,7 +7,7 @@ ICH = os.path.abspath(__file__)
 
 if "--render" in sys.argv:
     import bpy, math, mathutils
-    ordner, arbeit = sys.argv[sys.argv.index("--render") + 1:]
+    ordner, arbeit, stand = sys.argv[sys.argv.index("--render") + 1:]
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 
     def laden(name, pos):
@@ -43,31 +43,44 @@ if "--render" in sys.argv:
         sc.render.filepath = "%s/%s.png" % (arbeit, datei); bpy.ops.render.render(write_still=True)
 
     # Lauf: unten Blockfront bei y=-0,5 (Blender), je Block 1 m hinauf und 1 m nach hinten
-    for zust in ("heil", "verwittert", "beschaedigt"):
-        sfx = "" if zust == "heil" else "_" + zust
+    def lauf(formen, sfx, luecke=False):
         objs = set()
-        for k, form in enumerate(("_sockel", "", "")):
+        for k, form in enumerate(formen):
             objs |= laden(form + "_1x1" + sfx, (0, k, k))
-        bild(zust + "_lauf", (0, 1.0, 1.45), 48, 12, 8.6, 55)
-        bild(zust + "_nah", (0.0, -0.05, 0.45), 18, 34, 1.9, 55)
-        if zust == "heil":
-            bild(zust + "_seite", (0, 1.0, 1.5), 90, 0, 8.6, 55)
+            if luecke:                                             # massiv: Vollkoerper darunter (Block ohne sichtbare Stufen)
+                for h in range(k):
+                    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, k, h + 0.5)); o = bpy.context.object
+                    m = bpy.data.materials.new("u"); m.use_nodes = True
+                    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.19, 0.175, 0.155, 1); o.data.materials.append(m); objs.add(o)
+        return objs
+
+    def weg(objs):
         for o in objs: bpy.data.objects.remove(o)
-    objs = laden("_kante_1x1_verwittert", (0, 0, 0))
-    bild("kante", (0, 0.0, 0.55), 20, 34, 2.2, 55)
+
+    objs = lauf(("_sockel", "", ""), ""); bild("heil_lauf", (0, 1.0, 1.45), 48, 12, 8.6, 55); weg(objs)
+    for zust in ("verwittert", "beschaedigt"):
+        objs = lauf(("_sockel", "", ""), "_" + zust); bild(zust + "_nah", (0.0, -0.05, 0.45), 18, 34, 1.9, 55); weg(objs)
+    objs = laden("_kante_1x1_verwittert", (0, 0, 0)); bild("kante", (0, 0.0, 0.55), 20, 34, 2.2, 55); weg(objs)
+    if stand == "NEU":
+        for zust in ("heil", "verwittert", "beschaedigt"):
+            objs = laden("_massiv_1x1" + ("" if zust == "heil" else "_" + zust), (0, 0, 0))
+            bild("massiv_" + zust, (0.1, 0.0, 0.5), 55, 14, 3.1, 55); weg(objs)
+        objs = lauf(("_massiv", "_massiv", "_massiv"), "_verwittert", True); bild("massiv_lauf", (0, 1.0, 1.45), 68, 8, 8.6, 55); weg(objs)
     sys.exit(0)
 
 from PIL import Image, ImageDraw, ImageFont
-ZIEL, GLB, ARBEIT = sys.argv[1:4]
-os.makedirs(ARBEIT, exist_ok=True)
-subprocess.run([BLENDER, "--factory-startup", "--disable-autoexec", "-b", "-P", ICH, "--", "--render", os.path.abspath(GLB), os.path.abspath(ARBEIT)], check=True, stdout=subprocess.DEVNULL)
-BILDER = [("heil_lauf", "heil (gebraucht): 3 Bloecke, unten Sockelform, oben freie Untersicht"), ("heil_seite", "heil: Seitenansicht, 5 Stufen 20/20 je Block"),
-          ("heil_nah", "heil nah"), ("verwittert_lauf", "verwittert"), ("verwittert_nah", "verwittert nah"), ("beschaedigt_lauf", "beschaedigt"),
-          ("beschaedigt_nah", "beschaedigt nah"), ("kante", "Variante mit Rutschkante (verwittert)")]
-f = ImageFont.truetype("arial.ttf", 17); fett = ImageFont.truetype("arialbd.ttf", 18)
-s = Image.new("RGB", (720, 32 + len(BILDER) * 506), (26, 26, 26)); d = ImageDraw.Draw(s)
-d.text((8, 6), "Massivtreppe-MUSTER p53 - Blender-Vorschau, kein Spielbild", font=fett, fill=(255, 210, 60))
-for i, (n, t) in enumerate(BILDER):
-    y = 32 + i * 506
-    d.text((8, y + 4), t, font=f, fill=(235, 235, 235)); s.paste(Image.open("%s/%s.png" % (ARBEIT, n)).convert("RGB"), (0, y + 26))
+ZIEL, GLB, ARBEIT, ALT = sys.argv[1:5]
+for stand, ordner in (("ALT", ALT), ("NEU", GLB)):
+    os.makedirs(ARBEIT + "/" + stand, exist_ok=True)
+    subprocess.run([BLENDER, "--factory-startup", "--disable-autoexec", "-b", "-P", ICH, "--", "--render", os.path.abspath(ordner), os.path.abspath(ARBEIT + "/" + stand), stand], check=True, stdout=subprocess.DEVNULL)
+BILDER = [("%s, %s" % (t, st), "%s/%s.png" % (st, n)) for n, t in (("heil_lauf", "Lauf heil"), ("verwittert_nah", "verwittert nah"), ("beschaedigt_nah", "beschaedigt nah"), ("kante", "Rutschkante")) for st in ("ALT", "NEU")]
+BILDER += [("NEU massiv heil: Wange mit Schalungsbild", "NEU/massiv_heil.png"), ("NEU massiv verwittert", "NEU/massiv_verwittert.png"),
+           ("NEU massiv beschaedigt", "NEU/massiv_beschaedigt.png"), ("NEU massiv als Lauf (grau = Fuellblock darunter)", "NEU/massiv_lauf.png")]
+BR, BH_ = 480, 320
+f = ImageFont.truetype("arial.ttf", 15); fett = ImageFont.truetype("arialbd.ttf", 17)
+s = Image.new("RGB", (BR, 32 + len(BILDER) * (BH_ + 24)), (26, 26, 26)); d = ImageDraw.Draw(s)
+d.text((8, 6), "Blender-Vorschau, kein Spielbild", font=fett, fill=(255, 210, 60))
+for i, (t, n) in enumerate(BILDER):
+    y = 32 + i * (BH_ + 24)
+    d.text((8, y + 4), t, font=f, fill=(235, 235, 235)); s.paste(Image.open("%s/%s" % (ARBEIT, n)).convert("RGB").resize((BR, BH_), Image.LANCZOS), (0, y + 24))
 s.save(ZIEL, quality=83)
