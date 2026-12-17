@@ -146,3 +146,42 @@ Statt gebackener Bilder stecken die Merkmale in den Welt-Shadern (`beton_sicht.g
 
 ### Offen (Geometrie aus dem Muster)
 Kantenfasen, Abplatzer, Ankertrichter als Geometrie und Bewehrung bei Bruch brauchen neue Netze, also Tausch der alten GLBs bzw. neue IDs im Index. Nicht gemacht. Die von Spielern gebauten Voxel-Waende (`block.gdshader`) sind nicht angefasst.
+
+## Runde 3 Fenster und duenne Wandsets: Nachbesserung (17.12., Master v19 Kap. 04d/13d)
+
+Weiter nur Muster, **nicht ausgerollt**, keine Note, kein Spielbild. Beide Vorschaubilder ersetzt (Blender Cycles). Charakter und Grundfarben unveraendert.
+
+### Fenster (p46)
+| Punkt | Jetzt |
+|---|---|
+| Gardine mit gleichmaessigem Lochmuster | verzogene Faeden, Maschenweite je Stelle anders, teils verfilzt; Laufmaschen, Mottenloecher, ein schraeger Riss |
+| Riss wie ausgeschnitten | Risskanten fransen in einzelne, haengende Faeden verschiedener Laenge aus |
+| Lackschaeden als Flecken/Dellen | Abplatzer laengs der Faser mit harter gezackter Kante, aufstehendem Lackrand, Schatten oben, Lichtkante unten, darunter graues gemasertes Holz |
+
+Lackbild jetzt 1024 px (1 px = 1 mm, vorher 512), gleiche Geometrie, Dreiecke wie vorher (660 bis 1194). Bild oben: Zeilen "Runde 2 / Runde 3" (dafuer 3. Argument der Tafel: alte p46-Datei). `vorab_pruefung.py`: 0 Fehler, 32 Hinweise wie vorher.
+
+### Duenne Wandsets (p47)
+| Punkt | Jetzt |
+|---|---|
+| Nagelreihen regelmaessig | je Brett eigene Lage und Hoehe, teils zwei Naegel, verschiedene Groesse; Rostfahnen wandern mit. Randnaegel in allen Varianten gleich |
+| Varianten aus der Ferne gleich | Holz: `_v2` zwei helle Ersatzbretter, `_v3` drei dunkle feuchte Bretter, `_v4` zwei silbergraue. Blech: `_v2` Flickblech, `_v3` Rostfeld, `_v4` Rostlaeufer. Alles endet vor der Blockgrenze |
+| Lagen fehlten | `_vorn`, `_mitte`, `_hinten` fuer alle neun Formen (heil, nur Grundvariante) |
+
+Wandebene wie bei den Fenstern (p25, Rahmenebene):
+| Lage | Wand 4 cm in z |
+|---|---|
+| ohne Suffix | 0,460 bis 0,500 (buendig, wie bisher) |
+| `_vorn` | 0,380 bis 0,420 |
+| `_mitte` | -0,020 bis 0,020 |
+| `_hinten` | -0,440 bis -0,400 |
+
+Ecke: beide Waende wandern mit und werden an der neuen Ecke abgeschnitten; bei `_hinten` bleibt nur ein Winkel von 8 bis 10 cm.
+
+- 84 GLBs (vorher 30), Texturen jetzt geteilt in `wandset_muster_glb/tex/` (57 Bilder), zusammen 19 MB.
+- `vorab_pruefung.py`: 0 Fehler, 22 Hinweise (nur Zustand heil). `spalt_pruefung.py`: 36 von 84 mit "Spalt/Loch": duenne Waende reichen nicht bis zur Zellenrueckseite, dazu zerstoerte Stuecke; nicht je Fall nachgesehen. `uv_pruefung.py` nicht erneut gelaufen.
+
+### Offen / Schwaechen
+- Nichts in Godot geprueft (Import, Masken in der Ferne: feine Gardinenfaeden werden durch Mipmaps vermutlich duenner). Kein Echtfoto, kein 7-Days-Vergleich.
+- Gardinenfransen wirken stellenweise wellig; Abplatzer am Holzfenster rundlich.
+- Ersatzbretter und Blechschaeden fallen bei vielen Bloecken nebeneinander als wiederkehrende Motive auf (nur 4 Varianten).
+- Lagen nicht fuer `_v2` bis `_v4` und die Zustaende; neue IDs nicht im Index.

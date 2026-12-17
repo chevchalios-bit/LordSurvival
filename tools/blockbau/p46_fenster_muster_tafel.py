@@ -6,6 +6,7 @@ import copy, io, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 ZIEL, ARBEIT = sys.argv[1], sys.argv[2]
+RUNDE2 = sys.argv[3] if len(sys.argv) > 3 else ""
 sys.argv = sys.argv[:1]         # p18 (ueber p25 geladen) legt sonst argv[1] als Ordner an
 import p22_fenster as F
 import p25_fenster_block as B
@@ -102,7 +103,15 @@ def main():
     p1 = szene("pvc", [neu[0]], True, (0,)); h1 = szene("holz", [neu[2]], True, (0,))
     farbe = {f: szene(f, [N.bauen("pvc", "einfluegel", 1, "mitte", f), N.bauen("holz", "sprossen", 1, "mitte", f)], True, (-1, 1)) for f in ("braun", "anthrazit")}
     AN = ("ALT", "NEU"); FA = ("BRAUN (links PVC, rechts Holz)", "ANTHRAZIT (links PVC, rechts Holz)")
-    reihen = (("nah: PVC einflügelig (A)", a, n, AN, "-2,1.38,0.2,22,14,2.0,42"),
+    vor = []
+    if len(RUNDE2) > 0:                  # Vorher/Nachher gegen den Stand der letzten Runde (Pfad zur alten p46-Datei)
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("p46_vorher", RUNDE2); R2 = importlib.util.module_from_spec(sp); sp.loader.exec_module(R2)
+        g2 = szene("r2_gard", [R2.bauen("pvc", "einfluegel", 2)], True, (0,)); h2 = szene("r2_holz", [R2.bauen("holz", "sprossen", 1)], True, (0,))
+        g3 = szene("r3_gard", [N.bauen("pvc", "einfluegel", 2)], True, (0,)); h3 = szene("r3_holz", [N.bauen("holz", "sprossen", 1)], True, (0,))
+        vor = [("Gardine nah: Runde 2 / Runde 3", g2, g3, ("RUNDE 2", "RUNDE 3"), "-0.02,1.50,0.0,-6,4,1.05,42"),
+               ("Holzlack nah: Runde 2 / Runde 3", h2, h3, ("RUNDE 2", "RUNDE 3"), "-0.24,1.22,0.05,18,14,0.65,40")]
+    reihen = tuple(vor) + (("nah: PVC einflügelig (A)", a, n, AN, "-2,1.38,0.2,22,14,2.0,42"),
               ("nah: PVC _v2, Gardinenrest + Aufkleber (ALT = gleiches Fenster wie A)", a, n, AN, "0,1.42,0.1,-12,9,1.7,42"),
               ("nah: Holz Sprossen", a, n, AN, "2,1.38,0.2,20,14,2.0,42"),
               ("Detail untere Ecke", p1, h1, ("PVC", "HOLZ"), "-0.30,1.20,0.05,24,20,0.85,40"),
@@ -118,7 +127,8 @@ def main():
     for i, t in enumerate(teile): t.save(os.path.join(ARBEIT, "teil%d.png" % i))
     f = W_ / 2 / math.tan(math.radians(40)) / 19.5
     px = lambda x, y: (int(round(W_ / 2 + x * f)), int(round(H_ / 2 - (y - 1.5) * f)))
-    for i, seite, xs in ((12, "ALT", XS), (13, "NEU", XS), (14, "braun", (-1, 1)), (15, "anthrazit", (-1, 1))):       # Helligkeit Fensterzellen gegen Klinker
+    o = 2 * len(vor)
+    for i, seite, xs in ((o + 12, "ALT", XS), (o + 13, "NEU", XS), (o + 14, "braun", (-1, 1)), (o + 15, "anthrazit", (-1, 1))):       # Helligkeit Fensterzellen gegen Klinker
         g = np.asarray(teile[i].convert("L"), np.float32); zellen, rahmen, wand = [], [], []
         for x in xs:
             (x0, y0), (x1, y1) = px(x - 0.5, 2), px(x + 0.5, 1); z = g[y0 + 1:y1 - 1, x0 + 1:x1 - 1]; zellen.append(z.mean()); rahmen.append(np.percentile(z, 90))
@@ -126,11 +136,11 @@ def main():
         print("20 m %s: Fensterzelle Mittel %.0f, P90 %.0f; Klinker Mittel %.0f, P90 %.0f" % (seite, np.mean(zellen), np.mean(rahmen), np.mean([w[0] for w in wand]), np.mean([w[1] for w in wand])))
     fett = ImageFont.truetype("arialbd.ttf", 22); normal = ImageFont.truetype("arial.ttf", 19)
     C_ = Image.new("RGB", (800, 76 + len(teile) * 640 + 34 * len(reihen)), (20, 20, 20)); d = ImageDraw.Draw(C_)
-    d.text((12, 8), "Fenster-MUSTER heil, 1x1 Block, Lage _mitte, Runde 2, 17.12. (p46)", font=fett, fill=(255, 255, 255))
+    d.text((12, 8), "Fenster-MUSTER heil, 1x1 Block, Lage _mitte, Runde 3, 17.12. (p46)", font=fett, fill=(255, 255, 255))
     d.text((12, 40), "Vorschau Blender Cycles mit nachgestellten Spiel-Materialien, KEIN Spielbild", font=normal, fill=(255, 220, 80))
     y = 76
     for i, t in enumerate(teile):
-        if i // 2 >= 6: t = t.crop((W_ // 3, H_ // 3 + 10, 2 * W_ // 3, 2 * H_ // 3 - 25)).resize((W_, (H_ // 3 - 35) * 3), Image.BICUBIC)
+        if i // 2 >= 6 + len(vor): t = t.crop((W_ // 3, H_ // 3 + 10, 2 * W_ // 3, 2 * H_ // 3 - 25)).resize((W_, (H_ // 3 - 35) * 3), Image.BICUBIC)
         t = t.resize((800, int(t.height * 800 / W_)), Image.LANCZOS)
         if i % 2 == 0: d.text((12, y + 5), reihen[i // 2][0], font=fett, fill=(150, 200, 255)); y += 34
         d.text((12, y + 4), reihen[i // 2][3][i % 2], font=fett, fill=(255, 255, 255)); y += 30

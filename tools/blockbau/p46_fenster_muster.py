@@ -73,21 +73,44 @@ def pvc(farbe, richtung):
     return _cache[name]
 
 
+def abplatzer(rng, n):
+    """Lack-Abplatzer (1 px = 1 mm): laengliche, gezackte Stuecke laengs der Faser, teils in Gruppen; harte Kante."""
+    d = np.full((n, n), 9.0, np.float32)
+    for _ in range(140):
+        cx, cy = rng.uniform(0, n), rng.uniform(0, n)
+        for j in range(int(rng.integers(1, 4))):
+            a = rng.uniform(5, 26) / (1 + j * 0.6); b = a * rng.uniform(0.22, 0.5) + 1.5
+            x = cx + rng.normal(0, 16) * (j > 0); y = cy + rng.normal(0, 6) * (j > 0)
+            r = int(a * 2) + 4
+            ix = (np.arange(-r, r) + int(x)) % n; iy = (np.arange(-r, r) + int(y)) % n
+            q = np.hypot((np.arange(-r, r) / a)[None, :], (np.arange(-r, r) / b)[:, None]).astype(np.float32)
+            d[np.ix_(iy, ix)] = np.minimum(d[np.ix_(iy, ix)], q)
+    zacken = (F._noise(rng, n, 190) - 0.5) * 1.3 + (F._noise(rng, n, 75) - 0.5) * 0.9
+    return (d + zacken < 1.0).astype(np.float32)
+
+
 def holz(farbe, richtung):
-    """Deckend gestrichenes Holz: Jahresringe druecken durch den Lack (Farbe und Relief), Lack platzt ab (graues Holz)."""
+    """Deckend gestrichenes Holz: Jahresringe druecken durch den Lack; Lack platzt in Schollen mit Kante ab (tiefer liegendes graues Holz)."""
     name = "ls_fensterlack_geb_%s_%s" % (farbe, richtung)
     if name not in _cache:
-        n = 512; rng = np.random.default_rng(73)
+        n = 1024; rng = np.random.default_rng(73)
         yy = np.mgrid[0:n, 0:n][0].astype(np.float32)
-        phase = yy * 2 * math.pi / 7.0 + 7.0 * F._streif(rng, n, 40, 3) + 5.0 * F._streif(rng, n, 9, 5)      # Ringabstand ca. 14 mm, geschwungen
+        phase = yy * 2 * math.pi / 14.0 + 7.0 * F._streif(rng, n, 40, 3) + 5.0 * F._streif(rng, n, 9, 5)      # Ringabstand ca. 14 mm, geschwungen
         ring = np.clip(np.sin(phase), 0, 1) ** 2
         faser = F._streif(rng, n, 180, 6)
         a = np.array(FARBEN["holz"][farbe], np.float32) * (1.03 - 0.17 * ring - 0.13 * (faser - 0.5) - 0.18 * np.clip(F._noise(rng, n, 7) - 0.45, 0, 1))[..., None]
-        chip = np.clip((F._streif(rng, n, 90, 14) * 0.6 + F._noise(rng, n, 110) * 0.4 - 0.71) * 9, 0, 1)
-        blank = np.array((134, 118, 96), np.float32) * (1.0 - 0.30 * ring)[..., None]
+        chip = abplatzer(rng, n)
+        ab = lambda m, k: np.roll(m, k, 0)
+        rand = np.clip(sum(np.roll(chip, k, ax) for k in (-3, 3) for ax in (0, 1)), 0, 1) * (1 - chip)        # aufstehender Lackrand
+        ader = F._streif(rng, n, 420, 12)
+        blank = np.array((134, 118, 96), np.float32) * (1.02 - 0.22 * ring - 0.5 * (ader - 0.5))[..., None]
         a = a * (1 - chip[..., None]) + blank * chip[..., None]
-        hoehe = -ring * 0.35 - (faser - 0.5) * 0.2 - chip * 0.8
-        _cache[name] = profilmat(name, a, hoehe, 140 + 80 * chip, 150)
+        schatten = chip * (1 - ab(chip, 4)); licht = (1 - chip) * ab(chip, -3)                                     # Kante oben wirft Schatten, unten faengt sie Licht
+        kontur = chip * (1 - np.roll(chip, 2, 1) * np.roll(chip, -2, 1) * ab(chip, 2) * ab(chip, -2))
+        a *= (1.0 - 0.52 * schatten - 0.20 * kontur * (1 - schatten))[..., None]
+        a = a + (np.array((226, 218, 196), np.float32) - a) * (0.42 * licht)[..., None]
+        hoehe = -ring * 0.35 - (faser - 0.5) * 0.2 + (1 - chip) * 1.3 + rand * 0.45 - chip * (ader - 0.5) * 0.5
+        _cache[name] = profilmat(name, a, hoehe, 140 + 90 * chip, 150)
     return _cache[name]
 
 
@@ -152,21 +175,51 @@ def ecke(m, x, y, z, sx, w, h):
 
 
 def gardine_tex():
-    """Helles Gewebe mit kleinen Luecken (Licht scheint durch, Scissor): links eine lange Bahn, rechts eine kuerzere."""
+    """Altes duennes Gewebe (Scissor): verzogene, ungleiche Maschen, Laufmaschen, Mottenloecher; die Risskanten fransen in einzelne
+    haengende Faeden aus. Links eine lange Bahn, rechts eine kuerzere."""
     if "gardine" not in _cache:
-        n = 256; rng = np.random.default_rng(41)
-        iy, ix = np.mgrid[0:n, 0:n]; yy, xx = iy.astype(np.float32) / (n - 1), ix.astype(np.float32) / (n - 1)
+        n = 512; rng = np.random.default_rng(41)
+        iy, ix = np.mgrid[0:n, 0:n].astype(np.float32); yy, xx = iy / (n - 1), ix / (n - 1)
+        r = lambda f: F._noise(rng, n, f) - 0.5
         falte = 0.5 + 0.5 * np.sin(xx * 52 + 2 * np.sin(xx * 9))
         a = np.array((255, 250, 232), np.float32) * (0.74 + 0.26 * falte)[..., None]
-        a *= (1.0 - 0.16 * np.clip(yy - 0.55, 0, 1) - 0.30 * np.clip(F._noise(rng, n, 8) - 0.6, 0, 1))[..., None]          # unten leicht vergraut, Stockflecken
-        zz = (F._noise(rng, n, 40) - 0.5) * 0.07 + (F._noise(rng, n, 13) - 0.5) * 0.08                                   # ausgefranst
-        links = (xx < 0.50 - 0.20 * np.sin(np.clip(yy * 1.5, 0, 1) * math.pi / 2) ** 2 + 0.12 * np.clip(yy - 0.62, 0, 1) * 3 + zz * 0.4) & (yy < 0.90 - 0.14 * xx + zz)
-        rechts = (xx > 0.70 + 0.16 * np.sin(np.clip(yy * 2.0, 0, 1) * math.pi / 2) ** 2 + zz * 0.4) & (yy < 0.55 + 0.20 * (xx - 0.85) + zz * 1.5)
+        a *= (1.0 - 0.16 * np.clip(yy - 0.55, 0, 1) - 0.30 * np.clip(r(8) - 0.1, 0, 1))[..., None]          # unten leicht vergraut, Stockflecken
+        wx = ix + r(20) * 16 + r(70) * 7; wy = iy + r(24) * 16 + r(60) * 7                                   # verzogene Faeden
+        a *= (1.0 + 0.16 * r(200) - 0.10 * ((wx % 9) < 2) - 0.07 * ((wy % 9) < 2))[..., None]
+        zz = r(40) * 0.07 + r(13) * 0.09 + r(120) * 0.035
+        kl = 0.50 - 0.20 * np.sin(np.clip(yy * 1.5, 0, 1) * math.pi / 2) ** 2 + 0.12 * np.clip(yy - 0.62, 0, 1) * 3 + zz * 0.6
+        kr = 0.70 + 0.16 * np.sin(np.clip(yy * 2.0, 0, 1) * math.pi / 2) ** 2 + zz * 0.6
+        ul = 0.90 - 0.14 * xx + zz; ur = 0.55 + 0.20 * (xx - 0.85) + zz * 1.6
+        links = (xx < kl) & (yy < ul); rechts = (xx > kr) & (yy < ur)
+        stoff = links | rechts
+        weit = 3.1 + r(14) * 5.0 + r(55) * 3.0                                                               # Maschenweite je Stelle anders, teils verfilzt
+        luecke = ((wx % 9) < weit) & ((wy % 9) < weit) & (r(90) > -0.02)
+        for _ in range(5):                                                                                   # Laufmaschen
+            x0, y0, L, br = rng.uniform(0.04, 0.96) * n, rng.uniform(0.08, 0.6) * n, rng.uniform(40, 170), rng.uniform(2.5, 5)
+            luecke |= (np.abs(wx - x0) < br) & (iy > y0) & (iy < y0 + L) & ~((wy % 9) < 2)
+        motten = np.zeros((n, n), bool)
+        fleck = [(0.13, 0.38, 17), (0.21, 0.66, 9), (0.08, 0.72, 6), (0.89, 0.30, 12), (0.30, 0.17, 5), (0.94, 0.44, 7), (0.17, 0.52, 4)]
+        zack = r(60) * 1.5 + r(150) * 0.9
+        for cx, cy, rad in fleck:
+            motten |= np.hypot((ix - cx * n) / rad, (iy - cy * n) / (rad * 1.35)) + zack < 1.0
+        s0 = 0.10 + 0.55 * (yy - 0.30) + r(25) * 0.05                                                        # ein schraeger Riss in der linken Bahn
+        motten |= (np.abs(xx - s0) < 0.022 * np.clip(1 - np.abs(yy - 0.47) / 0.17, 0, 1) * (1 + 2 * r(45))) & (np.abs(yy - 0.47) < 0.17)
+        steg = motten & ((wy % 9) < 1.6) & (r(30) > 0.05)                                                    # einzelne Faeden spannen noch ueber die Loecher
+        # Fransen: je Faden eine eigene Laenge, haengt durch
+        def faeden(dist, quer, mittel):
+            lang = rng.exponential(mittel * 0.7, 200).astype(np.float32)
+            lage = quer - np.clip(dist, 0, None) ** 2 / 120.0
+            idx = np.clip((lage // 9).astype(int), 0, 199)
+            return (dist >= -2) & (dist < lang[idx]) & ((lage % 9) < 2.6)
+        gx = ix + r(30) * 4; gy = iy + r(34) * 4                                            # Fransen ruhiger als die Maschen
+        fr = faeden((ix - kl * n), gy, 22) & (yy < ul - 0.01)
+        fr |= faeden((kr * n - ix), gy + 3, 18) & (yy < ur - 0.01)
+        fr |= faeden((iy - ul * n), gx, 20) & (xx < kl - 0.01)
+        fr |= faeden((iy - ur * n), gx + 4, 17) & (xx > kr + 0.01)
         schiene = yy < 0.07
-        luecke = ((ix % 6) < 2) & ((iy % 6) < 2)
-        bordure = links & (np.abs(yy - (0.80 - 0.14 * xx)) < 0.035) & (((ix + iy) % 12) < 6) & (((ix - iy) % 12) < 6)
-        a = np.where((np.abs(yy - (0.73 - 0.14 * xx)) < 0.009)[..., None], a * 0.78, a)                                     # Saumnaht
-        alpha = ((links | rechts | schiene) & ~bordure & ~(luecke & ~schiene)) * 255.0
+        bordure = links & (np.abs(wy / n - (0.80 - 0.14 * xx)) < 0.030) & (((wx + wy) % 26) < 12) & (((wx - wy) % 26) < 12)
+        a = np.where((np.abs(wy / n - (0.73 - 0.14 * xx)) < 0.008)[..., None], a * 0.78, a)                                     # Saumnaht
+        alpha = ((stoff & ~bordure & ~luecke & ~motten) | (steg & stoff) | fr | schiene) * 255.0
         _cache["gardine"] = tmat("ls_gardine_rest", np.dstack([a, alpha]), 0.92, maske=True, double=True)
     return _cache["gardine"]
 
