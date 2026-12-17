@@ -295,3 +295,7 @@ python tools/neue_bloecke_index.py --nur-zugaenge --lauf-ersetzen
 - Nicht nur `zugaenge_bb3.json` aus dem BB3-Zweig auschecken: das nimmt hiesige Aenderungen an der Liste zurueck.
 - `kaefigleuchte_industrie_1x1` (heil, `_zerbrochen`) behaelt den Pfad; dort tauscht BB3 den Dateiinhalt, `pfad_alt` gibt es nicht. Die alte GLB steht nur in der Git-Historie.
 - Steht ein Eintrag schon mit neuem Pfad im Index, bleibt er auch ohne Schalter so. Zurueck: `git checkout -- game/assets/neue_bloecke/neue_bloecke.json`.
+
+## Nächster Tageslauf: Konflikte beim BB3-Merge
+- `zugaenge_bb3.json`: Stand von BB3 (theirs) nehmen.
+- `vorab_pruefung.py` und `vorab_ausnahmen.json`: Stand von `origin/claude/project-thread-169urd` (b1781ee5 oder neuer) nehmen, nicht von Hand mischen.
