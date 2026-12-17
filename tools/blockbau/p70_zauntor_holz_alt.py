@@ -48,7 +48,7 @@ def holzbild(st, pf=False):
     al, nm, arm = PH.lade("wood_shutter"); N = 2048 if not pf else 1024
     a = np.asarray(al.resize((N, N), Image.LANCZOS), np.float32)
     lum = a.mean(2); lum = lum / np.median(lum)
-    ziel = np.array([(96, 70, 55), (112, 100, 88), (104, 94, 84)][st], np.float32) * (0.82 if pf else 1.0)
+    ziel = np.array([(96, 70, 55), (120, 116, 108), (110, 106, 99)][st], np.float32) * (0.82 if pf else 1.0)
     gain = ziel / a.reshape(-1, 3).mean(0)
     col = 0.55 * a * gain + 0.45 * ziel * lum[..., None]                 # Scan-Chroma halb behalten, Ton/Helligkeit wie alt
     rng = np.random.default_rng(zlib.crc32(("p70holz%d%d" % (st, pf)).encode()))
@@ -56,7 +56,7 @@ def holzbild(st, pf=False):
         return np.asarray(Image.fromarray((rng.random(c) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255
     col *= (1 + (rausch((6, 14)) - 0.5) * (0.14 + 0.06 * st))[..., None]     # Lasur ungleich
     if st:                                                                # Lasurreste nur in Vertiefungen, Oberflaeche grau
-        rest = np.clip(1.15 - lum, 0, 1)[..., None] * 0.5
+        rest = np.clip(1.1 - lum, 0, 1)[..., None] * 0.35
         col = col * (1 - rest) + np.array((92, 66, 50), np.float32) * lum[..., None] * rest
     lay = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); s = N / 1024
     for _ in range(int((60 + 90 * st) * (N / 1024) ** 2)):              # Trockenrisse laengs
@@ -161,14 +161,30 @@ def plan_fuer(zust, n, rng, anteil=1.0):
     return p
 
 
-def fluegel(B, m, L, sg, zust, rng, plan, mitte=False):
+def fluegel(B, m, L, sg, zust, rng, plan, mitte=False, strebe_bruch=False):
     """Torfluegel lokal: Bandachse x = 0 (z = 0), Fluegel nach sg*x; Riegel + Z-Strebe hinten (z 0..RB), Latten vorn (z ZL..ZL+LT)."""
     xa, xb = (0.0, L) if sg > 0 else (-L, 0.0)
     for y in RY: balken(B, m["holz"], (xa + xb) / 2, y, L - 0.012, 0.07, 0.0, RB - 0.0005, rng.normal(0, 0.002), rng)
     # Z-Strebe: unten an der Bandseite, oben an der Schlossseite (Druckstrebe), zwischen den Riegeln
     ya, yb = RY[0] + 0.035, RY[1] - 0.035; p0x, p1x = sg * 0.05, sg * (L - 0.05)
     Ls = math.hypot(p1x - p0x, yb - ya) - 0.03; a = math.atan2(yb - ya, p1x - p0x)
-    balken(B, m["holz"], (p0x + p1x) / 2, (ya + yb) / 2, Ls, 0.065, 0.0005, RB - 0.001, a, rng)
+    if not strebe_bruch:
+        balken(B, m["holz"], (p0x + p1x) / 2, (ya + yb) / 2, Ls, 0.065, 0.0005, RB - 0.001, a, rng)
+    else:                                                               # Strebe in der Mitte gebrochen: unteres Stueck haengt, oberes geknickt
+        ux, uy = math.cos(a), math.sin(a); cx_, cy_ = (p0x + p1x) / 2, (ya + yb) / 2
+        L1 = Ls * 0.46; c1 = (cx_ - ux * (Ls / 2 - L1 / 2), cy_ - uy * (Ls / 2 - L1 / 2))
+        balken(B, m["holz"], c1[0], c1[1], L1, 0.065, 0.0005, RB - 0.001, a - sg * 0.05, rng)
+        L2 = Ls * 0.44; e = (cx_ + ux * Ls / 2, cy_ + uy * Ls / 2); a2 = a + sg * 0.16
+        balken(B, m["holz"], e[0] - math.cos(a2) * L2 / 2, e[1] - math.sin(a2) * L2 / 2, L2, 0.065, 0.0005, RB - 0.001, a2, rng)
+        for (q, aa, d) in ((c1, a - sg * 0.05, 1), ((e[0] - math.cos(a2) * L2 / 2, e[1] - math.sin(a2) * L2 / 2), a2, -1)):
+            tip = (q[0] + d * math.cos(aa) * (L1 if d > 0 else L2) / 2, q[1] + d * math.sin(aa) * (L1 if d > 0 else L2) / 2)
+            for _ in range(4):                                          # Splitter am Bruch (helles Holz)
+                o = rng.uniform(-0.028, 0.028); px, py_ = tip[0] - math.sin(aa) * o, tip[1] + math.cos(aa) * o
+                Lk = rng.uniform(0.02, 0.07); tx, ty = px + d * math.cos(aa) * Lk, py_ + d * math.sin(aa) * Lk
+                zz = rng.uniform(0.004, RB - 0.004)
+                for (dz0, dz1) in ((-0.003, 0.003),):
+                    B.tri(m["frisch"], (px, py_, zz + dz0), (px, py_, zz + dz1), (tx, ty, zz), hint=np.array([0, 0, 1.0]))
+                    B.tri(m["frisch"], (px, py_, zz + dz1), (px, py_, zz + dz0), (tx, ty, zz), hint=np.array([0, 0, -1.0]))
     n = max(2, int(round(L / 0.105))); pitch = L / n
     for k in range(n):
         xc = xa + pitch * (k + 0.5) + rng.normal(0, 0.003); bw = rng.uniform(0.068, 0.075)
@@ -191,6 +207,11 @@ def fluegel(B, m, L, sg, zust, rng, plan, mitte=False):
         for xs in np.linspace(0.05, abs(xe) - 0.03, 3):
             B.tube(m["zink"], (sg * xs, y, -0.004), (sg * xs, y, -0.007), 0.0055, segs=8, col=False)
         B.tube(m["eisen"], (0.0, y - 0.035, -0.004), (0.0, y + 0.035, -0.004), 0.009, segs=10, col=False)
+        if m["st"]:                                                     # Rostlaeufer unter den Bandschrauben (Rueckseite)
+            for xs in np.linspace(0.05, abs(xe) - 0.03, 3):
+                if rng.random() < 0.5 + 0.2 * m["st"]:
+                    Lr = rng.uniform(0.04, 0.09) * (1 + 0.4 * m["st"]); bb = rng.uniform(0.007, 0.011)
+                    aufleger(B, m["laeufer"], sg * xs + bb, sg * xs - bb, y - 0.016 - Lr, y - 0.012, -0.0002)
     # Falle an der Schlossseite (hinten) oder Bodenriegel am Standfluegel
     xs_ = sg * (L - 0.04)
     if not mitte or sg > 0:
@@ -240,15 +261,15 @@ def bounds(M):
 
 def bruchstuecke(M, m, n, rng, xr, zc):
     """abgebrochene Lattenstuecke flach am Boden in der Zelle."""
-    for _ in range(n):
+    for kk in range(n):
         B = Mesh(); L = rng.uniform(0.18, 0.4); bw = rng.uniform(0.068, 0.075)
-        latte(B, m, 0.0, 0.0, L, bw, rng, bruch=L - 0.001)
+        latte(B, m, 0.0, 0.3, 0.3 + L, bw, rng, bruch=0.3 + L - 0.001)              # ab 0,3 gebaut: kein Feuchterand auf liegenden Stuecken
         lo, hi = bounds(B); splitter(B, m, -bw / 2, bw / 2, lo[1], -1, lo[2], hi[2], rng)
         a = rng.uniform(0, 2 * math.pi); Rx = np.array([[1, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])
         Ry = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
         B.xform(({}, 0), Ry @ Rx, (0, 0, 0))
         lo, hi = bounds(B); cx = rng.uniform(xr[0] - lo[0], xr[1] - hi[0]) if hi[0] - lo[0] < xr[1] - xr[0] else -(lo[0] + hi[0]) / 2
-        cz = float(np.clip(zc + rng.uniform(-0.15, 0.15), -0.45 - lo[2], 0.45 - hi[2])); B.xform(({}, 0), None, (cx, -lo[1] + 0.001, cz))
+        cz = float(np.clip(zc + rng.uniform(-0.15, 0.15), -0.45 - lo[2], 0.45 - hi[2])); B.xform(({}, 0), None, (cx, -lo[1] + 0.001 + kk * 0.022, cz))     # gestapelt: keine gleichen Ebenen (schwarze Flecken)
         merge(M, B)
 
 
@@ -275,18 +296,19 @@ def baue(form, lage, zust, out, grund=False):
         B = Mesh(); n = max(2, int(round(L / 0.105)))
         anteil = 1.0 if (w == 1 or zust == "zerstoert") else (0.67 if i == 0 else 0.34)
         plan = plan_fuer(zust, n, rng, anteil) if (zust != "heil" or i == 0) else {}
-        fluegel(B, m, L, sg, zust, rng, plan, mitte=(w == 2))
+        fluegel(B, m, L, sg, zust, rng, plan, mitte=(w == 2), strebe_bruch=(zust == "zerstoert" and i == 0))
         parts[n_] = B; pt[n_] = [x0, 0.0, zf]
     if zust == "zerstoert":
         for (n_, x0, sg, L) in fl:
             B = parts[n_]
             sack = min(math.radians(rng.uniform(4, 7)), math.asin(0.05 / L))      # oberes Band raus: Schlossseite sackt ab
+            if w == 1: sack = math.radians(rng.uniform(11, 14))                    # 1x1: nur noch am unteren Band, Schlossseite sitzt am Boden auf
             Rz = np.array([[math.cos(-sg * sack), -math.sin(-sg * sack), 0], [math.sin(-sg * sack), math.cos(-sg * sack), 0], [0, 0, 1.0]])
-            o = -sg * auf * math.radians(rng.uniform(8, 18)); Ry = np.array([[math.cos(o), 0, math.sin(o)], [0, 1, 0], [-math.sin(o), 0, math.cos(o)]])
+            o = -sg * auf * math.radians(rng.uniform(8, 18) if w == 2 else rng.uniform(18, 26)); Ry = np.array([[math.cos(o), 0, math.sin(o)], [0, 1, 0], [-math.sin(o), 0, math.cos(o)]])
             mk = ({}, 0); B.xform(mk, None, (0, -RY[0], 0)); B.xform(mk, Ry @ Rz, (0, RY[0], 0))
-            lo, hi = bounds(B); B.xform(mk, None, (0, max(0.0, 0.01 - lo[1]), 0))
+            lo, hi = bounds(B); B.xform(mk, None, (0, (0.004 - lo[1]) if w == 1 else max(0.0, 0.01 - lo[1]), 0))
             B.xform(mk, None, tuple(pt[n_])); merge(M, B)
-        bruchstuecke(M, m, int(rng.integers(2, 4)), rng, (-w / 2 + 0.1, w / 2 - 0.1), -0.25 * auf if abs(zf) < 0.01 else -np.sign(zf) * 0.25 + zf * 0.4)
+        bruchstuecke(M, m, 3 if w == 1 else int(rng.integers(2, 4)), rng, (-w / 2 + 0.1, w / 2 - 0.1), -0.25 * auf if abs(zf) < 0.01 else -np.sign(zf) * 0.25 + zf * 0.4)
         M.cols.append(("box", (-xh, xh, 0.0, 0.95, zf - 0.25, zf + 0.25)))
         M.einpassen((-w / 2, -0.02, -0.5), (w / 2, 1.0, 0.5), rand=0.0)
         os.environ["LS_COLNAME"] = "-colonly"
