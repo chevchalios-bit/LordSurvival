@@ -60,6 +60,18 @@ def fluegel(B, m, L, sg, zust, rng, mitte=False, steh=False):
         B.tube(m["stahl"], (xx + (RR if xx == xa else -RR), YM - 0.012, 0.0), (xx + (RR if xx == xa else -RR), YM + 0.012, 0.0), RR * 0.95, segs=8, caps=False, col=False)
     gz = zust if zust in ("beschaedigt", "zerstoert") else ("verwittert" if st else "heil")
     P68.geflecht(B, m, xa + RR * 0.5, xb - RR * 0.5, Y0 + RR * 0.5, Y1 - RR * 0.5, 0.0, gz, rng)
+    if zust == "zerstoert":                                               # abgerissene Fetzen oben am Rahmen + Drahtenden (kein "Vorhang")
+        w_ = xb - xa; ytop = Y1 - RR * 0.5
+        for (f0, f1) in ((0.05, rng.uniform(0.22, 0.32)), (rng.uniform(0.55, 0.62), rng.uniform(0.75, 0.85))):
+            x0_, x1_ = xa + w_ * f0, xa + w_ * f1; hh = rng.uniform(0.07, 0.12)
+            P68.geflecht(B, m, x0_, x1_, ytop - hh, ytop - 0.004, 0.003, "verwittert", rng)
+            for xx in np.linspace(x0_ + 0.01, x1_ - 0.01, int((x1_ - x0_) / 0.03)):
+                e0 = np.array([xx, ytop - hh + 0.002, 0.003]); e1 = e0 + np.array([rng.normal(0, 0.01), -rng.uniform(0.015, 0.05), rng.normal(0, 0.012)])
+                B.tube(m["stachel"], e0, e1, 0.0012, segs=4, caps=False, col=False)
+        for xx in np.linspace(xa + 0.06, xb - 0.06, 7):                     # Drahtreste an den Bindestellen oben
+            if rng.random() < 0.7:
+                e0 = np.array([xx, ytop - 0.005, 0.0]); e1 = e0 + np.array([rng.normal(0, 0.012), -rng.uniform(0.03, 0.09), rng.normal(0, 0.015)])
+                B.tube(m["stachel"], e0, e1, 0.0012, segs=4, caps=False, col=False)
     for xx in np.linspace(xa + 0.08, xb - 0.08, max(3, int((xb - xa) / 0.16))):      # Bindedraht oben/unten/Mitte
         for yy in (Y0, YM, Y1):
             B.tube(m["rost"] if st else m["stahl"], (xx, yy - RR - 0.003, 0.0), (xx, yy + RR + 0.003, 0.0), 0.0012 + RR * 0.0, segs=4, caps=False, col=False)
