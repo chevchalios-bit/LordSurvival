@@ -22,6 +22,6 @@ Von Lord am 17.12. 21:44 bestätigt (v20 verbindlich, 143 FPS). v19 bleibt unver
 
 ## Offen für Lord
 1. 143 oder 144 FPS? (Master 143, CLAUDE.md und Notizen 144.)
-2. S19–S23 liegen nur in der Master-Fassung auf deinem PC, nicht im Repo; v20 braucht sie zum Zusammenführen.
+2. S19, S21–S23 vom PC übernommen; S20 (Animations- und Waffen-Stand) nicht auffindbar, bitte sagen, wo er liegt.
 3. Bestätigung v20 als verbindlich (CLAUDE.md zeigt bis dahin auf v19). Termine R32a/R8t/R28b sind Schätzungen.
 4. Veröffentlichte Roadmap-Seite (öffentlich) nicht neu veröffentlicht, wartet auf dein Ja.
