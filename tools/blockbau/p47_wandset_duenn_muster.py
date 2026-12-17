@@ -26,12 +26,17 @@ _TV = [1]
 STOSS = {1: (1, 4, 7), 2: (0, 4, 6), 3: (2, 5), 4: (3, 7)}          # Reihen mit Brettstoss in Blockmitte
 
 
-# Flickstuecke der Varianten (nur voll heil): Reihe -> (x von, x bis, Sorte). Alle enden vor der Blockgrenze (|x| <= 0,36).
-FLICKSTUECK = {2: {2: (-0.36, -0.03, "ersatz"), 5: (-0.08, 0.34, "ersatz")},
-               3: {0: (-0.34, 0.27, "dunkel"), 1: (0.02, 0.36, "dunkel"), 3: (-0.31, -0.12, "dunkel")},
-               4: {4: (0.04, 0.36, "grau"), 6: (-0.36, 0.13, "grau")}}
+# Vollbloecke: Grundform und _v2.._v4 sind ruhig (nur andere Maserung, Nagellage und Brettstoesse) und fuer die Flaeche gedacht.
+# Auffaellige Einzelmerkmale haben nur die seltenen Varianten: Holz _v5 Ersatzbretter, _v6 dunkle, _v7 graue Bretter, _v8 Rest vom roten Anstrich;
+# Wellblech _v5 Flickblech, _v6 Rostfeld, _v7 Rostlaeufer. Das Spiel waehlt Varianten nicht selbst: jede ist eine eigene ID, die man setzt.
+RUHIG = (2, 3, 4)
+MERKMAL = {"holz": (5, 6, 7, 8), "wellblech": (5, 6, 7)}
+# Flickstuecke der seltenen Holzvarianten (nur voll heil): Reihe -> (x von, x bis, Sorte). Alle enden vor der Blockgrenze (|x| <= 0,36).
+FLICKSTUECK = {5: {2: (-0.36, -0.03, "ersatz"), 5: (-0.08, 0.34, "ersatz")},
+               6: {0: (-0.34, 0.27, "dunkel"), 1: (0.02, 0.36, "dunkel"), 3: (-0.31, -0.12, "dunkel")},
+               7: {4: (0.04, 0.36, "grau"), 6: (-0.36, 0.13, "grau")}}
 LAGEN = {"mitte": 0.0, "vorn": 0.40, "hinten": -0.42}       # Wandebene wie bei den Fenstern (p25); "alt" = ohne Suffix, buendig an der Aussenflaeche
-_PATCH = [0]                                  # Variante 2..4 eines vollen heilen Blocks, sonst 0
+_PATCH = [0]                                  # Merkmalsvariante 5..8 eines vollen heilen Blocks, sonst 0
 
 
 def nagel_pos(k, tv):
@@ -120,6 +125,8 @@ def _holz_felder(zust, k, sorte, tv):
     a = mix(a, (46, 32, 22), ast * 0.85)
     silber = stufe(rauschen(rng, h, w, 260, 34) * 0.75 + faser * 0.25 + Y / h * 0.10, 0.80 - 0.40 * st, 0.98 - 0.30 * st) * (0.25 if sorte == "eck" else 1.0)
     grau = np.array((124, 121, 113), np.float32) * (1.0 - 0.14 * jahr + 0.5 * (faser - 0.5) + 0.2 * (fein - 0.5))[..., None]
+    if zust == "heil" and sorte != "eck":       # heil: wenig Silbergrau, an der Blockgrenze (bei allen Varianten gleich) fast keins -> kein Meterraster
+        silber = silber * 0.6 * (1 - 0.85 * grenzblende(w, 220))
     a = a * (1 - silber[..., None] * 0.85) + grau * silber[..., None] * 0.85
     if sorte == "rot":                                           # Handschrift: Rest vom alten Scheunenrot, blaettert ab
         lack = stufe(rauschen(rng, h, w, 70, 16) * 0.7 + rauschen(rng, h, w, 14, 5) * 0.3, 0.55 + 0.07 * st, 0.60 + 0.07 * st)
@@ -165,6 +172,7 @@ def blech(zust, flick=False, tv=None, flecken=0):
     a, hoehe, rough, metal = _blech_felder(zust, flick, tv, flecken)
     if tv != 1:                                                   # an der Blockgrenze wie die Grundvariante
         b, hb, rb, mb = _blech_felder(zust, False, 1); g = grenzblende(1024, 100)
+        g = np.maximum(g, grenzblende(1024, 80).T[(np.arange(1024) + 512) % 1024, :])     # auch oben/unten: keine Stufe zwischen den Reihen
         a = a * (1 - g[..., None]) + b * g[..., None]; hoehe = hoehe * (1 - g) + hb * g; rough = rough * (1 - g) + rb * g; metal = metal * (1 - g) + mb * g
     m = mat_aus("ls_wellblech_%s%s_t%d_%d" % ("flick_" if flick else "", zust, tv, flecken), a, hoehe, np.clip(rough, 0, 1), np.clip(metal, 0, 1), 0.45)
     _WC[key] = m; return m
@@ -176,7 +184,7 @@ def _blech_felder(zust, flick, tv, flecken=0):
     blume = rauschen(rng, n, n, 26, 26) * 0.6 + rauschen(rng, n, n, 9, 9) * 0.4
     walz = rauschen(rng, n, n, 5, 500); gross = rauschen(rng, n, n, 260, 340); korn = rauschen(rng, n, n, 3, 3)
     a = np.ones((n, n, 3), np.float32) * np.array((78, 96, 72) if flick else (58, 62, 63) if alt else (84, 95, 99), np.float32)
-    a *= (1 + 0.30 * (blume - 0.5) + 0.14 * (walz - 0.5) + 0.34 * (gross - 0.5) + 0.08 * (korn - 0.5))[..., None]
+    a *= (1 + 0.30 * (blume - 0.5) + 0.14 * (walz - 0.5) + (0.34 if alt else 0.20) * (gross - 0.5) + 0.08 * (korn - 0.5))[..., None]
     if not flick:
         a *= (1 - 0.07 * (u < 0.5))[..., None]
         naht = np.exp(-((u - 0.5) * 1000 / 5.0) ** 2); a *= (1 - 0.40 * naht)[..., None]
@@ -208,10 +216,10 @@ def _blech_felder(zust, flick, tv, flecken=0):
     rost = np.maximum(rost, fuss * 0.9 * max(0.0, st - 0.7))
     if flick: rost = np.maximum(rost, stufe(r1 * 0.5 + rauschen(rng, n, n, 40, 40) * 0.5, 0.52, 0.66) * 0.85)
     mx = lambda cx: ((u - cx + 0.5) % 1.0 - 0.5)                  # Blockmitte liegt bei u = 0 (u = x)
-    if flecken == 3:                                              # grosses Rostfeld in Blockmitte
+    if flecken == 6:                                              # grosses Rostfeld in Blockmitte
         dd = np.hypot(mx(-0.04) / 0.27, (y - 0.45) / 0.31) + 1.5 * (rauschen(rng, n, n, 45, 70) - 0.5) + 0.5 * (r1 - 0.5)
         rost = np.maximum(rost, (1 - stufe(dd, 0.62, 1.05)) * (0.50 + 0.30 * r1))
-    if flecken == 4:                                              # breite Rostlaeufer unter der oberen Schraubenreihe
+    if flecken == 7:                                              # breite Rostlaeufer unter der oberen Schraubenreihe
         for cx, br, L in ((-0.23, 0.035, 0.62), (-0.08, 0.075, 0.80), (0.10, 0.028, 0.46), (0.25, 0.05, 0.70)):
             dy = 0.91 - y
             q = np.abs(mx(cx) + 0.018 * (r2 - 0.5)) / (br * (0.55 + 0.8 * np.clip(dy / L, 0, 1)))
@@ -285,11 +293,10 @@ def holz_front(m, form, zust, rng):
         if yb - ya < 0.02 or i * BH >= y1 - 0.005: continue
         k = (i * 3 + 1) % 5; sorte = "lasur"
         if form == "halb_unten" and i == 2: sorte = "ersatz"
-        if form in ("ecke", "sockel") and i == 5: sorte = "rot"
-        if form == "voll" and i == {1: 4, 2: -1, 3: 1, 4: 6}[_TV[0]]: sorte = "rot"
+        if _PATCH[0] == 8 and i == 4: sorte = "rot"            # Rest vom Scheunenrot nur in _v8 (vorher Grundform, Ecke, Sockel)
         mat = holz(zust, k, sorte)
         stoss = [None]
-        if i in STOSS[_TV[0]]: stoss = [0.0]
+        if i in STOSS[(_TV[0] - 1) % 4 + 1]: stoss = [0.0]
         teile = [(x0, xmax)] if stoss[0] is None or not (x0 + 0.05 < 0.0 < xmax - 0.05) else [(x0, -0.0015), (0.0015, xmax)]
         stueck = FLICKSTUECK.get(_PATCH[0], {}).get(i)
         if stueck:
@@ -515,7 +522,7 @@ def blech_front(m, form, zust, rng):
     unten = lambda x: y0
     oben, loecher, beule = schaeden(form, zust)
     tafel(m, mat, x0, x1, unten, oben, loecher, beule)
-    if form == "halb_unten" or _PATCH[0] == 2: flickblech(m, zust)
+    if form == "halb_unten" or _PATCH[0] == 5: flickblech(m, zust)
     # Schrauben mit Dichtscheibe auf jedem zweiten Wellenberg
     for k in range(0, NW, 2):
         sx = -0.5 + (k + 0.5) * WL
@@ -696,7 +703,7 @@ def bau(art, form, zust, var=1, lage="alt"):
     name = name_von(art, form, zust, var)
     rng = np.random.default_rng(zlib.crc32(name.encode()))
     _TV[0] = var if form == "voll" else TEXVAR[form]
-    _PATCH[0] = var if form == "voll" and zust == "heil" and var > 1 else 0
+    _PATCH[0] = var if form == "voll" and zust == "heil" and var >= 5 else 0
     dz = 0.0 if lage == "alt" else LAGEN[lage] - (Z0 + ZF) / 2
     m = Mesh()
     def haut(ziel):
@@ -824,7 +831,7 @@ def liefern(aus):
     os.makedirs(aus, exist_ok=True); alle = {}; zeilen = []
     glbbau.EXTERN_TEX["dir"] = os.path.join(aus, "tex")          # Texturen einmal ablegen, alle GLBs teilen sie
     plan = [(art, form, zust, 1) for art in ("holz", "wellblech") for form in FORMEN for zust in (ZUST if form == "voll" else ("heil",))]
-    plan += [(art, "voll", "heil", v) for art in ("holz", "wellblech") for v in (2, 3, 4)]
+    plan += [(art, "voll", "heil", v) for art in ("holz", "wellblech") for v in RUHIG + MERKMAL[art]]
     # Lagen: alle Formen heil (Ecke _hinten ist nur noch ein 8-cm-Winkel, damit die Familie vollstaendig ist)
     plan += [(art, form, "heil", 1, lage) for art in ("holz", "wellblech") for form in FORMEN for lage in LAGEN]
     gebaut = {p: bau(*p) for p in plan}
@@ -871,17 +878,18 @@ def tafel_bild(ziel, arbeit, alle):
         h = lambda f: g(art, f, "heil")
         v = lambda n: g(art, "voll", "heil") if n == 1 else alle[(art, "voll", "heil", n)]
         teile = [(h("sockel"), (-2, 0, 0)), (h("sockel"), (0, 0, 0)), (h("sockel"), (1, 0, 0)), (h("ecke"), (2, 0, 0)),
-                 (v(1), (-2, 1, 0)), (h("sturz"), (-1, 1, 0)), (v(3), (0, 1, 0)), (h("halb_unten"), (1, 1, 0)), (h("ecke"), (2, 1, 0)),
+                 (v(1), (-2, 1, 0)), (h("sturz"), (-1, 1, 0)), (v(5), (0, 1, 0)), (h("halb_unten"), (1, 1, 0)), (h("ecke"), (2, 1, 0)),
                  (v(2), (-2, 2, 0)), (v(4), (-1, 2, 0)), (v(1), (0, 2, 0)), (h("sturz"), (1, 2, 0)), (h("ecke"), (2, 2, 0)),
                  (h("giebel_rechts"), (-2, 3, 0)), (v(3), (-1, 3, 0)), (h("giebel_links"), (0, 3, 0)), (h("viertel_ul"), (1, 3, 0)), (h("ende"), (2, 3, 0))]
         job(art + "_wand", titel + ": 5 m Hauswand aus den Teilen, Blick aus 6 m (hinter den Oeffnungen nichts)", teile, [0.1, 1.9, 0.2, 26, 4, 5.8, 63], 1000, 760)
         job(art + "_nah", titel + ": nah (2,3 m), Ecke, Halbteil und Sockel", teile, [2.0, 0.9, 0.4, 36, 10, 2.3, 56], 1000, 640)
         for z in ZUST:
             job(art + "_" + z, {"heil": "heil (gebraucht)"}.get(z, z), [(g(art, "voll", z), (0, 0, 0))], [0.0, 0.48, 0.45, 26, 14, 1.75, 40], 500, 500)
-        for n in (2, 3, 4):
+        for n in RUHIG + MERKMAL[art]:
             job(art + "_v%d" % n, "Variante _v%d" % n, [(v(n), (0, 0, 0))], [0.0, 0.48, 0.45, 0, 4, 1.6, 40], 500, 500)
-        wahl = ((1, 2, 1, 3, 1, 4, 1, 1), (3, 1, 4, 1, 2, 1, 1, 3), (1, 1, 2, 1, 3, 1, 4, 2))
-        job(art + "_fern", titel + ": 8 x 3 m, Grundform und _v2.._v4 gemischt, 10 m, FOV 60", [(v(n), (i - 3.5, j, 0)) for j, z_ in enumerate(wahl) for i, n in enumerate(z_)], [0.0, 1.5, 0.5, 10, 3, 10.0, 52], 1000, 460)
+        wahl = ((1, 2, 4, 3, 1, 4, 2, 1), (3, 1, 5, 4, 2, 1, 3, 4), (2, 4, 1, 2, 3, 6, 4, 2))          # 22 ruhige, 2 seltene
+        job(art + "_fern", titel + ": 8 x 3 m, ruhige Varianten, nur 2 von 24 selten (_v5, _v6), 10 m", [(v(n), (i - 3.5, j, 0)) for j, z_ in enumerate(wahl) for i, n in enumerate(z_)], [0.0, 1.5, 0.5, 10, 3, 10.0, 52], 1000, 460)
+        job(art + "_ruhig", titel + ": 8 x 3 m, nur ruhige Varianten (Grundform, _v2.._v4)", [(v((1, 3, 2, 4)[(i * 1 + j * 2 + i // 4) % 4]), (i - 3.5, j, 0)) for j in range(3) for i in range(8)], [0.0, 1.5, 0.5, 10, 3, 10.0, 52], 1000, 460)
         rahmen = C.flach((235, 200, 40), "ls_vorschau_rahmen", 0.9); lg = Mesh()
         for cx in (-2.25, -0.75, 0.75, 2.25):
             for x0_, x1_, z0_, z1_ in ((-0.5, 0.5, -0.5, -0.49), (-0.5, 0.5, 0.49, 0.5), (-0.5, -0.49, -0.49, 0.49), (0.49, 0.5, -0.49, 0.49)):
@@ -906,7 +914,7 @@ def tafel_bild(ziel, arbeit, alle):
     def lade(j):
         im = Image.open(j["aus"]).convert("RGBA"); bg = Image.new("RGBA", im.size, (150, 168, 188, 255)); bg.alpha_composite(im); return bg.convert("RGB")
     J = {os.path.basename(j["aus"])[:-4]: j for j in jobs}
-    H = 12000
+    H = 14000
     Cv = Image.new("RGB", (1000, H), (22, 22, 22)); d = ImageDraw.Draw(Cv)
     d.text((10, 8), "MUSTER duenne Wandsets 4 cm - Vorschau, kein Spielbild (Blender Cycles) - nicht ausgerollt", font=F, fill=(255, 220, 80))
     y = 40
@@ -917,12 +925,13 @@ def tafel_bild(ziel, arbeit, alle):
         for i, z in enumerate(ZUST):
             Cv.paste(lade(J[art + "_" + z]).resize((250, 250), Image.LANCZOS), (i * 250, y + 34)); d.text((i * 250 + 8, y + 38), J[art + "_" + z]["titel"], font=FK, fill=(0, 0, 0))
         y += 34 + 250
-        for text, keys in (("Varianten voll (Grundform, _v2, _v3, _v4):", [art + "_v%d" % n for n in (1, 2, 3, 4)]),
+        for text, keys in (("Ruhige Varianten (Grundform, _v2, _v3, _v4):", [art + "_v%d" % n for n in (1,) + RUHIG]),
+                           ("Seltene Varianten mit Merkmal (%s):" % ", ".join("_v%d" % n for n in MERKMAL[art]), [art + "_v%d" % n for n in MERKMAL[art]]),
                            ("Charaktervorlage: ALT heil / ALT verwittert  ->  NEU heil / NEU verwittert:", [art + "_alt_heil", art + "_alt_verwittert", art + "_heil", art + "_verwittert"])):
             d.text((10, y + 5), text, font=F, fill=(255, 255, 255))
             for i, k in enumerate(keys): Cv.paste(lade(J[k]).resize((250, 250), Image.LANCZOS), (i * 250, y + 34))
             y += 34 + 250
-        for key in (art + "_fern", art + "_lagen"):
+        for key in (art + "_ruhig", art + "_fern", art + "_lagen"):
             d.text((10, y + 5), J[key]["titel"], font=F, fill=(255, 255, 255)); im = lade(J[key]); Cv.paste(im, (0, y + 34)); y += 34 + im.height
         key = art + "_hinten"; d.text((10, y + 5), J[key]["titel"] + " (links heil, rechts beschaedigt)", font=F, fill=(255, 255, 255)); Cv.paste(lade(J[key]), (0, y + 34)); y += 34 + 500
     Cv.crop((0, 0, 1000, y)).save(ziel, quality=88)

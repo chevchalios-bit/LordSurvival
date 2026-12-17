@@ -221,3 +221,20 @@ Deutlich mehr als vorher (Sockelreihe heil: Faktor 4 bis 30), Grenze 8000 eingeh
 ## Nachbesserung 1: Lack-Abplatzer Holzfenster kantig (17.12., Master v19 Kap. 04d/13d)
 
 `p46_fenster_muster.py`, `abplatzer()`: statt gezackter Ellipsen kantige Schollen laengs der Faser (gerade Laengsseiten, schraeg gebrochene oder gesplitterte Enden, teils versetzt aneinander). Geometrie und Dreiecke unveraendert, nur das Lackbild der 6 Holzfenster-Muster. Bild `bilder_prio_a/fenster_muster.jpg` oben "vorher / jetzt" (Blender, **kein Spielbild**). `vorab_pruefung.py`: 0 Fehler, 32 Hinweise wie vorher. Auf 5 m ist der Unterschied kaum zu sehen; Abdeckung am sichtbaren senkrechten Rahmenholz jetzt geringer als vorher (zufaellige Lage). Nicht in Godot geprueft.
+
+## Nachbesserung 2: Duenne Wandsets, Wiederholung gebrochen (17.12., Master v19 Kap. 04d/13d)
+
+Das Spiel waehlt keine Varianten selbst (jede `_vN` ist eine eigene ID, die gesetzt wird; die Muster stehen noch nicht im Index). Deshalb keine neue Auswahl, sondern neue Aufteilung:
+
+| IDs `..._voll_1x1` | Inhalt | gedacht fuer |
+|---|---|---|
+| ohne Suffix, `_v2`, `_v3`, `_v4` | ruhig: nur Maserung, Nagellage, Brettstoesse bzw. Blechstruktur | die Flaeche |
+| `_v5` / `_v6` / `_v7` / `_v8` (Holz) | Ersatzbretter / dunkle / graue Bretter / Rest vom roten Anstrich | vereinzelt (Richtwert hoechstens 1 von 10) |
+| `_v5` / `_v6` / `_v7` (Wellblech) | Flickblech / Rostfeld / Rostlaeufer | vereinzelt |
+
+- Die bisherigen `_v2`..`_v4`-IDs bedeuten damit etwas anderes (Merkmale sind nach `_v5`.. gewandert).
+- Roter Anstrichrest aus Grundform, Ecke und Sockel entfernt (lief dort in jedem Meter mit).
+- Heil: weniger Silbergrau, an der Blockgrenze fast keins; Wellblech weichere Helligkeitsflecken und auch oben/unten an die Grundform angeglichen (vorher Stufe zwischen den Reihen).
+- Bild `bilder_prio_a/wandset_muster.jpg`: je Art 8 x 3 m nur ruhig und mit 2 von 24 seltenen (Blender, **kein Spielbild**).
+- 91 GLBs (vorher 84), 72 Texturen; 40 nicht mehr verwendete eigene Texturen entfernt. `vorab_pruefung.py`: 0 Fehler, 29 Hinweise (nur "Zustaende unvollstaendig", +7 durch die neuen Dateien).
+- Offen: Nagelspalten und Brettraster bleiben bei grossen Flaechen als gleichmaessiges Muster erkennbar; Zustaende verwittert bis zerstoert nur in der Grundform.
