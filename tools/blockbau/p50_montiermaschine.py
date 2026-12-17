@@ -25,7 +25,7 @@ VARIANTEN = [
     ("ls_block_reifenmontiermaschine_1x2", "werkstattrot", "kipp", False, True, True),
     ("ls_block_reifenmontiermaschine_blau_1x2", "taubenblau", "schwenk", False, False, True),
     ("ls_block_reifenmontiermaschine_grau_hilfsarm_1x2", "maschinengrau", "kipp", True, False, True),
-    ("ls_block_reifenmontiermaschine_gruen_alt_1x2", "resedagruen", "kipp", False, True, False),
+    ("ls_block_reifenmontiermaschine_gruen_alt_1x2", "gruen_verblasst", "kipp", False, True, False),
     ("ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2", "werkstattgelb", "schwenk", True, False, True),
 ]
 
@@ -100,8 +100,9 @@ def fleck(B, mat, c, rad, z, seed, streck=(1.0, 1.0), n=22):
 def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     WB.RAL.setdefault("werkstattrot", (0.50, 0.12, 0.07))
     WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43))      # Pruefstelle 16.12.: Enzianblau zu satt
-    WB.RAL.setdefault("werkstattgelb", (0.66, 0.50, 0.14))   # verblasstes Gelb Richtung Ocker
-    WB.RAL.setdefault("maschinengrau", (0.58, 0.60, 0.59))   # Lichtgrau 7035 wirkte im Werkstattlicht weiss   # verblasstes Werkstattrot (Pruefstelle 16.12.: Feuerrot zu satt)
+    WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))   # Resedagruen wirkte mintfrisch (Pruefstelle v1)
+    WB.RAL.setdefault("werkstattgelb", (0.53, 0.39, 0.12))   # verblasstes Gelb Richtung Ocker (Pruefstelle v1: noch zu satt -> dunkler)
+    WB.RAL.setdefault("maschinengrau", (0.45, 0.47, 0.46))   # Lichtgrau 7035 wirkte im Werkstattlicht weiss   # verblasstes Werkstattrot (Pruefstelle 16.12.: Feuerrot zu satt)
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)

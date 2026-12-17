@@ -13032,9 +13032,9 @@
   "ls_block_reifenmontiermaschine_blau_1x2_zerstoert": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_blau_1x2_zerstoert.glb",
    "masse_m": [
-    0.979,
-    1.676,
-    0.977
+    1.0,
+    1.719,
+    0.865
    ],
    "zustand": "zerstoert",
    "funktion": "station",
@@ -13285,9 +13285,9 @@
   "ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_gelb_hilfsarm_1x2_beschaedigt.glb",
    "masse_m": [
-    1.0,
-    1.851,
-    0.869
+    0.99,
+    1.842,
+    0.883
    ],
    "zustand": "beschaedigt",
    "funktion": "station",
