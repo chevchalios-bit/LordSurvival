@@ -70,3 +70,35 @@ Bild: /mnt/project-files/fahrzeuge/bilder/zubehoer_0431_cloud.jpg (Cloud, ohne W
 
 ### Ehrliche Note: 7/10
 Offen: PC-Fensterbild mit neuem Blick fehlt; Licht nachts nie im Fensterbild gesehen; UL-Traglast und Lärmradien geschätzt; Hupe/Klingel synthetisch (kein Fremdklang).
+
+## Abend 17.12. (19:00–21:50): Geländewagen-Körper, Hände 10/10-Runde, Quad/Lada-Zubehör – für Beta 0.43.1 (Lord: bis 18.12. 12:00)
+
+Aufträge Lord: „Dann mache das“ (Lada innen, Hände am Lenkrad, 19:50), „Noch keine 10“ (20:23), „Fahrrad falscher Handwinkel“, „Motor Hand etwas zurück“,
+„Die Hand im selben Winkel wie die Griffe“ (20:48), „Geht's noch auf 9 und am Motorrad auch“ (21:01), „Beim lada … nicht durch das Mittelteil“, „etwas nach oben“ (21:14),
+„Licht am Quad und Auto? Hupe?“, „Und auch Traglast“ (21:16), „Beim Quad … zu weit außen“ (21:26).
+
+### Master-Abgleich
+Kap. 11: „fahrbar, animiert, Spielerfigur drauf“; Kap. 11h: Quad „mehr Stauraum (Gepäckträger)“, Geländewagen „mittlerer Stauraum“ → Traglast 100/400 kg (geschätzt).
+
+### Quellenprüfung
+7 Days vehicles.xml: Hand7L/R (schon da), Licht 35 m/52° (ROT, Zahlen); 7 Days hat für 4×4 kein hopForce → Vierräder springen nicht.
+Undead Legacy: Ordner nicht freigegeben (Lord „erst später“) → Traglasten geschätzt, markiert. Lampenlagen, Griffrichtung am eigenen glb gemessen (trimesh, Hauptachse der Griffpunkte).
+
+### Ursachen und Korrekturen (belegt mit Fahrerbild-Nahbildern)
+- Rechte Fahrradhand verdreht: Ruhebild der Ego-Arme (Schläger) rechts ~68° anders verdreht, Unterarm-Drehgrenze 85° zu eng → 130° (8e72481).
+- Faust quer zum Griff: Fahrrad-Griffe 35° nach hinten gebogen, Marker-X quer → VehicleDef.GriffRichtung + GriffAchsAnteil 1 (eca4924); Griff ragte zwischen den Fingern durch → Faust 1 cm vor, ganz außen (0a95152).
+- Rechtes Fahrrad-Handgelenk 28° → 21°: Ellbogenschwenk ±60° (b75af7b); Motorrad Faust ¾ auf Griffachse (ganz → Volleinschlag 66° > 65°).
+- Quad: Bremshebel durch die Finger → Faust 2 cm höher/1 cm zurück; „zu weit außen“ → 3,5 cm innen (79ec645, 64df646).
+- Lada: Finger im Lenkrad-Mittelteil → Hände 15° höher am Kranz (VehicleDef.LenkradHandHoeher).
+- Quad/Lada: zwei Scheinwerfer/Rücklichter, Hupe (Lada eigene Zweiklanghupe) mit Lärm, Gepäck: Fahrgestell-Masse = Leer + Fahrer + Ladung, Überladung senkt Höchsttempo (79ec645).
+- BB1-Lauf: FahrzeugVerdrahtung rot – Probe übersprang Zubehör bei Vierrädern, Pflichtzeilen verlangt (Sattel seit 9ab1077) → Probe prüft jetzt alle (b11defe).
+
+### Spielnachweis
+Cloud-Proben (echtes Spiel, headless) alle 4 bestanden, u. a. Quad „Gepäck … mit 150 kg 21 statt 41 km/h, Tempofaktor 0,50 ok“, Lada „Hupe 1× auto_hupe, Lärm 70 m ok“, Hände je Bild ≤0,02 cm.
+Fahrzeug-Testgruppe 51/51 grün. PC-Lauf 0431c (Leistungsprüfer) bestellt – Ego-Bilder werden selbst streng geprüft, Note erst danach.
+Tafeln: fahrzeuge/bilder/haende_0431_v5_cloud.jpg, haende_fahrrad_0431_v4_cloud.jpg, haende_quad_lada_0431_v2_cloud.jpg, haende_quad_0431_v3_cloud.jpg.
+
+### Offen
+Licht bei Nacht noch nie im Bild gesehen; Fahrrad-Kurven-Ego zeigte im PC-Lauf 0431b den eigenen Kopf-Ausschnitt; Motorrad-Bremsprobe nur aus 3 km/h; Render-Ruckler 59–205 ms im Fensterlauf.
+
+### Ehrliche Note (Cloud): 8,5/10 – endgültig erst mit PC-Bildern.
