@@ -823,46 +823,61 @@ def risskanten(m, R, profil, t):
 
 
 def rostplacke_mat():
+    """Vier Fleckformen (2 x 2) als Masken-Karte: fbm-zerrissene Kontur, die in einzelne Sprenkel zerfaellt; gedecktes Braun, zum
+    Rand hin ins Graubraun des verschmutzten Zinks. Nur MASK, keine Mischung."""
     if "placke" not in _M:
-        n = 256; rng = np.random.default_rng(61)
-        grob = _rauschen(rng, n, 9, 9); fein = _rauschen(rng, n, 64, 64); korn = _rauschen(rng, n, 140, 140)
-        a = np.array((112, 58, 28), np.float32) * (0.35 + 0.9 * grob + 0.45 * (fein - 0.5))[..., None]
-        a = _misch(a, np.clip((korn - 0.66) * 5, 0, 1) * 0.8, (168, 98, 46))
-        a = _misch(a, np.clip((0.42 - fein) * 5, 0, 1) * 0.85, (44, 24, 14))
-        nrm = np.dstack([128 - (np.roll(fein, -1, 1) - np.roll(fein, 1, 1)) * 200, 128 + (np.roll(fein, -1, 0) - np.roll(fein, 1, 0)) * 200, np.full((n, n), 255.0)])
-        orm = np.zeros((8, 8, 3)) + (255, 225, 25)
-        _M["placke"] = Mat("ls_rostplacke", "rostplacke", custom=(_jpg(a, q=85), _jpg(nrm, 128), _jpg(orm)), metal=1.0, rough=1.0, uv=1.0)
+        n = 256; felder = []
+        x, y = np.meshgrid((np.arange(n) + 0.5) / n * 2 - 1, (np.arange(n) + 0.5) / n * 2 - 1)
+        for i in range(4):
+            rng = np.random.default_rng(61 + i)
+            gross = _rauschen(rng, n, 4, 4); mittel = _rauschen(rng, n, 11, 11); fein = _rauschen(rng, n, 32, 32); korn = _rauschen(rng, n, 96, 96)
+            r = np.hypot(x * (1 + 0.3 * (gross - 0.5)), y)
+            dichte = 1.05 - r * 1.25 + 1.5 * (gross - 0.5) + 1.0 * (mittel - 0.5) + 0.7 * (fein - 0.5) + 0.55 * (korn - 0.5)
+            drin = (dichte > 0.22) & (r < 0.97)
+            kern = np.clip((dichte - 0.25) / 0.6, 0, 1)
+            a = np.array((118, 108, 92), np.float32) * (1 - kern[..., None]) + np.array((88, 62, 44), np.float32) * kern[..., None]
+            a = a * (1 + 0.45 * (fein - 0.5) + 0.3 * (korn - 0.5))[..., None]
+            a = _misch(a, np.clip((mittel - 0.6) * 5, 0, 1) * kern, (62, 44, 32))
+            a = _misch(a, np.clip((korn - 0.7) * 5, 0, 1) * kern * 0.7, (124, 86, 56))
+            felder.append(np.dstack([a, drin * 255.0]))
+        atlas = np.vstack([np.hstack(felder[:2]), np.hstack(felder[2:])])
+        nrm = np.zeros((8, 8, 3), np.float32) + (128, 128, 255); orm = np.zeros((8, 8, 3), np.float32) + (255, 225, 20)
+        _M["placke"] = Mat("ls_rostplacke", "rostplacke", custom=(_png(atlas), _jpg(nrm), _jpg(orm)), metal=1.0, rough=1.0, uv=1.0, alpha="mask")
     return _M["placke"]
 
 
 def rostplacken(k, m, R, st, profil, t, gr):
-    """Ausgefranste Rostplacken auf der Vorderseite an Dellen, Knick und Riss (deckende Flaeche, folgt der Verformung)."""
+    """Rostflecken auf der Vorderseite: an den Dellen und dem Knick sowie laenglich entlang der Unterkante (folgen der Verformung)."""
     if st < 2: return
     pr = np.array(profil, float); bog = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pr, axis=0), axis=1))])
     vorn = [i for i in range(len(pr)) if pr[i, 0] > 0.012]
     b0, b1 = bog[vorn[0]], bog[-1]
     l = R.lang[0]
-    orte = [(l * 0.52, 0.62, 1.0), (l * 0.3, 0.45, 0.8)] + ([(l * 0.78, 0.55, 1.15), (l * 0.1, 0.7, 0.7)] if st == 3 else [])
-    for s0, hoch, gross in orte:
-        rs = gr * gross * (1.0 if st == 2 else 1.3); rb = min((b1 - b0) * 0.42, rs * 0.75)
-        bm = b0 + (b1 - b0) * hoch; phase = k.rng.uniform(0, 6)
-        ringe = []; rand_ = k.rng.uniform(-0.28, 0.28, 20)
-        radien = np.linspace(0.0, 1.0, max(3, int(rs / 0.012) + 1))
-        for r in radien:
-            zeile = []
-            for j, w in enumerate(np.linspace(0, 2 * math.pi, 21)):
-                zacke = 1.0 + 0.13 * math.sin(3 * w + phase) + 0.11 * math.sin(7 * w + 2 * phase) + (rand_[j % 20] if r else 0.0)
-                s = min(max(s0 + rs * r * zacke * math.cos(w), 0.004), R.L - 0.004)
-                b = min(max(bm + rb * r * zacke * math.sin(w), b0), b1 - 0.002)
+    # (Stelle s, Hoehe 0 = Unterkante .. 1 = Oberkante, Laenge, Breite) als Anteile von gr
+    orte = [(l * 0.52, 0.55, 0.8, 0.6), (l * 0.30, 0.74, 0.65, 0.5), (l * 0.44, 0.14, 1.25, 0.32), (l * 0.62, 0.10, 0.8, 0.26), (l * 0.16, 0.12, 0.7, 0.22)]
+    if st == 3: orte += [(l * 0.77, 0.7, 0.75, 0.55), (l * 0.86, 0.13, 1.1, 0.3), (l * 0.27, 0.45, 0.55, 0.45), (l * 0.06, 0.2, 0.55, 0.3)]
+    for nr, (s0, hoch, lg, br) in enumerate(orte):
+        s0 += k.rng.uniform(-0.03, 0.03) * l
+        rs = gr * lg * (1.0 if st == 2 else 1.2); rb = min((b1 - b0) * 0.34, gr * br * (1.0 if st == 2 else 1.2))
+        bm = b0 + max((b1 - b0) * hoch, rb * 0.7)
+        feld = int(k.rng.integers(0, 4)); spiegel = 1 if k.rng.random() < 0.5 else -1
+        xs = np.linspace(-1, 1, max(5, int(2 * rs / 0.012) + 1)); ys = np.linspace(-1, 1, 5)
+        P, UV = [], []
+        for j, fy in enumerate(ys):
+            zeile, uz = [], []
+            for fx in xs:
+                s = min(max(s0 + rs * fx, 0.004), R.L - 0.004)
+                b = min(max(bm + rb * fy, b0), b1 - 0.002)
                 d = float(np.interp(b, bog, pr[:, 0])); y = float(np.interp(b, bog, pr[:, 1]))
                 dd = float(np.interp(b + 0.003, bog, pr[:, 0]) - np.interp(b - 0.003, bog, pr[:, 0])); dy = float(np.interp(b + 0.003, bog, pr[:, 1]) - np.interp(b - 0.003, bog, pr[:, 1]))
                 n = np.array([dy, -dd]); n = n / max(np.linalg.norm(n), 1e-9)
                 if n[0] < 0: n = -n
                 q = (d + n[0] * (t / 2 + 0.0009), y + n[1] * (t / 2 + 0.0009))
                 zeile.append(R.p(s, *q) if not im_riss(R, s, q) else R.p(s, q[0] - 0.004, q[1]))
-            ringe.append(zeile)
-        A = np.array([[R.seite(s0)[1]] * 21] * len(radien))
-        netz(m, rostplacke_mat(), ringe, [[(rs * r * math.cos(w) * 6, rs * r * math.sin(w) * 6) for w in np.linspace(0, 2 * math.pi, 21)] for r in radien], A)
+                uz.append(((feld % 2 + 0.5 + 0.49 * fx * spiegel) / 2, (feld // 2 + 0.5 + 0.49 * fy) / 2))
+            P.append(zeile); UV.append(uz)
+        A = np.array([[R.seite(s0)[1]] * len(xs)] * len(ys))
+        netz(m, rostplacke_mat(), P, UV, A)
 
 
 def lochfunktion(k, R, st, mitte_d, mitte_y, extra=None):
@@ -943,7 +958,7 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
     R.schale(KOL, kmat(), profil[::3], schritt=0.25)
     R.wulst(m, flaeche("wulst", st), 0.071, 0.468, 0.006, uvf=lambda s, a: (s + off, a / (2 * math.pi)), extra=fein, loch=bruch_wulst(R))   # Vorderwulst
     risskanten(m, R, profil, 0.0033)
-    rostplacken(k, m, R, st, profil, 0.0033, 0.05)
+    rostplacken(k, m, R, st, profil, 0.0033, 0.062)
     R.wulst(m, zm, -0.0718, 0.4785, 0.0033, extra=fein)          # hinterer Wasserfalz
     R.wulst(m, zm, -0.0732, 0.470, 0.0022, extra=fein)
     if len(R.lang) == 1 and R.L > 0.7: stoss(m, zm, R, R.L * 0.5, profil, 0.0033, (flaeche("aussen", st), flaeche("innen", st), 0.215 - halter_s[0]))
@@ -1033,7 +1048,7 @@ def kasten(k, m, achse, seiten, halter_s, y0, y1, ende=False, ablauf=None, halte
     for d in (-0.069, 0.069): R.wulst(m, zm, d, y1 - 0.0055, 0.0055, extra=fein, loch=bruch_wulst(R) if d > 0 else None)
     for d in (-0.0737, 0.0737): R.wulst(m, zm, d, y0 + 0.052, 0.0016, extra=fein, loch=(lambda s: im_riss(R, s, (0.07, y0 + 0.052))) if d > 0 else None)   # Versteifungssicke
     risskanten(m, R, glattprofil, 0.0055)
-    rostplacken(k, m, R, st, glattprofil, 0.0055, 0.055)
+    rostplacken(k, m, R, st, glattprofil, 0.0055, 0.066)
     if len(R.lang) == 1: stoss(m, zm, R, R.L * 0.5, glattprofil, 0.0055, (flaeche("kasten", st), flaeche("kasten", st), 0.0))
     hm = halterblech(st)
     for i, s in enumerate(halter_s):
@@ -1098,7 +1113,7 @@ def baue_rund(k, m, name):
     R.schale(KOL, kmat(), profil[::4], schritt=0.34)
     for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (0.005 if rad > 0.3 else 0.003), rw, extra=fein, loch=bruch_wulst(R) if d > 0 else None)
     risskanten(m, R, profil, t)
-    rostplacken(k, m, R, st, profil, t, 0.16 * rad / 0.5 + 0.03)
+    rostplacken(k, m, R, st, profil, t, 0.12 * rad / 0.5 + 0.02)
     for s in (0.012, 0.988):                                      # Stosssicken an den Anschluessen
         schlauch(m, zm, [R.p(s, a[0] * (1 - t / rad), a[1] + t * 0.5) for a in profil], 0.0028)
     ri = rad - t

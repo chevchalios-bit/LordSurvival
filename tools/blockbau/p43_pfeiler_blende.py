@@ -733,40 +733,42 @@ for _i in range(len(PROFIL)): BOGEN.append(BOGEN[-1] + math.dist(PROFIL[_i], PRO
 
 
 def blech(zust, falz=False):
-    """Lackiertes Blech (blaugrau, seidenmatt): Lackwolken, Rollerspuren, Orangenhaut, Schmutzlaeufer von der Oberkante, Schmutzrand
-    unten, Abplatzer mit Grundierung und Rost samt Rostfahnen. u = Laenge / 2 m (kachelbar), v = Bogenlaenge. Alles deckend."""
+    """Alter Look: dunkles Blau-Anthrazit, nur so weit aufgehellt, dass Lackstruktur, Staub und Laeufer lesbar sind. Heil = gebraucht
+    mit kaum Rost; Abplatzer und Rostfahnen nehmen ab verwittert zu. u = Laenge / 2 m (kachelbar), v = Bogenlaenge. Alles deckend."""
     key = ("bl", zust, falz)
     if key in _M: return _M[key]
     st = ZNR[zust]; L = BOGEN[-1]
-    a = np.array([88, 114, 130], np.float32) * (1 + (_noise(93, TH, TW, 11, 5) - 0.5) * 0.22 + (_noise(94, TH, TW, 46, 16) - 0.5) * 0.11
-                                                 + (_noise(95, TH, TW, 150, 3) - 0.5) * 0.09 + (_noise(96, TH, TW, 420, 170) - 0.5) * 0.07)[..., None]
+    a = np.array([40, 47, 62], np.float32) * (1 + (_noise(93, TH, TW, 11, 5) - 0.5) * 0.24 + (_noise(94, TH, TW, 46, 16) - 0.5) * 0.12
+                                               + (_noise(95, TH, TW, 150, 3) - 0.5) * 0.10 + (_noise(96, TH, TW, 420, 170) - 0.5) * 0.09)[..., None]
     v = (np.arange(TH) + 0.5) / TH * L
     ecken = np.array(PROFIL + [PROFIL[0]])
     y_v = np.interp(v, BOGEN, ecken[:, 1])[:, None]
     fein = _noise(97, TH, TW, 260, 100); grob = _noise(98, TH, TW, 36, 14)
-    # Schmutzlaeufer: von der Oberkante, je Spalte verschieden lang
+    # Staub: flaechig leicht, oben auf der Abkantung und als Spritzrand unten; Laeufer (helle Staubbahnen und dunkle Wasserspuren)
     lang = 0.05 + 0.34 * _noise(99, 1, TW, 90, 1) ** 2
-    spalte = np.clip((_noise(100, 1, TW, 120, 1) + 0.35 * _noise(101, 1, TW, 330, 1) - 0.66) * 3.2, 0, 1)
-    lauf = spalte * np.clip(1 - (0.99 - y_v) / lang, 0, 1) ** 0.55 * (0.55 + 0.9 * _noise(102, TH, TW, 300, 24))
-    a = _misch(a, (52, 46, 36), np.clip(lauf * (0.45 + 0.15 * st), 0, 0.88))
+    ab = np.clip(1 - (0.99 - y_v) / lang, 0, 1) ** 0.55 * (0.55 + 0.9 * _noise(102, TH, TW, 300, 24))
+    hell = np.clip((_noise(100, 1, TW, 120, 1) + 0.35 * _noise(101, 1, TW, 330, 1) - 0.68) * 3.2, 0, 1) * ab
+    dunkel = np.clip((_noise(108, 1, TW, 80, 1) + 0.35 * _noise(109, 1, TW, 260, 1) - 0.74) * 3.2, 0, 1) * ab
+    a = _misch(a, (104, 102, 96), np.clip(hell * (0.34 + 0.06 * st), 0, 0.55))
+    a = _misch(a, (26, 26, 26), np.clip(dunkel * (0.45 + 0.08 * st), 0, 0.7))
+    staub = np.clip((_noise(106, TH, TW, 20, 8) - 0.42) * 2, 0, 1) * (0.11 + 0.035 * st)
     oben = np.clip((y_v - 0.962) / 0.022, 0, 1) * (0.35 + grob)
     unten = np.clip(1 - (y_v - 0.600) / 0.075, 0, 1) * (0.25 + 1.3 * grob) * (0.5 + fein)
-    a = _misch(a, (78, 68, 50), np.clip(oben * 0.5 + unten * (0.55 + 0.1 * st), 0, 0.85))
-    # Abplatzer: heller Grundierungssaum, Rostkern, darunter die Rostfahne (v waechst mit y, nach unten = kleinere Zeile)
+    a = _misch(a, (100, 93, 78), np.clip(staub * 0.8 + oben * 0.25 + unten * (0.28 + 0.04 * st), 0, 0.55))
+    # Abplatzer und Rost: heil nur vereinzelt an der Unterkante, ab verwittert zunehmend (v waechst mit y, nach unten = kleinere Zeile)
     feld = _noise(103, TH, TW, 56, 24) + 0.55 * _noise(104, TH, TW, 170, 70) + 0.25 * np.clip(1 - (y_v - 0.6) / 0.05, 0, 1)
-    schwelle = 1.33 - 0.075 * st
-    saum = np.clip((feld - schwelle + 0.05) * 14, 0, 1); kern = np.clip((feld - schwelle) * 14, 0, 1)
+    schwelle = (1.50, 1.36, 1.24, 1.16)[st]
+    saum = np.clip((feld - schwelle + 0.035) * 14, 0, 1); kern = np.clip((feld - schwelle) * 14, 0, 1)
     fahne = np.zeros((TH, TW), np.float32)
     for n_ in range(2, 62, 3): fahne = np.maximum(fahne, np.roll(kern, -n_, 0) * (1 - n_ / 62))
     fahne *= 0.45 + 1.1 * _noise(105, TH, TW, 340, 9)
-    a = _misch(a, (128, 74, 38), np.clip(fahne * (0.5 + 0.12 * st), 0, 0.8))
-    a = _misch(a, (176, 170, 152), saum)
-    a = _misch(a, (104, 56, 30), kern)
-    a = _misch(a, (60, 32, 20), kern * np.clip((fein - 0.55) * 4, 0, 1))
-    staub = np.clip((_noise(106, TH, TW, 20, 8) - 0.45) * 2, 0, 1) * (0.08 + 0.06 * st)
-    a = _misch(a, (134, 122, 98), staub); a *= 1 - 0.045 * st
-    ro = 118 + 70 * np.clip(lauf + unten, 0, 1) + 100 * kern + 60 * staub + 10 * st
-    me = 12 * np.ones((TH, TW), np.float32) + 60 * kern
+    a = _misch(a, (92, 62, 44), np.clip(fahne * (0.15, 0.4, 0.6, 0.75)[st], 0, 0.8))
+    a = _misch(a, (112, 116, 120), saum * 0.8)
+    a = _misch(a, (90, 56, 38), kern)
+    a = _misch(a, (52, 32, 22), kern * np.clip((fein - 0.55) * 4, 0, 1))
+    a *= 1 - 0.035 * st
+    ro = 134 + 60 * np.clip(hell + unten, 0, 1) + 90 * kern + 70 * staub + 8 * st
+    me = 30 * np.ones((TH, TW), np.float32) + 40 * kern
     hoehe = fein * 0.35 + _noise(107, TH, TW, 460, 190) * 0.3 + saum * 0.9 - kern * 1.3
     nm = _normal(hoehe, 0.8)
     if falz: a = a * 1.12; ro = ro - 6
@@ -797,8 +799,9 @@ def falzleiste(R, mat, x, z):
 def rostfleck(R, mat, x, y, z, rng, lauf):
     """Unregelmaessiger Rosthof um eine Schraube (hauchduenn auf der Sichtflaeche) mit spitz zulaufender Rostfahne darunter."""
     pts = [(x + math.cos(w) * r_, y + math.sin(w) * r_, z + 0.0005)
-           for w, r_ in ((2 * math.pi * k / 16, rng.uniform(0.014, 0.019)) for k in range(16))]
+           for w, r_ in ((2 * math.pi * k / 16, rng.uniform(0.014, 0.019) if lauf > 0 else rng.uniform(0.0128, 0.0145)) for k in range(16))]
     R.poly(mat, pts, hint=(0, 0, 1))
+    if lauf <= 0: return                                            # heil: nur der schmale Hof
     for dx, br, l in ((0.001, 0.008, 0.07 + 0.11 * lauf), (-0.009, 0.0035, 0.035 + 0.07 * lauf)):
         l *= rng.uniform(0.7, 1.15); versatz = rng.uniform(-0.004, 0.004)
         R.poly(mat, [(x + dx - br, y - 0.01, z + 0.0004), (x + dx + br, y - 0.01, z + 0.0004), (x + dx + br * 0.45 + versatz, y - l * 0.6, z + 0.0004),
@@ -928,7 +931,7 @@ def baue_blende(k):
     from glbbau import Mesh
     st = ZNR[k.zust]; R = Mesh(); w = k.w; x0, x1 = -w / 2, w / 2
     MB, MZ, MF = blech(k.zust), verz(k.zust), blech(k.zust, True); MD = C.flach((28, 28, 30), "ls_dichtung2", 0.9, 0.0)
-    MR = C.flach((124, 70, 36), "ls_rosthof", 0.95, 0.0); rng = np.random.default_rng(77 + st)
+    MR = C.flach((88, 58, 40) if st else (52, 46, 44), "ls_rosthof", 0.95, 0.0); rng = np.random.default_rng(77 + st)
     ecke = None if k.variante == "gerade" else k.variante.split("_")[1]
     if ecke == "rechts": pfad = [(x0, ZF), (x1 - 0.022, ZF), (x1 - 0.022, 0.02)]; start = 0.0
     elif ecke == "links": pfad = [(x0 + 0.022, 0.02), (x0 + 0.022, ZF), (x1, ZF)]; start = ZF - 0.02       # u, bei dem die Front beginnt
