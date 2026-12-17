@@ -78,11 +78,11 @@ public partial class UiPreview
         public IReadOnlyList<EquipSlotView> Weapons => Full ? FullWeapons : EmptyWeapons;
         private static readonly EquipSlotView[] FullWeapons =
         {
-            new("Hauptwaffe", "gewehr", "vorschlaghammer", 4, 0.7f), new("Zweitwaffe", "gewehr", "rohr", 3, 0.8f), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
+            new("Hauptwaffe", "sturmgewehr", "vorschlaghammer", 4, 0.7f), new("Zweitwaffe", "flinte", "rohr", 3, 0.8f), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
         };
         private static readonly EquipSlotView[] EmptyWeapons = 
         {
-            new("Hauptwaffe", "gewehr"), new("Zweitwaffe", "gewehr"), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
+            new("Hauptwaffe", "sturmgewehr"), new("Zweitwaffe", "flinte"), new("Pistole", "pistole", "makarov_pm", 4, 0.8f), new("Nahkampf", "messer", "machete", 3, 0.9f), new("Werkzeug", "hammer", "spitzhacke", 2, 0.6f),
         };
         public IReadOnlyList<EquipSlotView> Quick { get; } = new EquipSlotView[]
         {

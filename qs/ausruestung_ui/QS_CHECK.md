@@ -28,3 +28,11 @@ Stand: nach Bild-QS- und Code-QS-Befunden (beide GESPERRT). Quelle: Lords Wünsc
 
 ## V Vorher/Nachher
 - Vorher: Fenster war nirgends verdrahtet und hatte 10 Kleidungsplätze ohne Waffen; nachher siehe Bilder.
+
+## Nachbesserung nach Re-Review (Händler + P2)
+- Händler: eigene Strichsymbole für Geschoss, Hülse, Pulver, Kristall, Feder, Lauf, Rad, Batterie, Kanister, Fahrzeug; munition_9x18 zeigt Hülse statt Pause-Zeichen. Weder Würfel noch Pause-Glyph im Händlerbild. Probe prüft "jeder Gegenstand hat Bild oder eigenes Symbol" (ok).
+- P2 HUD: Statuszeilen Name 17 / Zeit 15 auf dunkler Platte, FPS-Text 14 hell auf Glasfläche (Kontrast deutlich über 4,5:1).
+- P2 Waffen: Hauptwaffe = Sturmgewehr-Symbol, Zweitwaffe = Flinte (unterschiedliche Silhouetten).
+- Karte, Hauptmenü, Tod: neue 1920×1080-Bilder in diesem Ordner.
+- Volle Suite: 330 bestanden, 1 Fehler (Blutmond-Pulk, CPU-Timing unter Last, nicht UI); alle 4 Ausrüstungs-Tests grün, Verdrahtungsprobe 22 s.
+- Offen: echtes GPU-Spielbild + Release-Messung beim PC-Lauf.

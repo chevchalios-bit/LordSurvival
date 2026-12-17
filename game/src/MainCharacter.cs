@@ -56,7 +56,7 @@ public partial class Main
                 string tool = held != null && ToolIds.Contains(held) && held != melee ? held : First(ToolIds, melee);
                 return new[]
                 {
-                    View("Hauptwaffe", "gewehr", null, "Gewehre kommen mit den Schusswaffen"), View("Zweitwaffe", "gewehr", null, "Gewehre kommen mit den Schusswaffen"),
+                    View("Hauptwaffe", "sturmgewehr", null, "Gewehre kommen mit den Schusswaffen"), View("Zweitwaffe", "flinte", null, "Gewehre kommen mit den Schusswaffen"),
                     View("Pistole", "pistole", "makarov_pm"), View("Nahkampf", "messer", melee), View("Werkzeug", "hammer", tool),
                 };
             }

@@ -126,8 +126,8 @@ public partial class HudView : Control
         At(_root, _treasure, 24, 190, LayoutPreset.TopRight).CustomMinimumSize = new Vector2(330, 0);
 
         // Rechts: Diagnose (F3) und Zustandsquadrate
-        _perfBox = At(_root, Glass(6, 0.45f), 24, 240, LayoutPreset.TopRight);
-        _perf = UiStyle.Text("", 12, new Color("a8b5a2"));
+        _perfBox = At(_root, Glass(6, 0.75f), 24, 240, LayoutPreset.TopRight);
+        _perf = UiStyle.Text("", 14, new Color("dfe6ea"));
         _perfBox.AddChild(_perf);
         _effects = At(_root, new VBoxContainer { CustomMinimumSize = new Vector2(330, 0), MouseFilter = MouseFilterEnum.Ignore }, 24, 380, LayoutPreset.TopRight);
         _effects.AddThemeConstantOverride("separation", 6);
@@ -340,10 +340,14 @@ public partial class HudView : Control
         {
             var row = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.End, MouseFilter = MouseFilterEnum.Ignore };
             row.AddThemeConstantOverride("separation", 8);
-            var tv = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore }; tv.AddThemeConstantOverride("separation", -3);
-            var n = Shadowed(UiStyle.Text(name, 15, UiStyle.Ink, UiStyle.CondBold)); n.HorizontalAlignment = HorizontalAlignment.Right; tv.AddChild(n);
-            var t = Shadowed(UiStyle.Text(time, 13, c)); t.HorizontalAlignment = HorizontalAlignment.Right; tv.AddChild(t);
-            row.AddChild(tv);
+            var tv = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore }; tv.AddThemeConstantOverride("separation", -2);
+            var n = Shadowed(UiStyle.Text(name, 17, UiStyle.Bright, UiStyle.CondBold)); n.HorizontalAlignment = HorizontalAlignment.Right; tv.AddChild(n);
+            var t = Shadowed(UiStyle.Text(time, 15, c.Lightened(0.3f), UiStyle.BodyBold)); t.HorizontalAlignment = HorizontalAlignment.Right; tv.AddChild(t);
+            // dunkle Platte hinter dem Text: Bild-QS 17.12. P2 (Kontrast gegen helle Hintergründe)
+            var plate = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkCenter };
+            plate.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(0.05f, 0.07f, 0.08f, 0.72f), new Color(0, 0, 0, 0), 0, 2, 4));
+            plate.AddChild(tv);
+            row.AddChild(plate);
             var sq = new PanelContainer { CustomMinimumSize = new Vector2(42, 42), MouseFilter = MouseFilterEnum.Ignore };
             sq.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(c.R * 0.25f, c.G * 0.25f, c.B * 0.25f, 0.85f), c, 1, 2, 7));
             sq.AddChild(new TextureRect { Texture = UiStyle.Icon(icon), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = c, MouseFilter = MouseFilterEnum.Ignore });

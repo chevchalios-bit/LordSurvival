@@ -52,7 +52,7 @@ public static class AusruestungTest
         var lines = new List<string>();
         foreach (var l in text.Split('\n')) { int i = l.IndexOf("AUSRUESTUNGSPROBE "); if (i >= 0) lines.Add(l[(i + 18)..].Trim()); }
         var fehler = lines.FindAll(l => l.Contains("FEHLER"));
-        string[] pflicht = { "Öffnen mit Taste P: ok", "Pistole belegt: ok", "Nahkampf belegt: ok", "Werkzeug belegt: ok", "Schnellzugriff 6–0", "Magazine: ok", "Werte aus dem Spiel: ok", "Anlegen auf Schnellzugriff 0: ok", "Schließen mit Taste P: ok", "Gegenprobe (ungebundene Taste öffnet nichts): ok" };
+        string[] pflicht = { "Gegenstandsbilder: jeder Gegenstand hat Bild oder eigenes Symbol: ok", "Öffnen mit Taste P: ok", "Pistole belegt: ok", "Nahkampf belegt: ok", "Werkzeug belegt: ok", "Schnellzugriff 6–0", "Magazine: ok", "Werte aus dem Spiel: ok", "Anlegen auf Schnellzugriff 0: ok", "Schließen mit Taste P: ok", "Gegenprobe (ungebundene Taste öffnet nichts): ok" };
         var fehlt = new List<string>();
         foreach (var p in pflicht) if (!lines.Exists(l => l.StartsWith(p))) fehlt.Add(p);
         return ("Ausrüstung: Verdrahtung im echten Spiel (Taste P, Gepäck, Gürtel, Magazine, Schließen)", code == 0 && fehler.Count == 0 && fehlt.Count == 0,

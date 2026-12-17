@@ -51,6 +51,10 @@ public partial class Main
         for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         ApLine("Welt bereit");
 
+        var ohne = new List<string>();
+        foreach (var id in Inventory.Defs.Keys) if (!id.StartsWith("bau_") && UI.Kit.UiStyle.ItemPic(id) == null && UI.Kit.UiItems.Icon(id) == "paket") ohne.Add(id);
+        ohne.Sort();
+        ApLine(ohne.Count == 0 ? "Gegenstandsbilder: jeder Gegenstand hat Bild oder eigenes Symbol: ok" : "FEHLER Gegenstandsbilder fehlen (Würfel-Platzhalter): " + string.Join(", ", ohne));
         var inv = _player.Inv;
         inv.Add("makarov_pm", 1, 4); inv.Add("munition_9x18", 20); inv.Add("machete", 1, 3); inv.Add("spitzhacke", 1, 2);
         inv.Add("konserve", 3); inv.Add("wasser", 2); inv.Add("verband", 5);
