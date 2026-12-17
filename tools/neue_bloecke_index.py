@@ -9,22 +9,33 @@ Gratis-Quellen, 1 Block = 1 m, Pivot unten Mitte; IDs bleiben stabil (= Dateinam
 ACHTUNG (16.12.): Die neue_bloecke.json enthaelt inzwischen viele direkt angemeldete Eintraege und weicht vom Masterkatalog ab. Ein voller Neulauf
 wuerde sie ueberschreiben. Neue Bloecke deshalb als Zugangsliste anmelden und nur diese einmischen:  python tools/neue_bloecke_index.py --nur-zugaenge
 Zugangsliste: game/assets/neue_bloecke/zugaenge_*.json, {"teile": {id: {"pfad": ..., "masse_m": [B,H,T], ...}}}; bei gleicher ID gilt die Zugangsliste.
+Ausnahme Ersatz-Zugaenge (ersetzt_bestand, remaster_von_alt oder ERSETZEN aus p30_anmelden.py): ein vorhandener Eintrag bleibt stehen, bis Lord
+ueber die Tafel entschieden hat. Nur fuer den lokalen Lauf-Stand ersetzt ihn --lauf-ersetzen (alter Pfad in "pfad_alt", Ergebnis NICHT einchecken).
 """
-import argparse, collections, glob, json, os, re, sys
+import argparse, collections, glob, json, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "blockbau"))
+from p30_anmelden import ERSETZEN
 
 TYPEN = ("baublock", "zaun", "schiene", "bunker")
 
-def einmischen(teile, ziel):
-    neu, geaendert, ohne = 0, 0, []
+def einmischen(teile, ziel, ersetzen=False):
+    neu, geaendert, ohne, gehalten = 0, 0, [], []
     for liste in sorted(glob.glob(os.path.join(ziel, "zugaenge_*.json"))):
         for k, v in json.load(open(liste, encoding="utf-8"))["teile"].items():
             pfad = str(v.get("pfad", ""))
             if len(v.get("masse_m", [])) != 3 or not pfad.startswith("res://assets/neue_bloecke/") or not os.path.isfile(os.path.join(ziel, pfad[len("res://assets/neue_bloecke/"):])):
                 ohne.append(k); continue
             if k not in teile: neu += 1
-            elif teile[k] != v: geaendert += 1
+            elif teile[k] != v:
+                if v.get("ersetzt_bestand") or v.get("remaster_von_alt") or k in ERSETZEN:
+                    vorher = teile[k].get("pfad_alt") or (teile[k].get("pfad") if teile[k].get("pfad") != pfad else None)
+                    if vorher: v = dict(v, pfad_alt=vorher)
+                    if teile[k] == v: continue      # schon ersetzt (zweiter Lauf)
+                    if not ersetzen: gehalten.append(k); continue
+                geaendert += 1
             teile[k] = v
-    return neu, geaendert, ohne
+    return neu, geaendert, ohne, gehalten
 
 def schreiben(ausgabe, quelle, teile):
     os.makedirs(os.path.dirname(os.path.abspath(ausgabe)), exist_ok=True)
@@ -39,14 +50,22 @@ def main():
     ap.add_argument("--ausgabe", default=os.path.join(os.path.dirname(__file__), "..", "game", "assets", "neue_bloecke", "neue_bloecke.json"))
     ap.add_argument("--nur-zugaenge", action="store_true", help="bestehende Liste behalten, nur zugaenge_*.json einmischen")
     ap.add_argument("--voll", action="store_true", help="vollen Neulauf aus dem Masterkatalog erzwingen (ueberschreibt direkt angemeldete Eintraege)")
+    ap.add_argument("--lauf-ersetzen", action="store_true", help="nur Lauf-Stand (lokaler Test-Branch): Ersatz-Zugaenge ueberschreiben vorhandene Eintraege, alter Pfad in pfad_alt")
     a = ap.parse_args()
     ziel = os.path.dirname(os.path.abspath(a.ausgabe))
+    if a.lauf_ersetzen:
+        zweig = subprocess.run(["git", "-C", ziel, "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
+        if not a.nur_zugaenge or zweig == "main":
+            print("Abbruch: --lauf-ersetzen nur zusammen mit --nur-zugaenge und nie auf main.")
+            return 1
     if a.nur_zugaenge:
         alt = json.load(open(a.ausgabe, encoding="utf-8"))
-        neu, geaendert, ohne = einmischen(alt["teile"], ziel)
+        neu, geaendert, ohne, gehalten = einmischen(alt["teile"], ziel, a.lauf_ersetzen)
         with open(a.ausgabe, "w", encoding="utf-8", newline="\n") as f:      # Format der bestehenden Datei beibehalten
             json.dump(alt, f, ensure_ascii=False, indent=1); f.write("\n")
         print(f"Zugangslisten: neu {neu}, geaendert {geaendert}, ohne GLB/Mass uebersprungen: {ohne}")
+        if gehalten: print(f"Ersatz zurueckgehalten (alter Eintrag bleibt): {len(gehalten)} {gehalten[:20]}")
+        if a.lauf_ersetzen: print("Lauf-Stand: neue_bloecke.json NICHT einchecken (zuruecksetzen: git checkout -- game/assets/neue_bloecke/neue_bloecke.json)")
         return 0
     if not a.voll and os.path.exists(a.ausgabe):
         print("Abbruch: voller Neulauf wuerde die bestehende Liste ueberschreiben. --nur-zugaenge benutzen (oder bewusst --voll).")

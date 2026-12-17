@@ -276,3 +276,22 @@ Das Spiel waehlt keine Varianten selbst (jede `_vN` ist eine eigene ID, die gese
 2. PVC und Holz, heil und verschmutzt, 1,5 m und 5 m: Mitte klar, Schmutz an Rand und Ecken, Laufspuren nur einzeln; keine vollflaechigen Streifen.
 3. Gesprungen/zerbrochen: Scherben mit stimmigem Schmutz. Schiebefenster 2x1: die zwei Fluegel teilen sich ein Rechteck, an der Mittelsprosse fehlt der Randschmutz.
 4. Die Scheiben werden deutlich klarer als bisher; aus 20 m pruefen, ob sie noch als Glas lesbar sind. Glasvordach (UV schon 0..1) unveraendert.
+
+## Lauf-Stand: Ersatz-Zugaenge einmischen (17.12., Master v19 Kap. 13d)
+
+`python tools/neue_bloecke_index.py --nur-zugaenge` laesst vorhandene Eintraege stehen, wenn der Zugang sie ersetzen will (`ersetzt_bestand`, `remaster_von_alt` oder ERSETZEN aus `p30_anmelden.py`), und meldet sie als zurueckgehalten. Neue IDs und uebrige Aenderungen kommen wie bisher dazu.
+
+Erst `--lauf-ersetzen` ersetzt sie (alter Pfad in `pfad_alt`). **Nur fuer den lokalen Test-Branch, bis Lord ueber die Tafel entschieden hat: nicht pushen, `neue_bloecke.json` nicht einchecken.** Auf `main` bricht der Schalter ab.
+
+BB3-Lauf (`hallenleuchte_emaille_*`, `kaefigleuchte_*` und die uebrigen Ersatz-IDs), im Lauf-Worktree:
+
+```
+git switch -c lokal/bb3-lauf
+git merge origin/claude/project-thread-8cqjvh      # Konflikte (Stand 17.12.): zugaenge_bb3.json, vorab_ausnahmen.json, vorab_pruefung.py
+python tools/neue_bloecke_index.py --nur-zugaenge --lauf-ersetzen
+```
+
+- Danach `--import` und Build.
+- Nicht nur `zugaenge_bb3.json` aus dem BB3-Zweig auschecken: das nimmt hiesige Aenderungen an der Liste zurueck.
+- `kaefigleuchte_industrie_1x1` (heil, `_zerbrochen`) behaelt den Pfad; dort tauscht BB3 den Dateiinhalt, `pfad_alt` gibt es nicht. Die alte GLB steht nur in der Git-Historie.
+- Steht ein Eintrag schon mit neuem Pfad im Index, bleibt er auch ohne Schalter so. Zurueck: `git checkout -- game/assets/neue_bloecke/neue_bloecke.json`.
