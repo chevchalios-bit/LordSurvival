@@ -180,11 +180,13 @@ def pruefe(ordner, ausnahmen=None, validate=0, zugaenge=None):
         if r and not alt:     # Namensregel nur fuer neue IDs
             soll = (zellen(ext[0]), zellen(ext[1])) if a == "a" else (zellen(ext[0]), zellen(ext[2]))
             if (soll != r if z != "zerstoert" else (soll[0] > r[0] or soll[1] > r[1])): fehler["Name-Raster passt nicht (Regel %s)" % a].append("%s: Name %dx%d, Modell %dx%d" % (nm, r[0], r[1], soll[0], soll[1]))
+        gleich = bool(alt) and len(ausnahmen[nm]) == 3 and all(abs(float(e_) - float(m_)) <= TOL for e_, m_ in zip(ext, ausnahmen[nm]))
+        ziel = hinweise if gleich else fehler; pf = "alt_mass_gleich: " if gleich else ""      # BB1 17.12.: Remaster mit Originalmass (+-2 cm) = gewollt (Lord "gleiche Masse")
         if r and nm not in MASSE_FREI:     # Tiefe und Ueberstand auch fuer bestehende IDs (BB1 16.12.), ausser Freigabe nur_masse_frei
-            if any(w in nm for w in FLACH) and ext[2] > 1 + TOL_BESCHLAG: fehler["flaches Element tiefer als 1 Zelle"].append(nm)
+            if any(w in nm for w in FLACH) and ext[2] > 1 + TOL_BESCHLAG: ziel[pf + "flaches Element tiefer als 1 Zelle"].append(nm)
             gx, gy = (r[0], r[1]) if a == "a" else (r[0], None); gz = 1 if a == "a" else (r[1] if a in "bc" else 1)
             ueber = max(ext[0] - gx, ext[2] - gz, (ext[1] - gy) if gy else 0.0)
-            if ueber > TOL_BESCHLAG: fehler["Ueberstand > 0,05 m"].append("%s: %.3f m" % (nm, ueber))
+            if ueber > TOL_BESCHLAG: ziel[pf + "Ueberstand > 0,05 m"].append("%s: %.3f m" % (nm, ueber))
             elif ueber > TOL: hinweise["Ueberstand 0,02-0,05 m (nur Sohlbank/Tropfkante/Griff/Beschlag erlaubt)"].append("%s: %.3f m" % (nm, ueber))
         ex_ = dict(extras(g), **index.get(nm, {}))
         pruefe_funktion(nm, ex_, z, fehler, hinweise, g, nm in ausnahmen)
