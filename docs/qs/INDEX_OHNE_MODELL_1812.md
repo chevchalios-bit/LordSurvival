@@ -35,7 +35,7 @@ Stand: Branch `claude/bloecke-katalog-anmeldung`, Index `game/assets/neue_bloeck
 | welle_5/glb | 12 |
 | zaeune/glb | 14 |
 
-### 1a. Modell liegt schon im Worktree, Index-Pfad falsch (40) - korrigiert in f09d32ccc (40 Pfadfelder in neue_bloecke.json auf bb1/..., eindeutig, nichts verschoben)
+### 1a. Modell liegt schon im Worktree, Index-Pfad falsch (40) - korrigiert in c940ad012 (40 Pfadfelder in neue_bloecke.json auf bb1/..., eindeutig, nichts verschoben)
 Index-Pfad steht im Wurzelordner, GLB liegt in einem Unterordner (Pfad im Index anpassen statt kopieren).
 
 - 6 x Quelle `I:/LordSurvival/_neue_bloecke/dach_attika_k1/glb`
