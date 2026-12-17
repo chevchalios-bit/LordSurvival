@@ -387,7 +387,7 @@ public static class WaffenTest
                 else { r = cam.ToLocal(rig.HandWelt(false) ?? rig.GripR.GlobalPosition); l = cam.ToLocal(rig.GripR.GlobalPosition); }   // rechter Handknochen und Griffstelle am Stiel
                 bool drin = ego7 ? Drin7(r, l) : Drin(r) && Drin(l);   // l = Stiel an der rechten Hand
                 // Benannte Ausnahme: der 7DtD-Clip führt die Faust 1:1 aus dem Bild (Ober-QS fragt Lord: so lassen oder anpassen)
-                string schluessel = $"{d.Ego7?.Schlag}@{ph:0.00}";
+                string schluessel = $"{d.Ego7?.Schlag}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
                 if (!drin && ego7 && Ego7AusDemBild.Contains(schluessel)) ausnahmen.Add(schluessel);
                 else durchImBild &= drin;
                 if (ph == 0.80f) pD = r;
@@ -405,7 +405,7 @@ public static class WaffenTest
                     rig.DebugPhase = ph < 0 ? null : ph; Run(ph < 0 ? 30 : 2);
                     var (hw, gw) = Ego7HandGriff(rig); var r = cam.ToLocal(hw); var l = cam.ToLocal(gw);
                     bool drin = Drin7(r, l);
-                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph:0.00}";
+                    string clip = ph < 0 ? e7.Ruhe : e7.Schlag, key = ph < 0 ? $"{clip}@ruhe" : $"{clip}@{ph.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}";
                     // 1:1-Nachweis: richtiger Clip, Armgruppe nur mit Wippen (< 2 cm, < 2°), keine Korrektur
                     bool einsZuEins = rig.Clip7 == clip && rig.Arme7.Transform.Origin.Length() < 0.02f && rig.Arme7.Transform.Basis.GetRotationQuaternion().GetAngle() < Mathf.DegToRad(2f);
                     if (drin) continue;
