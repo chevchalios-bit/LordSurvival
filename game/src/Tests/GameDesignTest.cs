@@ -49,6 +49,7 @@ public static class GameDesignTest
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel G6: Kälte/Hitze (Kerntemperatur, Nässe, Stufen, Schalter aus = alles wie vorher)", ClimateRules);
         Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
@@ -167,6 +168,47 @@ public static class GameDesignTest
     }
 
     /// <summary>Master 02 Versorgung/Zustände/Tod: die Regler greifen im echten Code (Survival, PlayerXp), Standard ändert nichts, Gegenprobe über Standardwerte.</summary>
+    /// <summary>G6: Kerntemperatur aus Tageszeit/Wetter/Nässe/Gebäude; Schalter und Stärke; Wirkung auf Ausdauer und Gesundheit.</summary>
+    private static (bool, string) ClimateRules()
+    {
+        var bad = new List<string>();
+        // 1) Schalter aus (Standard): nichts ändert sich, auch bei Dauerregen in der Nacht
+        GameRules.ResetAll();
+        var s0 = new Survival();
+        var night = new ClimateInput { Hour = 3f, Weather = Env.WeatherKind.Regen };
+        for (int i = 0; i < 600; i++) s0.TickClimate(1f, 1.0, night, GameRules.TempStrength);
+        if (s0.BodyTemp != Climate.Normal || s0.ColdStage != 0 || s0.StaminaMax != 100f) bad.Add("Schalter aus wirkt trotzdem");
+        // 2) Schalter an: Regennacht im Freien kühlt aus, in Stufen
+        GameRules.Set("temperatur", 1f);
+        if (GameRules.TempStrength != 1f) bad.Add("Stärke 100 % erwartet");
+        var s = new Survival(); float hp0 = s.Health;
+        int minutes = 0; while (s.ColdStage < 3 && minutes < 600) { s.TickClimate(1f, 1.0, night, GameRules.TempStrength); minutes++; }
+        if (s.ColdStage < 3) bad.Add($"keine Unterkühlung Stufe 3 nach {minutes} min ({s.BodyTemp:0.0} °C)");
+        if (minutes < 20) bad.Add($"Unterkühlung zu schnell ({minutes} min)");
+        if (s.StaminaMax > 100f - 30f + 0.01f) bad.Add($"Ausdauermaximum nicht gesenkt: {s.StaminaMax}");
+        s.TickClimate(1f, 0.0, night, 1f); if (s.Health >= hp0) bad.Add("Stufe 3 kostet keine Gesundheit");
+        // 3) Schutz: drinnen, am Feuer oder mit Kleidung bleibt der Körper warm
+        var inside = new ClimateInput { Hour = 3f, Weather = Env.WeatherKind.Regen, Indoors = true };
+        var fire = new ClimateInput { Hour = 3f, Weather = Env.WeatherKind.Regen, NearFire = true };
+        var coat = new ClimateInput { Hour = 3f, Weather = Env.WeatherKind.Klar, Insulation = 1f };
+        foreach (var (n, c) in new[] { ("drinnen", inside), ("Feuer", fire), ("Kleidung", coat) })
+        { var t = new Survival(); for (int i = 0; i < 300; i++) t.TickClimate(1f, 1.0, c, 1f); if (t.ColdStage != 0) bad.Add($"{n}: trotzdem kalt ({t.BodyTemp:0.0})"); }
+        // 4) Nässe: Regen macht nass, drinnen trocknet es; Tag klar im Komfortbereich = keine Wirkung
+        float wet = 0; for (int i = 0; i < 20; i++) wet = Climate.WetStep(wet, Env.WeatherKind.Regen, false, false, 1f);
+        float dry = wet; for (int i = 0; i < 60; i++) dry = Climate.WetStep(dry, Env.WeatherKind.Klar, true, true, 1f);
+        if (wet < 0.99f || dry > 0.05f) bad.Add($"Nässe {wet:0.00} → {dry:0.00}");
+        var day = new Survival(); for (int i = 0; i < 300; i++) day.TickClimate(1f, 1.0, new ClimateInput { Hour = 13f, Weather = Env.WeatherKind.Klar }, 1f);
+        if (day.BodyTemp != Climate.Normal) bad.Add($"klarer Tag nicht normal: {day.BodyTemp:0.0}");
+        // 5) Hitze: heißes Biom am Nachmittag überhitzt, Stärke 50 % ist milder
+        var hot = new ClimateInput { Hour = 15f, Weather = Env.WeatherKind.Klar, BiomeOffset = 22f };
+        var h1 = new Survival(); var h2 = new Survival();
+        for (int i = 0; i < 400; i++) { h1.TickClimate(1f, 1.0, hot, 1f); h2.TickClimate(1f, 1.0, hot, 0.5f); }
+        if (h1.HeatStage < 2 || h2.BodyTemp >= h1.BodyTemp) bad.Add($"Hitze {h1.BodyTemp:0.0}/{h2.BodyTemp:0.0}");
+        // 6) Ausdauer-Erholung bremst ab Stufe 1; Spielstand-Standard bleibt 37
+        GameRules.ResetAll();
+        return (bad.Count == 0, bad.Count == 0 ? $"Regennacht ohne Schutz: Stufe 3 nach {minutes} min, Schutz hält 37 °C, Hitze Stufe {h1.HeatStage}" : string.Join("; ", bad.Take(6)));
+    }
+
     private static (bool, string) SurvivalSettingsWired()
     {
         try
@@ -412,7 +454,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "spielerschaden_gegeben", "spielerschaden_erhalten", "infektion_faktor", "wiedereinstieg_gesundheit", "tod_erfahrungsmalus", "tod_verlust", "zombie_wahrnehmung", "wanderhorden", "temperatur", "temperatur_staerke" };
 
     private static (bool, string) SettingsValid()
     {

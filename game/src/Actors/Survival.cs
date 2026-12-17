@@ -23,6 +23,10 @@ public sealed class Survival
     public float Food = 85, Water = 85;           // 0..100
     public readonly List<Effect> Effects = new();
     private float _staminaDelay;
+    /// <summary>Kerntemperatur und Körpernässe (Climate, Master v19 Kap. 02). Ohne Schalter „temperatur“ bleibt alles auf Normal.</summary>
+    public float BodyTemp = Climate.Normal, BodyWet;
+    public int ColdStage => Climate.ColdStage(BodyTemp);
+    public int HeatStage => Climate.HeatStage(BodyTemp);
 
     public float StaminaMax
     {
@@ -33,6 +37,7 @@ public sealed class Survival
             if (Water < 20) m -= 25;
             if (Has(EffectType.Exhaustion)) m -= 15;
             if (InfectionLevel > 50) m -= 20;
+            m -= (ColdStage >= 2 ? (ColdStage - 1) * 15f : 0f) + (HeatStage >= 2 ? (HeatStage - 1) * 15f : 0f);
             return MathF.Max(25, m);
         }
     }
@@ -107,6 +112,20 @@ public sealed class Survival
 
     public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount * GameRules.DamageTaken); }
 
+    /// <summary>Temperaturschritt (Climate). Wirkt nur mit Schalter: Stufe 1 bremst die Ausdauererholung, 2 und 3 senken das Ausdauermaximum,
+    /// Kälte 3 und Hitze 3 kosten Gesundheit (Annahmen, Werte siehe QS). Kälte erhöht Hunger, Hitze Durst.</summary>
+    public void TickClimate(float dt, double gameMinutes, in ClimateInput c, float strength)
+    {
+        if (strength <= 0f) { BodyTemp = Climate.Normal; BodyWet = 0f; return; }
+        BodyWet = Climate.WetStep(BodyWet, c.Weather, c.Indoors, c.NearFire, (float)gameMinutes);
+        float target = Climate.Normal + (Climate.Target(Climate.Felt(c, BodyWet)) - Climate.Normal) * strength;
+        float rate = 0.12f * (float)gameMinutes;                       // °C je Spielminute (Annahme)
+        BodyTemp += Math.Clamp(target - BodyTemp, -rate, rate);
+        if (ColdStage >= 3 || HeatStage >= 3) Damage(0.2f * dt);
+        if (ColdStage > 0) Food = MathF.Max(0, Food - 0.02f * ColdStage * (float)gameMinutes);
+        if (HeatStage > 0) Water = MathF.Max(0, Water - 0.03f * HeatStage * (float)gameMinutes);
+    }
+
     /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
     /// <param name="gameMinutes">vergangene Spielminuten in diesem Schritt</param>
     public void Tick(float dt, bool sprinting, double gameMinutes)
@@ -121,7 +140,7 @@ public sealed class Survival
 
         if (sprinting) { Stamina -= 13f * dt; _staminaDelay = 0.8f; }
         else if (_staminaDelay > 0) _staminaDelay -= dt;
-        else Stamina += (Has(EffectType.Exhaustion) ? 9f : 17f) * dt;
+        else Stamina += (Has(EffectType.Exhaustion) ? 9f : 17f) * (ColdStage == 1 || HeatStage == 1 ? 0.85f : ColdStage + HeatStage >= 2 ? 0.65f : 1f) * dt;
         Stamina = Math.Clamp(Stamina, 0, StaminaMax);
         if (Stamina <= 0.5f && sprinting) Add(EffectType.Exhaustion, 45f, "Überanstrengung", 1);
 

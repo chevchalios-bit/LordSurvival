@@ -50,6 +50,8 @@ public static class GameRules
     /// <summary>Wilde Wahrnehmung (0 aus, 1 nur Tag, 2 nur Nacht, 3 immer), Wanderhorden an/aus.</summary>
     public static float WildSense = 0f;
     public static bool Wanderhorden = true;
+    /// <summary>Kälte/Hitze (Climate): Stärke 0 = aus.</summary>
+    public static float TempStrength = 0f;
 
     private static Doc Load()
     {
@@ -124,6 +126,7 @@ public static class GameRules
         DamageTaken = Get("spielerschaden_erhalten") / 100f;
         InfectionRate = Get("infektion_faktor") / 100f;
         RespawnHealth = Get("wiedereinstieg_gesundheit");
+        TempStrength = Get("temperatur") > 0.5f ? Get("temperatur_staerke") / 100f : 0f;
     }
 
     /// <summary>Überträgt geänderte Werte auf Uhr und Blutmond (Standardwerte lassen alles, wie es ist).</summary>

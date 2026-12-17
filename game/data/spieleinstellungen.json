@@ -303,6 +303,31 @@
    "eingebaut": false
   },
   {
+   "schluessel": "temperatur",
+   "name": "Kälte und Hitze",
+   "kategorie": "Überleben",
+   "typ": "schalter",
+   "standard": false,
+   "vorbild": "UL Kerntemperatur (ulmTempCore), Werte Annahme",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.TickClimate (Kerntemperatur, Nässe, Ausdauer, Gesundheit)"
+  },
+  {
+   "schluessel": "temperatur_staerke",
+   "name": "Stärke von Kälte und Hitze",
+   "kategorie": "Überleben",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "UL Kerntemperatur, Werte Annahme",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.TickClimate"
+  },
+  {
    "schluessel": "hunger_faktor",
    "name": "Hunger",
    "kategorie": "Überleben",

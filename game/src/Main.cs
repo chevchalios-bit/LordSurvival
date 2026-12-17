@@ -2396,6 +2396,8 @@ public partial class Main : Node3D
             if (_rnd.NextDouble() < 0.15) { bool fresh = !_player.Surv.Has(EffectType.Infection); _player.Surv.Infect("Zombiebiss"); if (fresh) _hud.Message("Die Wunde entzündet sich: Infektion. Antibiotika helfen.", _now, 5); }
         }
         _player.Surv.Tick(dt, _player.Sprinting, dt * _clock.GameMinutesPerRealSecond);
+        if (GameRules.TempStrength > 0f || _player.Surv.BodyTemp != Climate.Normal)
+            _player.Surv.TickClimate(dt, dt * _clock.GameMinutesPerRealSecond, new ClimateInput { Hour = (float)_clock.HourOfDay, Weather = _env.Weather, Indoors = _indoors }, GameRules.TempStrength);
         if (_player.Surv.Dead) Die();
         LordSurvival.Core.AllocProbe.Mark(2, "Treffer, Türen, Blutmond, Überleben (Physiktakt)");
     }
@@ -2822,7 +2824,7 @@ public partial class Main : Node3D
             GameMinutes = _clock.GameMinutes, RealPlaySeconds = _realPlay,
             Weather = _env.Weather.ToString(), Wetness = _env.Wetness, NextWeatherHours = _env.NextChangeHours,
             PX = _player.GlobalPosition.X, PY = _player.GlobalPosition.Y, PZ = _player.GlobalPosition.Z, Yaw = _player.Yaw, Pitch = _player.Pitch,
-            Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water,
+            Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water, BodyTemp = _player.Surv.BodyTemp, BodyWet = _player.Surv.BodyWet,
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(), Rounds = new Dictionary<string, int>(_player.Rounds),
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
@@ -2885,7 +2887,7 @@ public partial class Main : Node3D
         if (Enum.TryParse<WeatherKind>(d.Weather, out var wk)) { _env.Weather = wk; _env.Target = wk; }
         _env.Wetness = d.Wetness; _env.NextChangeHours = d.NextWeatherHours;
         var s = _player.Surv;
-        s.Health = d.Health; s.Stamina = d.Stamina; s.Food = d.Food; s.Water = d.Water;
+        s.Health = d.Health; s.Stamina = d.Stamina; s.Food = d.Food; s.Water = d.Water; s.BodyTemp = d.BodyTemp > 0 ? d.BodyTemp : Climate.Normal; s.BodyWet = d.BodyWet;
         s.Effects.Clear();
         foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src, Level = e.level });
         _player.Inv.Items.Clear();
