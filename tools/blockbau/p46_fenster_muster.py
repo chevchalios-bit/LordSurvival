@@ -321,6 +321,89 @@ def wetterschenkel(m, mat, x0, x1, y, z):
     for x, h in ((x0, -1), (x1, 1)): m.tri(mat, (x, u, z), (x, u, v), (x, o, z), hint=(h, 0, 0))
 
 
+def rissglas():
+    """Ein Material fuer Spruenge: dunkel, glatt, halb durchsichtig. Im Durchblick kaum da, im Gegenlicht und im Spiegelglanz sichtbar."""
+    m = Mat("ls_glasriss", "ls_glasriss", custom=(flachtex((34, 46, 43)), flachtex((128, 128, 255)), flachtex((255, 0.05 * 255, 0))), metal=1.0, rough=1.0, alpha=0.55, double=True)
+    m.noatlas = True
+    return m
+
+
+def splitter(m, mat, punkte, normalen):
+    """Dreieck mit eigenen Normalen (Normal-Versatz an den Bruchflaechen); nach vorn (+z) gewickelt."""
+    a, b, c = (np.asarray(p, float) for p in punkte)
+    if np.linalg.norm(np.cross(b - a, c - a)) < 1e-9: return
+    ecken = list(zip((a, b, c), normalen))
+    if np.cross(b - a, c - a)[2] < 0: ecken[1], ecken[2] = ecken[2], ecken[1]
+    d = m._p(mat); o = len(d["P"])
+    for p, n in ecken:
+        d["P"].append(tuple(float(v) for v in p)); d["N"].append(tuple(float(v) for v in n)); d["T"].append((0.5, 0.5)); d["C"].append(0); d["S"].append(None)
+    d["I"] += [o, o + 1, o + 2]
+
+
+def kipp(richtung, grad):
+    """Normale +z, um grad in Richtung (x, y) gekippt."""
+    s = math.sin(math.radians(grad))
+    return (richtung[0] * s, richtung[1] * s, math.cos(math.radians(grad)))
+
+
+def sprung(m, x0, x1, y0, y1, rng, z=0.0118):
+    """Sprungbild: Splitterstern am Einschlag, duenne Radialrisse bis zum Rand, wenige Querbrueche. Baender mit gekippten Randnormalen."""
+    mat = _cache.setdefault("riss", rissglas())
+    w, h = x1 - x0, y1 - y0; k = min(w, h)
+    cx = x0 + w * rng.uniform(0.22, 0.78); cy = y0 + h * rng.uniform(0.18, 0.62)
+
+    def band(pfad, b0, b1):
+        """Band entlang pfad, Breite b0 -> b1; die beiden Kanten kippen ihre Normale gegeneinander."""
+        n = len(pfad) - 1
+        for i in range(n):
+            p, q = np.array(pfad[i]), np.array(pfad[i + 1]); t = q - p; L = np.linalg.norm(t)
+            if L < 1e-4: continue
+            s = np.array((-t[1], t[0])) / L
+            wa, wb = (b0 + (b1 - b0) * i / n) / 2, (b0 + (b1 - b0) * (i + 1) / n) / 2
+            pl, pr, ql, qr = p + s * wa, p - s * wa, q + s * wb, q - s * wb
+            nl_, nr_ = kipp(s, 16), kipp(-s, 7)
+            splitter(m, mat, ((*pl, z), (*pr, z), (*qr, z)), (nl_, nr_, nr_))
+            splitter(m, mat, ((*pl, z), (*qr, z), (*ql, z)), (nl_, nr_, nl_))
+
+    def bis_rand(ang, teile=7):
+        d = np.array((math.cos(ang), math.sin(ang)))
+        tx = ((x1 if d[0] > 0 else x0) - cx) / d[0] if abs(d[0]) > 1e-6 else 9.0
+        ty = ((y1 if d[1] > 0 else y0) - cy) / d[1] if abs(d[1]) > 1e-6 else 9.0
+        L = min(tx, ty); s = np.array((-d[1], d[0])); ab = 0.0; pfad = [(cx, cy)]
+        for i in range(1, teile + 1):
+            ab += rng.normal(0, 0.007)
+            p = np.array((cx, cy)) + d * L * i / teile + s * ab * (1 - 0.5 * i / teile)
+            pfad.append((float(min(max(p[0], x0), x1)), float(min(max(p[1], y0), y1))))
+        return pfad
+
+    zahl = int(rng.integers(6, 9)); start = rng.uniform(0, 6.28)
+    radial = []
+    for i in range(zahl):
+        ang = start + 6.2832 * (i + rng.uniform(-0.32, 0.32)) / zahl
+        pf = bis_rand(ang)
+        if i % 3 == 2: pf = pf[:int(rng.integers(3, 6))]                  # manche Risse laufen aus
+        band(pf, 0.0030, 0.0012); radial.append(pf)
+    for stufe in (1, 2):                                                   # kurze Querbrueche zwischen Nachbarrissen
+        for i in range(zahl):
+            a, b = radial[i], radial[(i + 1) % zahl]
+            if min(len(a), len(b)) > stufe and rng.random() < (0.6 if stufe == 1 else 0.3):
+                p, q = np.array(a[stufe]), np.array(b[stufe])
+                mi = (p + q) / 2; mi = mi + (mi - (cx, cy)) * rng.uniform(-0.18, 0.05)
+                band([tuple(p), tuple(mi), tuple(q)], 0.0018, 0.0012)
+    for i in range(int(rng.integers(55, 75))):                             # Splitterstern: unregelmaessige Bruchstuecke, zur Mitte dicht, je eigene Flaechenneigung
+        ang = rng.uniform(0, 6.2832); d = np.array((math.cos(ang), math.sin(ang))); s = np.array((-d[1], d[0]))
+        r0 = abs(rng.normal(0, k * 0.035)); L = rng.uniform(0.008, 0.028) * (2.2 if rng.random() < 0.08 else 1.0); br = rng.uniform(0.0025, 0.007)
+        fuss = np.array((cx, cy)) + d * r0
+        ecken = [fuss + s * br * rng.uniform(0.3, 1.0), fuss - s * br * rng.uniform(0.3, 1.0), fuss + d * L + s * rng.uniform(-br, br)]
+        ecken = [(float(min(max(p[0], x0), x1)), float(min(max(p[1], y0), y1)), z + 0.0002 + 0.000004 * i) for p in ecken]
+        nn = kipp((math.cos(rng.uniform(0, 6.28)), math.sin(rng.uniform(0, 6.28))), rng.uniform(4, 24))
+        splitter(m, mat, ecken, (nn, nn, nn))
+    loch = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a, r in ((6.2832 * i / 9, rng.uniform(0.006, 0.014)) for i in range(9))]
+    for i in range(9):                                                     # zermahlene Mitte, doppelt belegt = dichter
+        for dz in (0.0004, 0.0006):
+            splitter(m, mat, ((cx, cy, z + dz), (*loch[i], z + dz), (*loch[(i + 1) % 9], z + dz)), (kipp((1, 0), 0),) * 3)
+
+
 def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=True, kol=True):
     _fluegel0(m, M, x0, x1, y0, y1, spr, griff, z0=z0, z1=z1, glas_ok=glas_ok, kol=kol)
     D = M["DICHT"]; R = M["RAHMEN"]; RV = M["RAHMEN_V"]; sw = F.SW
@@ -343,7 +426,7 @@ def fluegel(m, M, x0, x1, y0, y1, spr, griff=None, z0=-0.03, z1=0.042, glas_ok=T
     if V["zust"] == "beschaedigt":
         rng = np.random.default_rng(zlib.crc32(("riss%s%.2f%.2f%.2f" % (V["mat"], x0, x1, y1)).encode()))
         g0, g1, g2, g3 = x0 + sw + 0.004, x1 - sw - 0.004, y0 + sw + 0.004, y1 - sw - 0.004
-        for _ in range(2 if y1 - y0 > 1.2 else 1): F.risse(m, M, g0, g1, g2, g3, rng, z=0.0118)
+        sprung(m, g0, g1, g2, g3, rng)                                   # ein Einschlag je Scheibe
     if V["var"] == 2:
         gardine(m, M["BESCHLAG_D"], a - 0.01, b + 0.01, c - 0.01, d + 0.01)
         aw, ah = 0.16, 0.11; ax, ay = b - aw - 0.012, c + 0.04
@@ -466,7 +549,7 @@ def atlasen(meshes, kappe=1024):
     """Alle Fenstermaterialien ausser Glas und Laibungs-Slots in zwei Bilder packen (deckend JPEG, Maske PNG): je Knoten hoechstens
     zwei eigene Flaechen statt bis zu neun. Kachelnde UVs werden dabei ausgerollt, beidseitige Teile bekommen Rueckseiten-Dreiecke.
     Die 0,74-Daempfung, die das Spiel sonst auf ls_pvcprofil_*/ls_fensterlack_* legt, steckt hier im Bild."""
-    fest = lambda mt: mt.name.startswith(("ls_fensterglas", "ls_laibung")) or getattr(mt, "laibung", False) or getattr(mt, "uv2y", None) is not None
+    fest = lambda mt: mt.name.startswith(("ls_fensterglas", "ls_glasriss", "ls_laibung")) or getattr(mt, "laibung", False) or getattr(mt, "uv2y", None) is not None
     for maske in (False, True):
         teile = {}                                              # Mat -> [(mesh, P, N, T je Dreiecksecke)]
         for m in meshes:

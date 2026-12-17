@@ -691,3 +691,11 @@ Spiel-Lader (nur im Code gelesen, nicht in Godot gelaufen):
 - **Ein echter Tausch beim Setzen** (eine GLB, Farbe per ID) geht heute **nicht**: `DekoModelle` liest aus `neue_bloecke.json` nur `pfad` und `masse_m`, `Anwenden` kennt keine Farbe. Nötig wären ein Feld `farbe` je ID, die Weitergabe in `Place`/`PlaceId` und eine Funktion, die das Profilmaterial mit `AlbedoColor` dupliziert (Zwischenspeicher nach Name und Farbe). Nur nach Rücksprache.
 
 Grenzen: Der Faktor kann nur abdunkeln (Grundtextur = hellste Farbe) und färbt Schmutz im Profil mit. Beim Holzfenster ist auch der Kitt farbig und müsste ebenso aus dem Atlas. Das eigene Material kostet je Knoten eine Fläche mehr (hier 6 auf 8); dafür 83 statt 369 KB je GLB, die Texturen (etwa 0,3 MB) liegen einmal in `tex/`.
+
+## Nachbesserung Glasspruenge beschaedigt (17.12., Master v19 Kap. 04d/13d)
+Muster, **nicht ausgerollt**, keine Note. Bild `bilder_prio_a/fenster_spruenge.jpg` (Blender-Vorschau, **kein Spielbild**); ersetzt die Spruenge in `fenster_zustaende.jpg`.
+- Je Scheibe ein Einschlag mit Splitterstern (55 bis 75 Bruchstuecke mit gekippten Normalen), duenne Radialrisse (3 auf 1,2 mm) als Baender mit Normal-Versatz, wenige Querbrueche.
+- Ein Material `ls_glasriss`: dunkel, glatt, halb durchsichtig (Alpha 0,55), nicht im Atlas. Statt heller Linien: im Durchblick kaum, im Gegenlicht und im Spiegelglanz sichtbar.
+- Nur die 14 `_beschaedigt`-Muster neu; heil und verwittert bleiben byte-gleich. `p22` (`_gesprungen`) unveraendert.
+- Pruefung: `vorab_pruefung.py` auf `fenster_muster_glb/` 0 Fehler, 106 Hinweise.
+- Offen: im Spiel ungeprueft (Sortierung der durchsichtigen Flaeche ueber dem Glas-Shader, Sichtbarkeit ab 5 m).
