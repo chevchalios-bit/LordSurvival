@@ -267,6 +267,8 @@ public partial class Player : CharacterBody3D
         if (WaterDepthAtFeet > 0.6f) _sprinting = false;
         float speed = _crouch ? CrouchSpeed : _sprinting ? SprintSpeed : WalkSpeed;
         speed *= 1f - 0.55f * enc;
+        _sprintT = _sprinting ? _sprintT + dt : 0f;
+        if (_sprinting && GameRules.Get("sprint_momentum") > 0f) speed *= MomentumFactor(_sprintT);
         if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
         if (Surv.Has(EffectType.Fracture)) { speed *= 0.55f; _sprinting = false; }
@@ -800,6 +802,9 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Lauftempo in m/s (Game Designer R-S1, 7.12. mit Animations-Regie): Ducken 1,3 (vorher 2,2; Schleichen soll sich lohnen), Gehen 4,4, Sprint 7,2.</summary>
+    /// <summary>Sprint-Schwung (LordParkour): Tempofaktor 1 → 1,12 linear über 1,5 s ununterbrochenen Sprint.</summary>
+    public static float MomentumFactor(float sprintSeconds) => 1f + 0.12f * Math.Clamp(sprintSeconds / 1.5f, 0f, 1f);
+    private float _sprintT;
     public const float CrouchSpeed = 1.3f, WalkSpeed = 4.4f, SprintSpeed = 7.2f;
 
     public void Use(string id)

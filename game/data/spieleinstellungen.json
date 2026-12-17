@@ -408,6 +408,16 @@
    "wirkt_auf": "Survival.ApplyRespawn"
   },
   {
+   "schluessel": "sprint_momentum",
+   "name": "Sprint-Schwung (bis +12 % Tempo nach 1,5 s)",
+   "kategorie": "Spieler",
+   "typ": "schalter",
+   "standard": false,
+   "vorbild": "Lords Mod LordParkour (Momentum)",
+   "eingebaut": true,
+   "wirkt_auf": "Player Sprinttempo (Player.MomentumFactor)"
+  },
+  {
    "schluessel": "tod_erfahrungsmalus",
    "name": "Erfahrungsverlust beim Tod",
    "kategorie": "Überleben",
