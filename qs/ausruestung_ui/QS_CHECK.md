@@ -41,3 +41,9 @@ Stand: nach Bild-QS- und Code-QS-Befunden (beide GESPERRT). Quelle: Lords Wünsc
 - 8 Fenster in 1920×1080 aus der Engine: qs/ausruestung_ui/pc/ (inkl. ausruestung_spiel.png, Probe-Log). Ausrüstungsprobe: alle Schritte ok, Exit 0.
 - Vorschau mit offenem Rucksack-Fenster ohne Welt: ~1400 FPS (Debug, kein Release). Frametime mit offenem Ausrüstungsfenster im Spiel NICHT gemessen (P offen, Release-Lauf nötig).
 - Hinweis: Version "0.35" im Hauptmenü ist ein Vorschau-Platzhalter (UiPreview), im Spiel liefert Main die echte Version. Leere Werte-Spalte der Karte in der Vorschau = Fake-Daten, wird geprüft.
+
+## Ober-QS-Runde (17.12. 12:45)
+- P1 Karte: Werte-Spalte wurde nur in _Process gefüllt (Einzelbild-Render zeigte leer). Jetzt Refresh() schon beim Bau: Position, Schlafplatz, Nächster Wegpunkt, Zeit, Wetter gefüllt; Zeiger/Höhe zeigen "–" nur solange kein Mauszeiger über der Karte ist (Echtbetrieb: Koordinate/Höhe). Neues Bild nachher_karte.png.
+- P2: Vorschau-Version jetzt "0.43.1-vorschau" (Spiel liefert echte Version).
+- P1 Release-Frametime mit offenem Ausrüstungsfenster: nur am PC messbar (Cloud ohne GPU), Anfrage an BB1/PC-Lauf. Noch OFFEN.
+- Offen P2: pixeliger See-Rand (Luftbild-Wasser, Weltgen-Auflösung), grobe Blockfigur Hintergrund Hauptmenü, HUD nur Vorschau.

@@ -215,7 +215,7 @@ public partial class UiPreview : Node
     {
         public UiPreview Owner;
         public bool InGame { get; set; }
-        public string Version => "M2-0.35.0-cp";
+        public string Version => "0.43.1-vorschau";
         public LordSurvival.UI.Menu.SaveInfo LastSave => new("Hof Mühlfeld", "Tag 14, 10:35", "vor 4 Minuten");
         public IReadOnlyList<LordSurvival.UI.Menu.SaveInfo> RecentSaves => new LordSurvival.UI.Menu.SaveInfo[] { new("Hof Mühlfeld", "Tag 14", "heute 10:31"), new("Testwelt LORD-16", "Tag 3", "gestern"), new("Pflichttest 600 Zombies", "", "5.12.") };
         public IReadOnlyList<string> Changes => new[] { "Neue Oberfläche: Rucksack, Stationen, HUD und Karte mit Luftbild", "Gürtel mit zehn Plätzen", "Ziegel und 14 Bauteilformen", "Bäume fällen, Werkstoff aus Bauteilen", "Zombies mit echten Modellen" };
