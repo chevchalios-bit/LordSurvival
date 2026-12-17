@@ -52,6 +52,14 @@ public static class GameDesignTest
         Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
         Try("Fehler 17.12.: Schatzkarte bleibt im Rucksack bis zum Fund, alter Stand wird aufgefüllt", TreasureMapStays);
         Try("Fehler 17.12.: Fenster geben den Tastaturfokus ab (sonst verschluckt Godot die Tab-Taste)", FocusReleased);
+        Try("7-Days-Abgleich 17.12.: Ducken schaltet um (C), Sprint nach vorn stellt auf", () =>
+        {
+            bool a = Player.NextCrouch(false, true, false) && !Player.NextCrouch(true, true, false);   // Taste kippt
+            bool b = Player.NextCrouch(true, false, false) && !Player.NextCrouch(false, false, false);  // ohne Taste bleibt es
+            bool c = !Player.NextCrouch(true, false, true) && !Player.NextCrouch(true, true, true);     // Sprint steht auf
+            return (a && b && c, $"kippen {a}, halten {b}, Sprint {c}");
+        });
+        Try("7-Days-Abgleich 17.12.: Durchsuchen mit sofortigem Fenster, Balken und Schließen bei Entfernung", SearchWindowRule);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
     }
@@ -72,6 +80,19 @@ public static class GameDesignTest
         bool legacy = Treasure.Missing(0, 2) == 2 && Treasure.Missing(3, 2) == 0 && Treasure.Unread(1, 2) == 0;
         bool inDefs = Inventory.Defs.ContainsKey(Treasure.Item);
         return (n1 == 1 && stays && n2 == 1 && dug && legacy && inDefs, $"neu {n1}, bleibt {stays}, zweite {n2}, nach Fund {dug}, alter Stand {legacy}");
+    }
+
+    private static (bool, string) SearchWindowRule()
+    {
+        // Quelltext-Prüfung der Verdrahtung (Fenster öffnet vor dem Durchsuchen, Entfernung schließt, Kamera bricht nicht ab)
+        string main = Godot.FileAccess.GetFileAsString("res://src/Main.cs");
+        string ui = Godot.FileAccess.GetFileAsString("res://src/MainUi.cs");
+        string win = Godot.FileAccess.GetFileAsString("res://src/UI/Loot/ContainerWindow.cs");
+        bool open = main.Contains("OpenContainerWindow(id, -1, true)");
+        bool far = main.Contains("DistanceTo(_boxPos) > BoxReach") && ui.Contains("BoxReach");
+        bool noLook = !main.Contains("look != _searchId");
+        bool bar = win.Contains("public void SetSearch(float p)") && win.Contains("if (_searching) return;");
+        return (open && far && noLook && bar, $"Fenster sofort {open}, Entfernung {far}, Blick bricht nicht ab {noLook}, Balken/Sperre {bar}");
     }
 
     private static (bool, string) FocusReleased()

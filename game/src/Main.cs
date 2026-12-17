@@ -91,7 +91,7 @@ public partial class Main : Node3D
     private float _tChallenge;
 
     // Durchsuchen
-    private int _searchId = -1; private float _searchT; private const float SearchTime = 1.3f, SearchReach = 3.6f;
+    private int _searchId = -1; private float _searchT; private const float SearchTime = 1.3f;
 
     // Messlauf
     private bool _measuring; private double _measureLeft; private readonly List<double> _measure = new();
@@ -1377,18 +1377,26 @@ public partial class Main : Node3D
                 done = true;
                 float gapTop = c0.y + 1f - g0;
                 // a) unter der Decke stehen bleiben wollen: Aufstehen muss verweigert werden
+                // Ducken schaltet um (7-Days-Abgleich 17.12.): erst an, unter der Decke wieder „aus“ drücken → Aufstehen wird verweigert
                 Input.ActionPress("ducken");
                 for (int i = 0; i < 10; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionRelease("ducken");
+                for (int i = 0; i < 5; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 0.5f), 0, 0);
                 for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionPress("ducken");
+                for (int i = 0; i < 5; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                 Input.ActionRelease("ducken");
                 for (int i = 0; i < 30; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                 bool stillCrouch = _player.Crouching;
                 // b) geduckt hindurchgehen (von +Z nach -Z)
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
-                Input.ActionPress("ducken"); Input.ActionPress("vor");
+                Input.ActionPress("ducken");
+                for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionRelease("ducken"); Input.ActionPress("vor");
                 for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
-                Input.ActionRelease("vor"); Input.ActionRelease("ducken");
+                Input.ActionRelease("vor");
+                Input.ActionPress("ducken"); await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); Input.ActionRelease("ducken");   // wieder aufstehen (Umschalter)
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 SmokeLine($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
             }
@@ -2600,26 +2608,30 @@ public partial class Main : Node3D
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
         if (_looted.Contains(id)) { OpenContainerWindow(id); return; }
         _searchId = id; _searchT = 0;
+        OpenContainerWindow(id, -1, true);   // wie 7 Days: Fenster sofort offen, Balken läuft, Inhalt erscheint am Ende
     }
 
     private string UpdateSearch(float dt)
     {
         int look = LookContainer(out _);
+        // Kistenfenster schließt sich bei Entfernung (wie 7 Days)
+        if (_dialogOpen && _window == _boxWin && _boxWin != null && _player.Cam.GlobalPosition.DistanceTo(_boxPos) > BoxReach)
+        { _searchId = -1; CloseDialog(); return "Zu weit weg"; }
         if (_searchId >= 0)
         {
-            // wie 7 Days: Kamerabewegung bricht das Durchsuchen nicht ab, nur Weggehen (Lord 17.12.)
-            var sc = _containers.FirstOrDefault(c => c.Id == _searchId);
-            if (sc == null || _player.Cam.GlobalPosition.DistanceTo(sc.Pos) > SearchReach) { _searchId = -1; return "Durchsuchen abgebrochen"; }
+            // Kamerabewegung bricht nicht ab; nur Fenster schließen (E, Tab, Esc) oder weggehen
+            if (!_dialogOpen || _window != _boxWin) { _searchId = -1; return "Durchsuchen abgebrochen"; }
             _searchT += dt;
             if (_searchT >= SearchTime)
             {
-                // Board V9: Beute liegt jetzt in der Kiste und wird im Behälterfenster genommen
                 int sid = _searchId;
                 _searchId = -1;
                 _looted.Add(sid);
-                OpenContainerWindow(sid);
+                _boxWin.SetSearch(1f);
                 _player.Noise(5f, 0.5f);
+                return null;
             }
+            _boxWin.SetSearch(_searchT / SearchTime);
             return "Durchsuchen …";
         }
         if (VehiclePrompt() is string vp) return vp;
@@ -2829,7 +2841,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Vehicles = ExportVehicles(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, MapItems = true, Hand = _hand, Stations = _stations.ToList(), Vehicles = ExportVehicles(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
@@ -2908,7 +2920,7 @@ public partial class Main : Node3D
         _kills = d.Kills;
         _xp = d.Xp ?? PlayerXp.FromLegacy(d.Kills);
         _bm = d.BloodMoon ?? new BloodMoonState();
-        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial; _mapsChecked = false;
+        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial; _mapsChecked = d.MapItems;   // neuer Stand: nichts auffüllen (Verkauf bleibt verkauft)
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
         if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
         _waypoints.Clear();

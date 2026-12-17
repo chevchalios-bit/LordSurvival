@@ -162,6 +162,8 @@ public partial class ContainerWindow : UiWindow
         _count = UiStyle.Text("", 14, UiStyle.Faint); _count.VerticalAlignment = VerticalAlignment.Center;
         top.AddChild(_count);
         v.AddChild(top);
+        _searchBar = new ProgressBar { ShowPercentage = false, MaxValue = 1, Visible = false, CustomMinimumSize = new Vector2(0, 14) };
+        v.AddChild(_searchBar);
 
         var bar = new HBoxContainer();
         bar.AddThemeConstantOverride("separation", 5);
@@ -285,8 +287,22 @@ public partial class ContainerWindow : UiWindow
         if (_inv.Current != null) ShowInvItem(_inv.Current); else ShowSelection();
     }
 
+    private ProgressBar _searchBar;
+    private bool _searching;
+    /// <summary>Durchsuchen wie in 7 Days: Fenster ist sofort offen, ein Balken läuft, der Inhalt erscheint erst am Ende (p ≥ 1 = fertig).</summary>
+    public void SetSearch(float p)
+    {
+        bool on = p < 1f;
+        _searching = on;
+        _searchBar.Visible = on; _searchBar.Value = p;
+        _scroll.Modulate = on ? new Color(1, 1, 1, 0) : Colors.White;
+        foreach (var sl in _slots) sl.MouseFilter = on ? MouseFilterEnum.Ignore : MouseFilterEnum.Stop;
+        if (_headBox != null) _headBox.Text = on ? "DURCHSUCHEN …" : (_c.Own ? "LAGERKISTE" : "KISTE");
+    }
+
     private void TakeAll()
     {
+        if (_searching) return;
         int m = UiMove.TransferAll(_c.Box, _host.Inv);
         UiSound.Play(m > 0 ? "gegenstand_verschieben" : "fehler");
         if (m > 0) { _c.Changed?.Invoke(); _host.Message($"{m} Teile eingesteckt."); }
@@ -297,6 +313,7 @@ public partial class ContainerWindow : UiWindow
 
     private void FillStacks()
     {
+        if (_searching) return;
         int m = 0;
         foreach (var id in _c.Box.Items.Keys.ToList())
             if (!Inventory.IsDurable(id)) m += UiMove.Transfer(_host.Inv, _c.Box, id, _host.Inv.Count(id), null, _c.Slots);
