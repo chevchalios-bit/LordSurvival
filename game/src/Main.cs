@@ -874,6 +874,38 @@ public partial class Main : Node3D
             await Shot("wald", edge.Value, 1.7f, edge.Value + new Vector2(90, 0), 0.1f);
             await Shot("wald_nah", edge.Value + new Vector2(70, 0), 1.7f, edge.Value + new Vector2(100, 8), 0.3f);
         }
+        // Rinden-Nahbild (Leistungsprüfer 18.12.: wald_nah steht in LORD-16 auf freier Wiese): echte Laubbaum-Stelle aus
+        // TerrainManager.BaumOrte (gleiche Orte wie PlaceTrees), Kamera 4 m vor dem Stamm, Blick auf 1,5 m Höhe.
+        {
+            var orte = new List<(Transform3D tr, bool pine, int t)>();
+            Vector2? birke = null, auge = null;
+            for (int k = 0; k < 4000 && birke == null; k++)
+            {
+                float x = -1500 + (k % 61) * 50f, z = -1500 + (k / 61) * 50f;
+                if (_w.Forest(x, z) < 0.6f || _w.Slope(x, z) > 0.2f || _w.SettlementAt(x, z, 40f) != null) continue;
+                int cx0 = (int)MathF.Floor((x + _w.Half) / TerrainManager.ChunkSize), cz0 = (int)MathF.Floor((z + _w.Half) / TerrainManager.ChunkSize);
+                orte.Clear(); TerrainManager.BaumOrte(_w, cx0, cz0, orte);
+                foreach (var (tr, pine, _) in orte)
+                {
+                    if (pine) continue;
+                    var p = new Vector2(tr.Origin.X, tr.Origin.Z);
+                    for (int q = 0; q < 8 && auge == null; q++)
+                    {
+                        var e = p + new Vector2(MathF.Cos(q * MathF.Tau / 8), MathF.Sin(q * MathF.Tau / 8)) * 4f;
+                        bool frei = orte.All(o => o.tr.Origin == tr.Origin || new Vector2(o.tr.Origin.X, o.tr.Origin.Z).DistanceTo(e) > 2.5f)
+                                    && _w.Obstacles.Find(e.X, e.Y, 1.5f) < 0 && _w.Slope(e.X, e.Y) < 0.25f;
+                        if (frei) auge = e;
+                    }
+                    if (auge != null) { birke = p; break; }
+                }
+            }
+            if (birke != null)
+            {
+                GD.Print($"BILD Birke nah: Stamm {birke.Value.X:0},{birke.Value.Y:0}, Kamera {auge.Value.X:0},{auge.Value.Y:0}");
+                await Shot("birke_nah", auge.Value, 1.7f, birke.Value, 0.05f, hour: 11.5);
+            }
+            else GD.PushWarning("BILD Birke nah: keine Stelle gefunden");
+        }
         // Handelsposten (M5): Stand mit Theke, Schild und Händler
         if (_w.Traders.Count > 0)
         {

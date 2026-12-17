@@ -43,3 +43,11 @@ Erwartung neutral bis leicht besser (Rinde ohne Alpha-Kante). Beleg im nächsten
 - Fichtenrinde-Tafel: `bilder/TA-endgrafik/stufe5c_fichte/fichte_rinde_tafel.jpg` (Branch endgrafik-fichte, nutzt denselben Shader).
 - Offen weiter: PC-Release-Bild `LS_BILD==wald` normal vs. `LS_AUS=rindeshader` (beim Leistungsprüfer angemeldet).
 - R2b (Bild-QS 9/10, P2 kühler Stich): Sättigung 0,6, Helligkeit 1,72 → Spiel-Median linear 0,209/0,189/0,138 (B/R 0,66, Rinde 2 0,67), Test grün.
+
+## Spielnachweis Nachtlauf 18.12. (Leistungsprüfer)
+- Liste P: Wald 120 s 4758207 gegen main af0713ca GPU +0,033 ms, VRAM gleich, 0 echte Bilder >13,99 ms → **P FREI**.
+- Bild: `wald_nah` stand in LORD-16 auf freier Wiese (kein Baum) → neues Spielbild **`birke_nah`**: Laubbaum-Stelle aus `TerrainManager.BaumOrte`
+  (aus dem Waldboden-Branch übernommen, gleiche Orte wie PlaceTrees; TerrainJobPool „gleiches Gelände wie frisch“ grün), Kamera 4 m vor dem Stamm, 11:30 Uhr.
+  Logzeile „BILD Birke nah: Stamm x,z, Kamera x,z“. Cloud-Probelauf (Standard-Saat): Stamm −740/−1373 gefunden.
+  Nachweis am PC: LS_BILD="=birke_nah" normal und mit LS_AUS=rindeshader.
+- BaumScanTest 39/39.

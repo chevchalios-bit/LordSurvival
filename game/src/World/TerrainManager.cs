@@ -55,6 +55,7 @@ public partial class TerrainManager : Node3D
         public int[] Indices;
         public int VertCount, IndexCount, FaceCount;
         public readonly List<Transform3D> Pines = new(80), Broads = new(80), Stumps = new(16);
+        public readonly List<(Transform3D tr, bool pine, int t)> Orte = new(70);   // Zwischenliste für PlaceTrees (ohne Belegung je Auftrag)
         public readonly List<long> PineKeys = new(80), BroadKeys = new(80);
         public void Execute()
         {
@@ -445,26 +446,38 @@ public partial class TerrainManager : Node3D
         j.Ok = true;
     }
 
-    private void PlaceTrees(Job j)
+    /// <summary>Baumstandorte eines Abschnitts (vor dem Fällen), dieselbe Folge wie PlaceTrees: (Transform, Nadelbaum, Index t).
+    /// Auch für Bildkameras (Main, Waldinnen-Bilder), damit sie Abstand zu Stämmen halten.</summary>
+    public static void BaumOrte(WorldGen w, int cx, int cz, List<(Transform3D tr, bool pine, int t)> aus)
     {
-        var r = new Rng(Rng.Mix(_w.SeedHash ^ 0x7EE, (ulong)(j.Cx * 100003L + j.Cz)));
-        j.HasTrees = true;
-        float x0 = -_w.Half + j.Cx * ChunkSize, z0 = -_w.Half + j.Cz * ChunkSize;
+        var r = new Rng(Rng.Mix(w.SeedHash ^ 0x7EE, (ulong)(cx * 100003L + cz)));
+        float x0 = -w.Half + cx * ChunkSize, z0 = -w.Half + cz * ChunkSize;
         for (int t = 0; t < 70; t++)
         {
             float x = x0 + (float)r.Next() * ChunkSize, z = z0 + (float)r.Next() * ChunkSize;
-            float forest = _w.Forest(x, z);
+            float forest = w.Forest(x, z);
             float pick = (float)r.Next();
             if (pick > forest * 0.85f + 0.012f) continue;
-            if (_w.RoadMask(x, z) > 0.02f || _w.DirtMask(x, z) > 0.08f) continue;
-            if (_w.SettlementAt(x, z, 10f) != null) continue;
-            if (_w.Slope(x, z) > 0.75f) continue;
-            float y = _w.Height(x, z);
+            if (w.RoadMask(x, z) > 0.02f || w.DirtMask(x, z) > 0.08f) continue;
+            if (w.SettlementAt(x, z, 10f) != null) continue;
+            if (w.Slope(x, z) > 0.75f) continue;
+            float y = w.Height(x, z);
             if (y > 175f) continue;
             float s = r.Range(0.75f, 1.35f);
             var basis = new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(s, s * r.Range(0.9f, 1.15f), s));
             var tr = new Transform3D(basis, new Vector3(x, y - 0.15f, z));
             bool pine = y > 95f ? r.Chance(0.85) : r.Chance(0.45);
+            aus.Add((tr, pine, t));
+        }
+    }
+
+    private void PlaceTrees(Job j)
+    {
+        j.HasTrees = true;
+        j.Orte.Clear();
+        BaumOrte(_w, j.Cx, j.Cz, j.Orte);
+        foreach (var (tr, pine, t) in j.Orte)
+        {
             long key = Harvest.TreeKey(j.Cx, j.Cz, t);
             if (IsFelled(key)) { j.Stumps.Add(tr); continue; }
             (pine ? j.Pines : j.Broads).Add(tr);
