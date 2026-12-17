@@ -79,3 +79,31 @@ Im Release-Export laden die drei Kistenmodelle `kiste_holz_intakt|abgenutzt|offe
 
 ### Nicht gemessen
 `--grafik-max`, Hordennacht, Lords eigene Grafikeinstellungen.
+
+## Nachmessung 17.12. ca. 19:50, Stand `172fc3821` (Fenster füllt über 2 Bilder)
+
+Release-Export aus demselben Mess-Worktree (pck 2,34 GB). Vorher alle GLB-Importe und die Holzkisten-Importe im Mess-Worktree verworfen und neu importiert (15 Kisten-JPG vorhanden, Export ohne ERROR-Zeile). Gleicher PC (RTX 4080), 2560x1440 exklusiv, VSync aus, Seed LORD-16, Messklasse unverändert (`FensterFpsTemp`, nicht committet). Zwei Paare: je Lauf 1 mit neuem APPDATA (ohne Spiel-Shader-Cache), Lauf 2 direkt danach mit dessen Cache; der NVIDIA-Treiber-Cache wurde nicht geleert. Vor und nach jedem Lauf lief kein fremdes Godot, Blender oder 7 Days.
+
+### Öffnen (längstes der ersten 30 Bilder nach P, ms), Ziel <= 13,99
+| Lauf | 1. Öffnen | 2. Öffnen |
+|---|---|---|
+| A1 ohne Shader-Cache | 12,10 | 10,38 |
+| A2 mit Shader-Cache | 12,54 | 9,95 |
+| B1 ohne Shader-Cache | 12,14 | 10,55 |
+| B2 mit Shader-Cache | 12,10 | 10,22 |
+
+Alle acht Öffnungen unter 13,99 ms (0 Bilder darüber). Das zweite Bild nach P kostet 4,7 bis 5,8 ms. Schließen: 4,4 bis 6,6 ms.
+
+### Dauerbetrieb (je 10 s, vier Läufe)
+| Phase | Mittel | p99 | max | > 13,99 | Draw Calls |
+|---|---|---|---|---|---|
+| ohne Fenster | 3,03 bis 3,12 | 3,47 bis 3,61 | 3,63 bis 13,22 | 0 | 1211 bis 1228 |
+| mit Fenster | 3,07 bis 3,16 | 3,52 bis 3,64 | 3,70 bis 10,81 | 0 | 1698 bis 1711 |
+
+Belegung je Bild (Hauptfaden, Messschleife zählt mit): 446 bis 453 B; die Phase "ohne" nach dem ersten Schließen hatte in drei Läufen 1385 B im Mittel (Ursache nicht untersucht), in A2 446 B.
+
+### Ergebnis
+Prüfregel R ist für das Öffnen in dieser Messung erfüllt: vorher (`d00550e02`, erstes Öffnen) 14,08 / 14,47 ms, jetzt 12,10 bis 12,54 ms. Der frühere Ladefehler der Holzkisten trat nicht mehr auf (keine "No loader"-Zeile); er kam vom kopierten Import-Cache im Mess-Worktree.
+
+### Nicht gemessen
+`--grafik-max`, Hordennacht, Lords eigene Grafikeinstellungen.
