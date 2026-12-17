@@ -39,7 +39,7 @@ def mats(zust):
     staub = PH.mat("blue_metal_plate", 1.0, name="ls_zhm_staub" + sfx, tint=(112 + kreide, 108 + kreide, 98 + kreide), ruhig=0.7, n=256, metal=0.0, dunkel=0.8,
                    rough_add=0.3, flach=0.4)                                    # Staub/Kalkspritzer am unteren Mattenrand
     kunst = klemmen_mat()
-    rost = PH.mat("rusty_metal_02", 0.5, name="ls_zhm_rost", n=256, tint=(84, 54, 36), metal=0.2, rough_add=0.3, ruhig=0.2)
+    rost = PH.mat("rusty_metal_02", 0.5, name="ls_zhm_rost", n=256, tint=(70, 46, 32), metal=0.2, rough_add=0.3, ruhig=0.2)
     fuss = PH.mat("rusty_metal_02", 0.6, name="ls_zhm_fuss" + sfx, n=256, tint=(64, 58, 52) if st == 0 else (70, 52, 40), metal=0.1, rough_add=0.35, ruhig=0.1)
     stahl = PH.mat("stahl_verzinkt_rostadern", 1.0, name="ls_zhm_schraube", n=256, tint=(150, 152, 150), metal=1.0, ruhig=0.6)
     bruch = PH.farbe("ls_zhm_bruch", (176, 178, 176), rough=0.35, metal=1.0)    # frischer heller Stahl an Rissenden
@@ -134,8 +134,8 @@ def matte(b, m, x0, x1, zust, rng, riss=None, rand_l=True, rand_r=True):
             if rng.random() < 0.25 * st: b.rohr((x, 0.03, ZM), (x, rng.uniform(0.04, 0.07), ZM), 0.0027, mat=m["rost"], segs=5)
             for y in yq:
                 if rng.random() < 0.15 * st:                                           # Schweissknoten abgeplatzt + kurzer Laeufer
-                    b.rohr((x - 0.006, y, ZM), (x + 0.006, y, ZM), 0.0048, mat=m["rost"], segs=6)
-                    b.rohr((x, y, ZM + 0.0022), (x, y - rng.uniform(0.025, 0.07), ZM + 0.0022), 0.0012, mat=m["rost"], segs=4)
+                    b.rohr((x - 0.009, y, ZM), (x + 0.009, y, ZM), 0.0062, mat=m["rost"], segs=6)
+                    b.rohr((x, y, ZM + 0.003), (x, y - rng.uniform(0.04, 0.1), ZM + 0.003), 0.0018, mat=m["rost"], segs=4)
     xa = x0 - (0.0 if not rand_l else -0.006); xb = x1 + (0.0 if not rand_r else -0.006)
     for y in yq:
         mat = m["staub"] if y < 0.2 else m["draht"]
