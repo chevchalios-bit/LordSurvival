@@ -1,0 +1,48 @@
+# QS_CHECK Endgrafik Stufe 5b: Fichten aus Scan-Zweigen (TA, 17.12.2026)
+
+Branch `claude/endgrafik-fichte`, Basis main 908e02d. Ersetzt die alten comichaften Fichten (TreeModels.Pine) im Wald durch drei
+Fichtenformen aus echten Megascans-Zweigscans. Lord 17.12.: „schau doch du auf fab“ → „mach DU es so“.
+
+## Z Master-Abgleich
+| Funktion | Kapitel | Zitat / Regel |
+|---|---|---|
+| Realistische Nadelbäume statt Comic-Fichten | 04a Optik-Ziele R1–R8 | „wie 7 Days, nur realistischer“ (CLAUDE.md Optik), Ober-QS P2 15.12. „Fichten comichaft“ |
+| Nah voll, ab BirkeNahM Impostor ohne Schatten, im Ladebild vorgewärmt | 13 GPU / Regel R | wie Birken Stufe 5 (ScanHalter, Vorwärmen in TerrainManager.Init) |
+| Nur Gratis-Assets | Grundregel | Megascans Norway Spruce (Fab, kostenlos, Standardlizenz), Rinde Poly Haven knotted_pine_bark CC0; docs/LIZENZEN.md Zeile „baeume/nadel“ |
+| Vorher-Schalter | Arbeitsweise TA | `LS_AUS=nadel` = alte Fichten |
+
+## Quellenprüfung (Lord-Regel 15.12. 18:16)
+Geprüft (17.12., Asset-Thread + selbst): PC-Ordner (nur Poly Haven fir/pine: Blob-Karten 3/10, Setzlinge kahl), Sketchfab-Fichten (4/10, verworfen 15.12.),
+LOLIPOP-Tannen (6,5–7 laut Lord), Fab: „Megaplants Norway Spruce“ (nur Unreal 5.8, prozedural), „Spruce Forest“ (für Lords Region gesperrt),
+**„Norway Spruce“ Megascans ×3 (Zweigatlanten mit Opacity/Normal/Rauheit, kostenlos) → genommen.** Es gibt keine fertige Fichte in Scan-Qualität;
+deshalb Eigenbau nur von Baumgerüst und Kartenlage, alle Nadeln/Zweige sind echte Scans.
+
+## Änderung
+- `tools/baeume/fichte_scan.py`: `atlas` (4 Zellen je 1 m: Zweigfächer, Hängetriebe „Kammfichte“, Fächer oben, 6 Einzelzweige; Scan-Triebe in echter
+  Größe gelegt, Normalen mitgedreht, weiche Lagenschatten), `rinde` (Poly Haven), `bauen` (Stamm mit Wurzelanlauf, Quirle 5–8 Äste + Zwischenäste,
+  geknickte Fächerkarten, Hängetriebkarten, gebackene Kronen-Verschattung in COLOR, Reichweite für Wind in COLOR.a, Tangenten aus uv).
+- Assets `game/assets/baeume/nadel/`: fichte_01 (mittel, 24 m), fichte_02 (schmal, 21 m), fichte_03 (breit, 26 m), im Spiel × 0,7; Texturen 4k Laub, 2k Rinde, mit .import.
+- `TreeModels`: NadelNamen = fichte_01–03, NadelMat, ScanHalter für Nadelbäume (ohne Jungbirken), Vorwärmen; Impostor-Atlas neu gebacken (Zeilen 8–10, masse[16]).
+- `TerrainManager.MakeNadel` / `NadelAktiv` (LS_AUS=nadel), SpielVorschau --wald nutzt sie.
+- **Fehlerfund nebenbei:** Stamm der Scan-Bäume war teils durchsichtig (Horizont sichtbar), weil baum_scan.gdshader im Laub-Zweig ALPHA/Kante schreibt und
+  damit auch die Rinde auf Alpha-Kante lief. Neu `shaders/baum_rinde.gdshader` ohne ALPHA, gilt auch für die **Birken**.
+
+## G Tests
+BaumScanTest 8/8 (39/39 im Lauf): „fichte_01 19494/24.1 m/Z8, fichte_02 14256/21.1 m/Z9, fichte_03 24246/26.1 m/Z10“; Verdrahtung „an: 3 Fichten-Instanzen,
+0 Jungbirken, Impostor True; LS_AUS=nadel: 3 alte, 0 Fichten“. Gegenprobe Rinde wieder auf baum_scan → Test ROT („Material False“). Volle Suite bitte Code-QS.
+
+## M
+Höhe im Spiel 14,7–18,2 m (× Instanzmaß 0,75–1,35 wie bisher), Kronenansatz 16–42 % je Form, Zweigatlas 1 m = 2048 px (Nadeln in Scan-Größe).
+
+## Spielnachweis (Prüfliste W)
+Offen: Release-Spielbild am PC im Nachtlauf (LS_BILD =wald + wald_innen_morgen, an/aus mit LS_AUS=nadel). Ohne dieses Bild keine Endfreigabe.
+
+## A/V Bilder
+Tafel `bilder/TA-endgrafik/stufe5c_fichte/fichte_r1_tafel.jpg` (Vorher PC-Spielbild 15.12., Nachher Cloud-Vorschau 30 m und 8–15 m, Atlas 1:1).
+Selbstnote streng: mittel/fern 7,5 (echte Fichtensilhouette, Etagen, Hängeäste), nah 6,5 (Zweigfächer wirken von unten noch als flache Scheiben).
+Nächste Runde für 9: mehr kleinere Karten nah, Lichtdurchlass zwischen Etagen, Wipfel dichter, Totäste im unteren Stamm; Waldbild am PC.
+
+## P (Schätzung, Beleg PC)
+Vorher alte Fichte wenige hundert Dreiecke; jetzt 14–24 Tsd. je Baum bis BirkeNahM (140 m), dahinter Impostor (2 Dreiecke). Im Nadelwald nah ≈ 40–80 Fichten
+→ 0,6–1,5 Mio. Dreiecke mit Schatten. Erwartung +0,2–0,5 ms GPU im dichten Fichtenwald → muss am PC gemessen werden (Wald 120 s je 2× main gegen Branch,
+dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor wirkt wie im Atlas oben) oder zweite Kartenstufe.

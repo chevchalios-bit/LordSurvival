@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Godot;
 using LordSurvival.World;
 
@@ -27,7 +28,7 @@ public partial class BaumImpostorBacken : Node3D
         vp.AddChild(new WorldEnvironment { Environment = env });
         var sh = GD.Load<Shader>("res://shaders/baum_backen.gdshader");
         var info = new List<string>();
-        foreach (var name in TreeModels.BirkenNamen)
+        foreach (var name in TreeModels.BirkenNamen.Concat(TreeModels.NadelNamen))
         {
             var mesh = TreeModels.Birke(name);
             if (mesh == null) { GD.PrintErr($"BACKEN: {name} fehlt"); continue; }

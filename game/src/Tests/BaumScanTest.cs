@@ -29,6 +29,8 @@ public static class BaumScanTest
         Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
         Try("Stufe 5 R3: Abschnitt-Laubbäume = Birken, mit LS_AUS=birken alte Laubbäume (MakeLaub-Verdrahtung)", Verdrahtung);
         Try("Stufe 5 R3: Überblendung voll ↔ Impostor um BirkeNahM (Fade Self, Rand > 0)", Ueberblendung);
+        Try("Stufe 5b: Fichten laden (Rinde ohne Alpha-Pfad + Laub, ≤ 26.000 Dreiecke, Höhe 20–27 m), Impostor-Zeile je Fichte hinter den Birken", Fichten);
+        Try("Stufe 5b: Abschnitt-Nadelbäume = Scan-Fichten ohne Jungbirken, mit LS_AUS=nadel alte Fichten (MakeNadel-Verdrahtung)", NadelVerdrahtung);
         _tm?.Free(); _tm = null;
         return res;
     }
@@ -82,6 +84,47 @@ public static class BaumScanTest
         int altBirke = mmB.Count(m => birken.Contains(m.Multimesh.Mesh));
         a.QueueFree(); b.QueueFree();
         return (mitBirke > 0 && altBirke == 0 && mmB.Count > 0, $"Birken an: {mitBirke} Birken-Instanzen; LS_AUS=birken: {mmB.Count} alte, {altBirke} Birken");
+    }
+
+    private static (bool, string) Fichten()
+    {
+        var fehler = new List<string>(); var info = new List<string>();
+        foreach (var n in TreeModels.NadelNamen)
+        {
+            var m = TreeModels.Birke(n);
+            if (m == null) { fehler.Add(n + " fehlt"); continue; }
+            int tri = 0;
+            for (int s = 0; s < m.GetSurfaceCount(); s++) tri += ((int[])m.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Index]).Length / 3;
+            float h = m.GetAabb().End.Y;
+            // Rinde mit eigenem Shader ohne ALPHA (sonst teils durchsichtiger Stamm), Laub mit Alpha-Kante
+            bool mats = m.GetSurfaceCount() == 2 && m.SurfaceGetMaterial(0) is ShaderMaterial r && r.Shader.ResourcePath.EndsWith("baum_rinde.gdshader")
+                        && !System.Text.RegularExpressions.Regex.IsMatch(r.Shader.Code, @"\bALPHA\w*\s*=")
+                        && m.SurfaceGetMaterial(1) is ShaderMaterial l && (bool)l.GetShaderParameter("is_laub");
+            int z = TreeModels.ImpostorZeile(n);
+            if (tri > 26000 || h < 20f || h > 27f || !mats || z < TreeModels.BirkenNamen.Length) fehler.Add($"{n}: {tri} Dreiecke, {h:0.0} m, Material {mats}, Zeile {z}");
+            info.Add($"{n} {tri}/{h:0.0} m/Z{z}");
+        }
+        return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
+    }
+
+    private static (bool, string) NadelVerdrahtung()
+    {
+        var tm = Tm();
+        var fichten = TreeModels.NadelNamen.Select(TreeModels.Birke).ToHashSet();
+        var jung = TreeModels.JungbirkenNamen.Select(TreeModels.Birke).ToHashSet();
+        var a = tm.MakeNadel(Liste(30), 0, new Vector3(32, 0, 32));
+        var mmA = a.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+        int mitFichte = mmA.Count(m => fichten.Contains(m.Multimesh.Mesh)), mitJung = mmA.Count(m => jung.Contains(m.Multimesh.Mesh));
+        bool imp = mmA.Any(m => m.Name == "Impostor");
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("nadel", true);
+        Node3D b;
+        try { b = tm.MakeNadel(Liste(30), 0, new Vector3(32, 0, 32)); }
+        finally { LordSurvival.Env.EnvController.SetzeAusFuerTest("nadel", false); }
+        var mmB = b.GetChildren().OfType<MultiMeshInstance3D>().ToList();
+        int altFichte = mmB.Count(m => fichten.Contains(m.Multimesh.Mesh));
+        a.QueueFree(); b.QueueFree();
+        return (mitFichte > 0 && mitJung == 0 && imp && altFichte == 0 && mmB.Count > 0,
+            $"an: {mitFichte} Fichten-Instanzen, {mitJung} Jungbirken, Impostor {imp}; LS_AUS=nadel: {mmB.Count} alte, {altFichte} Fichten");
     }
 
     private static (bool, string) Ueberblendung()

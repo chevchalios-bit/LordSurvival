@@ -516,8 +516,9 @@ public partial class TerrainManager : Node3D
         c.Pines?.QueueFree(); c.Broads?.QueueFree(); c.Stumps?.QueueFree(); c.Pines = null; c.Broads = null; c.Stumps = null;
         if (j.HasTrees)
         {
-            c.Pines = MakeTrees(_pineMesh, _pineNear, j.Pines, j.Lod);
-            c.Broads = MakeLaub(j.Broads, j.Lod, new Vector3(-_w.Half + (j.Cx + 0.5f) * ChunkSize, 0, -_w.Half + (j.Cz + 0.5f) * ChunkSize));
+            var mitte = new Vector3(-_w.Half + (j.Cx + 0.5f) * ChunkSize, 0, -_w.Half + (j.Cz + 0.5f) * ChunkSize);
+            c.Pines = MakeNadel(j.Pines, j.Lod, mitte);
+            c.Broads = MakeLaub(j.Broads, j.Lod, mitte);
             c.TreeCount = j.Pines.Count + j.Broads.Count;
             if (j.Stumps.Count > 0 && j.Lod == 0)
             {
@@ -581,6 +582,18 @@ public partial class TerrainManager : Node3D
     /// <summary>Laubbäume eines Abschnitts: Scan-Birken (Stufe 5) oder mit LS_AUS=birken die alten Laubbäume. Test BaumScanTest.</summary>
     internal Node3D MakeLaub(List<Transform3D> list, int lod, Vector3 center)
         => BirkenAktiv ? MakeBirken(list, lod, center) : MakeTrees(_broadMesh, _broadNear, list, lod);
+
+    /// <summary>Stufe 5b: Nadelbäume als Scan-Fichten/-Kiefern (LS_AUS=nadel = alte Fichten, Vorher-Bild).</summary>
+    public static bool NadelAktiv => !LordSurvival.Env.EnvController.Aus("nadel") && TreeModels.Birke(TreeModels.NadelNamen[0]) != null;
+
+    /// <summary>Nadelbäume eines Abschnitts: Scan-Fichte/-Kiefer (Stufe 5b) oder mit LS_AUS=nadel die alten Fichten. Test BaumScanTest.</summary>
+    internal Node3D MakeNadel(List<Transform3D> list, int lod, Vector3 center)
+    {
+        if (!NadelAktiv) return MakeTrees(_pineMesh, _pineNear, list, lod);
+        var holder = TreeModels.NadelHalter(list, lod, center, BirkeNahM);
+        AddChild(holder);
+        return holder;
+    }
 
     private Node3D MakeBirken(List<Transform3D> list, int lod, Vector3 center)
     {

@@ -198,6 +198,13 @@ public static class TreeModels
     /// <summary>Jungbirken (Unterholz, Waldrand, Ruinenbewuchs).</summary>
     public static readonly string[] JungbirkenNamen = { "birke_jung_01", "birke_jung_02", "birke_jung_03" };
     private const string BirkenPfad = "res://assets/baeume/birke/";
+    /// <summary>Stufe 5b: Fichten (Picea abies) aus Megascans-Zweigscans „Norway Spruce“ (Fab, Standardlizenz) mit Astkarten,
+    /// gebaut von tools/baeume/fichte_scan.py (Formen mittel/schmal/breit, Modell 21–26 m, im Spiel × 0,7).
+    /// Alle teilen fichte_laub_* (Zweigatlas) und fichte_rinde_* (Poly Haven knotted_pine_bark, CC0).</summary>
+    public static readonly string[] NadelNamen = { "fichte_01", "fichte_02", "fichte_03" };
+    private const string NadelPfad = "res://assets/baeume/nadel/";
+    public static bool IstNadel(string name) => Array.IndexOf(NadelNamen, name) >= 0;
+    private static readonly Dictionary<string, ShaderMaterial> _nadelMat = new();
     private static readonly Dictionary<string, Mesh> _birken = new();
     private static ShaderMaterial _laub;
     private static readonly ShaderMaterial[] _rinde = new ShaderMaterial[3];
@@ -207,7 +214,7 @@ public static class TreeModels
 
     private static ShaderMaterial ScanMat(bool laub, int rinde)
     {
-        var sh = GD.Load<Shader>("res://shaders/baum_scan.gdshader");
+        var sh = GD.Load<Shader>(laub ? "res://shaders/baum_scan.gdshader" : "res://shaders/baum_rinde.gdshader");   // Rinde ohne Alpha-Pfad
         var m = new ShaderMaterial { Shader = sh };
         string k = laub ? "laub" : "rinde" + rinde;
         m.SetShaderParameter("is_laub", laub);
@@ -218,20 +225,43 @@ public static class TreeModels
         return m;
     }
 
-    /// <summary>Netz einer Scan-Birke mit Rinde (Fläche 0) und Laub (Fläche 1); null, wenn das Modell fehlt.</summary>
+    /// <summary>Material eines Scan-Nadelbaums: Texturen &lt;art&gt;_laub_* / &lt;art&gt;_rinde_* (fichte_01 → fichte_*).</summary>
+    private static ShaderMaterial NadelMat(string name, bool laub)
+    {
+        int us = name.LastIndexOf('_');
+        string k = (us > 0 ? name[..us] : name) + (laub ? "_laub" : "_rinde");
+        if (_nadelMat.TryGetValue(k, out var m)) return m;
+        m = new ShaderMaterial { Shader = GD.Load<Shader>(laub ? "res://shaders/baum_scan.gdshader" : "res://shaders/baum_rinde.gdshader") };   // Rinde ohne Alpha-Pfad
+        m.SetShaderParameter("is_laub", laub);
+        m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(NadelPfad + k + "_albedo.webp"));
+        m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(NadelPfad + k + "_normal.webp"));
+        m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(NadelPfad + k + "_smra.webp"));
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(0.95f, 1.0f, 1.0f)); m.SetShaderParameter("mip_deckung", 0.1f); }   // Scan-Farbe der Zweige ist schon fichtengrün
+        _nadelMat[k] = m;
+        return m;
+    }
+
+    /// <summary>Netz einer Scan-Birke oder eines Scan-Nadelbaums mit Rinde (Fläche 0) und Laub (Fläche 1); null, wenn das Modell fehlt.</summary>
     public static Mesh Birke(string name)
     {
         if (_birken.TryGetValue(name, out var cached)) return cached;
         KaltLadungen++;
         Mesh mesh = null;
-        var scene = ResourceLoader.Exists(BirkenPfad + name + ".glb") ? GD.Load<PackedScene>(BirkenPfad + name + ".glb") : null;
+        bool nadel = IstNadel(name);
+        string pfad = (nadel ? NadelPfad : BirkenPfad) + name + ".glb";
+        var scene = ResourceLoader.Exists(pfad) ? GD.Load<PackedScene>(pfad) : null;
         if (scene != null)
         {
             var root = scene.Instantiate();
             mesh = FindMesh(root);
             root.Free();
         }
-        if (mesh != null)
+        if (mesh != null && nadel)
+        {
+            mesh.SurfaceSetMaterial(0, NadelMat(name, false));
+            if (mesh.GetSurfaceCount() > 1) mesh.SurfaceSetMaterial(1, NadelMat(name, true));
+        }
+        else if (mesh != null)
         {
             int r = RindeVon(name);
             _rinde[r] ??= ScanMat(false, r);
@@ -250,7 +280,9 @@ public static class TreeModels
         return null;
     }
 
-    // ---------------- Impostor (Fernstufe der Scan-Birken) ----------------
+    // ---------------- Impostor (Fernstufe der Scan-Bäume: Birken Zeile 0–7, Nadelbäume dahinter) ----------------
+    /// <summary>Größte Zeilenzahl im Atlas (baum_impostor.gdshader masse[16]).</summary>
+    public const int ImpostorZeilenMax = 16;
     private static ArrayMesh _impostorMesh;
     private static readonly Dictionary<string, int> _impostorZeile = new();
 
@@ -262,7 +294,8 @@ public static class TreeModels
     {
         if (_impostorMesh != null) return _impostorMesh;
         KaltLadungen++;
-        var masse = new Vector2[8];
+        var masse = new Vector2[ImpostorZeilenMax];
+        int zeilen = 1;
         float maxH = 1f, maxW = 1f;
         using (var f = FileAccess.Open(BirkenPfad + "impostor.json", FileAccess.ModeFlags.Read))
         {
@@ -273,7 +306,8 @@ public static class TreeModels
                     var e = v.AsGodotDictionary();
                     int z = (int)e["zeile"]; float w = (float)e["breite_m"], h = (float)e["hoehe_m"];
                     _impostorZeile[k.AsString()] = z;
-                    if (z < 8) masse[z] = new Vector2(w, h);
+                    if (z < ImpostorZeilenMax) masse[z] = new Vector2(w, h);
+                    zeilen = Math.Max(zeilen, z + 1);
                     maxH = MathF.Max(maxH, h); maxW = MathF.Max(maxW, w);
                 }
         }
@@ -288,7 +322,7 @@ public static class TreeModels
         mat.SetShaderParameter("albedo_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_albedo.webp"));
         mat.SetShaderParameter("normal_atlas", GD.Load<Texture2D>(BirkenPfad + "impostor_normal.webp"));
         mat.SetShaderParameter("masse", masse);
-        mat.SetShaderParameter("zeilen", 8f);
+        mat.SetShaderParameter("zeilen", (float)zeilen);
         _impostorMesh.SurfaceSetMaterial(0, mat);
         return _impostorMesh;
     }
@@ -299,17 +333,24 @@ public static class TreeModels
     /// für alle Bäume ab nahM (ohne Schatten). Ferne Abschnitte: nur Impostor.
     /// </summary>
     public static Node3D BirkenHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
+        => ScanHalter(list, lod, center, nahM, BirkenNamen, true);
+
+    /// <summary>Stufe 5b: Scan-Nadelbäume eines Abschnitts (Fichte/Kiefer), wie Birken nah voll + fern Impostor, ohne Jungbirken.</summary>
+    public static Node3D NadelHalter(List<Transform3D> list, int lod, Vector3 center, float nahM)
+        => ScanHalter(list, lod, center, nahM, NadelNamen, false);
+
+    private static Node3D ScanHalter(List<Transform3D> list, int lod, Vector3 center, float nahM, string[] names, bool unterholz)
     {
         var holder = new Node3D { Position = center };
         var r = new Rng((ulong)list.Count * 31 + 7);
-        var names = BirkenNamen;
         var groups = new List<(Transform3D t, Color c)>[names.Length];
         for (int g = 0; g < names.Length; g++) groups[g] = new();
         for (int k = 0; k < list.Count; k++)
         {
             // Farbstreuung je Baum (Bild-QS S15): Helligkeit ±15 %, Laub von sattgrün bis gelbgrün (Rot +0–18 %), Blau −0–15 %
             float v = r.Range(0.85f, 1.15f), gelb = r.Range(0f, 1f);
-            var col = new Color(v * (0.94f + 0.24f * gelb * gelb), v, v * r.Range(0.85f, 1f));
+            var col = unterholz ? new Color(v * (0.94f + 0.24f * gelb * gelb), v, v * r.Range(0.85f, 1f))
+                                : new Color(v * r.Range(0.8f, 1.0f) * (0.95f + 0.1f * gelb), v * r.Range(0.92f, 1.04f), v * r.Range(0.9f, 1.12f));   // Nadeln: je Baum olivgrün bis blaugrün, kein Gelb
             int g = (int)(Math.Abs(list[k].Origin.X * 7.3f + list[k].Origin.Z * 3.1f) % names.Length);
             var t = list[k];
             t = new Transform3D(t.Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), t.Origin - center);
@@ -328,7 +369,7 @@ public static class TreeModels
                 });
             }
         // Unterholz: Jungbirken um die Bäume (je Baum 0–2, 2–6 m entfernt), nur nah, ohne Schatten, bis nahM/2
-        if (lod == 0 && list.Count > 0)
+        if (unterholz && lod == 0 && list.Count > 0)
         {
             var jung = JungbirkenNamen;
             var jg = new List<Transform3D>[jung.Length];
@@ -391,6 +432,7 @@ public static class TreeModels
         var sw = System.Diagnostics.Stopwatch.StartNew();
         foreach (var n in BirkenNamen) Birke(n);
         foreach (var n in JungbirkenNamen) Birke(n);
+        foreach (var n in NadelNamen) Birke(n);
         ImpostorMesh();
         VorwaermMs = sw.Elapsed.TotalMilliseconds;
     }
@@ -398,7 +440,7 @@ public static class TreeModels
     /// <summary>Nur für Tests: Zwischenspeicher leeren (Gegenprobe kalt).</summary>
     internal static void CacheLeerenFuerTest()
     {
-        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null;
+        _birken.Clear(); _impostorMesh = null; _impostorZeile.Clear(); _laub = null; _nadelMat.Clear();
         for (int i = 0; i < _rinde.Length; i++) _rinde[i] = null;
     }
 
@@ -411,7 +453,7 @@ public static class TreeModels
         var n = new Node3D { Name = "BaumProbe", Position = at };
         if (Birke(BirkenNamen[0]) == null) return n;
         var liste = new List<Transform3D> { new(Basis.Identity.Scaled(new Vector3(0.02f, 0.02f, 0.02f)), Vector3.Zero) };
-        foreach (var name in BirkenNamen.Concat(JungbirkenNamen))
+        foreach (var name in BirkenNamen.Concat(JungbirkenNamen).Concat(NadelNamen))
             n.AddChild(new MeshInstance3D { Mesh = Birke(name), Scale = new Vector3(0.02f, 0.02f, 0.02f), CastShadow = GeometryInstance3D.ShadowCastingSetting.On });
         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = true, Mesh = ImpostorMesh(), InstanceCount = 1 };
         mm.SetInstanceTransform(0, liste[0]); mm.SetInstanceColor(0, Colors.White); mm.SetInstanceCustomData(0, new Color(0, 0, 0, 0));

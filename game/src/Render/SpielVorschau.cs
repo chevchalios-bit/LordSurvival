@@ -208,8 +208,9 @@ public partial class SpielVorschau : Node3D
                         // wie PlaceTrees unter 95 m Höhe: 45 % Fichten (eigene Modelle, Maß 0,7), Rest Laubbäume
                         var fichten = liste.Where((t, i) => (i * 7919 + 13) % 100 < 45).ToList();
                         liste = liste.Where((t, i) => (i * 7919 + 13) % 100 >= 45).ToList();
+                        if (TerrainManager.NadelAktiv && fichten.Count > 0) AddChild(TreeModels.NadelHalter(fichten, 0, mitte, nahM));   // Stufe 5b
                         _fichtenNetze ??= new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
-                        for (int g = 0; g < 3; g++)
+                        for (int g = 0; g < 3 && !TerrainManager.NadelAktiv; g++)
                         {
                             var teil = fichten.Where((t, i) => i % 3 == g).ToList();
                             if (teil.Count == 0) continue;

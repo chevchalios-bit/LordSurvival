@@ -8,7 +8,7 @@ uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap, repeat_disa
 uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap, repeat_disable;
 uniform float ansichten = 8.0;
 uniform float zeilen = 8.0;
-uniform vec2 masse[8];            // Bildbreite/-höhe je Zeile in Modellmetern
+uniform vec2 masse[16];            // Bildbreite/-höhe je Zeile in Modellmetern
 uniform float alpha_schwelle = 0.5;
 
 varying vec2 uv0;
