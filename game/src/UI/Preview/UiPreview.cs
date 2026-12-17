@@ -222,7 +222,7 @@ public partial class UiPreview : Node
         public void Continue() => GD.Print("Menü: Weiterspielen");
         public void Resume() => Owner.CloseWindow();
         public void SaveNow() => GD.Print("Menü: speichern");
-        public void NewWorld(LordSurvival.UI.Menu.NewGameOptions o) => GD.Print($"Menü: neue Welt {o.Seed} {o.ZombieDensity}");
+        public void NewWorld(LordSurvival.UI.Menu.NewGameOptions o) => GD.Print($"Menü: neue Welt {o.Seed}");
         public void ApplySettings(LordSurvival.UI.Menu.GameSettings s) => GD.Print("Menü: Einstellungen übernommen");
         public void Quit() => Owner.GetTree().Quit();
     }

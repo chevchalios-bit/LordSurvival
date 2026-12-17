@@ -440,7 +440,6 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     void IMenuHost.SaveNow() => SaveNow(true);
     void IMenuHost.NewWorld(NewGameOptions o)
     {
-        _hud.DensityOpt.Selected = o.ZombieDensity >= 0.99f ? 0 : o.ZombieDensity >= 0.49f ? 1 : 2;
         ShowMenu(false);
         StartWorld(string.IsNullOrWhiteSpace(o.Seed) ? "LORD-16" : o.Seed.Trim(), null, o.StressTest);
     }

@@ -1958,8 +1958,7 @@ public partial class Main : Node3D
         _hud.MenuInfo.Text = $"Welt \"{seed}\" wird erzeugt …";
         ShowMenu(false); SetStatus(_hud.MenuInfo.Text);
         _quality = _hud.QualityOpt.Selected;
-        float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
-        var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
+        var cfg = new WorldConfig { Seed = seed };
         if (load?.Data != null)
         {
             cfg.Size = load.Data.WorldSize;
@@ -2028,7 +2027,7 @@ public partial class Main : Node3D
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
         _sim.OnDied += i => { MessEreignis?.Invoke("erster_zombie_tod"); _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
-        _pop = new Population(_w, _sim) { Density = density };
+        _pop = new Population(_w, _sim);
         _zr = new ZombieRenderer();
         // Zombiemodelle mit Animation (assets/zombies), sonst die eigene Gliederfigur als Ersatz
         var vat = OS.GetCmdlineUserArgs().Contains("--alte-zombies") ? null : ZombieVatSet.Load();
