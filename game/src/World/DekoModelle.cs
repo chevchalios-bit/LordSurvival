@@ -103,6 +103,7 @@ public static class DekoModelle
     /// <summary>Godot lässt bei GLB-Knoten „…-col“ das (materialose, weiße) Netz sichtbar und legt nur die Kollision an. Hier ausblenden; StaticBody und Kollision bleiben (Block-Bauer 16.12.).</summary>
     public static void KollisionsnetzeAusblenden(Node root)
     {
+        DrahtAlphaFerne(root);      // Maschendraht: Alpha-Maske bleibt in der Ferne sichtbar (A2 BB2)
         WandsetStein.Anwenden(root);      // Klinker-Wandsets: Steinwahl im Shader nach Weltposition (gleiche Aufrufstellen wie das Ausblenden)
         WandsetStein.LaibungNachbarn(root);      // Fensterbloecke: Laibungs-Slot bekommt das Material des Nachbar-Wandblocks
         // Der Godot-Import entfernt das Suffix: aus „x-col“ wird ein MeshInstance3D „x“ mit StaticBody3D-Kind. Kollisionsnetz = solches Netz, das ein sichtbares Geschwister-Netz hat.
@@ -117,6 +118,28 @@ public static class DekoModelle
             if (geschwister) mi.Visible = false;
         }
     }
+    /// <summary>Maschendraht/Geflecht (Alpha-Maske, GLB-extras alpha_ferne="alpha_to_coverage" oder Material „…draht…/…geflecht…“): Das Spiel läuft ohne MSAA (project.godot: nur FXAA, Main.cs Msaa3D aus),
+    /// Alpha-to-Coverage würde dort wie harter Scissor wirken und die dünnen Drähte in den Mips wegfressen. Daher AlphaHash (Deckung = Alphawert, Draht bleibt als Dither sichtbar, ohne Sortierfehler). Material wird einmal je Resource umgestellt.</summary>
+    public static void DrahtAlphaFerne(Node root)
+    {
+        foreach (var c in root.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)c; var mesh = mi.Mesh; if (mesh == null) continue;
+            for (int s = 0; s < mesh.GetSurfaceCount(); s++)
+                if (mesh.SurfaceGetMaterial(s) is BaseMaterial3D bm && IstDrahtMaterial(bm))
+                { bm.Transparency = BaseMaterial3D.TransparencyEnum.AlphaHash; bm.AlphaHashScale = 1.0f; bm.AlphaAntialiasingMode = BaseMaterial3D.AlphaAntiAliasing.Off; }
+        }
+    }
+    /// <summary>Alpha-Maske mit Ferne-Hinweis (extras) oder, bei alten GLB ohne extras, Scissor-Material mit „draht“/„geflecht“ im Namen.</summary>
+    internal static bool IstDrahtMaterial(BaseMaterial3D bm)
+    {
+        if (bm.Transparency != BaseMaterial3D.TransparencyEnum.AlphaScissor && bm.Transparency != BaseMaterial3D.TransparencyEnum.AlphaHash) return false;
+        if (bm.HasMeta("extras") && bm.GetMeta("extras").VariantType == Variant.Type.Dictionary)
+        { var d = bm.GetMeta("extras").AsGodotDictionary(); if (d.ContainsKey("alpha_ferne")) return true; }
+        string n = bm.ResourceName?.ToLowerInvariant() ?? "";
+        return n.Contains("draht") || n.Contains("geflecht");
+    }
+
     static bool IstKollisionsnetz(MeshInstance3D m) { foreach (var k in m.GetChildren()) if (k is StaticBody3D) return true; return false; }
 
     /// <summary>Geladene Szenen freigeben (Tests über tausende Blöcke: sonst bleiben alle Texturen im RAM).</summary>

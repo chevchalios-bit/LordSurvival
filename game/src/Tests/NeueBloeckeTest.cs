@@ -248,6 +248,52 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (errs.Count == 0 && n >= 10 && nm == 4, errs.Count == 0 ? $"{n} Tore mit Handkurbel, {nm} Kurbelmodelle" : string.Join(" | ", errs.Take(6)));
         });
+        Try("Neue Blöcke: Flügeltore/Gaskäfig/Türen – Clip „open“/„close“ hat einen Kanal für JEDEN Flügel blatt, blatt2 … und jeder Flügel trägt seine Kollision (UNGETESTET, A1 BB2)", () =>
+        {
+            var errs = new List<string>(); int n = 0, fluegel2 = 0;
+            var host = new Godot.Node3D();
+            try
+            {
+                foreach (var (id, _) in DekoModelle.Teile().OrderBy(t => t.id, StringComparer.Ordinal))
+                {
+                    if (!System.Text.RegularExpressions.Regex.IsMatch(id, "tor|gaskaefig|zaun|tuer|luke|schachtdeckel")) continue;
+                    var node = Einzeln(host, id, 0f);
+                    var ap = node?.FindChildren("*", "AnimationPlayer", true, false).OfType<Godot.AnimationPlayer>().FirstOrDefault();
+                    if (ap == null || !ap.HasAnimation("open")) continue;
+                    n++;
+                    var fl = node.FindChildren("blatt*", "Node3D", true, false).OfType<Godot.Node3D>()
+                        .Where(x => System.Text.RegularExpressions.Regex.IsMatch(x.Name.ToString(), "^blatt[0-9]*$") && x.GetChildCount() > 0 && x is not Godot.MeshInstance3D).ToList();
+                    if (fl.Count == 0) fl = node.FindChildren("blatt*", "", true, false).OfType<Godot.Node3D>().Where(x => System.Text.RegularExpressions.Regex.IsMatch(x.Name.ToString(), "^blatt[0-9]*$")).ToList();
+                    if (fl.Count == 0) { errs.Add(id + ": kein Knoten blatt*"); continue; }
+                    if (fl.Count > 1) fluegel2++;
+                    foreach (var clip in new[] { "open", "close" })
+                    {
+                        if (!ap.HasAnimation(clip)) { errs.Add($"{id}: Clip {clip} fehlt"); continue; }
+                        var an = ap.GetAnimation(clip);
+                        var spuren = new HashSet<string>();
+                        for (int i = 0; i < an.GetTrackCount(); i++) spuren.Add(an.TrackGetPath(i).ToString().Split(':')[0].Split('/').Last());
+                        foreach (var f in fl.Select(x => x.Name.ToString()).Distinct()) if (!spuren.Contains(f)) errs.Add($"{id}: Clip {clip} ohne Kanal für {f}");
+                    }
+                    foreach (var f in fl) if (f.FindChildren("*", "StaticBody3D", true, false).Count == 0 && !(f.GetParent() is Godot.Node3D pp && pp.GetChildren().OfType<Godot.StaticBody3D>().Any()))
+                        errs.Add($"{id}: Flügel {f.Name} ohne Kollision");
+                }
+            }
+            finally { host.Free(); }
+            return (errs.Count == 0, errs.Count == 0 ? $"{n} animierte Tore/Türen, davon {fluegel2} mit zweitem Flügel: alle Flügel mit Kanal und Kollision" : string.Join(" | ", errs.Take(6)));
+        });
+        Try("Maschendraht: Material mit extras alpha_ferne bzw. Scissor „draht“ wird auf AlphaHash gestellt, fremdes Scissor-Material bleibt (UNGETESTET, A2 BB2)", () =>
+        {
+            var a = new Godot.StandardMaterial3D { ResourceName = "ls_maschendraht_zink", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };
+            var b = new Godot.StandardMaterial3D { ResourceName = "laub", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };
+            var c = new Godot.StandardMaterial3D { ResourceName = "x", Transparency = Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor };
+            var ex = new Godot.Collections.Dictionary { ["alpha_ferne"] = "alpha_to_coverage" }; c.SetMeta("extras", ex);
+            var root = new Godot.Node3D(); var m = new Godot.BoxMesh();
+            foreach (var mat in new[] { a, b, c }) { var mi = new Godot.MeshInstance3D { Mesh = new Godot.BoxMesh() }; mi.Mesh.SurfaceSetMaterial(0, mat); root.AddChild(mi); }
+            DekoModelle.DrahtAlphaFerne(root);
+            bool ok = a.Transparency == Godot.BaseMaterial3D.TransparencyEnum.AlphaHash && c.Transparency == Godot.BaseMaterial3D.TransparencyEnum.AlphaHash && b.Transparency == Godot.BaseMaterial3D.TransparencyEnum.AlphaScissor;
+            root.Free();
+            return (ok, ok ? "Draht per Name und per extras auf AlphaHash, Laub unverändert" : $"a {a.Transparency}, b {b.Transparency}, c {c.Transparency}");
+        });
         Try("Neue Blöcke: Rolltore haben die Clips „open“ und „close“ (AnimationPlayer), Blatt bewegt sich zwischen Anfang und Ende", () =>
         {
             var errs = new List<string>(); int n = 0;
