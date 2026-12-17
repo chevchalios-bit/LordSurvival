@@ -358,3 +358,11 @@ Geaendert: `p41_dachrinne.py`, `p43_pfeiler_blende.py`. Nur Textur- und Geometri
 - Neue Rinnentexturen brauchen noch den Godot-Import (`.import` danach einchecken).
 
 **Pruefpunkte Tageslauf:** Rund gross aus 2/5 m: liest als Rinne? Baender ohne Flimmern, unten kein Z-Kampf mit dem Untergrund (5 mm Ueberstand); heil neben verwittert aus 5 m unterscheidbar (Rinne und Blende); Flecken nicht zu blockig oder zu bunt; Blendenfalz aus 5 m sichtbar, Stoss bei 2x1/3x1 und Ecken sauber; Dellen ohne Durchstossen von Laub/Haltern; Zeichenaufrufe Rinne rund messen.
+
+## QS-Lauf 17.12. Nacharbeit 7: Beton-Sockel beschaedigt leichter (Master v19 Kap. 04d/13d)
+
+`p49_beton_geometrie.py`: auch `beton_sockel` beschaedigt ist jetzt gezeichnet statt Hoehenfeld. Die drei Ausbrueche sind Vielecke mit 16 Ecken entlang derselben Maske wie vorher (gleiche Lage und Umrissform, groeber), dahinter ein Sohlenring und eine Mitte; 4 Zuschlagkoerner je Ausbruch, Bewehrungskreuz mit 4 statt 6 Kanten. Keine Normalmap, keine neuen Texturen, keine Fase oben (Assert bleibt). Dreiecke 3172 -> 572; nur diese eine GLB geaendert.
+`vorab_pruefung.py` (8 Sockel-GLBs): 0 Fehler, 13 Hinweise. Vorschau nur mit eigenem Software-Raster (Frontansicht), **kein Spielbild, keine Note**.
+Offen: Sohlen wirken facettierter und glatter als vorher (weniger koernig). `beton_voll` und `beton_ende` beschaedigt sind unveraendert schwer (2788 / 3174).
+
+**Pruefpunkte Tageslauf:** 1,4 m und 5 m: Ausbrueche lesen sich als Bruch, nicht als Stern/Kristall; Sockel neben `voll` beschaedigt passt im Stil; am Absatz in 25 cm Hoehe (quer durch den unteren Ausbruch) keine Luecke oder helle Kante.
