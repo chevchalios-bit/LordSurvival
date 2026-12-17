@@ -102,7 +102,7 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     WB.RAL.setdefault("taubenblau", (0.22, 0.32, 0.43))      # Pruefstelle 16.12.: Enzianblau zu satt
     WB.RAL.setdefault("gruen_verblasst", (0.27, 0.36, 0.28))   # Resedagruen wirkte mintfrisch (Pruefstelle v1)
     WB.RAL.setdefault("werkstattgelb", (0.53, 0.39, 0.12))   # verblasstes Gelb Richtung Ocker (Pruefstelle v1: noch zu satt -> dunkler)
-    WB.RAL.setdefault("maschinengrau", (0.45, 0.47, 0.46))   # Lichtgrau 7035 wirkte im Werkstattlicht weiss   # verblasstes Werkstattrot (Pruefstelle 16.12.: Feuerrot zu satt)
+    WB.RAL["maschinengrau"] = (0.28, 0.285, 0.265)   # Pruefstelle v3: 0,45 wirkte fast weiss -> Ziel sRGB ~150/150/145
     import random
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
@@ -152,10 +152,11 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
     for k in range(7):
         B.box(guss, x0 - 0.002, x0, y1 - 0.30 + k * 0.03, y1 - 0.287 + k * 0.03, 0.20, 0.34, fase=0.0)
     if schaden < 2:
-        mk = K.aufkleber_mat(name[9:30] + "_logo", "RABENMARK", (230, 228, 220), (30, 30, 32))
-        lb = 0.16 if schaden == 0 else 0.09
+        mk = K.aufkleber_mat(name[9:30] + "_logo", "RABENMARK", (176, 164, 128), (40, 36, 30))   # vergilbt (Pruefstelle v3)
+        lb = 0.10 if schaden == 0 else 0.07
+        dx = r.uniform(-0.05, 0.02); dz = r.uniform(-0.05, 0.02)   # Lage je Variante leicht anders
         # Logo auf der schraegen Front (Front von z 0,22 bis 0,62 senkrecht bei y0)
-        o = B.box(mk, x1 - 0.07 - lb, x1 - 0.07, y0 - 0.0015, y0, 0.53, 0.57, fase=0.0); K.flaeche_uv(o, 0, 2)
+        o = B.box(mk, x1 - 0.07 - lb + dx, x1 - 0.07 + dx, y0 - 0.0015, y0, 0.535 + dz, 0.56 + dz, fase=0.0); K.flaeche_uv(o, 0, 2)
     wd = K.aufkleber_mat("warn_quetsch", "! QUETSCH-\nGEFAHR", (240, 190, 30), (20, 20, 20))
     o = B.box(wd, x0 + 0.06, x0 + 0.14, y0 - 0.0015, y0, 0.45, 0.50, fase=0.0); K.flaeche_uv(o, 0, 2)
     ts = K.aufkleber_mat("typenschild_rm", "TYP RM-24\n400 V 1,1 kW", (190, 192, 195), (25, 25, 28))
