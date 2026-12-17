@@ -141213,6 +141213,1107 @@
     "Poly Haven CC0 blue_metal_plate, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
    ],
    "zustand_info": "Feld eingedrueckt, Staebe gebrochen, Pfosten schief zur Zellmitte"
+  },
+  "ls_block_zaun_holz_ecke_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.592,
+    0.989,
+    0.58
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.196,
+    0.989,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.163,
+    0.989,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.178,
+    0.989,
+    0.16
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.178,
+    0.991,
+    0.14
+   ],
+   "unterkante_y": 0.014,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_ecke_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.592,
+    0.989,
+    0.58
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.695,
+    0.989,
+    0.603
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.599,
+    0.989,
+    0.58
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.64,
+    1.008,
+    0.603
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_ecke_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.01,
+    0.989,
+    1.01
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.017,
+    0.989,
+    1.0
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ecke_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ecke_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.02,
+    1.01,
+    1.01
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ecke",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_ende_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.167
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.015,
+    0.991,
+    0.152
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.99,
+    0.166
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.151
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.011,
+    0.991,
+    0.362
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_ende_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.167
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.007,
+    0.989,
+    0.192
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.003,
+    0.975,
+    0.396
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_ende_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.175
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.193
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.006,
+    0.989,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_ende_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_ende_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.998,
+    1.0,
+    0.374
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "ende",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_gerade_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.155
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.187
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.158
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.984,
+    0.337
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_gerade_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.155
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.194
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.991,
+    0.191
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    0.997,
+    0.992,
+    0.344
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
+  },
+  "ls_block_zaun_holz_gerade_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.191
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "heil",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.989,
+    0.199
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.007,
+    0.993,
+    0.143
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ]
+  },
+  "ls_block_zaun_holz_gerade_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zaun_holz_alt/ls_block_zaun_holz_gerade_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.001,
+    0.996,
+    0.377
+   ],
+   "unterkante_y": 0.0,
+   "funktion": "statisch",
+   "form": "gerade",
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.0,
+    0.99,
+    0.145
+   ],
+   "textur_quelle": "fab-angeglichen:weathered_planks (alte Lattentextur unbelegt, Ton/Kontrast aus altem Spielbild 108/102/89), cc0:stahl_verzinkt_rostadern",
+   "quellen": [
+    "Poly Haven CC0 weathered_planks, rusty_metal_02; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "zustand_info": "zur Zellmitte gedrueckt, Pfosten schief, viele Latten fehlen oder sind abgebrochen"
   }
  }
 }
