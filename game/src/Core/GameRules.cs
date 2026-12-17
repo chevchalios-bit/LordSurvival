@@ -46,7 +46,7 @@ public static class GameRules
     private static readonly Dictionary<string, float> _values = new();
 
     // Vorab gerechnete Faktoren für heiße Pfade (1 = Standard).
-    public static bool StaminaLikeModel = true, DeathLikeModel = true;
+    public static bool SlideCosts = true, StaminaLikeModel = true, DeathLikeModel = true;
     public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, DamageGiven = 1f, DamageTaken = 1f, DifficultyTaken = 1f, InfectionRate = 1f, RespawnHealth = 60f;
 
     private static Doc Load()
@@ -120,7 +120,7 @@ public static class GameRules
         HungerRate = Get("hunger_faktor") / 100f;
         ThirstRate = Get("durst_faktor") / 100f;
         DamageGiven = Get("spielerschaden_gegeben") / 100f;
-        StaminaLikeModel = Get("ausdauer_wie_vorbild") > 0f; DeathLikeModel = Get("tod_wie_vorbild") > 0f;
+        SlideCosts = Get("rutschen_kosten") > 0f; StaminaLikeModel = Get("ausdauer_wie_vorbild") > 0f; DeathLikeModel = Get("tod_wie_vorbild") > 0f;
         DifficultyTaken = DifficultyTakenTable[Math.Clamp((int)Get("schwierigkeit") - 1, 0, 5)];
         DamageTaken = Get("spielerschaden_erhalten") / 100f;
         InfectionRate = Get("infektion_faktor") / 100f;

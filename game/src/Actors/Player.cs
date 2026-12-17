@@ -257,7 +257,7 @@ public partial class Player : CharacterBody3D
         if (!onFloor) _sprinting = _sprinting && Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten"));
 
         // Rutschen aus dem Sprint
-        if (crouchKey && Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken")) && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
+        if (crouchKey && Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken")) && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0 && SlideAllowed(_slidePause) && (_slidePause = SlideCost(Surv)) >= 0f)
         {
             _slideT = 0.85f; _slideDir = new Vector3(Velocity.X, 0, Velocity.Z).Normalized();
             Noise(9f, 0.6f);
@@ -268,6 +268,7 @@ public partial class Player : CharacterBody3D
         float speed = _crouch ? CrouchSpeed : _sprinting ? SprintSpeed : WalkSpeed;
         speed *= 1f - 0.55f * enc;
         _sprintT = _sprinting ? _sprintT + dt : 0f;
+        if (_slidePause > 0f && _slideT <= 0f) _slidePause = MathF.Max(0f, _slidePause - dt);
         if (_sprinting && GameRules.Get("sprint_momentum") > 0f) speed *= MomentumFactor(_sprintT);
         if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
@@ -811,7 +812,11 @@ public partial class Player : CharacterBody3D
     /// <summary>Lauftempo in m/s (Game Designer R-S1, 7.12. mit Animations-Regie): Ducken 1,3 (vorher 2,2; Schleichen soll sich lohnen), Gehen 4,4, Sprint 7,2.</summary>
     /// <summary>Sprint-Schwung (LordParkour): Tempofaktor 1 → 1,12 linear über 1,5 s ununterbrochenen Sprint.</summary>
     public static float MomentumFactor(float sprintSeconds) => 1f + 0.12f * Math.Clamp(sprintSeconds / 1.5f, 0f, 1f);
-    private float _sprintT;
+    private float _sprintT, _slidePause;
+    /// <summary>Rutschen (LordParkour): 1,2 s Pause, 10 Ausdauer. Ohne den Schalter immer erlaubt und gratis.</summary>
+    public static bool SlideAllowed(float pause) => !GameRules.SlideCosts || pause <= 0f;
+    public const float SlidePauseSeconds = 1.2f;
+    private static float SlideCost(Survival s) { if (!GameRules.SlideCosts) return 0f; return s.UseStamina(10f) ? SlidePauseSeconds : -1f; }
     public const float CrouchSpeed = 1.3f, WalkSpeed = 4.4f, SprintSpeed = 7.2f;
 
     public void Use(string id)

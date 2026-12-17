@@ -408,6 +408,16 @@
    "wirkt_auf": "Survival.ApplyRespawn"
   },
   {
+   "schluessel": "rutschen_kosten",
+   "name": "Rutschen kostet Ausdauer (10) und hat 1,2 s Pause",
+   "kategorie": "Spieler",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "Lords Mod LordParkour (Slide)",
+   "eingebaut": true,
+   "wirkt_auf": "Player Rutschen (Player.SlideAllowed)"
+  },
+  {
    "schluessel": "sprint_momentum",
    "name": "Sprint-Schwung (bis +12 % Tempo nach 1,5 s)",
    "kategorie": "Spieler",
