@@ -210,6 +210,8 @@ public sealed class WorldConfig
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
     public const string GeneratorVersion = "ls-gen-3.0";
+    /// <summary>Generator für neu begonnene Spielerwelten (Lord 17.12.: ls-gen-3.3 = Hangbegrenzung, enthält 3.1 POI-Arten und 3.2 Weltrand). Tests ohne Angabe bleiben bei GeneratorVersion.</summary>
+    public const string PlayerGeneratorVersion = "ls-gen-3.3";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
     public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2", "ls-gen-3.3" };   // 3.3: Hangbegrenzung (Landscape.SlopeLimit, Lord 17.12.); 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)

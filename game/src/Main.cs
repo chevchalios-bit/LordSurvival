@@ -1959,7 +1959,7 @@ public partial class Main : Node3D
         ShowMenu(false); SetStatus(_hud.MenuInfo.Text);
         _quality = _hud.QualityOpt.Selected;
         float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
-        var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
+        var cfg = new WorldConfig { Seed = seed, ZombieDensity = density, Generator = WorldConfig.PlayerGeneratorVersion };   // neue Spielerwelten: ls-gen-3.3 (Hangbegrenzung, Lord 17.12.); Tests und alte Stände behalten ihren Generator
         if (load?.Data != null)
         {
             cfg.Size = load.Data.WorldSize;

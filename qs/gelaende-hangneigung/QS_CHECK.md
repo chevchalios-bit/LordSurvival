@@ -20,4 +20,4 @@ Ohne Weltrand (ls-gen-3.0): LORD-16 83,9°, C3 84,9°. Stimmigkeitsprüfung Flü
 ## P Leistung: Weltberechnung einmalig ca. 4–5,5 s statt 1,1–1,4 s je Welt (Landscape allein, ein Kern). Kein Laufzeit-Einfluss pro Bild. Nicht im Release-Build gemessen.
 ## V (Verifikation) NICHT gelaufen: Godot-Projekt und volle Suite (Cloud ohne Godot). Gelaufen: .NET-Harness mit `Landscape.cs` allein (Zahlen oben). Offen: volle Suite + `-- --smoke` am PC/Code-QS; Messung der endgültigen Welthöhe (2-m-Feld inkl. Straßen, Flussbetten, Rauschen) im Spiel; Spielbilder vorher/nachher (7-Days-Vergleich).
 ## Hinweis
-`WorldConfig.GeneratorVersion` bleibt 3.0 (Spielerwelten). Damit Lords Welten die Hangbegrenzung bekommen, muss der Standard angehoben werden; 3.3 enthält dann auch 3.1 (POI-Arten) und 3.2 (Weltrand). Das entscheidet Lord.
+Lord 17.12. 11:35 „Ja“: neue Spielerwelten nutzen `WorldConfig.PlayerGeneratorVersion` = ls-gen-3.3 (Main, neues Spiel). `GeneratorVersion` bleibt 3.0 als Standard für Tests und Werkzeuge, alte Stände behalten ihren Generator. 3.3 enthält 3.1 (POI-Arten) und 3.2 (Weltrand). Nicht mit Godot gelaufen.
