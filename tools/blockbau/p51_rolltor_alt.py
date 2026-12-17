@@ -37,16 +37,16 @@ def laeufer_set():
     Image.fromarray(np.clip(og, 0, 255).astype(np.uint8)).save(fg % "arm", quality=92); nm.save(fg % "nor_gl", quality=92)
     st = np.zeros((H, W), np.float32)
     for i in range(n):
-        if rng.random() < 0.45: continue                                           # nicht jede Fuge laeuft
+        if rng.random() < 0.5: continue                                           # nicht jede Fuge laeuft
         r0 = ((-(i / n + ph)) % 1.0) * H
         for _ in range(int(rng.integers(1, 3))):
-            xc = rng.uniform(0, W); bw = rng.uniform(10.0, 22.0); L = rng.uniform(0.6, 3.5) * H / n
+            xc = rng.uniform(0, W); bw = rng.uniform(6.0, 12.0); L = rng.uniform(2.0, 6.0) * H / n   # lange senkrechte Laeufer, nicht Punkte
             dy = (ys - r0) % H
             dx = np.minimum(np.abs(xs - xc), W - np.abs(xs - xc))
-            br = bw * (1 + 0.6 * np.clip(dy / L, 0, 1))                              # nach unten breiter und blasser
-            st += np.exp(-dx ** 2 / (2 * br ** 2)) * np.clip(1 - dy / L, 0, 1) ** 1.6 * (dy < L) * rng.uniform(0.35, 0.7)
-    st = np.asarray(Image.fromarray((np.clip(st, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
-    al2 = ag * (1 - 0.75 * st[..., None]) + np.array((104, 58, 30), np.float32) * 0.75 * st[..., None]
+            br = bw * (1 + 0.8 * np.clip(dy / L, 0, 1))                              # nach unten breiter und blasser
+            st += np.exp(-dx ** 2 / (2 * br ** 2)) * np.clip(1 - dy / L, 0, 1) ** 1.6 * (dy < L) * rng.uniform(0.75, 1.0)
+    st = np.asarray(Image.fromarray((np.clip(st, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255
+    al2 = ag * (1 - 0.92 * st[..., None]) + np.array((150, 82, 38), np.float32) * 0.92 * st[..., None]   # Pruefstelle 17.12.: doppelt so kraeftig, heller als Grund
     Image.fromarray(np.clip(al2, 0, 255).astype(np.uint8)).save(fl % "diff", quality=92)
     o2 = og.copy(); o2[..., 1] = np.clip(o2[..., 1] + 60 * st, 0, 255); o2[..., 2] = o2[..., 2] * (1 - 0.6 * st)
     Image.fromarray(o2.astype(np.uint8)).save(fl % "arm", quality=92); nm.save(fl % "nor_gl", quality=92)
