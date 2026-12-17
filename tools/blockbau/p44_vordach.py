@@ -336,6 +336,11 @@ def baue_vordach(k, deck, ecke):
                 rohr(R, alu, (x + dx, 0.95 - l, 0.14), (x + dx * 1.6, 0.90 - l, 0.24), 0.018, 6)
         xr = (-hw, hw) if ecke else (-hw, -0.5)
         cols = [("box", (-hw, hw, 0.92, 1.06, -0.02, 0.10)), ("box", (xr[0], xr[1], 0.40, 0.95, 0.0, 0.62))]
+    if deck == "glas":                                      # Wandebene z = 0: nichts ragt in die Wandzelle, Ankerplatten liegen buendig an
+        for d in R.prims.values():
+            for i, p in enumerate(d["P"]):
+                if p[2] < 0.0: d["P"][i] = np.array([p[0], p[1], 0.0])
+        cols = [(a, (x0, x1, y0, y1, max(z0, 0.0), z1)) for a, (x0, x1, y0, y1, z0, z1) in cols]
     R.cols = cols
     return Teil(R)
 

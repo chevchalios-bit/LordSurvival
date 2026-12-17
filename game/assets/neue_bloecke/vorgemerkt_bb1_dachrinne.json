@@ -327,7 +327,7 @@
   "ls_block_dachrinne_halbrund_aussenecke_1x1_zerstoert": {
    "masse_m": [
     0.682,
-    0.191,
+    0.193,
     0.682
    ],
    "zustand": "zerstoert",
@@ -363,7 +363,7 @@
   "ls_block_dachrinne_halbrund_innenecke_1x1_beschaedigt": {
    "masse_m": [
     0.494,
-    0.171,
+    0.17,
     0.494
    ],
    "zustand": "beschaedigt",
@@ -375,7 +375,7 @@
   "ls_block_dachrinne_halbrund_innenecke_1x1_zerstoert": {
    "masse_m": [
     0.494,
-    0.191,
+    0.19,
     0.494
    ],
    "zustand": "zerstoert",
@@ -519,7 +519,7 @@
   "ls_block_dachrinne_kasten_bestand_ecke_1x1_zerstoert": {
    "masse_m": [
     1.003,
-    0.185,
+    0.184,
     1.003
    ],
    "zustand": "zerstoert",
@@ -664,7 +664,7 @@
    "masse_m": [
     1.002,
     0.503,
-    1.0
+    1.001
    ],
    "zustand": "zerstoert",
    "variante": "dachrinne_rund_bestand_gross",

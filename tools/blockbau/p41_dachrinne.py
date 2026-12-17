@@ -15,6 +15,7 @@ import cc0mat as C
 UP = np.array([0.0, 1.0, 0.0])
 STUFE = {"heil": 0, "verwittert": 1, "beschaedigt": 2, "zerstoert": 3}
 _M = {}
+LEICHT = False      # Stuecke mit Rinne: sparsame Netze (LOD0 hoechstens ca. 8000 Dreiecke je Meter); Fallrohre bleiben unveraendert
 QUELLE = "fab-angeglichen:Metal027 (ambientCG CC0); cc0:Ground110 (Schlamm); Halter/Laub eigen"
 
 
@@ -357,7 +358,7 @@ def sediment_mat():
 def sediment(m, R, boden_y, halb, frei=(), dick=0.0045, seed=5):
     """Sedimentkoerper mit Hoehe: gewoelbt, unregelmaessig, am Blech hochgezogen; Raender tauchen ins Blech (organische Kontur)."""
     rng = np.random.default_rng(seed)
-    S = np.linspace(0.008, R.L - 0.008, max(4, int(R.L / 0.009))); F = np.linspace(-1, 1, 13)
+    S = np.linspace(0.008, R.L - 0.008, max(4, int(R.L / 0.022))); F = np.linspace(-1, 1, 9)
     nz = lambda z: _wert(rng, len(S), len(F), R.L, 2 * halb, z)
     n1 = nz(0.17); n2 = nz(0.05); n3 = nz(0.022)
     P = np.zeros((len(F), len(S), 3))
@@ -528,7 +529,8 @@ class Rinne:
             P = np.array([[self.p(s, *q) for q in aus], [self.p(s, *q) for q in inn]])
             netz(m, mat, P, [[(b, 0) for b in bog], [(b, self.t) for b in bog]], np.tile(t_ * vz, (2, len(pr), 1)))
 
-    def wulst(self, m, mat, d, y, r, segs=32, schritt=0.07, loch=None, uvf=None, extra=()):
+    def wulst(self, m, mat, d, y, r, segs=None, schritt=0.07, loch=None, uvf=None, extra=()):
+        segs = segs or max(6, min(12, int(round(r * 2000))))      # 12 mm Wulst = 12 Segmente, Falze = 6
         for k in range(len(self.lang)):
             S = self.stationen(k, schritt, extra)
             ang = np.linspace(0, 2 * math.pi, segs + 1)
@@ -581,6 +583,7 @@ def rohr(m, mat, pfad, r, t, form=gleich, segs=32, schnitt0=None, schnitt1=None,
 
 def drehkoerper(m, mat, x, z, ringe, segs=32, form=gleich):
     """Mantel aus Ringen [(y, r)] um die senkrechte Achse (x, z); weiche Uebergaenge glatt, harte Kante erst ab 50 Grad Knick."""
+    if LEICHT: segs = min(segs, 16)
     ang = np.linspace(0, 2 * math.pi, segs + 1)
     Y = np.array(ringe, float)
     e = np.diff(Y, axis=0); ns = np.stack([-e[:, 1], e[:, 0]], 1)          # (radial, hoch) = (dy, -dr)
@@ -671,16 +674,18 @@ def kiste(m, mat, x0, x1, y0, y1, z0, z1, ch=0.0, form=gleich):
 
 def schraube(m, st, a, b, r=0.0052):
     a = np.array(a, float); b = np.array(b, float); d = b - a
-    m.tube(gummi(), a, a + d * 0.35, r * 1.2, segs=32, col=False)
-    m.tube(zink(st), a + d * 0.35, b, r, segs=32, col=False)
+    n = 8 if LEICHT else 32
+    m.tube(gummi(), a, a + d * 0.35, r * 1.2, segs=n, col=False)
+    m.tube(zink(st), a + d * 0.35, b, r, segs=n, col=False)
 
 
 def niet(m, st, ort, normal, r=0.0055, form=gleich):
     """Halbrunder Nietkopf mit Unterlegrand auf der Flaeche (normal zeigt vom Blech weg)."""
     nn = np.array(normal, float); nn /= np.linalg.norm(nn)
     u = np.cross(nn, (0.31, 0.57, 0.76)); u /= np.linalg.norm(u); v = np.cross(nn, u)
-    ang = np.linspace(0, 2 * math.pi, 33)
+    ang = np.linspace(0, 2 * math.pi, 11 if LEICHT else 33)
     lagen = [(1.3, 0.0), (1.25, 0.14), (1.0, 0.16), (0.93, 0.34), (0.76, 0.5), (0.53, 0.62), (0.27, 0.69), (0.02, 0.71)]
+    if LEICHT: lagen = [(1.3, 0.0), (1.0, 0.16), (0.82, 0.45), (0.45, 0.65), (0.02, 0.71)]
     P = np.array([[form(np.array(ort, float) + nn * r * h + (u * math.cos(a) + v * math.sin(a)) * r * q) for a in ang] for q, h in lagen])
     A = np.array([[nn + (u * math.cos(a) + v * math.sin(a)) * (q * 0.8) for a in ang] for q, h in lagen])
     netz(m, C.flach((104, 110, 108), "ls_niet_verzinkt", 0.45, 0.8, n=8), P, [[(a * r, q * r) for a in ang] for q, h in lagen], A)
@@ -691,11 +696,12 @@ def blatt(m, rng, ort, gr, grund=None):
     mat = laub(); feld = int(rng.integers(0, 4)); w = rng.uniform(0, 2 * math.pi)
     a = np.array([math.cos(w), rng.uniform(-0.12, 0.12), math.sin(w)]); b = np.array([-math.sin(w), rng.uniform(-0.12, 0.12), math.cos(w)])
     mitte = np.array(ort, float); hoch = rng.uniform(0.15, 0.5)
-    G = (-1.0, -0.45, 0.15, 0.7, 1.0)
-    P = np.array([[mitte + a * x * gr * 1.1 + b * y * gr * 1.1 + UP * (gr * hoch * (y * y + 0.5 * x * x * x * x)) for x in G] for y in (-0.62, -0.25, 0.0, 0.25, 0.62)])
+    G = (-1.0, 0.15, 1.0) if LEICHT else (-1.0, -0.45, 0.15, 0.7, 1.0)
+    H = (-0.62, 0.0, 0.62) if LEICHT else (-0.62, -0.25, 0.0, 0.25, 0.62)
+    P = np.array([[mitte + a * x * gr * 1.1 + b * y * gr * 1.1 + UP * (gr * hoch * (y * y + 0.5 * x * x * x * x)) for x in G] for y in H])
     if grund:                                                    # Blatt liegt auf dem Rinnenboden, sticht nicht durch das Blech
         for q in P.reshape(-1, 3): q[1] = max(q[1], grund(q))
-    netz(m, mat, P, [[((feld + 0.5 + 0.5 * x) / 4.0, 0.5 + 0.5 * y / 0.62) for x in G] for y in (-0.62, -0.25, 0.0, 0.25, 0.62)], np.tile(UP, (5, 5, 1)))
+    netz(m, mat, P, [[((feld + 0.5 + 0.5 * x) / 4.0, 0.5 + 0.5 * y / 0.62) for x in G] for y in H], np.tile(UP, (len(H), len(G), 1)))
 
 
 def dellen(rng, zst, orte, radius):
@@ -776,50 +782,62 @@ def rinnenform(k, R, st, tief, ydn, halb, anz=2, knick=None, stufe=None):
 
 
 def schadensstellen(R, st, yoben, yunten, breite):
-    """Risse an der Vorderseite: (s, halbe Oeffnung oben, y unten, y oben). Liefert die Zusatzstationen fuer das Netz."""
-    R.risse = []
+    """Risse an der Vorderseite: (s, halbe Oeffnung oben, y unten, y oben). Der Riss selbst ist nur eine Karte (risskarten);
+    Zusatzstationen bekommen allein der Knick und die Luecke im Vorderwulst."""
+    R.risse = []; R.wulststellen = []
     if st < 2: return []
     l = R.lang[0]
     for anteil, br, tief in ([(0.7, 1.0, 0.62)] if st == 2 else [(0.7, 1.6, 0.92), (0.2, 1.0, 0.6)]):
         R.risse.append((l * anteil, breite * br, yoben - (yoben - yunten) * tief, yoben))
-    extra = list(R.knick)
-    for s, br, _, _ in R.risse: extra += [float(v) for v in s + np.linspace(-br - 0.014, br + 0.014, max(11, int(br / 0.0055)))]
-    return extra
+    R.wulststellen = list(R.knick) + [float(s + v * br * 0.9) for s, br, _, _ in R.risse for v in (-1.0, 1.0)]
+    return list(R.knick)
 
 
 def _zack(y):
     return 0.007 * math.sin(y * 190.0) + 0.004 * math.sin(y * 431.0 + 1.3)
 
 
-def im_riss(R, s, q):
-    """True, wenn die Profilstelle (d, y) bei s im Riss liegt (nur Vorderseite)."""
-    for s0, br, ya, yb in R.risse:
-        if q[0] > 0.012 and q[1] > ya and abs(s - s0 - _zack(q[1])) < br * min((q[1] - ya) / (yb - ya), 1.0): return True
-    return False
+def riss_mat():
+    """Gezackter V-Riss (oben offen, unten Haarriss): Albedo mit Maske, Normal-Map mit eingedruecktem Spalt und aufgebogenen Lippen."""
+    if "riss" not in _M:
+        W, H = 128, 256; rng = np.random.default_rng(71)
+        x, v = np.meshgrid((np.arange(W) + 0.5) / W * 2 - 1, (np.arange(H) + 0.5) / H)
+        r1 = _wert(rng, W, H, 1.0, 2.0, 0.12); r2 = _wert(rng, W, H, 1.0, 2.0, 0.045); r3 = _wert(rng, W, H, 1.0, 2.0, 0.02)
+        g = _wert(rng, 1, H, 1.0, 1.0, 0.09)[:, 0]; k = _wert(rng, 1, H, 1.0, 1.0, 0.03)[:, 0]
+        mitte = (0.55 * (g - 0.5) + 0.28 * (k - 0.5))[:, None]
+        halb = 0.46 * np.clip(1 - v / 0.8, 0, 1) ** 0.9 + 0.035 * np.clip((0.99 - v) * 6, 0, 1)
+        ab = np.abs(x - mitte) - halb + 0.10 * (r2 - 0.5) + 0.07 * (r3 - 0.5)              # < 0 = Spalt
+        saum = 0.07 + 0.22 * r1 * np.clip(1 - v * 0.6, 0, 1)
+        spalt = ab < 0; drin = ab < saum
+        t = np.clip(ab / saum, 0, 1)[..., None]
+        a = np.array((104, 62, 36), np.float32) * (1 - t) + np.array((100, 90, 74), np.float32) * t
+        a = a * (1 + 0.5 * (r3 - 0.5))[..., None]
+        a = _misch(a, spalt.astype(float), (16, 11, 8))
+        hoehe = np.where(spalt, -1.0, np.clip(1 - ab / saum, 0, 1) * 0.8)
+        for _ in range(3): hoehe = (hoehe + np.roll(hoehe, 1, 0) + np.roll(hoehe, -1, 0) + np.roll(hoehe, 1, 1) + np.roll(hoehe, -1, 1)) / 5
+        gx = np.roll(hoehe, -1, 1) - np.roll(hoehe, 1, 1); gy = np.roll(hoehe, -1, 0) - np.roll(hoehe, 1, 0)
+        nrm = np.dstack([np.clip(128 - gx * 340, 0, 255), np.clip(128 + gy * 340, 0, 255), np.full((H, W), 255.0)])
+        orm = np.zeros((8, 8, 3), np.float32) + (255, 225, 20)
+        _M["riss"] = Mat("ls_rissbild", "rissbild", custom=(_png(np.dstack([a, drin * 255.0])), _jpg(nrm, q=90), _jpg(orm)), metal=1.0, rough=1.0, uv=1.0, alpha="mask")
+    return _M["riss"]
 
 
-def risskanten(m, R, profil, t):
-    """Dunkle, rostige Risskanten auf der Aussenhaut und ein feiner Haarriss weiter nach unten (deckend)."""
+def risskarten(m, R, profil, t):
+    """Risse als eine Karte je Riss (48 Dreiecke), dem verformten Blech nachgefuehrt."""
     if not R.risse: return
-    mat = C.flach((34, 20, 12), "ls_risskante", 0.9, 0.0, n=8)
     pr = np.array(profil, float); vorn = pr[pr[:, 0] > 0.012]
     if len(vorn) < 2: return
     if vorn[0, 1] > vorn[-1, 1]: vorn = vorn[::-1]
     d_von_y = lambda y: float(np.interp(y, vorn[:, 1], vorn[:, 0]))
     for s0, br, ya, yb in R.risse:
-        ys = np.linspace(max(ya - 0.018, vorn[0, 1]), yb, 17)
-        for seite in (-1, 1):
-            reihen = []
-            for aussen in (0.0, 0.0065):
-                zeile = []
-                for y in ys:
-                    w = br * min(max((y - ya) / (yb - ya), 0.0), 1.0)
-                    d = d_von_y(y); dy = d_von_y(y + 0.002) - d_von_y(y - 0.002)
-                    n = np.array([0.004, -dy]); n = n / np.linalg.norm(n)           # Aussennormale im Querschnitt
-                    zeile.append(R.p(s0 + _zack(y) + seite * (w + aussen), d + n[0] * (t / 2 + 0.0012), y + n[1] * (t / 2 + 0.0012)))
-                reihen.append(zeile)
-            A = np.array([[R.seite(s0)[1]] * len(ys)] * 2)
-            netz(m, mat, reihen, [[(y, j * 0.01) for y in ys] for j in range(2)], A)
+        ys = np.linspace(yb - 0.0015, max(ya - 0.018, vorn[0, 1]), 7); xs = np.linspace(-1, 1, 5)
+        P = []
+        for y in ys:
+            d = d_von_y(y); dy = d_von_y(y + 0.002) - d_von_y(y - 0.002)
+            n = np.array([0.004, -dy]); n = n / np.linalg.norm(n)                   # Aussennormale im Querschnitt
+            P.append([R.p(min(max(s0 + br * 1.5 * x, 0.004), R.L - 0.004), d + n[0] * (t / 2 + 0.0013), y + n[1] * (t / 2 + 0.0013)) for x in xs])
+        A = np.array([[R.seite(s0)[1]] * len(xs)] * len(ys))
+        netz(m, riss_mat(), P, [[((x + 1) / 2, j / (len(ys) - 1)) for x in xs] for j in range(len(ys))], A)
 
 
 def rostplacke_mat():
@@ -861,7 +879,7 @@ def rostplacken(k, m, R, st, profil, t, gr):
         rs = gr * lg * (1.0 if st == 2 else 1.2); rb = min((b1 - b0) * 0.34, gr * br * (1.0 if st == 2 else 1.2))
         bm = b0 + max((b1 - b0) * hoch, rb * 0.7)
         feld = int(k.rng.integers(0, 4)); spiegel = 1 if k.rng.random() < 0.5 else -1
-        xs = np.linspace(-1, 1, max(5, int(2 * rs / 0.012) + 1)); ys = np.linspace(-1, 1, 5)
+        xs = np.linspace(-1, 1, max(4, int(2 * rs / 0.022) + 1)); ys = np.linspace(-1, 1, 5)
         P, UV = [], []
         for j, fy in enumerate(ys):
             zeile, uz = [], []
@@ -873,7 +891,7 @@ def rostplacken(k, m, R, st, profil, t, gr):
                 n = np.array([dy, -dd]); n = n / max(np.linalg.norm(n), 1e-9)
                 if n[0] < 0: n = -n
                 q = (d + n[0] * (t / 2 + 0.0009), y + n[1] * (t / 2 + 0.0009))
-                zeile.append(R.p(s, *q) if not im_riss(R, s, q) else R.p(s, q[0] - 0.004, q[1]))
+                zeile.append(R.p(s, *q))
                 uz.append(((feld % 2 + 0.5 + 0.49 * fx * spiegel) / 2, (feld // 2 + 0.5 + 0.49 * fy) / 2))
             P.append(zeile); UV.append(uz)
         A = np.array([[R.seite(s0)[1]] * len(xs)] * len(ys))
@@ -883,10 +901,10 @@ def rostplacken(k, m, R, st, profil, t, gr):
 def lochfunktion(k, R, st, mitte_d, mitte_y, extra=None):
     """Loecher: Ablaufbohrung (extra) und bei zerstoert ein ausgerissenes Rostloch."""
     s0 = R.L * k.rng.uniform(0.55, 0.75); ph = k.rng.uniform(0, 6)
+    R.lochstellen = [float(v) for v in np.linspace(s0 - 0.1, s0 + 0.1, 9)] if st == 3 else []
 
     def f(s, q):
         if extra and extra(s, q): return True
-        if im_riss(R, s, q): return True
         if st != 3: return False
         ds = (s - s0) / 0.1; dd = math.hypot(q[0] - mitte_d, q[1] - mitte_y) / 0.065
         return math.hypot(ds, dd) < 0.8 + 0.35 * math.sin(7 * math.atan2(dd, ds) + ph)
@@ -901,7 +919,7 @@ def halter_rund(m, R, st, s, kaputt=False):
     if kaputt: absack = -UP * 0.006
 
     def welt(q, d, y): return R.form(basis + laengs * q + seite * d + UP * y) + absack
-    th = np.linspace(0, math.pi * (0.62 if kaputt else 1.0), 33)
+    th = np.linspace(0, math.pi * (0.62 if kaputt else 1.0), 17)
     lagen = [(0.076, -0.018), (0.0806, -0.018), (0.082, -0.0166), (0.082, 0.0166), (0.0806, 0.018), (0.076, 0.018), (0.076, -0.018)]      # Flachstahl mit 1,4-mm-Fase
     for (r0, q0), (r1, q1) in zip(lagen, lagen[1:]):
         P = np.array([[welt(q, -r * math.cos(a), 0.467 - r * math.sin(a)) for a in th] for r, q in ((r0, q0), (r1, q1))])
@@ -953,11 +971,11 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
         lf = lambda s, q: math.hypot(s - sa, q[0]) < 0.043 and q[1] < 0.43
     off = 0.215 - halter_s[0]                                   # Laeufer der Textur sitzen an den Haltern
     fein = schadensstellen(R, st, 0.468, 0.394, 0.022)
-    extra = extra + fein
-    R.schale(m, zm, profil, schritt=0.06 if ablauf is None else 0.09, extra=extra, loch=lochfunktion(k, R, st, 0.045, 0.415, lf), flaechen=(flaeche("aussen", st), flaeche("innen", st), off))
+    loch = lochfunktion(k, R, st, 0.045, 0.415, lf)
+    R.schale(m, zm, profil, schritt=0.06 if ablauf is None else 0.09, extra=extra + fein + R.lochstellen, loch=loch, flaechen=(flaeche("aussen", st), flaeche("innen", st), off))
     R.schale(KOL, kmat(), profil[::3], schritt=0.25)
-    R.wulst(m, flaeche("wulst", st), 0.071, 0.468, 0.006, uvf=lambda s, a: (s + off, a / (2 * math.pi)), extra=fein, loch=bruch_wulst(R))   # Vorderwulst
-    risskanten(m, R, profil, 0.0033)
+    R.wulst(m, flaeche("wulst", st), 0.071, 0.468, 0.006, uvf=lambda s, a: (s + off, a / (2 * math.pi)), extra=R.wulststellen, loch=bruch_wulst(R))   # Vorderwulst
+    risskarten(m, R, profil, 0.0033)
     rostplacken(k, m, R, st, profil, 0.0033, 0.062)
     R.wulst(m, zm, -0.0718, 0.4785, 0.0033, extra=fein)          # hinterer Wasserfalz
     R.wulst(m, zm, -0.0732, 0.470, 0.0022, extra=fein)
@@ -969,12 +987,12 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
     if not st: sediment(m, R, boden, 0.05, frei=frei, seed=int(k.rng.integers(1, 1 << 30)))
     if ende:                                                     # Endboden mit Boerdelrand
         x1 = achse[-1][0]; zc = achse[-1][2]
-        ring = [R.p(R.L, -0.0745 * math.cos(a), 0.4668 - 0.0745 * math.sin(a)) for a in np.linspace(0, math.pi, 33)]
+        ring = [R.p(R.L, -0.0745 * math.cos(a), 0.4668 - 0.0745 * math.sin(a)) for a in np.linspace(0, math.pi, 17)]
         c = R.p(R.L, 0, 0.45)
         for dx, hint in ((0.0, (1, 0, 0)), (-0.002, (-1, 0, 0))):
             for a, b in zip(ring, ring[1:] + ring[:1]):
                 m.tri(zm, c + (dx, 0, 0), a + (dx, 0, 0), b + (dx, 0, 0), hint=np.array(hint, float))
-        schlauch(m, zm, [a - (0.0028, 0, 0) for a in ring], 0.0028)
+        schlauch(m, zm, [a - (0.0028, 0, 0) for a in ring], 0.0028, segs=6)
     if ablauf is not None:                                       # Stutzen mit Kragen und Wulst
         za = achse[0][2]; pm = zink(st, True)
         drehkoerper(m, pm, ablauf, za, [(0.004, 0.045), (0.010, 0.0462), (0.016, 0.045), (0.374, 0.045), (0.388, 0.049), (0.3945, 0.049)])
@@ -987,7 +1005,7 @@ def halbrund(k, m, achse, seiten, halter_s, ende=False, ablauf=None):
 
 def flansch(m, mat, form, x, z, r0, hoehe, oben):
     """Kragenblech um die Ablaufbohrung, schmiegt sich an die Schale (verdeckt die Schnittkanten)."""
-    ang = np.linspace(0, 2 * math.pi, 33)
+    ang = np.linspace(0, 2 * math.pi, 17)
     P = np.array([[form(np.array([x + r * math.cos(a), hoehe(r * math.sin(a)), z + r * math.sin(a)])) for a in ang] for r in (r0, 0.049, 0.058)])
     netz(m, mat, P, [[(a * r, r) for a in ang] for r in (r0, 0.049, 0.058)], np.tile(UP * oben, (3, len(ang), 1)))
 
@@ -1025,29 +1043,29 @@ def kasten(k, m, achse, seiten, halter_s, y0, y1, ende=False, ablauf=None, halte
     R = Rinne(achse, seiten, 0.0055)
     rinnenform(k, R, st, 0.012, y1 - 0.01, 0.072, anz=2 if R.L > 0.7 else 1, knick=(0.04, 0.15))
     profil = [(-0.0715, y1 - 0.007), (-0.0715, y0 + 0.008), (-0.066, y0 + 0.003), (0.066, y0 + 0.003), (0.0715, y0 + 0.008), (0.0715, y1 - 0.007)]
-    glattprofil = abrunden(profil)
+    glattprofil = abrunden(profil, n=3)
     extra = []; lf = None; frei = []
     if ablauf is not None:
         sa = ablauf - achse[0][0]; frei = [(sa, 0.05)]; extra = [sa + d for d in np.linspace(-0.042, 0.042, 7)]
         fein = [(-0.0715, y1 - 0.007), (-0.0715, y0 + 0.008), (-0.066, y0 + 0.003)]
-        profil = fein + [(float(d), y0 + 0.003) for d in np.linspace(-0.066, 0.066, 13)[1:]] + [(0.0715, y0 + 0.008), (0.0715, y1 - 0.007)]
+        profil = fein + [(float(d), y0 + 0.003) for d in np.linspace(-0.066, 0.066, 9)[1:]] + [(0.0715, y0 + 0.008), (0.0715, y1 - 0.007)]
         lf = lambda s, q: math.hypot(s - sa, q[0]) < 0.043 and q[1] < y0 + 0.02
-        glattprofil = abrunden(fein + [(0.066, y0 + 0.003), (0.0715, y0 + 0.008), (0.0715, y1 - 0.007)])
+        glattprofil = abrunden(fein + [(0.066, y0 + 0.003), (0.0715, y0 + 0.008), (0.0715, y1 - 0.007)], n=3)
         k0 = [i for i, q in enumerate(glattprofil) if abs(q[1] - (y0 + 0.003)) < 1e-6 and q[0] < 0][-1]
-        glattprofil = glattprofil[:k0 + 1] + [(float(d), y0 + 0.003) for d in np.linspace(-0.055, 0.055, 13)] + glattprofil[k0 + 1:]
+        glattprofil = glattprofil[:k0 + 1] + [(float(d), y0 + 0.003) for d in np.linspace(-0.055, 0.055, 9)] + glattprofil[k0 + 1:]
     fein = schadensstellen(R, st, y1 - 0.007, y0 + 0.008, 0.024)
-    extra = extra + fein
+    loch = lochfunktion(k, R, st, 0.07, y0 + 0.05, lf)
     if st >= 2:                                                  # gerade Blechfelder unterteilen, damit Riss und Dellen greifen
         neu = [glattprofil[0]]
         for a_, b_ in zip(glattprofil, glattprofil[1:]):
-            n_ = max(1, int(math.ceil(math.dist(a_, b_) / 0.012))) if max(a_[0], b_[0]) > 0.06 else 1      # nur Vorderseite
+            n_ = max(1, int(math.ceil(math.dist(a_, b_) / 0.025))) if max(a_[0], b_[0]) > 0.06 else 1      # nur Vorderseite
             neu += [(a_[0] + (b_[0] - a_[0]) * j / n_, a_[1] + (b_[1] - a_[1]) * j / n_) for j in range(1, n_ + 1)]
         glattprofil = neu
-    R.schale(m, zm, glattprofil, flaechen=(flaeche("kasten", st), flaeche("kasten", st), 0.0), schritt=0.07, extra=extra, loch=lochfunktion(k, R, st, 0.07, y0 + 0.05, lf))
+    R.schale(m, zm, glattprofil, flaechen=(flaeche("kasten", st), flaeche("kasten", st), 0.0), schritt=0.07, extra=extra + fein + R.lochstellen, loch=loch)
     R.schale(KOL, kmat(), [(-0.0715, y1), (-0.0715, y0 + 0.003), (0.0715, y0 + 0.003), (0.0715, y1)], glatt=False, schritt=0.25)
-    for d in (-0.069, 0.069): R.wulst(m, zm, d, y1 - 0.0055, 0.0055, extra=fein, loch=bruch_wulst(R) if d > 0 else None)
-    for d in (-0.0737, 0.0737): R.wulst(m, zm, d, y0 + 0.052, 0.0016, extra=fein, loch=(lambda s: im_riss(R, s, (0.07, y0 + 0.052))) if d > 0 else None)   # Versteifungssicke
-    risskanten(m, R, glattprofil, 0.0055)
+    for d in (-0.069, 0.069): R.wulst(m, zm, d, y1 - 0.0055, 0.0055, extra=R.wulststellen if d > 0 else fein, loch=bruch_wulst(R) if d > 0 else None)
+    for d in (-0.0737, 0.0737): R.wulst(m, zm, d, y0 + 0.052, 0.0016, extra=R.wulststellen if d > 0 else fein, loch=(lambda s: any(ya < y0 + 0.052 and abs(s - s0 - _zack(y0 + 0.052)) < br * 0.9 for s0, br, ya, _ in R.risse)) if d > 0 else None)   # Versteifungssicke
+    risskarten(m, R, glattprofil, 0.0055)
     rostplacken(k, m, R, st, glattprofil, 0.0055, 0.066)
     if len(R.lang) == 1: stoss(m, zm, R, R.L * 0.5, glattprofil, 0.0055, (flaeche("kasten", st), flaeche("kasten", st), 0.0))
     hm = halterblech(st)
@@ -1073,7 +1091,7 @@ def kasten(k, m, achse, seiten, halter_s, y0, y1, ende=False, ablauf=None, halte
     if ende:
         x1 = achse[-1][0]; zc = achse[-1][2]
         kiste(m, zm, x1 - 0.004, x1, y0 + 0.001, y1 - 0.006, zc - 0.073, zc + 0.073, ch=0.0)
-        m.tube(zm, (x1 - 0.004, y1 - 0.0055, zc - 0.069), (x1 - 0.004, y1 - 0.0055, zc + 0.069), 0.004, segs=32, col=False)
+        m.tube(zm, (x1 - 0.004, y1 - 0.0055, zc - 0.069), (x1 - 0.004, y1 - 0.0055, zc + 0.069), 0.004, segs=10, col=False)
     if ablauf is not None:
         za = achse[0][2]; pm = zink(st, True)
         drehkoerper(m, pm, ablauf, za, [(0.004, 0.045), (0.010, 0.0462), (0.016, 0.045), (y0 - 0.016, 0.045), (y0 - 0.004, 0.049), (y0 + 0.001, 0.049)])
@@ -1107,15 +1125,16 @@ def baue_rund(k, m, name):
     R = Rinne([(-0.5, 0, 0), (0.5, 0, 0)], [VORN], t)
     rinnenform(k, R, st, 0.022 * rad / 0.5 + 0.006, rad - 0.01, rad - t, anz=2, knick=(0.17 * rad, 0.24), stufe=(rad * 0.12, rad * 0.9))
     rm = rad - t / 2
-    profil = [(-rm * math.cos(a), rad - rm * math.sin(a)) for a in np.linspace(0, math.pi, 49)]
+    profil = [(-rm * math.cos(a), rad - rm * math.sin(a)) for a in np.linspace(0, math.pi, 41)]
     fein = schadensstellen(R, st, rad, rad * 0.25, 0.05 * rad / 0.5 + 0.012)
-    R.schale(m, zm, profil, schritt=0.07, extra=fein, loch=lochfunktion(k, R, st, rad * 0.62, rad * 0.28))
+    loch = lochfunktion(k, R, st, rad * 0.62, rad * 0.28)
+    R.schale(m, zm, profil, schritt=0.07, extra=fein + R.lochstellen, loch=loch)
     R.schale(KOL, kmat(), profil[::4], schritt=0.34)
-    for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (0.005 if rad > 0.3 else 0.003), rw, extra=fein, loch=bruch_wulst(R) if d > 0 else None)
-    risskanten(m, R, profil, t)
+    for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (0.005 if rad > 0.3 else 0.003), rw, extra=R.wulststellen if d > 0 else fein, loch=bruch_wulst(R) if d > 0 else None)
+    risskarten(m, R, profil, t)
     rostplacken(k, m, R, st, profil, t, 0.12 * rad / 0.5 + 0.02)
     for s in (0.012, 0.988):                                      # Stosssicken an den Anschluessen
-        schlauch(m, zm, [R.p(s, a[0] * (1 - t / rad), a[1] + t * 0.5) for a in profil], 0.0028)
+        schlauch(m, zm, [R.p(s, a[0] * (1 - t / rad), a[1] + t * 0.5) for a in profil[::2]], 0.0028, segs=6)
     ri = rad - t
     boden = lambda d: rad - math.sqrt(max(ri * ri - d * d, 0.0))
     fuellung(m, k.rng, R, st, boden, ri * 0.8, gr=0.035 if rad > 0.3 else 0.028, menge=2.2 if rad > 0.3 else 1.4)
@@ -1317,9 +1336,10 @@ _KOLL = {}
 
 @FAM.bauen
 def baue(k):
-    global KOL
+    global KOL, LEICHT
     KOL = _KOLL[k.id] = Mesh()
     m = Mesh(); v = k.variante
+    LEICHT = v.startswith("dachrinne_") or v == "fallrohr_kastenrinne_ablauf"
     if v.startswith("dachrinne_halbrund_"): baue_halbrund(k, m, v.replace("dachrinne_halbrund_", "").replace("bestand_", ""))
     elif v.startswith("dachrinne_kasten_"): baue_kasten(k, m, v.replace("dachrinne_kasten_bestand_", ""))
     elif v.startswith("dachrinne_rund_"): baue_rund(k, m, v.replace("dachrinne_rund_bestand_", ""))
