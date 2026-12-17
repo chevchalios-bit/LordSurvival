@@ -64,19 +64,50 @@ public sealed class MeshBuilder
 
     private void Add(Vector3 p, Vector3 n, Color c) { V.Add(p); N.Add(n); C.Add(c); }
 
-    /// <summary>Nur auf dem Hauptthread aufrufen.</summary>
-    public ArrayMesh Commit(Material m)
+    /// <summary>Prüfsumme über alle Kanäle (nach <see cref="Vorbereiten"/>): gleiches Netz = gleiche Summe, dann braucht es keinen neuen Upload.</summary>
+    public ulong Pruefsumme { get; private set; }
+    private Godot.Collections.Array _fertig;
+    private Mesh.ArrayFormat _format;
+
+    /// <summary>Darf im Hintergrund laufen (Mehrkern, Lord 17.12.): Kanäle auffüllen, Prüfsumme bilden und die Godot-Arrays bauen
+    /// (Liste → Array → Packed-Array ist die große Kopie; im Hauptfaden bleibt nur AddSurfaceFromArrays).</summary>
+    public void Vorbereiten()
     {
+        if (_fertig != null) return;
+        if (U2 != null) { while (U2.Count < V.Count) U2.Add(Vector2.Zero); if (U2.Count > V.Count) U2.RemoveRange(V.Count, U2.Count - V.Count); }
+        if (C0 != null) { while (C0.Count < V.Count * 4) C0.Add(0); if (C0.Count > V.Count * 4) C0.RemoveRange(V.Count * 4, C0.Count - V.Count * 4); }
+        ulong h = 1469598103934665603UL;
+        h = Summe(h, System.Runtime.InteropServices.MemoryMarshal.AsBytes(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(V)));
+        h = Summe(h, System.Runtime.InteropServices.MemoryMarshal.AsBytes(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(N)));
+        h = Summe(h, System.Runtime.InteropServices.MemoryMarshal.AsBytes(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(C)));
+        if (U2 != null) h = Summe(h ^ 0x55, System.Runtime.InteropServices.MemoryMarshal.AsBytes(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(U2)));
+        if (C0 != null) h = Summe(h ^ 0xAA, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(C0));
+        Pruefsumme = h;
         var arrays = new Godot.Collections.Array();
         arrays.Resize((int)Mesh.ArrayType.Max);
         arrays[(int)Mesh.ArrayType.Vertex] = V.ToArray();
         arrays[(int)Mesh.ArrayType.Normal] = N.ToArray();
         arrays[(int)Mesh.ArrayType.Color] = C.ToArray();
-        if (U2 != null) { while (U2.Count < V.Count) U2.Add(Vector2.Zero); if (U2.Count > V.Count) U2.RemoveRange(V.Count, U2.Count - V.Count); arrays[(int)Mesh.ArrayType.TexUV2] = U2.ToArray(); }
-        if (C0 != null) { while (C0.Count < V.Count * 4) C0.Add(0); if (C0.Count > V.Count * 4) C0.RemoveRange(V.Count * 4, C0.Count - V.Count * 4); arrays[(int)Mesh.ArrayType.Custom0] = C0.ToArray(); }
+        if (U2 != null) arrays[(int)Mesh.ArrayType.TexUV2] = U2.ToArray();
+        if (C0 != null) arrays[(int)Mesh.ArrayType.Custom0] = C0.ToArray();
+        _format = C0 != null ? (Mesh.ArrayFormat)((long)Mesh.ArrayCustomFormat.Rgba8Unorm << (int)Mesh.ArrayFormat.FormatCustom0Shift) : 0;
+        _fertig = arrays;
+    }
+
+    private static ulong Summe(ulong h, ReadOnlySpan<byte> b)
+    {
+        var w = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, ulong>(b);
+        foreach (ulong x in w) h = (h ^ x) * 1099511628211UL;
+        for (int i = w.Length * 8; i < b.Length; i++) h = (h ^ b[i]) * 1099511628211UL;
+        return (h ^ (ulong)b.Length) * 1099511628211UL;
+    }
+
+    /// <summary>Nur auf dem Hauptthread aufrufen. Ohne vorheriges <see cref="Vorbereiten"/> geschieht das hier.</summary>
+    public ArrayMesh Commit(Material m)
+    {
+        Vorbereiten();
         var mesh = new ArrayMesh();
-        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays, null, null,
-            C0 != null ? (Mesh.ArrayFormat)((long)Mesh.ArrayCustomFormat.Rgba8Unorm << (int)Mesh.ArrayFormat.FormatCustom0Shift) : 0);
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, _fertig, null, null, _format);
         mesh.SurfaceSetMaterial(0, m);
         return mesh;
     }

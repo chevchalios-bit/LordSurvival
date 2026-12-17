@@ -182,7 +182,7 @@ public sealed partial class Structure
         // Netz (mit Außenanalyse Stufe 6) im Hintergrund bauen, während der Hauptfaden die Kollision anlegt (Regel R, Code-QS 15.12.):
         // BuildArrays ist rein (läuft auch beim Umbau nach Schaden im Task), Godot-Objekte entstehen erst in Upload.
         var snap = Pieces.ToArray();
-        var netz = Task.Run(() => BuildArrays(snap, null));
+        var netz = Task.Run(() => Vorbereitet(BuildArrays(snap, null)));
         _batch = true;
         foreach (var p in Pieces) if (p.Alive && p.Collide) AttachShape(p);
         _batch = false; FlushChunks();
@@ -295,6 +295,8 @@ public sealed partial class Structure
     public const float GroupSize = 96f;
     private readonly Dictionary<(int, int), int> _groupOf = new();
     private readonly Dictionary<(int g, int m), MeshInstance3D> _groupMeshes = new();
+    /// <summary>Prüfsumme des hochgeladenen Netzes je Schlüssel: unverändert = kein neuer Upload (Mehrkern A, Lord 17.12.).</summary>
+    private readonly Dictionary<(int g, int m), ulong> _groupPruef = new();
     private readonly HashSet<int> _dirty = new();
     private HashSet<int> _building;
 
@@ -475,9 +477,31 @@ public sealed partial class Structure
 
     private void Upload(Dictionary<(int g, int m), MeshBuilder> mb, HashSet<int> groups)
     {
+        var neu = new Dictionary<(int g, int m), ArrayMesh>();
+        foreach (var (key, b) in mb)
+        {
+            if (b.Count == 0 || key.m == OccluderKey) continue;
+            var m = NetzFuer(key, b);
+            if (m != null) neu[key] = m;
+        }
+        Tauschen(mb, groups, neu);
+    }
+
+    /// <summary>Neues Netz für einen Schlüssel, oder null, wenn das hochgeladene dieselbe Prüfsumme hat (Mehrkern A).</summary>
+    private ArrayMesh NetzFuer((int g, int m) key, MeshBuilder b)
+    {
+        b.Vorbereiten();
+        if (_groupMeshes.TryGetValue(key, out var mi) && mi.Mesh != null && _groupPruef.TryGetValue(key, out var alt) && alt == b.Pruefsumme) { UploadGespart++; return null; }
+        UploadNetze++;
+        return b.Commit(MatFor(IstLochKey(key.m) ? key.m % 1000 : key.m % DetailKey));
+    }
+
+    /// <summary>Fertige Netze einer oder mehrerer Gruppen in einem Bild einsetzen (kein Bild mit halb altem, halb neuem Stand).</summary>
+    private void Tauschen(Dictionary<(int g, int m), MeshBuilder> mb, HashSet<int> groups, Dictionary<(int g, int m), ArrayMesh> neu)
+    {
         // Gruppen ohne neue Daten ausblenden
         foreach (var (key, mi) in _groupMeshes)
-            if ((groups == null || groups.Contains(key.g)) && !mb.ContainsKey(key)) mi.Visible = false;
+            if ((groups == null || groups.Contains(key.g)) && (!mb.TryGetValue(key, out var bb) || bb.Count == 0)) mi.Visible = false;
         foreach (var (g, oi) in _groupOccluders)
             if ((groups == null || groups.Contains(g)) && !mb.ContainsKey((g, OccluderKey))) oi.Visible = false;
         foreach (var (key, b) in mb)
@@ -502,28 +526,80 @@ public sealed partial class Structure
                 Root.AddChild(mi);
                 _groupMeshes[key] = mi;
             }
-            mi.Mesh = b.Commit(MatFor(IstLochKey(key.m) ? key.m % 1000 : key.m % DetailKey));
+            if (neu.TryGetValue(key, out var m)) { mi.Mesh = m; _groupPruef[key] = b.Pruefsumme; }
             mi.Visible = true;
         }
     }
 
     private Task<Dictionary<(int g, int m), MeshBuilder>> _task;
+    /// <summary>Zähler für Tests/Messung: hochgeladene und wegen gleicher Prüfsumme übersprungene Netze.</summary>
+    internal static int UploadNetze, UploadGespart;
+    /// <summary>Upload-Budget je Bild (Mehrkern B): ganze Gruppen, bis die Zeit um ist; mindestens eine Gruppe je Aufruf.</summary>
+    public static double UploadBudgetMs = 2.0;
+    private Queue<(int g, Dictionary<(int g, int m), MeshBuilder> mb)> _upload;
+    // Gruppe im Upload: ihre Netze werden einzeln über mehrere Bilder gebaut und erst zusammen eingesetzt
+    private (int g, Dictionary<(int g, int m), MeshBuilder> mb)? _uploadGruppe;
+    private List<(int g, int m)> _uploadOffen;
+    private Dictionary<(int g, int m), ArrayMesh> _uploadNeu;
 
-    /// <summary>Jedes Bild aufrufen: übernimmt einen fertigen Neuaufbau. true = es wurde hochgeladen.</summary>
+    private static Dictionary<(int g, int m), MeshBuilder> Vorbereitet(Dictionary<(int g, int m), MeshBuilder> r)
+    {
+        foreach (var b in r.Values) if (b.Count > 0) b.Vorbereiten();
+        return r;
+    }
+
+    /// <summary>Jedes Bild aufrufen: übernimmt einen fertigen Neuaufbau Netz für Netz über mehrere Bilder (Budget UploadBudgetMs, mindestens
+    /// ein Netz je Aufruf); eine Gruppe wird erst eingesetzt, wenn alle ihre Netze fertig sind. true = es wurde hochgeladen.</summary>
     public bool Poll()
     {
         if (_bruchTask != null) PollBruch();
-        if (_task == null || !_task.IsCompleted) return false;
-        var res = _task.Result;
-        var groups = _building;
-        _task = null; _building = null;
-        Upload(res, groups);
+        if (_upload == null)
+        {
+            if (_task == null || !_task.IsCompleted) return false;
+            var res = _task.Result;
+            var groups = _building;
+            _task = null; _building = null;
+            var je = new SortedDictionary<int, Dictionary<(int g, int m), MeshBuilder>>();
+            foreach (var g in groups) je[g] = new();
+            foreach (var (k, b) in res) { if (!je.TryGetValue(k.g, out var d)) je[k.g] = d = new(); d[k] = b; }
+            _upload = new Queue<(int, Dictionary<(int g, int m), MeshBuilder>)>();
+            foreach (var (g, d) in je) _upload.Enqueue((g, d));
+        }
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        bool erstes = true;
+        while (erstes || System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds < UploadBudgetMs)
+        {
+            if (_uploadGruppe == null)
+            {
+                if (_upload.Count == 0) break;
+                var gr = _upload.Dequeue();
+                _uploadGruppe = gr; _uploadNeu = new();
+                _uploadOffen = gr.mb.Where(kv => kv.Value.Count > 0 && kv.Key.m != OccluderKey).Select(kv => kv.Key).OrderBy(k => k.m).ToList();
+            }
+            if (_uploadOffen.Count > 0)
+            {
+                var key = _uploadOffen[^1]; _uploadOffen.RemoveAt(_uploadOffen.Count - 1);
+                var b = _uploadGruppe.Value.mb[key];
+                bool gleich = b.Pruefsumme != 0 && _groupMeshes.TryGetValue(key, out var mi) && mi.Mesh != null && _groupPruef.TryGetValue(key, out var alt) && alt == b.Pruefsumme;
+                var m = NetzFuer(key, b);
+                if (m != null) _uploadNeu[key] = m;
+                if (gleich) continue;   // übersprungen kostet nichts, zählt nicht als Arbeit
+                erstes = false;
+                continue;
+            }
+            var (g, d) = _uploadGruppe.Value;
+            Tauschen(d, new HashSet<int> { g }, _uploadNeu);
+            _uploadGruppe = null; _uploadNeu = null; _uploadOffen = null;
+            erstes = false;
+        }
+        if (_upload.Count > 0 || _uploadGruppe != null) return true;
+        _upload = null;
         LochKollision();
-        if (_dirty.Count > 0) StartRebuild();
+        if (_dirty.Count > 0 && _task == null) StartRebuild();   // ein Neuaufbau darf schon während des Uploads laufen
         return true;
     }
 
-    public bool Busy => _task != null || _dirty.Count > 0 || BruchBeschaeftigt;
+    public bool Busy => _task != null || _upload != null || _uploadGruppe != null || _dirty.Count > 0 || BruchBeschaeftigt;
 
     public void RequestRebuild(int group = -1)
     {
@@ -538,13 +614,14 @@ public sealed partial class Structure
         _dirty.Clear();
         var snap = Pieces.ToArray();
         var groups = _building;
-        _task = Task.Run(() => BuildArrays(snap, groups));
+        _task = Task.Run(() => Vorbereitet(BuildArrays(snap, groups)));
     }
 
     /// <summary>Sofort neu aufbauen (Laden eines Spielstands).</summary>
     public void RebuildNow()
     {
         _task?.Wait(); _task = null; _building = null; _dirty.Clear();
+        _upload = null; _uploadGruppe = null; _uploadNeu = null; _uploadOffen = null;
         if (_built) { Upload(BuildArrays(Pieces, null), null); LochKollision(); }
     }
 

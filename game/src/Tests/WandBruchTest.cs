@@ -314,6 +314,41 @@ public static class WandBruchTest
             return (ok, string.Join("; ", info) + " (vorher Holz: alle Ränder 1,4–3,0 cm eingezogen)");
         });
 
+        Try("Wandbruch Mehrkern A+B: Netze im Hintergrund vorbereitet, nur geänderte hochgeladen, Upload Netz für Netz über mehrere Bilder, Gruppe als Ganzes getauscht, Hauptfaden < 64 KB je Bild", () =>
+        {
+            // drei Wände in drei 96-m-Gruppen eines Baus, je eine Rakete
+            var st = new Structure(80, "Mehrkern", 5);
+            int cube = Blocks.Find("cube"); if (cube < 0) cube = 0;
+            foreach (float x0 in new[] { 2f, 102f, 202f })
+                for (int y = 0; y < 3; y++) for (int x = 0; x < 4; x++)
+                    st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Mat = BaseBuilder.PieceMat(BMat.Ziegel), Block = (sbyte)BMat.Ziegel, C = new Vector3(x0 + x + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+            // ein vierter, unberührter Block in Gruppe 0 mit anderem Baustoff: sein Netz darf nicht neu hochgeladen werden
+            st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)cube, Mat = BaseBuilder.PieceMat(BMat.Beton), Block = (sbyte)BMat.Beton, C = new Vector3(10.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f, Hp = 1000f });
+            var root = st.Instantiate();
+            int n0 = Structure.UploadNetze, s0 = Structure.UploadGespart;
+            foreach (float x0 in new[] { 2f, 102f, 202f }) st.Einschlag(Einschlag.Rakete(new Vector3(x0 + 2f, 1.5f, 0), vorn, 41));
+            int polls = 0, mitUpload = 0; double maxMs = 0, summe = 0; long maxB = 0;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            while (st.Busy && sw.Elapsed.TotalSeconds < 120)
+            {
+                long a = GC.GetAllocatedBytesForCurrentThread(); var t = System.Diagnostics.Stopwatch.GetTimestamp();
+                bool up = st.Poll();
+                double ms = System.Diagnostics.Stopwatch.GetElapsedTime(t).TotalMilliseconds; long b = GC.GetAllocatedBytesForCurrentThread() - a;
+                polls++; if (up) { mitUpload++; maxMs = Math.Max(maxMs, ms); maxB = Math.Max(maxB, b); summe += ms; }
+                else System.Threading.Thread.Sleep(2);
+            }
+            int hoch = Structure.UploadNetze - n0, gespart = Structure.UploadGespart - s0;
+            // ohne Änderung neu aufbauen: nichts darf hochgeladen werden
+            int n1 = Structure.UploadNetze; st.RequestRebuild();
+            while (st.Busy && sw.Elapsed.TotalSeconds < 180) { if (!st.Poll()) System.Threading.Thread.Sleep(2); }
+            int leer = Structure.UploadNetze - n1;
+            int loecher = st.Pieces.Count(p => p.Loecher != null);
+            root.Free();
+            bool ok = !st.Busy && loecher >= 6 && mitUpload >= 3 && gespart >= 1 && leer == 0 && maxB < 64 * 1024;   // Zeit je Bild nur gemeldet (Cloud/Debug, PC-Messung beim Leistungsprüfer)
+            return (ok, $"Lochblöcke {loecher}; Poll mit Upload {mitUpload} (Gruppen verteilt), Netze hochgeladen {hoch}, gleich geblieben {gespart}; Neuaufbau ohne Änderung lädt {leer} Netze; " +
+                        $"Hauptfaden je Bild max {maxMs:0.0} ms / {maxB / 1024} KB, gesamt {summe:0.0} ms (Cloud, Debug)");
+        });
+
         Try("Wandbruch: Lochblock-LOD – fernes Netz je 8-m-Zelle, deutlich weniger Dreiecke, Form ≤ 2 cm vom nahen, Kollision aus dem Fern-Netz", () =>
         {
             var info = new List<string>(); bool ok = true;
