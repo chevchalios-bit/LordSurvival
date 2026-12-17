@@ -48,11 +48,13 @@ def leuchte(name, art):
     for s in (-1, 1):
         o = B.box(G, -L2, L2, -0.003, 0.003, 0.055, 0.10, fase=0.0015)                       # Wange oben dunkel (alter Look)
         o.data.transform(Matrix.Translation((0, s * 0.065, 0.05)) @ Matrix.Rotation(math.radians(-s * 18), 4, "X") @ Matrix.Translation((0, 0, -0.05)))
+        if art == "zerbrochen" and s > 0: continue                                          # Reflektor/Wange vorn abgerissen
         o = B.box(Ref, -L2 + 0.004, L2 - 0.004, -0.0015, 0.0015, 0.005, 0.095, fase=0.0)     # Reflektor (unten aussen sichtbar, weiss)
         o.data.transform(Matrix.Translation((0, s * 0.060, 0.05)) @ Matrix.Rotation(math.radians(-s * 18), 4, "X") @ Matrix.Translation((0, 0, -0.05)))
         B.box(Ref, -L2, L2, s * (T2 - 0.012) - 0.004, s * (T2 - 0.012) + 0.004, 0.0, 0.008, fase=0.002)   # Boerdelkante unten
     B.box(Ref, -L2 + 0.01, L2 - 0.01, -0.05, 0.05, 0.080, 0.085, fase=0.0)                    # Reflektor oben
     for x in (-L2, L2 - 0.006):
+        if art in ("beschaedigt", "zerbrochen") and x > 0: continue                         # rechte Stirnkappe fehlt
         B.box(G, x, x + 0.006, -T2, T2, 0.0, 0.10, fase=0.002)                                # Stirnkappen
     # Roehren T8 mit Fassungen
     for y in (-0.03, 0.03):
@@ -61,6 +63,8 @@ def leuchte(name, art):
         if art == "zerbrochen" and y > 0:
             zyl(B, Gl, (-L2 + 0.05, y, 0.055), (-0.10, y, 0.055), 0.013)                     # Rest links
             zyl(B, Gl, (0.18, y, 0.055), (L2 - 0.05, y, 0.055), 0.013)                       # Rest rechts
+        elif art == "beschaedigt" and y > 0:
+            pass                                                                              # Roehre fehlt (BB1 17.12.: Zustaende unterscheidbar)
         elif not (art == "zerbrochen" and y < 0):
             zyl(B, Gl, (-L2 + 0.05, y, 0.055), (L2 - 0.05, y, 0.055), 0.013)
         else:
@@ -69,7 +73,9 @@ def leuchte(name, art):
     for k in range(9):
         x = -L2 + 0.07 + k * (2 * L2 - 0.14) / 8
         o = zyl(B, A, (x, -0.06, 0.018), (x, 0.06, 0.018), 0.0025, n=6)
-        if art == "zerbrochen" and 3 <= k <= 5: o.data.transform(Matrix.Translation((0, 0, -0.012)))
+        if art == "zerbrochen" and 2 <= k <= 6: o.data.transform(Matrix.Translation((0, 0, -0.035 - 0.01 * (k % 2))))   # Gitter durchgebogen
+        if art == "beschaedigt" and k >= 5:   # Gitter rechts aus der Halterung: Draehte haengen schraeg herab
+            o.data.transform(Matrix.Translation((x, -0.06, 0.018)) @ Matrix.Rotation(math.radians(-35), 4, "X") @ Matrix.Translation((-x, 0.06, -0.018)))
     for y in (-0.06, 0.06):
         zyl(B, A, (-L2 + 0.06, y, 0.018), (L2 - 0.06, y, 0.018), 0.003, n=6)
     # Typschild-Klebeetikett auf der Stirn (hell)
@@ -89,9 +95,11 @@ def leuchte(name, art):
         pend.append(B.obs[p0:])
         zyl(B, G, (x, 0, 0.395), (x, 0, 0.42), 0.045, n=24)                                   # Baldachin (Decke)
     zyl(B, K, (-L2 + 0.25, 0.02, 0.10), (-L2 + 0.25, 0.02, 0.405), 0.004, n=6)               # Zuleitung
+    if art in ("beschaedigt", "zerbrochen"):   # Wanne leicht verdreht (Pendel verbogen)
+        for o in wanne: o.data.transform(Matrix.Rotation(math.radians(4 if art == "zerbrochen" else 2.5), 4, "X"))
     if art == "abgehaengt":   # rechtes Ende sackt ab: Drehung um das linke Pendel, bleibt in der Zelle (z >= 0)
         um = Vector((-(L2 - 0.15), 0, 0.105))
-        m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(-7.5), 4, "Y") @ Matrix.Translation(-um)
+        m = Matrix.Translation(um) @ Matrix.Rotation(math.radians(-16), 4, "Y") @ Matrix.Translation(-um)
         for o in wanne + pend[1]: o.data.transform(m)
         zmin = min((o.matrix_world @ v.co).z for o in wanne + pend[1] for v in o.data.vertices)
         if zmin < 0:
@@ -119,6 +127,7 @@ LICHT = {"art": "roehre", "farbe": [0.95, 0.97, 1.0], "energie": 2.0, "reichweit
 
 if __name__ == "__main__":
     erg = {}
+    p, m = leuchte(ID + "_bauschaden", "beschaedigt")   # Quelle fuer den Zustand _beschaedigt (p30), nicht selbst registriert
     for suff, art, lz in (("", "heil", "an"), ("_abgehaengt", "abgehaengt", "flackert"), ("_zerbrochen", "zerbrochen", "aus")):
         p, m = leuchte(ID + suff, art)
         erg[ID + suff] = {"pfad": p, "masse_m": m, "zustand": "heil" if not suff else suff[1:], "braucht_strom": True, "licht": LICHT, "licht_zustand": lz}
