@@ -105719,7 +105719,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.525
+    0.549
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -105861,7 +105861,7 @@
    "masse_m": [
     2.0,
     2.0,
-    0.54
+    0.558
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -106182,7 +106182,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.744
+    0.768
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -106324,7 +106324,7 @@
    "masse_m": [
     3.0,
     2.0,
-    0.807
+    0.829
    ],
    "funktion": "statisch",
    "lage": "hinten",
@@ -106645,7 +106645,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.695
+    0.719
    ],
    "funktion": "statisch",
    "lage": "vorn",
@@ -106787,7 +106787,7 @@
    "masse_m": [
     3.0,
     3.0,
-    0.751
+    0.773
    ],
    "funktion": "statisch",
    "lage": "hinten",

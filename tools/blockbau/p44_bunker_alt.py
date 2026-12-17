@@ -783,7 +783,7 @@ if __name__ == "__main__":
     bs = _arg(2, list(ALT)); ls = _arg(3, list(P.LAGEN)); zs = _arg(4, P.ZUSTAENDE); log = []
     for b in bs:
         v = ALT[b][1]; P.ZT = 0.31 if b == "tuer_1x2" else 0.40          # alte Tiefe je Block (Index-Mass = Modellmass)
-        P.ZW = 0.15 if b in ("tuer_1x2", "tor_3x2") else 0.12; P.ZERST_SACK = {"tuer_1x2": (4.0, 6.0), "tuer_2x2": (4.0, 5.5), "tor_3x2": (3.0, 4.5), "tor_3x3": (2.5, 4.0)}.get(b, (1.5, 3.0))
+        P.ZW = 0.15 if b in ("tuer_1x2", "tor_3x2") else 0.12; P.ZERST_SACK = {"tuer_1x2": (7.0, 9.0), "tuer_2x2": (6.0, 8.0), "tor_3x2": (5.0, 6.5), "tor_3x3": (4.0, 5.5)}.get(b, (1.5, 3.0))   # BB1 17.12.: zerstoert wirkte nur verzogen -> deutlich abgesackt
         P.ZERST_AUF = (18, 24) if b in ("tuer_2x2", "tor_3x2", "tor_3x3") else (8, 14)   # breite massive Zarge, Blatt haengt schief
         for l in ls:
             for z in zs:

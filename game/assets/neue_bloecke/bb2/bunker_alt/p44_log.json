@@ -17,7 +17,7 @@
  {
   "name": "ls_block_sicherheitstuer_bunker_1x2_mitte_zerstoert",
   "dreiecke": 17236,
-  "bytes": 620388
+  "bytes": 620392
  },
  {
   "name": "ls_block_sicherheitstuer_bunker_1x2_vorn",
@@ -37,7 +37,7 @@
  {
   "name": "ls_block_sicherheitstuer_bunker_1x2_vorn_zerstoert",
   "dreiecke": 17236,
-  "bytes": 620344
+  "bytes": 620348
  },
  {
   "name": "ls_block_sicherheitstuer_bunker_1x2_hinten",
@@ -82,7 +82,7 @@
  {
   "name": "ls_block_bunkertuer_doppel_2x2_mitte_zerstoert",
   "dreiecke": 18136,
-  "bytes": 765544
+  "bytes": 765548
  },
  {
   "name": "ls_block_bunkertuer_doppel_2x2_vorn",
@@ -102,7 +102,7 @@
  {
   "name": "ls_block_bunkertuer_doppel_2x2_vorn_zerstoert",
   "dreiecke": 18136,
-  "bytes": 765524
+  "bytes": 765520
  },
  {
   "name": "ls_block_bunkertuer_doppel_2x2_hinten",
@@ -187,7 +187,7 @@
  {
   "name": "ls_block_bunkertor_doppel_3x2_hinten_zerstoert",
   "dreiecke": 18936,
-  "bytes": 817656
+  "bytes": 817652
  },
  {
   "name": "ls_block_bunkertor_doppel_3x2",
@@ -252,7 +252,7 @@
  {
   "name": "ls_block_bunkertor_doppel_3x3_hinten_zerstoert",
   "dreiecke": 62392,
-  "bytes": 2666504
+  "bytes": 2666508
  },
  {
   "name": "ls_block_bunkertor_doppel_3x3",
