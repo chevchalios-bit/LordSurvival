@@ -95,6 +95,17 @@ def maschine(name, farbe, haube, rad, pult, seed, schaden=0):
     stab(B, stahl, (x0 + 0.08, y1 - 0.15, 0.89), (x0 + 0.30, y1 - 0.08, 0.895), 0.014)
     stab(B, gummi, (x0 + 0.20, y1 - 0.12, 0.893), (x0 + 0.30, y1 - 0.08, 0.897), 0.02)
     zyl(B, stahl, (x0 + 0.07, y1 - 0.155, 0.892), 0.018, 0.01, "Z", 12)
+    # Schranktuer vorn mit schwarzem Buegelgriff (Echtfoto-Abgleich BB1 17.12.: wuchtmaschine_1/_2)
+    tx0, tx1, tz0, tz1 = x0 + 0.05, x1 - 0.05, 0.14, 0.66
+    for (a0, a1, b0, b1) in ((tx0, tx1, tz0, tz0 + 0.004), (tx0, tx1, tz1 - 0.004, tz1),
+                             (tx0, tx0 + 0.004, tz0, tz1), (tx1 - 0.004, tx1, tz0, tz1)):
+        B.box(dunkel, a0, a1, y0 - 0.0012, y0 + 0.002, b0, b1, fase=0.0)                      # Tuerfuge
+    for bz in (tz0 + 0.07, tz1 - 0.07):
+        B.box(dunkel, tx0 + 0.006, tx0 + 0.022, y0 - 0.008, y0, bz - 0.025, bz + 0.025, fase=0.002)   # Scharnier
+    gx = tx1 - 0.05
+    for gz in (tz1 - 0.17, tz1 - 0.05):
+        B.box(gummi, gx - 0.008, gx + 0.008, y0 - 0.035, y0, gz - 0.008, gz + 0.008, fase=0.002)
+    stab(B, gummi, (gx, y0 - 0.032, tz1 - 0.178), (gx, y0 - 0.032, tz1 - 0.042), 0.016)     # Buegelgriff
     # Bremspedal unten vorn
     B.box(stahl, 0.15, 0.25, y0 - 0.10, y0 + 0.02, 0.05, 0.065, fase=0.004)
     B.box(gummi, 0.14, 0.26, y0 - 0.12, y0 - 0.04, 0.06, 0.08, fase=0.006)

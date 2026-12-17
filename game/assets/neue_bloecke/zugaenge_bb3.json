@@ -13823,7 +13823,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1_beschaedigt.glb",
    "masse_m": [
     2.0,
-    0.777,
+    0.887,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -13839,7 +13839,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1.glb",
    "masse_m": [
     1.99,
-    0.768,
+    0.878,
     0.99
    ],
    "zustand": "heil",
@@ -13855,7 +13855,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1_verwittert.glb",
    "masse_m": [
     1.99,
-    0.768,
+    0.878,
     0.99
    ],
    "zustand": "verwittert",
@@ -13871,7 +13871,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_einfach_2x1_zerstoert.glb",
    "masse_m": [
     2.0,
-    0.766,
+    0.869,
     1.0
    ],
    "zustand": "zerstoert",
@@ -13887,7 +13887,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1_beschaedigt.glb",
    "masse_m": [
     1.0,
-    0.773,
+    0.883,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -13903,7 +13903,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1.glb",
    "masse_m": [
     0.99,
-    0.768,
+    0.878,
     0.99
    ],
    "zustand": "heil",
@@ -13919,7 +13919,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1_verwittert.glb",
    "masse_m": [
     0.99,
-    0.768,
+    0.878,
     0.99
    ],
    "zustand": "verwittert",
@@ -13935,7 +13935,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_1x1_zerstoert.glb",
    "masse_m": [
     1.0,
-    0.747,
+    0.846,
     1.0
    ],
    "zustand": "zerstoert",
@@ -13951,7 +13951,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1_beschaedigt.glb",
    "masse_m": [
     2.0,
-    0.795,
+    0.905,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -13967,7 +13967,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1.glb",
    "masse_m": [
     1.99,
-    0.768,
+    0.878,
     0.99
    ],
    "zustand": "heil",
@@ -13983,7 +13983,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1_verwittert.glb",
    "masse_m": [
     1.99,
-    0.768,
+    0.878,
     0.99
    ],
    "zustand": "verwittert",
@@ -13999,7 +13999,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_oliv_2x1_zerstoert.glb",
    "masse_m": [
     2.0,
-    0.802,
+    0.907,
     1.0
    ],
    "zustand": "zerstoert",
@@ -14015,7 +14015,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2.glb",
    "masse_m": [
     1.99,
-    1.428,
+    1.538,
     0.99
    ],
    "zustand": "heil",
@@ -14030,8 +14030,8 @@
   "ls_block_oelfass_rack_2x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2_beschaedigt.glb",
    "masse_m": [
-    2.005,
-    1.458,
+    2.0,
+    1.555,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -14047,7 +14047,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2_verwittert.glb",
    "masse_m": [
     1.99,
-    1.428,
+    1.538,
     0.99
    ],
    "zustand": "verwittert",
@@ -14063,7 +14063,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_2x2_zerstoert.glb",
    "masse_m": [
     2.0,
-    1.475,
+    1.582,
     1.0
    ],
    "zustand": "zerstoert",
@@ -14079,7 +14079,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2.glb",
    "masse_m": [
     1.99,
-    1.428,
+    1.538,
     0.99
    ],
    "zustand": "heil",
@@ -14095,7 +14095,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_beschaedigt.glb",
    "masse_m": [
     2.0,
-    1.46,
+    1.57,
     1.0
    ],
    "zustand": "beschaedigt",
@@ -14111,7 +14111,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_verwittert.glb",
    "masse_m": [
     1.99,
-    1.428,
+    1.538,
     0.99
    ],
    "zustand": "verwittert",
@@ -14127,7 +14127,7 @@
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_oelfass_rack_verzinkt_2x2_zerstoert.glb",
    "masse_m": [
     2.0,
-    1.474,
+    1.577,
     1.0
    ],
    "zustand": "zerstoert",

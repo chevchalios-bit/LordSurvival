@@ -45,7 +45,7 @@ def fass(B, farbe, c, seed):
     o = B.obs[-1]
     h = max(v.co.z for v in o.data.vertices)
     o.data.transform(Matrix.Translation(c) @ Matrix.Rotation(r.uniform(0, 6.28), 4, "Y") @ Matrix.Rotation(math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, -h / 2)))
-    et = K.aufkleber_mat(f"etikett_{farbe}", ETIKETT[farbe], (228, 222, 205), (25, 25, 28))
+    et = K.aufkleber_mat(f"etikett_{farbe}", ETIKETT[farbe], (190, 178, 142), (35, 32, 28))   # vergilbt, Charakter wie Wucht-Logo
     a = r.uniform(-0.5, 0.3)   # Etikett auf dem Mantel, leicht gedreht
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.293, depth=0.26, end_fill_type="NOTHING", location=c, rotation=(math.pi / 2, 0, 0))
     e = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=False)
@@ -77,7 +77,7 @@ def regal(name, zellen, ebenen, gestell, belegung, haehne, seed):
     r = random.Random(seed)
     WB.reset(); B = WB.Bau(name)
     rahmen = WB.mat_lack(gestell) if gestell else WB.mat_einfach("stahl_verzinkt", (0.56, 0.57, 0.58), 0.42, 1.0)
-    zink = WB.mat_einfach("stahl_verzinkt_wanne", (0.52, 0.53, 0.54), 0.45, 1.0)
+    zink = WB.mat_einfach("stahl_verzinkt_wanne", (0.36, 0.37, 0.37), 0.6, 1.0)   # stumpf verzinkt, gebraucht
     dunkel = WB.mat_einfach("stahl_gitterrost_dunkel", (0.20, 0.20, 0.21), 0.55, 1.0)
     oel = WB.mat_einfach("matte_oelpfuetze", (0.010, 0.009, 0.007), 0.08, 0.0)
     messing = WB.mat_einfach("messing_hahn", (0.62, 0.46, 0.20), 0.3, 1.0)
@@ -85,9 +85,9 @@ def regal(name, zellen, ebenen, gestell, belegung, haehne, seed):
     kanne = WB.mat_einfach("kunststoff_messkanne_weiss", (0.72, 0.72, 0.66), 0.4, 0.0)
     trichter = WB.mat_einfach("kunststoff_trichter_gelb", (0.70, 0.52, 0.08), 0.45, 0.0)
     lap = WB.mat_einfach("stoff_putzlappen_rot", (0.30, 0.05, 0.04), 0.95, 0.0)
-    kreide = WB.mat_einfach("kunststoff_kreide_weiss", (0.82, 0.82, 0.78), 0.9, 0.0)
+    kreide = WB.mat_einfach("kunststoff_kreide_weiss", (0.50, 0.50, 0.47), 0.95, 0.0)   # Kreide verwischt, nicht leuchtend weiss
     BB = zellen - 0.04; T = 0.96; xr = BB / 2 - 0.03; yf, yb = -T / 2 + 0.03, T / 2 - 0.03
-    wz = 0.14                                                                                  # Wannenhoehe
+    wz = 0.25                                                                                  # Wannenhoehe 25 cm (Herstellerangabe Fasswanne, BB1 17.12.)
     # --- Auffangwanne (Blech, Kanten gekantet) + Gitterrost + Oelpfuetze ---
     B.box(zink, -BB / 2, BB / 2, -T / 2, T / 2, 0.0, 0.008, fase=0.002)
     for (a0, a1, b0, b1) in ((-BB / 2, BB / 2, -T / 2, -T / 2 + 0.006), (-BB / 2, BB / 2, T / 2 - 0.006, T / 2),
@@ -141,7 +141,7 @@ def regal(name, zellen, ebenen, gestell, belegung, haehne, seed):
             if haehne and e == 0:
                 hahn(B, messing, gummi, Vector((cx + 0.17, c.y - fl, c.z - 0.20)))
             for k in range(r.randint(2, 4)):                                                    # Kreide-Striche (Datum/Fuellstand)
-                B.box(kreide, cx - 0.12 + k * 0.025, cx - 0.11 + k * 0.025, c.y - fl - 0.004, c.y - fl, c.z + 0.05, c.z + 0.11, fase=0.0)
+                B.box(kreide, cx - 0.12 + k * 0.022, cx - 0.115 + k * 0.022, c.y - fl - 0.004, c.y - fl, c.z + 0.05, c.z + 0.11, fase=0.0)
 
     # --- Messkanne, Trichter am Haken, Lappen ---
     if haehne:
