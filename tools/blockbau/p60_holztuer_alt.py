@@ -76,17 +76,18 @@ def mats_haus(st):
 
 def mats_innen(st):
     """Innentuer: Eiche furniert (alt holz_innen = oak_veneer_01, Mittel 121,90,60), Baender/Druecker schwarz, Dichtung schwarz."""
-    t = [(121, 90, 60), (128, 104, 80), (126, 106, 86)][st]; sfx = ["", "_alt", "_kaputt"][st]
+    t = [(127, 92, 55), (134, 99, 56), (128, 100, 70)][st]; sfx = ["", "_alt", "_kaputt"][st]          # Lack leicht vergilbt, verwittert staerker
     holz = PH.mat("oak_veneer_01", INNEN_K, name="ls_it_holz" + sfx, n=1024, metal=0.0, tint=t, rough_add=0.05 * st)
     return dict(holz=holz, zarge=holz,
                 eisen=PH.mat("metal_plate_02", 0.5, name="ls_it_beschlag" + sfx, n=256, metal=0.85, tint=(38, 38, 38), flach=0.4, rough_add=0.1 + 0.08 * st),
-                schwelle=PH.farbe("ls_it_dichtung", (22, 22, 22), rough=0.85))
+                schwelle=PH.farbe("ls_it_dichtung", (48, 46, 43), rough=0.85),
+                kern=kern_mat())
 
 
-def quer(B, mat, x0, x1, y0, y1, z0, z1, ch=0.003):
-    """Waagerechtes Holzteil mit Laengsmaserung (senkrecht bauen und drehen)."""
-    L, h = x1 - x0, y1 - y0; mk = B.mark(); B.box(mat, 0.3 - h / 2, 0.3 + h / 2, 0.1, 0.1 + L, z0, z1, ch=ch, col=False)
-    B.xform(mk, None, (-0.3, -0.1 - L / 2, 0.0)); B.xform(mk, np.array([[0.0, -1, 0], [1, 0, 0], [0, 0, 1]]), ((x0 + x1) / 2, (y0 + y1) / 2, 0.0))
+def quer(B, mat, x0, x1, y0, y1, z0, z1, ch=0.003, off=0.0):
+    """Waagerechtes Holzteil mit Laengsmaserung (senkrecht bauen und drehen); off verschiebt die Maserung (UV)."""
+    L, h = x1 - x0, y1 - y0; mk = B.mark(); B.box(mat, 0.3 + off - h / 2, 0.3 + off + h / 2, 0.1 + off, 0.1 + off + L, z0, z1, ch=ch, col=False)
+    B.xform(mk, None, (-0.3 - off, -0.1 - off - L / 2, 0.0)); B.xform(mk, np.array([[0.0, -1, 0], [1, 0, 0], [0, 0, 1]]), ((x0 + x1) / 2, (y0 + y1) / 2, 0.0))
 
 
 def ring(B, mat, c, R, r, n=14, ebene="xy"):
@@ -269,10 +270,11 @@ def zarge_haus(M, m, b, zc):
 _GLAS = {}
 
 
-def glas_mat(zust):
+def glas_mat(zust, riss=None):
     """Fensterglas als Aufleger-Textur (UV 0..1 je Scheibe): dunkel spiegelnd, gruenlicher Rand, Staub-/Regenschlieren, Schmutz in den
     Kittfalz-Ecken, Fliegendreck und ein Spinnweb in einer Ecke. Eigen (prozedural), Alpha-Blend."""
-    if zust in _GLAS: return _GLAS[zust]
+    key = (zust, riss)
+    if key in _GLAS: return _GLAS[key]
     from PIL import Image, ImageDraw, ImageFilter
     import io
     from glbbau import Mat
@@ -305,16 +307,25 @@ def glas_mat(zust):
     sx = 1 if cx == 0 else -1; L = N * rng.uniform(0.22, 0.32)
     rays = [math.radians(a) for a in np.linspace(5, 85, 7)]
     ends = [(cx + sx * L * math.cos(a), cy + L * math.sin(a)) for a in rays]
-    for e in ends: d.line((cx, cy, e[0], e[1]), fill=(215, 215, 208, 190), width=2)
+    for e in ends: d.line((cx, cy, e[0], e[1]), fill=(205, 205, 198, 130), width=2)
     for k in range(1, 7):
         f = k / 7.0; pts = [(cx + (e[0] - cx) * f * rng.uniform(0.92, 1.05), cy + (e[1] - cy) * f * rng.uniform(0.92, 1.05)) for e in ends]
-        d.line(pts, fill=(215, 215, 208, 160), width=2)
+        d.line(pts, fill=(205, 205, 198, 105), width=2)
+    if riss:                                                              # Haarrisse sternfoermig vom Loch aus + 2 Bogensegmente
+        rr = np.random.default_rng(zlib.crc32(repr(riss).encode())); ux, vy = riss[0] * N, riss[1] * N
+        for k in range(int(rr.integers(11, 16))):
+            a = rr.uniform(0, 2 * math.pi); L = N * rr.uniform(0.25, 1.0); x, y = ux + math.cos(a) * 18, vy + math.sin(a) * 18; pts = [(x, y)]
+            for _ in range(8):
+                a += rr.normal(0, 0.18); x += math.cos(a) * L / 8; y += math.sin(a) * L / 8; pts.append((x, y))
+            d.line(pts, fill=(8, 10, 10, 255), width=2); d.line([(p[0] + 1, p[1] + 1) for p in pts], fill=(150, 160, 155, 170), width=1)
+        for rad in (rr.uniform(40, 60), rr.uniform(75, 110)):
+            a0 = rr.uniform(0, 360); d.arc((ux - rad, vy - rad, ux + rad, vy + rad), a0, a0 + rr.uniform(70, 140), fill=(10, 12, 12, 240), width=2)
     bio = io.BytesIO(); im.save(bio, "PNG")
     b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG")
     rau = np.clip(55 + 110 * hell[::8, ::8] + 40 * st, 0, 255)                     # Schmutz/Schlieren matter als das blanke Glas
     b1 = io.BytesIO(); Image.fromarray(np.dstack([np.full_like(rau, 255), rau, np.zeros_like(rau)]).astype(np.uint8)).save(b1, "JPEG")
-    g = Mat("ls_ht_glas_%s" % zust, "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
-    _GLAS[zust] = g
+    g = Mat("ls_ht_glas_%s%s" % (zust, "_riss" if riss else ""), "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0, double=True); g.noatlas = True
+    _GLAS[key] = g
     return g
 
 
@@ -338,27 +349,35 @@ def scheibe(B, mat, xa, xb, ya, yb, z, zust, rng):
         t = min(ts); return (cx + dx * t, cy + dy * t)
     ecken = [(xa, ya), (xb, ya), (xb, yb), (xa, yb)]
     def ang(p): return math.atan2(p[1] - cy, p[0] - cx) % (2 * math.pi)
-    lochr = rng.uniform(0.05, 0.09) if zust == "beschaedigt" else 1.0
+    lochr = rng.uniform(0.045, 0.07) if zust == "beschaedigt" else 1.0
+    if zust == "beschaedigt": mat = glas_mat("beschaedigt", riss=(round(uv(cx, cy)[0], 3), round(uv(cx, cy)[1], 3)))
+    rest = -1
     for i in range(nr):
         a0, a1 = angs[i], angs[(i + 1) % nr] + (2 * math.pi if i == nr - 1 else 0)
-        if zust == "beschaedigt" and rng.random() < 0.3: continue              # ganze Scherbe fehlt
         r0 = lochr * rng.uniform(0.7, 1.5); r1 = lochr * rng.uniform(0.7, 1.5)
-        if zust == "zerstoert":                                             # nur Reste am Rahmen: innere Spitze weit draussen
+        if zust == "zerstoert" or i == rest:                                # nur Reste am Rahmen (beschaedigt: eine Scherbe herausgefallen, Rest im Falz): innere Spitze weit draussen
             p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
             f0, f1 = rng.uniform(0.55, 0.85), rng.uniform(0.55, 0.85)
             i0 = (cx + (p0[0] - cx) * f0, cy + (p0[1] - cy) * f0); i1 = (cx + (p1[0] - cx) * f1, cy + (p1[1] - cy) * f1)
         else:
             i0 = (cx + math.cos(a0) * r0, cy + math.sin(a0) * r0); i1 = (cx + math.cos(a1) * r1, cy + math.sin(a1) * r1)
             p0, p1 = rand_pt(a0), rand_pt(a1 % (2 * math.pi))
-        am = (a0 + a1) / 2; spitze = (cx + math.cos(am) * lochr * rng.uniform(0.3, 0.9), cy + math.sin(am) * lochr * rng.uniform(0.3, 0.9)) if zust == "beschaedigt" else None
+        am = (a0 + a1) / 2; spitze = (cx + math.cos(am) * lochr * rng.uniform(0.3, 0.9), cy + math.sin(am) * lochr * rng.uniform(0.3, 0.9)) if (zust == "beschaedigt" and i != rest) else None
         zw = [e for e in ecken if a0 < (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi) < a1]
         zw.sort(key=lambda e: (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi))
         poly = [i0, p0] + zw + [p1, i1] + ([spitze] if spitze else [])
-        c = np.mean(poly, axis=0); poly = [(c[0] + (p[0] - c[0]) * 0.985, c[1] + (p[1] - c[1]) * 0.985) for p in poly]        # Rissfuge
+        c = np.mean(poly, axis=0); fg = 0.997 if zust == "beschaedigt" else 0.985; poly = [(c[0] + (p[0] - c[0]) * fg, c[1] + (p[1] - c[1]) * fg) for p in poly]        # Rissfuge
         if zust == "beschaedigt" and rng.random() < 0.5:                    # Sprung ueber die Restflaeche: Scherbe nochmals geteilt
             k = len(poly) // 2; flaeche(poly[:k + 1], dz=rng.uniform(-0.001, 0.001), tilt=rng.uniform(-0.01, 0.01)); flaeche([poly[0]] + poly[k:], dz=rng.uniform(-0.001, 0.001))
         else:
             flaeche(poly, dz=rng.uniform(-0.0012, 0.0012), tilt=rng.uniform(-0.012, 0.012))
+    if zust == "beschaedigt":                                               # 2 herausgebrochene Scherben liegen unten im Kittfalz, schraeg angelehnt
+        for k in range(2):
+            x = rng.uniform(xa + 0.05, xb - 0.08); w2 = rng.uniform(0.03, 0.05); hh = rng.uniform(0.035, 0.06)
+            P = [(x, ya + 0.002), (x + w2, ya + 0.002), (x + w2 * rng.uniform(0.2, 0.8), ya + hh)]
+            zz = [z + 0.004, z + 0.004, z + 0.004 + rng.uniform(0.008, 0.014)]
+            B.tri(mat, (P[0][0], P[0][1], zz[0]), (P[1][0], P[1][1], zz[1]), (P[2][0], P[2][1], zz[2]), hint=np.array([0, 0, 1.0]),
+                  uvs=[(0.004, 0.40), (0.02, 0.45), (0.004, 0.50)])
 
 
 def scherben_boden(M, mat, x0, x1, z0, z1, rng):
@@ -445,52 +464,170 @@ def zarge_innen(M, m, b, zc):
             M.tube(m["eisen"], (x, y, z1), (x, y, z1 + 0.002), 0.0055, segs=7, col=False)
 
 
+def kern_mat():
+    """Roehrenspan-Kern der Innentuer (sichtbar an Bruchkanten): beige Spanplatte mit runden Roehren, eigen (prozedural)."""
+    if "kern" in _GLAS: return _GLAS["kern"]
+    from PIL import Image, ImageDraw, ImageFilter
+    import io
+    from glbbau import Mat
+    rng = np.random.default_rng(7); N = 256
+    base = rng.normal(0, 1, (N, N)).astype(np.float32); img = np.zeros((N, N, 3), np.float32) + np.array([168, 142, 100])
+    img += base[..., None] * 14; sp = rng.random((N, N)) < 0.08; img[sp] *= 0.7
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    for k in range(6):                                                     # Roehren (Querschnitt, je 1/6 der Kachel)
+        cx = (k + 0.5) * N / 6; d.ellipse((cx - 14, N * 0.25, cx + 14, N * 0.75), fill=(60, 48, 34))
+    im = im.filter(ImageFilter.GaussianBlur(0.6)); bio = io.BytesIO(); im.save(bio, "JPEG")
+    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG"); b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 235, 0)).save(b1, "JPEG")
+    g = Mat("ls_it_kern", "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0); g.noatlas = True
+    _GLAS["kern"] = g
+    return g
+
+
+def spuren_mat(zust, bw, y0, y1, xd):
+    """Gebrauchsspuren der Innentuer als Alpha-Bild ueber das ganze Blatt (u = x/bw, v = 0 oben): Griffschmutz um Druecker und an der
+    Schlosskante, Stoss-/Schuhspuren unten, Staub auf den Friesoberkanten, Kratzer; ab beschaedigt Dellen, verwittert Wasserrand."""
+    key = ("spur", zust)
+    if key in _GLAS: return _GLAS[key]
+    from PIL import Image, ImageDraw, ImageFilter
+    import io
+    from glbbau import Mat
+    st = {"heil": 0.45, "verwittert": 1.0, "beschaedigt": 1.15, "zerstoert": 1.4}[zust]; rng = np.random.default_rng(zlib.crc32(("spur" + zust).encode()))
+    W, Hh = 512, 1024; sx = W / bw; sy = Hh / (y1 - y0); P = lambda x, y: (x * sx, (y1 - y) * sy)
+    col = np.zeros((Hh, W, 3), np.float32); al = np.zeros((Hh, W), np.float32)
+    yy, xx = np.mgrid[0:Hh, 0:W].astype(np.float32); X = xx / sx; Y = y1 - yy / sy
+    def rausch(cells):
+        r = rng.random(cells).astype(np.float32)
+        return np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), np.float32) / 255
+    def leg(a, c):
+        nonlocal col, al
+        a = np.clip(a, 0, 1); na = al + a * (1 - al); col = (col * al[..., None] * (1 - a[..., None]) + np.array(c) * a[..., None]) / np.maximum(na[..., None], 1e-4); al = na
+    n1, n2 = rausch((8, 16)), rausch((40, 80))
+    leg(np.exp(-(((X - xd) / 0.085) ** 2 + ((Y - 1.06) / 0.13) ** 2)) * (0.30 + 0.22 * st) * (0.6 + 0.6 * n2), (52, 40, 28))     # Griffschmutz
+    leg(np.clip(1 - (bw - X) / 0.035, 0, 1) * np.exp(-((Y - 1.05) / 0.3) ** 2) * (0.35 + 0.2 * st) * (0.5 + 0.7 * n2), (48, 38, 28))   # Schlosskante
+    leg(np.clip(1 - (Y - y0) / 0.22, 0, 1) ** 1.5 * (0.12 + 0.15 * st) * (0.4 + 0.9 * n1), (60, 50, 40))                         # Fussschmutz
+    for ry in (y0 + 0.2, 0.98, 1.22, y1 - 0.12):                                                                                       # Staub auf Friesoberkanten
+        leg(np.clip(1 - np.abs(Y - ry + 0.007) / 0.008, 0, 1) * ((X > 0.12) & (X < bw - 0.12)) * (0.16 + 0.16 * st) * (0.5 + 0.7 * n2), (176, 168, 150))
+    if zust != "heil":
+        leg((0.06 + 0.06 * st) * n1, (150, 140, 118))                                                                                  # Staubschleier
+        leg(np.exp(-((Y - y0 - 0.09 - 0.03 * n1) / 0.008) ** 2) * 0.45 * st, (58, 44, 30))                                             # Wasserrand
+    im = Image.fromarray(np.dstack([np.clip(col, 0, 255), al * 255]).astype(np.uint8), "RGBA"); d = ImageDraw.Draw(im)
+    for _ in range(int(14 + 22 * st)):                                                                                                 # Schuh-/Stossspuren
+        x, y = rng.uniform(0.05, bw - 0.05), rng.uniform(y0 + 0.02, y0 + 0.28); L = rng.uniform(0.02, 0.09)
+        d.line((P(x, y), P(x + L, y + rng.uniform(-0.01, 0.01))), fill=(30, 26, 22, int(rng.uniform(90, 190))), width=int(rng.integers(2, 5)))
+    for _ in range(int(30 + 70 * st)):                                                                                                 # Kratzer hell
+        x, y = rng.uniform(0.02, bw - 0.02), rng.uniform(y0 + 0.05, y1 - 0.05); a = rng.uniform(0, math.pi); L = rng.uniform(0.015, 0.12)
+        d.line((P(x, y), P(x + math.cos(a) * L, y + math.sin(a) * L)), fill=(205, 182, 145, int(rng.uniform(70, 150))), width=1)
+    if st >= 1.1:                                                                                                                      # Dellen: dunkler Kern, heller Rand
+        for _ in range(int(8 + 8 * st)):
+            x, y = rng.uniform(0.05, bw - 0.05), rng.uniform(y0 + 0.1, y1 - 0.2); r = rng.uniform(0.006, 0.016)
+            (a0, b0_), (a1, b1_) = P(x - r, y + r), P(x + r, y - r)
+            d.ellipse((a0 - 2, b0_ - 1, a1 + 2, b1_ + 1), fill=(196, 170, 128, 90)); d.ellipse((a0, b0_, a1, b1_), fill=(78, 56, 36, 95))
+    bio = io.BytesIO(); im.save(bio, "PNG")
+    b0 = io.BytesIO(); Image.new("RGB", (8, 8), (128, 128, 255)).save(b0, "JPEG"); b1 = io.BytesIO(); Image.new("RGB", (8, 8), (255, 225, 0)).save(b1, "JPEG")
+    g = Mat("ls_it_spuren_%s" % zust, "x", custom=(bio.getvalue(), b0.getvalue(), b1.getvalue()), metal=0.0, rough=1.0, alpha=1.0); g.noatlas = True
+    _GLAS[key] = g
+    return g
+
+
+def spur_flaeche(B, mat, bw, y0, y1, xa, xb, ya, yb, z, vorn=True):
+    """Ausschnitt des Spurenbilds auf eine Teilflaeche (UV aus Blattkoordinaten), vorn (+z) oder hinten (-z, gespiegelt)."""
+    uv = lambda x, y: ((x / bw) if vorn else (1 - x / bw), (y1 - y) / (y1 - y0))
+    h = np.array([0, 0, 1.0 if vorn else -1.0])
+    B.tri(mat, (xa, ya, z), (xb, ya, z), (xb, yb, z), hint=h, uvs=[uv(xa, ya), uv(xb, ya), uv(xb, yb)])
+    B.tri(mat, (xa, ya, z), (xb, yb, z), (xa, yb, z), hint=h, uvs=[uv(xa, ya), uv(xb, yb), uv(xa, yb)])
+
+
+def loch_umriss(cx, cy, rx, ry, rng, n=26, zacken=4):
+    """Gezackter Lochumriss (geschlossen, Winkel sortiert): Ellipse * geglaettetes Rauschen + 3-5 lange Zacken entlang der Faser (y)."""
+    a = np.linspace(0, 2 * math.pi, n, endpoint=False) + rng.uniform(0, 0.2)
+    w = np.convolve(np.r_[rng.normal(0, 1, n), rng.normal(0, 1, 4)], np.ones(3) / 3, "same")[:n]
+    r = 1 + 0.16 * w
+    for k in rng.choice(n, zacken, replace=False):
+        r[k] += rng.uniform(0.35, 0.8) * (1.6 if abs(math.sin(a[k])) > 0.7 else 1.0)          # Zacken laenger laengs der Faser
+    return [(cx + math.cos(t) * rx * q, cy + math.sin(t) * ry * q) for t, q in zip(a, r)]
+
+
+def fuellung_loch(B, h, kern, fx0, fx1, fy0, fy1, zf0, zf1, umr, rng, zurueck=None):
+    """Fuellung mit gezacktem Loch: Deckfurnier vorn und hinten als Flaechen um den Umriss, Roehrenspankern als Lochwand, Furnierlappen
+    an der Bruchkante nach aussen (in Schlagrichtung -z) gebogen. zurueck = zweiter (kleinerer) Umriss fuer das hintere Furnier."""
+    def ring_flaeche(pts, z, sg):
+        c = np.mean(pts, axis=0)
+        def rp(p):
+            dx, dy = p[0] - c[0], p[1] - c[1]; ts = []
+            if abs(dx) > 1e-9: ts += [t for t in ((fx0 - c[0]) / dx, (fx1 - c[0]) / dx) if t > 0]
+            if abs(dy) > 1e-9: ts += [t for t in ((fy0 - c[1]) / dy, (fy1 - c[1]) / dy) if t > 0]
+            t = min(ts); return (c[0] + dx * t, c[1] + dy * t)
+        ecken = [(fx0, fy0), (fx1, fy0), (fx1, fy1), (fx0, fy1)]
+        ang = lambda p: math.atan2(p[1] - c[1], p[0] - c[0]) % (2 * math.pi)
+        hint = np.array([0, 0, float(sg)])
+        for i in range(len(pts)):
+            p0, p1 = pts[i], pts[(i + 1) % len(pts)]; a0 = ang(p0); da = (ang(p1) - a0) % (2 * math.pi)
+            a1 = a0 + (da if da < math.pi else 0.0)                     # Ruecklaeufer (Zacke/Klemmung) ohne Ecken, sonst deckt der Faecher alles zu
+            zw = sorted([e for e in ecken if a0 < (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi) < a1], key=lambda e: (ang(e) if ang(e) >= a0 else ang(e) + 2 * math.pi))
+            ring = [rp(p0)] + zw + [rp(p1)]
+            for q0, q1 in zip(ring, ring[1:]):
+                B.tri(h, (p0[0], p0[1], z), (q0[0], q0[1], z), (q1[0], q1[1], z), hint=hint)
+            B.tri(h, (p0[0], p0[1], z), (rp(p1)[0], rp(p1)[1], z), (p1[0], p1[1], z), hint=hint)
+    hinten = zurueck or umr
+    ring_flaeche(umr, zf1, 1); ring_flaeche(hinten, zf0, -1)
+    zm = (zf0 + zf1) / 2; s = 0.0
+    for pts, za, zb in ((umr, zm, zf1), (hinten, zf0, zm)):                    # Kern als Lochwand (nach innen gerichtet)
+        c = np.mean(pts, axis=0)
+        for i in range(len(pts)):
+            p0, p1 = pts[i], pts[(i + 1) % len(pts)]; L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+            u0, u1 = s / 0.08, (s + L) / 0.08; s += L
+            hn = np.array([c[0] - (p0[0] + p1[0]) / 2, c[1] - (p0[1] + p1[1]) / 2, 0.0])
+            B.tri(kern, (p0[0], p0[1], za), (p1[0], p1[1], za), (p1[0], p1[1], zb), hint=hn, uvs=[(u0, 0.25), (u1, 0.25), (u1, 0.75)])
+            B.tri(kern, (p0[0], p0[1], za), (p1[0], p1[1], zb), (p0[0], p0[1], zb), hint=hn, uvs=[(u0, 0.25), (u1, 0.75), (u0, 0.75)])
+    for pts, z, wink in ((umr, zf1, (0.5, 1.2)), (hinten, zf0, (0.9, 1.5))):     # Furnierlappen, nach -z gebogen (vorn hinein, hinten heraus)
+        c = np.mean(pts, axis=0)
+        for i in range(len(pts)):
+            if rng.random() > 0.45: continue
+            p0, p1 = np.array(pts[i]), np.array(pts[(i + 1) % len(pts)]); m_ = (p0 + p1) / 2; inn = (c - m_) / max(np.linalg.norm(c - m_), 1e-6)
+            L = rng.uniform(0.012, 0.035); a = rng.uniform(*wink)
+            tip = (m_[0] + inn[0] * L * math.cos(a) + rng.uniform(-0.006, 0.006), m_[1] + inn[1] * L * math.cos(a), z - L * math.sin(a))
+            for sg in (1, -1):
+                B.tri(h, (p0[0], p0[1], z), (p1[0], p1[1], z), tip, hint=np.array([0, 0, float(sg)]))
+
+
 def blatt_innen(m, b, zust, rng):
-    """Innentuer-Blatt (alt welle_5): zwei Fuellungen mit Profilrahmen, Friese mit richtiger Faserrichtung, Aufsatzbaender schwarz,
-    Rosettendruecker + Schluesselrosette schwarz."""
+    """Innentuer-Blatt (alt welle_5): zwei Fuellungen mit Profilrahmen, Friese mit richtiger Faserrichtung und je Teil versetzter Maserung,
+    Aufsatzbaender schwarz, Rosettendruecker + Schluesselrosette schwarz, Gebrauchsspuren als Bild auf allen Sichtflaechen.
+    beschaedigt: Faustloch mit gezackter Furnierkante, Roehrenspankern, Lappen nach aussen; zerstoert: untere Fuellung herausgetreten."""
     FT = b["FT"]; bw = 1.0 - 2 * b["ZB"] - 0.006; y0, y1 = 0.008, H - b["ZB"] - 0.004
     B = Mesh(); h = m["holz"]; F = 0.12; z0, z1 = -FT / 2, FT / 2
-    B.box(h, 0.0, F, y0, y1, z0, z1, ch=0.003, col=False); B.box(h, bw - F, bw, y0, y1, z0, z1, ch=0.003, col=False)
-    quer(B, h, F, bw - F, y1 - F, y1, z0, z1); quer(B, h, F, bw - F, y0, y0 + 0.2, z0, z1); quer(B, h, F, bw - F, 0.98, 1.22, z0, z1)
+    off = lambda: float(rng.uniform(0.2, 1.6))
+    for (xa, xb) in ((0.0, F), (bw - F, bw)):                                   # Hoehenfriese, Maserung je Teil versetzt
+        o = off(); mk = B.mark(); B.box(h, xa + o, xb + o, y0 + o, y1 + o, z0, z1, ch=0.003, col=False); B.xform(mk, None, (-o, -o, 0.0))
+    riegel = [(y1 - F, y1), (y0, y0 + 0.2), (0.98, 1.22)]
+    for (ya, yb) in riegel: quer(B, h, F, bw - F, ya, yb, z0, z1, off=off())
     felder = [(y0 + 0.2, 0.98), (1.22, y1 - F)]
-    loch = None
-    if zust == "beschaedigt": loch = (0, rng.uniform(0.25, 0.45), rng.uniform(0.15, 0.25))      # Faustloch untere Fuellung
-    if zust == "zerstoert": loch = (0, 0.0, 1.0)                                               # untere Fuellung herausgetreten
+    xd = bw - 0.06; sp = spuren_mat(zust, bw, y0, y1, xd); zf0, zf1 = -0.008, 0.008; L = 0.016
     for i, (fy0, fy1) in enumerate(felder):
-        fx0, fx1 = F, bw - F; zf0, zf1 = -0.008, 0.008                 # Fuellung duenner, zurueckgesetzt
-        if loch and loch[0] == i:
-            if loch[2] >= 1.0:
-                for (xa, xb, ya, yb) in ((fx0, fx0 + 0.05, fy0, fy1), (fx1 - 0.07, fx1, fy0, fy0 + 0.35)):
-                    B.box(h, xa, xb, ya, yb, zf0, zf1, ch=0.001, col=False)
-                splitter(B, h, fx0 + 0.05, fx0 + 0.14, fy0 + 0.02, 1, 0.016, rng, n=3)
-                splitter(B, h, fx1 - 0.16, fx1 - 0.07, fy1 - 0.02, -1, 0.016, rng, n=3)
-            else:
-                # Faustloch: ausgefranster Umriss aus schmalen Streifen (Furnier reisst laengs der Faser), Spaene nach innen gebogen
-                cx = fx0 + (fx1 - fx0) * rng.uniform(0.38, 0.55); cy = fy0 + loch[1] + loch[2] / 2
-                rx, ry = rng.uniform(0.08, 0.11), loch[2] / 2 + 0.02; ns = 40; sw = (fx1 - fx0) / ns
-                wa = np.convolve(rng.normal(0, 1, ns + 6), np.ones(4) / 4, 'valid')[:ns + 3]; wb = np.convolve(rng.normal(0, 1, ns + 6), np.ones(4) / 4, 'valid')[:ns + 3]
-                for j in range(ns):
-                    xa = fx0 + j * sw; xm_ = xa + sw / 2; u = (xm_ - cx) / rx
-                    if abs(u) >= 1.0:
-                        B.box(h, xa, xa + sw, fy0, fy1, zf0, zf1, ch=0.0, col=False); continue
-                    hh = ry * math.sqrt(1 - u * u)
-                    sp = lambda: (0.35 if rng.random() < 0.12 else 0.0)
-                    ya = cy - hh * (1 + 0.28 * wa[j] + sp()) - 0.012; yb = cy + hh * (1 + 0.28 * wb[j] + sp()) + 0.012
-                    B.box(h, xa, xa + sw, fy0, ya, zf0, zf1, ch=0.0, col=False); B.box(h, xa, xa + sw, yb, fy1, zf0, zf1, ch=0.0, col=False)
-                    for (yk, sg_) in ((ya, 1), (yb, -1)):
-                        if rng.random() < 0.55:
-                            L = rng.uniform(0.015, 0.06); mk = B.mark()
-                            B.box(h, xa + 0.001, xa + sw - 0.001, 0.0 if sg_ > 0 else -L, L if sg_ > 0 else 0.0, -0.003, 0.003, ch=0.0, col=False)
-                            kn = -sg_ * rng.uniform(0.2, 0.9)
-                            R = np.array([[1, 0, 0], [0, math.cos(kn), math.sin(kn)], [0, -math.sin(kn), math.cos(kn)]])
-                            B.xform(mk, R, (0.0, yk + (0.0 if sg_ > 0 else 0.0), 0.0))
+        fx0, fx1 = F, bw - F
+        o = off(); mk = B.mark()
+        if i == 0 and zust == "beschaedigt":
+            cx = fx0 + (fx1 - fx0) * rng.uniform(0.4, 0.6); cy = fy0 + rng.uniform(0.32, 0.5)
+            umr = loch_umriss(cx + o, cy + o, rng.uniform(0.07, 0.09), rng.uniform(0.08, 0.1), rng, zacken=int(rng.integers(3, 6)))
+            hin = loch_umriss(cx + o, cy + o, 0.10, 0.12, rng, zacken=4)
+            fuellung_loch(B, h, m["kern"], fx0 + o + L / 2, fx1 + o - L / 2, fy0 + o + L / 2, fy1 + o - L / 2, zf0, zf1, umr, rng, zurueck=hin)
+        elif i == 0 and zust == "zerstoert":
+            cx, cy = (fx0 + fx1) / 2 + rng.uniform(-0.03, 0.03), (fy0 + fy1) / 2 - 0.03
+            umr = loch_umriss(cx + o, cy + o, (fx1 - fx0) * 0.5, (fy1 - fy0) * 0.47, rng, n=34, zacken=5)
+            umr = [(min(max(x, fx0 + o + 0.012), fx1 + o - 0.012), min(max(y, fy0 + o + 0.012), fy1 + o - 0.012)) for (x, y) in umr]
+            fuellung_loch(B, h, m["kern"], fx0 + o + L / 2, fx1 + o - L / 2, fy0 + o + L / 2, fy1 + o - L / 2, zf0, zf1, umr, rng)
         else:
-            B.box(h, fx0, fx1, fy0, fy1, zf0, zf1, ch=0.002, col=False)
+            B.box(h, fx0 + o, fx1 + o, fy0 + o, fy1 + o, zf0, zf1, ch=0.002, col=False)
+        B.xform(mk, None, (-o, -o, 0.0))
         for sg in (1, -1):                                              # Profilleiste (Kehlstoss) um die Fuellung, beidseitig
             zz = (zf1, z1 - 0.004) if sg > 0 else (z0 + 0.004, zf0)
-            L = 0.016
             B.box(h, fx0, fx1, fy0, fy0 + L, *zz, ch=0.004, col=False); B.box(h, fx0, fx1, fy1 - L, fy1, *zz, ch=0.004, col=False)
             B.box(h, fx0, fx0 + L, fy0, fy1, *zz, ch=0.004, col=False); B.box(h, fx1 - L, fx1, fy0, fy1, *zz, ch=0.004, col=False)
+        if not (i == 0 and zust in ("beschaedigt", "zerstoert")):       # Spuren auf der Fuellung (nicht ueber ein Loch legen)
+            spur_flaeche(B, sp, bw, y0, y1, fx0 + L, fx1 - L, fy0 + L, fy1 - L, zf1 + 0.0012); spur_flaeche(B, sp, bw, y0, y1, fx0 + L, fx1 - L, fy0 + L, fy1 - L, zf0 - 0.0012, vorn=False)
+    for zz, vorn in ((z1 + 0.0012, True), (z0 - 0.0012, False)):         # Spuren auf Friesen
+        for (xa, xb) in ((0.0, F), (bw - F, bw)): spur_flaeche(B, sp, bw, y0, y1, xa, xb, y0, y1, zz, vorn)
+        for (ya, yb) in riegel: spur_flaeche(B, sp, bw, y0, y1, F, bw - F, ya, yb, zz, vorn)
     # Aufsatzbaender (Bandseite links, auf der Aussenseite sichtbar wie alt)
     for yb_ in (1.62, 0.32):
         B.box(m["eisen"], 0.012, 0.052, yb_ - 0.04, yb_ + 0.04, z1, z1 + 0.004, ch=0.002, col=False)
@@ -506,13 +643,19 @@ def blatt_innen(m, b, zust, rng):
         B.tube(m["eisen"], (xd, 1.06, zz + sg * 0.055), (xd - 0.13, 1.06, zz + sg * 0.06), 0.0095, segs=10, col=False)
         B.tube(m["eisen"], (xd, 0.95, zz), (xd, 0.95, zz + sg * 0.008), 0.02, segs=14, col=False)
         B.box(m["schwelle"], xd - 0.003, xd + 0.003, 0.94, 0.958, zz + sg * 0.008 if sg > 0 else zz - 0.0085, zz + 0.0085 if sg > 0 else zz + sg * 0.008, ch=0.0, col=False)
-    if zust != "heil":
-        fuss, lauf = decal_mats("innentuer", zust)
-        aufleger(B, fuss, 0.0, bw, y0, y0 + 0.35, z1 + 0.0025)
-        aufleger(B, lauf, xd - 0.11, xd + 0.03, 0.9, 1.16, z1 + 0.0025)
     B.cols.append(("box", (0.0, bw, y0, y1, z0, z1)))
     return B, bw
 
+
+def truemmer_boden(M, m, x0, x1, z0, z1, rng):
+    """Herausgetretene Fuellungsstuecke flach am Boden (in der Zelle): Furnierplatten mit Kern."""
+    for _ in range(int(rng.integers(4, 7))):
+        w, l = rng.uniform(0.05, 0.12), rng.uniform(0.08, 0.22); x, z = rng.uniform(x0 + 0.1, x1 - 0.1), rng.uniform(z0 + 0.06, z1 - 0.06)
+        a = rng.uniform(0, math.pi); mk = M.mark(); o = float(rng.uniform(0.2, 1.5))
+        M.box(m["holz"], -w / 2 + o, w / 2 + o, 0.0 + o, 0.016 + o, -l / 2 + o, l / 2 + o, ch=0.0, col=False); M.xform(mk, None, (-o, -o, -o))
+        R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); t = rng.uniform(-0.12, 0.12)
+        Rx = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
+        M.xform(mk, R @ Rx, (x, 0.012, z))
 
 def name(art, lage, zust, grund=False):
     base = "ls_block_%s_holz_1x2" % art
@@ -537,6 +680,9 @@ def baue(art, lage, zust, out, grund=False):
     if art == "haustuer": zarge_haus(M, m, b, zc); B, bw = blatt_haus(m, b, zust, rng)
     elif art == "innentuer": zarge_innen(M, m, b, zc); B, bw = blatt_innen(m, b, zust, rng)
     else: zarge(M, m, b, zc, rng); B, bw = blatt(m, b, zust, rng)
+    if art == "innentuer" and zust == "zerstoert":
+        d_ = 1.0 if zc < -0.01 else -1.0
+        truemmer_boden(M, m, -0.4, 0.4, *sorted((zc + d_ * 0.06, zc + d_ * 0.42)), rng)
     if art == "haustuer" and zust == "zerstoert":
         d_ = 1.0 if zc < -0.01 else -1.0
         scherben_boden(M, glas_mat(zust), -0.35, 0.35, *sorted((zc + d_ * 0.05, zc + d_ * 0.3)), rng)
@@ -553,7 +699,7 @@ def baue(art, lage, zust, out, grund=False):
         mk = ({}, 0)
         a = math.radians(rng.uniform(4.0, 5.5)); R = np.array([[math.cos(-a), -math.sin(-a), 0], [math.sin(-a), math.cos(-a), 0], [0, 0, 1.0]])
         d = 1.0 if zc < -0.01 else -1.0                                       # eingetreten nach innen (-z), hinten nur Richtung Zellmitte
-        yaw = -d * math.radians(rng.uniform(20, 26)); Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
+        yaw = -d * math.radians(rng.uniform(9, 13) if art == "innentuer" else rng.uniform(20, 26)); Ry = np.array([[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]])
         B.xform(mk, Ry @ R, (xb, -0.006, zfl))
         merge(M, B); M.einpassen((-0.5, 0.0, -0.5), (0.5, 2.0, 0.5), rand=0.01)
         os.environ["LS_COLNAME"] = "-colonly"
