@@ -222,6 +222,9 @@ def atlas(quelle, aus):
 Z_FAECHER, Z_VORHANG, Z_OBEN, Z_EINZELN = (0, 0, .5, .5), (.5, 0, 1, .5), (0, .5, .5, 1), (.5, .5, 1, 1)
 
 
+UNTEN = 0.72   # Tönung der Kartenrückseite (von unten gesehen), R7
+
+
 class Netz:
     def __init__(self):
         self.P, self.N, self.T, self.U, self.C, self.I = [], [], [], [], [], []
@@ -239,7 +242,8 @@ class Netz:
                     along = punkte[min(i + 1, k - 1)][0] - punkte[max(i - 1, 0)][0]
                     w = 1.0 if np.dot(np.cross(nf, t), along) > 0 else -1.0
                     self.P.append(punkte[i][e]); self.N.append(nf); self.T.append(np.r_[t, w]); self.U.append(uvs[i][e])
-                    self.C.append([farbe[i], farbe[i], farbe[i], reach[i]])
+                    fb = farbe[i] * (1.0 if front > 0 else UNTEN)          # Unterseite der Zweige im Eigenschatten
+                    self.C.append([fb, fb, fb, reach[i]])
             for i in range(k - 1):
                 a, b, c, d = o + 2 * i, o + 2 * i + 1, o + 2 * i + 3, o + 2 * i + 2
                 p0, p1, p2 = np.array(self.P[a]), np.array(self.P[b]), np.array(self.P[c])
@@ -320,15 +324,15 @@ def stamm(H, r0, rng):
     return P, N, U, I, T
 
 
-def ast_holz(P, N, U, I, T, punkte, r0):
-    """Dünner Ast als 3-seitiges Rohr entlang punkte (Rinde)."""
+def ast_holz(P, N, U, I, T, punkte, r0, spitz=0.5):
+    """Dünner Ast als 3-seitiges Rohr entlang punkte (Rinde). spitz = Verjüngung bis zum Ende (R7: 0,85 sah aus wie Stacheln)."""
     o = len(P)
     k = len(punkte)
     for j, p in enumerate(punkte):
         d = norm(punkte[min(j + 1, k - 1)] - punkte[max(j - 1, 0)])
         a = norm(np.cross(d, [0, 1, 0])) if abs(d[1]) < 0.95 else np.array([1.0, 0, 0])
         b = np.cross(a, d)
-        r = r0 * (1 - 0.85 * j / (k - 1))
+        r = r0 * (1 - spitz * j / (k - 1))
         for i in range(4):
             w = 2 * math.pi * i / 3
             n = a * math.cos(w) + b * math.sin(w)
@@ -345,6 +349,8 @@ def bauen(aus, name, H, saat, form="mittel"):
     rng = np.random.default_rng(saat)
     lp = Netz()
     rinde = list(stamm(H, 0.012 * H + 0.06, rng))
+    n_stamm = len(rinde[0])
+    tote = []
     # Kronenform: Ansatz (frei astloser Stamm im Bestand), Breite
     ansatz = {"schmal": 0.42, "mittel": 0.3, "breit": 0.16}[form] * H
     breite = {"schmal": 0.15, "mittel": 0.19, "breit": 0.23}[form] * H
@@ -372,8 +378,11 @@ def bauen(aus, name, H, saat, form="mittel"):
             pts = np.array(pts)
             if tot:
                 if rng.random() < 0.5:
-                    kurz = pts[: rng.integers(2, 4)]
-                    ast_holz(*rinde, kurz, 0.025)
+                    kurz = pts[: rng.integers(2, 4)].copy()
+                    kurz[1:, 1] -= np.linspace(0.02, 0.06, len(kurz) - 1)      # dürrer Ast hängt leicht, stumpf abgebrochen
+                    tot_von = len(rinde[0])
+                    ast_holz(*rinde, kurz, 0.022, spitz=0.3)
+                    tote.append((tot_von, len(rinde[0])))
                 continue
             ast_holz(*rinde, pts[:3], 0.02 + 0.03 * f * (L / breite))   # äußeres Holz verdeckt das Laub
             karten_ast(lp, pts, f, L, rmax, rng, H)
@@ -411,6 +420,8 @@ def bauen(aus, name, H, saat, form="mittel"):
     rp = np.array(sP, np.float32); rc = np.ones((len(rp), 4), np.float32); rc[:, 3] = 0
     # Rinde innen im Kronenraum dunkler (kein Licht)
     rc[:, :3] = np.clip(0.45 + 0.55 * np.clip((ansatz - rp[:, 1]) / 3 + 0.2, 0, 1), 0.4, 1)[:, None]
+    rc[n_stamm:, :3] = 0.5      # Astholz und dürre Stummel dunkler als der Stamm (dünn, grau-braun, im Schatten)
+    for a, b in tote: rc[a:b, :3] = 0.38
     L = lp.arrays()
     schreibe_glb(os.path.join(aus, name + ".glb"),
                  [dict(pos=rp, nor=np.array(sN, np.float32), tan=np.array(sT, np.float32), uv=np.array(sU, np.float32), idx=np.array(sI, np.uint32), col=rc, material=0),

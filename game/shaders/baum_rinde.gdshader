@@ -15,7 +15,8 @@ uniform float wind_strength = 1.0;
 uniform vec2 wind_dir = vec2(0.8, 0.6);
 uniform float uv_kachel = 1.0;
 uniform vec3 laub_ton = vec3(1.0);
-uniform float mip_deckung = 0.25;   // Alpha-Zuschlag je Mip-Stufe (Birkenlaub 0,25; Astkarten weniger, sonst Kleckse)
+uniform float mip_deckung = 0.25;
+uniform float farbe_anteil = 0.35;  // wie stark die Eckfarbe (Kronenschatten) die Rinde tönt   // Alpha-Zuschlag je Mip-Stufe (Birkenlaub 0,25; Astkarten weniger, sonst Kleckse)
 
 varying float reach;
 varying vec3 var_col;
@@ -40,7 +41,7 @@ void fragment() {
 	vec2 uv = UV * uv_kachel;
 	vec4 a = texture(albedo_tex, uv);
 	vec4 s = texture(smra_tex, uv);
-	ALBEDO = a.rgb * mix(vec3(1.0), var_col, 0.35);   // Rinde nur leicht getönt (Eckfarbe = Kronenschatten)
+	ALBEDO = a.rgb * mix(vec3(1.0), var_col, farbe_anteil);   // Rinde nur leicht getönt (Eckfarbe = Kronenschatten)
 	NORMAL_MAP = texture(normal_tex, uv).rgb;
 	NORMAL_MAP_DEPTH = normal_staerke;
 	ROUGHNESS = clamp(s.b, 0.35, 1.0);

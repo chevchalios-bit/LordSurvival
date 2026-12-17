@@ -110,3 +110,13 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Lizenz: LIZENZEN.md Zeile Fichten, Rinde jetzt gemeinfrei (Commons), Poly-Haven-pine_bark entfällt.
 - Spielnachweis/Liste P: beim Leistungsprüfer angemeldet (Nachtlauf), noch offen.
 - Selbstnote (streng): Rinde nah 8,5, Krone von unten 7,5, Impostor-Übergang 8,5 → gesamt unter 9, noch keine Endfreigabe-Abgabe. Nächster Hebel: Krone von unten (Zweigdichte, Hängetriebe), Fab-Fichten/Tannen am PC ab 00:30.
+
+## Runde 7 (eigene Selbstprüfung: Krone von unten 7,5 – zu hell grün, Schmierstreifen, weiße Stachel-Äste)
+- **Quellenprüfung:** keine neue Quelle nötig (nur Shader- und Netzwerte); Fab-Fichten/Tannen auf Lords PC werden ab 00:30 gesichtet.
+- **Kartenrückseite** (von unten gesehen) Eckfarbe × 0,72 (Eigenschatten der Zweige), **Durchlicht** Fichte 0,35 statt 1 (dicke Nadeln, Birke unverändert 1).
+- **Flache Karten ausblenden:** `kante_aus` 0,22 im baum_scan.gdshader (Flächennormale aus dFdx/dFdy, nicht die gebogene Eckennormale) gegen Schmierstreifen. Seitenansicht in Augenhöhe: Himmelsanteil 53,9 → 54,3 %, Krone also nicht ausgedünnt.
+- **Dürre Äste unter dem Kronenansatz:** stumpf abgebrochen (Verjüngung 0,3 statt 0,85), hängen leicht, Eckfarbe 0,38; Astholz in der Krone 0,5 und Rinden-`farbe_anteil` 0,9 (vorher 0,35, die Tönung kam kaum an).
+- Schalter `LS_AUS=kronenunten` = Shaderwerte von R6 (Netz bleibt). Test „Fichtenkrone von unten …“ grün, Gegenprobe mit LS_AUS rot. BaumScanTest 43/43. Dreiecke unverändert.
+- Leistung: keine neuen Pipelines (nur Uniforms), dFdx/dFdy + 1 smoothstep je Laubpixel nur bei Fichten → in Liste P Nachtlauf (Wald 120 s).
+- Tafel `stufe5c_fichte/krone_unten_r7_tafel.jpg` (oben R6/R7 Blick in die Krone, unten Augenhöhe mit/ohne).
+- Selbstnote: Krone von unten 8 (dunkler, keine Stacheln mehr, aber noch einzelne lange gestreckte Karten der untersten Äste dicht über der Kamera), Augenhöhe 8. Gesamt weiter unter 9.

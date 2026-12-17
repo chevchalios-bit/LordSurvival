@@ -226,6 +226,8 @@ public static class TreeModels
     }
 
     /// <summary>Material eines Scan-Nadelbaums: Texturen &lt;art&gt;_laub_* / &lt;art&gt;_rinde_* (fichte_01 → fichte_*).</summary>
+    /// <summary>Fichtenkrone von unten (R7): Nadeln dick → wenig Durchlicht; flach angesehene Karten ausblenden. LS_AUS=kronenunten = R6.</summary>
+    public const float DurchlichtFichte = 0.35f, KanteAusFichte = 0.22f;
     private static ShaderMaterial NadelMat(string name, bool laub)
     {
         int us = name.LastIndexOf('_');
@@ -236,8 +238,9 @@ public static class TreeModels
         m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(NadelPfad + k + "_albedo.webp"));
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(NadelPfad + k + "_normal.webp"));
         m.SetShaderParameter("smra_tex", GD.Load<Texture2D>(NadelPfad + k + "_smra.webp"));
-        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", 0.1f); }   // Scan-Farbe der Zweige ist schon fichtengrün
-        else m.SetShaderParameter("normal_staerke", 1.3f);   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
+        if (laub) { m.SetShaderParameter("normal_staerke", 0.6f); m.SetShaderParameter("alpha_schwelle", 0.4f); m.SetShaderParameter("laub_ton", new Vector3(1.02f, 1.1f, 1.04f)); m.SetShaderParameter("mip_deckung", 0.1f);
+            if (!LordSurvival.Env.EnvController.Aus("kronenunten")) { m.SetShaderParameter("durchlicht", DurchlichtFichte); m.SetShaderParameter("kante_aus", KanteAusFichte); } }   // Scan-Farbe der Zweige ist schon fichtengrün
+        else { m.SetShaderParameter("normal_staerke", 1.3f); if (!LordSurvival.Env.EnvController.Aus("kronenunten")) m.SetShaderParameter("farbe_anteil", 0.9f); }   // Schuppenrinde: tiefe Risse im Streiflicht (Bild-QS 17.12.)
         _nadelMat[k] = m;
         return m;
     }

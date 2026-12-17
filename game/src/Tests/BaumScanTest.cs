@@ -33,6 +33,7 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
+        Try("Stufe 5b R7: Fichtenkrone von unten: Durchlicht 0,35, flache Karten ausblenden, Kartenrückseite dunkler, dürre Äste dunkel; Birke unverändert", KroneUnten);
         Try("Stufe 5b: Abschnitt-Nadelbäume = Scan-Fichten ohne Jungbirken, mit LS_AUS=nadel alte Fichten (MakeNadel-Verdrahtung)", NadelVerdrahtung);
         _tm?.Free(); _tm = null;
         return res;
@@ -194,6 +195,32 @@ public static class BaumScanTest
         bool code = mat.Shader.Code.Contains("nur_waagerecht") && mat.Shader.Code.Contains("ring_grad");
         bool ok = ringe == 3f && hoehe && code && aus == LordSurvival.Env.EnvController.Aus("impostorringe");
         return (ok, $"Ringe {ringe}, Formen {zeilen}, Atlas {tex.GetWidth()}×{tex.GetHeight()}, Rahmen {mat.GetShaderParameter("rahmen")}, nur waagerecht {aus}");
+    }
+
+    private static (bool, string) KroneUnten()
+    {
+        var fehler = new List<string>(); var info = new List<string>();
+        foreach (var n in TreeModels.NadelNamen)
+        {
+            var m = TreeModels.Birke(n);
+            if (m == null || m.GetSurfaceCount() < 2) { fehler.Add(n + " fehlt"); continue; }
+            var l = (ShaderMaterial)m.SurfaceGetMaterial(1); var r = (ShaderMaterial)m.SurfaceGetMaterial(0);
+            float dl = (float)l.GetShaderParameter("durchlicht"), ka = (float)l.GetShaderParameter("kante_aus"), fa = (float)r.GetShaderParameter("farbe_anteil");
+            var lc = (Color[])m.SurfaceGetArrays(1)[(int)Mesh.ArrayType.Color];
+            var rc = (Color[])m.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Color];
+            float lmin = 1f; foreach (var c in lc) lmin = Mathf.Min(lmin, c.R);
+            int tot = 0; foreach (var c in rc) if (Mathf.Abs(c.R - 0.38f) < 0.01f) tot++;
+            if (Mathf.Abs(dl - TreeModels.DurchlichtFichte) > 1e-4f || ka < 0.1f || fa < 0.8f || lmin > 0.6f || tot == 0)
+                fehler.Add($"{n}: Durchlicht {dl}, Kante {ka}, Farbanteil {fa}, Laub-Eckfarbe min {lmin:0.00}, dürre Ecken {tot}");
+            info.Add($"{n} min {lmin:0.00}/dürr {tot}");
+        }
+        var b = TreeModels.Birke(TreeModels.BirkenNamen[0]);
+        if (b != null && b.SurfaceGetMaterial(1) is ShaderMaterial bl)
+        {
+            var v = bl.GetShaderParameter("durchlicht");
+            if (v.VariantType != Variant.Type.Nil && Mathf.Abs((float)v - 1f) > 1e-4f) fehler.Add("Birke Durchlicht " + v);
+        }
+        return (fehler.Count == 0, fehler.Count == 0 ? string.Join(", ", info) : string.Join("; ", fehler));
     }
 
     private static (bool, string) FichtenTexturen()
