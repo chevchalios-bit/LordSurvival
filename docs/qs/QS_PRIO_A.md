@@ -527,3 +527,8 @@ Weiter nur Muster, **nicht im Spielindex**, keine Note. Bild `bilder_prio_a/stur
 - Beschädigt: ein Stein schräg weggebrochen mit hellem Scherben, zwei verrutscht, Winkel hängt 9 mm durch.
 - Dreiecke: 1x1 1622 (vorher 654), 2x1 3194, Auflager 310 bis 600. `vorab_pruefung.py`: 0 Fehler, 9 Hinweise (Zustände).
 - Offen: Die Ausblühungen sind in der Vorschau sehr zurückhaltend; Dreieckszahl vor dem Ausrollen prüfen (LOD); alte, nicht mehr benutzte Texturen liegen noch in `sturz_muster_glb/tex` (nicht gelöscht). Nichts in Godot geprüft.
+
+## Innenputz: Dose ohne Aderenden, kleine Abplatzer (17.12., Master v19 Kap. 04d/13d)
+
+Lord zum Nahbild: unklar, was im Loch steckt. Die Aderenden-Striche und die leere Dose sind entfernt; jede Dose zeigt jetzt denselben schlichten Einsatz (Kunststoffrand, Tragring, grauer Einsatz, zwei Schlitzschrauben, zwei Stiftlöcher). Der gerade Einschnitt links im Putzhof (Naht der Winkelberechnung) ist behoben. Kleine Abplatzer: mehr und kleiner (Zelle 40 -> 27 cm, Radius 1 bis 5,5 cm -> 0,6 bis 3 cm).
+Bild `bilder_prio_a/innenputz.jpg` (numpy-Nachbau und Blender, unten sehr nah nur Farbe; **kein Spielbild**, keine Note). Shader nie von Godot übersetzt; C# unverändert.

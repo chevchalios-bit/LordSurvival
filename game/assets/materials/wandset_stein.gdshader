@@ -298,7 +298,7 @@ void fragment() {
 			vec2 pa = vec2(u_ip, wpos.y) + vec2(37.3, 11.7) * floor((an_ip.x > an_ip.z ? wpos.x : wpos.z) * 2.0 + 0.5);
 			float haeuf = smoothstep(0.30, 0.70, vn(vec3(pa * 0.6, 29.0)));
 			vec4 gr = ip_platz(pa, 1.5, 0.28 + 0.45 * haeuf, 0.08, 0.28, 101.0);
-			vec4 kl = ip_platz(pa, 0.40, 0.14 + 0.38 * haeuf, 0.010, 0.055, 131.0);
+			vec4 kl = ip_platz(pa, 0.27, 0.20 + 0.42 * haeuf, 0.006, 0.030, 131.0);
 			vec4 ab = gr.x > kl.x ? gr : kl;
 			col_ *= 1.0 + 0.09 * max(gr.w, kl.w);                                  // abstehender Farbrand
 			vec3 innen = vec3(0.46, 0.39, 0.30) * (0.72 + 0.55 * vn(vec3(pa * 55.0, 3.0))) * (0.90 + 0.20 * vn(vec3(pa * 8.0, 5.0)));
@@ -348,26 +348,18 @@ void fragment() {
 			}
 			vec2 p = vec2(du, h_ - 0.30);
 			float rad = length(p);
-			float hof = 0.052 + 0.022 * vn(vec3(atan(p.y, p.x) * 2.5, sa.x, 31.0));      // ausgebrochener Putz um die Dose
+			float hof = 0.052 + 0.022 * vn(vec3(p / max(rad, 1e-4) * 2.5 + sa.x, 31.0));      // ausgebrochener Putz um die Dose
 			col_ = mix(col_, flick * 0.85, 1.0 - smoothstep(hof - aa, hof + aa, rad));
 			float oben_ = p.y / max(rad, 1e-4);
-			col_ = mix(col_, vec3(0.72, 0.69, 0.60) * (1.0 - 0.28 * oben_), 1.0 - smoothstep(0.040 - aa, 0.040 + aa, rad));      // Dosenrand (Kunststoff)
-			col_ = mix(col_, vec3(0.060, 0.048, 0.038) * (1.0 - 0.6 * oben_), 1.0 - smoothstep(0.032 - aa, 0.032 + aa, rad));   // Dosenraum
-			if (h31(sa + 9.0) < 0.5) {
-				// Einsatz: helle Platte mit zwei Stiftloechern
-				float platte = 1.0 - smoothstep(0.021 - aa, 0.021 + aa, max(abs(p.x), abs(p.y)));
-				col_ = mix(col_, vec3(0.66, 0.63, 0.54) * (0.9 + 0.2 * vn(vec3(p * 300.0, 5.0))), platte);
-				col_ = mix(col_, vec3(0.03), platte * (1.0 - smoothstep(0.005 - aa, 0.005 + aa, length(vec2(abs(p.x) - 0.0095, p.y)))));
-			} else {
-				// leere Dose mit Tragring-Steg, zwei Schrauben und Aderenden
-				float steg = (1.0 - step(0.005, abs(p.y + 0.008))) * (1.0 - step(0.031, abs(p.x)));
-				col_ = mix(col_, vec3(0.34, 0.33, 0.31), steg);
-				col_ = mix(col_, vec3(0.55, 0.53, 0.50), 1.0 - smoothstep(0.0045 - aa * 0.5, 0.0045 + aa * 0.5, length(vec2(abs(p.x) - 0.023, p.y + 0.008))));
-				float ader = (1.0 - smoothstep(0.0025 - aa * 0.5, 0.0025 + aa * 0.5, abs(p.x + 0.008 - 0.35 * (p.y - 0.01)))) * step(0.0, p.y) * step(p.y, 0.026);
-				col_ = mix(col_, vec3(0.05, 0.09, 0.22), ader);
-				float ader2 = (1.0 - smoothstep(0.0025 - aa * 0.5, 0.0025 + aa * 0.5, abs(p.x - 0.008 + 0.5 * (p.y - 0.008)))) * step(-0.002, p.y) * step(p.y, 0.022);
-				col_ = mix(col_, vec3(0.28, 0.12, 0.05), ader2);
-			}
+			// schlichter Schalterdoseneinsatz (ein Bild fuer alle Dosen): Kunststoffrand, Tragring, grauer Einsatz, zwei Schrauben, zwei Stiftloecher
+			col_ = mix(col_, vec3(0.50, 0.49, 0.46) * (1.0 - 0.22 * oben_), 1.0 - smoothstep(0.043 - aa, 0.043 + aa, rad));    // Dosenrand
+			col_ = mix(col_, vec3(0.64, 0.65, 0.66) * (1.0 - 0.12 * oben_), 1.0 - smoothstep(0.0395 - aa, 0.0395 + aa, rad));   // Tragring (Blech)
+			col_ = mix(col_, vec3(0.17, 0.165, 0.155), 1.0 - smoothstep(0.0285 - aa, 0.0285 + aa, rad));                        // Schattenfuge
+			col_ = mix(col_, vec3(0.42, 0.42, 0.41) * (1.0 + 0.10 * oben_), 1.0 - smoothstep(0.0265 - aa, 0.0265 + aa, rad));   // Einsatz
+			vec2 sr = vec2(abs(p.x) - 0.034, p.y);
+			col_ = mix(col_, vec3(0.30, 0.30, 0.30), 1.0 - smoothstep(0.0048 - aa, 0.0048 + aa, length(sr)));                   // Schraubenkopf
+			col_ = mix(col_, vec3(0.08), (1.0 - smoothstep(0.0009 - aa * 0.5, 0.0009 + aa * 0.5, abs(sr.y - sr.x * sign(p.x) * 0.6))) * step(length(sr), 0.0042));   // Schlitz
+			col_ = mix(col_, vec3(0.025), 1.0 - smoothstep(0.0048 - aa, 0.0048 + aa, length(vec2(abs(p.x) - 0.0095, p.y))));    // Stiftloecher
 		}
 	}
 	vec2 dn = vec2(0.0);      // Normalstoerung (Schalungsabdruck), tangentialer Raum

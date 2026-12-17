@@ -102,7 +102,7 @@ def grundputz(X, Y, nr, fl):
     paX, paY = X + 37.3 * 3, Y + 11.7 * 3
     haeuf = stufe(0.30, 0.70, vn(paX * 0.6, paY * 0.6, 29))
     g_ = platz(paX, paY, 1.5, 0.28 + 0.45 * haeuf, 0.08, 0.28, 101.0)
-    k_ = platz(paX, paY, 0.40, 0.14 + 0.38 * haeuf, 0.010, 0.055, 131.0)
+    k_ = platz(paX, paY, 0.27, 0.20 + 0.42 * haeuf, 0.006, 0.030, 131.0)
     gross = g_[0] > k_[0]
     cov, kante, mitte = (np.where(gross, g_[i], k_[i]) for i in range(3))
     col = col * (1 + 0.09 * np.maximum(g_[3], k_[3]))[..., None]
@@ -140,20 +140,19 @@ def elektrik(col, X, Y, mitte, feld):
         col = fleck(0.025, (1 - stufe(0.004 - aa / 2, 0.004 + aa / 2, np.abs(x - 0.007 * np.sin(h * 8)))) * ((h >= 0.31) & (h <= 1.15)))
     px, py = du, h - 0.30
     rad = np.hypot(px, py)
-    hof = 0.052 + 0.022 * vn(np.arctan2(py, px) * 2.5, sx, 31)
+    hof = 0.052 + 0.022 * vn(px / np.maximum(rad, 1e-4) * 2.5 + sx, py / np.maximum(rad, 1e-4) * 2.5 + sx, 31)
     col = mix(col, flick * 0.85, 1 - stufe(hof - aa, hof + aa, rad))
     oben = py / np.maximum(rad, 1e-4)
-    col = mix(col, np.array((0.72, 0.69, 0.60)) * (1 - 0.28 * oben)[..., None], 1 - stufe(0.040 - aa, 0.040 + aa, rad))
-    col = mix(col, np.array((0.060, 0.048, 0.038)) * (1 - 0.6 * oben)[..., None], 1 - stufe(0.032 - aa, 0.032 + aa, rad))
-    if h31(sx + 9, sy + 9, sz + 9) < 0.5:
-        platte = 1 - stufe(0.021 - aa, 0.021 + aa, np.maximum(np.abs(px), np.abs(py)))
-        col = mix(col, np.array((0.66, 0.63, 0.54)) * (0.9 + 0.2 * vn(px * 300, py * 300, 5))[..., None], platte)
-        col = fleck(0.03, platte * (1 - stufe(0.005 - aa, 0.005 + aa, np.hypot(np.abs(px) - 0.0095, py))))
-    else:
-        col = fleck((0.34, 0.33, 0.31), (np.abs(py + 0.008) < 0.005) & (np.abs(px) < 0.031))
-        col = fleck((0.55, 0.53, 0.50), 1 - stufe(0.0045 - aa / 2, 0.0045 + aa / 2, np.hypot(np.abs(px) - 0.023, py + 0.008)))
-        col = fleck((0.05, 0.09, 0.22), (1 - stufe(0.0025 - aa / 2, 0.0025 + aa / 2, np.abs(px + 0.008 - 0.35 * (py - 0.01)))) * ((py >= 0) & (py <= 0.026)))
-        col = fleck((0.28, 0.12, 0.05), (1 - stufe(0.0025 - aa / 2, 0.0025 + aa / 2, np.abs(px - 0.008 + 0.5 * (py - 0.008)))) * ((py >= -0.002) & (py <= 0.022)))
+    ring = lambda farbe, r, hell: mix(col, np.zeros_like(col) + np.array(farbe) * (1 + hell * oben)[..., None], 1 - stufe(r - aa, r + aa, rad))
+    col = ring((0.50, 0.49, 0.46), 0.043, -0.22)
+    col = ring((0.64, 0.65, 0.66), 0.0395, -0.12)
+    col = ring((0.17, 0.165, 0.155), 0.0285, 0.0)
+    col = ring((0.42, 0.42, 0.41), 0.0265, 0.10)
+    sx_, sy_ = np.abs(px) - 0.034, py
+    lang = np.hypot(sx_, sy_)
+    col = fleck(0.30, 1 - stufe(0.0048 - aa, 0.0048 + aa, lang))
+    col = fleck(0.08, (1 - stufe(0.0009 - aa / 2, 0.0009 + aa / 2, np.abs(sy_ - sx_ * np.sign(px) * 0.6))) * (lang <= 0.0042))
+    col = fleck(0.025, 1 - stufe(0.0048 - aa, 0.0048 + aa, np.hypot(np.abs(px) - 0.0095, py)))
     return col
 
 
@@ -206,7 +205,7 @@ if __name__ == "__main__":
     bilder = [("alt", False, False, "ALT (Nachbau): glatter Putz, Feinkorn aus Plaster001"), ("neu", True, False, "NEU: Scan-Grundputz ohne Kachelreihen, gestreute Abplatzer"),
               ("spur", True, True, "NEU mit Dose und Schlitz (nur an glatten Wandsäulen)"), ("spur_nah", True, True, "NEU nah (0,8 m breit)")]
     f = ImageFont.truetype("arial.ttf", 17); fett = ImageFont.truetype("arialbd.ttf", 18)
-    s = Image.new("RGB", (560, 32 + len(bilder) * 392), (28, 28, 28)); d = ImageDraw.Draw(s)
+    s = Image.new("RGB", (560, 32 + (len(bilder) + 1) * 392), (28, 28, 28)); d = ImageDraw.Draw(s)
     d.text((8, 6), "Blender-Vorschau, kein Spielbild (Wand 4 x 2,6 m)", font=fett, fill=(255, 210, 60))
     for i, (n, neu, spuren, text) in enumerate(bilder):
         a, nm = wand(neu, spuren)
@@ -214,4 +213,11 @@ if __name__ == "__main__":
         subprocess.run([blender, "--factory-startup", "-b", "-P", skript, "--", ordner, n], check=True, capture_output=True)
         y = 32 + i * 392
         d.text((8, y + 4), text, font=f, fill=(235, 235, 235)); s.paste(Image.open("%s/%s.png" % (ordner, n)).convert("RGB"), (0, y + 26))
+    PPM = 3200                                                                 # Dose sehr nah, direkt aus der nachgerechneten Albedo (ohne Licht)
+    mitte = 1.0; du = (h31(np.floor(mitte * 2 + 0.5) + 3, 3, 3) - 0.5) * 0.36
+    X, Y = np.meshgrid(mitte + du - 0.0875 + (np.arange(560) + 0.5) / PPM, 0.30 + 0.057 - (np.arange(364) + 0.5) / PPM)
+    nah = srgb(elektrik(grundputz(X, Y, 0.5, np.zeros_like(X))[0], X, Y, mitte, 0))
+    y = 32 + len(bilder) * 392
+    d.text((8, y + 4), "Dose sehr nah (17,5 cm breit), nur Farbe ohne Licht", font=f, fill=(235, 235, 235))
+    s.paste(Image.fromarray((np.clip(nah, 0, 1) * 255).astype(np.uint8)), (0, y + 26))
     s.save(ziel, quality=86)
