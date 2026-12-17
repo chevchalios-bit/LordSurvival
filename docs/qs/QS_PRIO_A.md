@@ -375,7 +375,19 @@ Offen: Sohlen wirken facettierter und glatter als vorher (weniger koernig). `bet
 - Stossnaht in der Mitte als Loetwulst innen und aussen.
 - Heil jetzt mit Sediment und mehr Laub.
 - Aussenhaut mit eigener Textur: breite helle und dunkle Patina-Laeufer von beiden Oberkanten.
-- Dreiecke heil/verwittert/beschaedigt/zerstoert: 4564/4886/6106/7976 -> 5252/5230/6450/8388. Flaechen (Zeichenaufrufe) heil 5 -> etwa 7.
+- Dreiecke heil/verwittert/beschaedigt/zerstoert: 4564/4886/6106/7976 -> 5252/5230/6450/8388. Flaechen (Zeichenaufrufe) heil 5 -> 7, verwittert 6 -> 7, beschaedigt und zerstoert 8 -> 9.
 `vorab_pruefung.py` (Rinnenordner, 108 GLB): 0 Fehler, 1 Hinweis. Kontrolle nur mit Software-Raster ohne Texturen und Blick auf die Albedo, **kein Spielbild, keine Note**. Neue Texturen brauchen den Godot-Import (`.import` danach einchecken).
 
 **Pruefpunkte Tageslauf:** aus 2 und 5 m: liest als Industrierinne, nicht als halbes Fass; Wulst deutlich, Halter und Koepfe sichtbar, ohne Flimmern am Haken; 3 Bloecke nebeneinander: Halterabstand gleichmaessig, Loetnaht nicht wie ein weiterer Halter; Laeufer breit und nicht wie Striche; Sediment nicht zackig; Zeichenaufrufe messen.
+
+## QS-Lauf 17.12. Nacharbeit 9: 5 B Speicher je Bild bei den Fenster-Mustern (Master v19 Kap. 13d)
+
+**Ursache nicht belegt, kein Code geaendert.**
+- Entstehung des Werts (`SpielVorschau.Messen`): `(GC.GetTotalAllocatedBytes(false) am Ende - bei Bild 400) / Anzahl Bilder`, gerundet auf ganze B. Gezaehlt werden alle Threads; `false` ist die ungenaue Zaehlung, die in Stuecken je Allokationskontext (einige KB) springt.
+- Bei 6 s und 2,67 ms sind das rund 2250 Bilder; 5 B je Bild entsprechen rund 11 KB **in der ganzen Messung**. Das kann ein einmaliger Vorgang sein, ebenso gut waeren es 5 B je Bild: aus einer Zahl nicht unterscheidbar.
+- Codepfade: die Messschleife selbst belegt nichts (Zeitfeld vorab angelegt). Fenster haben keinen Code je Bild (`WandsetStein` und `DekoModelle` ohne `_Process`; Decals zeichnet die Engine). Je Bild laeuft in der Vorschau `EnvController.Tick`, in allen Szenen gleich.
+
+**Messen im Tageslauf** (gleiche Szene und Kamera, Release):
+1. Mit Fenstern 6 s und 60 s. Faellt der Wert bei 60 s auf 0 bis 1 B, ist es ein einmaliger Betrag; bleibt er bei etwa 5 B, ist es eine Belegung je Bild.
+2. Dieselbe Szene ohne Fenster, ebenfalls 60 s.
+3. Nur falls es bleibt: in `Messen` zusaetzlich `GC.GetAllocatedBytesForCurrentThread()` ausgeben (Haupt-Thread gegen uebrige Threads) und mit `GetTotalAllocatedBytes(true)` zaehlen.
