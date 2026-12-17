@@ -170,7 +170,7 @@ def _bake_uv(ob):
             print("UV je Material", i, ob.material_slots[i].name, r)
         bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.object.mode_set(mode="OBJECT")
-    uvb.active_render = True
+    ob.data.uv_layers["bake"].active_render = True   # nach Edit-Modus neu holen: alte RNA-Referenz ist frei (Malloc/strdup-Absturz 17.12.)
     return orig
 
 
@@ -304,7 +304,7 @@ def verwittern(ob, stufe, rost_ordner, gr, seed, hoehe):
         if rostbar:
             # Rost dunkelbraun statt orange; davor abgeplatzter Lack mit grauer Grundierung (breiterer Rand um den Rost)
             rd = N.new("ShaderNodeMix"); rd.data_type = "RGBA"; rd.blend_type = "MULTIPLY"; rd.inputs["Factor"].default_value = 1.0
-            L.new(rt.outputs["Color"], rd.inputs[6]); rd.inputs[7].default_value = (0.42, 0.31, 0.24, 1.0)   # dunkelbraun (BB1: Lagerwagen zu orange)
+            L.new(rt.outputs["Color"], rd.inputs[6]); rd.inputs[7].default_value = (*OPT.get("rost_ton", (0.42, 0.31, 0.24)), 1.0)   # dunkelbraun (BB1: Lagerwagen zu orange)
             L.new(rd.outputs[2], mixc.inputs[7])
             rp2 = N.new("ShaderNodeValToRGB"); L.new(addg.outputs[0], rp2.inputs["Fac"])
             rp2.color_ramp.elements[0].position = max(0.0, rp.color_ramp.elements[0].position - OPT.get("grundierung_band", 0.025)); rp2.color_ramp.elements[1].position = rp2.color_ramp.elements[0].position + 0.02
@@ -547,7 +547,7 @@ def main(auftrag):
     ergebnis = {}
     for i, z in enumerate(a.get("zustaende", ["heil", "verwittert", "beschaedigt", "zerstoert"])):
         reset()
-        KOLL_QUELLE[0] = bool(a.get("kollision_quelle")); OPT["kante"] = a.get("kante", "pointiness"); [OPT.__setitem__(k, a[k]) if k in a else OPT.pop(k, None) for k in ("kante_radius", "rausch_gewicht", "rand_fein", "grundierung", "grundierung_band", "bleich_farbe", "bleich_nur", "hell_max", "rost_max", "uv_je_material")]; OPT["ohne"] = tuple(a.get("ohne", ()))
+        KOLL_QUELLE[0] = bool(a.get("kollision_quelle")); OPT["kante"] = a.get("kante", "pointiness"); [OPT.__setitem__(k, a[k]) if k in a else OPT.pop(k, None) for k in ("kante_radius", "rausch_gewicht", "rand_fein", "grundierung", "grundierung_band", "bleich_farbe", "bleich_nur", "hell_max", "rost_max", "uv_je_material", "rost_ton")]; OPT["ohne"] = tuple(a.get("ohne", ()))
         OPT["rost_extra"] = a.get("rost_extra", {}); OPT["schmutz_extra"] = a.get("schmutz_extra", {}); OPT["bleichen"] = a.get("bleichen", {}); OPT["einfarbig_altern"] = a.get("einfarbig_altern", False)
         ob = laden(a["quelle"], a.get("drehung_z", 0), a.get("knoten"))
         massstab(ob, a.get("skala", 1.0), a.get("zellen"))

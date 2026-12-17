@@ -148,6 +148,10 @@ def maschine(name, farbe, saeule, hilfsarm, reifen, fuell, seed, schaden=0):
         B.box(blank, x - 0.055, x + 0.055, y0 - 0.06, y0 + 0.04, 0.07 + 0.01 * k, 0.085 + 0.01 * k, fase=0.008)
         for g in range(5):
             B.box(guss, x - 0.05, x + 0.05, y0 - 0.055 + g * 0.02, y0 - 0.048 + g * 0.02, 0.085 + 0.01 * k, 0.088 + 0.01 * k, fase=0.0)
+    if schaden == 2:   # abgefallene Teile liegen in der Zelle (Pruefstelle 17.12.): Pedalplatte links, Spannbacke vorn
+        B.box(blank, -0.465, -0.375, -0.12, -0.02, 0.0, 0.012, fase=0.004)
+        B.box(chrom, -0.30, -0.235, -0.475, -0.425, 0.0, 0.045, fase=0.006)
+        B.box(stahl, -0.215, -0.20, -0.47, -0.44, 0.0, 0.01, fase=0.002)
     # Lueftungsgitter seitlich, kleines Logo (bei Schaden halb ab), Warnaufkleber, Typenschild
     for k in range(7):
         B.box(guss, x0 - 0.002, x0, y1 - 0.30 + k * 0.03, y1 - 0.287 + k * 0.03, 0.20, 0.34, fase=0.0)
