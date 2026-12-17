@@ -366,3 +366,16 @@ Geaendert: `p41_dachrinne.py`, `p43_pfeiler_blende.py`. Nur Textur- und Geometri
 Offen: Sohlen wirken facettierter und glatter als vorher (weniger koernig). `beton_voll` und `beton_ende` beschaedigt sind unveraendert schwer (2788 / 3174).
 
 **Pruefpunkte Tageslauf:** 1,4 m und 5 m: Ausbrueche lesen sich als Bruch, nicht als Stern/Kristall; Sockel neben `voll` beschaedigt passt im Stil; am Absatz in 25 cm Hoehe (quer durch den unteren Ausbruch) keine Luecke oder helle Kante.
+
+## QS-Lauf 17.12. Nacharbeit 8: Grosse Rundrinne als Industrierinne (Master v19 Kap. 04d/13d)
+
+`p41_dachrinne.py`, nur `dachrinne_rund_bestand_gross` (4 Zustaende); klein und alle anderen Rinnen unveraendert. Gleiche IDs, Aussenmasse, Kollision.
+- Vorderwulst 30 mm Radius statt 14 mm.
+- Zwei Halter je Block bei 0,25 und 0,75 m (damit auch ueber die Blockgrenze alle 0,5 m), 40 statt 70 mm breit, Haken ueber die Wulst, Spreize, je 3 Sechskantkoepfe.
+- Stossnaht in der Mitte als Loetwulst innen und aussen.
+- Heil jetzt mit Sediment und mehr Laub.
+- Aussenhaut mit eigener Textur: breite helle und dunkle Patina-Laeufer von beiden Oberkanten.
+- Dreiecke heil/verwittert/beschaedigt/zerstoert: 4564/4886/6106/7976 -> 5252/5230/6450/8388. Flaechen (Zeichenaufrufe) heil 5 -> etwa 7.
+`vorab_pruefung.py` (Rinnenordner, 108 GLB): 0 Fehler, 1 Hinweis. Kontrolle nur mit Software-Raster ohne Texturen und Blick auf die Albedo, **kein Spielbild, keine Note**. Neue Texturen brauchen den Godot-Import (`.import` danach einchecken).
+
+**Pruefpunkte Tageslauf:** aus 2 und 5 m: liest als Industrierinne, nicht als halbes Fass; Wulst deutlich, Halter und Koepfe sichtbar, ohne Flimmern am Haken; 3 Bloecke nebeneinander: Halterabstand gleichmaessig, Loetnaht nicht wie ein weiterer Halter; Laeufer breit und nicht wie Striche; Sediment nicht zackig; Zeichenaufrufe messen.

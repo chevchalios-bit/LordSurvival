@@ -217,6 +217,7 @@ FLAECHEN = {   # Art: (Bild W, H, Breite m, Hoehe m, Ausgabe W, H)
     "wulst": (2048, 128, 1.0, 0.040, 2048, 128), "rohr": (512, 2048, 0.283, 1.0, 512, 2048),
     "kasten": (2048, 512, 1.0, 0.370, 2048, 512),
     "rund": (1024, 1024, 1.0, 1.570, 1024, 1024),
+    "rundaussen": (1024, 1024, 1.0, 1.570, 1024, 1024),          # am Ende anhaengen: die Reihenfolge bestimmt den Seed
 }
 
 
@@ -284,6 +285,17 @@ def flaeche(art, st):
             schmutz(laeufer(rand_v * 1.57, 0.5, np.clip(seite, 0, 1)) * (np.abs(seite - 0.5) < 0.5) * 0.7, (66, 60, 46))     # Ablauffahnen
         schmutz(np.clip(1 - np.abs(v - 0.5 - (mittel - 0.5) * 0.1) / 0.14, 0, 1) * (0.3 + grob) * (0.5 + fein) * 0.8, (84, 74, 50))
         schmutz(np.clip(1 - rand_v / 0.025, 0, 1) * (0.3 + grob) * 0.7)
+    elif art == "rundaussen":                                    # grosse Rinne aussen: Patina-Laeufer von beiden Wulstkanten
+        rand_v = np.minimum(v, 1 - v)
+        for i, s in enumerate((0.07, 0.19, 0.33, 0.43, 0.6, 0.69, 0.84, 0.94)):         # breite Fahnen statt Strichbuendel
+            q = (rand_v - 0.02) * 1.57; lang = 0.26 + 0.12 * (i % 4)
+            ab = np.abs((u - s + (grob - 0.5) * 0.016 + 0.5) % 1.0 - 0.5)
+            breite = (0.016 + 0.007 * (i % 3)) * (1.0 - 0.6 * np.clip(q / lang, 0, 1))
+            fahne = np.clip((1 - ab / breite) * 1.6, 0, 1) * np.clip(1 - q / lang, 0, 1) ** 0.7 * np.clip(q / 0.03 + 0.4, 0, 1) * (0.55 + 0.5 * grob + 0.4 * fein)
+            if i % 2: patina(fahne * 0.85)
+            else: schmutz(fahne * 0.8, (50, 58, 48))
+        schmutz(np.clip(1 - rand_v / 0.05, 0, 1) * (0.3 + grob) * (0.5 + fein) * 0.8)                              # Schmutz unter der Wulst
+        schmutz(np.clip(1 - np.abs(v - 0.5 - (mittel - 0.5) * 0.08) / 0.07, 0, 1) * (0.2 + grob) * 0.55)           # Tropfkante an der Sohle
     else:                                                        # Kasten: v entlang des Profils, 0 hinten oben .. 1 vorn oben
         for s in (0.22, 0.78):
             seite = (u - s - 0.02) / 0.09 + 0.5
@@ -370,10 +382,10 @@ def sediment_mat():
     return _M["sediment"]
 
 
-def sediment(m, R, boden_y, halb, frei=(), dick=0.0045, seed=5):
+def sediment(m, R, boden_y, halb, frei=(), dick=0.0045, seed=5, raster=(0.022, 9)):
     """Sedimentkoerper mit Hoehe: gewoelbt, unregelmaessig, am Blech hochgezogen; Raender tauchen ins Blech (organische Kontur)."""
     rng = np.random.default_rng(seed)
-    S = np.linspace(0.008, R.L - 0.008, max(4, int(R.L / 0.022))); F = np.linspace(-1, 1, 9)
+    S = np.linspace(0.008, R.L - 0.008, max(4, int(R.L / raster[0]))); F = np.linspace(-1, 1, raster[1])
     nz = lambda z: _wert(rng, len(S), len(F), R.L, 2 * halb, z)
     n1 = nz(0.17); n2 = nz(0.05); n3 = nz(0.022)
     P = np.zeros((len(F), len(S), 3))
@@ -1134,8 +1146,9 @@ def baue_kasten(k, m, name):
 
 
 # ------------------------------------------------------------------ grosse Rundrinnen
-def traegerband(m, R, st, s, rad, kaputt=False, breit=0.035):
-    """Flachstahlband aussen um die grosse Rinne (folgt Dellen und Knick) mit Spreize zwischen den Raendern; kaputt = Band halb, ohne Spreize."""
+def traegerband(m, R, st, s, rad, kaputt=False, breit=0.02, wr=0.03):
+    """Rinnenhalter der grossen Rinne: Flachstahl aussen um die Schale (folgt Dellen und Knick), Haken ueber die Vorderwulst, Spreize
+    zwischen den Raendern, Sechskantschrauben; kaputt = Band halb, ohne Spreize und Haken."""
     th = np.linspace(0, math.pi * (0.55 if kaputt else 1.0), 25)
     ra = rad + 0.005
     def pkt(q, r, a): return R.p(s + q, -r * math.cos(a), rad - r * math.sin(a))
@@ -1154,7 +1167,14 @@ def traegerband(m, R, st, s, rad, kaputt=False, breit=0.035):
             P = np.array([[R.p(s + q, x, y) for x in (-d, 0.0, d)] for y in (rad - 0.016, rad - 0.004)])
             nn = np.tile(np.array((n, 0, 0)), (2, 3, 1))
             netz(m, halterblech(st), P, [[(x, v_) for x in (0, 2, 4)] for v_ in (0.0, 0.1)], nn, N=nn)
-        for x in (-d + 0.02, d - 0.02): niet(m, st, R.p(s, x, rad - 0.004), UP, 0.008)
+        for x in (-d + 0.022, d - 0.085): m.tube(zink(st), R.p(s, x, rad - 0.0045), R.p(s, x, rad + 0.0045), 0.0095, segs=6, col=False)   # Sechskantkopf
+        cd, cy, rh = rad - wr, rad - (wr - 0.002), wr + 0.003        # Haken: liegt von oben um die Vorderwulst
+        wi = np.linspace(-0.25, math.pi * 1.05, 11)
+        am = np.array([[np.array(VORN) * math.cos(a) + UP * math.sin(a) for a in wi]] * 2)
+        netz(m, halterblech(st), np.array([[R.p(s + q, cd + rh * math.cos(a), cy + rh * math.sin(a)) for a in wi] for q in (-breit, breit)]),
+             [[(a / math.pi, v_) for a in wi] for v_ in (0.0, 1.0)], am, N=am)
+        a = 1.0
+        m.tube(zink(st), R.p(s, cd + rh * math.cos(a), cy + rh * math.sin(a)), R.p(s, cd + (rh + 0.006) * math.cos(a), cy + (rh + 0.006) * math.sin(a)), 0.0095, segs=6, col=False)
 
 
 def baue_rund(k, m, name):
@@ -1166,19 +1186,27 @@ def baue_rund(k, m, name):
     profil = [(-rm * math.cos(a), rad - rm * math.sin(a)) for a in np.linspace(0, math.pi, 41)]
     fein = schadensstellen(R, st, rad, rad * 0.25, 0.05 * rad / 0.5 + 0.012)
     loch = lochfunktion(k, R, st, rad * 0.62, rad * 0.28)
-    R.schale(m, zm, profil, schritt=0.07, extra=fein + R.lochstellen, loch=loch, flaechen=(flaeche("rund", st), flaeche("rund", st), 0.0))
+    gross = rad > 0.3
+    haut = (flaeche("rundaussen" if gross else "rund", st), flaeche("rund", st), 0.0)
+    R.schale(m, zm, profil, schritt=0.07, extra=fein + R.lochstellen, loch=loch, flaechen=haut)
     R.schale(KOL, kmat(), profil[::4], schritt=0.34)
-    for d in (-(rad - rw), rad - rw): R.wulst(m, zm, d, rad - (rw - 0.002 if rad > 0.3 else 0.003), rw, extra=R.wulststellen if d > 0 else fein, loch=bruch_wulst(R) if d > 0 else None)
+    wv = 0.03 if gross else rw                                    # grosse Rinne: kraeftige Wulst vorn, Aussenmass bleibt
+    for d, r in ((-(rad - rw), rw), (rad - wv, wv)): R.wulst(m, zm, d, rad - (r - 0.002 if gross else 0.003), r, extra=R.wulststellen if d > 0 else fein, loch=bruch_wulst(R) if d > 0 else None)
     risskarten(m, R, profil, t)
     rostplacken(k, m, R, st, profil, t, 0.12 * rad / 0.5 + 0.02)
     for s in (0.012, 0.988):                                      # Stosssicken an den Anschluessen
         schlauch(m, zm, [R.p(s, a[0] * (1 - t / rad), a[1] + t * 0.5) for a in profil[::2]], 0.0028, segs=6)
-    if rad > 0.3:                                                 # zwei Traegerbaender mit Spreize: liest als Rinne, nicht als Fass
-        for i, s in enumerate((0.2, 0.8)):
-            traegerband(m, R, st, s, rad, kaputt=st == 3 and i == 1)
+    if gross:                                                     # Halter alle 0,5 m (auch ueber die Blockgrenze) und eine Loetnaht in der Mitte
+        for i, s in enumerate((0.25, 0.75)):
+            traegerband(m, R, st, s, rad, kaputt=st == 3 and i == 1, wr=wv)
+        lot = C.flach((156, 160, 152), "ls_loetnaht", 0.55, 0.75, n=8)
+        for vz in (1, -1):
+            f = (rm + vz * (t / 2 + 0.0015)) / rm
+            schlauch(m, lot, [R.p(0.5 + 0.0135, a[0] * f, rad + (a[1] - rad) * f) for a in profil[::2]], 0.0045, segs=6)
     ri = rad - t
     boden = lambda d: rad - math.sqrt(max(ri * ri - d * d, 0.0))
-    fuellung(m, k.rng, R, st, boden, ri * 0.8, gr=0.035 if rad > 0.3 else 0.028, menge=2.2 if rad > 0.3 else 1.4)
+    fuellung(m, k.rng, R, st, boden, ri * 0.8, gr=0.035 if gross else 0.028, menge=(4.5 if st == 0 else 2.2) if gross else 1.4)
+    if gross and not st: sediment(m, R, boden, 0.17, dick=0.008, seed=int(k.rng.integers(1, 1 << 30)), raster=(0.04, 7))
     n = 8
     for i in range(n):                                            # Kollision folgt der Schale stufenweise
         a, b = math.pi * i / n, math.pi * (i + 1) / n
