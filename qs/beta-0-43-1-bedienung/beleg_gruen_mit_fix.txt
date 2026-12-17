@@ -1,0 +1,5 @@
+TABPROBE 0: auf True (Dialog False, Fenster , Fokus ) zu True
+TABPROBE 1: auf True (Dialog False, Fenster , Fokus ) zu True
+TABPROBE 2: auf True (Dialog False, Fenster , Fokus ) zu True
+RAUCHTEST Spielweg 17.12.: Tab 3× auf/zu 3/3, Ducken an True aus True, Durchsuchen: Fenster sofort True, Balken läuft True, Kamera weg (alte Regel hätte abgebrochen) True, Suche läuft weiter True, fertig True, schließt bei 14 m True
+RAUCHTEST: Ende · alles ok

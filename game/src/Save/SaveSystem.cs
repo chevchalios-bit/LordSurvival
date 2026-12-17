@@ -106,6 +106,8 @@ public sealed class SaveData
     public string Equipped;   // 0.41: Waffe/Werkzeug in der Hand (Rechtsklick „Ausrüsten“)
     public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof
     public int MapSerial;
+    /// <summary>Ab 0.43.1 bleibt die gelesene Schatzkarte als Gegenstand im Rucksack; ältere Stände füllen sie beim Laden auf.</summary>
+    public bool MapItems;
     public List<string> ChallengesDone = new();
     public List<int> Discovered = new();
     public List<WaypointRec> Waypoints = new();

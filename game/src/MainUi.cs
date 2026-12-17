@@ -88,6 +88,9 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         else if (_window != null && _window == _shapeWin) _shapeWin.HideKeep();
         else _window?.QueueFree();
         _window = null;
+        // Tab-Fehler 17.12.: Der Rucksack wird nur aus dem Bild geschoben (bleibt sichtbar), sein Platz behielt den Fokus. Godot
+        // wertet Tab dann als „nächstes Steuerelement“ und verschluckt es, bevor _UnhandledInput den Rucksack öffnen kann.
+        UI.Kit.UiFocus.Release(GetViewport());
         if (_hud.View != null) _hud.View.Visible = true;
     }
 
@@ -114,9 +117,10 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     /// Behälterfenster nach Tafel 6c (Board V9): Beutekiste in der Welt (<paramref name="loot"/> ≥ 0, nach dem Durchsuchen)
     /// oder eigene Lagerkiste (<paramref name="station"/> ≥ 0). Inhalte hält World/Containers.cs, sie gehen in den Spielstand.
     /// </summary>
-    private void OpenContainerWindow(int loot, int station = -1)
+    private void OpenContainerWindow(int loot, int station = -1, bool searching = false)
     {
         UI.Loot.ContainerData c;
+        _boxPos = station >= 0 ? new Vector3(_stations[station].X, _stations[station].Y, _stations[station].Z) : _containers[loot].Pos;
         if (station >= 0)
             c = _boxes.StorageData(station, _stations[station], _w, null, () => RemoveStation(station));
         else
@@ -133,11 +137,15 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_boxWin == null) _boxWin = new UI.Loot.ContainerWindow(this, c); else _boxWin.Rebind(c);
         long tw = System.Diagnostics.Stopwatch.GetTimestamp();
         OpenWindow(_boxWin);
+        _boxWin.SetSearch(searching ? 0f : 1f);
         double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
         (BoxBindMs, BoxOpenMs) = ((tw - tb) * f, (System.Diagnostics.Stopwatch.GetTimestamp() - tw) * f);
     }
 
     private UI.Loot.ContainerWindow _boxWin;
+    /// <summary>Ort der geöffneten Kiste (für das Schließen bei Entfernung wie in 7 Days).</summary>
+    private Vector3 _boxPos;
+    private const float BoxReach = 4.2f;
     /// <summary>Rauchtest-Abschnitte beim Kistenöffnen (Leistungsprüfer 9.12.: erstes Öffnen 30 ms am PC).</summary>
     private double BoxLootMs, BoxBindMs, BoxOpenMs, HudHideMs;
     private int WarmSounds;

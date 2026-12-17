@@ -1377,21 +1377,74 @@ public partial class Main : Node3D
                 done = true;
                 float gapTop = c0.y + 1f - g0;
                 // a) unter der Decke stehen bleiben wollen: Aufstehen muss verweigert werden
+                // Ducken schaltet um (7-Days-Abgleich 17.12.): erst an, unter der Decke wieder „aus“ drücken → Aufstehen wird verweigert
                 Input.ActionPress("ducken");
                 for (int i = 0; i < 10; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionRelease("ducken");
+                for (int i = 0; i < 5; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 0.5f), 0, 0);
                 for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionPress("ducken");
+                for (int i = 0; i < 5; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                 Input.ActionRelease("ducken");
                 for (int i = 0; i < 30; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                 bool stillCrouch = _player.Crouching;
                 // b) geduckt hindurchgehen (von +Z nach -Z)
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
-                Input.ActionPress("ducken"); Input.ActionPress("vor");
+                Input.ActionPress("ducken");
+                for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionRelease("ducken"); Input.ActionPress("vor");
                 for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
-                Input.ActionRelease("vor"); Input.ActionRelease("ducken");
+                Input.ActionRelease("vor");
+                Input.ActionPress("ducken"); await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); Input.ActionRelease("ducken");   // wieder aufstehen (Umschalter)
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 SmokeLine($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
             }
+        // Spielweg-Proben 17.12. (Code-QS P1): Tab nach Fenster-zu, Ducken-Umschalter, Durchsuchen
+        {
+            async Task Tap(string a) { Input.ActionPress(a); await Frames(3); Input.ActionRelease(a); await Frames(3); }
+            async Task TabKey() { var ev = new InputEventKey { Keycode = Godot.Key.Tab, PhysicalKeycode = Godot.Key.Tab, Pressed = true }; GetViewport().PushInput(ev); await Frames(12); }
+            await Teleport(SmokeFreeSpot()); await Frames(10);
+            if (_dialogOpen) CloseDialog();
+            // Tab: öffnen, mit Tab schließen, wieder öffnen (dreimal). Ohne Fokus-Freigabe verschluckt Godot den zweiten Tab.
+            int tabOk = 0;
+            for (int k = 0; k < 3; k++)
+            {
+                await TabKey(); bool opened = _dialogOpen && _window == _bagWin;
+                await TabKey(); bool closed = !_dialogOpen;
+                GD.Print($"TABPROBE {k}: auf {opened} (Dialog {_dialogOpen}, Fenster {_window?.GetType().Name}, Fokus {GetViewport().GuiGetFocusOwner()?.GetType().Name}) zu {closed}");
+                if (opened && closed) tabOk++;
+            }
+            if (_dialogOpen) CloseDialog();
+            // Ducken: antippen = geduckt bleiben, nochmal antippen = aufstehen (Halten-Verhalten würde nach dem Loslassen aufstehen)
+            await Tap("ducken"); await Frames(20); bool dOn = _player.Crouching;
+            await Tap("ducken"); await Frames(30); bool dOff = !_player.Crouching;
+            // Durchsuchen
+            bool sOpen = false, sBar = false, sLook = false, sDone = false, sAway = false; string sInfo = "keine Kiste";
+            var ci = _containers.FirstOrDefault(c => !c.Table.StartsWith("bunker"));
+            if (ci != null)
+            {
+                await Teleport(ci.Pos + new Vector3(0, 0.1f, 1.0f)); await Frames(5);
+                _looted.Remove(ci.Id);
+                StartSearch(ci.Id); await Frames(6);
+                sOpen = _dialogOpen && _window == _boxWin && _searchId == ci.Id;
+                sBar = _searchT > 0 && _searchT < SearchTime;
+                _player.SetLook(MathF.PI + 0.5f, 0.6f); await Frames(2);   // Kamera weit weg von der Kiste
+                bool lookAway = LookContainer(out _) != ci.Id;             // Gegenprobe: das alte Verhalten hätte hier abgebrochen
+                sLook = lookAway && _searchId == ci.Id;
+                var until = _now + 2.5f;
+                while (_now < until && _searchId >= 0) await Frames(2);
+                sDone = _looted.Contains(ci.Id) && _dialogOpen && _window == _boxWin;
+                CloseDialog();
+                OpenContainerWindow(ci.Id); await Frames(5);
+                await Teleport(ci.Pos + new Vector3(14f, 0.5f, 0)); await Frames(20);
+                sAway = !_dialogOpen;
+                if (_dialogOpen) CloseDialog();
+                sInfo = $"Fenster sofort {sOpen}, Balken läuft {sBar}, Kamera weg (alte Regel hätte abgebrochen) {lookAway}, Suche läuft weiter {sLook}, fertig {sDone}, schließt bei 14 m {sAway}";
+            }
+            bool all = tabOk == 3 && dOn && dOff && sOpen && sBar && sLook && sDone && sAway;
+            SmokeLine($"RAUCHTEST Spielweg 17.12.: Tab 3× auf/zu {tabOk}/3, Ducken an {dOn} aus {dOff}, Durchsuchen: {sInfo}{(all ? "" : " FEHLER")}");
+        }
             if (!done) SmokeLine("RAUCHTEST Bewegung: kein ebener Platz für den Spalt-Test");
         }
     }
@@ -1982,7 +2035,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
-        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
+        _maps = new(); _mapSerial = 0; _mapsChecked = false; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         DropPooledWindows();   // Rucksackfenster hält die Hand-Station der alten Welt; PrebuildWindows baut neu
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
@@ -2233,6 +2286,17 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Spielschleife
 
+    /// <summary>
+    /// Tab-Fehler 17.12. (Wurzel): Die vorgebauten, nur ausgeblendeten Fenster (Formenmenü, Rucksack, Kiste) halten den GUI-Fokus
+    /// auch im Spiel ohne Fenster. Godot gibt Tab dann an den Fokuswechsel (und Leertaste/Enter an das fokussierte Feld), bevor
+    /// _UnhandledInput es sieht. Läuft vor der GUI: ohne offenes Fenster, Pause und Todesbild gibt der Hauptknoten den Fokus ab.
+    /// </summary>
+    public override void _Input(InputEvent e)
+    {
+        if (_playing && !_dialogOpen && !_paused && !DeathOpen && e is InputEventKey { Pressed: true, Echo: false })
+            UI.Kit.UiFocus.Release(GetViewport());
+    }
+
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Godot.Key.Enter && k.AltPressed)
@@ -2367,7 +2431,7 @@ public partial class Main : Node3D
             var door = _houseDoor[dh.House];
             if (door == null || door.State != 0) continue;
             float dd = door.BasePos.DistanceTo(p);
-            if (_iw.Damage(door, dh.Damage, out float fr))
+            if (_iw.Damage(door, dh.Damage * GameRules.BlockDmgZombie, out float fr))
             {
                 if (dd < 60f) _hud.Message("Krachend gibt eine Tür nach. Sie kommen rein!", _now, 4);
             }
@@ -2378,7 +2442,7 @@ public partial class Main : Node3D
         {
             int rec = _build.RecOfBox(box);
             if (rec < 0) continue;
-            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg);
+            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg * (_sim.BloodMark[zi] != 0 ? GameRules.BlockDmgBlood : GameRules.BlockDmgZombie));   // 7DtD BlockDamageAI / AIBM
             var zp = new Vector3(_sim.X[zi], _sim.Y[zi] + 1.2f, _sim.Z[zi]);
             if (zp.DistanceTo(p) < 30f) { var bp = _build.St.Pieces[_build.PieceOfRec(rec)].C; var bd = (bp - zp).Normalized(); LordSurvival.Vfx.VfxSystem.I?.Impact(zp + bd * 0.5f, -bd, bd, LordSurvival.Vfx.VfxCatalog.FromMat(_build.St.Pieces[_build.PieceOfRec(rec)].Mat), 0.5f); }
             if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
@@ -2599,25 +2663,37 @@ public partial class Main : Node3D
         if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
         if (_looted.Contains(id)) { OpenContainerWindow(id); return; }
+        StartSearch(id);
+    }
+
+    /// <summary>Durchsuchen starten (wie 7 Days): Fenster sofort offen, Balken läuft, Inhalt erscheint am Ende.</summary>
+    private void StartSearch(int id)
+    {
         _searchId = id; _searchT = 0;
+        OpenContainerWindow(id, -1, true);
     }
 
     private string UpdateSearch(float dt)
     {
         int look = LookContainer(out _);
+        // Kistenfenster schließt sich bei Entfernung (wie 7 Days)
+        if (_dialogOpen && _window == _boxWin && _boxWin != null && _player.Cam.GlobalPosition.DistanceTo(_boxPos) > BoxReach)
+        { _searchId = -1; CloseDialog(); return "Zu weit weg"; }
         if (_searchId >= 0)
         {
-            if (look != _searchId) { _searchId = -1; return "Durchsuchen abgebrochen"; }
+            // Kamerabewegung bricht nicht ab; nur Fenster schließen (E, Tab, Esc) oder weggehen
+            if (!_dialogOpen || _window != _boxWin) { _searchId = -1; return "Durchsuchen abgebrochen"; }
             _searchT += dt;
             if (_searchT >= SearchTime)
             {
-                // Board V9: Beute liegt jetzt in der Kiste und wird im Behälterfenster genommen
                 int sid = _searchId;
                 _searchId = -1;
                 _looted.Add(sid);
-                OpenContainerWindow(sid);
+                _boxWin.SetSearch(1f);
                 _player.Noise(5f, 0.5f);
+                return null;
             }
+            _boxWin.SetSearch(_searchT / SearchTime);
             return "Durchsuchen …";
         }
         if (VehiclePrompt() is string vp) return vp;
@@ -2827,7 +2903,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Vehicles = ExportVehicles(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, MapItems = true, Hand = _hand, Stations = _stations.ToList(), Vehicles = ExportVehicles(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
@@ -2906,7 +2982,7 @@ public partial class Main : Node3D
         _kills = d.Kills;
         _xp = d.Xp ?? PlayerXp.FromLegacy(d.Kills);
         _bm = d.BloodMoon ?? new BloodMoonState();
-        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
+        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial; _mapsChecked = d.MapItems;   // neuer Stand: nichts auffüllen (Verkauf bleibt verkauft)
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
         if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
         _waypoints.Clear();
@@ -3167,7 +3243,7 @@ public partial class Main : Node3D
     private float StructureDamage(Harvest.ToolClass c)
     {
         var t = StructureTool(c);
-        float d = Harvest.BlockDamage(t, c);
+        float d = Harvest.BlockDamage(t, c) * GameRules.BlockDmgPlayer;   // Einstellung blockschaden_spieler (7DtD BlockDamagePlayer)
         if (t != null) { d *= _player.Inv.Effect(t); WearTool(t); }
         return d;
     }
@@ -4154,10 +4230,16 @@ public partial class Main : Node3D
     /// <summary>Gefundene Schatzkarten werden sofort gelesen: Versteck festlegen, Steinhaufen setzen.</summary>
     private void ReadMaps(Vector3 p)
     {
-        int n = _player.Inv.Count(Treasure.Item);
+        int open = _maps.Count(x => !x.Found);
+        if (!_mapsChecked)
+        {
+            _mapsChecked = true;   // alter Spielstand: gelesene Karten waren verbraucht, nun bleiben sie im Rucksack
+            int miss = Treasure.Missing(_player.Inv.Count(Treasure.Item), open);
+            if (miss > 0) _player.Inv.Add(Treasure.Item, miss);
+        }
+        int n = Treasure.Unread(_player.Inv.Count(Treasure.Item), open);
         for (int k = 0; k < n; k++)
         {
-            _player.Inv.Take(Treasure.Item, 1);
             var m = Treasure.Make(_w, _w.SeedHash, ++_mapSerial, new Vector2(p.X, p.Z));
             if (m == null) { _hud.Message("Die Karte ist zu verwittert, um sie zu lesen.", _now, 4); continue; }
             _maps.Add(m);
@@ -4165,6 +4247,8 @@ public partial class Main : Node3D
             _hud.Message($"Schatzkarte gelesen: {m.Hint}.", _now, 8);
         }
     }
+
+    private bool _mapsChecked;
 
     private void AddMapMark(TreasureMap m)
     {
@@ -4193,6 +4277,7 @@ public partial class Main : Node3D
             if (d > Treasure.FindRadius) { _hud.Message("Der Boden ist hier locker aufgeschüttet.", _now, 2); return; }
             if (_w.DugDepth(vi, vj) < Treasure.Depth) { _hud.Message("Die Schaufel klingt dumpf auf etwas Hartem. Tiefer graben.", _now, 2); return; }
             m.Found = true;
+            _player.Inv.Take(Treasure.Item, 1);   // die benutzte Karte verlässt den Rucksack erst mit dem Fund
             if (_mapMarks.Remove(m.Serial, out var mk)) mk.QueueFree();
             var loot = Treasure.Loot(m);
             foreach (var (k, v) in loot) _player.Inv.Add(k, v);
