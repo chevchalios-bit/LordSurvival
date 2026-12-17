@@ -12,6 +12,9 @@ import struct
 # ist ein Container zum Lagern und fuer Beute -> "container": {slots, beute}. Werkbank = Station UND Container (Schubladen).
 # (Schluessel, Funktion, Slots, Beutegruppe) - erster Treffer gilt, Reihenfolge spezifisch -> allgemein.
 REGELN = [
+    ("spind", "container", 12, "spind"),                    # P53 Spinde (Tuer = tuer_n)
+    ("werkstattschrank", "container", 24, "werkstatt_lager"),
+    ("blechschrank", "container", 10, "werkstatt_lager"),
     ("oelfass_rack", "container", 8, "werkstatt_oel"),  # liegende Faesser im Regal (Lord 18:47: alles, was Container sein kann)
     ("kassentheke_klappe", "statisch", 0, None),      # Durchgang (Klappe + Pendeltuer), kein Stauraum
     ("kassentheke", "container", 16, "laden_kasse"),
