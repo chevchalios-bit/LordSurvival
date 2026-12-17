@@ -145565,6 +145565,1114 @@
     "Poly Haven CC0 modular_chainlink_fence, concrete, rusty_metal_02; CC0 stahl_verzinkt_rostadern"
    ],
    "zustand_info": "Pfosten schief zur Zellmitte, Geflecht abgesackt und aufgerissen"
+  },
+  "ls_block_zauntor_holz_1x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.188
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_hinten.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.103
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_hinten_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.99,
+    0.792
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_hinten_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.153
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.784
+  },
+  "ls_block_zauntor_holz_1x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_hinten_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.99,
+    0.636
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
+  },
+  "ls_block_zauntor_holz_1x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_mitte.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.188
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_mitte_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.99,
+    0.519
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_mitte_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.169
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_mitte_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.99,
+    0.643
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
+  },
+  "ls_block_zauntor_holz_1x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_vorn.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.152
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_vorn_beschaedigt.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.99,
+    0.959
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.775
+  },
+  "ls_block_zauntor_holz_1x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_vorn_verwittert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.002,
+    0.99,
+    0.156
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.3,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.771
+  },
+  "ls_block_zauntor_holz_1x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_1x1_vorn_zerstoert.glb",
+   "raster": [
+    1,
+    1,
+    1
+   ],
+   "masse_m": [
+    1.0,
+    0.99,
+    0.704
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "1x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    1.004,
+    1.0,
+    0.103
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    0.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
+  },
+  "ls_block_zauntor_holz_2x1": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.188
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_hinten": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_hinten.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.108
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_hinten_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_hinten_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    0.99,
+    0.883
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "beschaedigt",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_hinten_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_hinten_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.136
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "verwittert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_hinten_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_hinten_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    0.99,
+    0.871
+   ],
+   "unterkante_y": 0.0,
+   "lage": "hinten",
+   "zustand": "zerstoert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
+  },
+  "ls_block_zauntor_holz_2x1_mitte": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_mitte.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.188
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_mitte_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_mitte_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    0.99,
+    0.553
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "beschaedigt",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_mitte_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_mitte_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.191
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "verwittert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_mitte_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_mitte_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    0.99,
+    0.752
+   ],
+   "unterkante_y": 0.0,
+   "lage": "mitte",
+   "zustand": "zerstoert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "aussen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
+  },
+  "ls_block_zauntor_holz_2x1_vorn": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_vorn.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.105
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "heil",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_vorn_beschaedigt": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_vorn_beschaedigt.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    0.99,
+    0.642
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "beschaedigt",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_vorn_verwittert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_vorn_verwittert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.002,
+    0.99,
+    0.138
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "verwittert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "animiert",
+   "clips": [
+    "open",
+    "close"
+   ],
+   "ruhelage": "zu",
+   "dauer_s": 1.5,
+   "oeffnet": "drehen",
+   "schwenkraum_m": 0.883
+  },
+  "ls_block_zauntor_holz_2x1_vorn_zerstoert": {
+   "pfad": "res://assets/neue_bloecke/bb2/zauntor_holz_alt/ls_block_zauntor_holz_2x1_vorn_zerstoert.glb",
+   "raster": [
+    2,
+    1,
+    1
+   ],
+   "masse_m": [
+    2.0,
+    0.99,
+    0.94
+   ],
+   "unterkante_y": 0.0,
+   "lage": "vorn",
+   "zustand": "zerstoert",
+   "form": "2x1",
+   "remaster_von_alt": true,
+   "alt_masse_m": [
+    2.004,
+    1.0,
+    0.095
+   ],
+   "braucht_strom": false,
+   "strom_fallback": "keiner",
+   "verbrauch_w": 0,
+   "aufschlag": "innen",
+   "oeffnung_licht": [
+    1.768,
+    0.89
+   ],
+   "textur_quelle": "cc0:wood_shutter (Poly Haven, Quelle der alten holz_zaun-Textur; Ton auf alten Torfluegel-Messwert 96/70/55), cc0:stahl_verzinkt_rostadern, cc0:rusty_metal_02",
+   "quellen": [
+    "Poly Haven CC0 wood_shutter, rusty_metal_02, rust_coarse_01; CC0 stahl_verzinkt_rostadern; Feuchte/Rostlaeufer prozedural"
+   ],
+   "funktion": "statisch",
+   "clips": [],
+   "zustand_info": "oberes Band ausgerissen, Fluegel abgesackt und verkantet, viele Latten fehlen/gebrochen, Stuecke am Boden"
   }
  }
 }
