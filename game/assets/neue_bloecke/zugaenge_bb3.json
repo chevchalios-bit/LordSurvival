@@ -13533,7 +13533,7 @@
    "masse_m": [
     0.933,
     1.328,
-    0.943
+    0.958
    ],
    "zustand": "heil",
    "funktion": "station",
@@ -13581,7 +13581,7 @@
    "masse_m": [
     0.933,
     1.328,
-    0.943
+    0.958
    ],
    "zustand": "verwittert",
    "funktion": "station",
@@ -13605,7 +13605,7 @@
    "masse_m": [
     0.95,
     1.167,
-    0.853
+    0.863
    ],
    "zustand": "zerstoert",
    "funktion": "station",
