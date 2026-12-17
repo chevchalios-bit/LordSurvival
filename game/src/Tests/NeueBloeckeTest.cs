@@ -148,6 +148,26 @@ public static class NeueBloeckeTest
             finally { host.Free(); }
             return (glas >= 2 && fremd == 0, $"{glas} Scheibenflächen mit Glas-Shader, {fremd} falsche");
         });
+        Try("Fensterglas: Schmutzmaske liegt einmal über der Scheibe (uv_feld aus den Meter-UVs des Modells)", () =>
+        {
+            var host = new Godot.Node3D(); int n = 0; var errs = new List<string>();
+            try
+            {
+                var node = DekoModelle.PlaceId(host, "ls_block_fenster_pvc_einfluegel_1x1", Godot.Vector3.Zero, 0f);
+                if (node == null) return (false, "Block fehlt");
+                foreach (var mi in node.FindChildren("*", "MeshInstance3D", true, false).Cast<Godot.MeshInstance3D>())
+                    for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
+                    {
+                        if (mi.GetSurfaceOverrideMaterial(i) is not Godot.ShaderMaterial m || !m.Shader.ResourcePath.EndsWith("fensterglas.gdshader")) continue;
+                        n++;
+                        var f = m.GetShaderParameter("uv_feld").AsVector4();
+                        // Scheibe 0,802 x 0,757 m bei planaren UVs (u um 0, v negativ)
+                        if (Math.Abs(f.X + 0.401f) > 0.01f || Math.Abs(f.Y + 0.901f) > 0.01f || Math.Abs(f.Z - 0.802f) > 0.01f || Math.Abs(f.W - 0.757f) > 0.01f) errs.Add(f.ToString());
+                    }
+            }
+            finally { host.Free(); }
+            return (n > 0 && errs.Count == 0, errs.Count == 0 ? $"{n} Scheibenflächen, uv_feld passt" : string.Join(" | ", errs));
+        });
         Try("Neue Blöcke: Lampen haben Leucht-Marker ls_light und braucht_strom, Stahl-/Schwertore braucht_strom (Lord 15.12., Master S21)", () =>
         {
             var errs = new List<string>(); int nl = 0, nt = 0;

@@ -294,16 +294,47 @@ public static class WandsetStein
         return n;
     }
 
-    static readonly System.Collections.Generic.Dictionary<ulong, ShaderMaterial> _glas = new();
+    static readonly System.Collections.Generic.Dictionary<(ulong, Vector4), ShaderMaterial> _glas = new();
+    static readonly System.Collections.Generic.Dictionary<(ulong, int), Vector4> _glasFeld = new();
+
+    /// <summary>UV-Rechteck (Ecke, Groesse) der Scheibe: nur die Flaechen der groessten Blickrichtung zaehlen, die schmalen Kanten der Glasplatte haben andere UVs.</summary>
+    public static Vector4 GlasFeld(Mesh mesh, int flaeche)
+    {
+        var key = (mesh.GetRid().Id, flaeche);
+        if (_glasFeld.TryGetValue(key, out var feld)) return feld;
+        var a = mesh.SurfaceGetArrays(flaeche);
+        var p = a[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+        var uv = a[(int)Mesh.ArrayType.TexUV].AsVector2Array();
+        var idx = a[(int)Mesh.ArrayType.Index].VariantType == Variant.Type.Nil ? null : a[(int)Mesh.ArrayType.Index].AsInt32Array();
+        int anzahl = idx?.Length ?? p.Length;
+        var summe = new float[3]; var lo = new Vector2[3]; var hi = new Vector2[3];
+        for (int k = 0; k < 3; k++) { lo[k] = new Vector2(float.MaxValue, float.MaxValue); hi[k] = -lo[k]; }
+        for (int t = 0; t + 2 < anzahl && uv.Length == p.Length; t += 3)
+        {
+            int i = idx?[t] ?? t, j = idx?[t + 1] ?? t + 1, l = idx?[t + 2] ?? t + 2;
+            var n = (p[j] - p[i]).Cross(p[l] - p[i]).Abs();
+            int achse = n.X > n.Y && n.X > n.Z ? 0 : n.Y > n.Z ? 1 : 2;
+            summe[achse] += n.Length();
+            lo[achse] = lo[achse].Min(uv[i]).Min(uv[j]).Min(uv[l]);
+            hi[achse] = hi[achse].Max(uv[i]).Max(uv[j]).Max(uv[l]);
+        }
+        int dom = summe[0] > summe[1] && summe[0] > summe[2] ? 0 : summe[1] > summe[2] ? 1 : 2;
+        var g = hi[dom] - lo[dom];
+        feld = summe[dom] > 0f && g.X > 1e-4f && g.Y > 1e-4f ? new Vector4(lo[dom].X, lo[dom].Y, g.X, g.Y) : new Vector4(0f, 0f, 1f, 1f);
+        return _glasFeld[key] = feld;
+    }
+
     /// <summary>Fensterscheiben (nicht Risse und Scherben) bekommen den Glas-Shader: durchsichtig mit Spiegelung (Lord 16.12. „die fenster sind durchsichtig ?“).</summary>
-    static ShaderMaterial Glas(BaseMaterial3D bm)
+    static ShaderMaterial Glas(Mesh mesh, int flaeche, BaseMaterial3D bm)
     {
         if (!(bm.ResourceName ?? "").StartsWith("ls_fensterglas") || bm.AlbedoTexture == null) return null;
-        ulong key = bm.AlbedoTexture.GetRid().Id;
+        var feld = GlasFeld(mesh, flaeche);
+        var key = (bm.AlbedoTexture.GetRid().Id, feld);
         if (_glas.TryGetValue(key, out var m) && GodotObject.IsInstanceValid(m)) return m;
         m = new ShaderMaterial { ResourceName = bm.ResourceName, Shader = GD.Load<Shader>("res://assets/materials/fensterglas.gdshader") };
         m.SetShaderParameter("alb", bm.AlbedoTexture);
         m.SetShaderParameter("orm", bm.RoughnessTexture);
+        m.SetShaderParameter("uv_feld", feld);
         return _glas[key] = m;
     }
 
@@ -318,7 +349,7 @@ public static class WandsetStein
             for (int s = 0; s < mesh.GetSurfaceCount(); s++)
             {
                 if (mesh.SurfaceGetMaterial(s) is not BaseMaterial3D bm) continue;
-                if (Glas(bm) is { } glas) { mi.SetSurfaceOverrideMaterial(s, glas); n++; continue; }
+                if (Glas(mesh, s, bm) is { } glas) { mi.SetSurfaceOverrideMaterial(s, glas); n++; continue; }
                 if (BetonBlock(bm.ResourceName) is { } beton) { mi.SetSurfaceOverrideMaterial(s, beton); n++; if (BodenHoehe != null) { var bp = mi.IsInsideTree() ? mi.GlobalPosition : mi.Position; mi.SetInstanceShaderParameter("sockel_y", BodenHoehe(bp.X, bp.Z)); } continue; }
                 if (BetonKern(mesh, bm.ResourceName) is { } kern) { mi.SetSurfaceOverrideMaterial(s, kern); n++; continue; }
                 if (PvcWeiss(bm.ResourceName) is { } pvc) { mi.SetSurfaceOverrideMaterial(s, pvc); n++; continue; }

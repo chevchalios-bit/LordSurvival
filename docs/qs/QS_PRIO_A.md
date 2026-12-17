@@ -264,3 +264,15 @@ Das Spiel waehlt keine Varianten selbst (jede `_vN` ist eine eigene ID, die gese
 1. Beton und Stahlbeton, 1,4 m und 5 m: in 1 m Hoehe keine helle Linie, auch beim Bruch (beschaedigt).
 2. Dunkle Tafelfuge bei 1,25 m bleibt; kein Spalt oder Absatz zwischen Sockel- und Vollblock.
 3. Nebenbefund, nicht geaendert: `beton_sicht.gdshader` setzt BINORMAL nach unten. Sitzt damit das Scan-Relief und die 5-mm-Fase an der Fuge richtig herum (Licht von oben: Unterkante der Fuge hell)?
+
+## Fehlerbehebung: Glas-Randschmutz auf der ganzen Scheibe (17.12., Master v19 Kap. 04d/13d)
+
+**Ursache (an den GLB-Daten nachgerechnet):** die Scheiben haben planare UVs in Metern (PVC einfluegelig: u -0,401..0,401, v -0,901..-0,144), v ist in 555 von 614 Glasflaechen ueberall negativ. `fensterglas.gdshader` rechnete damit wie mit 0..1: `min(UV, 1-UV)` negativ -> Randschmutz (+0,25) auf 100 % der Flaeche; mit `repeat_disable` wurde nur die oberste Zeile der Maske gelesen (senkrechte Streifen), links der Mitte nur ein Eckpunkt.
+
+**Aenderung:** `WandsetStein.GlasFeld` liest je Scheibe das UV-Rechteck aus dem Netz (einmal beim Laden, gecacht), der Shader rechnet es als `uv_feld` auf 0..1 um. GLBs unveraendert. Voller Randschmutz jetzt auf 4 % (nur der Rand). `dotnet build -c Debug`: 0 Fehler. Neuer Test "Fensterglas: Schmutzmaske liegt einmal ueber der Scheibe" in `NeueBloeckeTest`, **nicht gelaufen** (kein Godot-Start).
+
+**Pruefpunkte Tageslauf:**
+1. Test `NeueBloeckeTest` "Fensterglas ..." (beide) gruen.
+2. PVC und Holz, heil und verschmutzt, 1,5 m und 5 m: Mitte klar, Schmutz an Rand und Ecken, Laufspuren nur einzeln; keine vollflaechigen Streifen.
+3. Gesprungen/zerbrochen: Scherben mit stimmigem Schmutz. Schiebefenster 2x1: die zwei Fluegel teilen sich ein Rechteck, an der Mittelsprosse fehlt der Randschmutz.
+4. Die Scheiben werden deutlich klarer als bisher; aus 20 m pruefen, ob sie noch als Glas lesbar sind. Glasvordach (UV schon 0..1) unveraendert.
