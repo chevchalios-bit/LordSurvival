@@ -189,7 +189,7 @@ public partial class SpielVorschau : Node3D
             foreach (var e in wd)
             {
                 var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
-                float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM;
+                float ab = c.Length > 4 ? c[4] : 7f, nahM = c.Length > 5 ? c[5] : TerrainManager.BirkeNahM, nadelNahM = c.Length > 5 ? c[5] : TerrainManager.NadelNahM;
                 var rw = new Rng(4711);
                 bool alt = LordSurvival.Env.EnvController.Aus("birken");   // Vorher-Bild: alte Laubbäume wie im Spiel
                 var altNetze = alt ? new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) } : null;
@@ -210,7 +210,7 @@ public partial class SpielVorschau : Node3D
                         // wie PlaceTrees unter 95 m Höhe: 45 % Fichten (eigene Modelle, Maß 0,7), Rest Laubbäume
                         var fichten = liste.Where((t, i) => (i * 7919 + 13) % 100 < 45).ToList();
                         liste = liste.Where((t, i) => (i * 7919 + 13) % 100 >= 45).ToList();
-                        if (TerrainManager.NadelAktiv && fichten.Count > 0) AddChild(TreeModels.NadelHalter(fichten, 0, mitte, nahM));   // Stufe 5b
+                        if (TerrainManager.NadelAktiv && fichten.Count > 0) AddChild(TreeModels.NadelHalter(fichten, 0, mitte, nadelNahM));   // Stufe 5b
                         _fichtenNetze ??= new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
                         for (int g = 0; g < 3 && !TerrainManager.NadelAktiv; g++)
                         {

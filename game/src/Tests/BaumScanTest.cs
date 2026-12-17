@@ -33,6 +33,7 @@ public static class BaumScanTest
         Try("Stufe 5b R3: Pipeline-Probe wie im Spiel: je Baumform MultiMesh mit Farbe + Schatten, ohne und mit Überblendung (Self), Impostor ebenso", ProbeWieSpiel);
         Try("Stufe 5b R4: Impostor mit 3 Höhenringen (Atlashöhe = Formen × 3 × 192), Schalter LS_AUS=impostorringe = nur waagerecht", ImpostorRinge);
         Try("Stufe 5b R3: Fichten-VRAM: Laub-Albedo ≤ 2048, übrige Fichtentexturen ≤ 1024 (Leistungsprüfer 17.12. +178 MB)", FichtenTexturen);
+        Try("Stufe 5b R9: Fichten wechseln bei NadelNahM 110 m zum Impostor (Liste P 18.12.), LS_AUS=nadelnah = 140 m wie Birken", NadelNah);
         Try("Stufe 5b R7: Fichtenkrone von unten: Durchlicht 0,35, flache Karten ausblenden, Kartenrückseite dunkler, dürre Äste dunkel; Birke unverändert", KroneUnten);
         Try("Stufe 5b: Abschnitt-Nadelbäume = Scan-Fichten ohne Jungbirken, mit LS_AUS=nadel alte Fichten (MakeNadel-Verdrahtung)", NadelVerdrahtung);
         _tm?.Free(); _tm = null;
@@ -195,6 +196,17 @@ public static class BaumScanTest
         bool code = mat.Shader.Code.Contains("nur_waagerecht") && mat.Shader.Code.Contains("ring_grad");
         bool ok = ringe == 3f && hoehe && code && aus == LordSurvival.Env.EnvController.Aus("impostorringe");
         return (ok, $"Ringe {ringe}, Formen {zeilen}, Atlas {tex.GetWidth()}×{tex.GetHeight()}, Rahmen {mat.GetShaderParameter("rahmen")}, nur waagerecht {aus}");
+    }
+
+    private static (bool, string) NadelNah()
+    {
+        float an = TerrainManager.NadelNahM;
+        bool vorher = LordSurvival.Env.EnvController.Aus("nadelnah");
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("nadelnah", true);
+        float aus = TerrainManager.NadelNahM;
+        LordSurvival.Env.EnvController.SetzeAusFuerTest("nadelnah", vorher);
+        bool ok = Mathf.IsEqualApprox(an, 110f) && Mathf.IsEqualApprox(aus, TerrainManager.BirkeNahM);
+        return (ok, $"an {an} m, LS_AUS=nadelnah {aus} m, Birken {TerrainManager.BirkeNahM} m");
     }
 
     private static (bool, string) KroneUnten()

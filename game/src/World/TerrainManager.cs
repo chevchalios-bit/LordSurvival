@@ -578,6 +578,9 @@ public partial class TerrainManager : Node3D
     public static bool BirkenAktiv => !LordSurvival.Env.EnvController.Aus("birken") && TreeModels.Birke(TreeModels.BirkenNamen[0]) != null;
     /// <summary>Bis zu diesem Abstand (Kamera – Abschnittsmitte) volle Birken, dahinter Impostor.</summary>
     public static float BirkeNahM = 140f;
+    /// <summary>Fichten wechseln früher zum Impostor (Liste P 18.12.: volle Fichten bis 140 m +0,14 ms GPU, p99 +0,6 ms).
+    /// LS_AUS=nadelnah = wie Birken 140 m.</summary>
+    public static float NadelNahM => LordSurvival.Env.EnvController.Aus("nadelnah") ? BirkeNahM : 110f;
 
     /// <summary>Laubbäume eines Abschnitts: Scan-Birken (Stufe 5) oder mit LS_AUS=birken die alten Laubbäume. Test BaumScanTest.</summary>
     internal Node3D MakeLaub(List<Transform3D> list, int lod, Vector3 center)
@@ -590,7 +593,7 @@ public partial class TerrainManager : Node3D
     internal Node3D MakeNadel(List<Transform3D> list, int lod, Vector3 center)
     {
         if (!NadelAktiv) return MakeTrees(_pineMesh, _pineNear, list, lod);
-        var holder = TreeModels.NadelHalter(list, lod, center, BirkeNahM);
+        var holder = TreeModels.NadelHalter(list, lod, center, NadelNahM);
         AddChild(holder);
         return holder;
     }

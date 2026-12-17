@@ -138,3 +138,10 @@ dazu LS_AUS=nadel). Falls über Budget: Fichten-NahM auf 80 m senken (Impostor w
 - Regel R: 1. Lauf nach frischem Import 1 echtes Bild 16,8 ms („wartet“), 2. Lauf 0 → **P1 offen**, Ursache klären (Kategorie „wartet“ = Hauptfaden wartet auf GPU/Upload?).
 - Spielbild: dunkle, realistische Fichten auch fern (bild_an/wald.png) gegen alte hellgrüne Kegel (bild_nadel_aus).
 - Bewertung: +0,14 ms Ø und p99 +0,6 ms sind für eine Baumart zu viel → nächster Schritt Kosten senken (Überzeichnung der Alpha-Karten, früherer Impostor-Wechsel für Fichten), dann neu messen.
+- **16,8-ms-Bild geklärt (Leistungsprüfer):** Bild 22021 @ 69,9 s, Ursache „wartet“ (haupt_cpu 3,7 ms bei 17,4 ms Wandzeit, 3 Uploads, Warteschlange davor 3) = Gelände-Upload, keine Pipeline-/Shader-Zeile. Nicht die Fichten.
+
+## Runde 9 (Kosten: Liste P +0,14 ms Ø, p99 +0,6 ms)
+- Fichten wechseln bei `TerrainManager.NadelNahM` = 110 m statt 140 m zum Impostor (volle Fichten auf ~(110/140)² = 62 % der Fläche). `LS_AUS=nadelnah` = 140 m.
+  Vorschau nimmt denselben Wert. Übergang 100/110/120 m bei 25°: Farbe 55/61/54 → 56/61/55 → 57/61/56, Deckung folgt dem Abstand (−4 % gegen die Rechnung), kein Sprung (`stufe5c_fichte/impostor_110m_r9.png`).
+- Test „Fichten wechseln bei NadelNahM 110 m …“ mit Gegenprobe im Test (Schalter an/aus). BaumScanTest 44/44.
+- Nachmessung im nächsten gebündelten Lauf: Wald 120 s GPU Ø/p99 gegen main und gegen LS_AUS=nadelnah.
