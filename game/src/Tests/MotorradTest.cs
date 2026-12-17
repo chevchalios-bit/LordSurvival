@@ -136,7 +136,7 @@ public static partial class TestRunner
         var lines = text.Split('\n').Where(l => l.Contains("FAHRRADPROBE ")).Select(l => l[(l.IndexOf("FAHRRADPROBE ") + 13)..].Trim()).ToList();
         var fehler = lines.Where(l => l.Contains("FEHLER")).ToList();
         var pflicht = new System.Collections.Generic.List<string> { "Aufstellen: ok", "Blick auf Fahrzeug: ok", "Aufsteigen (E über Eingabe): ok", "Sitz:", "Absteigen: ok", "Speichern/Laden:", "Aufheben: ok", "ERGEBNIS: alles bestanden" };
-        pflicht.AddRange(new[] { "Kurve links:", "Bremsen:", "Arme: rechte Hand", "Waffe beim Fahren weggesteckt: ok", "Blick beim Aufsteigen:", "Hände am Griff", "Bodenkontakt (abgestellt):", "Bodenkontakt (Fahrt):" });
+        pflicht.AddRange(new[] { "Kurve links:", "Blick dreht in der Kurve mit", "Bremsen:", "Arme: rechte Hand", "Waffe beim Fahren weggesteckt: ok", "Blick beim Aufsteigen:", "Hände am Griff", "Bodenkontakt (abgestellt):", "Bodenkontakt (Fahrt):" });
         if (VehicleDef.All[id].Sattel != null) { pflicht.Add("Körper:"); pflicht.Add("Körper in Fahrt/Kurve"); pflicht.AddRange(new[] { "Klingel/Hupe (Taste X)", "Licht (Taste F)", "Springen (Leertaste in Fahrt)", "Gepäck (Taste Tab)" }); }   // Lord 17.12.: Körper mit Beinen auf Zweirädern
         if (VehicleDef.All[id].Raeder == 4) pflicht.AddRange(new[] { "Federung in Ruhe:", "Schlamm:", "Eingraben:" });
         var fehlt = pflicht.Where(p => !lines.Any(l => l.StartsWith(p))).ToList();

@@ -100,8 +100,27 @@ public partial class Player : CharacterBody3D
     public void UpdateCam()
     {
         if (Cam == null || !IsInsideTree()) return;
+        BlickMitFahrzeug();
         var o = IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated().Origin : GlobalPosition;
         Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + AugeHoch * _eyeY + AugeVor);
+    }
+
+    private Vehicles.Vehicle _blickFz;
+    private float _blickFzYaw;
+
+    /// <summary>Blick dreht beim Lenken mit Tasten mit dem Fahrzeug mit: Gierwinkel-Änderung des Fahrzeugs wird auf den Blick addiert,
+    /// Maus bleibt relativ dazu. Sonst schaut man in einer Kurve nach 2 s über die eigene Schulter auf Kopf/Halsansatz
+    /// (PC-Lauf 0431c, 05_kurve_links_ego Fahrrad/Motorrad).</summary>
+    private void BlickMitFahrzeug()
+    {
+        if (Riding is not Vehicles.Vehicle v) { _blickFz = null; return; }
+        var b = v.IsPhysicsInterpolatedAndEnabled() ? v.GetGlobalTransformInterpolated().Basis : v.GlobalTransform.Basis;
+        var f = new Vector2(-b.Z.X, -b.Z.Z);
+        if (f.LengthSquared() < 1e-6f) return;
+        float yaw = MathF.Atan2(-f.X, -f.Y);
+        // nur bei Tastenlenkung: ohne Tasten lenkt das Fahrzeug zum Blick (Blicklenkung) – Mitdrehen gäbe dort eine Endlosschleife
+        if (_blickFz == v && MathF.Abs(v.LastInput.Lenken) > 0.05f) Rotation = new Vector3(0, Mathf.Wrap(Rotation.Y + Mathf.AngleDifference(_blickFzYaw, yaw), -MathF.PI, MathF.PI), 0);
+        _blickFz = v; _blickFzYaw = yaw;
     }
 
     /// <summary>Richtung der Augenhöhe: im Auto entlang der Fahrzeug-Hochachse (Kopf bleibt bei Schräglage über dem Sitz), sonst senkrecht.</summary>

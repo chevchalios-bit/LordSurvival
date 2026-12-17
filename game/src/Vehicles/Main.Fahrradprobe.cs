@@ -16,6 +16,13 @@ namespace LordSurvival;
 /// </summary>
 public partial class Main
 {
+    /// <summary>Gierwinkel des Blicks relativ zur Fahrzeug-Längsachse.</summary>
+    private float FpBlickVersatz(Vehicles.Vehicle v)
+    {
+        var b = v.GlobalTransform.Basis; float fy = MathF.Atan2(b.Z.X, b.Z.Z);
+        return Mathf.AngleDifference(fy, _player.Yaw);
+    }
+
     private readonly StringBuilder _fp = new();
     private int _fpFails;
     private string _fpDir;
@@ -232,12 +239,14 @@ public partial class Main
         inp.Sprint = false;
         await FpTicks(120 * 2);
         // 5) Kurve links (Tasten), Wendekreis aus Gierrate
-        inp.Lenken = -1f; float yaw0 = v.Sim.Yaw; float leanMax = 0;
+        inp.Lenken = -1f; float yaw0 = v.Sim.Yaw; float leanMax = 0; float blick0 = FpBlickVersatz(v);
         for (int i = 0; i < 120 * 2; i++) { await FpTicks(1); leanMax = MathF.Max(leanMax, MathF.Abs(v.Sim.Lean)); if (i == 160) await FpShot("05_kurve_links_ego");
             if (v.Vierrad && System.Environment.GetEnvironmentVariable("LS_FP_SPUR") == "1" && i % 15 == 0) GD.Print($"SPUR t={i / 120f:0.00} v={v.Sim.Speed:0.0} roll={Mathf.RadToDeg(v.Sim.Lean):0} steer={Mathf.RadToDeg(v.Sim.Steer):0.0} up={v.Fahrgestell.GlobalTransform.Basis.Y} pos={v.GlobalPosition} " + string.Join(" ", System.Linq.Enumerable.Select(v.RadWerte(), r => $"{r.last:0}{(r.kontakt ? "" : "!")}"))); }
         float rate = Mathf.Wrap(v.Sim.Yaw - yaw0, -Mathf.Pi, Mathf.Pi) / 2f;
         float radius = MathF.Abs(rate) > 1e-3f ? MathF.Abs(v.Sim.Speed / rate) : 999f;
         FpLine($"Kurve links: Gier {Mathf.RadToDeg(rate):0} °/s, Wendekreis-Radius {radius:0.0} m bei {v.Sim.Speed * 3.6f:0} km/h, Neigung bis {Mathf.RadToDeg(leanMax):0} ° {(rate > 0 && (v.Vierrad ? v.RaederAmBoden >= 3 && leanMax < 0.35f : leanMax > 0.05f) ? "ok" : "FEHLER")}");
+        float blickDrift = MathF.Abs(Mathf.RadToDeg(Mathf.AngleDifference(blick0, FpBlickVersatz(v))));
+        FpLine($"Blick dreht in der Kurve mit (Tastenlenkung): Versatz Blick–Fahrtrichtung ändert sich um {blickDrift:0} ° {(blickDrift < 10f ? "ok" : "FEHLER")}");   // PC 0431c: sonst eigener Kopf/Schulter im Bild
         await FpOutside(v, "06_kurve_aussen", 4.0f, -1f, 1.4f);
         inp.Lenken = 0f;
         // 6) Lenken mit dem Blick (wie im Vorbild): Blick 60° rechts – Vierrad vom freien Platz aus (sonst hängt das Ergebnis am Baum hinter der Kurve)
