@@ -568,11 +568,14 @@ def spur_flaeche(B, mat, bw, y0, y1, xa, xb, ya, yb, z, vorn=True):
     B.tri(mat, (xa, ya, z), (xb, yb, z), (xa, yb, z), hint=h, uvs=[uv(xa, ya), uv(xb, yb), uv(xa, yb)])
 
 
-def loch_umriss(cx, cy, rx, ry, rng, n=26, zacken=4):
+def loch_umriss(cx, cy, rx, ry, rng, n=26, zacken=4, faser=False):
     """Gezackter Lochumriss (geschlossen, Winkel sortiert): Ellipse * geglaettetes Rauschen + 3-5 lange Zacken entlang der Faser (y)."""
     a = np.linspace(0, 2 * math.pi, n, endpoint=False) + rng.uniform(0, 0.2)
     w = np.convolve(np.r_[rng.normal(0, 1, n), rng.normal(0, 1, 4)], np.ones(3) / 3, "same")[:n]
     r = 1 + 0.16 * w
+    if faser:                                                              # eckig + faserig: jede 2. Stuetzstelle springt, Spitzen laengs der Faser
+        r = r + np.where(np.arange(n) % 2 == 0, rng.uniform(0.0, 0.12, n), -rng.uniform(0.0, 0.1, n))
+        r = r + np.abs(np.sin(a)) ** 3 * rng.uniform(0.0, 0.45, n) * (rng.random(n) < 0.35)
     for k in rng.choice(n, zacken, replace=False):
         r[k] += rng.uniform(0.35, 0.8) * (1.6 if abs(math.sin(a[k])) > 0.7 else 1.0)          # Zacken laenger laengs der Faser
     return [(cx + math.cos(t) * rx * q, cy + math.sin(t) * ry * q) for t, q in zip(a, r)]
@@ -644,7 +647,8 @@ def blatt_innen(m, b, zust, rng):
             fuellung_loch(B, h, m["kern"], fx0 + o + L / 2, fx1 + o - L / 2, fy0 + o + L / 2, fy1 + o - L / 2, zf0, zf1, umr, rng, zurueck=hin)
         elif i == 0 and zust == "zerstoert":
             cx, cy = (fx0 + fx1) / 2 + rng.uniform(-0.03, 0.03), (fy0 + fy1) / 2 - 0.03
-            umr = loch_umriss(cx + o, cy + o, (fx1 - fx0) * 0.5, (fy1 - fy0) * 0.47, rng, n=34, zacken=5)
+            umr = loch_umriss(cx + o, cy + o, (fx1 - fx0) * 0.5, (fy1 - fy0) * 0.47, rng, n=56, zacken=8, faser=True)
+            zf0, zf1 = z0 + 0.002, z1 - 0.002                              # herausgetreten: Bruchkante zeigt die volle Blattdicke mit Kern
             umr = [(min(max(x, fx0 + o + 0.012), fx1 + o - 0.012), min(max(y, fy0 + o + 0.012), fy1 + o - 0.012)) for (x, y) in umr]
             fuellung_loch(B, h, m["kern"], fx0 + o + L / 2, fx1 + o - L / 2, fy0 + o + L / 2, fy1 + o - L / 2, zf0, zf1, umr, rng)
         else:
@@ -683,20 +687,23 @@ def truemmer_boden(M, m, x0, x1, z0, z1, rng):
     gross, dazu lange duenne Furnierspaene."""
     h, k = m["holz"], m["kern"]
     for _ in range(int(rng.integers(4, 7))):
-        rx, rz = rng.uniform(0.03, 0.13), rng.uniform(0.04, 0.16)
-        umr = loch_umriss(0.0, 0.0, rx, rz, rng, n=11, zacken=int(rng.integers(1, 3)))
-        o = float(rng.uniform(0.2, 1.5)); mk = M.mark(); T = 0.016; s_ = 0.0
-        for (yv, sg) in ((T, 1.0), (0.0, -1.0)):
+        rx, rz = rng.uniform(0.04, 0.12), rng.uniform(0.05, 0.15)
+        ws = np.sort(rng.uniform(0, 2 * math.pi, int(rng.integers(5, 8))))          # Brocken: wenige gerade Bruchkanten
+        umr = [(math.cos(t) * rx * rng.uniform(0.75, 1.1), math.sin(t) * rz * rng.uniform(0.75, 1.1)) for t in ws]
+        o = float(rng.uniform(0.2, 1.5)); mk = M.mark(); T = rng.uniform(0.028, 0.036); s_ = 0.0
+        for (yv, sg, mt) in ((T, 1.0, h), (0.0, -1.0, k)):                   # oben Furnier, unten Spanplatte
             for i in range(len(umr)):
                 p0, p1 = umr[i], umr[(i + 1) % len(umr)]
-                M.tri(h, (o, yv + o, o), (p0[0] + o, yv + o, p0[1] + o), (p1[0] + o, yv + o, p1[1] + o), hint=np.array([0, sg, 0]))
+                if mt is h: M.tri(mt, (o, yv + o, o), (p0[0] + o, yv + o, p0[1] + o), (p1[0] + o, yv + o, p1[1] + o), hint=np.array([0, sg, 0]))
+                else: M.tri(mt, (o, yv + o, o), (p0[0] + o, yv + o, p0[1] + o), (p1[0] + o, yv + o, p1[1] + o), hint=np.array([0, sg, 0]),
+                            uvs=[(0.5, 0.5), (0.5 + p0[0] / 0.1, 0.5 + p0[1] / 0.1), (0.5 + p1[0] / 0.1, 0.5 + p1[1] / 0.1)])
         for i in range(len(umr)):
             p0, p1 = umr[i], umr[(i + 1) % len(umr)]; L_ = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); u0, u1 = s_ / 0.08, (s_ + L_) / 0.08; s_ += L_
             hn = np.array([(p0[0] + p1[0]) / 2, 0.0, (p0[1] + p1[1]) / 2])
-            M.tri(k, (p0[0] + o, o, p0[1] + o), (p1[0] + o, o, p1[1] + o), (p1[0] + o, T + o, p1[1] + o), hint=hn, uvs=[(u0, 0.4), (u1, 0.4), (u1, 0.6)])
-            M.tri(k, (p0[0] + o, o, p0[1] + o), (p1[0] + o, T + o, p1[1] + o), (p0[0] + o, T + o, p0[1] + o), hint=hn, uvs=[(u0, 0.4), (u1, 0.6), (u0, 0.6)])
+            M.tri(k, (p0[0] + o, o, p0[1] + o), (p1[0] + o, o, p1[1] + o), (p1[0] + o, T + o, p1[1] + o), hint=hn, uvs=[(u0, 0.2), (u1, 0.2), (u1, 0.8)])
+            M.tri(k, (p0[0] + o, o, p0[1] + o), (p1[0] + o, T + o, p1[1] + o), (p0[0] + o, T + o, p0[1] + o), hint=hn, uvs=[(u0, 0.2), (u1, 0.8), (u0, 0.8)])
         M.xform(mk, None, (-o, -o, -o))
-        a = rng.uniform(0, math.pi); t = rng.uniform(-0.15, 0.15); x, z = rng.uniform(x0 + 0.12, x1 - 0.12), rng.uniform(z0 + 0.05, z1 - 0.05)
+        a = rng.uniform(0, math.pi); t = rng.uniform(-0.08, 0.08); x, z = rng.uniform(x0 + 0.12, x1 - 0.12), rng.uniform(z0 + 0.05, z1 - 0.05)
         R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); Rx = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
         M.xform(mk, R @ Rx, (x, 0.004 + abs(t) * 0.06, z))
     for _ in range(int(rng.integers(3, 6))):                                    # Furnierspaene
