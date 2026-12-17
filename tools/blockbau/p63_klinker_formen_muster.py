@@ -1,6 +1,7 @@
 """MUSTER Klinker Halb-, Viertel- und Kronenformen nach Lords Regel oben/unten/links/rechts (Master v19 Kap. 04d/13d).
 Vorderseite, Steine und Materialien aus p21. Neu: die Schnittflaechen sind gemauert (Stirn im Verband aus Koepfen und Laeufern, Lager oben/unten
-als Steinreihen passend zur Vorderseite), die Mauerabdeckung sitzt nur noch auf den krone_-Formen und nur ueber der eigenen Haelfte.
+als Steinreihen passend zur Vorderseite), die Mauerabdeckung sitzt nur ueber gefuelltem Teil:
+auf halb_unten (Bruestung, halbe Hoehe, volle Breite) und auf den krone_-Formen ueber der eigenen Haelfte; alle anderen Zuschnitte ohne Abdeckung.
 NICHT ausgerollt, nicht im Index. Aufruf: python p63_klinker_formen_muster.py <ausgabe>"""
 import os, sys, math, zlib
 import numpy as np
@@ -74,7 +75,7 @@ def lager(m, D, rng, x0, x1, y, richtung, reihe):
 def bau(form, zust):
     name = "ls_block_wandset_klinker_%s_1x1" % form + ("" if zust == "heil" else "_" + zust)
     rng = np.random.default_rng(zlib.crc32(name.encode()) & 0xFFFFFFF)
-    krone = form.startswith("krone_"); grund = form[6:] if krone else form
+    krone = form.startswith("krone_") or form == "halb_unten"; grund = form[6:] if form.startswith("krone_") else form
     x0, x1, y0, y1 = W.REGIONEN[grund]
     lk, rk, uk, ok = x0 > -0.5, x1 < 0.5, y0 > 0.0, y1 < 1.0               # welche Kante ist ein Schnitt in der Zelle
     W.ENDK[0] = W.ZS2[0] = W.ECK[0] = W.WIN_ON[0] = W.GIE[0] = False; W.NOSCH[0] = True; W.SHAPE[0] = None; W.FORM[0] = form
