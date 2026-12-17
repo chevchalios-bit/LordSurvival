@@ -24,6 +24,7 @@ public static class BaumScanTest
             catch (Exception e) { res.Add((name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/"))); }
         }
         Try("Stufe 5: alle Birken laden mit Rinde + Laub, ≤ 12.000 Dreiecke, Höhe 12–32 m", Birken);
+        Try("Stufe 5: Rinde mit eigenem Shader ohne ALPHA-Ausgabe (Stamm sonst teils durchsichtig), Laub mit Alpha-Kante", RindeOhneAlpha);
         Try("Stufe 5: Impostor-Atlas kennt jede große Birke, Maße > 0", Impostor);
         Try("Stufe 5: Abschnitt nah = je Form volle Birke bis BirkeNahM + 1 Impostor ab BirkeNahM, Unterholz nur nah, fern = nur Impostor", Halter);
         Try("Stufe 5 R3: TerrainManager.Init wärmt Birken + Impostor vor, erster Abschnitt lädt nichts von der Platte (Gegenprobe kalt > 0)", Vorwaermen);
@@ -116,6 +117,21 @@ public static class BaumScanTest
             if (TreeModels.BirkenNamen.Contains(n) && (h < 12f || h > 32f)) fehler.Add($"{n}: Höhe {h:0.0}");
         }
         return (fehler.Count == 0, fehler.Count == 0 ? $"größte Form {maxT} Dreiecke" : string.Join("; ", fehler));
+    }
+
+    private static (bool, string) RindeOhneAlpha()
+    {
+        var fehler = new List<string>();
+        var alpha = new System.Text.RegularExpressions.Regex(@"\bALPHA\w*\s*=");
+        foreach (var n in TreeModels.BirkenNamen.Concat(TreeModels.JungbirkenNamen))
+        {
+            var m = TreeModels.Birke(n);
+            if (m == null) { fehler.Add(n + " fehlt"); continue; }
+            if (m.SurfaceGetMaterial(0) is not ShaderMaterial r || alpha.IsMatch(r.Shader.Code)) fehler.Add($"{n}: Rinde {(m.SurfaceGetMaterial(0) as ShaderMaterial)?.Shader.ResourcePath}");
+            if (m.SurfaceGetMaterial(1) is not ShaderMaterial l || !alpha.IsMatch(l.Shader.Code)) fehler.Add($"{n}: Laub ohne Alpha-Kante");
+        }
+        var r0 = (ShaderMaterial)TreeModels.Birke(TreeModels.BirkenNamen[0])?.SurfaceGetMaterial(0);
+        return (fehler.Count == 0, fehler.Count == 0 ? $"Rinde {r0?.Shader.ResourcePath}, Laub baum_scan" : string.Join("; ", fehler));
     }
 
     private static (bool, string) Impostor()

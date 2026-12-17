@@ -207,7 +207,7 @@ public static class TreeModels
 
     private static ShaderMaterial ScanMat(bool laub, int rinde)
     {
-        var sh = GD.Load<Shader>("res://shaders/baum_scan.gdshader");
+        var sh = GD.Load<Shader>(laub || LordSurvival.Env.EnvController.Aus("rindeshader") ? "res://shaders/baum_scan.gdshader" : "res://shaders/baum_rinde.gdshader");   // Rinde ohne Alpha-Pfad (sonst teils durchsichtig); LS_AUS=rindeshader = alter Stand
         var m = new ShaderMaterial { Shader = sh };
         string k = laub ? "laub" : "rinde" + rinde;
         m.SetShaderParameter("is_laub", laub);
