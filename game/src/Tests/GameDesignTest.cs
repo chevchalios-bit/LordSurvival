@@ -50,8 +50,43 @@ public static class GameDesignTest
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
         Try("Regel G5: Überlebensregler wirken (Schaden erhalten/gegeben, Infektion, Wiedereinstieg, Erfahrungsmalus beim Tod)", SurvivalSettingsWired);
+        Try("Fehler 17.12.: Schatzkarte bleibt im Rucksack bis zum Fund, alter Stand wird aufgefüllt", TreasureMapStays);
+        Try("Fehler 17.12.: Fenster geben den Tastaturfokus ab (sonst verschluckt Godot die Tab-Taste)", FocusReleased);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
+    }
+
+    private static (bool, string) TreasureMapStays()
+    {
+        var inv = new Inventory();
+        inv.Add(Treasure.Item, 1);
+        int open = 0;
+        int n1 = Treasure.Unread(inv.Count(Treasure.Item), open);          // neue Karte: 1 ungelesen
+        open += n1;                                                        // gelesen, Stück bleibt
+        bool stays = inv.Count(Treasure.Item) == 1 && Treasure.Unread(inv.Count(Treasure.Item), open) == 0;   // nicht doppelt lesen
+        inv.Add(Treasure.Item, 1);
+        int n2 = Treasure.Unread(inv.Count(Treasure.Item), open);          // zweite Karte kommt dazu
+        open += n2;
+        inv.Take(Treasure.Item, 1); open--;                                // Versteck ausgegraben: ein Stück weg
+        bool dug = inv.Count(Treasure.Item) == 1 && Treasure.Unread(inv.Count(Treasure.Item), open) == 0;
+        bool legacy = Treasure.Missing(0, 2) == 2 && Treasure.Missing(3, 2) == 0 && Treasure.Unread(1, 2) == 0;
+        bool inDefs = Inventory.Defs.ContainsKey(Treasure.Item);
+        return (n1 == 1 && stays && n2 == 1 && dug && legacy && inDefs, $"neu {n1}, bleibt {stays}, zweite {n2}, nach Fund {dug}, alter Stand {legacy}");
+    }
+
+    private static (bool, string) FocusReleased()
+    {
+        if (Godot.Engine.GetMainLoop() is not Godot.SceneTree tree) return (false, "kein SceneTree");
+        Godot.Node host = tree.CurrentScene ?? tree.Root.GetChild(tree.Root.GetChildCount() - 1);
+        var b = new Godot.Button { FocusMode = Godot.Control.FocusModeEnum.All };
+        host.AddChild(b);
+        b.GrabFocus();
+        var vp = b.GetViewport();
+        bool had = vp.GuiGetFocusOwner() == b;
+        bool rel = UiFocus.Release(vp);
+        bool gone = vp.GuiGetFocusOwner() == null;
+        b.QueueFree();
+        return (had && rel && gone, $"Fokus vorher {had}, abgegeben {rel}, danach leer {gone}");
     }
 
     private static (bool, string) XpCurve()

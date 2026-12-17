@@ -88,6 +88,9 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         else if (_window != null && _window == _shapeWin) _shapeWin.HideKeep();
         else _window?.QueueFree();
         _window = null;
+        // Tab-Fehler 17.12.: Der Rucksack wird nur aus dem Bild geschoben (bleibt sichtbar), sein Platz behielt den Fokus. Godot
+        // wertet Tab dann als „nächstes Steuerelement“ und verschluckt es, bevor _UnhandledInput den Rucksack öffnen kann.
+        UI.Kit.UiFocus.Release(GetViewport());
         if (_hud.View != null) _hud.View.Visible = true;
     }
 

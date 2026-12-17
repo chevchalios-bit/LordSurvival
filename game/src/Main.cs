@@ -91,7 +91,7 @@ public partial class Main : Node3D
     private float _tChallenge;
 
     // Durchsuchen
-    private int _searchId = -1; private float _searchT; private const float SearchTime = 1.3f;
+    private int _searchId = -1; private float _searchT; private const float SearchTime = 1.3f, SearchReach = 3.6f;
 
     // Messlauf
     private bool _measuring; private double _measureLeft; private readonly List<double> _measure = new();
@@ -1982,7 +1982,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
-        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
+        _maps = new(); _mapSerial = 0; _mapsChecked = false; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         DropPooledWindows();   // Rucksackfenster hält die Hand-Station der alten Welt; PrebuildWindows baut neu
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
@@ -2607,7 +2607,9 @@ public partial class Main : Node3D
         int look = LookContainer(out _);
         if (_searchId >= 0)
         {
-            if (look != _searchId) { _searchId = -1; return "Durchsuchen abgebrochen"; }
+            // wie 7 Days: Kamerabewegung bricht das Durchsuchen nicht ab, nur Weggehen (Lord 17.12.)
+            var sc = _containers.FirstOrDefault(c => c.Id == _searchId);
+            if (sc == null || _player.Cam.GlobalPosition.DistanceTo(sc.Pos) > SearchReach) { _searchId = -1; return "Durchsuchen abgebrochen"; }
             _searchT += dt;
             if (_searchT >= SearchTime)
             {
@@ -2906,7 +2908,7 @@ public partial class Main : Node3D
         _kills = d.Kills;
         _xp = d.Xp ?? PlayerXp.FromLegacy(d.Kills);
         _bm = d.BloodMoon ?? new BloodMoonState();
-        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
+        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial; _mapsChecked = false;
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
         if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
         _waypoints.Clear();
@@ -4154,10 +4156,16 @@ public partial class Main : Node3D
     /// <summary>Gefundene Schatzkarten werden sofort gelesen: Versteck festlegen, Steinhaufen setzen.</summary>
     private void ReadMaps(Vector3 p)
     {
-        int n = _player.Inv.Count(Treasure.Item);
+        int open = _maps.Count(x => !x.Found);
+        if (!_mapsChecked)
+        {
+            _mapsChecked = true;   // alter Spielstand: gelesene Karten waren verbraucht, nun bleiben sie im Rucksack
+            int miss = Treasure.Missing(_player.Inv.Count(Treasure.Item), open);
+            if (miss > 0) _player.Inv.Add(Treasure.Item, miss);
+        }
+        int n = Treasure.Unread(_player.Inv.Count(Treasure.Item), open);
         for (int k = 0; k < n; k++)
         {
-            _player.Inv.Take(Treasure.Item, 1);
             var m = Treasure.Make(_w, _w.SeedHash, ++_mapSerial, new Vector2(p.X, p.Z));
             if (m == null) { _hud.Message("Die Karte ist zu verwittert, um sie zu lesen.", _now, 4); continue; }
             _maps.Add(m);
@@ -4165,6 +4173,8 @@ public partial class Main : Node3D
             _hud.Message($"Schatzkarte gelesen: {m.Hint}.", _now, 8);
         }
     }
+
+    private bool _mapsChecked;
 
     private void AddMapMark(TreasureMap m)
     {
@@ -4193,6 +4203,7 @@ public partial class Main : Node3D
             if (d > Treasure.FindRadius) { _hud.Message("Der Boden ist hier locker aufgeschüttet.", _now, 2); return; }
             if (_w.DugDepth(vi, vj) < Treasure.Depth) { _hud.Message("Die Schaufel klingt dumpf auf etwas Hartem. Tiefer graben.", _now, 2); return; }
             m.Found = true;
+            _player.Inv.Take(Treasure.Item, 1);   // die benutzte Karte verlässt den Rucksack erst mit dem Fund
             if (_mapMarks.Remove(m.Serial, out var mk)) mk.QueueFree();
             var loot = Treasure.Loot(m);
             foreach (var (k, v) in loot) _player.Inv.Add(k, v);
