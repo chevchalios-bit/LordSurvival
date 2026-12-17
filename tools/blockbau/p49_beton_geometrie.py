@@ -2,6 +2,7 @@
 """P49 Geometrie aus dem Muster p48 in die vorhandenen Beton-/Stahlbeton-Wandsets (Master v19 Kap. 04d/13d).
 Gleiche IDs, Dateien, Masse, Kollision und Materialnamen (die Welt-Shader haengen an den Namen). Ersetzt wird nur die Frontschicht:
 Hoehenfeld mit Kantenabplatzern (Sockel unten), flachen Poren (verwittert) und Ausbruechen (beschaedigt).
+Sockel heil/verwittert: wenige gezeichnete Flaechen statt Hoehenfeld (Ziel <= 200 Dreiecke ohne Risse).
 Die Ausbruchraender sind nicht an das Raster gebunden: Rasterpunkte werden auf die Randlinie gezogen (keine Treppenstufen, keine zusaetzlichen Punkte).
 Ankertrichter fehlen absichtlich: die Anker zeichnet der Shader in Weltkoordinaten, Trichter im Block laegen daneben.
 Bruchmaterial = vorhandener CC0-Scan concrete_wall_007 (Verweis, keine neue Datei).
@@ -200,6 +201,105 @@ def netz(D, B, D0):
     return tris, [P(*p) for p in rand if p in ecken]
 
 
+# ------------------------------------------------------------------ Sockel ohne Ausbrueche: wenige, gezielte Flaechen statt Hoehenfeld
+def flaeche2(a, b, c): return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def ohren(aussen, loecher=()):
+    """Ohrenschnitt: Polygon gegen den Uhrzeigersinn, Loecher im Uhrzeigersinn; Loecher werden ueber eine Bruecke angehaengt."""
+    ring = list(aussen)
+
+    def kreuzt(a, b, c, d):
+        return flaeche2(a, b, c) * flaeche2(a, b, d) < -1e-15 and flaeche2(c, d, a) * flaeche2(c, d, b) < -1e-15
+
+    for loch in sorted(loecher, key=lambda h: -max(p[0] for p in h)):
+        kanten = [(r[i - 1], r[i]) for r in (ring, loch) for i in range(len(r))]
+        for _, i, k in sorted((math.dist(a[:2], b[:2]), i, k) for i, a in enumerate(ring) for k, b in enumerate(loch)):
+            if not any(kreuzt(ring[i], loch[k], c, d) for c, d in kanten):
+                ring[i + 1:i + 1] = loch[k:] + loch[:k + 1] + [ring[i]]; break
+    tris = []
+    while len(ring) > 3:
+        beste = None
+        for i in range(len(ring)):
+            a, b, c = ring[i - 1], ring[i], ring[(i + 1) % len(ring)]
+            f = flaeche2(a, b, c)
+            if f <= 1e-12: continue
+            if any(p not in (a, b, c) and min(flaeche2(a, b, p), flaeche2(b, c, p), flaeche2(c, a, p)) >= -1e-12 for p in ring): continue
+            guete = f / (math.dist(a[:2], b[:2]) ** 2 + math.dist(b[:2], c[:2]) ** 2 + math.dist(c[:2], a[:2]) ** 2)   # keine Splitter
+            if beste is None or guete > beste[0]: beste = (guete, i, (a, b, c))
+        assert beste, ("kein Ohr", ring)
+        tris.append(beste[2]); del ring[beste[1]]
+    tris.append(tuple(ring)); return tris
+
+
+def netz_sockel(art, zust, var):
+    """Wie netz(), aber Kantenabplatzer und Poren als gezeichnete Vielecke (Ziel <= 200 Dreiecke je Block)."""
+    heil = zust == "heil"; vorn = 0.502; ya, yb = 0.2496, 0.2504
+    r = M.rng_("p49flach", art, zust, var)
+    tris = []; kette = [(-0.5, 0.0, vorn)]; rand = [(-0.5, 0.0, vorn)]
+    for i, (cx, cy, rx, ry) in enumerate(KANTEN):
+        if var != 1: cx += float(M.rng_("kx", var, i).uniform(-0.09, 0.07))
+        g = 1.0 if heil else 1.5; rx *= g; ry *= g; hinten = 0.5 - (0.013 if heil else 0.022)
+        cx = float(np.clip(cx, -0.495 + rx * 1.1, 0.495 - rx * 1.1))
+        links, rechts = (cx - rx, 0.0, vorn), (cx + rx, 0.0, vorn)
+        um = [links]                                               # Bruchkante: ungleich lange, gebrochene Stuecke
+        for u, h in ((-0.82, 0.55), (-0.40, 0.72), (-0.12, 1.05), (0.30, 0.78), (0.72, 0.66)):
+            um.append((cx + rx * (u + float(r.uniform(-0.08, 0.08))), ry * h * float(r.uniform(0.8, 1.2)), vorn))
+        um.append(rechts)
+        innen = [links, (cx - rx * 0.48, ry * 0.34, hinten), (cx + rx * 0.34, ry * 0.46, hinten + 0.003), rechts]
+        boden = [links, (cx - rx * 0.55, 0.0, hinten), (cx + rx * 0.42, 0.0, hinten + 0.002), rechts]
+        a, b = 0, 0                                                # Streifen zwischen Bruchkante und Sohle
+        while a < len(um) - 1 or b < len(innen) - 1:
+            if b == len(innen) - 1 or (a < len(um) - 1 and um[a + 1][0] <= innen[b + 1][0]):
+                t = (innen[b], um[a + 1], um[a]); a += 1
+            else:
+                t = (innen[b], innen[b + 1], um[a]); b += 1
+            if abs(flaeche2(*t)) > 1e-9: tris.append((t, True))
+        for t in ((links, boden[1], innen[1]), (boden[1], boden[2], innen[2]), (boden[1], innen[2], innen[1]), (boden[2], rechts, innen[2])):
+            tris.append((t, True))
+        kette += um; rand += boden
+    kette += [(0.5, 0.0, vorn), (0.5, ya, vorn), (-0.5, ya, vorn)]
+    rand += [(0.5, 0.0, vorn), (0.5, ya, vorn), (0.5, yb, 0.5), (0.5, 1.0, 0.5), (-0.5, 1.0, 0.5), (-0.5, yb, 0.5), (-0.5, ya, vorn)]
+    unten, oben = [], []
+    for i, (cx, cy, rx, ry, tief) in enumerate(M.schadensliste("beton", "sockel", zust, var) if art == "beton" else []):
+        z = vorn if cy < ya else 0.5
+        lp = [(cx + rx * 0.75 * math.cos(w) * f, cy + ry * 0.75 * math.sin(w) * f, z)
+              for w, f in ((k * math.tau / 6, float(r.uniform(0.7, 1.2))) for k in range(6))]
+        grund = (cx + rx * 0.1, cy - ry * 0.1, z - tief * 0.8)
+        for k in range(6): tris.append(((lp[k], lp[(k + 1) % 6], grund), True))
+        (unten if cy < ya else oben).append(lp[::-1])
+    tris += [(t, False) for t in ohren(kette, unten)]
+    tris += [(t, False) for t in ohren([(-0.5, yb, 0.5), (0.5, yb, 0.5), (0.5, 1.0, 0.5), (-0.5, 1.0, 0.5)], oben)]
+    a, b, c, d = (-0.5, ya, vorn), (0.5, ya, vorn), (0.5, yb, 0.5), (-0.5, yb, 0.5)
+    tris += [((a, b, c), False), ((a, c, d), False)]
+    return tris, rand
+
+
+def kern_als_quader(kern, tief):
+    """Stahlbeton-Kern: die 12 gestapelten Reihenkaesten (innen unsichtbar) durch die fuenf Aussenflaechen ersetzen, gleiche UV-Abbildung."""
+    T = ecken_von(kern).astype(float)
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+    neu = Sammler(True); weg = np.zeros(len(T), bool)
+    for achse, wert, vz, uv_achsen in ((0, -0.5, -1, (2, 1)), (0, 0.5, 1, (2, 1)), (2, -0.5, -1, (0, 1)), (1, 0.0, -1, (0, 2))):
+        m = (np.abs(T[..., achse] - wert).max(1) < 1e-4) & (n[:, achse] * vz > 0.9) & ~weg
+        if not m.any(): continue
+        uv = uv_abbildung(kern, m, uv_achsen)
+        ist = kern["att"]["TEXCOORD_0"][kern["idx"].reshape(-1, 3)[m]]
+        soll = np.array([[uv(p) for p in t] for t in T[m]])
+        if np.abs(ist - soll).max() > 0.002: continue                 # keine einheitliche Abbildung: Flaeche unveraendert lassen
+        lo, hi = T[m].reshape(-1, 3).min(0), T[m].reshape(-1, 3).max(0)
+        u, v = [i for i in range(3) if i != achse]
+        e = []
+        for du, dv in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            p = lo.copy(); p[u] = (hi if du else lo)[u]; p[v] = (hi if dv else lo)[v]; e.append(p)
+        h = [0.0, 0.0, 0.0]; h[achse] = vz
+        for a, b, c in ((0, 1, 2), (0, 2, 3)): neu.tri(kern["mat"], (e[a], e[b], e[c]), [uv(e[a]), uv(e[b]), uv(e[c])], h)
+        weg |= m
+    innen = (np.abs(T[..., 2] - tief).max(1) < 1e-4) | ((np.abs(n[:, 1]) > 0.9) & (T[..., 1].min(1) > 1e-4) & (T[..., 1].max(1) < 0.9999))
+    behalten(kern, ~weg & ~innen)
+    return neu
+
+
 # ------------------------------------------------------------------ Umbau
 class Sammler:
     """Neue Dreiecke je Material, Attribute passend zum Ziel (UV2 = (0, -2) wie die Kachelflaechen der Atlas-Wandsets)."""
@@ -261,7 +361,8 @@ def baue(art, form, zust, var, aus):
     vorher = sum(len(p["idx"]) // 3 for p in prims)
     lo0 = np.min([p["att"]["POSITION"].min(0) for p in prims], 0); hi0 = np.max([p["att"]["POSITION"].max(0) for p in prims], 0)
     D, B, liste, D0 = felder(art, form, zust, var)
-    tris, rand = netz(D, B, D0)
+    flach = form == "sockel" and zust in ("heil", "verwittert")
+    tris, rand = netz_sockel(art, zust, var) if flach else netz(D, B, D0)
     S = Sammler(art == "stahlbeton")
 
     if art == "beton":
@@ -281,6 +382,7 @@ def baue(art, form, zust, var, aus):
         T = ecken_von(oben); uv_o = uv_abbildung(oben, np.abs(T[..., 1] - 1.0).max(1) < 1e-4, (0, 2))
         for p in prims: behalten(p, ecken_von(p)[..., 2].max(1) < 0.3305)       # komplette Frontschicht neu
         kante = {"l": (kern["mat"], uv_l), "r": (kern["mat"], uv_l), "u": (kern["mat"], lambda p: uv_l((p[0], p[0], p[2]))), "o": (oben["mat"], uv_o)}
+        if flach: kern_als_quader(kern, tief).anhaengen(prims)
 
     bruch = material(j, "ls_bruch_beton", (0.86, 0.80, 0.72)) if B.max() > 0.3 else None
     for pts, ist_bruch in tris:
@@ -293,6 +395,7 @@ def baue(art, form, zust, var, aus):
         else: s, h = "r", (1, 0, 0)
         mat, uv = kante[s]; qa, qb = (a[0], a[1], tief), (b[0], b[1], tief)
         S.tri(mat, (a, b, qb), (uv(a), uv(b), uv(qb)), h); S.tri(mat, (a, qb, qa), (uv(a), uv(qb), uv(qa)), h)
+    if flach: assert abs(sum(flaeche2(*t) for t, _ in tris) / 2 - 1.0) < 2e-3, (name, "Front nicht lueckenlos")
 
     # Zuschlagkoerner im Ausbruch
     r = M.rng_("p49", art, form, zust, var)

@@ -299,3 +299,18 @@ python tools/neue_bloecke_index.py --nur-zugaenge --lauf-ersetzen
 ## Nächster Tageslauf: Konflikte beim BB3-Merge
 - `zugaenge_bb3.json`: Stand von BB3 (theirs) nehmen.
 - `vorab_pruefung.py` und `vorab_ausnahmen.json`: Stand von `origin/claude/project-thread-169urd` (b1781ee5 oder neuer) nehmen, nicht von Hand mischen.
+
+## QS-Lauf 17.12. Nacharbeit 3: Beton-/Stahlbeton-Sockel leichter (Master v19 Kap. 04d/13d)
+
+`p49_beton_geometrie.py`: Sockel heil und verwittert bestehen nicht mehr aus einem Hoehenfeld, sondern aus gezeichneten Vielecken (3 Kantenabplatzer unten, 2 Poren bei verwittert). Stahlbeton-Kern: die 12 gestapelten, innen unsichtbaren Reihenkaesten durch die Aussenflaechen ersetzt (UV-Abbildung nachgerechnet gleich). Keine Normalmap noetig, keine neuen Texturen. Die Fase oben ist nicht zurueck (Assert im Generator).
+
+| Sockel | vorher (p49 alt) | jetzt | vor p49 |
+|---|---|---|---|
+| beton heil | 923 | 110 | 36 |
+| beton verwittert | 1256 | 270 (davon 132 Risse) | 168 |
+| beton beschaedigt | 3172 | 3172 (unveraendert) | 780 |
+| stahlbeton v1-v4 heil | 1103 bis 1161 | 110 | 352 |
+
+Offen: verwittert (270) und beschaedigt (3172) liegen ueber 200. Zeichenaufrufe unveraendert (gleiche Materialien). Nur Blender-Vorschau, **kein Spielbild**.
+
+**Pruefpunkte Tageslauf:** 1,4 m und 5 m: Abplatzer unten lesbar, nicht als Zaehne; keine Loecher an Sockelkante und Seitenflaechen (Stahlbeton auch von der Seite und von hinten); in 1 m Hoehe keine helle Linie.
