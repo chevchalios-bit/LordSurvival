@@ -112,7 +112,7 @@ public static class WandsetStein
             if (best != null)
             {
                 int m = LaibungBelegen(f, best); n += m;
-                if (m > 0 && IstBeton(best)) Schmutzfahnen(f);
+                if (m > 0 && (IstBeton(best) || f.FindChild("ls_fahnen*", true, false) != null)) Schmutzfahnen(f);      // Marker ls_fahnen (p46): auch auf Klinker
             }
         }
         return n;
