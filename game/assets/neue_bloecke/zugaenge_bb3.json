@@ -13083,9 +13083,9 @@
   "ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_beschaedigt": {
    "pfad": "res://assets/neue_bloecke/bb3/werkstatt/ls_block_reifenmontiermaschine_grau_hilfsarm_1x2_beschaedigt.glb",
    "masse_m": [
-    0.98,
-    1.865,
-    0.94
+    0.983,
+    1.859,
+    0.951
    ],
    "zustand": "beschaedigt",
    "funktion": "station",

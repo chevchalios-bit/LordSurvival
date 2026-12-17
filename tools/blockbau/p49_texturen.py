@@ -48,13 +48,16 @@ ab = norm(quer(weich(ds * 0.35, 3) + weich(ds * 0.35, 10), 4, 1))
 # v8 (Pruefstelle 17.12. v7): Lage wie im Original-Nahbild abgelesen: grosse Flaeche an der HINTERKANTE links,
 # laengliche Streifen quer durch Mitte/links, einzelne rechts; Vorderkante ruhig.
 def ell(cu, cv, ru, rv): return np.exp(-(((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2))
-zone = (ell(0.22, 0.97, 0.20, 0.07) * 1.5 + ell(0.26, 0.62, 0.13, 0.03) + ell(0.46, 0.76, 0.11, 0.025) + ell(0.40, 0.32, 0.11, 0.025)
-        + ell(0.62, 0.50, 0.09, 0.02) * 0.9 + ell(0.90, 0.42, 0.06, 0.02) * 0.9 + ell(0.14, 0.42, 0.07, 0.02) * 0.8 + np.exp(-v / 0.03) * 0.15 + 0.08)
+zone = (ell(0.24, 0.97, 0.30, 0.12) * 1.25 + ell(0.26, 0.62, 0.17, 0.065) + ell(0.46, 0.76, 0.15, 0.058) + ell(0.40, 0.32, 0.15, 0.058)
+        + ell(0.62, 0.50, 0.13, 0.05) * 0.95 + ell(0.90, 0.42, 0.09, 0.045) * 0.9 + ell(0.14, 0.42, 0.10, 0.05) * 0.9
+        + ell(0.72, 0.66, 0.11, 0.045) * 0.85 + ell(0.30, 0.82, 0.13, 0.05) * 0.9 + ell(0.58, 0.22, 0.11, 0.045) * 0.75
+        + ell(0.52, 0.40, 0.10, 0.04) * 0.85 + ell(0.84, 0.58, 0.09, 0.04) * 0.8 + ell(0.18, 0.28, 0.09, 0.035) * 0.7
+        + np.exp(-v / 0.03) * 0.15 + 0.08)
 def rang(a): r_ = np.empty(a.size, np.float32); r_[a.ravel().argsort()] = np.linspace(0, 1, a.size, dtype=np.float32); return r_.reshape(a.shape)
 ab2 = rang(quer(weich(ds, 1.5) + 0.5 * weich(hs, 2), 3, 1)); ab = rang(ab)   # Rang statt min/max: Ausreisser stauchen sonst alles   # feiner, kontrastreich -> zerrissene Raender, Splitter
-wert = zone + 0.9 * (ab2 - 0.5) + 0.4 * (ab - 0.5)   # Rauschen addiert: zerrissene Raender, Loecher, Splitter
-abpl = (wert > np.percentile(wert, 93.5)).astype(np.float32)
-blank = (wert > np.percentile(wert, 99.6)).astype(np.float32)                        # blankes Metall nur im Kern, grau (kein Rostring)
+wert = 1.35 * np.minimum(zone, 0.78) + 0.9 * (ab2 - 0.5) + 0.4 * (ab - 0.5)   # Rauschen addiert: zerrissene Raender, Loecher, Splitter
+abpl = (wert > np.percentile(wert, 86.5)).astype(np.float32)   # v9: deutlich mehr abgenutzt (Pruefstelle v8)
+blank = (wert > np.percentile(wert, 99.4)).astype(np.float32)                        # blankes Metall nur im Kern, grau (kein Rostring)
 lack = np.array([0.40, 0.085, 0.07], np.float32)                     # stumpfes Signalrot, ~15 % weniger gesaettigt als v6
 creme = np.array([0.66, 0.60, 0.48], np.float32)
 glatt_p = hs - weich(hs, 10)
@@ -73,8 +76,20 @@ for _ in range(10):   # Schlagstellen
 kr = np.asarray(kr).astype(np.float32)[..., None] / 255.0
 alb = alb * (1 - 0.8 * kr) + creme[None, None] * 0.8 * kr
 # Mikrokratzer: feines quer verschmiertes Rauschen, hellt den Lack leicht auf
-mk = quer(np.random.RandomState(7).rand(HP, WP).astype(np.float32), 30, 1); mk = np.clip((mk - 0.55) * 4, 0, 1)[..., None]
-alb = alb + mk * 0.05
+# v9: frei gezeichnete feine Kratzer (vorher verschmiertes Zufallsraster -> sichtbares Ziegelmuster, Pruefstelle v8)
+mi = Image.new("L", (WP, HP), 0); dm = ImageDraw.Draw(mi)
+for _ in range(1800):
+    x = rng.uniform(0, WP); y = rng.uniform(0, HP); l = rng.uniform(8, 70); a = rng.gauss(0, 0.18)
+    dm.line([(x, y), (x + l * math.cos(a), y + l * math.sin(a))], fill=rng.randint(30, 110), width=1)
+mk = np.asarray(mi).astype(np.float32)[..., None] / 255.0
+alb = alb * (1 - 0.35 * mk) + np.array([0.55, 0.30, 0.26], np.float32)[None, None] * 0.35 * mk
+# dunkle Schmutzpunkte
+sp = Image.new("L", (WP, HP), 0); dp = ImageDraw.Draw(sp)
+for _ in range(90):
+    x = rng.uniform(0, WP); y = rng.uniform(0, HP); r_ = rng.uniform(1.5, 6)
+    dp.ellipse([x - r_ * rng.uniform(0.7, 1.6), y - r_, x + r_, y + r_ * rng.uniform(0.7, 1.4)], fill=rng.randint(100, 230))
+sp = weich(np.asarray(sp).astype(np.float32) / 255.0, 1)[..., None]
+alb = alb * (1 - 0.8 * sp) + np.array([0.04, 0.03, 0.025], np.float32)[None, None] * 0.8 * sp
 # Oel/Wisch: gerichtete Bahnen (quer verschmiertes Rauschen) in Huellen, Zone hinten rechts verschmiert fast schwarz, Tropfen
 fahne = norm(quer(weich(hs, 8), 10, 2))                                          # leichte Wischfahnen nach links
 dunkel = np.clip(ell(0.80, 0.84, 0.20, 0.15) ** 0.8 * 0.95 * (0.75 + 0.35 * fahne) + ell(0.58, 0.84, 0.22, 0.07) * 0.35 * fahne, 0, 0.95)
